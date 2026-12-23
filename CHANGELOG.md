@@ -10,6 +10,12 @@ to their nuget.org page; the pre-releases (0.x) were only published to a private
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-23
+
+Major version: it unifies the public API and **breaks the 1.x names** (see the migration guide below). It is the first
+version published from GitHub, and it brings three packages that were not on nuget.org: `Themes.Phoenix` (now MIT),
+`Integrations.Gantt` and `Integrations.QuickGrid`. It includes the work planned for 1.2.0, which was never published.
+
 ### Added
 
 - **New package `Phydelta.Ph4Blazor.Integrations.Gantt`** (#152, ADR-020 accepted): `GanttChart` on top of DHTMLX Gantt
@@ -32,7 +38,6 @@ to their nuget.org page; the pre-releases (0.x) were only published to a private
   - New methods in `IStyleProvider` (`Kanban*`, `Chat*`, `EmojiPicker*`, `Email*`, `FileManager*`) and their `p4b-*`
     rules in the shared layer of the two themes; internal texts in English and Spanish. Demo pages at `/apps/kanban`,
     `/apps/chat`, `/apps/correo` and `/apps/archivos`.
-  - ADR-020: assessment of the Gantt diagram (optional package on top of an MIT library), not implemented.
 - **Migration guide from the Phoenix theme HTML** (#122): `docs/migrating-from-phoenix.md` maps the template's reusable
   *mixins*, layouts and `data-*` scripts to Ph4Blazor components, without reproducing template code.
   `MigrationGuideTests` checks that the tables are complete and that the components and demo routes cited exist.
@@ -71,8 +76,8 @@ to their nuget.org page; the pre-releases (0.x) were only published to a private
   `disabled`/`readonly` attribute and the parameter are the same thing (Blazor does not distinguish case in parameter
   names). `FormRadioGroup Disabled` disables all its radio buttons. `CodeEditor` gains `Disabled`.
 - **Package validation** (#124): when packing, ApiCompat compares the public API with that of the latest version on
-  nuget.org (`PackageValidationBaselineVersion`) and fails if anything breaks. There is no baseline while 2.0 (#131) is
-  being prepared, since it breaks the API on purpose; once it is published, the baseline moves to 2.0.0.
+  nuget.org (`PackageValidationBaselineVersion`) and fails if anything breaks. 2.0.0 is packed without a
+  baseline, since it breaks the API on purpose (#131); once it is published, the baseline moves to 2.0.0.
 
 ### Breaking changes: migration guide from 1.x to 2.0 (#124, #131)
 
@@ -179,7 +184,7 @@ which had no effect since `phoenix-apps.css` stopped existing.
 ### Changed
 
 - Repository security: CodeQL analysis (C#, JavaScript and workflows), Dependabot, `CODEOWNERS`, protected release tags
-  and approval before publishing. From the next release, the packages attached to the GitHub release carry a build
+  and approval before publishing. From this version, the packages attached to the GitHub release carry a build
   provenance attestation. README rewritten.
 - `Phydelta.Ph4Blazor.Themes.Phoenix` is compiled with **Dart Sass 2**. Bootstrap 5.3 does not support it by itself: the
   new `scss/_compat-sass-2.scss` defines the color functions it needs. The look does not change. Whoever recompiles the
@@ -227,7 +232,7 @@ which had no effect since `phoenix-apps.css` stopped existing.
   brings back HTML labels.
 
 - **Error messages in English** (#124): usage errors (out-of-range parameters, a component outside its container,
-  unsupported types…) change from Spanish to English.
+  unsupported types…) change from Spanish to English, and so do the messages of the JavaScript modules.
 
 - **English as the default language of internal texts** (#130, ADR-016): `Ph4Texts.resx` (neutral culture,
   `NeutralLanguage=en`) becomes English, and the Spanish moves to `Ph4Texts.es.resx` (satellite assembly
@@ -939,6 +944,7 @@ not contain components yet.
 - Test project (xUnit v3 + bUnit) with a base context and common helpers.
 - Blazor Web App demo with Auto interactivity per page.
 
-[Unreleased]: https://github.com/phydelta/Ph4Blazor/commits/main
+[Unreleased]: https://github.com/phydelta/Ph4Blazor/compare/v2.0.0...main
+[2.0.0]: https://www.nuget.org/packages/Phydelta.Ph4Blazor/2.0.0
 [1.1.0]: https://www.nuget.org/packages/Phydelta.Ph4Blazor/1.1.0
 [1.0.0]: https://www.nuget.org/packages/Phydelta.Ph4Blazor/1.0.0

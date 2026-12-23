@@ -5,7 +5,7 @@
   <!-- Single version for all packages (SemVer). The release tag vX.Y.Z[-pre] must match
        (ci/validar-etiqueta.sh). -->
   <PropertyGroup>
-    <Version>1.1.0</Version>
+    <Version>2.0.0</Version>
   </PropertyGroup>
 
   <PropertyGroup>
