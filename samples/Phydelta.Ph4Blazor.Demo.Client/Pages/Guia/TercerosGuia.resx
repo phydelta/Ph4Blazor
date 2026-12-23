@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Third-party projects · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Third-party projects</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Ph4Blazor builds on the work of these projects. Each one links to its official site and its source code.</value>
+  </data>
+  <data name="Incluidos" xml:space="preserve">
+    <value>Included in the packages</value>
+  </data>
+  <data name="IncluidosDescripcion" xml:space="preserve">
+    <value>Their files are distributed inside the packages, in the version shown, so there is nothing else to install.</value>
+  </data>
+  <data name="NoIncluidos" xml:space="preserve">
+    <value>Not included</value>
+  </data>
+  <data name="NoIncluidosDescripcion" xml:space="preserve">
+    <value>Dependencies, and files or services that your application provides. Check their terms before using them.</value>
+  </data>
+  <data name="ColumnaProyecto" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="ColumnaUso" xml:space="preserve">
+    <value>Used for</value>
+  </data>
+  <data name="ColumnaLicencia" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="ColumnaPaquetes" xml:space="preserve">
+    <value>Packages</value>
+  </data>
+  <data name="ColumnaEnlaces" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="CodigoFuente" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="CodigoDe" xml:space="preserve">
+    <value>{0}: source code</value>
+  </data>
+  <data name="VerEnLaDemo" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+  <data name="DemoDe" xml:space="preserve">
+    <value>{0}: demo</value>
+  </data>
+  <data name="Avisos" xml:space="preserve">
+    <value>Licenses and trademarks</value>
+  </data>
+  <data name="AvisosDescripcion" xml:space="preserve">
+    <value>Each package carries the full notices, with secondary dependencies, in its &lt;code&gt;THIRD-PARTY-NOTICES.md&lt;/code&gt;. They are also in the &lt;a href="https://github.com/phydelta/Ph4Blazor/tree/main/src"&gt;repository&lt;/a&gt;.</value>
+  </data>
+  <data name="Marcas" xml:space="preserve">
+    <value>Names and trademarks belong to their owners. Ph4Blazor is not affiliated with these projects or endorsed by them.</value>
+  </data>
+  <data name="UsoBootstrap" xml:space="preserve">
+    <value>CSS base of both themes</value>
+  </data>
+  <data name="UsoFloatingUi" xml:space="preserve">
+    <value>Position of menus, tooltips and popovers</value>
+  </data>
+  <data name="UsoFeather" xml:space="preserve">
+    <value>SVG icons</value>
+  </data>
+  <data name="UsoFontAwesome" xml:space="preserve">
+    <value>Webfont icons</value>
+  </data>
+  <data name="UsoNunitoSans" xml:space="preserve">
+    <value>Font of the Phoenix theme</value>
+  </data>
+  <data name="UsoECharts" xml:space="preserve">
+    <value>Charts</value>
+  </data>
+  <data name="UsoFullCalendar" xml:space="preserve">
+    <value>Event calendar</value>
+  </data>
+  <data name="UsoCodeMirror" xml:space="preserve">
+    <value>Code editor</value>
+  </data>
+  <data name="UsoMermaid" xml:space="preserve">
+    <value>Diagrams from text</value>
+  </data>
+  <data name="UsoDhtmlxGantt" xml:space="preserve">
+    <value>Gantt chart (Community Edition)</value>
+  </data>
+  <data name="UsoLeaflet" xml:space="preserve">
+    <value>Maps</value>
+  </data>
+  <data name="UsoMarkerCluster" xml:space="preserve">
+    <value>Marker clusters on maps</value>
+  </data>
+  <data name="UsoColorFilter" xml:space="preserve">
+    <value>Dark mode of the map tiles</value>
+  </data>
+  <data name="UsoBlazor" xml:space="preserve">
+    <value>The framework that runs the components</value>
+  </data>
+  <data name="UsoQuickGrid" xml:space="preserve">
+    <value>Data grid that the package styles</value>
+  </data>
+  <data name="UsoTinyMce" xml:space="preserve">
+    <value>Rich text editor, also with a commercial license. Your application hosts it</value>
+  </data>
+  <data name="UsoElk" xml:space="preserve">
+    <value>Optional layout engine for the diagrams</value>
+  </data>
+  <data name="UsoUnicons" xml:space="preserve">
+    <value>Icon classes. Your application loads the font</value>
+  </data>
+  <data name="UsoOpenStreetMap" xml:space="preserve">
+    <value>Map data and tiles in this demo</value>
+  </data>
+  <data name="UsoCarto" xml:space="preserve">
+    <value>Alternative map tiles in this demo</value>
+  </data>
+</root>

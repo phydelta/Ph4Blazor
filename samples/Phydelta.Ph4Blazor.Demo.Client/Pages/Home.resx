@@ -12,13 +12,169 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Presentacion" xml:space="preserve">
-    <value>Live demo and documentation of the Ph4Blazor Blazor components: start with the &lt;a href="componentes"&gt;components index&lt;/a&gt;. This page and the layout are provisional.</value>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Ph4Blazor · Native Blazor components for Bootstrap 5.3</value>
   </data>
-  <data name="Modos" xml:space="preserve">
-    <value>All pages can be seen in &lt;strong&gt;Static SSR&lt;/strong&gt;, &lt;strong&gt;Interactive Server&lt;/strong&gt;, &lt;strong&gt;Interactive WebAssembly&lt;/strong&gt; and &lt;strong&gt;Auto&lt;/strong&gt;, with and without prerender: choose the mode in the bar below the header (it is saved in a cookie) or with the URL, for example &lt;a href="interactividad?modo=wasm&amp;amp;prerender=false" data-enhance-nav="false"&gt;&lt;code&gt;?modo=wasm&amp;amp;prerender=false&lt;/code&gt;&lt;/a&gt;. The bar also shows the real renderer (&lt;code&gt;RendererInfo.Name&lt;/code&gt;) and the assigned mode (&lt;code&gt;AssignedRenderMode&lt;/code&gt;). See &lt;code&gt;docs/render-modes.md&lt;/code&gt;.</value>
+  <data name="Titulo" xml:space="preserve">
+    <value>Native Blazor components for Bootstrap 5.3</value>
   </data>
-  <data name="Guia" xml:space="preserve">
-    <value>New to Ph4Blazor? Start with the guide: &lt;a href="guia/instalacion"&gt;installation&lt;/a&gt; and &lt;a href="guia/primeros-pasos"&gt;getting started&lt;/a&gt;.</value>
+  <data name="Entradilla" xml:space="preserve">
+    <value>Forms, tables, charts, dashboards and a full application layout, written in C#. Free, open source and ready for every render mode.</value>
+  </data>
+  <data name="Empezar" xml:space="preserve">
+    <value>Install it now</value>
+  </data>
+  <data name="VerComponentes" xml:space="preserve">
+    <value>Browse the components</value>
+  </data>
+  <data name="PanelTitulo" xml:space="preserve">
+    <value>Sales today</value>
+  </data>
+  <data name="PanelSubtitulo" xml:space="preserve">
+    <value>A live panel made with Ph4Blazor. Try it.</value>
+  </data>
+  <data name="Numero" xml:space="preserve">
+    <value>{0:N0}</value>
+  </data>
+  <data name="Importe" xml:space="preserve">
+    <value>€{0:N0}</value>
+  </data>
+  <data name="Porcentaje" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="Pedidos" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="Ventas" xml:space="preserve">
+    <value>Revenue</value>
+  </data>
+  <data name="Objetivo" xml:space="preserve">
+    <value>Daily goal</value>
+  </data>
+  <data name="PedidoNumero" xml:space="preserve">
+    <value>Order #{0}</value>
+  </data>
+  <data name="Pagado" xml:space="preserve">
+    <value>Paid</value>
+  </data>
+  <data name="Pendiente" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="AnadirPedido" xml:space="preserve">
+    <value>Add an order</value>
+  </data>
+  <data name="VerDashboard" xml:space="preserve">
+    <value>See a full dashboard</value>
+  </data>
+  <data name="InstalarTitulo" xml:space="preserve">
+    <value>Up and running in four steps</value>
+  </data>
+  <data name="InstalarDescripcion" xml:space="preserve">
+    <value>Choose a theme and copy the code into your Blazor project.</value>
+  </data>
+  <data name="ElegirTema" xml:space="preserve">
+    <value>Theme of the code</value>
+  </data>
+  <data name="Paso1" xml:space="preserve">
+    <value>1. Add the packages</value>
+  </data>
+  <data name="Paso2" xml:space="preserve">
+    <value>2. Register the services</value>
+  </data>
+  <data name="Paso3" xml:space="preserve">
+    <value>3. Add the namespaces and the theme</value>
+  </data>
+  <data name="Paso4" xml:space="preserve">
+    <value>4. Use your first component</value>
+  </data>
+  <data name="InstalarMas" xml:space="preserve">
+    <value>With WebAssembly or Auto, repeat steps 1 to 3 in the &lt;code&gt;.Client&lt;/code&gt; project, except &lt;code&gt;&amp;lt;ThemeHead /&amp;gt;&lt;/code&gt;. The details are in &lt;a href="guia/instalacion"&gt;Installation&lt;/a&gt; and &lt;a href="guia/primeros-pasos"&gt;Getting started&lt;/a&gt;.</value>
+  </data>
+  <data name="VentajasTitulo" xml:space="preserve">
+    <value>Why Ph4Blazor</value>
+  </data>
+  <data name="VentajaModos" xml:space="preserve">
+    <value>Every render mode</value>
+  </data>
+  <data name="VentajaModosTexto" xml:space="preserve">
+    <value>Static SSR, Server, WebAssembly and Auto, with &lt;a href="guia/modos-de-render"&gt;documented behavior&lt;/a&gt; in each one.</value>
+  </data>
+  <data name="VentajaTemas" xml:space="preserve">
+    <value>Two themes, or your own</value>
+  </data>
+  <data name="VentajaTemasTexto" xml:space="preserve">
+    <value>Both have light and dark mode and RTL. You can also &lt;a href="guia/crear-un-tema"&gt;create a theme&lt;/a&gt;.</value>
+  </data>
+  <data name="VentajaSinJs" xml:space="preserve">
+    <value>No bootstrap.js</value>
+  </data>
+  <data name="VentajaSinJsTexto" xml:space="preserve">
+    <value>The behavior is written in C#, with small JavaScript modules loaded when they are needed.</value>
+  </data>
+  <data name="VentajaCsp" xml:space="preserve">
+    <value>Strict CSP</value>
+  </data>
+  <data name="VentajaCspTexto" xml:space="preserve">
+    <value>Scripts work without &lt;code&gt;'unsafe-inline'&lt;/code&gt; or &lt;code&gt;'unsafe-eval'&lt;/code&gt;.</value>
+  </data>
+  <data name="VentajaAot" xml:space="preserve">
+    <value>Trimming and AOT</value>
+  </data>
+  <data name="VentajaAotTexto" xml:space="preserve">
+    <value>The packages are marked as trimmable and AOT compatible.</value>
+  </data>
+  <data name="VentajaIdiomas" xml:space="preserve">
+    <value>English and Spanish</value>
+  </data>
+  <data name="VentajaIdiomasTexto" xml:space="preserve">
+    <value>The built-in texts come in both languages, and you can &lt;a href="localizacion"&gt;replace them&lt;/a&gt;.</value>
+  </data>
+  <data name="ExplorarTitulo" xml:space="preserve">
+    <value>See it in action</value>
+  </data>
+  <data name="ExplorarDashboards" xml:space="preserve">
+    <value>Dashboards</value>
+  </data>
+  <data name="ExplorarDashboardsTexto" xml:space="preserve">
+    <value>E-commerce, CRM and projects</value>
+  </data>
+  <data name="ExplorarTablas" xml:space="preserve">
+    <value>Tables</value>
+  </data>
+  <data name="ExplorarTablasTexto" xml:space="preserve">
+    <value>Search, sorting, filters and paging</value>
+  </data>
+  <data name="ExplorarFormularios" xml:space="preserve">
+    <value>Forms</value>
+  </data>
+  <data name="ExplorarFormulariosTexto" xml:space="preserve">
+    <value>Inputs, validation and wizards</value>
+  </data>
+  <data name="ExplorarGraficos" xml:space="preserve">
+    <value>Charts</value>
+  </data>
+  <data name="ExplorarGraficosTexto" xml:space="preserve">
+    <value>Lines, bars, maps, graphs and more</value>
+  </data>
+  <data name="ExplorarKanban" xml:space="preserve">
+    <value>Kanban board</value>
+  </data>
+  <data name="ExplorarKanbanTexto" xml:space="preserve">
+    <value>Draggable cards, keyboard included</value>
+  </data>
+  <data name="ExplorarGantt" xml:space="preserve">
+    <value>Gantt chart</value>
+  </data>
+  <data name="ExplorarGanttTexto" xml:space="preserve">
+    <value>Tasks, milestones and dependencies</value>
+  </data>
+  <data name="CierreTitulo" xml:space="preserve">
+    <value>Build your next Blazor app with it</value>
+  </data>
+  <data name="CierreTexto" xml:space="preserve">
+    <value>MIT license. Made possible by &lt;a href="guia/terceros"&gt;these open source projects&lt;/a&gt;.</value>
+  </data>
+  <data name="PrimerosPasos" xml:space="preserve">
+    <value>Getting started</value>
   </data>
 </root>

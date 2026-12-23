@@ -40,7 +40,7 @@
     <value>Try it</value>
   </data>
   <data name="RenderizadorActual" xml:space="preserve">
-    <value>Current renderer: &lt;strong&gt;{0}&lt;/strong&gt; ({1}). Change the mode with the selector in the header: in Auto the first visit uses Server while WebAssembly downloads, and the next ones use WebAssembly. In Static SSR the &lt;code&gt;Button&lt;/code&gt; with &lt;code&gt;OnClick&lt;/code&gt; is disabled.</value>
+    <value>Current renderer: &lt;strong&gt;{0}&lt;/strong&gt; ({1}). To change the mode, use the selector at the top of any &lt;a href="componentes/botones"&gt;component page&lt;/a&gt;: in Auto the first visit uses Server while WebAssembly downloads, and the next ones use WebAssembly. In Static SSR the &lt;code&gt;Button&lt;/code&gt; with &lt;code&gt;OnClick&lt;/code&gt; is disabled.</value>
   </data>
   <data name="Interactivo" xml:space="preserve">
     <value>interactive</value>

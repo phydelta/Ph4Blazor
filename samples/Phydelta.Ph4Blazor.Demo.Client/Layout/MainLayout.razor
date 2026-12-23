@@ -74,11 +74,19 @@
     </NavbarTop>
   </TopNav>
   <ChildContent>
-    @* Test bench for render modes (issue #60): selector and the actual rendering state of this page. *@
-    <div class="d-flex flex-wrap align-items-center gap-3 pb-3 mb-4 border-bottom">
-      <SelectorDeModo Ruta="@RutaActual" />
-      <EstadoDeRender />
-    </div>
+    @* Test bench for render modes (issue #60): selector and the actual rendering state of this page. The home page and
+       the guide only keep the state, hidden, for the tests. *@
+    @if (DemoMenu.ConSelectorDeModo(RutaActual))
+    {
+      <div class="d-flex flex-wrap align-items-center gap-3 pb-3 mb-4 border-bottom">
+        <SelectorDeModo Ruta="@RutaActual" />
+        <EstadoDeRender />
+      </div>
+    }
+    else
+    {
+      <EstadoDeRender Oculto="true" />
+    }
     @Body
   </ChildContent>
   <Footer>

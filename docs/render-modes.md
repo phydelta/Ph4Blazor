@@ -231,6 +231,9 @@ That is why `Routes`, `MainLayout` and all the pages live in `Phydelta.Ph4Blazor
 - With the interactive root, the layout (and its `ThemeToggle`) is also tested in each mode, and the only parameter that
   crosses the boundary is the mode as a `string` (the pattern recommended to consumers).
 
+The home page and the guide do not show the selector (`DemoMenu.ConSelectorDeModo`): they keep the saved mode, `?modo=` still
+works and the render state stays in the HTML, hidden, for the tests.
+
 Details: the root's mode only changes on a new request, which is why the selector reloads (from an interactive mode the
 router does not know `/demo/modo/…` and forces the reload). `/Error` uses `HttpContext` and carries
 `[ExcludeFromInteractiveRouting]`: it is always in Static SSR.

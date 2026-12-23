@@ -55,7 +55,7 @@
     <value>&lt;strong&gt;Bootstrap theme&lt;/strong&gt;: unmodified Bootstrap 5.3 plus a compatibility layer for the Ph4Blazor extensions.</value>
   </data>
   <data name="PaqueteTemaPhoenix" xml:space="preserve">
-    <value>&lt;strong&gt;Phoenix theme&lt;/strong&gt;: compiled CSS (light/dark, RTL), Nunito Sans font and brand images. Only in the private registry.</value>
+    <value>&lt;strong&gt;Phoenix theme&lt;/strong&gt;: compiled CSS (light/dark, RTL), Nunito Sans font and brand images.</value>
   </data>
   <data name="PaqueteIconos" xml:space="preserve">
     <value>&lt;code&gt;Icon&lt;/code&gt; component, Feather (SVG) and FontAwesome (webfont).</value>
@@ -82,15 +82,18 @@
     <value>&lt;code&gt;LeafletMap&lt;/code&gt;: maps with Leaflet, clusters and a dark filter that follows the theme.</value>
   </data>
   <data name="TemaPhoenix" xml:space="preserve">
-    <value>Phoenix theme (private registry)</value>
+    <value>Phoenix theme</value>
   </data>
   <data name="TemaPhoenixDescripcion" xml:space="preserve">
-    <value>The Phoenix theme derives from a commercial template, so it is not on nuget.org: it is only published in Phydelta's private NuGet registry. With access to it, add the source to &lt;code&gt;nuget.config&lt;/code&gt; and map only that package to it:</value>
+    <value>To use the Phoenix theme instead of the Bootstrap theme, install its package. It is also on nuget.org under the MIT license:</value>
   </data>
   <data name="Siguiente" xml:space="preserve">
     <value>Next step</value>
   </data>
   <data name="SiguienteDescripcion" xml:space="preserve">
     <value>Register the services and the theme: &lt;a href="guia/primeros-pasos"&gt;Getting started&lt;/a&gt;.</value>
+  </data>
+  <data name="PaqueteGantt" xml:space="preserve">
+    <value>&lt;code&gt;GanttChart&lt;/code&gt;: Gantt chart with DHTMLX Gantt Community Edition.</value>
   </data>
 </root>

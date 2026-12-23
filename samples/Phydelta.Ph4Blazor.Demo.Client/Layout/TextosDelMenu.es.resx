@@ -339,4 +339,7 @@
   <data name="Biblioteca" xml:space="preserve">
     <value>Biblioteca</value>
   </data>
+  <data name="Terceros" xml:space="preserve">
+    <value>Proyectos de terceros</value>
+  </data>
 </root>

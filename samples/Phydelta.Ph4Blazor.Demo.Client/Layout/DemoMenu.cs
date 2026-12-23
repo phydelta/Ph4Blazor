@@ -54,6 +54,7 @@ public static class DemoMenu
             new() { Title = "PersonalizarEstilos", Href = "guia/personalizar-estilos" },
             new() { Title = "CrearUnTema", Href = "guia/crear-un-tema" },
             new() { Title = "Localizacion", Href = "localizacion" },
+            new() { Title = "Terceros", Href = "guia/terceros" },
         ],
     };
 
@@ -303,6 +304,17 @@ public static class DemoMenu
             Icon = Icono(FeatherIcons.BookOpen),
         },
         new NavMenuSection("Ejemplos", [Dashboards, Apps, Autenticacion]) { Icon = Icono(FeatherIcons.Briefcase) });
+
+    /// <summary>
+    /// Whether the page of <paramref name="ruta"/> (relative to the base, with or without query) shows the render mode
+    /// selector: all of them except the home page and the guide, which are read rather than tested.
+    /// </summary>
+    public static bool ConSelectorDeModo(string ruta)
+    {
+        ArgumentNullException.ThrowIfNull(ruta);
+        var pagina = ruta.Split('?', '#')[0].Trim('/');
+        return !Guia.Children.Prepend(Inicio).Any(i => string.Equals(i.Href, pagina, StringComparison.OrdinalIgnoreCase));
+    }
 
     // Menus translated per language: the culture does not change without a reload and the menus are immutable.
     private static readonly ConcurrentDictionary<(NavMenu, string), NavMenu> Traducidos = new();

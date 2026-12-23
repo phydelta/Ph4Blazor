@@ -12,13 +12,169 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Presentacion" xml:space="preserve">
-    <value>Demo y documentación viva de los componentes Blazor de Ph4Blazor: empieza por el &lt;a href="componentes"&gt;índice de componentes&lt;/a&gt;. Esta página y el layout son provisionales.</value>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Ph4Blazor · Componentes Blazor nativos para Bootstrap 5.3</value>
   </data>
-  <data name="Modos" xml:space="preserve">
-    <value>Todas las páginas se pueden ver en &lt;strong&gt;Static SSR&lt;/strong&gt;, &lt;strong&gt;Interactive Server&lt;/strong&gt;, &lt;strong&gt;Interactive WebAssembly&lt;/strong&gt; y &lt;strong&gt;Auto&lt;/strong&gt;, con y sin prerender: elige el modo en la barra de debajo de la cabecera (se guarda en una cookie) o con la URL, por ejemplo &lt;a href="interactividad?modo=wasm&amp;amp;prerender=false" data-enhance-nav="false"&gt;&lt;code&gt;?modo=wasm&amp;amp;prerender=false&lt;/code&gt;&lt;/a&gt;. La barra muestra también el renderizador real (&lt;code&gt;RendererInfo.Name&lt;/code&gt;) y el modo asignado (&lt;code&gt;AssignedRenderMode&lt;/code&gt;). Ver &lt;code&gt;docs/render-modes.md&lt;/code&gt;.</value>
+  <data name="Titulo" xml:space="preserve">
+    <value>Componentes Blazor nativos para Bootstrap 5.3</value>
   </data>
-  <data name="Guia" xml:space="preserve">
-    <value>¿Primera vez con Ph4Blazor? Empieza por la guía: &lt;a href="guia/instalacion"&gt;instalación&lt;/a&gt; y &lt;a href="guia/primeros-pasos"&gt;primeros pasos&lt;/a&gt;.</value>
+  <data name="Entradilla" xml:space="preserve">
+    <value>Formularios, tablas, gráficos, dashboards y un layout de aplicación completo, escritos en C#. Gratis, de código abierto y listos para todos los modos de render.</value>
+  </data>
+  <data name="Empezar" xml:space="preserve">
+    <value>Instálalo ahora</value>
+  </data>
+  <data name="VerComponentes" xml:space="preserve">
+    <value>Ver los componentes</value>
+  </data>
+  <data name="PanelTitulo" xml:space="preserve">
+    <value>Ventas de hoy</value>
+  </data>
+  <data name="PanelSubtitulo" xml:space="preserve">
+    <value>Un panel en vivo hecho con Ph4Blazor. Pruébalo.</value>
+  </data>
+  <data name="Numero" xml:space="preserve">
+    <value>{0:N0}</value>
+  </data>
+  <data name="Importe" xml:space="preserve">
+    <value>{0:N0} €</value>
+  </data>
+  <data name="Porcentaje" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="Pedidos" xml:space="preserve">
+    <value>Pedidos</value>
+  </data>
+  <data name="Ventas" xml:space="preserve">
+    <value>Ventas</value>
+  </data>
+  <data name="Objetivo" xml:space="preserve">
+    <value>Objetivo del día</value>
+  </data>
+  <data name="PedidoNumero" xml:space="preserve">
+    <value>Pedido n.º {0}</value>
+  </data>
+  <data name="Pagado" xml:space="preserve">
+    <value>Pagado</value>
+  </data>
+  <data name="Pendiente" xml:space="preserve">
+    <value>Pendiente</value>
+  </data>
+  <data name="AnadirPedido" xml:space="preserve">
+    <value>Añadir un pedido</value>
+  </data>
+  <data name="VerDashboard" xml:space="preserve">
+    <value>Ver un dashboard completo</value>
+  </data>
+  <data name="InstalarTitulo" xml:space="preserve">
+    <value>En marcha en cuatro pasos</value>
+  </data>
+  <data name="InstalarDescripcion" xml:space="preserve">
+    <value>Elige un tema y copia el código en tu proyecto Blazor.</value>
+  </data>
+  <data name="ElegirTema" xml:space="preserve">
+    <value>Tema del código</value>
+  </data>
+  <data name="Paso1" xml:space="preserve">
+    <value>1. Añade los paquetes</value>
+  </data>
+  <data name="Paso2" xml:space="preserve">
+    <value>2. Registra los servicios</value>
+  </data>
+  <data name="Paso3" xml:space="preserve">
+    <value>3. Añade los espacios de nombres y el tema</value>
+  </data>
+  <data name="Paso4" xml:space="preserve">
+    <value>4. Usa tu primer componente</value>
+  </data>
+  <data name="InstalarMas" xml:space="preserve">
+    <value>Con WebAssembly o Auto, repite los pasos 1 a 3 en el proyecto &lt;code&gt;.Client&lt;/code&gt;, salvo &lt;code&gt;&amp;lt;ThemeHead /&amp;gt;&lt;/code&gt;. Los detalles están en &lt;a href="guia/instalacion"&gt;Instalación&lt;/a&gt; y &lt;a href="guia/primeros-pasos"&gt;Primeros pasos&lt;/a&gt;.</value>
+  </data>
+  <data name="VentajasTitulo" xml:space="preserve">
+    <value>Por qué Ph4Blazor</value>
+  </data>
+  <data name="VentajaModos" xml:space="preserve">
+    <value>Todos los modos de render</value>
+  </data>
+  <data name="VentajaModosTexto" xml:space="preserve">
+    <value>Static SSR, Server, WebAssembly y Auto, con el &lt;a href="guia/modos-de-render"&gt;comportamiento documentado&lt;/a&gt; en cada uno.</value>
+  </data>
+  <data name="VentajaTemas" xml:space="preserve">
+    <value>Dos temas, o el tuyo</value>
+  </data>
+  <data name="VentajaTemasTexto" xml:space="preserve">
+    <value>Ambos con modo claro y oscuro y RTL. También puedes &lt;a href="guia/crear-un-tema"&gt;crear un tema&lt;/a&gt;.</value>
+  </data>
+  <data name="VentajaSinJs" xml:space="preserve">
+    <value>Sin bootstrap.js</value>
+  </data>
+  <data name="VentajaSinJsTexto" xml:space="preserve">
+    <value>El comportamiento está escrito en C#, con pequeños módulos JavaScript que se cargan cuando hacen falta.</value>
+  </data>
+  <data name="VentajaCsp" xml:space="preserve">
+    <value>CSP estricta</value>
+  </data>
+  <data name="VentajaCspTexto" xml:space="preserve">
+    <value>Los scripts funcionan sin &lt;code&gt;'unsafe-inline'&lt;/code&gt; ni &lt;code&gt;'unsafe-eval'&lt;/code&gt;.</value>
+  </data>
+  <data name="VentajaAot" xml:space="preserve">
+    <value>Trimming y AOT</value>
+  </data>
+  <data name="VentajaAotTexto" xml:space="preserve">
+    <value>Los paquetes están marcados como recortables y compatibles con AOT.</value>
+  </data>
+  <data name="VentajaIdiomas" xml:space="preserve">
+    <value>Inglés y español</value>
+  </data>
+  <data name="VentajaIdiomasTexto" xml:space="preserve">
+    <value>Los textos internos vienen en ambos idiomas y se pueden &lt;a href="localizacion"&gt;sustituir&lt;/a&gt;.</value>
+  </data>
+  <data name="ExplorarTitulo" xml:space="preserve">
+    <value>Míralo en acción</value>
+  </data>
+  <data name="ExplorarDashboards" xml:space="preserve">
+    <value>Dashboards</value>
+  </data>
+  <data name="ExplorarDashboardsTexto" xml:space="preserve">
+    <value>Comercio, CRM y proyectos</value>
+  </data>
+  <data name="ExplorarTablas" xml:space="preserve">
+    <value>Tablas</value>
+  </data>
+  <data name="ExplorarTablasTexto" xml:space="preserve">
+    <value>Búsqueda, orden, filtros y paginación</value>
+  </data>
+  <data name="ExplorarFormularios" xml:space="preserve">
+    <value>Formularios</value>
+  </data>
+  <data name="ExplorarFormulariosTexto" xml:space="preserve">
+    <value>Controles, validación y asistentes</value>
+  </data>
+  <data name="ExplorarGraficos" xml:space="preserve">
+    <value>Gráficos</value>
+  </data>
+  <data name="ExplorarGraficosTexto" xml:space="preserve">
+    <value>Líneas, barras, mapas, grafos y más</value>
+  </data>
+  <data name="ExplorarKanban" xml:space="preserve">
+    <value>Tablero Kanban</value>
+  </data>
+  <data name="ExplorarKanbanTexto" xml:space="preserve">
+    <value>Tarjetas que se arrastran, también con el teclado</value>
+  </data>
+  <data name="ExplorarGantt" xml:space="preserve">
+    <value>Diagrama de Gantt</value>
+  </data>
+  <data name="ExplorarGanttTexto" xml:space="preserve">
+    <value>Tareas, hitos y dependencias</value>
+  </data>
+  <data name="CierreTitulo" xml:space="preserve">
+    <value>Crea con él tu próxima aplicación Blazor</value>
+  </data>
+  <data name="CierreTexto" xml:space="preserve">
+    <value>Licencia MIT. Es posible gracias a &lt;a href="guia/terceros"&gt;estos proyectos&lt;/a&gt;.</value>
+  </data>
+  <data name="PrimerosPasos" xml:space="preserve">
+    <value>Primeros pasos</value>
   </data>
 </root>

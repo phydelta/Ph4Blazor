@@ -171,7 +171,7 @@ pattern for boundaries are in [render-modes.md](render-modes.md).
   `ShouldHaveRole`). See [workflow](workflow.md#tests).
 - If the component degrades in Static SSR: tests with `UsarStaticSsr()` and with `UsarPrerender()` +
   `ps.SetAssignedRenderMode(RenderMode.InteractiveServer)` (the context renders as interactive by default).
-- Example page in the demo **without `@rendermode`** (the mode is chosen by the selector in the header); the tests in
+- Example page in the demo **without `@rendermode`** (the mode is chosen by the selector above the page); the tests in
   `tests/Phydelta.Ph4Blazor.Demo.Tests` walk through it on their own in all modes.
 - All the texts of that page in resources, in English (`Pagina.resx`) and Spanish (`Pagina.es.resx`), with
   `TextosLocales` (ADR-018, [localization](localization.md#application-specific-texts)): no visible literal in the

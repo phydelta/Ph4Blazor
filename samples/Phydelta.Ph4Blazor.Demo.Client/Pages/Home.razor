@@ -1,18 +1,260 @@
 @page "/"
+@using Phydelta.Ph4Blazor.Styling
+@inject DemoThemeSelection TemaDemo
 @inject IStringLocalizer<Home> Localizador
 
-<PageTitle>Ph4Blazor</PageTitle>
+@* Landing page: what the library is, a live panel made with its components, how to install it (three steps that can be
+   copied, for either theme) and where to go next. In Static SSR everything is readable; the buttons with OnClick are disabled. *@
 
-<h1>Ph4Blazor</h1>
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
 
-<p>@T.Html("Presentacion")</p>
+<section class="portada mb-5">
+  <div class="row align-items-center g-5">
+    <div class="col-12 col-xl-6">
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <Badge Variant="BadgeVariant.Subtle" Color="Color.Primary" Pill="true">v@(Version)</Badge>
+        <Badge Variant="BadgeVariant.Subtle" Color="Color.Success" Pill="true">MIT</Badge>
+        <Badge Variant="BadgeVariant.Subtle" Color="Color.Info" Pill="true">.NET 11</Badge>
+      </div>
+      <h1 class="portada-titulo mb-3">@T["Titulo"]</h1>
+      <p class="portada-entradilla text-body-secondary mb-4">@T["Entradilla"]</p>
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        <Button Color="Color.Primary" Size="Size.Large" Href="#instalar">
+          <IconEnd><Icon Source="FeatherIcons.ArrowRight" /></IconEnd>
+          <ChildContent>@T["Empezar"]</ChildContent>
+        </Button>
+        <Button Color="Color.Secondary" Variant="ButtonVariant.Outline" Size="Size.Large" Href="componentes">@T["VerComponentes"]</Button>
+      </div>
+      <BloqueDeCodigo Codigo="@CodigoInstalarNucleo" />
+    </div>
 
-<p>@T.Html("Guia")</p>
+    <div class="col-12 col-xl-6">
+      <Card Class="shadow" id="panel-en-vivo">
+        <CardBody>
+          <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
+            <div>
+              <h2 class="h4 mb-1">@T["PanelTitulo"]</h2>
+              <p class="text-body-secondary mb-0">@T["PanelSubtitulo"]</p>
+            </div>
+            <AvatarGroup Dense="true" Size="AvatarSize.Small">
+              @foreach (var (nombre, imagen) in Equipo)
+              {
+                <Avatar Src="@Assets[imagen]" Name="@nombre" />
+              }
+            </AvatarGroup>
+          </div>
 
-<p>@T.Html("Modos")</p>
+          <div class="row g-3 mb-4">
+            <div class="col-6">
+              <div class="panel-cifra" id="panel-pedidos">@T["Numero", _pedidos.Count + PedidosPrevios]</div>
+              <div class="text-body-secondary">@T["Pedidos"]</div>
+            </div>
+            <div class="col-6">
+              <div class="panel-cifra">@T["Importe", Total]</div>
+              <div class="text-body-secondary">@T["Ventas"]</div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between mb-2">
+            <span>@T["Objetivo"]</span>
+            <strong>@T["Porcentaje", Avance]</strong>
+          </div>
+          <Progress Class="mb-4">
+            <ProgressBar Value="Avance" Color="@(Avance >= 100 ? Color.Success : Color.Primary)" AriaLabel="@T["Objetivo"]" />
+          </Progress>
+
+          <ListGroup Flush="true" Class="mb-4">
+            @foreach (var pedido in _pedidos.TakeLast(3).Reverse())
+            {
+              <ListGroupItem @key="pedido" Class="d-flex justify-content-between align-items-center px-0 bg-transparent">
+                <span>@T["PedidoNumero", pedido.Numero]</span>
+                <span class="d-flex align-items-center gap-3">
+                  <Badge Variant="BadgeVariant.Subtle" Color="@(pedido.Pagado ? Color.Success : Color.Warning)">@T[pedido.Pagado ? "Pagado" : "Pendiente"]</Badge>
+                  <span>@T["Importe", pedido.Importe]</span>
+                </span>
+              </ListGroupItem>
+            }
+          </ListGroup>
+
+          <div class="d-flex flex-wrap gap-2">
+            <Button Id="panel-anadir" Color="Color.Primary" OnClick="AnadirPedido">
+              <IconStart><Icon Source="FeatherIcons.Plus" /></IconStart>
+              <ChildContent>@T["AnadirPedido"]</ChildContent>
+            </Button>
+            <Button Color="Color.Secondary" Variant="ButtonVariant.Subtle" Href="dashboards/comercio">@T["VerDashboard"]</Button>
+          </div>
+        </CardBody>
+      </Card>
+    </div>
+  </div>
+</section>
+
+<section class="mb-5 pt-3" id="instalar" aria-labelledby="instalar-titulo">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+    <div>
+      <h2 class="mb-1" id="instalar-titulo">@T["InstalarTitulo"]</h2>
+      <p class="text-body-secondary mb-0">@T["InstalarDescripcion"]</p>
+    </div>
+    <div class="btn-group" role="group" aria-label="@T["ElegirTema"]">
+      @foreach (var tema in Enum.GetValues<DemoTheme>())
+      {
+        <Button Variant="@(tema == Tema ? ButtonVariant.Solid : ButtonVariant.Outline)" Color="Color.Primary" Size="Size.Small"
+                OnClick="() => _tema = tema" aria-pressed="@(tema == Tema ? "true" : "false")">@tema</Button>
+      }
+    </div>
+  </div>
+  <div class="row g-4">
+    <div class="col-12 col-xl-6">
+      <h3 class="h5">@T["Paso1"]</h3>
+      <BloqueDeCodigo Codigo="@CodigoDelTema.Paquetes" />
+    </div>
+    <div class="col-12 col-xl-6">
+      <h3 class="h5">@T["Paso2"]</h3>
+      <BloqueDeCodigo Codigo="@CodigoDelTema.Servicios" />
+    </div>
+    <div class="col-12 col-xl-6">
+      <h3 class="h5">@T["Paso3"]</h3>
+      <BloqueDeCodigo Codigo="@CodigoDelTema.Tema" />
+    </div>
+    <div class="col-12 col-xl-6">
+      <h3 class="h5">@T["Paso4"]</h3>
+      <BloqueDeCodigo Codigo="@CodigoPrimerComponente" />
+    </div>
+  </div>
+  <p class="mt-4 mb-0">@T.Html("InstalarMas")</p>
+</section>
+
+<section class="mb-5" aria-labelledby="ventajas-titulo">
+  <h2 class="mb-4" id="ventajas-titulo">@T["VentajasTitulo"]</h2>
+  <div class="row g-4">
+    @foreach (var (clave, icono) in Ventajas)
+    {
+      <div class="col-12 col-md-6 col-xxl-4">
+        <div class="d-flex gap-3">
+          <span class="ventaja-icono"><Icon Source="icono" /></span>
+          <div>
+            <h3 class="h5 mb-1">@T[$"Ventaja{clave}"]</h3>
+            <p class="text-body-secondary mb-0">@T.Html($"Ventaja{clave}Texto")</p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="mb-5" aria-labelledby="explorar-titulo">
+  <h2 class="mb-4" id="explorar-titulo">@T["ExplorarTitulo"]</h2>
+  <div class="row g-3">
+    @foreach (var (clave, ruta, icono) in Explorar)
+    {
+      <div class="col-12 col-md-6 col-xxl-4">
+        <a class="explorar" href="@ruta">
+          <span class="ventaja-icono"><Icon Source="icono" /></span>
+          <span>
+            <strong class="d-block text-body-emphasis">@T[$"Explorar{clave}"]</strong>
+            <span class="text-body-secondary">@T[$"Explorar{clave}Texto"]</span>
+          </span>
+        </a>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="portada text-center" aria-labelledby="cierre-titulo">
+  <h2 id="cierre-titulo">@T["CierreTitulo"]</h2>
+  <p class="text-body-secondary mb-4">@T.Html("CierreTexto")</p>
+  <div class="d-flex flex-wrap justify-content-center gap-2">
+    <Button Color="Color.Primary" Href="guia/primeros-pasos">@T["PrimerosPasos"]</Button>
+    <Button Color="Color.Secondary" Variant="ButtonVariant.Outline" Href="https://github.com/phydelta/Ph4Blazor">
+      <IconStart><Icon Source="FeatherIcons.Github" /></IconStart>
+      <ChildContent>GitHub</ChildContent>
+    </Button>
+    <Button Color="Color.Secondary" Variant="ButtonVariant.Outline" Href="https://www.nuget.org/packages/Phydelta.Ph4Blazor">
+      <IconStart><Icon Source="FeatherIcons.Package" /></IconStart>
+      <ChildContent>NuGet</ChildContent>
+    </Button>
+  </div>
+</section>
 
 @code {
+    private const int PedidosPrevios = 40;
+    private const int VentasPrevias = 5_600;
+    private const int ObjetivoDeVentas = 8_000;
+
+    private static readonly string Version = typeof(Ph4Layout).Assembly.GetName().Version?.ToString(3) ?? "";
+
+    private static readonly (string Nombre, string Imagen)[] Equipo =
+    [
+        ("Ana", DemoImagenes.Avatar1), ("Leo", DemoImagenes.Avatar2), ("Eva", DemoImagenes.Avatar3),
+    ];
+
+    // Key of the texts (Ventaja{Clave}, Ventaja{Clave}Texto) and icon.
+    private static readonly (string Clave, IconSource Icono)[] Ventajas =
+    [
+        ("Modos", FeatherIcons.Zap),
+        ("Temas", FeatherIcons.Droplet),
+        ("SinJs", FeatherIcons.Code),
+        ("Csp", FeatherIcons.Shield),
+        ("Aot", FeatherIcons.Scissors),
+        ("Idiomas", FeatherIcons.Globe),
+    ];
+
+    private static readonly (string Clave, string Ruta, IconSource Icono)[] Explorar =
+    [
+        ("Dashboards", "dashboards/comercio", FeatherIcons.Monitor),
+        ("Tablas", "tablas/avanzadas", FeatherIcons.Table),
+        ("Formularios", "formularios", FeatherIcons.CheckSquare),
+        ("Graficos", "graficos", FeatherIcons.PieChart),
+        ("Kanban", "apps/kanban", FeatherIcons.Trello),
+        ("Gantt", "apps/gantt", FeatherIcons.BarChart2),
+    ];
+
+    private readonly List<Pedido> _pedidos = [new(1041, 120, true), new(1042, 85, false), new(1043, 240, true)];
+
+    private DemoTheme? _tema;
+
     [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
 
     private TextosLocales T => new(Localizador, CulturaLocal);
+
+    // The snippets start with the theme the demo is being seen with.
+    private DemoTheme Tema => _tema ?? TemaDemo.Current;
+
+    private (string Paquetes, string Servicios, string Tema) CodigoDelTema => Tema == DemoTheme.Bootstrap
+        ? (CodigoPaquetesBootstrap, CodigoServiciosBootstrap, CodigoTemaBootstrap)
+        : (CodigoPaquetesPhoenix, CodigoServiciosPhoenix, CodigoTemaPhoenix); // Themes.Phoenix
+
+    private int Total => VentasPrevias + _pedidos.Sum(p => p.Importe);
+
+    private int Avance => Math.Min(100, Total * 100 / ObjetivoDeVentas);
+
+    private void AnadirPedido()
+    {
+        var numero = _pedidos[^1].Numero + 1;
+        _pedidos.Add(new Pedido(numero, 90 + (numero * 37 % 200), numero % 3 != 0));
+    }
+
+    private sealed record Pedido(int Numero, int Importe, bool Pagado);
+
+    private const string CodigoInstalarNucleo = "dotnet add package Phydelta.Ph4Blazor";
+
+    // The code of the first three steps, per theme (constants: the tests check them).
+    private const string CodigoPaquetesBootstrap = "dotnet add package Phydelta.Ph4Blazor\ndotnet add package Phydelta.Ph4Blazor.Themes.Bootstrap";
+    private const string CodigoServiciosBootstrap = "// Program.cs\nbuilder.Services.AddPh4Blazor().AddBootstrapTheme();";
+    private const string CodigoTemaBootstrap = "@* _Imports.razor *@\n@using Phydelta.Ph4Blazor\n@using Phydelta.Ph4Blazor.Themes.Bootstrap\n\n@* App.razor, in the <head> *@\n<ThemeHead />";
+
+    private const string CodigoPaquetesPhoenix = "dotnet add package Phydelta.Ph4Blazor\ndotnet add package Phydelta.Ph4Blazor.Themes.Phoenix";
+    private const string CodigoServiciosPhoenix = "// Program.cs\nbuilder.Services.AddPh4Blazor().AddPhoenixTheme();";
+    private const string CodigoTemaPhoenix = "@* _Imports.razor *@\n@using Phydelta.Ph4Blazor\n@using Phydelta.Ph4Blazor.Themes.Phoenix\n\n@* App.razor, in the <head> *@\n<ThemeHead />";
+
+    private const string CodigoPrimerComponente = """
+        @rendermode InteractiveServer
+
+        <Button OnClick="() => clicks++">Click me</Button>
+        <Badge Color="Color.Success">@clicks</Badge>
+
+        @code {
+            private int clicks;
+        }
+        """;
 }

@@ -40,7 +40,7 @@
 
 <h2 class="h4 mt-5">@T["TemaPhoenix"]</h2>
 <p>@T.Html("TemaPhoenixDescripcion")</p>
-<BloqueDeCodigo Codigo="@CodigoNuGetConfig" />
+<BloqueDeCodigo Codigo="@CodigoTemaPhoenix" />
 
 <h2 class="h4 mt-5">@T["Siguiente"]</h2>
 <p>@T.Html("SiguienteDescripcion")</p>
@@ -63,6 +63,7 @@
         ("Phydelta.Ph4Blazor.Integrations.Diagrams", "PaqueteDiagramas"),
         ("Phydelta.Ph4Blazor.Integrations.Calendar", "PaqueteCalendario"),
         ("Phydelta.Ph4Blazor.Integrations.Editor", "PaqueteEditor"),
+        ("Phydelta.Ph4Blazor.Integrations.Gantt", "PaqueteGantt"),
         ("Phydelta.Ph4Blazor.Integrations.Maps", "PaqueteMapas"),
     ];
 
@@ -71,21 +72,5 @@
         dotnet add package Phydelta.Ph4Blazor.Themes.Bootstrap
         """;
 
-    private const string CodigoNuGetConfig = """
-        <?xml version="1.0" encoding="utf-8"?>
-        <configuration>
-          <packageSources>
-            <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
-            <add key="phydelta" value="https://<private-registry>/api/packages/phydelta/nuget/index.json" />
-          </packageSources>
-          <packageSourceMapping>
-            <packageSource key="phydelta">
-              <package pattern="Phydelta.Ph4Blazor.Themes.Phoenix" />
-            </packageSource>
-            <packageSource key="nuget.org">
-              <package pattern="*" />
-            </packageSource>
-          </packageSourceMapping>
-        </configuration>
-        """;
+    private const string CodigoTemaPhoenix = "dotnet add package Phydelta.Ph4Blazor.Themes.Phoenix";
 }

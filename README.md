@@ -110,8 +110,8 @@ Install only the ones you use. They all share the same version.
 
 ## Demo
 
-The demo shows the components with their code, and lets you switch theme, language and render mode. It is not hosted
-online; run it with the .NET 11 SDK and Node.js, or with Docker:
+The demo shows the components with their code, and lets you switch theme, language and render mode. Try it at
+[ph4blazor.phydelta.net](https://ph4blazor.phydelta.net), or run it with the .NET 11 SDK and Node.js, or with Docker:
 
 ```sh
 dotnet run --project samples/Phydelta.Ph4Blazor.Demo   # http://localhost:5041

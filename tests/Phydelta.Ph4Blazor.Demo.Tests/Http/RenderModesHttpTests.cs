@@ -82,6 +82,23 @@ public sealed partial class RenderModesHttpTests(DemoFactory factory) : IClassFi
         Assert.Equal(modo.EsInteractivo ? NombreDelModoAsignado(modo.Modo) : "ninguno", Atributo(estado.Value, "data-asignado"));
     }
 
+    [Theory]
+    [InlineData("", false)]
+    [InlineData("guia/instalacion", false)]
+    [InlineData("guia/modos-de-render", false)]
+    [InlineData("guia/terceros", false)]
+    [InlineData("localizacion", false)]
+    [InlineData("componentes", true)]
+    [InlineData("componentes/botones", true)]
+    [InlineData("dashboards/comercio", true)]
+    public async Task Get_Page_ShowsModeSelectorExceptInHomeAndGuide(string ruta, bool visible)
+    {
+        var html = await _client.GetStringAsync($"/{ruta}?modo=ssr", TestContext.Current.CancellationToken);
+
+        Assert.Equal(visible, html.Contains("data-p4b-demo-modo=", StringComparison.Ordinal));
+        Assert.Equal(!visible, EstadoDeRender().Match(html).Value.Contains(" hidden", StringComparison.Ordinal));
+    }
+
     [Fact]
     public async Task Get_WithoutMode_UsesDefaultAutoWithPrerender()
     {
