@@ -176,7 +176,7 @@ public partial class TinyMceEditor : IAsyncDisposable
             .ToDictionary(a => a.Key, a => a.Value, StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Sets the focus on the editor (or on the <c>&lt;textarea&gt;</c> if TinyMCE has not been created).</summary>
-    [SuppressMessage("Usage", "BL0016", Justification = "Como ElementReference.FocusAsync: las excepciones de interop llegan a quien llama.")]
+    [SuppressMessage("Usage", "BL0016", Justification = "Like ElementReference.FocusAsync: the interop exceptions reach the caller.")]
     public async ValueTask FocusAsync()
     {
         if (_handle is not null)
@@ -278,7 +278,7 @@ public partial class TinyMceEditor : IAsyncDisposable
         }
     }
 
-    [SuppressMessage("Usage", "BL0016", Justification = "Quien llama captura las excepciones de interop.")]
+    [SuppressMessage("Usage", "BL0016", Justification = "The caller catches the interop exceptions.")]
     private async Task CreateAsync(Dictionary<string, object?> config, string signature)
     {
         _createdSignature = signature;

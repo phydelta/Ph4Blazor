@@ -56,7 +56,7 @@ try {
     `leaflet.markercluster@${versiones.markercluster}`,
     `leaflet.tilelayer.colorfilter@${versiones.colorfilter}`,
   ];
-  console.log(`Descargando ${paquetes.join(', ')}…`);
+  console.log(`Downloading ${paquetes.join(', ')}…`);
   const npm = ['install', '--no-save', '--no-package-lock', '--ignore-scripts', '--no-audit', '--no-fund', '--prefix', temporal, ...paquetes];
   // On Windows npm is a .cmd, which execFile does not launch directly: it is run through cmd.exe.
   if (process.platform === 'win32') {
@@ -81,7 +81,7 @@ try {
   const leaflet = carpeta('leaflet');
   const leafletJs = leer('leaflet', 'dist', 'leaflet.js');
   if (!/window\.L\s*=/.test(leafletJs)) {
-    throw new Error('leaflet.js ya no define window.L: revisa el script y LeafletMap.razor.js.');
+    throw new Error('leaflet.js no longer defines window.L: check the script and LeafletMap.razor.js.');
   }
   writeFileSync(join(leaflet, 'leaflet.js'), leafletJs);
   writeFileSync(join(leaflet, 'leaflet.css'), leer('leaflet', 'dist', 'leaflet.css'));
@@ -106,13 +106,13 @@ try {
   const filtro = carpeta('leaflet.tilelayer.colorfilter');
   const global = join('leaflet.tilelayer.colorfilter', 'dist', 'leaflet-tilelayer-colorfilter-global.min.js');
   if (!existsSync(join(modulos, global))) {
-    throw new Error('leaflet.tilelayer.colorfilter ya no trae la build global: revisa el script.');
+    throw new Error('leaflet.tilelayer.colorfilter no longer includes the global build: check the script.');
   }
   writeFileSync(join(filtro, 'leaflet-tilelayer-colorfilter.js'),
     `/*! Leaflet.TileLayer.ColorFilter ${vFiltro} | MIT License */\n` + leer(global));
   copyFileSync(join(modulos, 'leaflet.tilelayer.colorfilter', 'LICENSE'), join(filtro, 'LICENSE.txt'));
 
-  console.log(`Leaflet ${vLeaflet}, Leaflet.markercluster ${vCluster} y Leaflet.TileLayer.ColorFilter ${vFiltro} copiados en ${vendor}.`);
+  console.log(`Leaflet ${vLeaflet}, Leaflet.markercluster ${vCluster} and Leaflet.TileLayer.ColorFilter ${vFiltro} copied to ${vendor}.`);
 } finally {
   rmSync(temporal, { recursive: true, force: true });
 }

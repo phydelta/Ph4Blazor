@@ -38,7 +38,7 @@ const version = versionDeNpm(i >= 0 && argumentos[i + 1] ? argumentos[i + 1] : V
 
 const temporal = mkdtempSync(join(tmpdir(), 'p4b-floating-ui-'));
 try {
-  console.log(`Descargando @floating-ui/dom@${version}…`);
+  console.log(`Downloading @floating-ui/dom@${version}…`);
   const npm = [
     'install', '--no-save', '--no-package-lock', '--ignore-scripts', '--no-audit', '--no-fund', '--prefix', temporal,
     `@floating-ui/dom@${version}`,
@@ -60,17 +60,17 @@ try {
 
   const core = leer('core', 'floating-ui.core.browser.min.mjs');
   if (/\bfrom\s*["']/.test(core)) {
-    throw new Error('floating-ui.core.browser.min.mjs importa otros módulos: revisa el script.');
+    throw new Error('floating-ui.core.browser.min.mjs imports other modules: check the script.');
   }
 
   const dom = leer('dom', 'floating-ui.dom.browser.min.mjs');
   const especificador = /from\s*"@floating-ui\/core"/g;
   if (!especificador.test(dom)) {
-    throw new Error('floating-ui.dom.browser.min.mjs ya no importa "@floating-ui/core": revisa el script.');
+    throw new Error('floating-ui.dom.browser.min.mjs no longer imports "@floating-ui/core": check the script.');
   }
   const domRelativo = dom.replace(especificador, 'from"./floating-ui.core.js"');
   if (/\bfrom\s*"(?!\.\/)/.test(domRelativo)) {
-    throw new Error('floating-ui.dom.browser.min.mjs importa otros paquetes: revisa el script.');
+    throw new Error('floating-ui.dom.browser.min.mjs imports other packages: check the script.');
   }
 
   const cabecera = (paquete, v) =>
@@ -83,7 +83,7 @@ try {
   writeFileSync(join(destino, 'floating-ui.dom.js'), cabecera('dom', versionDom) + domRelativo.trimEnd() + '\n');
   copyFileSync(join(modulos, 'dom', 'LICENSE'), join(destino, 'LICENSE.txt'));
 
-  console.log(`@floating-ui/dom ${versionDom} y @floating-ui/core ${versionCore} copiados en ${destino}.`);
+  console.log(`@floating-ui/dom ${versionDom} and @floating-ui/core ${versionCore} copied to ${destino}.`);
 } finally {
   rmSync(temporal, { recursive: true, force: true });
 }

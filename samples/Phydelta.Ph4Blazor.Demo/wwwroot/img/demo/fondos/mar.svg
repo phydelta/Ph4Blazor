@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="2000" viewBox="0 0 1920 2000">
-<!-- Mar de noche con luna (fondo oscuro). Dibujo propio de la demo de Ph4Blazor (#120), licencia MIT. -->
+<!-- Sea at night with a moon (dark background). Original drawing of the Ph4Blazor demo (#120), MIT license. -->
 <defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2338"/><stop offset=".55" stop-color="#4a5a7a"/><stop offset="1" stop-color="#8d9bb5"/></linearGradient><linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6d8c"/><stop offset="1" stop-color="#0e1422"/></linearGradient><radialGradient id="luna" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f6f1e1"/><stop offset=".35" stop-color="#f6f1e1" stop-opacity=".35"/><stop offset="1" stop-color="#f6f1e1" stop-opacity="0"/></radialGradient></defs>
 <rect width="1920" height="2000" fill="url(#cielo)"/>
 <circle cx="1360" cy="520" r="260" fill="url(#luna)"/><circle cx="1360" cy="520" r="62" fill="#f6f1e1"/>

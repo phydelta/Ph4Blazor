@@ -2,7 +2,7 @@
   "name": "ph4blazor-themes-phoenix",
   "version": "0.0.0",
   "private": true,
-  "description": "Pipeline SCSS del tema Phoenix (Phydelta.Ph4Blazor.Themes.Phoenix). Lo ejecuta la build de MSBuild; ver docs/styles.md.",
+  "description": "SCSS pipeline of the Phoenix theme (Phydelta.Ph4Blazor.Themes.Phoenix). Run by the MSBuild build; see docs/styles.md.",
   "license": "MIT",
   "type": "module",
   "scripts": {

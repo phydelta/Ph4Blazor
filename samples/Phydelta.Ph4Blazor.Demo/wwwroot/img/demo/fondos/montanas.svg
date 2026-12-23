@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-<!-- Cordillera entre la niebla (fondo claro). Dibujo propio de la demo de Ph4Blazor (#120), licencia MIT. -->
+<!-- Mountain range in the mist (light background). Original drawing of the Ph4Blazor demo (#120), MIT license. -->
 <defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfe"/><stop offset="1" stop-color="#eef2f8"/></linearGradient><linearGradient id="niebla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfe" stop-opacity="0"/><stop offset="1" stop-color="#fbfcfe" stop-opacity=".85"/></linearGradient></defs>
 <rect width="1920" height="1080" fill="url(#cielo)"/>
 <path d="M-192 529 C-168 519 -96 468 -48 468 C0 467 48 510 96 526 C144 542 192 562 240 564 C288 565 336 543 384 536 C432 529 480 524 528 522 C576 520 624 529 672 526 C720 523 768 504 816 503 C864 502 912 527 960 521 C1008 516 1056 469 1104 470 C1152 471 1200 518 1248 529 C1296 539 1344 536 1392 533 C1440 530 1488 514 1536 510 C1584 505 1632 501 1680 504 C1728 508 1776 530 1824 531 C1872 533 1920 511 1968 513 C2016 515 2088 537 2112 542 L2112 1080 L-192 1080 Z" fill="#edf0f5"/>

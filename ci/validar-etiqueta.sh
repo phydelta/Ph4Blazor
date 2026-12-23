@@ -5,7 +5,7 @@
 #  - the commit is on origin/main (or on a release/* branch).
 set -eu
 
-ETIQUETA="${GITHUB_REF_NAME:?Falta GITHUB_REF_NAME}"
+ETIQUETA="${GITHUB_REF_NAME:?GITHUB_REF_NAME is missing}"
 VERSION="${ETIQUETA#v}"
 
 echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$' \
@@ -14,7 +14,7 @@ echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$' \
 [ "$(git cat-file -t "refs/tags/$ETIQUETA")" = "tag" ] \
   || { echo "'$ETIQUETA' is not an annotated tag (git tag -a)."; exit 1; }
 
-[ -f Directory.Build.props ] || { echo "No existe Directory.Build.props."; exit 1; }
+[ -f Directory.Build.props ] || { echo "Directory.Build.props does not exist."; exit 1; }
 VERSION_PROPS="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props | head -n 1)"
 [ "$VERSION_PROPS" = "$VERSION" ] \
   || { echo "The tag ($VERSION) does not match <Version> in Directory.Build.props ($VERSION_PROPS)."; exit 1; }

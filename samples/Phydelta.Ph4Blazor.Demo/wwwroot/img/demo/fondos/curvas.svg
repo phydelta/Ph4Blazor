@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="395" height="470" viewBox="0 0 395 470">
-<!-- Curvas suaves para el panel lateral del inicio de sesión. Dibujo propio de la demo de Ph4Blazor (#120), licencia MIT. -->
+<!-- Smooth curves for the side panel of the sign-in page. Original drawing of the Ph4Blazor demo (#120), MIT license. -->
 <path d="M0 0 C60 200 180 380 395 470 L0 470 Z" fill="#3874ff" opacity=".07"/>
 <path d="M0 250 C140 330 260 370 395 385 L395 470 L0 470 Z" fill="#3874ff" opacity=".08"/>
 <path d="M0 360 C90 400 160 440 220 470 L0 470 Z" fill="#3874ff" opacity=".08"/>

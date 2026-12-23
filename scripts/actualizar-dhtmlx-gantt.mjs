@@ -44,12 +44,12 @@ const i = argumentos.indexOf('--version');
 const version = i >= 0 && argumentos[i + 1] ? argumentos[i + 1] : VERSION_POR_DEFECTO;
 // Exact version (it also prevents anything other than a version from reaching cmd.exe).
 if (!/^10\.\d+\.\d+(-[0-9A-Za-z.]+)?$/.test(version)) {
-  throw new Error(`Solo se admite DHTMLX Gantt 10.x (pedida: ${version}).`);
+  throw new Error(`Only DHTMLX Gantt 10.x is supported (requested: ${version}).`);
 }
 
 const temporal = mkdtempSync(join(tmpdir(), 'p4b-dhtmlx-gantt-'));
 try {
-  console.log(`Descargando dhtmlx-gantt@${version}…`);
+  console.log(`Downloading dhtmlx-gantt@${version}…`);
   const npm = ['pack', `dhtmlx-gantt@${version}`, '--pack-destination', temporal, '--silent'];
   // On Windows npm is a .cmd, which execFile does not launch directly: it is run through cmd.exe (the version is already validated).
   if (process.platform === 'win32') {
@@ -60,26 +60,26 @@ try {
 
   const tgz = readdirSync(temporal).find(n => n.endsWith('.tgz'));
   if (!tgz) {
-    throw new Error('npm pack no ha dejado ningún .tgz.');
+    throw new Error('npm pack did not produce a .tgz.');
   }
   const huella = 'sha512-' + createHash('sha512').update(readFileSync(join(temporal, tgz))).digest('base64');
   if (!INTEGRIDADES[version]) {
-    throw new Error(`dhtmlx-gantt ${version} no está en INTEGRIDADES. Su huella es ${huella}: compárala con ` +
-      `\`npm view dhtmlx-gantt@${version} dist.integrity\`, revisa la versión y añádela al script.`);
+    throw new Error(`dhtmlx-gantt ${version} is not in INTEGRIDADES. Its hash is ${huella}: compare it with ` +
+      `\`npm view dhtmlx-gantt@${version} dist.integrity\`, review the version and add it to the script.`);
   }
   if (huella !== INTEGRIDADES[version]) {
-    throw new Error(`La huella de dhtmlx-gantt ${version} (${huella}) no coincide con la anotada: no se copia.`);
+    throw new Error(`The hash of dhtmlx-gantt ${version} (${huella}) does not match the recorded one: not copied.`);
   }
   execFileSync('tar', ['-xzf', tgz, '-C', temporal], { cwd: temporal, stdio: 'inherit' });
 
   const paquete = join(temporal, 'package');
   const manifiesto = JSON.parse(readFileSync(join(paquete, 'package.json'), 'utf8'));
   if (manifiesto.license !== 'MIT') {
-    throw new Error(`dhtmlx-gantt ${manifiesto.version} declara la licencia «${manifiesto.license}», no MIT: no se copia.`);
+    throw new Error(`dhtmlx-gantt ${manifiesto.version} declares the license "${manifiesto.license}", not MIT: not copied.`);
   }
   const licencia = readFileSync(join(paquete, 'LICENSE.md'), 'utf8');
   if (!/^The MIT License/m.test(licencia)) {
-    throw new Error('LICENSE.md de dhtmlx-gantt no es la licencia MIT: no se copia.');
+    throw new Error('LICENSE.md of dhtmlx-gantt is not the MIT license: not copied.');
   }
 
   mkdirSync(destino, { recursive: true });
@@ -88,10 +88,10 @@ try {
   const js = readFileSync(join(paquete, 'codebase', 'dhtmlxgantt.es.js'), 'utf8')
     .replace(/\n?\/\/# sourceMappingURL=\S*\s*$/, '\n');
   if (/\beval\(|new Function\(/.test(js)) {
-    throw new Error('dhtmlxgantt.es.js usa eval o new Function: revisa la CSP antes de actualizar.');
+    throw new Error('dhtmlxgantt.es.js uses eval or new Function: review the CSP before updating.');
   }
   if (!/export\s*\{[\s\S]*\bas Gantt\b[\s\S]*\bescapeHTML\b[\s\S]*\}\s*;?\s*$/.test(js)) {
-    throw new Error('dhtmlxgantt.es.js ya no exporta Gantt y escapeHTML: revisa el script y el módulo del componente.');
+    throw new Error('dhtmlxgantt.es.js no longer exports Gantt and escapeHTML: check the script and the component module.');
   }
   writeFileSync(join(destino, 'dhtmlxgantt.js'), js);
 
@@ -100,16 +100,16 @@ try {
     .replace(/\n?\/\*# sourceMappingURL=\S*\s*\*\/\s*$/, '\n');
   const inter = css.match(/@font-face\{font-family:Inter;[^}]*\}/g) ?? [];
   if (inter.length === 0) {
-    throw new Error('dhtmlxgantt.css ya no declara las @font-face de Inter: revisa el script.');
+    throw new Error('dhtmlxgantt.css no longer declares the @font-face rules of Inter: check the script.');
   }
   css = css.replace(/@font-face\{font-family:Inter;[^}]*\}/g, '');
   const iconos = css.match(/@font-face\{font-family:dhx-gantt-icons;[^}]*\}/g) ?? [];
   if (iconos.length !== 1) {
-    throw new Error(`Se esperaba una @font-face de dhx-gantt-icons y hay ${iconos.length}: revisa el script.`);
+    throw new Error(`Expected one @font-face of dhx-gantt-icons and found ${iconos.length}: check the script.`);
   }
   const woff2 = iconos[0].match(/url\(data:font\/woff2;base64,([A-Za-z0-9+/=]+)\)/);
   if (!woff2) {
-    throw new Error('La fuente de iconos ya no va como woff2 en base64: revisa el script.');
+    throw new Error('The icon font is no longer embedded as base64 woff2: check the script.');
   }
   writeFileSync(join(destino, 'dhx-gantt-icons.woff2'), Buffer.from(woff2[1], 'base64'));
   // src carries "url(data:font/woff;base64,…) format("woff"),url(data:font/woff2;base64,…) format("woff2")": the ";" in
@@ -117,18 +117,18 @@ try {
   const nuevaFuente = iconos[0].replace(/src:url\(data:[\s\S]*format\("woff2?"\)/, 'src:url(dhx-gantt-icons.woff2) format("woff2")');
   css = css.replace(iconos[0], nuevaFuente);
   if (/url\(\s*["']?https?:/i.test(css) || /@import/i.test(css)) {
-    throw new Error('dhtmlxgantt.css todavía carga algo de otro origen: revisa el script.');
+    throw new Error('dhtmlxgantt.css still loads something from another origin: check the script.');
   }
   if (/url\(\s*["']?data:font/i.test(css)) {
-    throw new Error('dhtmlxgantt.css todavía incrusta fuentes data: (font-src lo bloquea): revisa el script.');
+    throw new Error('dhtmlxgantt.css still embeds data: fonts (blocked by font-src): check the script.');
   }
   writeFileSync(join(destino, 'dhtmlxgantt.css'), css);
 
   // 4. License.
   copyFileSync(join(paquete, 'LICENSE.md'), join(destino, 'LICENSE.md'));
 
-  console.log(`dhtmlx-gantt ${manifiesto.version} copiado en ${destino}`);
-  console.log(`  quitadas ${inter.length} @font-face de Inter; fuente de iconos en dhx-gantt-icons.woff2.`);
+  console.log(`dhtmlx-gantt ${manifiesto.version} copied to ${destino}`);
+  console.log(`  removed ${inter.length} @font-face rules of Inter; icon font in dhx-gantt-icons.woff2.`);
 } finally {
   rmSync(temporal, { recursive: true, force: true });
 }

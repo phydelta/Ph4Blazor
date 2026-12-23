@@ -1,4 +1,4 @@
-/*! Apache ECharts 6.1.0 | Apache License 2.0 | https://echarts.apache.org | Ver LICENSE.txt y NOTICE.txt */
+/*! Apache ECharts 6.1.0 | Apache License 2.0 | https://echarts.apache.org | See LICENSE.txt and NOTICE.txt */
 
 /*
 * Licensed to the Apache Software Foundation (ASF) under one

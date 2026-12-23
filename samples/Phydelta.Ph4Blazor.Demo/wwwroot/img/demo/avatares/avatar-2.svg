@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
-<!-- Avatar de ejemplo 2. Dibujo propio de la demo de Ph4Blazor (#120), licencia MIT. -->
+<!-- Sample avatar 2. Original drawing of the Ph4Blazor demo (#120), MIT license. -->
 <rect width="200" height="200" fill="#ffd59a"/>
 <path d="M30 200 C30 150 65 128 100 128 C135 128 170 150 170 200 Z" fill="#e5780b"/>
 <rect x="88" y="105" width="24" height="30" rx="10" fill="#c98e68"/>

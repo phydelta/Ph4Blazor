@@ -36,7 +36,7 @@ const versionFontAwesome = versionDeNpm(opcion('fontawesome', 'latest'));
 // ---------- 1. Download ----------
 const temporal = mkdtempSync(join(tmpdir(), 'p4b-iconos-'));
 try {
-  console.log(`Descargando feather-icons@${versionFeather} y @fortawesome/fontawesome-free@${versionFontAwesome}…`);
+  console.log(`Downloading feather-icons@${versionFeather} and @fortawesome/fontawesome-free@${versionFontAwesome}…`);
   const npm = [
     'install', '--no-save', '--no-package-lock', '--ignore-scripts', '--no-audit', '--no-fund', '--prefix', temporal,
     `feather-icons@${versionFeather}`, `@fortawesome/fontawesome-free@${versionFontAwesome}`,
@@ -70,7 +70,7 @@ try {
   cpSync(join(fontAwesome, 'webfonts'), join(destino, 'webfonts'), { recursive: true });
   cpSync(join(fontAwesome, 'LICENSE.txt'), join(destino, 'LICENSE.txt'));
 
-  console.log(`Feather ${featherVersion}: ${Object.keys(iconos).length} iconos.`);
+  console.log(`Feather ${featherVersion}: ${Object.keys(iconos).length} icons.`);
   console.log(`FontAwesome Free ${fontAwesomeVersion}: ${readdirSync(join(destino, 'webfonts')).join(', ')}.`);
 } finally {
   rmSync(temporal, { recursive: true, force: true });
@@ -84,7 +84,7 @@ function leerEtiquetas(rutaScript) {
   const codigo = readFileSync(rutaScript, 'utf8');
   const inicio = codigo.indexOf('"./src/tags.json":');
   if (inicio < 0) {
-    console.warn('Aviso: no se encontraron las etiquetas de Feather; el catálogo irá sin ellas.');
+    console.warn('Warning: the Feather tags were not found; the catalog will not include them.');
     return {};
   }
   const coincidencia = /module\.exports = (\{.*?\});?\s*$/m.exec(codigo.slice(inicio));
@@ -98,7 +98,7 @@ function aPascal(nombre) {
 
 function literal(texto) {
   if (texto.includes('"""') || /[\r\n]/.test(texto)) {
-    throw new Error(`Contenido no representable como literal raw de una línea: ${texto}`);
+    throw new Error(`Content that cannot be written as a single-line raw literal: ${texto}`);
   }
   return `"""${texto}"""`;
 }
@@ -109,7 +109,7 @@ function generarFeather(iconos, etiquetas, version) {
   for (const nombre of nombres) {
     const miembro = aPascal(nombre);
     if (!/^[A-Z][A-Za-z0-9]*$/.test(miembro) || vistos.has(miembro)) {
-      throw new Error(`Nombre de miembro no válido o repetido: ${nombre} → ${miembro}`);
+      throw new Error(`Invalid or duplicate member name: ${nombre} → ${miembro}`);
     }
     vistos.add(miembro);
   }

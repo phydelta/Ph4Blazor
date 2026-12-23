@@ -218,7 +218,7 @@ class Dismisser {
         }
         const path = e.composedPath();
         if (reference && path.includes(reference)) {
-          return; // La referencia (el toggle) gestiona sus propios clics.
+          return; // The reference (the toggle) handles its own clicks.
         }
         if (path.includes(floating)) {
           if (!FORM_CONTROL.test(e.target.tagName)) {

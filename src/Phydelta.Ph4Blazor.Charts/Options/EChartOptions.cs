@@ -91,8 +91,8 @@ public sealed class EChartOptions
     /// </summary>
     /// <remarks>Uses reflection: with trimming/AOT the properties may disappear. In that case use the typed model,
     /// <see cref="FromJson(JsonObject)"/>, or <see cref="FromObject{T}(T, System.Text.Json.Serialization.Metadata.JsonTypeInfo{T})"/>.</remarks>
-    [RequiresUnreferencedCode("Serializa con reflexión. Usa el modelo tipado, FromJson o FromObject<T>(valor, JsonTypeInfo<T>).")]
-    [RequiresDynamicCode("Serializa con reflexión. Usa el modelo tipado, FromJson o FromObject<T>(valor, JsonTypeInfo<T>).")]
+    [RequiresUnreferencedCode("Serializes with reflection. Use the typed model, FromJson or FromObject<T>(value, JsonTypeInfo<T>).")]
+    [RequiresDynamicCode("Serializes with reflection. Use the typed model, FromJson or FromObject<T>(value, JsonTypeInfo<T>).")]
     public static EChartOptions FromObject(object value)
     {
         ArgumentNullException.ThrowIfNull(value);

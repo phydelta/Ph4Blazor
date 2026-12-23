@@ -31,13 +31,13 @@ function loadTinyMce(src) {
           resolve(window.tinymce);
         } else {
           loading = null;
-          reject(new Error(`${src} no ha definido window.tinymce.`));
+          reject(new Error(`${src} did not define window.tinymce.`));
         }
       });
       script.addEventListener('error', () => {
         loading = null;
         script.remove();
-        reject(new Error(`No se ha podido cargar TinyMCE desde ${src}.`));
+        reject(new Error(`Could not load TinyMCE from ${src}.`));
       });
       document.head.appendChild(script);
     });

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="444" height="358" viewBox="0 0 444 358">
-<!-- Ilustración de tarea terminada (sesión cerrada, alta completada). Tema oscuro. Dibujo propio de la demo de Ph4Blazor (#120), licencia MIT. -->
+<!-- Illustration of a finished task (signed out, registration completed). Dark theme. Original drawing of the Ph4Blazor demo (#120), MIT license. -->
 <ellipse cx="222" cy="190" rx="190" ry="150" fill="#1c2436"/>
 <path d="M60 300 C140 300 120 230 200 240" fill="none" stroke="#5b6580" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/>
 <path d="M200 230 L390 70 L300 290 L255 220 Z" fill="#6f9bff" stroke="#cdd3e2" stroke-width="7" stroke-linejoin="round"/>

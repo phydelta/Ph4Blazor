@@ -40,14 +40,14 @@ function versionDePhoenix() {
   const lock = JSON.parse(readFileSync(lockPhoenix, 'utf8'));
   const v = lock.packages?.['node_modules/bootstrap']?.version;
   if (!v) {
-    throw new Error(`No se encuentra bootstrap en ${lockPhoenix}: pasa --version.`);
+    throw new Error(`bootstrap not found in ${lockPhoenix}: pass --version.`);
   }
   return v;
 }
 
 const temporal = mkdtempSync(join(tmpdir(), 'p4b-bootstrap-'));
 try {
-  console.log(`Descargando bootstrap@${version}…`);
+  console.log(`Downloading bootstrap@${version}…`);
   const npm = [
     'install', '--no-save', '--no-package-lock', '--ignore-scripts', '--no-audit', '--no-fund', '--prefix', temporal,
     `bootstrap@${version}`,
@@ -62,7 +62,7 @@ try {
   const paquete = join(temporal, 'node_modules', 'bootstrap');
   const versionReal = JSON.parse(readFileSync(join(paquete, 'package.json'), 'utf8')).version;
   if (!/^5\.3\./.test(versionReal)) {
-    console.warn(`aviso: bootstrap ${versionReal} no es 5.3.x; revisa ph4blazor-compat.css y el proveedor.`);
+    console.warn(`warning: bootstrap ${versionReal} is not 5.3.x; check ph4blazor-compat.css and the style provider.`);
   }
 
   if (!existsSync(destino)) {
@@ -75,7 +75,7 @@ try {
   }
   copyFileSync(join(paquete, 'LICENSE'), join(destino, 'bootstrap-LICENSE.txt'));
 
-  console.log(`Bootstrap ${versionReal} copiado en ${destino}.`);
+  console.log(`Bootstrap ${versionReal} copied to ${destino}.`);
 } finally {
   rmSync(temporal, { recursive: true, force: true });
 }

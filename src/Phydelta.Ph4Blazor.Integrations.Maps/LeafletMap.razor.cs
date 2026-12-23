@@ -500,7 +500,7 @@ public partial class LeafletMap
         }
     }
 
-    [SuppressMessage("Usage", "BL0016", Justification = "Quien llama captura las excepciones de interop.")]
+    [SuppressMessage("Usage", "BL0016", Justification = "The caller catches the interop exceptions.")]
     private static async Task DisposeHandleAsync(IJSObjectReference handle)
     {
         await handle.InvokeVoidAsync(DisposeFunction);
