@@ -11,7 +11,7 @@ namespace Phydelta.Ph4Blazor.Demo.Tests.Documentation;
 public partial class DocumentationCoverageTests
 {
     private static readonly string Paginas =
-        Path.Combine(RaizDelRepositorio(), "samples", "Phydelta.Ph4Blazor.Demo.Client", "Pages");
+        Path.Join(RaizDelRepositorio(), "samples", "Phydelta.Ph4Blazor.Demo.Client", "Pages");
 
     private static IEnumerable<(string Ruta, string Texto)> Razor() =>
         Directory.EnumerateFiles(Paginas, "*.razor", SearchOption.AllDirectories)
@@ -148,7 +148,7 @@ public partial class DocumentationCoverageTests
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }

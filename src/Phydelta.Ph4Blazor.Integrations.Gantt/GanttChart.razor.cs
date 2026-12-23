@@ -76,7 +76,7 @@ public partial class GanttChart : Ph4ComponentBase, IAsyncDisposable
     private GanttScale? _lastScaleParameter;
     private string? _sentOptions;
     private bool _drawn;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     [Inject] private IJSRuntime JS { get; set; } = default!;
 
@@ -273,9 +273,11 @@ public partial class GanttChart : Ph4ComponentBase, IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
@@ -557,12 +559,15 @@ public partial class GanttChart : Ph4ComponentBase, IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
+            // The browser rejected the call: the component keeps its state.
         }
     }
 
@@ -681,9 +686,11 @@ public partial class GanttChart : Ph4ComponentBase, IAsyncDisposable
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
+            // The browser side is already gone: nothing to release.
         }
         finally
         {

@@ -61,7 +61,7 @@ public partial class Collapse : Ph4ComponentBase, IAsyncDisposable
     private bool _lastExpanded;
     private int _version;
     private bool? _pendingNotification; // true: OnShown; false: OnHidden
-    private bool _disposed;
+    private volatile bool _disposed;
 
     private enum Phase { Hidden, Showing, Shown, Hiding }
 

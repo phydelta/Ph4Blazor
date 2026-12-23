@@ -81,6 +81,13 @@ public abstract class Ph4InputBase<TValue> : InputBase<TValue>
     protected string FormatText(string key, params object?[] args) => string.Format(Culture, GetText(key), args);
 
     /// <summary>
+    /// Text with composite formatting, filled in with <see cref="Culture"/>: <paramref name="format"/> (the component's text
+    /// parameter) or, without it, the internal text of <paramref name="key"/>.
+    /// </summary>
+    private protected string FormatTextOr(string? format, string key, params object?[] args) =>
+        string.Format(Culture, format ?? GetText(key), args);
+
+    /// <summary>
     /// <see langword="true"/> in Static SSR (with no interactive mode assigned and no interactive renderer): events will
     /// never be raised. Same criterion as <see cref="Ph4ComponentBase"/> (ADR-002).
     /// </summary>

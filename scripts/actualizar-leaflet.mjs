@@ -31,6 +31,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { versionDeNpm } from './version-npm.mjs';
+
 const VERSIONES_POR_DEFECTO = { leaflet: '1.9.4', markercluster: '1.5.3', colorfilter: '2.0.0' };
 
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -42,9 +44,9 @@ const argumento = (nombre, defecto) => {
   return i >= 0 && argumentos[i + 1] ? argumentos[i + 1] : defecto;
 };
 const versiones = {
-  leaflet: argumento('leaflet', VERSIONES_POR_DEFECTO.leaflet),
-  markercluster: argumento('markercluster', VERSIONES_POR_DEFECTO.markercluster),
-  colorfilter: argumento('colorfilter', VERSIONES_POR_DEFECTO.colorfilter),
+  leaflet: versionDeNpm(argumento('leaflet', VERSIONES_POR_DEFECTO.leaflet)),
+  markercluster: versionDeNpm(argumento('markercluster', VERSIONES_POR_DEFECTO.markercluster)),
+  colorfilter: versionDeNpm(argumento('colorfilter', VERSIONES_POR_DEFECTO.colorfilter)),
 };
 
 const temporal = mkdtempSync(join(tmpdir(), 'p4b-leaflet-'));

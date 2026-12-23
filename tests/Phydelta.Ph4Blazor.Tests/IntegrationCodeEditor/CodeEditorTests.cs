@@ -177,7 +177,7 @@ public class CodeEditorTests : Ph4BlazorTestContext
             {
                 c.OpenComponent<CodeEditor>(0);
                 c.AddComponentParameter(1, nameof(CodeEditor.Value), modelo.Texto);
-                c.AddComponentParameter(2, nameof(CodeEditor.ValueExpression), (System.Linq.Expressions.Expression<Func<string?>>)(() => modelo.Texto));
+                c.AddComponentParameter(2, nameof(CodeEditor.ValueExpression), Expresion(() => modelo.Texto));
                 c.CloseComponent();
             }));
             b.CloseComponent();
@@ -293,7 +293,7 @@ public class CodeEditorTests : Ph4BlazorTestContext
                 c.AddComponentParameter(2, nameof(CodeEditor.ValueChanged),
                     EventCallback.Factory.Create<string?>(this, v => modelo.Texto = v));
                 c.AddComponentParameter(3, nameof(CodeEditor.ValueExpression),
-                    (System.Linq.Expressions.Expression<Func<string?>>)(() => modelo.Texto));
+                    Expresion(() => modelo.Texto));
                 c.CloseComponent();
             }));
             b.CloseComponent();
@@ -499,7 +499,7 @@ public class CodeEditorTests : Ph4BlazorTestContext
                 c.OpenComponent<CodeEditor>(0);
                 c.AddComponentParameter(1, nameof(CodeEditor.Value), modelo.Texto);
                 c.AddComponentParameter(2, nameof(CodeEditor.ValueExpression),
-                    (System.Linq.Expressions.Expression<Func<string?>>)(() => modelo.Texto));
+                    Expresion(() => modelo.Texto));
                 c.AddComponentParameter(3, nameof(CodeEditor.ReadOnly), true);
                 c.AddComponentParameter(4, nameof(CodeEditor.Rows), 4);
                 c.AddComponentParameter(5, nameof(CodeEditor.Class), "mi-editor");
@@ -583,4 +583,7 @@ public class CodeEditorTests : Ph4BlazorTestContext
         [Required]
         public string? Texto { get; set; }
     }
+
+    // Types the lambda: AddComponentParameter receives an object.
+    private static System.Linq.Expressions.Expression<Func<string?>> Expresion(System.Linq.Expressions.Expression<Func<string?>> expresion) => expresion;
 }

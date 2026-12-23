@@ -220,6 +220,6 @@ else
             grupos.Add((null, sueltos));
         }
 
-        return grupos.Select(g => (g.Title, (IReadOnlyList<(TValue, string, bool)>)g.Items)).ToList();
+        return [.. grupos];
     }
 }

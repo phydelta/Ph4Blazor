@@ -27,7 +27,7 @@ public partial class QuickGridThemeResourcesTests
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }
@@ -36,7 +36,7 @@ public partial class QuickGridThemeResourcesTests
         throw new InvalidOperationException("No se encuentra la raíz del repositorio (Ph4Blazor.slnx).");
     }
 
-    private static string Leer(params string[] ruta) => Comentario().Replace(File.ReadAllText(Path.Combine([Raiz, .. ruta])), "");
+    private static string Leer(params string[] ruta) => Comentario().Replace(File.ReadAllText(Path.Join([Raiz, .. ruta])), "");
 
     private static HashSet<string> Definidas(string css) =>
         SelectorDeClase().Matches(css).Select(m => m.Groups[1].Value).ToHashSet(StringComparer.Ordinal);
@@ -45,7 +45,7 @@ public partial class QuickGridThemeResourcesTests
 
     private static string SeccionCompat()
     {
-        var compat = File.ReadAllText(Path.Combine(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Bootstrap", "wwwroot", "css", "ph4blazor-compat.css"));
+        var compat = File.ReadAllText(Path.Join(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Bootstrap", "wwwroot", "css", "ph4blazor-compat.css"));
         var titulo = compat.IndexOf("QuickGrid (#88)", StringComparison.Ordinal);
         // The section ends at the header of the next one (those of later components come after).
         var finDeLaCabecera = compat.IndexOf('\n', compat.IndexOf('\n', titulo) + 1);
@@ -121,7 +121,7 @@ public partial class QuickGridThemeResourcesTests
     // The Phoenix theme CSS is generated at build time (not versioned); without Node (PhoenixSkipScss) it may not exist.
     private static HashSet<string> DefinidasEnPhoenix()
     {
-        var hoja = Path.Combine(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "phoenix.css");
+        var hoja = Path.Join(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "phoenix.css");
         Assert.SkipUnless(File.Exists(hoja), "phoenix.css no está compilado.");
         return Definidas(Leer("src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "phoenix.css"));
     }

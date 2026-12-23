@@ -26,13 +26,15 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { versionDeNpm } from './version-npm.mjs';
+
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const destino = join(raiz, 'src', 'Phydelta.Ph4Blazor.Themes.Bootstrap', 'wwwroot', 'css');
 const lockPhoenix = join(raiz, 'src', 'Phydelta.Ph4Blazor.Themes.Phoenix', 'package-lock.json');
 
 const argumentos = process.argv.slice(2);
 const i = argumentos.indexOf('--version');
-const version = i >= 0 && argumentos[i + 1] ? argumentos[i + 1] : versionDePhoenix();
+const version = versionDeNpm(i >= 0 && argumentos[i + 1] ? argumentos[i + 1] : versionDePhoenix());
 
 function versionDePhoenix() {
   const lock = JSON.parse(readFileSync(lockPhoenix, 'utf8'));

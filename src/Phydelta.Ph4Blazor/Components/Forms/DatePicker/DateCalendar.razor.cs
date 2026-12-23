@@ -45,7 +45,7 @@ public partial class DateCalendar : IAsyncDisposable
     private bool _focusPending;
     private DatePickerJsModule? _module;
     private OverlayJsHandle? _gridHandle;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     [Inject] private TimeProvider TimeProvider { get; set; } = default!;
 
@@ -154,8 +154,9 @@ public partial class DateCalendar : IAsyncDisposable
 
     /// <summary>Whether <paramref name="date"/> cannot be chosen (outside <see cref="Min"/>/<see cref="Max"/> or disabled).</summary>
     public bool IsUnavailable(DateOnly date) =>
-        (Min is { } min && date < min) || (Max is { } max && date > max)
-        || (DisabledDates is not null && DisabledDates.Contains(date)) || (ItemDisabled?.Invoke(date) ?? false);
+        IsOutOfRange(date) || DisabledDates?.Contains(date) == true || (ItemDisabled?.Invoke(date) ?? false);
+
+    private bool IsOutOfRange(DateOnly date) => (Min is { } min && date < min) || (Max is { } max && date > max);
 
     /// <summary>Moves the focus to the active day (with interactivity; without it does nothing).</summary>
     public async Task FocusAsync()
@@ -172,9 +173,11 @@ public partial class DateCalendar : IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (InvalidOperationException)
         {
+            // JavaScript is not available yet (prerendering).
         }
     }
 

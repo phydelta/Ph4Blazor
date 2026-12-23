@@ -24,6 +24,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { versionDeNpm } from './version-npm.mjs';
+
 const VERSION_POR_DEFECTO = '8.10.2';
 const IDIOMAS_POR_DEFECTO = 'es';
 
@@ -34,7 +36,7 @@ const argumento = (nombre, porDefecto) => {
   const i = argumentos.indexOf(nombre);
   return i >= 0 && argumentos[i + 1] ? argumentos[i + 1] : porDefecto;
 };
-const version = argumento('--version', VERSION_POR_DEFECTO);
+const version = versionDeNpm(argumento('--version', VERSION_POR_DEFECTO));
 const idiomas = argumento('--idiomas', IDIOMAS_POR_DEFECTO).split(',').map(s => s.trim()).filter(Boolean);
 const destino = resolve(argumento('--destino', join(raiz, 'samples', 'Phydelta.Ph4Blazor.Demo', 'wwwroot', 'lib', 'tinymce')));
 

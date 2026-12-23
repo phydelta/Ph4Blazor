@@ -20,6 +20,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { versionDeNpm } from './version-npm.mjs';
+
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const proyecto = join(raiz, 'src', 'Phydelta.Ph4Blazor.Icons');
 
@@ -28,8 +30,8 @@ const opcion = (nombre, porDefecto) => {
   const i = argumentos.indexOf(`--${nombre}`);
   return i >= 0 && argumentos[i + 1] ? argumentos[i + 1] : porDefecto;
 };
-const versionFeather = opcion('feather', 'latest');
-const versionFontAwesome = opcion('fontawesome', 'latest');
+const versionFeather = versionDeNpm(opcion('feather', 'latest'));
+const versionFontAwesome = versionDeNpm(opcion('fontawesome', 'latest'));
 
 // ---------- 1. Download ----------
 const temporal = mkdtempSync(join(tmpdir(), 'p4b-iconos-'));

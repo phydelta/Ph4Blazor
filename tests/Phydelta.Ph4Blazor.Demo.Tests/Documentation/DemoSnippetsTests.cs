@@ -101,6 +101,7 @@ public partial class DemoSnippetsTests
             {
                 while (abiertos.Count > 0 && abiertos.Pop().Nombre != nombre)
                 {
+                    // The tags left open inside this one are discarded too.
                 }
                 continue;
             }

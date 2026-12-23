@@ -137,14 +137,14 @@ public partial class DateRangePicker
         {
             if (!TryParseDateTime(parte, out var fecha))
             {
-                validationErrorMessage = string.Format(Culture, ParsingErrorMessage ?? GetText(Ph4TextKeys.ValidationDate), nombre);
+                validationErrorMessage = FormatTextOr(ParsingErrorMessage, Ph4TextKeys.ValidationDate, nombre);
                 return false;
             }
 
             var dia = DateOnly.FromDateTime(fecha);
             if (IsUnavailable(dia))
             {
-                validationErrorMessage = string.Format(Culture, UnavailableErrorMessage ?? GetText(Ph4TextKeys.ValidationDateUnavailable), nombre);
+                validationErrorMessage = FormatTextOr(UnavailableErrorMessage, Ph4TextKeys.ValidationDateUnavailable, nombre);
                 return false;
             }
 

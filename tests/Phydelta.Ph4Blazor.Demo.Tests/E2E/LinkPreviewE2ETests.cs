@@ -101,6 +101,7 @@ public sealed class LinkPreviewE2ETests(NavegadorFixture fixture) : IClassFixtur
             }
             catch (PlaywrightException) when (intento < 5)
             {
+                // The panel has not appeared yet: another attempt.
             }
         }
     }

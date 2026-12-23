@@ -10,17 +10,17 @@ namespace Phydelta.Ph4Blazor.Tests.Themes.Phoenix;
 /// </summary>
 public partial class PhoenixThemeResourcesTests
 {
-    private static readonly string Hoja = Path.Combine(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor.Themes.Phoenix",
+    private static readonly string Hoja = Path.Join(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor.Themes.Phoenix",
         "wwwroot", PhoenixThemeAssets.ComponentsStylesheet[PhoenixThemeAssets.BasePath.Length..].Replace('/', Path.DirectorySeparatorChar));
 
-    private static readonly string HojaCompilada = Path.Combine(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor.Themes.Phoenix",
+    private static readonly string HojaCompilada = Path.Join(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor.Themes.Phoenix",
         "wwwroot", "css", "phoenix.css");
 
     private static string RaizDelRepositorio()
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }

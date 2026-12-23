@@ -10,7 +10,7 @@ namespace Phydelta.Ph4Blazor.Demo.Tests.Images;
 /// </summary>
 public sealed class DemoImagenesTests
 {
-    private static readonly string WwwRoot = Path.Combine(RaizDelRepositorio(), "samples", "Phydelta.Ph4Blazor.Demo", "wwwroot");
+    private static readonly string WwwRoot = Path.Join(RaizDelRepositorio(), "samples", "Phydelta.Ph4Blazor.Demo", "wwwroot");
 
     public static TheoryData<string> Rutas()
     {
@@ -31,17 +31,17 @@ public sealed class DemoImagenesTests
     [Theory]
     [MemberData(nameof(Rutas))]
     public void Path_ExistsInWwwroot(string ruta) =>
-        Assert.True(File.Exists(Path.Combine(WwwRoot, ruta)), $"No existe wwwroot/{ruta}");
+        Assert.True(File.Exists(Path.Join(WwwRoot, ruta)), $"No existe wwwroot/{ruta}");
 
     [Fact]
     public void TemplateImages_AreNotInDemo() =>
-        Assert.False(Directory.Exists(Path.Combine(WwwRoot, "img", "ph")), "La demo no debe incluir las imágenes de la plantilla (#120).");
+        Assert.False(Directory.Exists(Path.Join(WwwRoot, "img", "ph")), "La demo no debe incluir las imágenes de la plantilla (#120).");
 
     private static string RaizDelRepositorio()
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }

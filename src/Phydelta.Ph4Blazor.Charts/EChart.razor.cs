@@ -57,7 +57,7 @@ public sealed partial class EChart : Ph4ComponentBase, IAsyncDisposable
     private IJSObjectReference? _handle;
     private DotNetObjectReference<JsCallbacks>? _callbacks;
     private bool _attaching;
-    private bool _disposed;
+    private volatile bool _disposed;
     private bool _themeSubscribed;
     private bool _lastDark;
     private object? _sentOptions;
@@ -355,7 +355,7 @@ public sealed partial class EChart : Ph4ComponentBase, IAsyncDisposable
         if (signature != _sentEvents)
         {
             _sentEvents = signature;
-            await InvokeHandleAsync(SetEventsFunction, (object)events);
+            await InvokeHandleAsync(SetEventsFunction, [events]);
         }
     }
 
@@ -420,6 +420,7 @@ public sealed partial class EChart : Ph4ComponentBase, IAsyncDisposable
         }
         catch (Exception ex) when (ex is JSDisconnectedException or OperationCanceledException)
         {
+            // The circuit is closing: there is no page left to update.
         }
     }
 
@@ -432,6 +433,7 @@ public sealed partial class EChart : Ph4ComponentBase, IAsyncDisposable
         }
         catch (Exception ex) when (ex is JSDisconnectedException or OperationCanceledException or JSException)
         {
+            // There is no page left to talk to, or the browser rejected the call: nothing else to do.
         }
     }
 

@@ -74,13 +74,13 @@ public abstract partial class SelectBase<TItem, TValue, TBound> : IAsyncDisposab
     private CancellationTokenSource? _search;
 
     private Task<IJSObjectReference?>? _module;
-    private IJSObjectReference? _keyboard;
+    private volatile IJSObjectReference? _keyboard;
     private OverlayJsModule? _overlay;
     private DotNetObjectReference<OverlayCallbacks>? _callbacks;
     private OverlayJsHandle? _dismiss;
     private bool _attached;
     private bool _syncing;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     [Inject] private IJSRuntime JS { get; set; } = default!;
 
@@ -412,12 +412,15 @@ public abstract partial class SelectBase<TItem, TValue, TBound> : IAsyncDisposab
                 }
                 catch (JSDisconnectedException)
                 {
+                    // The circuit is closed: there is no page left to talk to.
                 }
                 catch (JSException)
                 {
+                    // The browser rejected the call: the component keeps its state.
                 }
                 catch (OperationCanceledException)
                 {
+                    // The call was canceled (closing circuit or timeout): nothing else to do.
                 }
             }
         }
@@ -704,12 +707,15 @@ public abstract partial class SelectBase<TItem, TValue, TBound> : IAsyncDisposab
         }
         catch (JSException)
         {
+            // The element is no longer on the page.
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (InvalidOperationException)
         {
+            // JavaScript is not available yet (prerendering).
         }
     }
 
@@ -904,7 +910,7 @@ public abstract partial class SelectBase<TItem, TValue, TBound> : IAsyncDisposab
             return;
         }
 
-        var cts = new CancellationTokenSource();
+        using var cts = new CancellationTokenSource();
         _search = cts;
         _searching = true;
         RefreshOptions();
@@ -940,7 +946,6 @@ public abstract partial class SelectBase<TItem, TValue, TBound> : IAsyncDisposab
             {
                 _search = null;
             }
-            cts.Dispose();
         }
     }
 
@@ -979,12 +984,15 @@ public abstract partial class SelectBase<TItem, TValue, TBound> : IAsyncDisposab
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (JSException)
         {
+            // The browser rejected the call: the component keeps its state.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
     }
 
@@ -996,15 +1004,19 @@ public abstract partial class SelectBase<TItem, TValue, TBound> : IAsyncDisposab
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (JSException)
         {
+            // The module could not be loaded: the component works without it.
         }
         catch (InvalidOperationException)
         {
+            // JavaScript is not available yet (prerendering).
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
 
         _module = null;
@@ -1080,12 +1092,15 @@ public abstract partial class SelectBase<TItem, TValue, TBound> : IAsyncDisposab
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (JSException)
         {
+            // The browser side is already gone: nothing to release.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
     }
 
@@ -1141,9 +1156,11 @@ public abstract partial class SelectBase<TItem, TValue, TBound> : IAsyncDisposab
                 }
                 catch (JSDisconnectedException)
                 {
+                    // The circuit is closed: there is no page left to talk to.
                 }
                 catch (OperationCanceledException)
                 {
+                    // The call was canceled (closing circuit or timeout): nothing else to do.
                 }
             }
         }

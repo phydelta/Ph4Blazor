@@ -33,6 +33,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { versionDeNpm } from './version-npm.mjs';
+
 const VERSION_POR_DEFECTO = '6.1.22';
 
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -40,7 +42,7 @@ const destino = join(raiz, 'src', 'Phydelta.Ph4Blazor.Integrations.Calendar', 'w
 
 const argumentos = process.argv.slice(2);
 const i = argumentos.indexOf('--version');
-const version = i >= 0 && argumentos[i + 1] ? argumentos[i + 1] : VERSION_POR_DEFECTO;
+const version = versionDeNpm(i >= 0 && argumentos[i + 1] ? argumentos[i + 1] : VERSION_POR_DEFECTO);
 if (!/^6\./.test(version)) {
   throw new Error(`Solo se admite FullCalendar 6.x (pedida: ${version}).`);
 }

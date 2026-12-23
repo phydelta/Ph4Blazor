@@ -165,7 +165,7 @@ public partial class Rating<TValue>
         }
 
         result = default;
-        validationErrorMessage = string.Format(Culture, ParsingErrorMessage ?? GetText(Ph4TextKeys.ValidationNumber),
+        validationErrorMessage = FormatTextOr(ParsingErrorMessage, Ph4TextKeys.ValidationNumber,
             DisplayName ?? FieldIdentifier.FieldName);
         return false;
     }

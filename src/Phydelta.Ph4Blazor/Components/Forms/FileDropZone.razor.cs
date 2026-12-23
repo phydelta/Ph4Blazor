@@ -58,7 +58,7 @@ public partial class FileDropZone
 
     private readonly List<FileDropZoneItem> _items = [];
     private bool _dragOver;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     /// <summary>Appearance: list of files (default) or an image that fills the zone.</summary>
     [Parameter] public FileDropZoneVariant Variant { get; set; }

@@ -69,7 +69,7 @@ public partial class SearchBox<TItem> : IAsyncDisposable
     private OverlayJsHandle? _dismiss;
     private bool _attached;
     private bool _syncing;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     [Inject] private IJSRuntime JS { get; set; } = default!;
 
@@ -306,7 +306,7 @@ public partial class SearchBox<TItem> : IAsyncDisposable
             return;
         }
 
-        var cts = new CancellationTokenSource();
+        using var cts = new CancellationTokenSource();
         _search = cts;
         try
         {
@@ -343,7 +343,6 @@ public partial class SearchBox<TItem> : IAsyncDisposable
             {
                 _search = null;
             }
-            cts.Dispose();
         }
     }
 

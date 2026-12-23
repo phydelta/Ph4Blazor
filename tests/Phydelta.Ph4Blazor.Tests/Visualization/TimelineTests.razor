@@ -17,7 +17,7 @@
 
         var lista = cut.Find("div.p4b-timeline").ShouldHaveRole("list");
         lista.ShouldHaveNoDuplicateClasses();
-        var item = cut.Find(".p4b-timeline-item").ShouldHaveRole("listitem");
+        cut.Find(".p4b-timeline-item").ShouldHaveRole("listitem");
         Assert.Single(cut.FindAll(".p4b-timeline > .p4b-timeline-item"));
         cut.Find(".p4b-timeline-item > .row.g-3 > .col-auto > .p4b-timeline-marker.position-relative > .p4b-timeline-icon > span.fs-9.text-info > i.fa-video");
         cut.Find(".p4b-timeline-bar").ShouldHaveAria("hidden", "true");

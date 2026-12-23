@@ -29,22 +29,21 @@ internal static class QuickGridUrls
     {
         var nombres = column.Grid.QueryParameterNameOptions;
         var query = Query(navigation);
-        bool yaAscendente;
-        if (query.TryGetValue(nombres.Sort, out var titulo) && query.TryGetValue(nombres.Direction, out var direccion)
-            && (direccion.Equals("asc", StringComparison.OrdinalIgnoreCase) || direccion.Equals("desc", StringComparison.OrdinalIgnoreCase)))
-        {
-            yaAscendente = titulo == column.Title && direccion.Equals("asc", StringComparison.OrdinalIgnoreCase);
-        }
-        else
-        {
-            yaAscendente = column.IsDefaultSortColumn && column.InitialSortDirection != SortDirection.Descending;
-        }
+        var yaAscendente = query.TryGetValue(nombres.Sort, out var titulo) && query.TryGetValue(nombres.Direction, out var direccion)
+            && (EsAscendente(direccion) || EsDescendente(direccion))
+            ? titulo == column.Title && EsAscendente(direccion)
+            : AscendentePorDefecto(column);
 
         return navigation.GetUriWithQueryParameters(new Dictionary<string, object?>
         {
             [nombres.Sort] = column.Title,
             [nombres.Direction] = yaAscendente ? "desc" : "asc",
         });
+
+        static bool EsAscendente(string direccion) => direccion.Equals("asc", StringComparison.OrdinalIgnoreCase);
+        static bool EsDescendente(string direccion) => direccion.Equals("desc", StringComparison.OrdinalIgnoreCase);
+        static bool AscendentePorDefecto(ColumnBase<TGridItem> column) =>
+            column.IsDefaultSortColumn && column.InitialSortDirection != SortDirection.Descending;
     }
 
     /// <summary>URL of page <paramref name="page"/> (from 1), as <c>Paginator.GetPageUrl</c> does.</summary>

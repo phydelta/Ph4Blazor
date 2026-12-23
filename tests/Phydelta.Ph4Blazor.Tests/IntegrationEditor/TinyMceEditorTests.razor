@@ -170,7 +170,7 @@
     public async Task EditorChange_UpdatesModelWithoutReturningToEditor()
     {
         ConfigurarJs();
-        var cut = Render(@<EditForm Model="_modelo"><TinyMceEditor @bind-Value="_modelo.Cuerpo" /></EditForm>);
+        Render(@<EditForm Model="_modelo"><TinyMceEditor @bind-Value="_modelo.Cuerpo" /></EditForm>);
 
         await Callbacks.Value.OnChangeAsync("<p>Nuevo</p>");
 

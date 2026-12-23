@@ -58,7 +58,7 @@ public class Bootstrap5StyleProviderCalendarTests
     [Fact]
     public void ClassesP4b_AreInPackageStylesheet()
     {
-        var css = File.ReadAllText(Path.Combine(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor.Integrations.Calendar", "wwwroot", "css", "calendar.css"));
+        var css = File.ReadAllText(Path.Join(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor.Integrations.Calendar", "wwwroot", "css", "calendar.css"));
         foreach (var clase in new[] { "p4b-calendar", "p4b-calendar-title", "p4b-calendar-toolbar", "p4b-calendar-icon" }
                      .Concat(Enum.GetValues<Color>().Select(c => _bootstrap.CalendarEvent(c).Split(' ')[1])))
         {
@@ -70,7 +70,7 @@ public class Bootstrap5StyleProviderCalendarTests
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }

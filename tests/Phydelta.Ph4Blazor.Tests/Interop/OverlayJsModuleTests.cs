@@ -288,17 +288,17 @@ public class OverlayJsModuleTests : Ph4BlazorTestContext
     public void JsModule_InRepository_ImportsFloatingUiCopyWithRelativePath()
     {
         var raiz = RaizDelRepositorio();
-        var wwwroot = Path.Combine(raiz, "src", "Phydelta.Ph4Blazor", "wwwroot");
-        var modulo = File.ReadAllText(Path.Combine(wwwroot, "js", "overlay.js"));
-        var dom = File.ReadAllText(Path.Combine(wwwroot, "vendor", "floating-ui", "floating-ui.dom.js"));
+        var wwwroot = Path.Join(raiz, "src", "Phydelta.Ph4Blazor", "wwwroot");
+        var modulo = File.ReadAllText(Path.Join(wwwroot, "js", "overlay.js"));
+        var dom = File.ReadAllText(Path.Join(wwwroot, "vendor", "floating-ui", "floating-ui.dom.js"));
 
         Assert.EndsWith("/js/overlay.js", OverlayJsModule.ModulePath, StringComparison.Ordinal);
         Assert.Contains("from '../vendor/floating-ui/floating-ui.dom.js'", modulo, StringComparison.Ordinal);
         Assert.Contains("from\"./floating-ui.core.js\"", dom, StringComparison.Ordinal);
         Assert.DoesNotContain("@floating-ui/core\"", dom, StringComparison.Ordinal);
         Assert.StartsWith("/*! @floating-ui/dom 1.8.0", dom, StringComparison.Ordinal);
-        Assert.True(File.Exists(Path.Combine(wwwroot, "vendor", "floating-ui", "floating-ui.core.js")));
-        Assert.Contains("MIT License", File.ReadAllText(Path.Combine(wwwroot, "vendor", "floating-ui", "LICENSE.txt")), StringComparison.Ordinal);
+        Assert.True(File.Exists(Path.Join(wwwroot, "vendor", "floating-ui", "floating-ui.core.js")));
+        Assert.Contains("MIT License", File.ReadAllText(Path.Join(wwwroot, "vendor", "floating-ui", "LICENSE.txt")), StringComparison.Ordinal);
         foreach (var funcion in new[]
         {
             OverlayJsModule.PositionFunction, OverlayJsModule.DismissFunction, OverlayJsModule.NavigateFunction,
@@ -396,7 +396,7 @@ public class OverlayJsModuleTests : Ph4BlazorTestContext
     [Fact]
     public void JsModule_InRepository_ExportsAnnotateAndUsesArrowMiddleware()
     {
-        var modulo = File.ReadAllText(Path.Combine(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor", "wwwroot", "js", "overlay.js"));
+        var modulo = File.ReadAllText(Path.Join(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor", "wwwroot", "js", "overlay.js"));
 
         Assert.Contains($"export function {OverlayJsModule.AnnotateFunction}(", modulo, StringComparison.Ordinal);
         Assert.Contains("import { arrow,", modulo, StringComparison.Ordinal);
@@ -407,7 +407,7 @@ public class OverlayJsModuleTests : Ph4BlazorTestContext
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }
@@ -438,7 +438,8 @@ public class OverlayJsModuleTests : Ph4BlazorTestContext
                 return ValueTask.FromException<TValue>(ErrorAlImportar);
             }
 
-            return ValueTask.FromResult((TValue)(object)Modulo);
+            object modulo = Modulo;
+            return ValueTask.FromResult((TValue)modulo);
         }
     }
 
@@ -468,7 +469,8 @@ public class OverlayJsModuleTests : Ph4BlazorTestContext
                 return ValueTask.FromException<TValue>(ErrorAlInvocar);
             }
 
-            return ValueTask.FromResult(typeof(TValue) == typeof(IJSObjectReference) ? (TValue)(object)new ObjetoDePrueba() : default!);
+            object? objeto = typeof(TValue) == typeof(IJSObjectReference) ? new ObjetoDePrueba() : null;
+            return ValueTask.FromResult(objeto is TValue valor ? valor : default!);
         }
 
         public ValueTask DisposeAsync()

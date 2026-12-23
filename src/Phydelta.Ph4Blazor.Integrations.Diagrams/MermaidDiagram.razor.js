@@ -344,7 +344,10 @@ async function renderIntercepted(id, definition, sheet, container) {
 function stripStyles(svg) {
   const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
   if (doc.querySelector('parsererror')) {
-    return svg.replace(/<style\b[^>]*>[\s\S]*?<\/style>|<style\b[^>]*\/>/g, '');
+    // Not well-formed XML (such as an unclosed <br> in a label): the HTML parser accepts it.
+    const html = new DOMParser().parseFromString(svg, 'text/html');
+    html.querySelectorAll('style').forEach(s => s.remove());
+    return html.body.innerHTML;
   }
   doc.querySelectorAll('style').forEach(s => s.remove());
   return new XMLSerializer().serializeToString(doc.documentElement);

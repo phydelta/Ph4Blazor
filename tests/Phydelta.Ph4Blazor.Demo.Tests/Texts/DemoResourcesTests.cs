@@ -27,7 +27,7 @@ public sealed partial class DemoResourcesTests
     [GeneratedRegex(@"\bT\w*\[""([^""]+)""|\bT\.Html\(""([^""]+)""|\bT\.Plural\(""([^""]+)""")]
     private static partial Regex UsosDeClaves();
 
-    private static readonly string Demo = Path.Combine(RaizDelRepositorio(), "samples");
+    private static readonly string Demo = Path.Join(RaizDelRepositorio(), "samples");
 
     public static TheoryData<string> RecursosNeutros()
     {
@@ -49,11 +49,11 @@ public sealed partial class DemoResourcesTests
     [MemberData(nameof(RecursosNeutros))]
     public void Resources_EachCulture_HasSameKeysAndGaps(string recurso)
     {
-        var neutro = Leer(Path.Combine(Demo, recurso));
+        var neutro = Leer(Path.Join(Demo, recurso));
 
         foreach (var cultura in Culturas)
         {
-            var ruta = RutaDeLaCultura(Path.Combine(Demo, recurso), cultura);
+            var ruta = RutaDeLaCultura(Path.Join(Demo, recurso), cultura);
             Assert.True(File.Exists(ruta), $"Falta {Path.GetFileName(ruta)}.");
             var traducido = Leer(ruta);
 
@@ -74,7 +74,7 @@ public sealed partial class DemoResourcesTests
     public void Resources_EachText_NotEmptyAndValidCompositeFormat(string recurso)
     {
         var argumentos = Enumerable.Range(0, 10).Select(i => (object?)i).ToArray();
-        foreach (var ruta in new[] { Path.Combine(Demo, recurso) }.Concat(Culturas.Select(c => RutaDeLaCultura(Path.Combine(Demo, recurso), c))))
+        foreach (var ruta in new[] { Path.Join(Demo, recurso) }.Concat(Culturas.Select(c => RutaDeLaCultura(Path.Join(Demo, recurso), c))))
         {
             foreach (var (clave, texto) in Leer(ruta))
             {
@@ -89,7 +89,7 @@ public sealed partial class DemoResourcesTests
     [Fact]
     public void SampleData_NotificationMessages_AreKeysOfTheirResources()
     {
-        var claves = Leer(Path.Combine(Demo, "Phydelta.Ph4Blazor.Demo.Client", "Layout", "TextosDeLaBarraSuperior.resx")).Keys;
+        var claves = Leer(Path.Join(Demo, "Phydelta.Ph4Blazor.Demo.Client", "Layout", "TextosDeLaBarraSuperior.resx")).Keys;
 
         Assert.All(DemoBarraSuperior.Notificaciones("avatar.png"), n => Assert.Contains(n.Message!, claves));
     }
@@ -97,7 +97,7 @@ public sealed partial class DemoResourcesTests
     [Fact]
     public void SampleData_MenuTitles_AreKeysOfTheirResources()
     {
-        var claves = Leer(Path.Combine(Demo, "Phydelta.Ph4Blazor.Demo.Client", "Layout", "TextosDelMenu.resx")).Keys.ToHashSet(StringComparer.Ordinal);
+        var claves = Leer(Path.Join(Demo, "Phydelta.Ph4Blazor.Demo.Client", "Layout", "TextosDelMenu.resx")).Keys.ToHashSet(StringComparer.Ordinal);
 
         foreach (var menu in new[] { DemoMenu.Menu, DemoMenu.TopMenu })
         {
@@ -109,7 +109,7 @@ public sealed partial class DemoResourcesTests
     [Fact]
     public void SampleData_RenderModeCompatibility_GroupsAndNotesAreKeysOfTheirResources()
     {
-        var claves = Leer(Path.Combine(Demo, "Phydelta.Ph4Blazor.Demo.Client", "Pages", "Guia", "ModosDeRenderGuia.resx")).Keys.ToHashSet(StringComparer.Ordinal);
+        var claves = Leer(Path.Join(Demo, "Phydelta.Ph4Blazor.Demo.Client", "Pages", "Guia", "ModosDeRenderGuia.resx")).Keys.ToHashSet(StringComparer.Ordinal);
         var grupos = Phydelta.Ph4Blazor.Demo.Client.Pages.Guia.Compatibilidad.Grupos;
 
         Assert.All(grupos, g => Assert.Contains($"Grupo{g.Id}", claves));
@@ -121,7 +121,7 @@ public sealed partial class DemoResourcesTests
     [Fact]
     public void SampleData_ValidationMessages_EachPropertyHasItsKey()
     {
-        var claves = Leer(Path.Combine(Demo, "Phydelta.Ph4Blazor.Demo.Client", "Textos", "MensajesDeValidacion.resx")).Keys.ToHashSet(StringComparer.Ordinal);
+        var claves = Leer(Path.Join(Demo, "Phydelta.Ph4Blazor.Demo.Client", "Textos", "MensajesDeValidacion.resx")).Keys.ToHashSet(StringComparer.Ordinal);
         var propiedades = typeof(Phydelta.Ph4Blazor.Demo.Client.Textos.MensajesDeValidacion)
             .GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)
             .Select(p => p.Name)
@@ -135,7 +135,7 @@ public sealed partial class DemoResourcesTests
     public void SampleData_SignupCountries_OneKeyPerCountry()
     {
         // PasosDelAlta renders the country of position i with the key NombrePais{i}.
-        var claves = Leer(Path.Combine(Demo, "Phydelta.Ph4Blazor.Demo.Client", "Pages", "Formularios", "PasosDelAlta.resx")).Keys;
+        var claves = Leer(Path.Join(Demo, "Phydelta.Ph4Blazor.Demo.Client", "Pages", "Formularios", "PasosDelAlta.resx")).Keys;
 
         Assert.Equal(Phydelta.Ph4Blazor.Demo.Client.Pages.Formularios.AltaEnPasos.Paises.Length,
             claves.Count(c => Regex.IsMatch(c, @"^NombrePais\d+$")));
@@ -145,7 +145,7 @@ public sealed partial class DemoResourcesTests
     [MemberData(nameof(RecursosNeutros))]
     public void Resources_Markup_OnlyAllowedBalancedInlineTags(string recurso)
     {
-        foreach (var ruta in new[] { Path.Combine(Demo, recurso) }.Concat(Culturas.Select(c => RutaDeLaCultura(Path.Combine(Demo, recurso), c))))
+        foreach (var ruta in new[] { Path.Join(Demo, recurso) }.Concat(Culturas.Select(c => RutaDeLaCultura(Path.Join(Demo, recurso), c))))
         {
             foreach (var (clave, texto) in Leer(ruta))
             {
@@ -174,7 +174,7 @@ public sealed partial class DemoResourcesTests
     [MemberData(nameof(RecursosNeutros))]
     public void Resources_Plurals_EachSingularHasPluralAndViceVersa(string recurso)
     {
-        var claves = Leer(Path.Combine(Demo, recurso)).Keys.ToHashSet(StringComparer.Ordinal);
+        var claves = Leer(Path.Join(Demo, recurso)).Keys.ToHashSet(StringComparer.Ordinal);
 
         foreach (var clave in claves.Where(c => c.EndsWith(".One", StringComparison.Ordinal)))
         {
@@ -258,7 +258,7 @@ public sealed partial class DemoResourcesTests
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }

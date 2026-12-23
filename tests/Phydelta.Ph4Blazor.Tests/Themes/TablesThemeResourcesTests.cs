@@ -16,7 +16,7 @@ public partial class TablesThemeResourcesTests
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }
@@ -25,7 +25,7 @@ public partial class TablesThemeResourcesTests
         throw new InvalidOperationException("No se encuentra la raíz del repositorio (Ph4Blazor.slnx).");
     }
 
-    private static string Leer(params string[] ruta) => Comentario().Replace(File.ReadAllText(Path.Combine([Raiz, .. ruta])), "");
+    private static string Leer(params string[] ruta) => Comentario().Replace(File.ReadAllText(Path.Join([Raiz, .. ruta])), "");
 
     private static HashSet<string> Definidas(string css) =>
         SelectorDeClase().Matches(css).Select(m => m.Groups[1].Value).ToHashSet(StringComparer.Ordinal);
@@ -72,7 +72,7 @@ public partial class TablesThemeResourcesTests
     [Fact]
     public void PhoenixTheme_OwnTableClasses_AreInCompiledSheet()
     {
-        var hoja = Path.Combine(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "phoenix.css");
+        var hoja = Path.Join(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "phoenix.css");
         Assert.SkipUnless(File.Exists(hoja), "phoenix.css no está compilado.");
         var propias = ClasesDeTablas(new PhoenixStyleProvider()).Where(c => c.StartsWith("p4b-", StringComparison.Ordinal)).ToArray();
         var definidas = Definidas(Leer("src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "phoenix.css"));
@@ -84,7 +84,7 @@ public partial class TablesThemeResourcesTests
     [Fact]
     public void CompatLayer_Tables_OwnSectionWithArrowsAndWithoutPhysicalProperties()
     {
-        var compat = File.ReadAllText(Path.Combine(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Bootstrap", "wwwroot", "css", "ph4blazor-compat.css"));
+        var compat = File.ReadAllText(Path.Join(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Bootstrap", "wwwroot", "css", "ph4blazor-compat.css"));
         var seccion = compat[compat.IndexOf("Table and DataTable (#31)", StringComparison.Ordinal)..];
 
         Assert.Contains(".p4b-data-table-sort-asc::after", seccion, StringComparison.Ordinal);

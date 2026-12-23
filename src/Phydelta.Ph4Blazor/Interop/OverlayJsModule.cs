@@ -36,7 +36,7 @@ internal sealed class OverlayJsModule(IJSRuntime js) : IAsyncDisposable
     internal const string AnnotateFunction = "annotate";
 
     private Task<IJSObjectReference>? _module;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     /// <summary>
     /// Positions <paramref name="floating"/> relative to <paramref name="reference"/> and keeps it positioned
@@ -167,9 +167,11 @@ internal sealed class OverlayJsModule(IJSRuntime js) : IAsyncDisposable
         }
         catch (InvalidOperationException)
         {
+            // JavaScript is not available yet (prerendering).
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
     }
 

@@ -50,7 +50,7 @@ public abstract class TooltipBase : Ph4ComponentBase, IAsyncDisposable
     private bool _attached;
     private bool _syncing;
     private bool _resync;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     /// <summary>Creates the base with the floating element's id prefix (<c>tooltip</c>, <c>popover</c>).</summary>
     private protected TooltipBase(string idPrefix)
@@ -268,7 +268,8 @@ public abstract class TooltipBase : Ph4ComponentBase, IAsyncDisposable
             return;
         }
 
-        var timer = _timer = new CancellationTokenSource();
+        using var timer = new CancellationTokenSource();
+        _timer = timer;
         try
         {
             await Task.Delay(delay, timer.Token);
@@ -281,7 +282,6 @@ public abstract class TooltipBase : Ph4ComponentBase, IAsyncDisposable
         if (ReferenceEquals(_timer, timer))
         {
             _timer = null;
-            timer.Dispose();
         }
         if (!timer.IsCancellationRequested && !_disposed)
         {
@@ -291,13 +291,10 @@ public abstract class TooltipBase : Ph4ComponentBase, IAsyncDisposable
 
     private void CancelTimer()
     {
+        // AfterDelayAsync, which created it, disposes of it.
         var timer = _timer;
         _timer = null;
-        if (timer is not null)
-        {
-            timer.Cancel();
-            timer.Dispose();
-        }
+        timer?.Cancel();
     }
 
     private async Task SetOpenAsync(bool open)

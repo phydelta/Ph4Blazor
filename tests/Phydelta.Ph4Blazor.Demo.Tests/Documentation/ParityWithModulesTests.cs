@@ -67,7 +67,7 @@ public partial class ParityWithModulesTests
     }
 
     private static IEnumerable<(string Modulo, string? Ruta, string Notas)> Filas() =>
-        File.ReadAllLines(Path.Combine(Raiz, "docs", "theme.md"))
+        File.ReadAllLines(Path.Join(Raiz, "docs", "theme.md"))
             .Select(l => Fila().Match(l))
             .Where(m => m.Success)
             .Select(m => (m.Groups["modulo"].Value, m.Groups["ruta"].Success ? m.Groups["ruta"].Value : null, m.Groups["notas"].Value.Trim()));
@@ -82,7 +82,7 @@ public partial class ParityWithModulesTests
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }

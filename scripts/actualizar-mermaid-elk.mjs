@@ -27,6 +27,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { versionDeNpm } from './version-npm.mjs';
+
 const VERSION_POR_DEFECTO = '1.0.2';
 
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -36,7 +38,7 @@ const argumento = (nombre, porDefecto) => {
   const i = argumentos.indexOf(nombre);
   return i >= 0 && argumentos[i + 1] ? argumentos[i + 1] : porDefecto;
 };
-const version = argumento('--version', VERSION_POR_DEFECTO);
+const version = versionDeNpm(argumento('--version', VERSION_POR_DEFECTO));
 const destino = resolve(argumento('--destino',
   join(raiz, 'samples', 'Phydelta.Ph4Blazor.Demo', 'wwwroot', 'lib', 'mermaid-layout-elk')));
 

@@ -113,7 +113,7 @@ public class OverlayJsModuleOverlaysTests : Ph4BlazorTestContext
     [Fact]
     public void JsModule_InRepository_ExportsOverlayFunctions()
     {
-        var modulo = File.ReadAllText(Path.Combine(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor", "wwwroot", "js", "overlay.js"));
+        var modulo = File.ReadAllText(Path.Join(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor", "wwwroot", "js", "overlay.js"));
 
         foreach (var funcion in new[]
         {
@@ -130,7 +130,7 @@ public class OverlayJsModuleOverlaysTests : Ph4BlazorTestContext
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }

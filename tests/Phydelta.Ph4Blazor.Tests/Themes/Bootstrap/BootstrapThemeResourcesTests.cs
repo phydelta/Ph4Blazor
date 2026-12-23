@@ -12,14 +12,14 @@ namespace Phydelta.Ph4Blazor.Tests.Themes.Bootstrap;
 /// </summary>
 public partial class BootstrapThemeResourcesTests
 {
-    private static readonly string Proyecto = Path.Combine(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor.Themes.Bootstrap");
-    private static readonly string Wwwroot = Path.Combine(Proyecto, "wwwroot");
+    private static readonly string Proyecto = Path.Join(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor.Themes.Bootstrap");
+    private static readonly string Wwwroot = Path.Join(Proyecto, "wwwroot");
 
     private static string RaizDelRepositorio()
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }
@@ -29,7 +29,7 @@ public partial class BootstrapThemeResourcesTests
     }
 
     private static string Recurso(string ruta) =>
-        Path.Combine(Wwwroot, ruta[BootstrapThemeAssets.BasePath.Length..].Replace('/', Path.DirectorySeparatorChar));
+        Path.Join(Wwwroot, ruta[BootstrapThemeAssets.BasePath.Length..].Replace('/', Path.DirectorySeparatorChar));
 
     [Fact]
     public void Package_SourceFiles_DoNotContainJavaScript()
@@ -57,14 +57,14 @@ public partial class BootstrapThemeResourcesTests
     public void Wwwroot_ByDefault_IncludesCompatLayerAndBootstrapLicense()
     {
         Assert.True(File.Exists(Recurso(BootstrapThemeAssets.CompatStylesheet)));
-        Assert.Contains("MIT License", File.ReadAllText(Path.Combine(Wwwroot, "css", "bootstrap-LICENSE.txt")), StringComparison.Ordinal);
+        Assert.Contains("MIT License", File.ReadAllText(Path.Join(Wwwroot, "css", "bootstrap-LICENSE.txt")), StringComparison.Ordinal);
     }
 
     [Fact]
     public void Bootstrap_VersionedCopy_IsSameVersionAsPhoenixTheme()
     {
         using var lockPhoenix = JsonDocument.Parse(File.ReadAllText(
-            Path.Combine(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor.Themes.Phoenix", "package-lock.json")));
+            Path.Join(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor.Themes.Phoenix", "package-lock.json")));
         var esperada = lockPhoenix.RootElement.GetProperty("packages").GetProperty("node_modules/bootstrap")
             .GetProperty("version").GetString();
 
@@ -74,7 +74,7 @@ public partial class BootstrapThemeResourcesTests
             Assert.Equal(esperada, VersionDeBootstrap().Match(cabecera).Groups[1].Value);
         }
 
-        Assert.Contains($"Bootstrap {esperada}", File.ReadAllText(Path.Combine(Proyecto, "THIRD-PARTY-NOTICES.md")), StringComparison.Ordinal);
+        Assert.Contains($"Bootstrap {esperada}", File.ReadAllText(Path.Join(Proyecto, "THIRD-PARTY-NOTICES.md")), StringComparison.Ordinal);
     }
 
     [Fact]

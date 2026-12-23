@@ -47,15 +47,37 @@ jobs:
         with:
           global-json-file: global.json
 
-      # build-mode: none analyses the sources without compiling them.
+      # C# is compiled: without compiling, CodeQL does not see the code that Razor generates and reports as unused or
+      # read-only what the markup uses. The other languages are not compiled.
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
-          build-mode: none
+          build-mode: ${{ matrix.language == 'csharp' && 'manual' || 'none' }}
           config-file: ./.github/codeql/codeql-config.yml
+
+      - name: Build
+        if: matrix.language == 'csharp'
+        run: dotnet build Ph4Blazor.slnx -c Release -p:UseSharedCompilation=false
 
       - name: Analyze
         uses: github/codeql-action/analyze@v4
         with:
+          category: /language:${{ matrix.language }}
+          output: sarif-results
+          upload: ${{ matrix.language == 'csharp' && 'never' || 'always' }}
+
+      # paths-ignore has no effect on compiled languages: the results in the code written by the source generators (obj/)
+      # are removed before uploading them.
+      - name: Remove the results in generated code
+        if: matrix.language == 'csharp'
+        run: |
+          jq 'del(.runs[].results[]? | select(.locations[0].physicalLocation.artifactLocation.uri // "" | test("(^|/)obj/")))' \
+            sarif-results/csharp.sarif > csharp-filtered.sarif
+
+      - name: Upload the results
+        if: matrix.language == 'csharp'
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: csharp-filtered.sarif
           category: /language:${{ matrix.language }}

@@ -56,7 +56,7 @@ public class MapTypesTests
     [Fact]
     public void Package_LeafletAndPluginsCopiedWithLicenses()
     {
-        var vendor = Path.Combine(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor.Integrations.Maps", "wwwroot", "vendor");
+        var vendor = Path.Join(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor.Integrations.Maps", "wwwroot", "vendor");
         string[] ficheros =
         [
             "leaflet/leaflet.js", "leaflet/leaflet.css", "leaflet/LICENSE.txt", "leaflet/images/marker-icon.png",
@@ -66,18 +66,18 @@ public class MapTypesTests
             "leaflet.tilelayer.colorfilter/leaflet-tilelayer-colorfilter.js", "leaflet.tilelayer.colorfilter/LICENSE.txt",
         ];
 
-        Assert.All(ficheros, f => Assert.True(File.Exists(Path.Combine(vendor, f)), f));
-        Assert.Contains("window.L=", File.ReadAllText(Path.Combine(vendor, "leaflet", "leaflet.js")), StringComparison.Ordinal);
-        Assert.Contains("updateColorFilter", File.ReadAllText(Path.Combine(vendor, "leaflet.tilelayer.colorfilter", "leaflet-tilelayer-colorfilter.js")),
+        Assert.All(ficheros, f => Assert.True(File.Exists(Path.Join(vendor, f)), f));
+        Assert.Contains("window.L=", File.ReadAllText(Path.Join(vendor, "leaflet", "leaflet.js")), StringComparison.Ordinal);
+        Assert.Contains("updateColorFilter", File.ReadAllText(Path.Join(vendor, "leaflet.tilelayer.colorfilter", "leaflet-tilelayer-colorfilter.js")),
             StringComparison.Ordinal);
-        Assert.DoesNotContain("sourceMappingURL", File.ReadAllText(Path.Combine(vendor, "leaflet.markercluster", "leaflet.markercluster.js")),
+        Assert.DoesNotContain("sourceMappingURL", File.ReadAllText(Path.Join(vendor, "leaflet.markercluster", "leaflet.markercluster.js")),
             StringComparison.Ordinal);
     }
 
     [Fact]
     public void Module_WithoutEvalOrCdn()
     {
-        var modulo = File.ReadAllText(Path.Combine(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor.Integrations.Maps", "LeafletMap.razor.js"));
+        var modulo = File.ReadAllText(Path.Join(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor.Integrations.Maps", "LeafletMap.razor.js"));
 
         Assert.DoesNotContain("eval(", modulo, StringComparison.Ordinal);
         Assert.DoesNotContain("new Function", modulo, StringComparison.Ordinal);
@@ -90,7 +90,7 @@ public class MapTypesTests
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }

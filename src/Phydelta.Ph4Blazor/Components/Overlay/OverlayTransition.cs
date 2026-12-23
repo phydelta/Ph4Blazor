@@ -41,7 +41,7 @@ internal sealed class OverlayTransition(Func<OverlayJsModule> module, Action ren
     private bool _leavingHandled;
     private bool _syncing;
     private bool _resync;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     /// <summary>Current phase.</summary>
     public OverlayPhase Phase { get; private set; }

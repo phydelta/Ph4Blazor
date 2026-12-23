@@ -153,7 +153,7 @@ public sealed class ValidadorDelAlta : ComponentBase, IDisposable
 
     private void AlCambiar(object? sender, FieldChangedEventArgs e)
     {
-        if (_contexto!.Model is not AltaEnPasos alta || e.FieldIdentifier.Model != alta)
+        if (_contexto!.Model is not AltaEnPasos alta || !ReferenceEquals(e.FieldIdentifier.Model, alta))
         {
             return;
         }

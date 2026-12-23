@@ -44,7 +44,7 @@ public partial class CountUp : IAsyncDisposable
     private bool _initialized;
     private bool _ready;
     private bool _reducedMotion;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     [Inject] private TimeProvider TimeProvider { get; set; } = default!;
 

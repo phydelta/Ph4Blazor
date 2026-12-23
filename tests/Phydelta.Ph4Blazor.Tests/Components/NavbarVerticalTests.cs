@@ -347,7 +347,7 @@ public class NavbarVerticalTests : Ph4BlazorTestContext
     public async Task Dispose_StopsListeningToTheme()
     {
         ConfigurarTema();
-        var cut = Render<NavbarVertical>(p => p.Add(x => x.Menu, Menu));
+        Render<NavbarVertical>(p => p.Add(x => x.Menu, Menu));
         var estado = Services.GetRequiredService<ThemeState>();
 
         await DisposeComponentsAsync();
