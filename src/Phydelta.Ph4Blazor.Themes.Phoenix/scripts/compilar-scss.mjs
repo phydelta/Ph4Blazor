@@ -60,7 +60,8 @@ const compatDelPaquete = join(raiz, 'obj', 'scss', 'ph4blazor-compat.css');
 // Dart Sass deprecation warnings for using @import and the global functions, as Bootstrap 5.3 does. They are silenced
 // explicitly: there will be no migration to @use until Bootstrap does it. Bootstrap's own (node_modules) ones
 // silencia quietDeps.
-const deprecacionesSilenciadas = ['import', 'global-builtin', 'color-functions', 'if-function'];
+// The color functions removed in Dart Sass 2 that Bootstrap still calls are defined in Styles/_compat-sass-2.scss.
+const deprecacionesSilenciadas = ['import', 'global-builtin', 'if-function'];
 
 const avisos = [];
 const logger = {

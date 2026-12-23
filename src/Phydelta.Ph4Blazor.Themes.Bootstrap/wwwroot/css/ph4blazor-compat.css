@@ -1889,7 +1889,8 @@
 .p4b-prose :where(h1, h2, h3, h4, h5, h6)[id] {
   scroll-margin-block-start: 5rem;
 }
-.p4b-prose :where(h2 + *, h3 + *, h4 + *, h5 + *, h6 + *) {
+/* The + goes outside :where(): Dart Sass 2 loses it inside when the Phoenix theme is compiled (Bootstrap extends h2…h6). */
+.p4b-prose :where(h2, h3, h4, h5, h6) + * {
   margin-block-start: 0;
 }
 /* Heading anchors (markdown-it-anchor: .header-anchor; GitHub: .anchor; rehype-autolink-headings:

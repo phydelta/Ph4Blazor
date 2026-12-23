@@ -13,7 +13,7 @@
     "bootstrap": "~5.3.8",
     "postcss": "~8.5.35",
     "rtlcss": "~4.5.0",
-    "sass": "~1.107.1",
+    "sass": "~2.2.0",
     "source-map-js": "~1.3.0"
   },
   "browserslist": [

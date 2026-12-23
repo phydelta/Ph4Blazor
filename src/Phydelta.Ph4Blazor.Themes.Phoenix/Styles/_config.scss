@@ -1,4 +1,5 @@
 // Common configuration (emits no CSS): Bootstrap functions, theme tokens and Bootstrap variables.
+@import 'compat-sass-2';
 @import 'bootstrap/scss/functions';
 
 $prefix: 'phoenix-';

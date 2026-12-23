@@ -181,6 +181,9 @@ which had no effect since `phoenix-apps.css` stopped existing.
 - Repository security: CodeQL analysis (C#, JavaScript and workflows), Dependabot, `CODEOWNERS`, protected release tags
   and approval before publishing. From the next release, the packages attached to the GitHub release carry a build
   provenance attestation. README rewritten.
+- `Phydelta.Ph4Blazor.Themes.Phoenix` is compiled with **Dart Sass 2**. Bootstrap 5.3 does not support it by itself: the
+  new `scss/_compat-sass-2.scss` defines the color functions it needs. The look does not change. Whoever recompiles the
+  theme needs Dart Sass 1.79 or later.
 - GitHub Actions workflows on the Node.js 24 versions of the actions: `actions/checkout@v7` and
   `actions/upload-artifact@v7` (`NuGet/login@v1` already runs on Node.js 24).
 - **The repository moves to GitHub** (#121, ADR-021): `phydelta/Ph4Blazor` becomes the main repository (issues,
