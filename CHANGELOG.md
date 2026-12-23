@@ -178,6 +178,8 @@ which had no effect since `phoenix-apps.css` stopped existing.
 
 ### Changed
 
+- GitHub Actions workflows on the Node.js 24 versions of the actions: `actions/checkout@v7` and
+  `actions/upload-artifact@v7` (`NuGet/login@v1` already runs on Node.js 24).
 - **The repository moves to GitHub** (#121, ADR-021): `phydelta/Ph4Blazor` becomes the main repository (issues,
   pull requests, CI and releases). The Gitea workflows (`.gitea/`) and the publishing to the private NuGet feed
   (`ci/publicar-release.sh`) are removed; releases publish on nuget.org with Trusted Publishing and create the GitHub
