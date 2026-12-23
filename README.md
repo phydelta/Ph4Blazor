@@ -8,10 +8,14 @@
 Native **Blazor** components for **Bootstrap 5.3**, with the look kept apart from the behavior: the components ship no
 theme CSS, and an interchangeable theme package decides how they look.
 
+**[Live demo and documentation: ph4blazor.phydelta.net](https://ph4blazor.phydelta.net)**
+
+<a href="https://ph4blazor.phydelta.net">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.webp">
   <img src="docs/images/dashboard-light.webp" alt="E-commerce dashboard of the demo, built with Ph4Blazor components">
 </picture>
+</a>
 
 ## Features
 
