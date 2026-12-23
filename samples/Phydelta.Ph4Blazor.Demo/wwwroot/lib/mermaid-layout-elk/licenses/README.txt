@@ -1,6 +1,6 @@
-@mermaid-js/layout-elk 1.0.2 (MIT, LICENSE.txt) y las dependencias que pueden ir dentro de sus fragmentos
-(chunks/*.js), con su licencia. elkjs, el motor de maquetación, es EPL-2.0. DOMPurify se usa bajo Apache-2.0 (doble
-licencia MPL-2.0 o Apache-2.0).
+@mermaid-js/layout-elk 1.0.2 (MIT, LICENSE.txt) and the dependencies that may be inside its fragments
+(chunks/*.js), with their license. elkjs, the layout engine, is EPL-2.0. DOMPurify is used under Apache-2.0
+(dual-licensed MPL-2.0 or Apache-2.0).
 
 commander@15.1.0  MIT  (licenses/commander@15.1.0.txt)
 commander@7.2.0  MIT  (licenses/commander@7.2.0.txt)

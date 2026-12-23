@@ -212,7 +212,7 @@ internal sealed class OverlayJsModule(IJSRuntime js) : IAsyncDisposable
     }
 
     // BL0016 (.NET 11): the caller wraps the call in try/catch (JSDisconnectedException, InvalidOperationException, ...).
-    [SuppressMessage("Usage", "BL0016", Justification = "Quien llama captura las excepciones de interop.")]
+    [SuppressMessage("Usage", "BL0016", Justification = "The caller catches the interop exceptions.")]
     private Task<IJSObjectReference> GetModuleAsync() =>
         _module ??= js.InvokeAsync<IJSObjectReference>("import", ModulePath).AsTask();
 

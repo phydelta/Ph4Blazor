@@ -112,7 +112,7 @@ const functions = new Map();
  */
 export function registerFunction(name, fn) {
   if (typeof name !== 'string' || !/^[\w.-]+$/.test(name) || typeof fn !== 'function') {
-    throw new Error('registerFunction(name, fn): nombre [A-Za-z0-9_.-] y función.');
+    throw new Error('registerFunction(name, fn): name [A-Za-z0-9_.-] and a function.');
   }
   functions.set(name, fn);
 }
@@ -449,7 +449,7 @@ export function registerMap(name, geoJson, url) {
       ? Promise.resolve(JSON.parse(geoJson))
       : fetch(url, { credentials: 'same-origin' }).then(r => {
         if (!r.ok) {
-          throw new Error(`No se pudo cargar el mapa «${name}» (${r.status}).`);
+          throw new Error(`Could not load the map "${name}" (${r.status}).`);
         }
         return r.json();
       });
@@ -678,7 +678,7 @@ export async function create(host, dotnet, config) {
     await chart.init();
   } catch (error) {
     // .NET receives a JSException and leaves the container empty: leave a trace in the console.
-    console.error('Phydelta.Ph4Blazor.Charts: no se pudo crear el gráfico.', error);
+    console.error('Phydelta.Ph4Blazor.Charts: the chart could not be created.', error);
     chart.dispose();
     throw error;
   }

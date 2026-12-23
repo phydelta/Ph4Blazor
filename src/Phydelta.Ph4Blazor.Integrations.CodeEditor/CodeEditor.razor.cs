@@ -323,7 +323,7 @@ public partial class CodeEditor : IAsyncDisposable
     }
 
     // Brings the editor what has changed since the last render: value, options, diagnostics and theme.
-    [SuppressMessage("Usage", "BL0016", Justification = "Quien llama captura las excepciones de interop.")]
+    [SuppressMessage("Usage", "BL0016", Justification = "The caller catches the interop exceptions.")]
     private async Task SyncAsync()
     {
         if (_handle is null)
@@ -518,7 +518,7 @@ public partial class CodeEditor : IAsyncDisposable
         }
     }
 
-    [SuppressMessage("Usage", "BL0016", Justification = "Quien llama captura las excepciones de interop.")]
+    [SuppressMessage("Usage", "BL0016", Justification = "The caller catches the interop exceptions.")]
     private async Task DisposeHandleAsync()
     {
         var handle = _handle;

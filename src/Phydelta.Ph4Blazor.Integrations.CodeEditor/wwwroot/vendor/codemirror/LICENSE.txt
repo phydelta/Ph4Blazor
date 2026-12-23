@@ -1,4 +1,4 @@
-Licencias de los paquetes incluidos en codemirror.js (todos MIT).
+Licenses of the packages included in codemirror.js (all MIT).
 
 ==============================================================================
 @codemirror/autocomplete@6.20.4

@@ -11,7 +11,7 @@
       3. PhoenixIncluirCss: adds the freshly generated CSS to Content so that it enters as a static web asset
          (in a clean build it did not exist when the project was evaluated).
 
-    Propiedades:
+    Properties:
       PhoenixSkipScss=true  Does not compile the SCSS (machines without Node). The CSS already in wwwroot/css is used.
   -->
 
@@ -22,7 +22,7 @@
     <_PhoenixNodeModules>$(MSBuildProjectDirectory)/node_modules/</_PhoenixNodeModules>
     <_PhoenixMarcaNpm>$(_PhoenixNodeModules).package-lock.json</_PhoenixMarcaNpm>
     <_PhoenixSalidaCss>$(MSBuildProjectDirectory)/wwwroot/css/</_PhoenixSalidaCss>
-    <_PhoenixMensajeSinNode>Phydelta.Ph4Blazor.Themes.Phoenix necesita Node.js (18 o superior) y npm en el PATH para compilar el SCSS del tema. Instálalo (https://nodejs.org; en Alpine: apk add nodejs npm) o compila con -p:PhoenixSkipScss=true para usar el CSS que ya exista en wwwroot/css.</_PhoenixMensajeSinNode>
+    <_PhoenixMensajeSinNode>Phydelta.Ph4Blazor.Themes.Phoenix needs Node.js (18 or later) and npm on the PATH to compile the SCSS of the theme. Install it (https://nodejs.org; on Alpine: apk add nodejs npm) or build with -p:PhoenixSkipScss=true to use the CSS already in wwwroot/css.</_PhoenixMensajeSinNode>
   </PropertyGroup>
 
   <ItemGroup>
@@ -55,14 +55,14 @@
   <Target Name="PhoenixNpmCi" Condition="'$(_PhoenixScssActivo)' == 'true'"
           Inputs="@(_PhoenixEntradaNpm)" Outputs="$(_PhoenixMarcaNpm)">
     <CallTarget Targets="_PhoenixComprobarNode" />
-    <Message Importance="high" Text="Phydelta.Ph4Blazor.Themes.Phoenix: npm ci (dependencias del pipeline SCSS)" />
+    <Message Importance="high" Text="Phydelta.Ph4Blazor.Themes.Phoenix: npm ci (dependencies of the SCSS pipeline)" />
     <!-- npm output must not become MSBuild warnings/errors (TreatWarningsAsErrors). -->
     <Exec Command="npm ci --no-audit --no-fund" WorkingDirectory="$(MSBuildProjectDirectory)"
           IgnoreStandardErrorWarningFormat="true" IgnoreExitCode="true" StandardErrorImportance="normal">
       <Output TaskParameter="ExitCode" PropertyName="_PhoenixNpmExitCode" />
     </Exec>
     <Error Condition="'$(_PhoenixNpmExitCode)' != '0'" Code="P4B0002"
-           Text="Phydelta.Ph4Blazor.Themes.Phoenix: falló 'npm ci' (código $(_PhoenixNpmExitCode)). Revisa los mensajes anteriores." />
+           Text="Phydelta.Ph4Blazor.Themes.Phoenix: 'npm ci' failed (exit code $(_PhoenixNpmExitCode)). Check the previous messages." />
     <!-- npm rewrites this file on every install; it is touched so that the marker is always newer. -->
     <Touch Files="$(_PhoenixMarcaNpm)" AlwaysCreate="true" />
   </Target>
@@ -76,7 +76,7 @@
       <Output TaskParameter="ExitCode" PropertyName="_PhoenixSassExitCode" />
     </Exec>
     <Error Condition="'$(_PhoenixSassExitCode)' != '0'" Code="P4B0003"
-           Text="Phydelta.Ph4Blazor.Themes.Phoenix: falló la compilación del SCSS (código $(_PhoenixSassExitCode)). Revisa los mensajes anteriores." />
+           Text="Phydelta.Ph4Blazor.Themes.Phoenix: SCSS compilation failed (exit code $(_PhoenixSassExitCode)). Check the previous messages." />
     <!-- If the build does not rewrite a file (same content), it must not be left out of date. -->
     <Touch Files="@(_PhoenixSalidaScss)" />
   </Target>
@@ -86,7 +86,7 @@
   <Target Name="PhoenixIncluirCss" BeforeTargets="ResolveProjectStaticWebAssets" DependsOnTargets="PhoenixCompilarScss"
           Condition="'$(NoBuild)' != 'true'">
     <Message Condition="'$(PhoenixSkipScss)' == 'true'" Importance="high"
-             Text="Phydelta.Ph4Blazor.Themes.Phoenix: compilación SCSS desactivada (PhoenixSkipScss=true); se usa el CSS existente en wwwroot/css." />
+             Text="Phydelta.Ph4Blazor.Themes.Phoenix: SCSS compilation disabled (PhoenixSkipScss=true); the existing CSS in wwwroot/css is used." />
     <ItemGroup>
       <Content Remove="wwwroot/css/**" />
       <Content Include="wwwroot/css/**" />

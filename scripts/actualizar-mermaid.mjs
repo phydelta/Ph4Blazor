@@ -55,7 +55,7 @@ function importsDe(codigo) {
 
 const temporal = mkdtempSync(join(tmpdir(), 'p4b-mermaid-'));
 try {
-  console.log(`Descargando mermaid@${version}…`);
+  console.log(`Downloading mermaid@${version}…`);
   const npm = [
     'install', '--no-save', '--no-package-lock', '--ignore-scripts', '--no-audit', '--no-fund', '--omit=dev',
     '--prefix', temporal, `mermaid@${version}`,
@@ -76,7 +76,7 @@ try {
   const limpiar = codigo => codigo.replace(/\n?\/\/# sourceMappingURL=\S*\s*$/, '');
   const entrada = limpiar(readFileSync(join(dist, 'mermaid.esm.min.mjs'), 'utf8'));
   if (!/\bexport\s*\{/.test(entrada)) {
-    throw new Error('mermaid.esm.min.mjs ya no es un módulo ES: revisa el script.');
+    throw new Error('mermaid.esm.min.mjs is no longer an ES module: check the script.');
   }
 
   // Fragments reachable from the entry, without entering ELK.
@@ -92,7 +92,7 @@ try {
 
     const fichero = join(origenFragmentos, `${nombre}.mjs`);
     if (!existsSync(fichero)) {
-      throw new Error(`No se encuentra el fragmento ${nombre}.mjs: revisa el script.`);
+      throw new Error(`Fragment ${nombre}.mjs not found: check the script.`);
     }
 
     if (esElk(nombre)) {
@@ -105,14 +105,14 @@ try {
     const { estaticos, dinamicos } = importsDe(codigo);
     for (const otro of estaticos) {
       if (esElk(otro)) {
-        throw new Error(`${nombre} importa ELK de forma estática: no se puede dejar fuera. Revisa el script.`);
+        throw new Error(`${nombre} imports ELK statically: it cannot be left out. Check the script.`);
       }
     }
     pendientes.push(...estaticos, ...dinamicos);
   }
 
   if (elk.length !== 1) {
-    throw new Error(`Se esperaba un fragmento de ELK y hay ${elk.length}: revisa el script.`);
+    throw new Error(`Expected one ELK fragment and found ${elk.length}: check the script.`);
   }
 
   if (existsSync(destino)) {
@@ -121,7 +121,7 @@ try {
   mkdirSync(join(destino, 'chunks'), { recursive: true });
   mkdirSync(join(destino, 'licenses'), { recursive: true });
 
-  const cabecera = `/*! Mermaid ${versionReal} | MIT | https://mermaid.js.org | Ver licenses/README.txt */\n`;
+  const cabecera = `/*! Mermaid ${versionReal} | MIT | https://mermaid.js.org | See licenses/README.txt */\n`;
   const reescribir = (codigo, prefijo) =>
     codigo.replace(IMPORT, (_, antes, comilla, ruta) => `${antes}${comilla}./${prefijo}${ruta.split('/').pop()}.js${comilla}`);
 
@@ -130,7 +130,7 @@ try {
   for (const [nombre, codigo] of fragmentos) {
     const salida = reescribir(codigo, '');
     if (/["']\.\/[\w./-]+\.mjs["']/.test(salida)) {
-      throw new Error(`${nombre} conserva imports .mjs: revisa el script.`);
+      throw new Error(`${nombre} still has .mjs imports: check the script.`);
     }
     writeFileSync(join(destino, 'chunks', `${nombre}.js`), salida.trimEnd() + '\n');
     bytes += statSync(join(destino, 'chunks', `${nombre}.js`)).size;
@@ -138,7 +138,7 @@ try {
 
   // ELK: Mermaid's dynamic import (`layout: elk`) fails with a clear message.
   writeFileSync(join(destino, 'chunks', `${elk[0]}.js`),
-    '// El motor de maquetación ELK (elkjs, EPL-2.0) no se incluye en Phydelta.Ph4Blazor.Integrations.Diagrams.\n' +
+    '// The ELK layout engine (elkjs, EPL-2.0) is not included in Phydelta.Ph4Blazor.Integrations.Diagrams.\n' +
     "throw new Error('Phydelta.Ph4Blazor.Integrations.Diagrams does not include the ELK layout engine (layout: elk, EPL-2.0). Host @mermaid-js/layout-elk in the application and add it to MermaidDiagramOptions.LayoutLoaders (AddMermaidDiagrams), or use the default layout.');\n");
 
   // Licenses: Mermaid and its dependencies (except the TypeScript types, which have no code, and elkjs, which is not included).
@@ -183,17 +183,17 @@ try {
     if (licencia) {
       copyFileSync(join(ruta, licencia), join(destino, 'licenses', fichero));
     }
-    const tipo = typeof p.license === 'string' ? p.license : p.license?.type ?? 'ver el paquete';
+    const tipo = typeof p.license === 'string' ? p.license : p.license?.type ?? 'see the package';
     indice.push(`${p.name}@${p.version}  ${tipo}${licencia ? `  (licenses/${fichero})` : ''}`);
   }
   indice.sort();
   writeFileSync(join(destino, 'licenses', 'README.txt'),
-    `Mermaid ${versionReal} (MIT, LICENSE.txt y THIRD_PARTY_NOTICES.txt) y las dependencias que pueden ir dentro de sus\n` +
-    'fragmentos (chunks/*.js), con su licencia. DOMPurify se usa bajo Apache-2.0 (doble licencia MPL-2.0 o Apache-2.0).\n' +
-    'No se incluye elkjs (EPL-2.0): el motor de maquetación ELK no va en el paquete.\n\n' + indice.join('\n') + '\n');
+    `Mermaid ${versionReal} (MIT, LICENSE.txt and THIRD_PARTY_NOTICES.txt) and the dependencies that may be inside its\n` +
+    'fragments (chunks/*.js), with their license. DOMPurify is used under Apache-2.0 (dual-licensed MPL-2.0 or Apache-2.0).\n' +
+    'elkjs (EPL-2.0) is not included: the ELK layout engine is not in the package.\n\n' + indice.join('\n') + '\n');
 
-  console.log(`Mermaid ${versionReal} copiado en ${destino}: ${fragmentos.size} fragmentos, ` +
-    `${(bytes / 1024 / 1024).toFixed(1)} MB, ${indice.length} dependencias con licencia. ELK fuera (${elk[0]}).`);
+  console.log(`Mermaid ${versionReal} copied to ${destino}: ${fragmentos.size} fragments, ` +
+    `${(bytes / 1024 / 1024).toFixed(1)} MB, ${indice.length} dependencies with a license. ELK left out (${elk[0]}).`);
 } finally {
   rmSync(temporal, { recursive: true, force: true });
 }

@@ -16,7 +16,7 @@ OSCURO = dict(fondo="#1c2436", fondo2="#222c42", linea="#cdd3e2", suave="#5b6580
               peligro="#f26965", exito="#53c43a")
 
 CABECERA = '<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">\n' \
-           '<!-- {desc} Dibujo propio de la demo de Ph4Blazor (#120), licencia MIT. -->\n'
+           '<!-- {desc} Original drawing of the Ph4Blazor demo (#120), MIT license. -->\n'
 
 
 def guardar(ruta, w, h, desc, cuerpo):
@@ -53,7 +53,7 @@ def montanas():
     for base, amp, pasos, color, _ in capas:
         s += f'<path d="{cresta(rng, w, base, amp, pasos, h)}" fill="{color}"/>\n'
         s += f'<rect y="{base - 40}" width="{w}" height="{h - base + 40}" fill="url(#niebla)" opacity=".5"/>\n'
-    guardar("fondos/montanas.svg", w, h, "Cordillera entre la niebla (fondo claro).", s)
+    guardar("fondos/montanas.svg", w, h, "Mountain range in the mist (light background).", s)
 
 
 def mar():
@@ -87,7 +87,7 @@ def mar():
             x += largo
         s += f'<path d="{d}" fill="none" stroke="#c3cee3" stroke-opacity="{.35 - .25 * k:.2f}" stroke-width="{1 + 3 * k:.1f}"/>\n'
         y += 10 + 70 * k
-    guardar("fondos/mar.svg", w, h, "Mar de noche con luna (fondo oscuro).", s)
+    guardar("fondos/mar.svg", w, h, "Sea at night with a moon (dark background).", s)
 
 
 def curvas():
@@ -96,7 +96,7 @@ def curvas():
     s = ('<path d="M0 0 C60 200 180 380 395 470 L0 470 Z" fill="#3874ff" opacity=".07"/>\n'
          '<path d="M0 250 C140 330 260 370 395 385 L395 470 L0 470 Z" fill="#3874ff" opacity=".08"/>\n'
          '<path d="M0 360 C90 400 160 440 220 470 L0 470 Z" fill="#3874ff" opacity=".08"/>\n')
-    guardar("fondos/curvas.svg", w, h, "Curvas suaves para el panel lateral del inicio de sesión.", s)
+    guardar("fondos/curvas.svg", w, h, "Smooth curves for the side panel of the sign-in page.", s)
 
 
 def nubes_y_suelo(p, w, h, suelo_y):
@@ -216,20 +216,20 @@ def avatares():
             s += f'<path d="M64 84 C62 52 86 42 102 44 C126 44 140 60 136 84 C128 68 116 62 100 62 C84 62 72 70 64 84 Z" fill="{pelos[i]}"/>\n'
         s += f'<circle cx="87" cy="88" r="4" fill="#2a2a2a"/><circle cx="113" cy="88" r="4" fill="#2a2a2a"/>\n' \
              f'<path d="M90 104 q10 8 20 0" fill="none" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round"/>\n'
-        guardar(f"avatares/avatar-{i + 1}.svg", 200, 200, f"Avatar de ejemplo {i + 1}.", s)
+        guardar(f"avatares/avatar-{i + 1}.svg", 200, 200, f"Sample avatar {i + 1}.", s)
     s = ('<rect width="200" height="200" fill="#e3e6ed"/>\n'
          '<circle cx="100" cy="80" r="36" fill="#a2a9b9"/>\n'
          '<path d="M30 200 C30 150 65 126 100 126 C135 126 170 150 170 200 Z" fill="#a2a9b9"/>\n')
-    guardar("avatares/sin-foto.svg", 200, 200, "Avatar para usuarios sin foto.", s)
+    guardar("avatares/sin-foto.svg", 200, 200, "Avatar for users without a photo.", s)
 
 
 montanas(); mar(); curvas(); avatares()
-for nombre, fn, desc in (("error-403", error403, "Ilustración del error 403 (acceso denegado)."),
-                         ("error-404", error404, "Ilustración del error 404 (página no encontrada)."),
-                         ("error-500", error500, "Ilustración del error 500 (error del servidor)."),
-                         ("acceso", acceso, "Ilustración del inicio de sesión."),
-                         ("hecho", hecho, "Ilustración de tarea terminada (sesión cerrada, alta completada).")):
-    for sufijo, paleta, tema in (("", CLARO, "Tema claro."), ("-oscuro", OSCURO, "Tema oscuro.")):
+for nombre, fn, desc in (("error-403", error403, "Illustration of error 403 (access denied)."),
+                         ("error-404", error404, "Illustration of error 404 (page not found)."),
+                         ("error-500", error500, "Illustration of error 500 (server error)."),
+                         ("acceso", acceso, "Sign-in illustration."),
+                         ("hecho", hecho, "Illustration of a finished task (signed out, registration completed).")):
+    for sufijo, paleta, tema in (("", CLARO, "Light theme."), ("-oscuro", OSCURO, "Dark theme.")):
         w, h, cuerpo = fn(paleta)
         guardar(f"ilustraciones/{nombre}{sufijo}.svg", w, h, f"{desc} {tema}", cuerpo)
 print("ok")

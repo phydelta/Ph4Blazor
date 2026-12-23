@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="890" height="700" viewBox="0 0 890 700">
-<!-- Ilustración del error 404 (página no encontrada). Tema claro. Dibujo propio de la demo de Ph4Blazor (#120), licencia MIT. -->
+<!-- Illustration of error 404 (page not found). Light theme. Original drawing of the Ph4Blazor demo (#120), MIT license. -->
 <path d="M89 640 A356 434 0 0 1 801 640 Z" fill="#e8eefc"/>
 <g fill="none" stroke="#9fa6bc" stroke-width="5" stroke-linecap="round"><path d="M75 150 h150"/><path d="M102 150 a24 24 0 0 1 41 -17 a34 34 0 0 1 58 17"/></g>
 <g fill="none" stroke="#9fa6bc" stroke-width="5" stroke-linecap="round"><path d="M658 110 h123"/><path d="M681 110 a20 20 0 0 1 34 -14 a28 28 0 0 1 48 14"/></g>

@@ -1,6 +1,6 @@
-Mermaid 12.4.1 (MIT, LICENSE.txt y THIRD_PARTY_NOTICES.txt) y las dependencias que pueden ir dentro de sus
-fragmentos (chunks/*.js), con su licencia. DOMPurify se usa bajo Apache-2.0 (doble licencia MPL-2.0 o Apache-2.0).
-No se incluye elkjs (EPL-2.0): el motor de maquetación ELK no va en el paquete.
+Mermaid 12.4.1 (MIT, LICENSE.txt and THIRD_PARTY_NOTICES.txt) and the dependencies that may be inside its
+fragments (chunks/*.js), with their license. DOMPurify is used under Apache-2.0 (dual-licensed MPL-2.0 or Apache-2.0).
+elkjs (EPL-2.0) is not included: the ELK layout engine is not in the package.
 
 @antfu/install-pkg@2.1.0  MIT  (licenses/@antfu__install-pkg@2.1.0.txt)
 @braintree/sanitize-url@7.1.2  MIT  (licenses/@braintree__sanitize-url@7.1.2.txt)
@@ -67,7 +67,7 @@ import-meta-resolve@4.2.0  MIT  (licenses/import-meta-resolve@4.2.0.txt)
 internmap@1.0.1  ISC  (licenses/internmap@1.0.1.txt)
 internmap@2.0.3  ISC  (licenses/internmap@2.0.3.txt)
 katex@0.18.10  MIT  (licenses/katex@0.18.10.txt)
-khroma@2.1.0  ver el paquete  (licenses/khroma@2.1.0.txt)
+khroma@2.1.0  see the package  (licenses/khroma@2.1.0.txt)
 layout-base@1.0.2  MIT  (licenses/layout-base@1.0.2.txt)
 layout-base@2.0.1  MIT  (licenses/layout-base@2.0.1.txt)
 lodash-es@4.18.1  MIT  (licenses/lodash-es@4.18.1.txt)

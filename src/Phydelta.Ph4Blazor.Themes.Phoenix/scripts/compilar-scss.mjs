@@ -15,7 +15,7 @@
 // /*rtl:...*/ of Bootstrap in Sass's compressed output). Minification is done by Sass itself
 // (CSS syntax, compressed style) and its sourcemap is chained back to the SCSS.
 //
-// Console output: warnings are written with the prefix "aviso:" (never "warning:") so that MSBuild
+// Console output: warnings are written with the prefix "notice:" (never "warning:") so that MSBuild
 // does not turn them into warnings (the build has TreatWarningsAsErrors). If it fails, it exits with code 1.
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -59,7 +59,7 @@ const compatDelPaquete = join(raiz, 'obj', 'scss', 'ph4blazor-compat.css');
 
 // Dart Sass deprecation warnings for using @import and the global functions, as Bootstrap 5.3 does. They are silenced
 // explicitly: there will be no migration to @use until Bootstrap does it. Bootstrap's own (node_modules) ones
-// silencia quietDeps.
+// are silenced by quietDeps.
 // The color functions removed in Dart Sass 2 that Bootstrap still calls are defined in Styles/_compat-sass-2.scss.
 const deprecacionesSilenciadas = ['import', 'global-builtin', 'if-function'];
 
@@ -67,7 +67,7 @@ const avisos = [];
 const logger = {
   warn(mensaje, { deprecation, span }) {
     const donde = span?.url ? ` (${rutaLegible(fileURLToPath(span.url))}:${span.start.line + 1})` : '';
-    avisos.push(`aviso: sass${deprecation ? ' (deprecación)' : ''}${donde}: ${mensaje.split('\n')[0]}`);
+    avisos.push(`notice: sass${deprecation ? ' (deprecation)' : ''}${donde}: ${mensaje.split('\n')[0]}`);
   },
   debug(mensaje) {
     console.log(`sass: ${mensaje}`);
@@ -108,7 +108,7 @@ async function postProcesar(css, mapaPrevio, plugins, fichero) {
     map: { prev: mapaPrevio, inline: false, annotation: false, sourcesContent: true }
   });
   for (const aviso of resultado.warnings()) {
-    avisos.push(`aviso: ${aviso.plugin ?? 'postcss'} (${fichero}): ${aviso.text}`);
+    avisos.push(`notice: ${aviso.plugin ?? 'postcss'} (${fichero}): ${aviso.text}`);
   }
   // What the plugins generate (prefixes) points to PostCSS's own input: its
   // content is not embedded (it would be the whole stylesheet again inside the .map).
@@ -140,7 +140,7 @@ async function main() {
   mkdirSync(dirname(compatDelPaquete), { recursive: true });
   writeFileSync(compatDelPaquete, compatDelTema());
   const inicio = Date.now();
-  console.log(`Ph4Blazor: compilando SCSS (Dart Sass ${sass.info.split('\t')[1]}) en ${rutaLegible(salida)}`);
+  console.log(`Ph4Blazor: compiling SCSS (Dart Sass ${sass.info.split('\t')[1]}) to ${rutaLegible(salida)}`);
 
   for (const entrada of entradas) {
     const scss = compilarScss(entrada);
@@ -157,11 +157,11 @@ async function main() {
   for (const aviso of avisos) {
     console.log(aviso);
   }
-  console.log(`Ph4Blazor: SCSS compilado en ${((Date.now() - inicio) / 1000).toFixed(1)} s.`);
+  console.log(`Ph4Blazor: SCSS compiled in ${((Date.now() - inicio) / 1000).toFixed(1)} s.`);
 }
 
 main().catch(error => {
   // Sass message with file and line. Without "error:" at the start: MSBuild already reports the exit code.
-  console.error(`Ph4Blazor: falló la compilación del SCSS.\n${error.message ?? error}`);
+  console.error(`Ph4Blazor: SCSS compilation failed.\n${error.message ?? error}`);
   process.exit(1);
 });

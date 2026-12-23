@@ -13,14 +13,13 @@
   </PropertyGroup>
 
   <!-- SourceLink and the repository commit in the package (#121) only when building on GitHub Actions: the SDK includes
-       SourceLink for GitHub. Locally, and on runners that only emulate GitHub Actions (Gitea also exports GITHUB_ACTIONS),
-       the remote may be another server, whose address must not end up in the PDB files or the .nuspec
-       (ci/auditar-paquetes.sh). -->
-  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true' And '$(GITEA_ACTIONS)' != 'true'">
+       SourceLink for GitHub. Locally the remote may be another server, whose address must not end up in the PDB files or the
+       .nuspec (ci/auditar-paquetes.sh). -->
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
     <EnableSourceLink>true</EnableSourceLink>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' != 'true' Or '$(GITEA_ACTIONS)' == 'true'">
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' != 'true'">
     <EnableSourceLink>false</EnableSourceLink>
     <PublishRepositoryUrl>false</PublishRepositoryUrl>
   </PropertyGroup>

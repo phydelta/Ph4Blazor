@@ -24,8 +24,8 @@ fallo() { echo "ERROR: $*"; errores=$((errores + 1)); }
 for id in $(grep -v -E '^\s*(#|$)' "$LISTA"); do
   nupkg="$PAQUETES/$id.$VERSION.nupkg"
   snupkg="$PAQUETES/$id.$VERSION.snupkg"
-  [ -f "$nupkg" ] || { fallo "falta $nupkg"; continue; }
-  [ -f "$snupkg" ] || fallo "falta $snupkg"
+  [ -f "$nupkg" ] || { fallo "missing $nupkg"; continue; }
+  [ -f "$snupkg" ] || fallo "missing $snupkg"
 
   dir="$TMP/$id"
   mkdir -p "$dir/nupkg" "$dir/snupkg"
@@ -33,18 +33,18 @@ for id in $(grep -v -E '^\s*(#|$)' "$LISTA"); do
   [ -f "$snupkg" ] && unzip -q -o "$snupkg" -d "$dir/snupkg"
 
   nuspec="$(ls "$dir"/nupkg/*.nuspec)"
-  grep -q '<license type="expression">MIT</license>' "$nuspec" || fallo "$id: el .nuspec no declara la licencia MIT"
-  grep -q "<projectUrl>$URL_PUBLICA</projectUrl>" "$nuspec" || fallo "$id: el .nuspec no lleva projectUrl $URL_PUBLICA"
-  grep -q -E "<repository [^>]*url=\"$URL_PUBLICA(\.git)?\"" "$nuspec" || fallo "$id: el .nuspec no lleva el repositorio $URL_PUBLICA"
-  grep -o -E '(<projectUrl>| url=")[^<"]*' "$nuspec" | grep -v -q -F "$URL_PUBLICA" && fallo "$id: el .nuspec lleva otra URL"
+  grep -q '<license type="expression">MIT</license>' "$nuspec" || fallo "$id: the .nuspec does not declare the MIT license"
+  grep -q "<projectUrl>$URL_PUBLICA</projectUrl>" "$nuspec" || fallo "$id: the .nuspec does not have the projectUrl $URL_PUBLICA"
+  grep -q -E "<repository [^>]*url=\"$URL_PUBLICA(\.git)?\"" "$nuspec" || fallo "$id: the .nuspec does not have the repository $URL_PUBLICA"
+  grep -o -E '(<projectUrl>| url=")[^<"]*' "$nuspec" | grep -v -q -F "$URL_PUBLICA" && fallo "$id: the .nuspec has another URL"
 
   encontrados="$(grep -r -a -l -i -E "$PROHIBIDO" "$dir" || true)"
   if [ -n "$encontrados" ]; then
     for f in $encontrados; do
-      fallo "$id: contenido prohibido en ${f#"$dir"/}: $(grep -a -o -i -E "$PROHIBIDO" "$f" | sort -u | tr '\n' ' ')"
+      fallo "$id: forbidden content in ${f#"$dir"/}: $(grep -a -o -i -E "$PROHIBIDO" "$f" | sort -u | tr '\n' ' ')"
     done
   fi
-  echo "Auditado $id $VERSION"
+  echo "Audited $id $VERSION"
 done
 
 if [ "$errores" -gt 0 ]; then

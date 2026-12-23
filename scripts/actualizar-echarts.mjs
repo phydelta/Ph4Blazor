@@ -39,7 +39,7 @@ const version = versionDeNpm(i >= 0 && argumentos[i + 1] ? argumentos[i + 1] : V
 
 const temporal = mkdtempSync(join(tmpdir(), 'p4b-echarts-'));
 try {
-  console.log(`Descargando echarts@${version}…`);
+  console.log(`Downloading echarts@${version}…`);
   const npm = [
     'install', '--no-save', '--no-package-lock', '--ignore-scripts', '--no-audit', '--no-fund', '--prefix', temporal,
     `echarts@${version}`,
@@ -57,10 +57,10 @@ try {
   const esm = readFileSync(join(paquete, 'dist', 'echarts.esm.min.mjs'), 'utf8')
     .replace(/\n?\/\/# sourceMappingURL=\S*\s*$/, '');
   if (/\bfrom\s*["']|\bimport\s*\(/.test(esm)) {
-    throw new Error('echarts.esm.min.mjs importa otros módulos: revisa el script.');
+    throw new Error('echarts.esm.min.mjs imports other modules: check the script.');
   }
   if (!/\bexport\s*\{/.test(esm)) {
-    throw new Error('echarts.esm.min.mjs ya no es un módulo ES: revisa el script.');
+    throw new Error('echarts.esm.min.mjs is no longer an ES module: check the script.');
   }
 
   if (existsSync(destino)) {
@@ -68,7 +68,7 @@ try {
   }
   mkdirSync(join(destino, 'i18n'), { recursive: true });
 
-  const cabecera = `/*! Apache ECharts ${versionReal} | Apache License 2.0 | https://echarts.apache.org | Ver LICENSE.txt y NOTICE.txt */\n`;
+  const cabecera = `/*! Apache ECharts ${versionReal} | Apache License 2.0 | https://echarts.apache.org | See LICENSE.txt and NOTICE.txt */\n`;
   writeFileSync(join(destino, 'echarts.js'), cabecera + esm.trimEnd() + '\n');
 
   const i18n = join(paquete, 'lib', 'i18n');
@@ -76,7 +76,7 @@ try {
   for (const fichero of readdirSync(i18n).filter(f => /^lang[\w-]+\.js$/.test(f))) {
     const contenido = readFileSync(join(i18n, fichero), 'utf8');
     if (/\bfrom\s*["']|\bimport\s*\(/.test(contenido) || !/export default/.test(contenido)) {
-      throw new Error(`${fichero} ya no es un módulo ES sin imports: revisa el script.`);
+      throw new Error(`${fichero} is no longer an ES module without imports: check the script.`);
     }
     writeFileSync(join(destino, 'i18n', fichero), contenido.trimEnd() + '\n');
     idiomas++;
@@ -94,12 +94,12 @@ try {
   for (const [dependencia, fichero] of [['zrender', 'LICENSE'], ['tslib', 'LICENSE.txt']]) {
     const origen = join(temporal, 'node_modules', dependencia, fichero);
     if (!existsSync(origen)) {
-      throw new Error(`No se encuentra la licencia de ${dependencia}: revisa el script.`);
+      throw new Error(`License of ${dependencia} not found: check the script.`);
     }
     copyFileSync(origen, join(destino, `LICENSE-${dependencia}.txt`));
   }
 
-  console.log(`Apache ECharts ${versionReal} (y ${idiomas} traducciones) copiado en ${destino}.`);
+  console.log(`Apache ECharts ${versionReal} (and ${idiomas} translations) copied to ${destino}.`);
 } finally {
   rmSync(temporal, { recursive: true, force: true });
 }

@@ -219,7 +219,7 @@ public sealed class HotkeyService : IAsyncDisposable
 
     // Imports the module and reads the system if needed. Returns whether the system has just been determined.
     // BL0016 (.NET 11): the caller wraps the call in try/catch (JSDisconnectedException, InvalidOperationException, ...).
-    [SuppressMessage("Usage", "BL0016", Justification = "Quien llama captura las excepciones de interop.")]
+    [SuppressMessage("Usage", "BL0016", Justification = "The caller catches the interop exceptions.")]
     private async Task<bool> EnsurePlatformAsync()
     {
         _module ??= await _js.InvokeAsync<IJSObjectReference>("import", ModulePath);

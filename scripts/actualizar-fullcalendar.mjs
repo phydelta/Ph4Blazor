@@ -44,12 +44,12 @@ const argumentos = process.argv.slice(2);
 const i = argumentos.indexOf('--version');
 const version = versionDeNpm(i >= 0 && argumentos[i + 1] ? argumentos[i + 1] : VERSION_POR_DEFECTO);
 if (!/^6\./.test(version)) {
-  throw new Error(`Solo se admite FullCalendar 6.x (pedida: ${version}).`);
+  throw new Error(`Only FullCalendar 6.x is supported (requested: ${version}).`);
 }
 
 const temporal = mkdtempSync(join(tmpdir(), 'p4b-fullcalendar-'));
 try {
-  console.log(`Descargando fullcalendar@${version}…`);
+  console.log(`Downloading fullcalendar@${version}…`);
   const npm = [
     'install', '--no-save', '--no-package-lock', '--ignore-scripts', '--no-audit', '--no-fund', '--prefix', temporal,
     `fullcalendar@${version}`,
@@ -66,7 +66,7 @@ try {
   const versionBundle = versionDe('fullcalendar');
   const versionCore = versionDe('@fullcalendar/core');
   if (versionBundle !== versionCore) {
-    throw new Error(`fullcalendar ${versionBundle} y @fullcalendar/core ${versionCore} no coinciden: revisa el script.`);
+    throw new Error(`fullcalendar ${versionBundle} and @fullcalendar/core ${versionCore} do not match: check the script.`);
   }
 
   const leer = (...ruta) =>
@@ -75,10 +75,10 @@ try {
   // 2. Global bundle → ES module.
   const bundle = leer('fullcalendar', 'index.global.min.js').trimEnd();
   if (!/^\/\*![\s\S]*?\*\/\s*var FullCalendar=function\(/.test(bundle)) {
-    throw new Error('index.global.min.js ya no empieza por «var FullCalendar=function(»: revisa el script.');
+    throw new Error('index.global.min.js no longer starts with "var FullCalendar=function(": check the script.');
   }
   if (/(^|[;}\n])\s*(import|export)\s/.test(bundle.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`/g, '""'))) {
-    throw new Error('index.global.min.js contiene import/export: revisa el script.');
+    throw new Error('index.global.min.js contains import/export: check the script.');
   }
 
   // 2b. No injected styles: the function that creates the <style data-fullcalendar> (registerStylesRoot in the source
@@ -87,19 +87,19 @@ try {
   const registro = /function (\w+)\((\w+)\)\{(let (\w+)=\w+\.get\(\2\);if\(!\4\|\|!\4\.isConnected\)\{if\(\4=\2\.querySelector\("style\[data-fullcalendar\]"\))/g;
   const coincidencias = [...bundle.matchAll(registro)];
   if (coincidencias.length !== 1) {
-    throw new Error(`No se encuentra (una sola vez) la función que inyecta los estilos (${coincidencias.length}): revisa el script.`);
+    throw new Error(`The function that injects the styles was not found exactly once (${coincidencias.length}): check the script.`);
   }
   const bundleSinEstilos = bundle.replace(registro,
-    (_, nombre, parametro, cuerpo) => `function ${nombre}(${parametro}){return;/* Ph4Blazor: estilos en fullcalendar.css */${cuerpo}`);
+    (_, nombre, parametro, cuerpo) => `function ${nombre}(${parametro}){return;/* Ph4Blazor: styles in fullcalendar.css */${cuerpo}`);
 
   // 3. Locales → ES module that imports the previous one.
   const idiomas = leer('@fullcalendar', 'core', 'locales-all.global.min.js').trimEnd();
   if (!idiomas.includes('FullCalendar.globalLocales.push(')) {
-    throw new Error('locales-all.global.min.js ya no usa FullCalendar.globalLocales.push: revisa el script.');
+    throw new Error('locales-all.global.min.js no longer uses FullCalendar.globalLocales.push: check the script.');
   }
   const cabeceraIdiomas = /^\/\*![\s\S]*?\*\//.exec(idiomas);
   if (!cabeceraIdiomas) {
-    throw new Error('locales-all.global.min.js no tiene cabecera de licencia: revisa el script.');
+    throw new Error('locales-all.global.min.js has no license header: check the script.');
   }
   const idiomasEsm = cabeceraIdiomas[0] + '\nimport FullCalendar from"./fullcalendar.js";' +
     idiomas.slice(cabeceraIdiomas[0].length).trimStart() + '\n';
@@ -110,13 +110,13 @@ try {
   const declaraciones = [...fuente.matchAll(/var (css_248z\$?\d*) = ("(?:[^"\\]|\\.)*");/g)];
   const inyectadas = [...fuente.matchAll(/injectStyles\((css_248z\$?\d*)\);/g)].map(m => m[1]);
   if (declaraciones.length === 0 || declaraciones.length !== inyectadas.length) {
-    throw new Error(`Se esperaban tantas hojas como llamadas a injectStyles (${declaraciones.length} / ${inyectadas.length}): revisa el script.`);
+    throw new Error(`Expected as many style sheets as injectStyles calls (${declaraciones.length} / ${inyectadas.length}): check the script.`);
   }
   const porNombre = new Map(declaraciones.map(m => [m[1], JSON.parse(m[2])]));
   const css = inyectadas.map(nombre => {
     const texto = porNombre.get(nombre);
     if (texto === undefined) {
-      throw new Error(`injectStyles(${nombre}) sin declaración: revisa el script.`);
+      throw new Error(`injectStyles(${nombre}) without a declaration: check the script.`);
     }
     return texto.trim();
   });
@@ -130,7 +130,7 @@ try {
       return 'url("fcicons.ttf")';
     }));
   if (fuentes.length !== 1 || cssConFuente.some(hoja => /url\(\s*["']?data:/.test(hoja))) {
-    throw new Error(`Se esperaba una sola fuente data: en el CSS (${fuentes.length}) y ninguna otra URL data:: revisa el script.`);
+    throw new Error(`Expected a single data: font in the CSS (${fuentes.length}) and no other data: URL: check the script.`);
   }
 
   const cabecera = `/*! FullCalendar Standard Bundle v${versionBundle} | MIT License | (c) 2024 Adam Shaw | https://fullcalendar.io */\n`;
@@ -142,13 +142,13 @@ try {
   writeFileSync(join(destino, 'locales-all.js'), idiomasEsm);
   writeFileSync(join(destino, 'fullcalendar.css'),
     cabecera +
-    '/* CSS que FullCalendar inyecta desde JS, extraído por scripts/actualizar-fullcalendar.mjs. Único cambio: la fuente de\n' +
-    '   iconos (fcicons) se sirve como fichero en lugar de una URL data:. */\n' +
+    '/* CSS that FullCalendar injects from JS, extracted by scripts/actualizar-fullcalendar.mjs. Only change: the icon font\n' +
+    '   (fcicons) is served as a file instead of a data: URL. */\n' +
     cssConFuente.join('\n') + '\n');
   writeFileSync(join(destino, 'fcicons.ttf'), fuentes[0]);
   copyFileSync(join(modulos, 'fullcalendar', 'LICENSE.md'), join(destino, 'LICENSE.txt'));
 
-  console.log(`FullCalendar ${versionBundle} copiado en ${destino}.`);
+  console.log(`FullCalendar ${versionBundle} copied to ${destino}.`);
 } finally {
   rmSync(temporal, { recursive: true, force: true });
 }
