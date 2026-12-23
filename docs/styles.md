@@ -55,9 +55,11 @@ static web assets:
 
 - The build has `TreatWarningsAsErrors`: the `Exec` tasks use `IgnoreStandardErrorWarningFormat` so that npm/Sass
   output never becomes an MSBuild warning, and the script writes its warnings as `aviso: …`.
-- Dart Sass: the `import`, `global-builtin`, `color-functions` and `if-function` deprecations are explicitly silenced
+- Dart Sass: the `import`, `global-builtin` and `if-function` deprecations are explicitly silenced
   (the theme's SCSS, like Bootstrap 5.3, still uses `@import`); `quietDeps` silences the ones from Bootstrap. If a new
   deprecation appears when Sass is updated, it will show up as `aviso: sass (deprecación)`.
+- Dart Sass 2 removed color functions that Bootstrap 5.3 still calls (`red`, `green`, `blue`, `opacity`):
+  `Styles/_compat-sass-2.scss` defines them. Delete it when Bootstrap no longer needs them.
 - Errors: `P4B0001` (no Node on the PATH), `P4B0002` (`npm ci` failed), `P4B0003` (Sass failed; the message before it
   gives the file and line).
 

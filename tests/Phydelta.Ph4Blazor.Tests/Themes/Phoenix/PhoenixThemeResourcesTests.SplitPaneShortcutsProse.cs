@@ -39,4 +39,14 @@ public partial class PhoenixThemeResourcesTests
         // xxl of the Phoenix theme: 1540px.
         Assert.Contains("@media (max-width: 1539.98px)", css, StringComparison.Ordinal);
     }
+
+    // Dart Sass 2 loses the combinators inside :where() next to something that Bootstrap extends (h2 → .h2): "h2 + *"
+    // became "h2 *" and removed the margin of everything inside a heading.
+    [Fact]
+    public void CompiledSheet_ProseElementAfterHeading_KeepsTheSiblingCombinator()
+    {
+        Assert.SkipUnless(File.Exists(HojaCompilada), "phoenix.css no está compilado.");
+
+        Assert.Matches(@"\.p4b-prose :where\(h2, [^)]*\bh6\b[^)]*\) \+ \*", File.ReadAllText(HojaCompilada));
+    }
 }

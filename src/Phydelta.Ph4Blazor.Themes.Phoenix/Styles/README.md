@@ -8,7 +8,7 @@ generates `wwwroot/css/phoenix[.rtl][.min].css`.
 
 | Step | Files | What it does |
 |---|---|---|
-| 1. Configuration | `_config.scss` → `_tokens.scss`, `_variables-componentes.scss`, `_utilidades.scss` | Bootstrap functions; theme tokens (light and dark palette, grays 50–1100, Nunito Sans, scales, radii, shadows); variables of the Bootstrap components; utility maps. All `!default`, no CSS. |
+| 1. Configuration | `_config.scss` → `_compat-sass-2.scss`, `_tokens.scss`, `_variables-componentes.scss`, `_utilidades.scss` | The color functions that Bootstrap 5.3 calls and Dart Sass 2 removed; Bootstrap functions; theme tokens (light and dark palette, grays 50–1100, Nunito Sans, scales, radii, shadows); variables of the Bootstrap components; utility maps. All `!default`, no CSS. |
 | 2. Bootstrap 5.3 | `bootstrap/scss/*` (from `node_modules`) | Bootstrap in parts with the `phoenix-` prefix, without the utilities API (goes at the end). |
 | 3. Custom properties | `_raiz.scss` | The `--phoenix-*` variables that Bootstrap does not declare: grays with `-rgb`, shades of each color, body levels, layout of the bars. In light and in dark. |
 | 4. Compat layer | `@import 'ph4blazor-compat'` | `ph4blazor-compat.css` from the Bootstrap theme with `--bs-*` → `--phoenix-*`. The script's importer includes it; it does not go through rtlcss. |
@@ -24,4 +24,6 @@ generates `wwwroot/css/phoenix[.rtl][.min].css`.
 - `phoenix.css` must define the classes and variables in
   `tests/Phydelta.Ph4Blazor.Tests/Themes/Phoenix/ContratoDelTemaPhoenix.{Clases,Variables}.txt`. If a component or the
   demo starts using another theme class, add it to the list and define it here.
+- No combinators (`+`, `>`) next to a heading or another class that Bootstrap extends inside `:where()`/`:is()`: Dart
+  Sass 2 loses them. Put them outside: `:where(h2, h3) + *`.
 - No third-party template material: only Bootstrap (MIT).

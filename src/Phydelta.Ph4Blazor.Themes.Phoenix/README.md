@@ -137,7 +137,7 @@ variables (colors, typography, radii…) recompile the theme: the package includ
 (`~/.nuget/packages/phydelta.ph4blazor.themes.phoenix/<version>/scss`), with the compat layer already prepared
 (`ph4blazor-compat.css`).
 
-1. Install Dart Sass and the same Bootstrap version the package uses (5.3.x):
+1. Install Dart Sass (1.79 or later, 2.x included) and the same Bootstrap version the package uses (5.3.x):
 
    ```sh
    npm install --save-dev sass bootstrap@5.3.8
@@ -147,7 +147,10 @@ variables (colors, typography, radii…) recompile the theme: the package includ
    theme's (`_tokens.scss`, `_variables-componentes.scss`) and Bootstrap's are `!default`.
 
    ```scss
-   @import 'bootstrap/scss/functions'; // only if your variables use Bootstrap functions
+   // Only if your variables use Bootstrap functions. compat-sass-2 (in this package) defines the color functions
+   // that Bootstrap 5.3 calls and Dart Sass 2 removed.
+   @import 'compat-sass-2';
+   @import 'bootstrap/scss/functions';
 
    $primary: #e63757;
    $font-family-sans-serif: 'Inter', sans-serif;
@@ -159,7 +162,7 @@ variables (colors, typography, radii…) recompile the theme: the package includ
 
    ```sh
    npx sass --load-path=<ruta-del-paquete>/scss --load-path=node_modules \
-     --silence-deprecation=import,global-builtin,color-functions,if-function --quiet-deps \
+     --silence-deprecation=import,global-builtin,if-function --quiet-deps \
      --style=compressed Styles/mi-tema.scss wwwroot/css/mi-tema.min.css
    ```
 
