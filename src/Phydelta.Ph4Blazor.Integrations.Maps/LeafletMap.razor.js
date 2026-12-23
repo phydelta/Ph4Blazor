@@ -34,7 +34,7 @@ function cargarElemento(etiqueta, href, crear) {
       elemento.dataset.p4bLeafletCargado = 'true';
       resolve();
     }, { once: true });
-    elemento.addEventListener('error', () => reject(new Error(`No se pudo cargar ${href}.`)), { once: true });
+    elemento.addEventListener('error', () => reject(new Error(`Could not load ${href}.`)), { once: true });
     if (!existente) {
       elemento.dataset.p4bLeaflet = href;
       document.head.appendChild(elemento);

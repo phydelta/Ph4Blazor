@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="890" height="700" viewBox="0 0 890 700">
-<!-- Ilustración del inicio de sesión. Tema oscuro. Dibujo propio de la demo de Ph4Blazor (#120), licencia MIT. -->
+<!-- Sign-in illustration. Dark theme. Original drawing of the Ph4Blazor demo (#120), MIT license. -->
 <ellipse cx="445" cy="380" rx="360" ry="290" fill="#1c2436"/>
 <path d="M445 110 L660 190 V360 C660 500 560 590 445 640 C330 590 230 500 230 360 V190 Z" fill="#6f9bff" stroke="#cdd3e2" stroke-width="8" stroke-linejoin="round"/>
 <path d="M445 160 L615 222 V360 C615 470 535 545 445 588 Z" fill="#141824" opacity=".18"/>

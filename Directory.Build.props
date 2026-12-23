@@ -21,9 +21,8 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 
-  <!-- Reproducible CI build: paths normalized in PDBs. GitHub Actions exports CI and GITHUB_ACTIONS (Gitea also
-       exports GITEA_ACTIONS). -->
-  <PropertyGroup Condition="'$(CI)' == 'true' Or '$(GITEA_ACTIONS)' == 'true' Or '$(GITHUB_ACTIONS)' == 'true'">
+  <!-- Reproducible CI build: paths normalized in PDBs. GitHub Actions exports CI and GITHUB_ACTIONS. -->
+  <PropertyGroup Condition="'$(CI)' == 'true' Or '$(GITHUB_ACTIONS)' == 'true'">
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
 

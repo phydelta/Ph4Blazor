@@ -201,14 +201,14 @@ public sealed class ThemeState : IAsyncDisposable, IDisposable
 
     // A string is persisted (ThemeSettingsSerializer format): its JSON serialization does not depend on
     // reflection over own types, so it is safe with trimming/AOT.
-    [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "Solo se serializa un string.")]
+    [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "Only a string is serialized.")]
     private Task PersistAsync()
     {
         _persistentState?.PersistAsJson(PersistenceKey, ThemeSettingsSerializer.Serialize(Settings));
         return Task.CompletedTask;
     }
 
-    [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "Solo se deserializa un string.")]
+    [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "Only a string is deserialized.")]
     private string? TryTakePersisted() =>
         _persistentState is not null && _persistentState.TryTakeFromJson<string>(PersistenceKey, out var value)
             ? value
@@ -254,7 +254,7 @@ public sealed class ThemeState : IAsyncDisposable, IDisposable
     }
 
     // BL0016 (.NET 11): the caller wraps the call in try/catch (JSDisconnectedException, InvalidOperationException, ...).
-    [SuppressMessage("Usage", "BL0016", Justification = "Quien llama captura las excepciones de interop.")]
+    [SuppressMessage("Usage", "BL0016", Justification = "The caller catches the interop exceptions.")]
     private async Task<IJSObjectReference> GetModuleAsync() =>
         _module ??= await _js.InvokeAsync<IJSObjectReference>("import", ModulePath);
 

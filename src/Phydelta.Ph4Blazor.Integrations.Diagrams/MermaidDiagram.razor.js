@@ -246,7 +246,7 @@ function loadLayouts(paths) {
         mermaid.registerLayoutLoaders(loaders);
       }).catch(error => {
         layoutModules.delete(href);
-        console.warn(`[Ph4Blazor] MermaidDiagram: no se ha podido cargar el módulo de maquetación ${path}.`, error);
+        console.warn(`[Ph4Blazor] MermaidDiagram: could not load the layout module ${path}.`, error);
       });
       layoutModules.set(href, loading);
     }
@@ -327,7 +327,7 @@ async function renderIntercepted(id, definition, sheet, container) {
     // width and not the one of <body>.
     const { svg } = await mermaid.render(id, definition, container);
     if (chunks.length === 0) {
-      console.warn(`[Ph4Blazor] MermaidDiagram: no se ha capturado el CSS de ${id}; ¿ha cambiado Mermaid?`);
+      console.warn(`[Ph4Blazor] MermaidDiagram: the CSS of ${id} was not captured; has Mermaid changed?`);
     }
     return { svg: stripStyles(svg), css: chunks.join('\n') };
   } finally {
@@ -442,7 +442,7 @@ async function svgToPngBlob(svgText, scale) {
   context.scale(scale, scale);
   context.drawImage(img, 0, 0);
   return await new Promise((resolve, reject) =>
-    canvas.toBlob(b => (b ? resolve(b) : reject(new Error('No se pudo generar el PNG.'))), 'image/png'));
+    canvas.toBlob(b => (b ? resolve(b) : reject(new Error('Could not generate the PNG.'))), 'image/png'));
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -644,7 +644,7 @@ export function create(host, callbacks, options) {
           download(await svgToPngBlob(text, scale > 0 ? scale : 2), fileName);
           return true;
         } catch (error) {
-          console.warn('[Ph4Blazor] MermaidDiagram: no se pudo exportar el PNG.', error);
+          console.warn('[Ph4Blazor] MermaidDiagram: could not export the PNG.', error);
           return false;
         }
       });
