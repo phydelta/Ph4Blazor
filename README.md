@@ -27,9 +27,8 @@ theme CSS, and an interchangeable theme package decides how they look.
 
 ## Getting started
 
-> **nuget.org has version 1.x, and `main` holds the next major version**, which renames part of the public API. The
-> steps below work with both, but the rest of the documentation describes `main`. The [changelog](CHANGELOG.md) lists
-> the names that change.
+> **Coming from 1.x?** Version 2.0 renames part of the public API: follow the
+> [migration guide](CHANGELOG.md#breaking-changes-migration-guide-from-1x-to-20-124-131).
 
 Requires .NET 11. Install the components and a theme:
 
@@ -98,18 +97,16 @@ Install only the ones you use. They all share the same version.
 |---|---|
 | [`Phydelta.Ph4Blazor`](src/Phydelta.Ph4Blazor/README.md) | Components, layout, forms, tables and services |
 | [`Phydelta.Ph4Blazor.Themes.Bootstrap`](src/Phydelta.Ph4Blazor.Themes.Bootstrap/README.md) | Unmodified Bootstrap 5.3 plus a compatibility layer |
-| [`Phydelta.Ph4Blazor.Themes.Phoenix`](src/Phydelta.Ph4Blazor.Themes.Phoenix/README.md) * | The Phoenix theme: its own palette, font, logo and avatars |
+| [`Phydelta.Ph4Blazor.Themes.Phoenix`](src/Phydelta.Ph4Blazor.Themes.Phoenix/README.md) | The Phoenix theme: its own palette, font, logo and avatars |
 | [`Phydelta.Ph4Blazor.Icons`](src/Phydelta.Ph4Blazor.Icons/README.md) | `Icon`: Feather (SVG) and Font Awesome Free (webfont) |
 | [`Phydelta.Ph4Blazor.Charts`](src/Phydelta.Ph4Blazor.Charts/README.md) | `EChart`: charts with Apache ECharts |
 | [`Phydelta.Ph4Blazor.Integrations.Calendar`](src/Phydelta.Ph4Blazor.Integrations.Calendar/README.md) | `EventCalendar`: event calendar with FullCalendar |
 | [`Phydelta.Ph4Blazor.Integrations.CodeEditor`](src/Phydelta.Ph4Blazor.Integrations.CodeEditor/README.md) | `CodeEditor`: Markdown, YAML and JSON editor with CodeMirror |
 | [`Phydelta.Ph4Blazor.Integrations.Diagrams`](src/Phydelta.Ph4Blazor.Integrations.Diagrams/README.md) | `MermaidDiagram`: diagrams from Mermaid text |
 | [`Phydelta.Ph4Blazor.Integrations.Editor`](src/Phydelta.Ph4Blazor.Integrations.Editor/README.md) | `TinyMceEditor`: rich text with TinyMCE, which your application hosts (GPL or commercial license) |
-| [`Phydelta.Ph4Blazor.Integrations.Gantt`](src/Phydelta.Ph4Blazor.Integrations.Gantt/README.md) * | `GanttChart`: Gantt chart with DHTMLX Gantt Community Edition |
+| [`Phydelta.Ph4Blazor.Integrations.Gantt`](src/Phydelta.Ph4Blazor.Integrations.Gantt/README.md) | `GanttChart`: Gantt chart with DHTMLX Gantt Community Edition |
 | [`Phydelta.Ph4Blazor.Integrations.Maps`](src/Phydelta.Ph4Blazor.Integrations.Maps/README.md) | `LeafletMap`: maps with Leaflet |
-| [`Phydelta.Ph4Blazor.Integrations.QuickGrid`](src/Phydelta.Ph4Blazor.Integrations.QuickGrid/README.md) * | Microsoft's `QuickGrid` with the look of the theme |
-
-\* Not on nuget.org yet: it will be published with the next version.
+| [`Phydelta.Ph4Blazor.Integrations.QuickGrid`](src/Phydelta.Ph4Blazor.Integrations.QuickGrid/README.md) | Microsoft's `QuickGrid` with the look of the theme |
 
 ## Demo
 
