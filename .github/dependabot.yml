@@ -1,0 +1,46 @@
+# Weekly version updates; the security updates are enabled in the repository settings (scripts/proteger-main.sh).
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    labels: [dependencies]
+    commit-message:
+      prefix: deps
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  # SCSS pipeline of the Phoenix theme.
+  - package-ecosystem: npm
+    directory: /src/Phydelta.Ph4Blazor.Themes.Phoenix
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    labels: [dependencies]
+    commit-message:
+      prefix: deps
+    groups:
+      scss-pipeline:
+        update-types: [minor, patch]
+    ignore:
+      # The Bootstrap theme carries a copy of the same version: both are updated together, by hand, with
+      # scripts/actualizar-bootstrap.mjs.
+      - dependency-name: bootstrap
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    labels: [dependencies, ci]
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ['*']

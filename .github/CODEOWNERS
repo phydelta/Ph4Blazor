@@ -1,0 +1,12 @@
+# Code owners are requested for review automatically on every pull request.
+
+*                          @phydelta
+
+# Release, CI and build infrastructure: changes here affect how the packages are built and published.
+/.github/                  @phydelta
+/ci/                       @phydelta
+/scripts/                  @phydelta
+/Directory.Build.props     @phydelta
+/Directory.Packages.props  @phydelta
+/src/Directory.Build.props @phydelta
+/global.json               @phydelta
