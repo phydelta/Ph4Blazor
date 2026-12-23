@@ -1,0 +1,15 @@
+/* Own layout of the demo: board columns with fixed width and limited height (they scroll by themselves when dragging). */
+.demo-kanban {
+  overflow-x: auto;
+}
+
+.demo-kanban-column {
+  flex: 0 0 18rem;
+  max-block-size: 32rem;
+}
+
+.demo-kanban-column ::deep .demo-kanban-items {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  white-space: normal;
+}

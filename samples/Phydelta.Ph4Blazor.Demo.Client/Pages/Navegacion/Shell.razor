@@ -1,0 +1,267 @@
+@page "/layout"
+@implements IDisposable
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject INavMenuProvider MenuProvider
+@inject IStringLocalizer<TextosDelMenu> TextosDelMenu
+@inject IStringLocalizer<Shell> Localizador
+
+@* Shell and navigation model (#25): the layout with its vertical, horizontal, combo and dual navbars. The vertical navbar
+   is #26; the top one, combo and dual, #27. Everything is markup: it works the same in Static SSR (the controls of this page
+   change the theme and need interactivity). *@
+
+<PageHeader Title="@T["Titulo"]" DocumentTitle="@T["TituloDelDocumento"]"
+            Subtitle="@T["Subtitulo"]"
+            BreadcrumbItems="Ruta">
+  <Actions>
+    <Button Href="componentes" Variant="ButtonVariant.Subtle" Color="Color.Secondary">@T["Componentes"]</Button>
+    <Button Href="tema" Color="Color.Primary">@T["Tema"]</Button>
+  </Actions>
+</PageHeader>
+
+<Ejemplo Titulo="Ph4Layout" Codigo="@CodigoLayout">
+  <Descripcion>@T.Html("DescripcionLayout")</Descripcion>
+  <ChildContent>
+    <dl class="row mb-0">
+      <dt class="col-sm-4">@T["PosicionDelMenuTema"]</dt>
+      <dd class="col-sm-8"><code>@(Ajustes?.NavbarPosition.ToString() ?? "—")</code></dd>
+      <dt class="col-sm-4">@T["RutaActivaDeEstaPagina"]</dt>
+      <dd class="col-sm-8">@(RutaActiva.Count == 0 ? "—" : string.Join(" › ", RutaActiva.Select(i => i.Title)))</dd>
+    </dl>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="NavbarVertical" Codigo="@CodigoVertical">
+  <Descripcion>@T.Html("DescripcionVertical")</Descripcion>
+  <ChildContent>
+    <div class="d-flex flex-wrap gap-4">
+      <div>
+        <span class="d-block mb-1 fw-semibold">@T["Apariencia"]</span>
+        <ButtonGroup Size="Size.Small" aria-label="@T["AparienciaDelMenuLateral"]">
+          @foreach (var apariencia in Enum.GetValues<NavbarAppearance>())
+          {
+            var actual = Theme.Settings.NavbarVerticalStyle == apariencia;
+            <Button Variant="@(actual ? ButtonVariant.Solid : ButtonVariant.Outline)" Color="Color.Secondary"
+                    aria-pressed="@(actual ? "true" : "false")"
+                    OnClick="() => Theme.UpdateAsync(s => s with { NavbarVerticalStyle = apariencia })">@apariencia</Button>
+          }
+        </ButtonGroup>
+      </div>
+      <div>
+        <span class="d-block mb-1 fw-semibold">@T["Vista"]</span>
+        <Button Size="Size.Small" Variant="ButtonVariant.Outline" Color="Color.Secondary"
+                aria-pressed="@(Theme.Settings.IsNavbarVerticalCollapsed ? "true" : "false")"
+                OnClick="() => Theme.UpdateAsync(s => s with { IsNavbarVerticalCollapsed = !s.IsNavbarVerticalCollapsed })">
+          @(Theme.Settings.IsNavbarVerticalCollapsed ? T["Expandir"] : T["Contraer"])
+        </Button>
+      </div>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="NavbarTop" Codigo="@CodigoTop">
+  <Descripcion>@T.Html("DescripcionTop")</Descripcion>
+  <ChildContent>
+    <div class="d-flex flex-wrap gap-4">
+      <div>
+        <span class="d-block mb-1 fw-semibold">@T["Posicion"]</span>
+        <ButtonGroup Size="Size.Small" aria-label="@T["PosicionDelMenu"]">
+          @foreach (var posicion in Enum.GetValues<NavbarPosition>())
+          {
+            var actual = Theme.Settings.NavbarPosition == posicion;
+            <Button Variant="@(actual ? ButtonVariant.Solid : ButtonVariant.Outline)" Color="Color.Secondary"
+                    aria-pressed="@(actual ? "true" : "false")"
+                    OnClick="() => Theme.UpdateAsync(s => s with { NavbarPosition = posicion })">@posicion</Button>
+          }
+        </ButtonGroup>
+      </div>
+      <div>
+        <span class="d-block mb-1 fw-semibold">@T["Forma"]</span>
+        <ButtonGroup Size="Size.Small" aria-label="@T["FormaDeLaBarraSuperior"]">
+          @foreach (var forma in Enum.GetValues<NavbarTopShape>())
+          {
+            var actual = Theme.Settings.NavbarTopShape == forma;
+            <Button Variant="@(actual ? ButtonVariant.Solid : ButtonVariant.Outline)" Color="Color.Secondary"
+                    aria-pressed="@(actual ? "true" : "false")"
+                    OnClick="() => Theme.UpdateAsync(s => s with { NavbarTopShape = forma })">@forma</Button>
+          }
+        </ButtonGroup>
+      </div>
+      <div>
+        <span class="d-block mb-1 fw-semibold">@T["Apariencia"]</span>
+        <ButtonGroup Size="Size.Small" aria-label="@T["AparienciaDeLaBarraSuperior"]">
+          @foreach (var apariencia in Enum.GetValues<NavbarAppearance>())
+          {
+            var actual = Theme.Settings.NavbarTopStyle == apariencia;
+            <Button Variant="@(actual ? ButtonVariant.Solid : ButtonVariant.Outline)" Color="Color.Secondary"
+                    aria-pressed="@(actual ? "true" : "false")"
+                    OnClick="() => Theme.UpdateAsync(s => s with { NavbarTopStyle = apariencia })">@apariencia</Button>
+          }
+        </ButtonGroup>
+      </div>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="NavbarTopMenu" Codigo="@CodigoTopMenu">
+  <Descripcion>@T.Html("DescripcionTopMenu")</Descripcion>
+  <ChildContent>
+    <nav class="navbar navbar-expand-lg border rounded-2 px-3" aria-label="@T["EjemploDeNavbarTopMenu"]">
+      <NavbarTopMenu Menu="DemoMenu.Traducir(DemoMenu.TopMenu, TextosDelMenu)" IdPrefix="ejemploMenu" ShowMore="false" OpenOnHover="false" />
+    </nav>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["ModeloDeMenu"]" Codigo="@CodigoMenu">
+  <Descripcion>@T.Html("DescripcionMenu")</Descripcion>
+  <ChildContent>
+    <ArbolDeMenu Menu="_menu" />
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="PageHeader" Codigo="@CodigoCabecera">
+  <Descripcion>@T.Html("DescripcionCabecera")</Descripcion>
+  <ChildContent>
+    <PageHeader Title="@T["EjemploPedidos"]" Subtitle="@T["EjemploUltimosDias"]" UpdateDocumentTitle="false" HeadingLevel="3" Class="mb-0">
+      <Actions>
+        <Button Variant="ButtonVariant.Subtle" Color="Color.Secondary">@T["Exportar"]</Button>
+        <Button Color="Color.Primary">@T["NuevoPedido"]</Button>
+      </Actions>
+    </PageHeader>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="Ph4Footer" Codigo="@CodigoPie">
+  <Descripcion>@T.Html("DescripcionPie")</Descripcion>
+  <ChildContent>
+    <div class="position-relative border rounded-2" style="height: 6rem">
+      <Ph4Footer>
+        <ChildContent>
+          @T["PieGracias"]<span class="d-none d-sm-inline-block mx-1">|</span><br class="d-sm-none" />2026 &copy;
+        </ChildContent>
+        <End>v0.2.0</End>
+      </Ph4Footer>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Ph4Layout)" />
+<TablaDeParametros Tipo="typeof(NavbarVertical)" />
+<TablaDeParametros Tipo="typeof(NavbarTop)" />
+<TablaDeParametros Tipo="typeof(NavbarTopMenu)" />
+<TablaDeParametros Tipo="typeof(NavbarToggler)" />
+<TablaDeParametros Tipo="typeof(PageHeader)" />
+<TablaDeParametros Tipo="typeof(Ph4Footer)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    [Inject] private ThemeState Theme { get; set; } = default!;
+
+    private BreadcrumbItemModel[] Ruta => [new(T["Inicio"], "/"), new(T["Layout"]), new(T["ShellYNavegacion"])];
+
+    private NavMenu _menu = NavMenu.Empty;
+
+    [Inject] private NavigationManager Navigation { get; set; } = default!;
+
+    [CascadingParameter] private ThemeSettings? Ajustes { get; set; }
+
+    private IReadOnlyList<NavMenuItem> RutaActiva => _menu.FindActivePath(Navigation.Uri, Navigation.BaseUri);
+
+    protected override async Task OnInitializedAsync()
+    {
+        Theme.Changed += AlCambiarElTema;
+        _menu = await MenuProvider.GetMenuAsync();
+    }
+
+    private void AlCambiarElTema() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Theme.Changed -= AlCambiarElTema;
+
+    private const string CodigoVertical = """
+        <Ph4Layout>
+          <VerticalNav><NavbarVertical /></VerticalNav>     @* the layout's menu and its active route *@
+          <TopNav><NavbarTop>…</NavbarTop></TopNav>        @* includes the NavbarToggler *@
+          …
+        </Ph4Layout>
+
+        <NavbarVertical Breakpoint="Breakpoint.ExtraLarge" Appearance="NavbarAppearance.Darker" ShowCollapseToggle="false" />
+        """;
+
+    private const string CodigoTop = """
+        <Ph4Layout TopMenu="MenuSuperior">               @* without TopMenu, the same menu as the side one *@
+          <VerticalNav><NavbarVertical /></VerticalNav>
+          <TopNav>
+            <NavbarTop ScrollEffect="NavbarScrollEffect.Shadow">
+              <Brand><img src="logo.png" alt="" width="27" /> My application</Brand>
+              <Search><input class="form-control form-control-sm" type="search" placeholder="Search…" /></Search>
+              <End><ul class="navbar-nav navbar-nav-icons flex-row">…</ul></End>
+            </NavbarTop>
+          </TopNav>
+          …
+        </Ph4Layout>
+
+        @* Fixed position, shape and appearance (without them, the theme's) *@
+        <NavbarTop Position="NavbarPosition.Horizontal" Shape="NavbarTopShape.Slim" Appearance="NavbarAppearance.Darker" />
+
+        @* Change them in the theme (what the settings panel does) *@
+        await Theme.UpdateAsync(s => s with { NavbarPosition = NavbarPosition.Dual });
+        """;
+
+    private const string CodigoTopMenu = """
+        new NavMenu(
+            new NavMenuSection([inicio, informes]),                  // directly in the bar
+            new NavMenuSection("Apps", [comercio, crm]) { Icon = iconoApps, MegaMenu = true },
+            new NavMenuSection("Pages", [perfil, ajustes]));        // dropdown with submenus
+
+        <NavbarTopMenu Menu="menu" MoreText="More" OpenOnHover="false" />
+        """;
+
+    private const string CodigoLayout = """
+        @* MainLayout.razor *@
+        <Ph4Layout>
+          <VerticalNav><NavbarVertical /></VerticalNav>
+          <TopNav><NavbarTop /></TopNav>
+          <ChildContent>@Body</ChildContent>
+          <Footer><Ph4Footer>© 2026 My company</Ph4Footer></Footer>
+        </Ph4Layout>
+        """;
+
+    private const string CodigoMenu = """
+        // Program.cs (server and client): a fixed menu…
+        builder.Services.AddPh4Blazor().UseNavMenu(new NavMenu(
+            new NavMenuSection([new() { Title = "Home", Href = "", Match = NavLinkMatch.All }]),
+            new NavMenuSection("Apps",
+            [
+                new()
+                {
+                    Title = "Sales",
+                    Children =
+                    [
+                        new() { Title = "Products", Href = "sales/products" },
+                        new() { Title = "Orders", Href = "sales/orders", Badge = "nuevo" },
+                    ],
+                },
+            ])));
+
+        // …or one per user (scoped): class MyMenu : INavMenuProvider { … }
+        builder.Services.AddPh4Blazor().UseNavMenu<MyMenu>();
+        """;
+
+    private const string CodigoCabecera = """
+        <PageHeader Title="Orders" Subtitle="Last 30 days" BreadcrumbItems="ruta">
+          <Actions>
+            <Button Variant="ButtonVariant.Subtle" Color="Color.Secondary">Export</Button>
+            <Button Color="Color.Primary">New order</Button>
+          </Actions>
+        </PageHeader>
+        """;
+
+    private const string CodigoPie = """
+        <Ph4Footer>
+          <ChildContent>Thanks for using Ph4Blazor | 2026 ©</ChildContent>
+          <End>v1.0.0</End>
+        </Ph4Footer>
+        """;
+}

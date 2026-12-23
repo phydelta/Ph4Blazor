@@ -1,0 +1,346 @@
+@inherits Ph4BlazorTestContext
+
+@* TinyMceEditor (#35, Phydelta.Ph4Blazor.Integrations.Editor). The JS module is simulated with bUnit's strict JSInterop:
+   create(textarea, callbacks, config) returns an object with setContent, setReadOnly, setDisabled, setInvalid, focus and
+   dispose. *@
+
+@code {
+    private readonly ModeloDelEditor _modelo = new();
+    private BunitJSModuleInterop _modulo = default!;
+    private BunitJSModuleInterop _editor = default!;
+
+    private void ConfigurarJs(Action<TinyMceEditorOptions>? opciones = null)
+    {
+        Services.AddPh4Blazor().AddTinyMceEditor(opciones ?? (o =>
+        {
+            o.LicenseKey = "gpl";
+            o.Languages.Add("es");
+        }));
+        _modulo = JSInterop.SetupModule(TinyMceEditor.ModulePath);
+        _editor = _modulo.SetupModule(TinyMceEditor.CreateFunction, _ => true);
+        foreach (var funcion in new[]
+        {
+            TinyMceEditor.SetContentFunction, TinyMceEditor.SetReadOnlyFunction, TinyMceEditor.SetDisabledFunction,
+            TinyMceEditor.SetInvalidFunction, TinyMceEditor.FocusFunction, TinyMceEditor.DisposeFunction,
+        })
+        {
+            _editor.SetupVoid(funcion, _ => true).SetVoidResult();
+        }
+    }
+
+    private void ConfigurarTema()
+    {
+        var tema = JSInterop.SetupModule(ThemeState.ModulePath);
+        tema.Setup<string?>(ThemeState.ReadFunction, _ => true).SetResult(null);
+        tema.Setup<bool>(ThemeState.PrefersDarkFunction).SetResult(false);
+        tema.SetupVoid(ThemeState.WriteFunction, _ => true).SetVoidResult();
+        tema.SetupModule(ThemeState.WatchFunction, _ => true).SetupVoid(ThemeState.DisposeFunction).SetVoidResult();
+    }
+
+    private IReadOnlyList<JSRuntimeInvocation> Creaciones => _modulo.Invocations[TinyMceEditor.CreateFunction];
+
+    private IReadOnlyDictionary<string, object?> Config(int creacion = 0) =>
+        Assert.IsType<Dictionary<string, object?>>(Creaciones[creacion].Arguments[2]);
+
+    private DotNetObjectReference<TinyMceEditor.EditorCallbacks> Callbacks =>
+        Assert.IsType<DotNetObjectReference<TinyMceEditor.EditorCallbacks>>(Creaciones[0].Arguments[1]);
+
+    private IReadOnlyList<JSRuntimeInvocation> Llamadas(string funcion) => _editor.Invocations[funcion];
+
+    [Fact]
+    public void Render_ContainerAndTextareaWithThemeClassesAndAttributes()
+    {
+        ConfigurarJs();
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="Cuerpo" Help="Texto del artículo" InputId="cuerpo">
+                              <TinyMceEditor @bind-Value="_modelo.Cuerpo" class="mb-4" style="max-width: 40rem" data-prueba="1" />
+                            </FormField>
+                          </EditForm>);
+
+        var contenedor = cut.Find("div.p4b-editor");
+        contenedor.ShouldHaveClasses("p4b-editor", "mb-4").ShouldHaveNoDuplicateClasses().ShouldNotHaveClasses("is-invalid");
+        Assert.Equal("max-width: 40rem", contenedor.GetAttribute("style"));
+        Assert.Equal("1", contenedor.GetAttribute("data-prueba"));
+        Assert.Null(contenedor.GetAttribute("id"));
+
+        var area = cut.Find("div.p4b-editor > textarea");
+        Assert.Equal("cuerpo", area.Id);
+        Assert.Equal("_modelo.Cuerpo", area.GetAttribute("name"));
+        area.ShouldHaveClasses("form-control").ShouldNotHaveClasses("mb-4");
+        Assert.Equal("8", area.GetAttribute("rows"));
+        Assert.Equal("<p>Hola</p>", area.GetAttribute("value"));
+        Assert.Contains(cut.Find(".form-text").Id!, area.GetAttribute("aria-describedby"));
+        area.ShouldNotHaveAria("invalid");
+        Assert.Equal("cuerpo", cut.Find("label").GetAttribute("for"));
+    }
+
+    [Fact]
+    public void Render_WithPhoenixTheme_SameProviderClasses()
+    {
+        ConfigurarJs();
+        Services.AddPh4Blazor().AddPhoenixTheme();
+        var cut = Render(@<EditForm Model="_modelo"><TinyMceEditor @bind-Value="_modelo.Cuerpo" Size="Size.Small" /></EditForm>);
+
+        cut.Find("div").ShouldHaveClasses("p4b-editor");
+        cut.Find("textarea").ShouldHaveClasses("form-control", "form-control-sm");
+    }
+
+    [Fact]
+    public void StaticSsr_TextareaWithNameAndNoJs()
+    {
+        // Strict JSInterop with nothing configured: any JS call would make the test fail.
+        Services.AddPh4Blazor().AddTinyMceEditor(o => o.LicenseKey = "gpl");
+        UsarStaticSsr();
+        var cut = Render(@<EditForm Model="_modelo" FormName="articulo">
+                            <TinyMceEditor @bind-Value="_modelo.Cuerpo" Placeholder="Escribe…" Rows="12" ReadOnly="true" />
+                          </EditForm>);
+
+        var area = cut.Find("textarea");
+        Assert.Equal("_modelo.Cuerpo", area.GetAttribute("name"));
+        Assert.Equal("<p>Hola</p>", area.GetAttribute("value"));
+        Assert.Equal("Escribe…", area.GetAttribute("placeholder"));
+        Assert.Equal("12", area.GetAttribute("rows"));
+        Assert.True(area.HasAttribute("readonly"));
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void Prerender_SameMarkupAsInteractiveAndNoJs()
+    {
+        Services.AddPh4Blazor().AddTinyMceEditor(o => o.LicenseKey = "gpl");
+        UsarPrerender();
+        var cut = Render<EditForm>(ps => ps
+            .SetAssignedRenderMode(Microsoft.AspNetCore.Components.Web.RenderMode.InteractiveServer)
+            .Add(p => p.Model, _modelo)
+            .Add(p => p.ChildContent, (EditContext _) => @<TinyMceEditor @bind-Value="_modelo.Cuerpo" />));
+
+        Assert.Equal("_modelo.Cuerpo", cut.Find("div.p4b-editor > textarea").GetAttribute("name"));
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void FirstRender_CreatesEditorWithConfiguration()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+        ConfigurarJs();
+        var listo = 0;
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="Cuerpo"><TinyMceEditor @bind-Value="_modelo.Cuerpo" Height="50vh" Placeholder="Escribe…" OnReady="() => listo++" /></FormField>
+                          </EditForm>);
+
+        Assert.Single(Creaciones);
+        var config = Config();
+        Assert.Equal(TinyMceEditorOptions.DefaultScriptPath, config["scriptUrl"]);
+        Assert.Equal("gpl", config["licenseKey"]);
+        Assert.Equal("es", config["language"]);
+        Assert.Equal("lib/tinymce/langs/es.js", config["languageUrl"]);
+        Assert.Equal(TinyMceEditor.DefaultToolbar, config["toolbar"]);
+        Assert.Equal(TinyMceEditor.DefaultPlugins, config["plugins"]);
+        Assert.Equal(false, config["menubar"]);
+        Assert.Equal(false, config["statusbar"]);
+        Assert.Equal("50vh", config["height"]);
+        Assert.Equal("Escribe…", config["placeholder"]);
+        Assert.Equal("Cuerpo", config["ariaLabel"]);
+        Assert.Equal(false, config["dark"]);
+        Assert.Equal(false, config["rtl"]);
+        Assert.Equal(false, config["readOnly"]);
+        Assert.Equal(TinyMceEditor.StylesheetPath, config["stylesheetUrl"]);
+        Assert.Equal(TinyMceEditor.ContentStylesheetPath, config["contentCssUrl"]);
+        Assert.IsType<ElementReference>(Creaciones[0].Arguments[0]);
+        Assert.Equal(1, listo);
+        Assert.True(cut.FindComponent<TinyMceEditor>().Instance.IsReady);
+    }
+
+    [Fact]
+    public void WithoutRegisteredOptions_DefaultPathWithoutLicenseOrLanguage()
+    {
+        _modulo = JSInterop.SetupModule(TinyMceEditor.ModulePath);
+        _editor = _modulo.SetupModule(TinyMceEditor.CreateFunction, _ => true);
+        Render(@<EditForm Model="_modelo"><TinyMceEditor @bind-Value="_modelo.Cuerpo" Toolbar="" ShowMenuBar="true" MenuBar="edit insert" ShowStatusBar="true" Language="fr_FR" /></EditForm>);
+
+        var config = Config();
+        Assert.Null(config["licenseKey"]);
+        Assert.Equal("fr_FR", config["language"]);
+        Assert.Equal("", config["toolbar"]);
+        Assert.Equal("edit insert", config["menubar"]);
+        Assert.Equal(true, config["statusbar"]);
+    }
+
+    [Fact]
+    public async Task EditorChange_UpdatesModelWithoutReturningToEditor()
+    {
+        ConfigurarJs();
+        var cut = Render(@<EditForm Model="_modelo"><TinyMceEditor @bind-Value="_modelo.Cuerpo" /></EditForm>);
+
+        await Callbacks.Value.OnChangeAsync("<p>Nuevo</p>");
+
+        Assert.Equal("<p>Nuevo</p>", _modelo.Cuerpo);
+        Assert.Empty(Llamadas(TinyMceEditor.SetContentFunction));
+        Assert.Single(Creaciones);
+    }
+
+    [Fact]
+    public void ValueFromOutside_PutsItInEditor()
+    {
+        ConfigurarJs();
+        var cut = Render<TinyMceEditor>(ps => ps
+            .Add(p => p.Value, "<p>A</p>")
+            .Add(p => p.ValueExpression, () => _modelo.Cuerpo));
+
+        cut.Render(ps => ps.Add(p => p.Value, "<p>B</p>"));
+
+        var llamada = Assert.Single(Llamadas(TinyMceEditor.SetContentFunction));
+        Assert.Equal("<p>B</p>", llamada.Arguments[0]);
+        Assert.Single(Creaciones);
+    }
+
+    [Fact]
+    public void TextareaBeforeTinyMce_UpdatesModel()
+    {
+        ConfigurarJs();
+        var cut = Render(@<EditForm Model="_modelo"><TinyMceEditor @bind-Value="_modelo.Cuerpo" /></EditForm>);
+
+        cut.Find("textarea").Change("<p>Escrito a mano</p>");
+
+        Assert.Equal("<p>Escrito a mano</p>", _modelo.Cuerpo);
+    }
+
+    [Fact]
+    public void ReadOnlyAndDisabled_ChangedWithoutRecreating()
+    {
+        ConfigurarJs();
+        var cut = Render<TinyMceEditor>(ps => ps
+            .Add(p => p.Value, "<p>A</p>")
+            .Add(p => p.ValueExpression, () => _modelo.Cuerpo));
+
+        cut.Render(ps => ps.Add(p => p.ReadOnly, true));
+        cut.Render(ps => ps.Add(p => p.Disabled, true));
+
+        Assert.Equal(true, Assert.Single(Llamadas(TinyMceEditor.SetReadOnlyFunction)).Arguments[0]);
+        Assert.Equal(true, Assert.Single(Llamadas(TinyMceEditor.SetDisabledFunction)).Arguments[0]);
+        Assert.True(cut.Find("textarea").HasAttribute("readonly"));
+        Assert.True(cut.Find("textarea").HasAttribute("disabled"));
+        Assert.Single(Creaciones);
+    }
+
+    [Fact]
+    public void ToolbarChange_RecreatesEditor()
+    {
+        ConfigurarJs();
+        var cut = Render<TinyMceEditor>(ps => ps
+            .Add(p => p.Value, "<p>A</p>")
+            .Add(p => p.ValueExpression, () => _modelo.Cuerpo));
+
+        cut.Render(ps => ps.Add(p => p.Toolbar, "bold italic"));
+
+        Assert.Equal(2, Creaciones.Count);
+        Assert.Equal("bold italic", Config(1)["toolbar"]);
+        Assert.Single(Llamadas(TinyMceEditor.DisposeFunction));
+    }
+
+    [Fact]
+    public async Task DarkModeOfThemeState_RecreatesWithDarkSkin()
+    {
+        ConfigurarJs();
+        ConfigurarTema();
+        var cut = Render(@<EditForm Model="_modelo"><TinyMceEditor @bind-Value="_modelo.Cuerpo" /></EditForm>);
+
+        var tema = Services.GetRequiredService<ThemeState>();
+        await tema.SetColorSchemeAsync(ColorScheme.Dark);
+
+        cut.WaitForAssertion(() => Assert.Equal(2, Creaciones.Count));
+        Assert.Equal(true, Config(1)["dark"]);
+    }
+
+    [Fact]
+    public async Task Validation_ThemeClassAriaInvalidAndEditorWarning()
+    {
+        ConfigurarJs();
+        _modelo.Cuerpo = null;
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormField Label="Cuerpo" InputId="cuerpo"><TinyMceEditor @bind-Value="_modelo.Cuerpo" /></FormField>
+                          </EditForm>);
+
+        await cut.InvokeAsync(() => cut.FindComponent<EditForm>().Instance.EditContext!.ValidateAsync(Xunit.TestContext.Current.CancellationToken));
+
+        cut.Find("div.p4b-editor").ShouldHaveClasses("is-invalid");
+        var area = cut.Find("textarea");
+        area.ShouldHaveClasses("form-control", "is-invalid").ShouldHaveAria("invalid", "true");
+        Assert.Contains(cut.Find(".invalid-feedback").Id!, area.GetAttribute("aria-describedby"));
+        Assert.Equal(true, Assert.Single(Llamadas(TinyMceEditor.SetInvalidFunction)).Arguments[0]);
+
+        await Callbacks.Value.OnChangeAsync("<p>Ya hay texto</p>");
+
+        cut.Find("div.p4b-editor").ShouldNotHaveClasses("is-invalid");
+        Assert.Equal(false, Llamadas(TinyMceEditor.SetInvalidFunction)[^1].Arguments[0]);
+    }
+
+    [Fact]
+    public async Task FocusAsync_MovesFocusToEditor()
+    {
+        ConfigurarJs();
+        var cut = Render(@<EditForm Model="_modelo"><TinyMceEditor @bind-Value="_modelo.Cuerpo" /></EditForm>);
+
+        await cut.InvokeAsync(() => cut.FindComponent<TinyMceEditor>().Instance.FocusAsync().AsTask());
+
+        Assert.Single(Llamadas(TinyMceEditor.FocusFunction));
+    }
+
+    [Fact]
+    public async Task Dispose_ReleasesEditorAndModule()
+    {
+        ConfigurarJs();
+        var cut = Render<TinyMceEditor>(ps => ps
+            .Add(p => p.Value, "<p>A</p>")
+            .Add(p => p.ValueExpression, () => _modelo.Cuerpo));
+
+        await cut.Instance.DisposeAsync();
+        await cut.Instance.DisposeAsync();
+
+        Assert.Single(Llamadas(TinyMceEditor.DisposeFunction));
+    }
+
+    [Fact]
+    public async Task Dispose_ToleratesCircuitDisconnection()
+    {
+        Services.AddPh4Blazor().AddTinyMceEditor(o => o.LicenseKey = "gpl");
+        _modulo = JSInterop.SetupModule(TinyMceEditor.ModulePath);
+        _editor = _modulo.SetupModule(TinyMceEditor.CreateFunction, _ => true);
+        _editor.SetupVoid(TinyMceEditor.DisposeFunction).SetException(new JSDisconnectedException("desconectado"));
+        var cut = Render<TinyMceEditor>(ps => ps
+            .Add(p => p.Value, "<p>A</p>")
+            .Add(p => p.ValueExpression, () => _modelo.Cuerpo));
+
+        await cut.Instance.DisposeAsync();
+    }
+
+    [Theory]
+    [InlineData("es-ES", new[] { "es" }, "es")]
+    [InlineData("es-MX", new[] { "es", "es_MX" }, "es_MX")]
+    [InlineData("pt-BR", new[] { "pt-BR" }, "pt-BR")]
+    [InlineData("fr-FR", new[] { "fr_FR" }, "fr_FR")]
+    [InlineData("es-AR", new[] { "es_MX" }, "es_MX")]
+    [InlineData("en-US", new[] { "es" }, null)]
+    [InlineData("es-ES", new string[0], null)]
+    public void ResolveLanguage_PicksCulturePackage(string cultura, string[] disponibles, string? esperado)
+    {
+        Assert.Equal(esperado, TinyMceEditor.ResolveLanguage(System.Globalization.CultureInfo.GetCultureInfo(cultura), disponibles));
+    }
+
+    [Theory]
+    [InlineData("lib/tinymce/tinymce.min.js", "lib/tinymce/langs/es.js")]
+    [InlineData("/vendor/tiny/tinymce.min.js?v=8", "/vendor/tiny/langs/es.js")]
+    [InlineData("tinymce.min.js", "langs/es.js")]
+    public void LanguageUrl_InTinyMceFolder(string script, string esperado)
+    {
+        Assert.Equal(esperado, TinyMceEditor.LanguageUrl(script, "es"));
+    }
+
+    [Fact]
+    public void Providers_ContainerClass()
+    {
+        Assert.Equal("p4b-editor", new Phydelta.Ph4Blazor.Styling.Bootstrap5StyleProvider().RichTextEditor());
+        Assert.Equal("p4b-editor", new Phydelta.Ph4Blazor.Themes.Phoenix.PhoenixStyleProvider().RichTextEditor());
+    }
+}

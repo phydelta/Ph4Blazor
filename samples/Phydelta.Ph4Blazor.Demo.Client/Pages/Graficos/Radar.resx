@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Radar · Charts · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Radar</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;radar&lt;/code&gt; series with the &lt;code&gt;radar&lt;/code&gt; component of ECharts (the indicators and their maximum): basic, custom with two radars (circular and polygonal, filled areas and labels) and three radars in one chart. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="Radar" xml:space="preserve">
+    <value>Radar</value>
+  </data>
+  <data name="AriaRadar" xml:space="preserve">
+    <value>Budget and spending by department in a radar chart</value>
+  </data>
+  <data name="RadarPersonalizado" xml:space="preserve">
+    <value>Custom radar</value>
+  </data>
+  <data name="AriaPersonalizado" xml:space="preserve">
+    <value>Two radars: departments and subjects</value>
+  </data>
+  <data name="RadarVarios" xml:space="preserve">
+    <value>Several radars</value>
+  </data>
+  <data name="AriaVarios" xml:space="preserve">
+    <value>Three radars: program, phones and rainfall by month</value>
+  </data>
+  <data name="Presupuesto" xml:space="preserve">
+    <value>Budget</value>
+  </data>
+  <data name="Gasto" xml:space="preserve">
+    <value>Spending</value>
+  </data>
+  <data name="Marketing" xml:space="preserve">
+    <value>Marketing</value>
+  </data>
+  <data name="Administracion" xml:space="preserve">
+    <value>Administration</value>
+  </data>
+  <data name="Tecnologia" xml:space="preserve">
+    <value>Technology</value>
+  </data>
+  <data name="Soporte" xml:space="preserve">
+    <value>Support</value>
+  </data>
+  <data name="Desarrollo" xml:space="preserve">
+    <value>Development</value>
+  </data>
+  <data name="Ventas" xml:space="preserve">
+    <value>Sales</value>
+  </data>
+  <data name="Lengua" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Matematicas" xml:space="preserve">
+    <value>Mathematics</value>
+  </data>
+  <data name="Ingles" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Fisica" xml:space="preserve">
+    <value>Physics</value>
+  </data>
+  <data name="Quimica" xml:space="preserve">
+    <value>Chemistry</value>
+  </data>
+  <data name="Biologia" xml:space="preserve">
+    <value>Biology</value>
+  </data>
+  <data name="EquipoA" xml:space="preserve">
+    <value>Team A</value>
+  </data>
+  <data name="EquipoB" xml:space="preserve">
+    <value>Team B</value>
+  </data>
+  <data name="ClaseC" xml:space="preserve">
+    <value>Class C</value>
+  </data>
+  <data name="ClaseD" xml:space="preserve">
+    <value>Class D</value>
+  </data>
+  <data name="Marca" xml:space="preserve">
+    <value>Brand</value>
+  </data>
+  <data name="Contenido" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="Usabilidad" xml:space="preserve">
+    <value>Usability</value>
+  </data>
+  <data name="Funciones" xml:space="preserve">
+    <value>Features</value>
+  </data>
+  <data name="Exterior" xml:space="preserve">
+    <value>Exterior</value>
+  </data>
+  <data name="Fotografia" xml:space="preserve">
+    <value>Photography</value>
+  </data>
+  <data name="Sistema" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Rendimiento" xml:space="preserve">
+    <value>Performance</value>
+  </data>
+  <data name="Pantalla" xml:space="preserve">
+    <value>Screen</value>
+  </data>
+  <data name="UnPrograma" xml:space="preserve">
+    <value>A program</value>
+  </data>
+  <data name="UnMovilBasico" xml:space="preserve">
+    <value>A basic phone</value>
+  </data>
+  <data name="UnMovilFrutal" xml:space="preserve">
+    <value>A «fruity» phone</value>
+  </data>
+  <data name="Precipitacion" xml:space="preserve">
+    <value>Precipitation</value>
+  </data>
+  <data name="Evaporacion" xml:space="preserve">
+    <value>Evaporation</value>
+  </data>
+  <data name="Mes1" xml:space="preserve">
+    <value>January</value>
+  </data>
+  <data name="Mes2" xml:space="preserve">
+    <value>February</value>
+  </data>
+  <data name="Mes3" xml:space="preserve">
+    <value>March</value>
+  </data>
+  <data name="Mes4" xml:space="preserve">
+    <value>April</value>
+  </data>
+  <data name="Mes5" xml:space="preserve">
+    <value>May</value>
+  </data>
+  <data name="Mes6" xml:space="preserve">
+    <value>June</value>
+  </data>
+  <data name="Mes7" xml:space="preserve">
+    <value>July</value>
+  </data>
+  <data name="Mes8" xml:space="preserve">
+    <value>August</value>
+  </data>
+  <data name="Mes9" xml:space="preserve">
+    <value>September</value>
+  </data>
+  <data name="Mes10" xml:space="preserve">
+    <value>October</value>
+  </data>
+  <data name="Mes11" xml:space="preserve">
+    <value>November</value>
+  </data>
+  <data name="Mes12" xml:space="preserve">
+    <value>December</value>
+  </data>
+</root>

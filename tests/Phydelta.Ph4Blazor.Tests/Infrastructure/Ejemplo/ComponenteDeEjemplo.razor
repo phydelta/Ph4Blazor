@@ -1,0 +1,21 @@
+@* Minimal component to test the infrastructure itself (context and helpers). It is not part of the library. *@
+<button type="button" class="@ClaseCss" role="switch" aria-expanded="@(Expandido ? "true" : "false")"
+        @attributes="AdditionalAttributes" @onclick="Alternar">
+  @ChildContent
+</button>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public bool Expandido { get; set; }
+    [Parameter] public EventCallback<bool> ExpandidoChanged { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string ClaseCss => string.IsNullOrWhiteSpace(Class) ? "btn btn-primary" : $"btn btn-primary {Class}";
+
+    private Task Alternar()
+    {
+        Expandido = !Expandido;
+        return ExpandidoChanged.InvokeAsync(Expandido);
+    }
+}

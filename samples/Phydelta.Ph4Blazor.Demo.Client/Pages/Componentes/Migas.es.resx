@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Migas de pan · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Migas de pan</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Breadcrumb&lt;/code&gt; indica la posición de la página en la jerarquía. Los elementos salen de &lt;code&gt;Items&lt;/code&gt; (el último es la página actual, con &lt;code&gt;aria-current="page"&lt;/code&gt;) o de &lt;code&gt;BreadcrumbItem&lt;/code&gt;. Funciona en Static SSR (esta página no es interactiva).</value>
+  </data>
+  <data name="Ejemplo" xml:space="preserve">
+    <value>Ejemplo</value>
+  </data>
+  <data name="Elemento1" xml:space="preserve">
+    <value>Elemento 1</value>
+  </data>
+  <data name="Elemento2" xml:space="preserve">
+    <value>Elemento 2</value>
+  </data>
+  <data name="Elemento3" xml:space="preserve">
+    <value>Elemento 3</value>
+  </data>
+  <data name="Elemento4" xml:space="preserve">
+    <value>Elemento 4</value>
+  </data>
+  <data name="ConUnModelo" xml:space="preserve">
+    <value>Con un modelo</value>
+  </data>
+  <data name="Divisores" xml:space="preserve">
+    <value>Divisores</value>
+  </data>
+  <data name="DivisoresDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Divider&lt;/code&gt; recibe el texto del divisor (se entrecomilla como cadena CSS) y &lt;code&gt;DividerCss&lt;/code&gt; un valor CSS literal; los dos definen la variable del divisor del tema activo (con el tema Bootstrap, &lt;code&gt;--bs-breadcrumb-divider&lt;/code&gt;).</value>
+  </data>
+  <data name="Inicio" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="Componentes" xml:space="preserve">
+    <value>Componentes</value>
+  </data>
+  <data name="MigasDePan" xml:space="preserve">
+    <value>Migas de pan</value>
+  </data>
+  <data name="Biblioteca" xml:space="preserve">
+    <value>Biblioteca</value>
+  </data>
+</root>

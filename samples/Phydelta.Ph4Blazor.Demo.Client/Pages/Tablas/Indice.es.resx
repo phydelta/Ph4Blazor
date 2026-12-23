@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Tablas · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Tablas</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Table&lt;/code&gt; y &lt;code&gt;DataTable&amp;lt;TItem&amp;gt;&lt;/code&gt; sustituyen a List.js y a los scripts de selección múltiple y de tabla Ajax. Cada página reproduce los ejemplos de tablas de la plantilla de referencia. Guía en &lt;code&gt;docs/tables.md&lt;/code&gt;.</value>
+  </data>
+  <data name="TablasBasicas" xml:space="preserve">
+    <value>&lt;a href="tablas/basicas"&gt;Tablas básicas&lt;/a&gt;: &lt;code&gt;Table&lt;/code&gt; con variantes, filas alternas, hover, bordes, compactas y responsive (Static SSR).</value>
+  </data>
+  <data name="TablasAvanzadas" xml:space="preserve">
+    <value>&lt;a href="tablas/avanzadas"&gt;Tablas avanzadas&lt;/a&gt;: &lt;code&gt;DataTable&lt;/code&gt; con orden, búsqueda, filtros, paginación propia o numerada, estado en la URL (funciona en Static SSR), datos remotos con &lt;code&gt;ItemsProvider&lt;/code&gt; y virtualización (Auto).</value>
+  </data>
+  <data name="SeleccionMultiple" xml:space="preserve">
+    <value>&lt;a href="tablas/seleccion-multiple"&gt;Selección múltiple&lt;/a&gt;: &lt;code&gt;Selectable&lt;/code&gt;, &lt;code&gt;@bind-SelectedItems&lt;/code&gt; y acciones en bloque (necesita interactividad).</value>
+  </data>
+  <data name="QuickGrid" xml:space="preserve">
+    <value>&lt;a href="tablas/quickgrid"&gt;QuickGrid&lt;/a&gt;: la rejilla oficial de Blazor con el aspecto del tema (paquete &lt;code&gt;Phydelta.Ph4Blazor.Integrations.QuickGrid&lt;/code&gt;), con los ejemplos de la demo oficial de QuickGrid.</value>
+  </data>
+</root>

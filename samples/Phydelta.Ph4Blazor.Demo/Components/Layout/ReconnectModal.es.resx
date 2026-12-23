@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Reconectando" xml:space="preserve">
+    <value>Volviendo a conectar con el servidor...</value>
+  </data>
+  <data name="ReintentoAntes" xml:space="preserve">
+    <value>No se ha podido conectar... se vuelve a intentar en</value>
+  </data>
+  <data name="ReintentoDespues" xml:space="preserve">
+    <value>segundos.</value>
+  </data>
+  <data name="SinReconexion" xml:space="preserve">
+    <value>No se ha podido volver a conectar.</value>
+  </data>
+  <data name="ReintentaORecarga" xml:space="preserve">
+    <value>Vuelve a intentarlo o recarga la página.</value>
+  </data>
+  <data name="Reintentar" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="SesionEnPausa" xml:space="preserve">
+    <value>El servidor ha pausado la sesión.</value>
+  </data>
+  <data name="SinReanudar" xml:space="preserve">
+    <value>No se ha podido reanudar la sesión.</value>
+  </data>
+  <data name="Reanudar" xml:space="preserve">
+    <value>Reanudar</value>
+  </data>
+</root>

@@ -1,0 +1,128 @@
+@page "/formularios/etiquetas-flotantes"
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject IStringLocalizer<EtiquetasFlotantes> Localizador
+
+@* Without @rendermode: the mode is chosen by the header selector (App.razor). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<EditForm Model="_datos">
+  <Ejemplo Titulo="@T["EjemploSencillo"]" Codigo="@CodigoEjemplo">
+    <FloatingLabel Label="@T["Email"]">
+      <FormInput Type="email" @bind-Value="_datos.Email" />
+    </FloatingLabel>
+    <FloatingLabel Label="@T["Contrasena"]" BottomMargin="false">
+      <FormInput Type="password" @bind-Value="_datos.Clave" />
+    </FloatingLabel>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploConIcono"]" Codigo="@CodigoConIcono">
+    <FloatingLabel Label="@T["Email"]" BottomMargin="false">
+      <Icon><Icon Source="FeatherIcons.Mail" Class="text-body" /></Icon>
+      <ChildContent><FormInput Type="email" @bind-Value="_datos.Email" /></ChildContent>
+    </FloatingLabel>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploValidacion"]" Codigo="@CodigoValidacion">
+    <Descripcion>@T.Html("EjemploValidacionDescripcion")</Descripcion>
+    <ChildContent>
+      <FloatingLabel Label="@T["CampoValido"]">
+        <FormInput Type="email" @bind-Value="_datos.Texto" Class="is-valid" />
+      </FloatingLabel>
+      <FloatingLabel Label="@T["CampoNoValido"]" BottomMargin="false">
+        <FormInput Type="email" @bind-Value="_datos.Usuario" Class="is-invalid" />
+      </FloatingLabel>
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploAreasDeTexto"]" Codigo="@CodigoAreaDeTexto">
+    <FloatingLabel Label="@T["Comentarios"]" BottomMargin="false">
+      <FormTextArea @bind-Value="_datos.Notas" Style="height: 100px" />
+    </FloatingLabel>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploSelects"]" Codigo="@CodigoSelects">
+    <FloatingLabel Label="@T["FuncionaConSelects"]" BottomMargin="false">
+      <FormSelect @bind-Value="_datos.Pais">
+        <option value="">@T["AbreEsteMenu"]</option>
+        <option value="1">@T["Uno"]</option>
+        <option value="2">@T["Dos"]</option>
+        <option value="3">@T["Tres"]</option>
+      </FormSelect>
+    </FloatingLabel>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploRejilla"]" Codigo="@CodigoRejilla">
+    <div class="row g-2">
+      <FloatingLabel Label="@T["Email"]" Class="col-md" BottomMargin="false">
+        <FormInput Type="email" @bind-Value="_datos.EmailFijo" />
+      </FloatingLabel>
+      <FloatingLabel Label="@T["Ciudad"]" Class="col-md" BottomMargin="false">
+        <FormInput @bind-Value="_datos.Ciudad" />
+      </FloatingLabel>
+    </div>
+  </Ejemplo>
+</EditForm>
+
+<TablaDeParametros Tipo="typeof(FloatingLabel)" />
+
+@code {
+    private const string CodigoRejilla = """
+        <div class="row g-2">
+          <FloatingLabel Label="Email" Class="col-md" BottomMargin="false">
+            <FormInput Type="email" @bind-Value="model.FixedEmail" />
+          </FloatingLabel>
+          <FloatingLabel Label="City" Class="col-md" BottomMargin="false">
+            <FormInput @bind-Value="model.City" />
+          </FloatingLabel>
+        </div>
+        """;
+
+    private const string CodigoSelects = """
+        <FloatingLabel Label="Works with selects">
+          <FormSelect @bind-Value="model.Country">
+            <option value="">Open this menu</option>
+            <option value="1">One</option>
+            <option value="2">Two</option>
+            <option value="3">Three</option>
+          </FormSelect>
+        </FloatingLabel>
+        """;
+
+    private const string CodigoAreaDeTexto = """
+        <FloatingLabel Label="Comments">
+          <FormTextArea @bind-Value="model.Notes" Style="height: 100px" />
+        </FloatingLabel>
+        """;
+
+    private const string CodigoValidacion = """
+        <FloatingLabel Label="Valid field">
+          <FormInput Type="email" @bind-Value="model.Text" class="is-valid" />
+        </FloatingLabel>
+        <FloatingLabel Label="Invalid field">
+          <FormInput Type="email" @bind-Value="model.User" class="is-invalid" />
+        </FloatingLabel>
+        """;
+
+    private const string CodigoConIcono = """
+        <FloatingLabel Label="Email">
+          <Icon><Icon Source="FeatherIcons.Mail" Class="text-body" /></Icon>
+          <ChildContent><FormInput Type="email" @bind-Value="model.Email" /></ChildContent>
+        </FloatingLabel>
+        """;
+
+    private const string CodigoEjemplo = """
+        <FloatingLabel Label="Email">
+          <FormInput Type="email" @bind-Value="model.Email" />
+        </FloatingLabel>
+        """;
+
+    private readonly DatosDeEjemplo _datos = new();
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+}

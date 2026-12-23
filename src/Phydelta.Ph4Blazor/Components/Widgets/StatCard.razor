@@ -1,0 +1,60 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.StatCard(Layout))"
+     style="@CombineStyle((string?)null)">
+  @switch (Layout)
+  {
+    case StatCardLayout.Card:
+      <div class="@StyleProvider.StatCardBody()">
+        <div class="@StyleProvider.StatCardHeader()">
+          <div>
+            <p class="@StyleProvider.StatCardTitle(Layout)">@RenderIcon@RenderTitle@RenderTrend</p>
+            @RenderSubtitle
+          </div>
+          <p class="@StyleProvider.StatCardValue(Layout)">@RenderValue</p>
+        </div>
+        @ChildContent
+      </div>
+      break;
+
+    case StatCardLayout.Inline:
+      @RenderIcon
+      <div>
+        <p class="@StyleProvider.StatCardValue(Layout)">@RenderValue@RenderTrend</p>
+        <p class="@StyleProvider.StatCardTitle(Layout)">@RenderTitle</p>
+        @RenderSubtitle
+        @ChildContent
+      </div>
+      break;
+
+    default:
+      @RenderIcon
+      <p class="@StyleProvider.StatCardValue(Layout)">@RenderValue</p>
+      <p class="@StyleProvider.StatCardTitle(Layout)">@RenderTitle@RenderTrend</p>
+      @RenderSubtitle
+      @ChildContent
+      break;
+  }
+</div>
+
+@code {
+    private RenderFragment RenderIcon => @<text>@if (Icon is not null)
+    {
+      <span class="@StyleProvider.StatCardIcon(Layout, IconColor)" aria-hidden="true">@Icon</span>
+    }</text>;
+
+    private RenderFragment RenderTitle => @<text>@if (TitleContent is not null) { @TitleContent } else { @Title }</text>;
+
+    private RenderFragment RenderValue => @<text>@if (ValueContent is not null) { @ValueContent } else { @Value }</text>;
+
+    private RenderFragment RenderTrend => @<text>@if (Trend is not null)
+    {
+      <span class="@StyleProvider.StatCardTrend(TrendColor)"><span class="@StyleProvider.BadgeLabel()">@Trend</span></span>
+    }</text>;
+
+    private RenderFragment RenderSubtitle => @<text>@if (Subtitle is not null)
+    {
+      <p class="@StyleProvider.StatCardSubtitle(Layout)">@Subtitle</p>
+    }</text>;
+}

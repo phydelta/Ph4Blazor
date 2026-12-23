@@ -1,0 +1,272 @@
+/* CodeEditor (#68): CodeMirror 6 look with the variables of the active theme. Each value takes the variable
+   --p4b-theme-* (the theme declares it) and, if it does not exist, the Bootstrap one (--bs-*), so it follows the active
+   theme and dark mode (data-bs-theme) without JavaScript. CodeMirror injects its own base styles (structure, cursor,
+   selection) (see docs/csp.md); here only colors, typography and size. Customizable with --p4b-code-editor-*.
+   Logical properties (LTR and RTL with a single rule). */
+
+.p4b-code-editor {
+  --p4b-code-editor-min-height: 10rem;
+  --p4b-code-editor-max-height: 32rem;
+  --p4b-code-editor-font-family: var(--p4b-theme-font-monospace, var(--bs-font-monospace, monospace));
+  --p4b-code-editor-font-size: 0.875rem;
+  --p4b-code-editor-bg: var(--p4b-theme-body-bg, var(--bs-body-bg));
+  --p4b-code-editor-color: var(--p4b-theme-body-color, var(--bs-body-color));
+  --p4b-code-editor-gutter-bg: var(--p4b-theme-body-highlight-bg, var(--bs-tertiary-bg));
+  --p4b-code-editor-gutter-color: var(--p4b-theme-quaternary-color, var(--bs-secondary-color));
+  --p4b-code-editor-border-color: var(--p4b-theme-border-color, var(--bs-border-color));
+  --p4b-code-editor-active-line-bg: rgba(var(--p4b-theme-primary-rgb, var(--bs-primary-rgb)), 0.06);
+  --p4b-code-editor-focus-border-color: var(--p4b-theme-input-focus-border-color, rgba(var(--p4b-theme-primary-rgb, var(--bs-primary-rgb)), 0.5));
+  --p4b-code-editor-focus-shadow: 0 0 0 0.25rem rgba(var(--p4b-theme-primary-rgb, var(--bs-primary-rgb)), 0.25);
+  --p4b-code-editor-panel-bg: var(--p4b-theme-body-highlight-bg, var(--bs-tertiary-bg));
+  --p4b-code-editor-tooltip-bg: var(--p4b-theme-body-bg, var(--bs-body-bg));
+  --p4b-code-editor-selected-bg: rgba(var(--p4b-theme-primary-rgb, var(--bs-primary-rgb)), 0.15);
+  display: block;
+  /* Also during prerendering, before the editor is mounted: the gap already takes its height. */
+  min-height: var(--p4b-code-editor-min-height);
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--p4b-code-editor-font-family);
+  font-size: var(--p4b-code-editor-font-size);
+  color: var(--p4b-code-editor-color);
+  background-color: var(--p4b-code-editor-bg);
+}
+
+/* Focus is on the editable area inside: the form-control ring is painted on the container. */
+.p4b-code-editor:focus-within {
+  border-color: var(--p4b-code-editor-focus-border-color);
+  box-shadow: var(--p4b-code-editor-focus-shadow);
+}
+
+/* form-control.is-invalid/is-valid adds a background icon that would cover the text: only the border color. */
+.p4b-code-editor.is-invalid,
+.p4b-code-editor.is-valid {
+  padding-inline-end: 0;
+  background-image: none;
+}
+
+.p4b-code-editor.is-invalid:focus-within {
+  box-shadow: 0 0 0 0.25rem rgba(var(--p4b-theme-danger-rgb, var(--bs-danger-rgb)), 0.25);
+}
+
+.p4b-code-editor.is-valid:focus-within {
+  box-shadow: 0 0 0 0.25rem rgba(var(--p4b-theme-success-rgb, var(--bs-success-rgb)), 0.25);
+}
+
+.p4b-code-editor-readonly {
+  --p4b-code-editor-bg: var(--p4b-theme-secondary-bg, var(--bs-secondary-bg));
+}
+
+.p4b-code-editor ::deep .cm-editor {
+  min-height: var(--p4b-code-editor-min-height);
+  max-height: var(--p4b-code-editor-max-height);
+  color: var(--p4b-code-editor-color);
+  background-color: transparent;
+}
+
+.p4b-code-editor ::deep .cm-editor.cm-focused {
+  outline: none;
+}
+
+.p4b-code-editor ::deep .cm-scroller {
+  font-family: var(--p4b-code-editor-font-family);
+  line-height: 1.6;
+}
+
+.p4b-code-editor ::deep .cm-content {
+  min-height: var(--p4b-code-editor-min-height);
+  caret-color: var(--p4b-code-editor-color);
+}
+
+.p4b-code-editor ::deep .cm-cursor,
+.p4b-code-editor ::deep .cm-dropCursor {
+  border-inline-start-color: var(--p4b-code-editor-color);
+}
+
+.p4b-code-editor ::deep .cm-gutters {
+  color: var(--p4b-code-editor-gutter-color);
+  background-color: var(--p4b-code-editor-gutter-bg);
+  border-inline-end: 1px solid var(--p4b-code-editor-border-color);
+}
+
+.p4b-code-editor ::deep .cm-activeLine {
+  background-color: var(--p4b-code-editor-active-line-bg);
+}
+
+.p4b-code-editor ::deep .cm-activeLineGutter {
+  color: var(--p4b-code-editor-color);
+  background-color: var(--p4b-code-editor-active-line-bg);
+}
+
+.p4b-code-editor ::deep .cm-placeholder {
+  color: var(--p4b-theme-tertiary-color, var(--bs-tertiary-color));
+}
+
+.p4b-code-editor ::deep .cm-panels {
+  color: var(--p4b-code-editor-color);
+  background-color: var(--p4b-code-editor-panel-bg);
+  border-color: var(--p4b-code-editor-border-color);
+}
+
+.p4b-code-editor ::deep .cm-panel input,
+.p4b-code-editor ::deep .cm-panel button {
+  font-family: inherit;
+  color: inherit;
+}
+
+.p4b-code-editor ::deep .cm-panel input[type="checkbox"] {
+  accent-color: var(--p4b-theme-primary, var(--bs-primary));
+}
+
+.p4b-code-editor ::deep .cm-textfield {
+  background-color: var(--p4b-code-editor-bg);
+  border: 1px solid var(--p4b-code-editor-border-color);
+  border-radius: var(--p4b-theme-border-radius-sm, var(--bs-border-radius-sm));
+}
+
+.p4b-code-editor ::deep .cm-button {
+  background-image: none;
+  background-color: var(--p4b-code-editor-bg);
+  border: 1px solid var(--p4b-code-editor-border-color);
+  border-radius: var(--p4b-theme-border-radius-sm, var(--bs-border-radius-sm));
+}
+
+.p4b-code-editor ::deep .cm-tooltip {
+  color: var(--p4b-code-editor-color);
+  background-color: var(--p4b-code-editor-tooltip-bg);
+  border: 1px solid var(--p4b-code-editor-border-color);
+  border-radius: var(--p4b-theme-border-radius, var(--bs-border-radius));
+  box-shadow: var(--p4b-theme-box-shadow-sm, var(--bs-box-shadow-sm));
+}
+
+.p4b-code-editor ::deep .cm-tooltip-autocomplete > ul > li[aria-selected] {
+  color: var(--p4b-code-editor-color);
+  background-color: var(--p4b-code-editor-selected-bg);
+}
+
+.p4b-code-editor ::deep .cm-completionDetail {
+  margin-inline-start: 0.5em;
+  font-style: normal;
+  color: var(--p4b-theme-tertiary-color, var(--bs-tertiary-color));
+}
+
+.p4b-code-editor ::deep .cm-searchMatch {
+  background-color: rgba(var(--p4b-theme-warning-rgb, var(--bs-warning-rgb)), 0.3);
+  outline: none;
+}
+
+.p4b-code-editor ::deep .cm-searchMatch-selected {
+  background-color: rgba(var(--p4b-theme-warning-rgb, var(--bs-warning-rgb)), 0.55);
+}
+
+.p4b-code-editor ::deep .cm-selectionMatch {
+  background-color: rgba(var(--p4b-theme-info-rgb, var(--bs-info-rgb)), 0.18);
+}
+
+/* Diagnostics (@codemirror/lint): underline and gutter mark with the theme colors. */
+.p4b-code-editor ::deep .cm-lintRange-error {
+  background-image: none;
+  text-decoration: underline wavy var(--p4b-theme-danger, var(--bs-danger));
+  text-underline-offset: 0.2em;
+}
+
+.p4b-code-editor ::deep .cm-lintRange-warning {
+  background-image: none;
+  text-decoration: underline wavy var(--p4b-theme-warning, var(--bs-warning));
+  text-underline-offset: 0.2em;
+}
+
+.p4b-code-editor ::deep .cm-lintRange-info {
+  background-image: none;
+  text-decoration: underline wavy var(--p4b-theme-info, var(--bs-info));
+  text-underline-offset: 0.2em;
+}
+
+.p4b-code-editor ::deep .cm-lintRange-hint {
+  background-image: none;
+  text-decoration: underline dotted var(--p4b-theme-secondary-color, var(--bs-secondary-color));
+  text-underline-offset: 0.2em;
+}
+
+.p4b-code-editor ::deep .cm-diagnostic-error {
+  border-inline-start-color: var(--p4b-theme-danger, var(--bs-danger));
+}
+
+.p4b-code-editor ::deep .cm-diagnostic-warning {
+  border-inline-start-color: var(--p4b-theme-warning, var(--bs-warning));
+}
+
+.p4b-code-editor ::deep .cm-diagnostic-info {
+  border-inline-start-color: var(--p4b-theme-info, var(--bs-info));
+}
+
+/* Syntax highlighting: tok-* classes (CodeEditor.razor.js), without inline styles. */
+.p4b-code-editor ::deep .tok-heading {
+  font-weight: 700;
+  color: var(--p4b-theme-emphasis-color, var(--bs-emphasis-color));
+}
+
+.p4b-code-editor ::deep .tok-emphasis {
+  font-style: italic;
+}
+
+.p4b-code-editor ::deep .tok-strong {
+  font-weight: 700;
+}
+
+.p4b-code-editor ::deep .tok-strikethrough {
+  text-decoration: line-through;
+}
+
+.p4b-code-editor ::deep .tok-link,
+.p4b-code-editor ::deep .tok-url {
+  color: var(--p4b-theme-primary, var(--bs-primary));
+}
+
+.p4b-code-editor ::deep .tok-url {
+  text-decoration: underline;
+}
+
+.p4b-code-editor ::deep .tok-monospace {
+  color: var(--p4b-theme-danger-text-emphasis, var(--bs-danger-text-emphasis));
+}
+
+.p4b-code-editor ::deep .tok-quote,
+.p4b-code-editor ::deep .tok-comment {
+  font-style: italic;
+  color: var(--p4b-theme-tertiary-color, var(--bs-tertiary-color));
+}
+
+.p4b-code-editor ::deep .tok-meta,
+.p4b-code-editor ::deep .tok-punctuation,
+.p4b-code-editor ::deep .tok-operator {
+  color: var(--p4b-theme-secondary-color, var(--bs-secondary-color));
+}
+
+.p4b-code-editor ::deep .tok-keyword {
+  color: var(--p4b-theme-primary-text-emphasis, var(--bs-primary-text-emphasis));
+}
+
+.p4b-code-editor ::deep .tok-atom,
+.p4b-code-editor ::deep .tok-number {
+  color: var(--p4b-theme-info-text-emphasis, var(--bs-info-text-emphasis));
+}
+
+.p4b-code-editor ::deep .tok-string {
+  color: var(--p4b-theme-success-text-emphasis, var(--bs-success-text-emphasis));
+}
+
+.p4b-code-editor ::deep .tok-propertyName,
+.p4b-code-editor ::deep .tok-labelName {
+  color: var(--p4b-theme-primary, var(--bs-primary));
+}
+
+.p4b-code-editor ::deep .tok-typeName {
+  color: var(--p4b-theme-warning-text-emphasis, var(--bs-warning-text-emphasis));
+}
+
+.p4b-code-editor ::deep .tok-invalid {
+  color: var(--p4b-theme-danger, var(--bs-danger));
+}
+
+/* Static SSR: the <textarea> is painted by InputTextArea (another component, without this isolated CSS attribute): the
+   provider's form-control and font-monospace are enough. */

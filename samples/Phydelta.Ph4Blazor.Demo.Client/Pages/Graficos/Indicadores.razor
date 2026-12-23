@@ -1,0 +1,454 @@
+@page "/graficos/indicadores"
+@inject IStringLocalizer<Indicadores> Localizador
+
+@* Gauge charts (#34): the gauge examples of the reference template, in the same order and with their options.
+   Its own HTML tooltip goes to ChartFunctions.TooltipItem; in the range gauge, the label and value functions
+   are replaced by a 0-100 scale and a second series that only paints the range names. Without
+   @rendermode: the mode is chosen by the header selector. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<div class="row g-4">
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["IndicadorBasico"]" Codigo="@CodigoBasico">
+      <EChart Options="_basico" Height="19rem" AriaLabel="@T["AriaBasico"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["IndicadorProgreso"]" Codigo="@CodigoProgreso">
+      <EChart Options="_progreso" Height="19rem" AriaLabel="@T["AriaProgreso"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["Anillo"]" Codigo="@CodigoAnillo">
+      <EChart Options="_anillo" Height="19rem" AriaLabel="@T["AriaAnillo"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["VariosAnillos"]" Codigo="@CodigoVariosAnillos">
+      <EChart Options="_anillos" Height="19rem" AriaLabel="@T["AriaVariosAnillos"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["VariosTitulos"]" Codigo="@CodigoVariosTitulos">
+      <EChart Options="_titulos" Height="19rem" AriaLabel="@T["AriaVariosTitulos"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["IndicadorPorTramos"]" Codigo="@CodigoTramos">
+      <EChart Options="_tramos" Height="19rem" AriaLabel="@T["AriaTramos"]" />
+    </Ejemplo>
+  </div>
+</div>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private EChartOptions _basico = default!;
+    private EChartOptions _progreso = default!;
+    private EChartOptions _anillo = default!;
+    private EChartOptions _anillos = default!;
+    private EChartOptions _titulos = default!;
+    private EChartOptions _tramos = default!;
+
+    protected override void OnInitialized()
+    {
+        _basico = new EChartOptions
+        {
+            Tooltip = new() { Trigger = "item", Formatter = ChartFunctions.TooltipItem },
+            Series =
+            [
+                new()
+                {
+                    Type = EChartSeriesType.Gauge,
+                    Name = T["Presion"],
+                    Radius = "100%",
+                    Data = EChartData.From([new EChartDataItem(T["Puntos"], 50) { Extra = new() { ["detail"] = new JsonObject { ["color"] = ChartColors.TertiaryColor } } }]),
+                    Extra = new()
+                    {
+                        ["splitLine"] = new JsonObject { ["lineStyle"] = new JsonObject { ["color"] = ChartColors.TertiaryColor } },
+                        ["axisLabel"] = new JsonObject { ["color"] = ChartColors.TertiaryColor },
+                        ["detail"] = new JsonObject { ["formatter"] = "{value}" },
+                        ["title"] = new JsonObject { ["color"] = ChartColors.TertiaryColor },
+                    },
+                },
+            ],
+        };
+
+        var progreso = Json(T["Progreso"]);
+        _progreso = EChartOptions.FromJson($$"""
+            {
+              "tooltip": { "trigger": "item", "formatter": "p4b:tooltip-item" },
+              "series": [
+                {
+                  "type": "gauge",
+                  "name": {{progreso}},
+                  "center": ["50%", "60%"],
+                  "radius": "100%",
+                  "startAngle": 180,
+                  "endAngle": 0,
+                  "progress": { "show": true, "width": 18, "itemStyle": { "color": "var(--p4b-theme-info, var(--bs-info))" } },
+                  "itemStyle": {
+                    "color": "var(--p4b-theme-info, var(--bs-info))",
+                    "shadowColor": "rgba(var(--p4b-theme-primary-rgb, var(--bs-primary-rgb)), 0.5)",
+                    "shadowBlur": 10, "shadowOffsetX": 2, "shadowOffsetY": 2
+                  },
+                  "axisLine": { "lineStyle": { "width": 18, "color": [[1, "var(--p4b-theme-secondary-bg, var(--bs-secondary-bg))"]] } },
+                  "axisTick": { "show": false },
+                  "splitLine": { "lineStyle": { "width": 2, "color": "var(--p4b-theme-quaternary-color, var(--bs-tertiary-color))" } },
+                  "axisLabel": { "distance": 25, "color": "var(--p4b-theme-quaternary-color, var(--bs-tertiary-color))" },
+                  "anchor": { "show": true, "showAbove": true, "size": 25, "itemStyle": { "color": "var(--p4b-theme-info, var(--bs-info))" } },
+                  "title": { "show": false },
+                  "detail": { "valueAnimation": true, "fontSize": 80, "offsetCenter": [0, "70%"] },
+                  "data": [
+                    {
+                      "name": {{progreso}},
+                      "value": 70,
+                      "detail": { "fontSize": 30, "color": "var(--p4b-theme-quaternary-color, var(--bs-tertiary-color))", "offsetCenter": [0, "40%"] }
+                    }
+                  ]
+                }
+              ]
+            }
+            """);
+
+        var anillo = Json(T["Anillo"]);
+        var completado = Json(T["Completado"]);
+        _anillo = EChartOptions.FromJson($$"""
+            {
+              "tooltip": { "trigger": "item", "formatter": "p4b:tooltip-item" },
+              "series": [
+                {
+                  "type": "gauge",
+                  "name": {{anillo}},
+                  "radius": "100%",
+                  "startAngle": 90,
+                  "endAngle": -270,
+                  "pointer": { "show": false },
+                  "progress": {
+                    "show": true, "overlap": false, "roundCap": true, "clip": false,
+                    "itemStyle": { "borderWidth": 1, "borderColor": "var(--p4b-theme-quaternary-color, var(--bs-tertiary-color))" }
+                  },
+                  "axisLine": { "lineStyle": { "width": 18, "color": [[1, "var(--p4b-theme-secondary-bg, var(--bs-secondary-bg))"]] } },
+                  "splitLine": { "show": false, "distance": 0, "length": 10 },
+                  "axisTick": { "show": false },
+                  "axisLabel": { "show": false, "distance": 50 },
+                  "data": [
+                    {
+                      "name": {{completado}},
+                      "value": 80,
+                      "title": { "offsetCenter": ["0%", "0%"], "show": false },
+                      "detail": { "offsetCenter": ["0%", "0%"] },
+                      "itemStyle": { "color": "var(--p4b-theme-primary, var(--bs-primary))" }
+                    }
+                  ],
+                  "title": { "fontSize": 14 },
+                  "detail": { "width": 50, "height": 14, "fontSize": 20, "color": "auto", "formatter": "{value} %" }
+                }
+              ]
+            }
+            """);
+
+        _anillos = new EChartOptions
+        {
+            Series =
+            [
+                Anillo("85%", 79, ChartColors.Info),
+                Anillo("70%", 85, ChartColors.Primary),
+                Anillo("55%", 70, ChartColors.Success),
+            ],
+        };
+
+        var valoracion = Json(T["Valoracion"]);
+        var perfecto = Json(T["Perfecto"]);
+        var bueno = Json(T["Bueno"]);
+        var normal = Json(T["Normal"]);
+        _titulos = EChartOptions.FromJson($$"""
+            {
+              "tooltip": { "trigger": "item", "formatter": "p4b:tooltip-item" },
+              "series": [
+                {
+                  "type": "gauge",
+                  "name": {{valoracion}},
+                  "radius": "100%",
+                  "anchor": { "show": true, "showAbove": true, "size": 18, "itemStyle": { "color": "var(--p4b-theme-warning, var(--bs-warning))" } },
+                  "progress": { "show": true, "overlap": true, "roundCap": true },
+                  "axisLine": { "roundCap": true, "lineStyle": { "color": [[1, "var(--p4b-theme-secondary-bg, var(--bs-secondary-bg))"]] } },
+                  "axisTick": { "show": false },
+                  "splitLine": { "lineStyle": { "width": 2, "color": "var(--p4b-theme-quaternary-color, var(--bs-tertiary-color))" } },
+                  "axisLabel": { "distance": 25, "color": "var(--p4b-theme-quaternary-color, var(--bs-tertiary-color))" },
+                  "data": [
+                    {
+                      "value": 20, "name": {{perfecto}},
+                      "title": { "offsetCenter": ["-40%", "80%"] }, "detail": { "offsetCenter": ["-40%", "95%"] },
+                      "itemStyle": { "color": "var(--p4b-theme-primary, var(--bs-primary))" }
+                    },
+                    {
+                      "value": 40, "name": {{bueno}},
+                      "title": { "offsetCenter": ["0%", "80%"] }, "detail": { "offsetCenter": ["0%", "95%"] },
+                      "itemStyle": { "color": "var(--p4b-theme-success, var(--bs-success))" }
+                    },
+                    {
+                      "value": 60, "name": {{normal}},
+                      "title": { "offsetCenter": ["40%", "80%"] }, "detail": { "offsetCenter": ["40%", "95%"] },
+                      "itemStyle": { "color": "var(--p4b-theme-warning, var(--bs-warning))" }
+                    }
+                  ],
+                  "title": { "fontSize": 14, "color": "var(--p4b-theme-tertiary-color, var(--bs-tertiary-color))" },
+                  "detail": {
+                    "width": 40, "height": 14, "fontSize": 14, "color": "#fff", "backgroundColor": "auto", "borderRadius": 3,
+                    "formatter": "{value} %"
+                  }
+                }
+              ]
+            }
+            """);
+
+        _tramos = Tramos();
+    }
+
+    private static string Json(string texto) => System.Text.Json.JsonSerializer.Serialize(texto);
+
+    /// <summary>One ring of the multi-ring gauge: only the radius, the value and the color change.</summary>
+    private static EChartSeries Anillo(string radio, double valor, string color) => new()
+    {
+        Type = EChartSeriesType.Gauge,
+        Radius = radio,
+        Center = new JsonArray("50%", "50%"),
+        Data = EChartData.From([valor]),
+        Extra = new()
+        {
+            ["startAngle"] = 90,
+            ["endAngle"] = -270,
+            ["pointer"] = new JsonObject { ["show"] = false },
+            ["progress"] = new JsonObject
+            {
+                ["show"] = true,
+                ["overlap"] = false,
+                ["roundCap"] = true,
+                ["clip"] = false,
+                ["itemStyle"] = new JsonObject { ["color"] = color },
+            },
+            ["axisLine"] = new JsonObject { ["lineStyle"] = new JsonObject { ["width"] = 8, ["color"] = new JsonArray(new JsonArray(1, ChartColors.SecondaryBg)) } },
+            ["splitLine"] = new JsonObject { ["show"] = false },
+            ["axisTick"] = new JsonObject { ["show"] = false },
+            ["axisLabel"] = new JsonObject { ["show"] = false },
+            ["detail"] = new JsonObject { ["show"] = false },
+            ["animationDuration"] = 2000,
+        },
+    };
+
+    private EChartOptions Tramos()
+    {
+        var nota = Json(T["Nota"]);
+        var opciones = EChartOptions.FromJson($$"""
+            {
+              "series": [
+                {
+                  "type": "gauge",
+                  "name": {{nota}},
+                  "radius": "100%",
+                  "center": ["50%", "70%"],
+                  "startAngle": 180,
+                  "endAngle": 0,
+                  "min": 0,
+                  "max": 100,
+                  "splitNumber": 8,
+                  "axisLine": {
+                    "lineStyle": {
+                      "width": 6,
+                      "color": [
+                        [0.25, "var(--p4b-theme-danger, var(--bs-danger))"],
+                        [0.5, "var(--p4b-theme-warning, var(--bs-warning))"],
+                        [0.75, "var(--p4b-theme-info, var(--bs-info))"],
+                        [1, "var(--p4b-theme-success, var(--bs-success))"]
+                      ]
+                    }
+                  },
+                  "pointer": {
+                    "icon": "path://M12.8,0.7l12,40.1H0.7L12.8,0.7z",
+                    "length": "12%",
+                    "width": 20,
+                    "offsetCenter": [0, "-60%"],
+                    "itemStyle": { "color": "auto" }
+                  },
+                  "axisTick": { "length": 12, "lineStyle": { "color": "auto", "width": 2 } },
+                  "splitLine": { "length": 20, "lineStyle": { "color": "auto", "width": 5 } },
+                  "axisLabel": { "show": false },
+                  "title": { "offsetCenter": [0, "-20%"], "color": "var(--p4b-theme-tertiary-color, var(--bs-tertiary-color))" },
+                  "detail": { "offsetCenter": [0, "0%"], "valueAnimation": true, "formatter": "{value}", "color": "auto" },
+                  "data": [{ "value": 70, "name": {{nota}} }]
+                }
+              ]
+            }
+            """);
+
+        // The original example paints the names of the ranges with an axisLabel formatter (a function). Here, a
+        // second gauge series without axes or pointer whose items only show their title, placed at the middle of each
+        // range.
+        string[] nombres = [T["Malo"], T["Regular"], T["Bueno"], T["Excelente"]];
+        var titulos = new JsonArray();
+        for (var i = 0; i < nombres.Length; i++)
+        {
+            var angulo = Math.PI * (1 - ((i + 0.5) / nombres.Length));
+            titulos.Add(new JsonObject
+            {
+                ["name"] = nombres[i],
+                ["value"] = 0,
+                ["title"] = new JsonObject { ["offsetCenter"] = new JsonArray($"{Math.Round(Math.Cos(angulo) * 55)}%", $"{Math.Round(-Math.Sin(angulo) * 55)}%") },
+            });
+        }
+
+        opciones.Extra!["series"]!.AsArray().Add(new JsonObject
+        {
+            ["type"] = "gauge",
+            ["radius"] = "100%",
+            ["center"] = new JsonArray("50%", "70%"),
+            ["startAngle"] = 180,
+            ["endAngle"] = 0,
+            ["silent"] = true,
+            ["pointer"] = new JsonObject { ["show"] = false },
+            ["axisLine"] = new JsonObject { ["show"] = false },
+            ["axisTick"] = new JsonObject { ["show"] = false },
+            ["splitLine"] = new JsonObject { ["show"] = false },
+            ["axisLabel"] = new JsonObject { ["show"] = false },
+            ["detail"] = new JsonObject { ["show"] = false },
+            ["title"] = new JsonObject { ["color"] = ChartColors.QuaternaryColor, ["fontSize"] = 12 },
+            ["data"] = titulos,
+        });
+        return opciones;
+    }
+
+    private const string CodigoBasico = """
+        <EChart Options="_basic" Height="19rem" AriaLabel="Pressure gauge" />
+
+        @code {
+            private readonly EChartOptions _basic = new()
+            {
+                Tooltip = new() { Trigger = "item", Formatter = ChartFunctions.TooltipItem },
+                Series = [new()
+                {
+                    Type = EChartSeriesType.Gauge,
+                    Name = "Pressure",
+                    Data = EChartData.From([new EChartDataItem("POINTS", 50)]),
+                    Extra = new() { ["detail"] = new JsonObject { ["formatter"] = "{value}" } },
+                }],
+            };
+        }
+        """;
+
+    private const string CodigoProgreso = """"
+        <EChart Options="_progress" Height="19rem" AriaLabel="Progress gauge" />
+
+        @code {
+            private readonly EChartOptions _progress = EChartOptions.FromJson("""
+                {
+                  "tooltip": { "trigger": "item", "formatter": "p4b:tooltip-item" },
+                  "series": [{
+                    "type": "gauge", "name": "Progress", "center": ["50%", "60%"], "radius": "100%",
+                    "startAngle": 180, "endAngle": 0,
+                    "progress": { "show": true, "width": 18, "itemStyle": { "color": "var(--p4b-theme-info, var(--bs-info))" } },
+                    "data": [{ "value": 70 }]
+                  }]
+                }
+                """);
+        }
+        """";
+
+    private const string CodigoAnillo = """"
+        <EChart Options="_ring" Height="19rem" AriaLabel="Ring gauge" />
+
+        @code {
+            private readonly EChartOptions _ring = EChartOptions.FromJson("""
+                {
+                  "series": [{
+                    "type": "gauge", "startAngle": 90, "endAngle": -270,
+                    "pointer": { "show": false },
+                    "progress": { "show": true, "roundCap": true },
+                    "axisLine": { "lineStyle": { "width": 18, "color": [[1, "var(--p4b-theme-secondary-bg, var(--bs-secondary-bg))"]] } },
+                    "splitLine": { "show": false }, "axisTick": { "show": false }, "axisLabel": { "show": false },
+                    "detail": { "fontSize": 20, "color": "auto", "formatter": "{value} %" },
+                    "data": [{ "name": "Completed", "value": 80 }]
+                  }]
+                }
+                """);
+        }
+        """";
+
+    private const string CodigoVariosAnillos = """
+        <EChart Options="_rings" Height="19rem" AriaLabel="Several rings" />
+
+        @code {
+            private readonly EChartOptions _rings = new()
+            {
+                Series =
+                [
+                    Ring("85%", 79, ChartColors.Info),
+                    Ring("70%", 85, ChartColors.Primary),
+                    Ring("55%", 70, ChartColors.Success),
+                ],
+            };
+
+            // One concentric gauge per ring: the radius places it and the value fills it.
+            private static EChartSeries Ring(string radius, double value, string color) => new()
+            {
+                Type = EChartSeriesType.Gauge,
+                Radius = radius,
+                Data = EChartData.From([new EChartDataItem("", value)]),
+                Extra = new()
+                {
+                    ["progress"] = new JsonObject { ["itemStyle"] = new JsonObject { ["color"] = color } },
+                },
+            };
+        }
+        """;
+
+    private const string CodigoVariosTitulos = """"
+        <EChart Options="_titles" Height="19rem" AriaLabel="Gauge with several titles" />
+
+        @code {
+            private readonly EChartOptions _titles = EChartOptions.FromJson("""
+                {
+                  "series": [{
+                    "type": "gauge", "startAngle": 90, "endAngle": -270, "radius": "90%",
+                    "pointer": { "show": false }, "progress": { "show": true, "roundCap": true },
+                    "axisLine": { "lineStyle": { "width": 18 } },
+                    "title": { "fontSize": 14 },
+                    "detail": { "fontSize": 20, "color": "auto", "formatter": "{value}" },
+                    "data": [
+                      { "value": 85, "name": "Rating", "title": { "offsetCenter": ["0%", "-30%"] }, "detail": { "offsetCenter": ["0%", "-15%"] } },
+                      { "value": 60, "name": "Good", "title": { "offsetCenter": ["0%", "0%"] }, "detail": { "offsetCenter": ["0%", "15%"] } }
+                    ]
+                  }]
+                }
+                """);
+        }
+        """";
+
+    private const string CodigoTramos = """"
+        <EChart Options="_segments" Height="19rem" AriaLabel="Gauge with segments" />
+
+        @code {
+            // The colored segments of the track, from the lowest to the highest value.
+            private readonly EChartOptions _segments = EChartOptions.FromJson("""
+                {
+                  "series": [{
+                    "type": "gauge", "progress": { "show": false }, "radius": "100%",
+                    "axisLine": { "lineStyle": { "width": 18, "color": [
+                      [0.3, "var(--p4b-theme-success, var(--bs-success))"],
+                      [0.7, "var(--p4b-theme-warning, var(--bs-warning))"],
+                      [1, "var(--p4b-theme-danger, var(--bs-danger))"]
+                    ] } },
+                    "data": [{ "value": 65 }]
+                  }]
+                }
+                """);
+        }
+        """";
+}

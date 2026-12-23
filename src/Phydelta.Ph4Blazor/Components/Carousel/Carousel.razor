@@ -1,0 +1,68 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<CascadingValue Value="this" IsFixed="true">
+  <div @ref="_element" @attributes="AdditionalAttributes" id="@RootId" class="@CarouselClasses" style="@CombineStyle((string?)null)"
+       role="region" aria-roledescription="@GetText(Ph4TextKeys.CarouselRoleDescription)" aria-label="@(AriaLabel ?? GetAdditionalAttribute("aria-label") ?? GetText(Ph4TextKeys.CarouselAriaLabel))">
+    @if (ShowPauseButton)
+    {
+      @* WCAG 2.2.2: what moves on its own must be stoppable. First in the focus order, as in the APG pattern. *@
+      <button type="button" class="@StyleProvider.CarouselPauseButton()" aria-controls="@InnerId"
+              aria-label="@(IsRotating ? PauseLabel ?? GetText(Ph4TextKeys.CarouselPause) : PlayLabel ?? GetText(Ph4TextKeys.CarouselPlay))" @onclick="TogglePauseAsync">
+        @if (IsRotating)
+        {
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+            <rect x="3" y="2" width="3.5" height="12" rx="1" /><rect x="9.5" y="2" width="3.5" height="12" rx="1" />
+          </svg>
+        }
+        else
+        {
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M4 2.5v11a.5.5 0 0 0 .76.43l9-5.5a.5.5 0 0 0 0-.86l-9-5.5A.5.5 0 0 0 4 2.5Z" />
+          </svg>
+        }
+      </button>
+    }
+    @if (Indicators && _items.Count > 1)
+    {
+      <div class="@StyleProvider.CarouselIndicators()">
+        @for (var i = 0; i < _items.Count; i++)
+        {
+          var indice = i;
+          var actual = indice == IndicatorIndex;
+          @* data-bs-target: Bootstrap's CSS paints the indicators with ".carousel-indicators [data-bs-target]". In
+             Static SSR there is nowhere to go: disabled, they only say which slide is current. *@
+          <button type="button" data-bs-target="@($"#{RootId}")" class="@(actual ? "active" : null)"
+                  aria-current="@(actual ? "true" : null)" aria-controls="@InnerId" aria-label="@IndicatorLabel(indice)"
+                  disabled="@IsStaticRendering" @onclick="() => GoToAsync(indice)"></button>
+        }
+      </div>
+    }
+    <div id="@InnerId" class="@InnerClasses" aria-live="@(IsRotating ? "off" : "polite")">@ChildContent</div>
+    @if (Controls && _items.Count > 1 && !IsStaticRendering)
+    {
+      @RenderControl(CarouselDirection.Previous)
+      @RenderControl(CarouselDirection.Next)
+    }
+  </div>
+</CascadingValue>
+
+@code {
+    private RenderFragment RenderControl(CarouselDirection direction) => __builder =>
+    {
+        var siguiente = direction == CarouselDirection.Next;
+        var icono = siguiente ? NextIcon : PreviousIcon;
+        <button type="button" class="@StyleProvider.CarouselControl(direction)" aria-controls="@InnerId"
+                @onclick="() => StepAsync(direction)">
+          @if (icono is not null)
+          {
+            @icono
+          }
+          else
+          {
+            <span class="@StyleProvider.CarouselControlIcon(direction)" aria-hidden="true"></span>
+          }
+          <span class="@StyleProvider.VisuallyHidden()">@(siguiente ? NextLabel ?? GetText(Ph4TextKeys.Next) : PreviousLabel ?? GetText(Ph4TextKeys.Previous))</span>
+        </button>
+    };
+}

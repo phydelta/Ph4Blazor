@@ -1,0 +1,51 @@
+/* Look of the demo's SVG diagrams, with the variables of the theme bridge (ADR-014) for light and dark mode. */
+.demo-diagrama {
+  font-family: var(--p4b-theme-font-sans-serif, var(--bs-font-sans-serif));
+}
+
+.demo-caja {
+  fill: var(--p4b-theme-body-highlight-bg, var(--bs-tertiary-bg));
+  stroke: var(--p4b-theme-border-color, var(--bs-border-color));
+  stroke-width: 2;
+}
+
+.demo-caja-raiz {
+  fill: var(--p4b-theme-primary-bg-subtle, var(--bs-primary-bg-subtle));
+  stroke: var(--p4b-theme-primary, var(--bs-primary));
+}
+
+.demo-caja-area {
+  fill: var(--p4b-theme-info-bg-subtle, var(--bs-info-bg-subtle));
+  stroke: var(--p4b-theme-info, var(--bs-info));
+}
+
+.demo-caja-error {
+  fill: var(--p4b-theme-danger-bg-subtle, var(--bs-danger-bg-subtle));
+  stroke: var(--p4b-theme-danger, var(--bs-danger));
+}
+
+.demo-linea {
+  stroke: var(--p4b-theme-tertiary-color, var(--bs-tertiary-color));
+  stroke-width: 2;
+}
+
+.demo-punta {
+  fill: var(--p4b-theme-tertiary-color, var(--bs-tertiary-color));
+}
+
+.demo-texto {
+  fill: var(--p4b-theme-body-color, var(--bs-body-color));
+  font-size: 18px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.demo-texto-raiz {
+  font-size: 20px;
+}
+
+.demo-texto-sub {
+  fill: var(--p4b-theme-secondary-color, var(--bs-secondary-color));
+  font-size: 14px;
+  font-weight: 400;
+}

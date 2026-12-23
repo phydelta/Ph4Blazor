@@ -1,0 +1,209 @@
+@page "/apps/archivos"
+@using System.Globalization
+@inject IStringLocalizer<Archivos> Localizador
+@inject TimeProvider Reloj
+
+@* File manager (#42): a sample folder in memory. FileManager does not navigate: when a folder is opened, the page
+   changes Items and the toolbar Breadcrumb. Without @rendermode: the mode is chosen by the header selector. It requires
+   interactivity to enter the folders; in Static SSR the folder names are shown disabled. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion")</p>
+
+<Ejemplo Titulo="@T["TituloExplorador"]" Codigo="@CodigoExplorador">
+  <Descripcion>@T.Html("DescripcionExplorador", RendererInfo.Name)</Descripcion>
+  <ChildContent>
+    <FileManager TItem="Nodo" Items="_ruta[^1].Hijos" ItemName="n => T[n.Clave]" ItemIsFolder="n => n.EsCarpeta"
+                 ItemSize="n => n.Tamano" ItemModified="n => n.Modificado" ItemKey="n => n.Clave"
+                 OnItemOpen="Abrir" @bind-View="_vista" Selectable="true" @bind-SelectedItems="_seleccion"
+                 EmptyText="@T["CarpetaVaciaTexto"]">
+      <ToolbarContent>
+        <Breadcrumb>
+          @for (var i = 0; i < _ruta.Count; i++)
+          {
+            var indice = i;
+            var nodo = _ruta[i];
+            var actual = i == _ruta.Count - 1;
+            <BreadcrumbItem Active="actual">
+              @if (actual)
+              {
+                @T[nodo.Clave]
+              }
+              else
+              {
+                <Button Variant="ButtonVariant.Link" Color="Color.Primary" Size="Size.Small" Class="p-0"
+                        OnClick="() => IrA(indice)">@T[nodo.Clave]</Button>
+              }
+            </BreadcrumbItem>
+          }
+        </Breadcrumb>
+      </ToolbarContent>
+    </FileManager>
+    <p class="mt-3 mb-0 text-body-tertiary" id="archivos-seleccion">@T.Plural("Seleccionados", _seleccion.Count)</p>
+    @if (_abierto is not null)
+    {
+      <p class="mt-1 mb-0 text-body-tertiary" role="status">@_abierto</p>
+    }
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(FileManager<>)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    /// <summary>Sample file or folder. <see cref="Clave"/> is the key of its name in the resources (ADR-018).</summary>
+    private sealed class Nodo(string clave, bool carpeta = false, long? tamano = null, DateTimeOffset? modificado = null)
+    {
+        public string Clave { get; } = clave;
+
+        public bool EsCarpeta { get; } = carpeta;
+
+        public long? Tamano { get; } = tamano;
+
+        public DateTimeOffset? Modificado { get; } = modificado;
+
+        public List<Nodo> Hijos { get; } = [];
+    }
+
+    private readonly List<Nodo> _ruta = [];
+    private IReadOnlyCollection<Nodo> _seleccion = [];
+    private FileManagerView _vista = FileManagerView.Grid;
+    private string? _abierto;
+
+    protected override void OnInitialized()
+    {
+        var ahora = Reloj.GetLocalNow();
+        var raiz = new Nodo("CarpetaRaiz", carpeta: true);
+        var documentos = new Nodo("CarpetaDocumentos", carpeta: true, modificado: ahora.AddDays(-2));
+        documentos.Hijos.Add(new Nodo("FicheroInforme", tamano: 318_464, modificado: ahora.AddDays(-2)));
+        documentos.Hijos.Add(new Nodo("FicheroContrato", tamano: 1_245_184, modificado: ahora.AddDays(-7)));
+        documentos.Hijos.Add(new Nodo("FicheroNotas", tamano: 2_048, modificado: ahora.AddHours(-3)));
+        documentos.Hijos.Add(new Nodo("CarpetaPlantillas", carpeta: true, modificado: ahora.AddDays(-30)));
+
+        var imagenes = new Nodo("CarpetaImagenes", carpeta: true, modificado: ahora.AddDays(-5));
+        imagenes.Hijos.Add(new Nodo("FicheroPortada", tamano: 2_516_582, modificado: ahora.AddDays(-5)));
+        imagenes.Hijos.Add(new Nodo("FicheroEquipo", tamano: 4_194_304, modificado: ahora.AddDays(-9)));
+
+        var multimedia = new Nodo("CarpetaMultimedia", carpeta: true, modificado: ahora.AddDays(-12));
+        multimedia.Hijos.Add(new Nodo("FicheroPresentacion", tamano: 48_234_496, modificado: ahora.AddDays(-12)));
+        multimedia.Hijos.Add(new Nodo("FicheroPodcast", tamano: 9_437_184, modificado: ahora.AddDays(-20)));
+
+        var codigo = new Nodo("CarpetaCodigo", carpeta: true, modificado: ahora.AddHours(-1));
+        codigo.Hijos.Add(new Nodo("FicheroPrograma", tamano: 4_096, modificado: ahora.AddHours(-1)));
+
+        raiz.Hijos.Add(documentos);
+        raiz.Hijos.Add(imagenes);
+        raiz.Hijos.Add(multimedia);
+        raiz.Hijos.Add(codigo);
+        raiz.Hijos.Add(new Nodo("CarpetaVacia", carpeta: true, modificado: ahora.AddDays(-40)));
+        raiz.Hijos.Add(new Nodo("FicheroArchivo", tamano: 15_728_640, modificado: ahora.AddDays(-60)));
+
+        _ruta.Add(raiz);
+    }
+
+    private void Abrir(Nodo nodo)
+    {
+        if (nodo.EsCarpeta)
+        {
+            _ruta.Add(nodo);
+            _seleccion = [];
+            _abierto = null;
+            return;
+        }
+
+        _abierto = T["AbiertoFichero", T[nodo.Clave]];
+    }
+
+    private void IrA(int indice)
+    {
+        _ruta.RemoveRange(indice + 1, _ruta.Count - indice - 1);
+        _seleccion = [];
+        _abierto = null;
+    }
+
+    private const string CodigoExplorador = """
+        <FileManager TItem="Node" Items="current" ItemName="n => n.Name" ItemIsFolder="n => n.IsFolder"
+                     ItemSize="n => n.Size" ItemModified="n => n.Modified" ItemKey="n => n.Name"
+                     OnItemOpen="Open" @bind-View="view" Selectable="true" @bind-SelectedItems="selected"
+                     EmptyText="This folder is empty.">
+          <ToolbarContent>
+            <Breadcrumb>
+              @for (var i = 0; i < path.Count; i++)
+              {
+                  var index = i;
+                  var node = path[i];
+                  var active = i == path.Count - 1;
+                  <BreadcrumbItem Active="active">
+                      @if (active)
+                      {
+                          @node.Name
+                      }
+                      else
+                      {
+                          <Button Variant="ButtonVariant.Link" Color="Color.Primary" Size="Size.Small" Class="p-0"
+                                  OnClick="() => GoTo(index)">@node.Name</Button>
+                      }
+                  </BreadcrumbItem>
+              }
+            </Breadcrumb>
+          </ToolbarContent>
+        </FileManager>
+        <p>@opened</p>
+
+        @code {
+            private sealed class Node(string name, bool isFolder = false, long? size = null, DateTimeOffset? modified = null)
+            {
+                public string Name { get; } = name;
+                public bool IsFolder { get; } = isFolder;
+                public long? Size { get; } = size;
+                public DateTimeOffset? Modified { get; } = modified;
+                public List<Node> Children { get; } = [];
+            }
+
+            private readonly List<Node> path = [Root()];
+            private List<Node> current => path[^1].Children;
+            private IReadOnlyCollection<Node> selected = [];
+            private FileManagerView view = FileManagerView.Grid;
+            private string? opened;
+
+            private void Open(Node node)
+            {
+                if (node.IsFolder)
+                {
+                    path.Add(node);
+                    selected = [];
+                }
+                else
+                {
+                    opened = $"You opened {node.Name}.";
+                }
+            }
+
+            private void GoTo(int index)
+            {
+                path.RemoveRange(index + 1, path.Count - index - 1);
+                selected = [];
+            }
+
+            private static Node Root()
+            {
+                var root = new Node("Files", isFolder: true);
+                var documents = new Node("Documents", isFolder: true, modified: DateTimeOffset.Now.AddDays(-2));
+                documents.Children.Add(new Node("Report.docx", size: 318464, modified: DateTimeOffset.Now.AddDays(-2)));
+                documents.Children.Add(new Node("Contract.pdf", size: 1245184, modified: DateTimeOffset.Now.AddDays(-7)));
+                var pictures = new Node("Pictures", isFolder: true, modified: DateTimeOffset.Now.AddDays(-5));
+                pictures.Children.Add(new Node("Cover.png", size: 2516582, modified: DateTimeOffset.Now.AddDays(-5)));
+                root.Children.Add(documents);
+                root.Children.Add(pictures);
+                root.Children.Add(new Node("Backup.zip", size: 15728640, modified: DateTimeOffset.Now.AddDays(-60)));
+                return root;
+            }
+        }
+        """;
+}

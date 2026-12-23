@@ -1,0 +1,42 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<li class="@StyleProvider.ChatConversationItem()">
+  @if (Href is not null)
+  {
+    <a @attributes="AdditionalAttributes" id="@Id" class="@Clases" style="@CombineStyle((string?)null)" href="@Href"
+       aria-current="@(Active ? "page" : null)" @onclick="OnClickAsync">@Contenido</a>
+  }
+  else
+  {
+    <button @attributes="AdditionalAttributes" type="button" id="@Id" class="@Clases" style="@CombineStyle((string?)null)"
+            aria-current="@(Active ? "true" : null)" disabled="@(OnClick.HasDelegate && IsStaticRendering ? true : null)"
+            @onclick="OnClickAsync">@Contenido</button>
+  }
+</li>
+
+@code {
+    private RenderFragment Contenido => __builder =>
+    {
+        var hora = Time ?? Timestamp?.ToString("t", Culture);
+        <Avatar Size="AvatarSize.Medium" Src="@AvatarSrc" Name="@Name" Alt="@(AvatarSrc is null ? null : string.Empty)" Status="Status"
+                Class="@StyleProvider.ChatConversationAvatar()" aria-hidden="@(Status == AvatarStatus.None ? "true" : null)" />
+        <span class="@StyleProvider.ChatConversationText()">
+          <span class="@StyleProvider.ChatConversationTop()">
+            <span class="@StyleProvider.ChatConversationName(UnreadCount > 0)">@Name</span>
+            @if (!string.IsNullOrEmpty(hora))
+            {
+              <span class="@StyleProvider.ChatConversationTime()">@hora</span>
+            }
+          </span>
+          <span class="@StyleProvider.ChatConversationBottom()">
+            <span class="@StyleProvider.ChatConversationPreview(UnreadCount > 0)">@Preview</span>
+            @if (UnreadCount > 0)
+            {
+              <span class="@StyleProvider.ChatConversationUnread()" aria-hidden="true">@UnreadCount.ToString(Culture)</span>
+              <span class="@StyleProvider.VisuallyHidden()">@FormatText(Ph4TextKeys.ChatUnread, UnreadCount)</span>
+            }
+          </span>
+        </span>
+    };
+}

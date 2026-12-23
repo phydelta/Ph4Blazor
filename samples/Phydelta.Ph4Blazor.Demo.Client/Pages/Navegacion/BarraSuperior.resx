@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Top navbar · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Top navbar</value>
+  </data>
+  <data name="Subtitulo" xml:space="preserve">
+    <value>SearchBox, NotificationDropdown, UserDropdown, AppLauncher and ThemeToggle in NavbarIcons.</value>
+  </data>
+  <data name="Inicio" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Layout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="BarraSuperior" xml:space="preserve">
+    <value>Top navbar</value>
+  </data>
+  <data name="Shell" xml:space="preserve">
+    <value>Shell</value>
+  </data>
+  <data name="Personalizacion" xml:space="preserve">
+    <value>Customization</value>
+  </data>
+  <data name="EjemploDeNavbarIcons" xml:space="preserve">
+    <value>NavbarIcons example</value>
+  </data>
+  <data name="EjemploDeNavbarIconsEstrecha" xml:space="preserve">
+    <value>Slim NavbarIcons example</value>
+  </data>
+  <data name="DescripcionIconos" xml:space="preserve">
+    <value>The icons at the end of the bar (&lt;code&gt;NavbarIcons&lt;/code&gt;): theme toggle, notifications, application launcher and user menu. Each widget is wrapped in its &lt;code&gt;&amp;lt;li class="nav-item"&amp;gt;&lt;/code&gt;. With the slim bar (&lt;code&gt;Slim&lt;/code&gt;, or the theme's shape) they use the slim variant: small icons, the toggle with text and the user's name instead of the avatar. Above, the normal bar; below, the slim one.</value>
+  </data>
+  <data name="DescripcionBusqueda" xml:space="preserve">
+    <value>The bar search (&lt;code&gt;SearchBox&lt;/code&gt;): it waits 300 ms after the last keystroke, searches asynchronously and cancelably, and shows the results by groups with the total. Arrows to move through them, Enter to choose (or send the search to &lt;code&gt;/buscar&lt;/code&gt;), Escape to close and the cross to clear. Try «button», «tab» or «drop». With no text and the focus it shows &lt;code&gt;EmptyContent&lt;/code&gt; (the recent searches). The second example uses a template with an avatar, like a «members» search, not rounded and without waiting.</value>
+  </data>
+  <data name="BuscarPaginas" xml:space="preserve">
+    <value>Search pages…</value>
+  </data>
+  <data name="BuscarMiembros" xml:space="preserve">
+    <value>Search members…</value>
+  </data>
+  <data name="BuscarMiembrosAria" xml:space="preserve">
+    <value>Search members</value>
+  </data>
+  <data name="Miembros" xml:space="preserve">
+    <value>Members</value>
+  </data>
+  <data name="TextoYElegido" xml:space="preserve">
+    <value>Text: «{0}» · Last result chosen: {1}</value>
+  </data>
+  <data name="BusquedasRecientes" xml:space="preserve">
+    <value>Recent searches</value>
+  </data>
+  <data name="Botones" xml:space="preserve">
+    <value>Buttons</value>
+  </data>
+  <data name="MenusDesplegables" xml:space="preserve">
+    <value>Dropdown menus</value>
+  </data>
+  <data name="DescripcionNotificaciones" xml:space="preserve">
+    <value>The bell: a card with the notifications (read and unread), «Mark all as read», the «…» of each one to mark it as read or unread, and the link to the history. The component doesn't change the list: it notifies with &lt;code&gt;OnReadChanged&lt;/code&gt;/&lt;code&gt;OnMarkAllAsRead&lt;/code&gt; and the page updates it. Unread: &lt;strong id="sin-leer"&gt;{0}&lt;/strong&gt;. On the right, with an item template and no notifications.</value>
+  </data>
+  <data name="Avisos" xml:space="preserve">
+    <value>Notices</value>
+  </data>
+  <data name="Vacio" xml:space="preserve">
+    <value>Empty</value>
+  </data>
+  <data name="NotificacionesVacio" xml:space="preserve">
+    <value>Notifications (empty)</value>
+  </data>
+  <data name="DescripcionUsuario" xml:space="preserve">
+    <value>The user menu: avatar, name, free content (a status field), links with icon (one disabled), footer links, sign-out as a &lt;strong&gt;slot&lt;/strong&gt; (&lt;code&gt;SignOut&lt;/code&gt;, here a form) and legal links. Without an image it uses the initials.</value>
+  </data>
+  <data name="ActualizaTuEstado" xml:space="preserve">
+    <value>Update your status</value>
+  </data>
+  <data name="Estado" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="CerrarSesion" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="Privacidad" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="Cookies" xml:space="preserve">
+    <value>Cookies</value>
+  </data>
+  <data name="DescripcionAplicaciones" xml:space="preserve">
+    <value>The application launcher: a three-column grid with the logo or the icon and the name of each application.</value>
+  </data>
+  <data name="DescripcionInterruptor" xml:space="preserve">
+    <value>The bar's theme toggle (&lt;code&gt;ToggleThemeBtn&lt;/code&gt; and &lt;code&gt;ToggleThemeBtnSlim&lt;/code&gt;): normal and slim. It works in all modes (without interactivity the theme script handles it).</value>
+  </data>
+</root>

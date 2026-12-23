@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Avatars · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Avatars</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Avatar&lt;/code&gt; shows an image, initials, a short text, an emoji or an icon, with a presence status, eight sizes (24–150 px), shape and border. &lt;code&gt;AvatarGroup&lt;/code&gt; overlaps them and &lt;code&gt;Indicator&lt;/code&gt; adds a notification dot. They work in Static SSR (this page is not interactive).</value>
+  </data>
+  <data name="Redondo" xml:space="preserve">
+    <value>Round</value>
+  </data>
+  <data name="Cuadrado" xml:space="preserve">
+    <value>Square</value>
+  </data>
+  <data name="EsquinasSuaves" xml:space="preserve">
+    <value>Soft corners</value>
+  </data>
+  <data name="Contenido" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="Nombre" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="EmojiEIcono" xml:space="preserve">
+    <value>Emoji and icon</value>
+  </data>
+  <data name="Estado" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Tamanos" xml:space="preserve">
+    <value>Sizes</value>
+  </data>
+  <data name="AltRedondo" xml:space="preserve">
+    <value>Round avatar</value>
+  </data>
+  <data name="AltCuadrado" xml:space="preserve">
+    <value>Square avatar</value>
+  </data>
+  <data name="AltEsquinasSuaves" xml:space="preserve">
+    <value>Avatar with soft corners</value>
+  </data>
+  <data name="AltMasDos" xml:space="preserve">
+    <value>2 more</value>
+  </data>
+  <data name="AltRegalo" xml:space="preserve">
+    <value>Gift</value>
+  </data>
+  <data name="AltSinFoto" xml:space="preserve">
+    <value>No photo</value>
+  </data>
+  <data name="GruposDeAvatares" xml:space="preserve">
+    <value>Avatar groups</value>
+  </data>
+  <data name="GrupoTamano" xml:space="preserve">
+    <value>The group's &lt;code&gt;Size&lt;/code&gt; applies to the avatars that do not set their own and to the “+N” counter (&lt;code&gt;MoreCount&lt;/code&gt;).</value>
+  </data>
+  <data name="Denso" xml:space="preserve">
+    <value>Dense</value>
+  </data>
+  <data name="AriaEquipo" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="Indicadores" xml:space="preserve">
+    <value>Indicators</value>
+  </data>
+  <data name="Indicador" xml:space="preserve">
+    <value>The &lt;code&gt;icon-indicator&lt;/code&gt;: a colored dot in the corner, with an optional number. As in the demo's top bar, it sits over the link itself (&lt;code&gt;Class="nav-link px-2"&lt;/code&gt;); &lt;code&gt;AriaLabel&lt;/code&gt; describes the notice to screen readers.</value>
+  </data>
+  <data name="ArticulosEnElCarrito.One" xml:space="preserve">
+    <value>{0} item in the cart</value>
+  </data>
+  <data name="ArticulosEnElCarrito.Other" xml:space="preserve">
+    <value>{0} items in the cart</value>
+  </data>
+  <data name="AriaNotificaciones" xml:space="preserve">
+    <value>New notifications</value>
+  </data>
+  <data name="AriaMasDe99" xml:space="preserve">
+    <value>More than 99 messages</value>
+  </data>
+  <data name="TituloSinAvisos" xml:space="preserve">
+    <value>No notifications</value>
+  </data>
+</root>

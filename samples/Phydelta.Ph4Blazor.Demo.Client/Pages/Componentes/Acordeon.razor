@@ -1,0 +1,123 @@
+@page "/componentes/acordeon"
+@inject IStringLocalizer<Acordeon> Localizador
+
+@* Without @rendermode: the page receives the mode from the demo selector (docs/render-modes.md). In Static SSR the
+   AccordionItem degrade to <details>/<summary>; with interactivity they are buttons with animated regions. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<Ejemplo Titulo="@T["EjemploBasico"]" Codigo="@CodigoBasico">
+  <Descripcion>@T.Html("EjemploBasicoDescripcion", NombreAbierto)</Descripcion>
+  <ChildContent>
+    <Accordion Id="accordionExample">
+      <AccordionItem Title="@T["TituloDeItem"]" Class="border-top" Expanded="true"
+                     ExpandedChanged='v => Cambio("primero", v)'>
+        @T.Html("CuerpoPrimero")
+      </AccordionItem>
+      <AccordionItem Title="@T["TituloDeItem"]" ExpandedChanged='v => Cambio("segundo", v)'>
+        @T.Html("CuerpoSegundo")
+      </AccordionItem>
+      <AccordionItem Title="@T["TituloDeItem"]" ExpandedChanged='v => Cambio("tercero", v)'>
+        @T.Html("CuerpoTercero")
+      </AccordionItem>
+    </Accordion>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploSiempreAbierto"]" Codigo="@CodigoSiempreAbierto">
+  <Descripcion>@T.Html("SiempreAbiertoDescripcion")</Descripcion>
+  <ChildContent>
+    <Accordion AlwaysOpen="true" IconStyle="AccordionIcon.Arrow">
+      <AccordionItem Title="@T["Envio"]" @bind-Expanded="_envio" Class="border-top">
+        @T["EnvioCuerpo"]
+      </AccordionItem>
+      <AccordionItem Title="@T["Devoluciones"]" @bind-Expanded="_devoluciones">@T["DevolucionesCuerpo"]</AccordionItem>
+      <AccordionItem>
+        <TitleContent><Icon Source="FeatherIcons.HelpCircle" Class="me-2" />@T["ConIconoEnElTitulo"]</TitleContent>
+        <ChildContent>@T.Html("TituloConContenido")</ChildContent>
+      </AccordionItem>
+    </Accordion>
+    <p class="mt-3">
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small"
+              OnClick="() => { _envio = true; _devoluciones = true; }">@T["AbrirEnvioYDevoluciones"]</Button>
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small" Class="ms-2"
+              OnClick="() => { _envio = false; _devoluciones = false; }">@T["CerrarAmbos"]</Button>
+    </p>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploFlush"]" Codigo="@CodigoFlush">
+  <Descripcion>@T.Html("FlushDescripcion")</Descripcion>
+  <ChildContent>
+    <Accordion Flush="true">
+      <AccordionItem Title="@T["ElementoDelAcordeon", 1]">@T["ContenidoDeEjemplo"]</AccordionItem>
+      <AccordionItem Title="@T["ElementoDelAcordeon", 2]">@T["ContenidoDeEjemplo"]</AccordionItem>
+      <AccordionItem Title="@T["ElementoDelAcordeon", 3]">@T["ContenidoDeEjemplo"]</AccordionItem>
+    </Accordion>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Accordion)" />
+<TablaDeParametros Tipo="typeof(AccordionItem)" />
+
+@code {
+    private string? _abierto = "primero";
+    private bool _envio = true;
+    private bool _devoluciones;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private string NombreAbierto => _abierto switch
+    {
+        "primero" => T["AbiertoPrimero"],
+        "segundo" => T["AbiertoSegundo"],
+        "tercero" => T["AbiertoTercero"],
+        _ => T["AbiertoNinguno"],
+    };
+
+    private void Cambio(string elemento, bool abierto)
+    {
+        if (abierto)
+        {
+            _abierto = elemento;
+        }
+        else if (_abierto == elemento)
+        {
+            _abierto = null;
+        }
+    }
+
+    private const string CodigoBasico = """
+        <Accordion Id="accordionExample">
+          <AccordionItem Title="How long does it take to ship my order?" Expanded="true">…</AccordionItem>
+          <AccordionItem Title="How long does it take to ship my order?">…</AccordionItem>
+        </Accordion>
+        """;
+
+    private const string CodigoFlush = """
+        <Accordion Flush="true">
+          <AccordionItem Title="Accordion item #1">Placeholder content for this accordion.</AccordionItem>
+          <AccordionItem Title="Accordion item #2">Placeholder content for this accordion.</AccordionItem>
+        </Accordion>
+        """;
+
+    private const string CodigoSiempreAbierto = """
+        <Accordion AlwaysOpen="true" IconStyle="AccordionIcon.Arrow">
+          <AccordionItem Title="Shipping" @bind-Expanded="Shipping">…</AccordionItem>
+          <AccordionItem>
+            <TitleContent><Icon Source="FeatherIcons.HelpCircle" Class="me-2" />With an icon in the title</TitleContent>
+            <ChildContent>…</ChildContent>
+          </AccordionItem>
+        </Accordion>
+
+        @code {
+            private bool Shipping { get; set; }
+        }
+        """;
+}

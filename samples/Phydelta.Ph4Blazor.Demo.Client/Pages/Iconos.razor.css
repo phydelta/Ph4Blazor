@@ -1,0 +1,72 @@
+/* Own layout of the page; colors, borders and controls are set by the theme (variables --p4b-theme-*, which declares
+   the theme, with --bs-* fallback). */
+section {
+  /* The Phoenix theme gives section the padding of the landing pages (2.5rem top and bottom). */
+  padding-bottom: 0;
+  padding-top: 0;
+  margin-bottom: 2.5rem;
+}
+
+pre {
+  background: var(--p4b-theme-body-highlight-bg, var(--bs-tertiary-bg));
+  border-radius: var(--p4b-theme-border-radius, var(--bs-border-radius));
+  /* The code is LTR also in RTL. */
+  direction: ltr;
+  overflow-x: auto;
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.iconos-ejemplo {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+
+.iconos-cabecera {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.iconos-cabecera input {
+  width: 250px;
+}
+
+.iconos-lista {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.iconos-lista li {
+  align-items: center;
+  background: var(--p4b-theme-emphasis-bg, var(--bs-body-bg));
+  border: 1px solid var(--p4b-theme-border-color, var(--bs-border-color));
+  border-radius: var(--p4b-theme-border-radius, var(--bs-border-radius));
+  box-shadow: var(--p4b-theme-box-shadow-sm, var(--bs-box-shadow-sm));
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+.iconos-nombre {
+  font-size: 0.875rem;
+}
+
+.iconos-lista input {
+  font-size: 0.75rem;
+}
+
+.iconos-vacio {
+  font-weight: 700;
+  text-align: center;
+}

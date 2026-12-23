@@ -1,0 +1,239 @@
+@page "/apps/gantt"
+@using Phydelta.Ph4Blazor.Integrations.Gantt
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject IStringLocalizer<Gantt> Localizador
+
+@* Gantt chart (#152, package Phydelta.Ph4Blazor.Integrations.Gantt, DHTMLX Gantt Community Edition). Without @rendermode: the
+   mode is chosen by the header selector. Dragging and linking require interactivity: in Static SSR a table of
+   tasks is shown. The data is fictitious and relative to today (DatosDelGantt). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Intro")</p>
+
+<Ejemplo Titulo="@T["TituloPrincipal"]" Codigo="@CodigoPrincipal">
+  <Descripcion>@T.Html("DescripcionPrincipal")</Descripcion>
+  <ChildContent>
+    <GanttChart @ref="_gantt" Id="gantt-principal" Tasks="_principal.Tareas" Links="_principal.Enlaces" @bind-Scale="_escala"
+                OnTaskChange="AlCambiarTarea" OnLinkAdd="AlAnadirEnlace" OnLinkDoubleClick="AlDoblePulsarEnlaceAsync"
+                OnTaskOpen="AbrirTarea" Height="26rem" />
+    <p class="mt-3 mb-0 text-body-tertiary" id="gantt-ultimo-cambio">@T["UltimoCambio", _ultimoCambio ?? "—"]</p>
+    <p class="mb-0 text-body-tertiary" id="gantt-estado">@T["Estado", _principal.Enlaces.Count, NombreEscala(_escala)]</p>
+  </ChildContent>
+</Ejemplo>
+
+<h2 class="h4 mt-6">@T["OtrosEjemplos"]</h2>
+
+<Ejemplo Titulo="@T["TituloSoloLectura"]" Codigo="@CodigoSoloLectura">
+  <Descripcion>@T.Html("DescripcionSoloLectura")</Descripcion>
+  <ChildContent>
+    <GanttChart Id="gantt-solo-lectura" Tasks="_soloLectura.Tareas" Links="_soloLectura.Enlaces" ReadOnly="true" ShowToolbar="false"
+                Scale="GanttScale.Month" ShowGrid="false" Height="16rem" />
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloEscalas"]" Codigo="@CodigoEscalas">
+  <Descripcion>@T.Html("DescripcionEscalas")</Descripcion>
+  <ChildContent>
+    <GanttChart Id="gantt-escalas" Tasks="_escalas.Tareas" Links="_escalas.Enlaces" Scale="GanttScale.Week"
+                Scales="EscalasLimitadas" Height="16rem" />
+  </ChildContent>
+</Ejemplo>
+
+<h2 class="h4 mt-6">@T["Notas"]</h2>
+<ul class="mb-0">
+  <li class="mb-2">@T.Html("NotaDependencias")</li>
+  <li class="mb-2">@T.Html("NotaCsp")</li>
+  <li class="mb-2">@T["NotaStaticSsr"]</li>
+</ul>
+
+@* Task detail: the application's editor, not the DHTMLX one. *@
+<Modal Id="gantt-detalle" @bind-Visible="_detalleVisible" Centered="true">
+  @if (_tareaAbierta is { } tarea)
+  {
+    <ModalHeader>
+      <ModalTitle>@tarea.Text</ModalTitle>
+    </ModalHeader>
+    <ModalBody>
+      <div>
+        <h3 class="h5 mb-0 text-body-secondary">@T["Inicio"]</h3>
+        <p class="mb-1 mt-2">@tarea.Start.ToString("d", Cultura)</p>
+      </div>
+      @if (tarea.Type != GanttTaskType.Milestone)
+      {
+        <div class="mt-3">
+          <h3 class="h5 mb-0 text-body-secondary">@T["Fin"]</h3>
+          <p class="mb-1 mt-2">@tarea.End.AddDays(-1).ToString("d", Cultura)</p>
+        </div>
+        <div class="mt-3">
+          <h3 class="h5 mb-0 text-body-secondary">@T["Duracion"]</h3>
+          <p class="mb-1 mt-2">@T["DuracionDias", tarea.Duration]</p>
+        </div>
+      }
+      <div class="mt-3">
+        <h3 class="h5 mb-0 text-body-secondary">@T["Progreso"]</h3>
+        <p class="mb-0 mt-2">@Math.Clamp(tarea.Progress, 0, 1).ToString("P0", Cultura)</p>
+      </div>
+    </ModalBody>
+    <ModalFooter>
+      <Button Size="Size.Small" OnClick="() => _detalleVisible = false">@T["Cerrar"]</Button>
+    </ModalFooter>
+  }
+</Modal>
+
+<TablaDeParametros Tipo="typeof(GanttChart)" />
+
+@code {
+    private static readonly IReadOnlyList<GanttScale> EscalasLimitadas = [GanttScale.Week, GanttScale.Month];
+
+    private static System.Globalization.CultureInfo Cultura => System.Globalization.CultureInfo.CurrentCulture;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private GanttChart? _gantt;
+    private PlanDeDemo _principal = new([], []);
+    private PlanDeDemo _soloLectura = new([], []);
+    private PlanDeDemo _escalas = new([], []);
+    private GanttScale _escala = GanttScale.Week;
+    private GanttTask? _tareaAbierta;
+    private bool _detalleVisible;
+    private string? _ultimoCambio;
+
+    private static DateTime Hoy => DateTime.Today;
+
+    /// <summary>Days a task can start before today: beyond that the change is cancelled (example of <c>OnTaskChange</c>).</summary>
+    private const int DiasMaximosAtras = 30;
+
+    protected override void OnInitialized()
+    {
+        _principal = DatosDelGantt.Crear(Hoy, T);
+        _soloLectura = DatosDelGantt.Crear(Hoy, T);
+        _escalas = DatosDelGantt.Crear(Hoy, T);
+    }
+
+    private void AlCambiarTarea(GanttTaskChangeEventArgs e)
+    {
+        var limite = Hoy.AddDays(-DiasMaximosAtras);
+        if (e.Start < limite)
+        {
+            e.Cancel = true;
+            _ultimoCambio = T["UltimoCancelado", e.Task.Text, limite.ToString("d", Cultura)];
+            return;
+        }
+
+        var accion = e.Kind switch
+        {
+            GanttTaskChangeKind.Move => T["Movida"],
+            GanttTaskChangeKind.Resize => T["Redimensionada"],
+            _ => T["ProgresoCambiado"],
+        };
+        // On a milestone, End does not change (the component leaves it as it was): only the day is shown.
+        var detalle = e.Kind switch
+        {
+            GanttTaskChangeKind.Progress => e.Progress.ToString("P0", Cultura),
+            _ when e.Task.Type == GanttTaskType.Milestone => e.Start.ToString("d", Cultura),
+            _ => $"{e.Start.ToString("d", Cultura)} – {e.End.AddDays(-1).ToString("d", Cultura)}",
+        };
+        _ultimoCambio = T["CambioDeTarea", e.Task.Text, accion, detalle];
+    }
+
+    private void AlAnadirEnlace(GanttLinkAddEventArgs e)
+    {
+        _principal.Enlaces.Add(e.Link);
+        _ultimoCambio = T["EnlaceAnadido", e.Source.Text, e.Target.Text];
+    }
+
+    private async Task AlDoblePulsarEnlaceAsync(GanttLinkEventArgs e)
+    {
+        _principal.Enlaces.Remove(e.Link);
+        _ultimoCambio = T["EnlaceQuitado", NombreDe(e.Link.SourceId), NombreDe(e.Link.TargetId)];
+        if (_gantt is not null)
+        {
+            await _gantt.RefreshAsync();
+        }
+    }
+
+    private void AbrirTarea(GanttTaskEventArgs e)
+    {
+        _tareaAbierta = e.Task;
+        _detalleVisible = true;
+    }
+
+    private string NombreDe(string id) => _principal.Tareas.FirstOrDefault(t => t.Id == id)?.Text ?? id;
+
+    private string NombreEscala(GanttScale escala) => escala switch
+    {
+        GanttScale.Day => T["EscalaDia"],
+        GanttScale.Week => T["EscalaSemana"],
+        GanttScale.Month => T["EscalaMes"],
+        GanttScale.Quarter => T["EscalaTrimestre"],
+        _ => T["EscalaAnio"],
+    };
+
+    private const string CodigoPrincipal = """
+        <GanttChart Tasks="_tasks" Links="_links" @bind-Scale="_scale"
+                    OnTaskChange="OnTaskChanged" OnLinkAdd="OnLinkAdded"
+                    OnLinkDoubleClick="OnLinkDoubleClicked" OnTaskOpen="OpenTask"
+                    Height="26rem" />
+
+        @code {
+            private List<GanttTask> _tasks = [];
+            private List<GanttLink> _links = [];
+            private GanttChart? _gantt;
+            private GanttScale _scale = GanttScale.Week;
+
+            protected override void OnInitialized()
+            {
+                var today = DateTime.Today;
+                _tasks =
+                [
+                    new() { Id = "design", Text = "Design", Type = GanttTaskType.Project, Start = today.AddDays(-14), End = today.AddDays(3), Progress = 0.6 },
+                    new() { Id = "mockups", ParentId = "design", Text = "Home mockups", Start = today.AddDays(-14), End = today.AddDays(-8), Progress = 1 },
+                    new() { Id = "review", Text = "Version for review", Type = GanttTaskType.Milestone, Start = today.AddDays(1) },
+                ];
+                _links =
+                [
+                    new() { Id = "l1", SourceId = "mockups", TargetId = "review", Type = GanttLinkType.FinishToStart },
+                ];
+            }
+
+            private void OnTaskChanged(GanttTaskChangeEventArgs e)
+            {
+                if (e.Start < DateTime.Today.AddDays(-30))
+                {
+                    e.Cancel = true; // back to where it was
+                }
+            }
+
+            private void OnLinkAdded(GanttLinkAddEventArgs e) => _links.Add(e.Link);
+
+            private async Task OnLinkDoubleClicked(GanttLinkEventArgs e)
+            {
+                _links.Remove(e.Link);
+                await _gantt!.RefreshAsync();
+            }
+
+            private void OpenTask(GanttTaskEventArgs e)
+            {
+                // Open your own form (for example a Modal) with e.Task.
+            }
+        }
+        """;
+
+    private const string CodigoSoloLectura = """
+        <GanttChart Tasks="_tasks" Links="_links" ReadOnly="true" ShowToolbar="false"
+                    Scale="GanttScale.Month" ShowGrid="false" Height="16rem" />
+        """;
+
+    private const string CodigoEscalas = """
+        <GanttChart Tasks="_tasks" Links="_links" Scale="GanttScale.Week"
+                    Scales="_scales" Height="16rem" />
+
+        @code {
+            private static readonly IReadOnlyList<GanttScale> _scales = [GanttScale.Week, GanttScale.Month];
+        }
+        """;
+}

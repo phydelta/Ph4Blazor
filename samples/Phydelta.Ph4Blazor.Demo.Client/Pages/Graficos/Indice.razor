@@ -1,0 +1,258 @@
+@page "/graficos"
+@inject IStringLocalizer<Indice> Localizador
+
+@* Charts with Apache ECharts (#34): the "How to use" of the reference template and the index of the
+   example pages. Without @rendermode: the mode is chosen by the header selector. The charts need
+   interactivity; in Static SSR the empty space or the fallback content is seen. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<ul>
+  <li>@T.Html("IndiceLineas")</li>
+  <li>@T.Html("IndiceBarras")</li>
+  <li>@T.Html("IndiceVelas")</li>
+  <li>@T.Html("IndiceIndicadores")</li>
+  <li>@T.Html("IndiceMapas")</li>
+  <li>@T.Html("IndiceMapasDeCalor")</li>
+  <li>@T.Html("IndiceTartas")</li>
+  <li>@T.Html("IndiceRadar")</li>
+  <li>@T.Html("IndiceDispersion")</li>
+  <li>@T.Html("IndiceGrafo")</li>
+</ul>
+
+<Ejemplo Titulo="@T["PrimerosPasos"]" Codigo="@CodigoBasico">
+  <Descripcion>@T.Html("PrimerosPasosDescripcion")</Descripcion>
+  <ChildContent>
+    <EChart Options="_basico" AriaLabel="@T["AriaVentas"]" OnClick="AlPulsar">
+      <table class="table table-sm">
+        <caption>@T["AriaVentas"]</caption>
+        <thead><tr><th scope="col">@T["TablaMes"]</th><th scope="col">@T["TablaVentas"]</th></tr></thead>
+        <tbody>
+          @for (var i = 0; i < Meses.Length; i++)
+          {
+            <tr><td>@Meses[i]</td><td>@_ventas[i]</td></tr>
+          }
+        </tbody>
+      </table>
+    </EChart>
+    <p class="text-body-tertiary mt-2 mb-0">@T.Html("UltimoClic", _ultimoClic ?? T["Ninguno"])</p>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["ActualizacionIncremental"]" Codigo="@CodigoActualizar">
+  <Descripcion>@T.Html("ActualizacionIncrementalDescripcion")</Descripcion>
+  <ChildContent>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <Button Color="Color.Primary" Size="Size.Small" OnClick="NuevosDatos">@T["DatosNuevos"]</Button>
+      <Button Color="Color.Secondary" Variant="ButtonVariant.Outline" Size="Size.Small" OnClick="() => _cargando = !_cargando">
+        @(_cargando ? T["OcultarCarga"] : T["MostrarCarga"])
+      </Button>
+    </div>
+    <EChart @ref="_actualizable" Options="_opcionesActualizables" Loading="_cargando" Height="16rem" AriaLabel="@T["AriaVisitas"]" />
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["OpcionesEnJson"]" Codigo="@CodigoJson">
+  <Descripcion>@T.Html("OpcionesEnJsonDescripcion")</Descripcion>
+  <ChildContent>
+    <EChart Options="_json" Height="16rem" AriaLabel="@T["AriaJson"]" />
+  </ChildContent>
+</Ejemplo>
+
+<h2 class="h4 mt-5">@T["TituloTemaClaroOscuro"]</h2>
+<p>@T.Html("TemaClaroOscuro")</p>
+
+<h2 class="h4 mt-4">@T["TituloMapas"]</h2>
+<p>@T.Html("Mapas")</p>
+
+<h2 class="h4 mt-4">@T["TituloFuncionesPropias"]</h2>
+<p>@T.Html("FuncionesPropias")</p>
+<BloqueDeCodigo Codigo="@CodigoFunciones" />
+
+<h2 class="h4 mt-4">@T["TituloCSP"]</h2>
+<p>@T.Html("CSP")</p>
+
+<TablaDeParametros Tipo="typeof(EChart)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private string[] Meses => [.. Enumerable.Range(1, 12).Select(m => T[$"Mes{m}"])];
+
+    private readonly double[] _ventas = [1000, 1500, 1250, 1010, 1045, 2000, 1200, 1330, 1000, 1200, 1410, 1200];
+    private readonly Random _azar = new(7);
+    private EChartOptions _basico = default!;
+    private EChartOptions _opcionesActualizables = default!;
+    private EChartOptions _json = default!;
+    private EChart? _actualizable;
+    private bool _cargando;
+    private string? _ultimoClic;
+
+    protected override void OnInitialized()
+    {
+        _basico = new EChartOptions
+        {
+            Tooltip = new() { Trigger = "axis", Formatter = ChartFunctions.Tooltip },
+            XAxis = [new() { Type = "category", Data = Meses, BoundaryGap = false, Extra = new() { ["axisLabel"] = new JsonObject { ["formatter"] = ChartFunctions.Abbreviate3 } } }],
+            YAxis = [new() { Type = "value", Min = 600 }],
+            Series =
+            [
+                new()
+                {
+                    Type = EChartSeriesType.Line,
+                    Name = T["Ventas"],
+                    Data = EChartData.From(_ventas),
+                    Symbol = "circle",
+                    SymbolSize = 10,
+                    ShowSymbol = false,
+                    ItemStyle = new() { ["color"] = ChartColors.BodyHighlightBg, ["borderColor"] = ChartColors.Primary, ["borderWidth"] = 2 },
+                    LineStyle = new() { ["color"] = ChartColors.Primary },
+                },
+            ],
+            Grid = new() { Right = "3%", Left = "10%", Bottom = "10%", Top = "5%" },
+        };
+
+        _opcionesActualizables = OpcionesDeVisitas(Visitas());
+
+        var meses = string.Join(", ", Enumerable.Range(1, 6).Select(m => Json(T[$"MesCorto{m}"])));
+        var precipitacion = Json(T["Precipitacion"]);
+        var evaporacion = Json(T["Evaporacion"]);
+        _json = EChartOptions.FromJson($$"""
+            {
+              "tooltip": { "trigger": "axis", "formatter": "p4b:tooltip" },
+              "legend": { "data": [{{precipitacion}}, {{evaporacion}}], "top": "0" },
+              "xAxis": { "type": "category", "data": [{{meses}}] },
+              "yAxis": { "type": "value" },
+              "series": [
+                { "name": {{precipitacion}}, "type": "bar", "data": [2.0, 4.9, 7.0, 23.2, 25.6, 76.7],
+                  "itemStyle": { "color": "var(--p4b-theme-info, var(--bs-info))", "borderRadius": [3, 3, 0, 0] } },
+                { "name": {{evaporacion}}, "type": "bar", "data": [2.6, 5.9, 9.0, 26.4, 28.7, 70.7],
+                  "itemStyle": { "color": "var(--p4b-theme-warning, var(--bs-warning))", "borderRadius": [3, 3, 0, 0] } }
+              ],
+              "grid": { "left": "3%", "right": "3%", "bottom": "3%", "top": "40", "containLabel": true }
+            }
+            """);
+    }
+
+    private static string Json(string texto) => System.Text.Json.JsonSerializer.Serialize(texto);
+
+    private void AlPulsar(EChartEventArgs e) => _ultimoClic = $"{e.Name}: {e.Value}";
+
+    private double[] Visitas() => [.. Enumerable.Range(0, 7).Select(_ => (double)_azar.Next(100, 900))];
+
+    private EChartOptions OpcionesDeVisitas(double[] visitas) => new()
+    {
+        Tooltip = new() { Trigger = "axis", Formatter = ChartFunctions.Tooltip },
+        XAxis = [new() { Type = "category", Data = Enumerable.Range(1, 7).Select(d => T[$"DiaCorto{d}"]).ToArray() }],
+        YAxis = [new() { Type = "value" }],
+        Series = [new() { Id = "visitas", Name = T["Visitas"], Type = EChartSeriesType.Bar, Data = EChartData.From(visitas), ItemStyle = new() { ["borderRadius"] = new JsonArray(3, 3, 0, 0) } }],
+        Grid = new() { Left = "3%", Right = "3%", Bottom = "3%", Top = "5%", ContainLabel = true },
+    };
+
+    private async Task NuevosDatos()
+    {
+        if (_actualizable is not null)
+        {
+            // Only the data of the "visitas" series: ECharts animates the change.
+            await _actualizable.SetOptionAsync(new EChartOptions { Series = [new() { Id = "visitas", Data = EChartData.From(Visitas()) }] });
+        }
+    }
+
+    private const string CodigoBasico = """
+        <EChart Options="_basic" AriaLabel="Sales per month" OnClick="OnChartClick">
+          <table class="table table-sm">
+            <caption>Sales per month</caption>
+            <thead><tr><th scope="col">Month</th><th scope="col">Sales</th></tr></thead>
+            <tbody>
+              <tr><td>Jan</td><td>1000</td></tr>
+              <tr><td>Feb</td><td>1500</td></tr>
+              …
+            </tbody>
+          </table>
+        </EChart>
+
+        @code {
+            private static readonly string[] Months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            private static readonly double[] Sales = [1000, 1500, 1250, 1010, 1045, 2000, 1200, 1330, 1000, 1200, 1410, 1200];
+            private string? _lastClick;
+
+            private readonly EChartOptions _basic = new()
+            {
+                Tooltip = new() { Trigger = "axis", Formatter = ChartFunctions.Tooltip },
+                XAxis = [new() { Type = "category", Data = Months, BoundaryGap = false }],
+                YAxis = [new() { Type = "value", Min = 600 }],
+                Series =
+                [
+                    new()
+                    {
+                        Type = EChartSeriesType.Line,
+                        Name = "Sales",
+                        Data = EChartData.From(Sales),
+                        LineStyle = new() { ["color"] = ChartColors.Primary },
+                    },
+                ],
+            };
+
+            private void OnChartClick(EChartEventArgs e) => _lastClick = $"{e.Name}: {e.Value}";
+        }
+        """;
+
+    private const string CodigoActualizar = """
+        <EChart @ref="chart" Options="_options" Loading="loading" Height="16rem" AriaLabel="Visits per day" />
+
+        @code {
+            private EChart? chart;
+            private bool loading;
+
+            private EChartOptions _options = new()
+            {
+                Tooltip = new() { Trigger = "axis", Formatter = ChartFunctions.Tooltip },
+                XAxis = [new() { Type = "category", Data = new[] { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" } }],
+                YAxis = [new() { Type = "value" }],
+                Series = [new() { Id = "visits", Name = "Visits", Type = EChartSeriesType.Bar, Data = EChartData.From(Visits()) }],
+            };
+
+            private static double[] Visits() => [120, 340, 210, 480, 390, 275, 160];
+
+            // Only the "visits" series: its data is replaced by id and ECharts animates the change.
+            private async Task NewDataAsync()
+            {
+                if (chart is not null)
+                {
+                    await chart.SetOptionAsync(new EChartOptions { Series = [new() { Id = "visits", Data = EChartData.From(Visits()) }] });
+                }
+            }
+        }
+        """;
+
+    private const string CodigoJson = """"
+        <EChart Options="_json" Height="16rem" AriaLabel="Rainfall and evaporation per month" />
+
+        @code {
+            private readonly EChartOptions _json = EChartOptions.FromJson("""
+                {
+                  "tooltip": { "trigger": "axis", "formatter": "p4b:tooltip" },
+                  "legend": { "data": ["Rainfall", "Evaporation"], "top": "0" },
+                  "xAxis": { "type": "category", "data": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"] },
+                  "yAxis": { "type": "value" },
+                  "series": [
+                    { "name": "Rainfall", "type": "bar", "data": [2.0, 4.9, 7.0, 23.2, 25.6, 76.7],
+                      "itemStyle": { "color": "var(--p4b-theme-info, var(--bs-info))", "borderRadius": [3, 3, 0, 0] } }
+                  ],
+                  "grid": { "left": "3%", "right": "3%", "bottom": "3%", "top": "40", "containLabel": true }
+                }
+                """);
+        }
+        """";
+
+    private const string CodigoFunciones = """
+        import { registerFunction } from './_content/Phydelta.Ph4Blazor.Charts/EChart.razor.js';
+        registerFunction('euros', v => `${v} €`);
+        """;
+}

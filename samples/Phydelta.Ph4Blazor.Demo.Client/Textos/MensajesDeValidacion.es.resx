@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CvvTresCifras" xml:space="preserve">
+    <value>El CVV tiene tres cifras.</value>
+  </data>
+  <data name="CodigoPostalCincoCifras" xml:space="preserve">
+    <value>El código postal tiene cinco cifras.</value>
+  </data>
+  <data name="EmailNoValido" xml:space="preserve">
+    <value>El email no es válido.</value>
+  </data>
+  <data name="ResumenObligatorio" xml:space="preserve">
+    <value>El resumen es obligatorio.</value>
+  </data>
+  <data name="ResumenMaximo" xml:space="preserve">
+    <value>El resumen no puede pasar de 2000 caracteres (con el HTML).</value>
+  </data>
+  <data name="UsuarioLongitud" xml:space="preserve">
+    <value>El usuario tiene que tener entre 3 y 20 caracteres.</value>
+  </data>
+  <data name="EligeCuandoEmpieza" xml:space="preserve">
+    <value>Elige cuándo empieza.</value>
+  </data>
+  <data name="EligeUsuario" xml:space="preserve">
+    <value>Elige un nombre de usuario.</value>
+  </data>
+  <data name="EligeOrganizador" xml:space="preserve">
+    <value>Elige un organizador.</value>
+  </data>
+  <data name="EligeProvincia" xml:space="preserve">
+    <value>Elige una provincia.</value>
+  </data>
+  <data name="EligeOrganizadores" xml:space="preserve">
+    <value>Elige uno o varios organizadores.</value>
+  </data>
+  <data name="EscribeNombre" xml:space="preserve">
+    <value>Escribe el nombre.</value>
+  </data>
+  <data name="EscribeApellidos" xml:space="preserve">
+    <value>Escribe los apellidos.</value>
+  </data>
+  <data name="EscribeTuEmail" xml:space="preserve">
+    <value>Escribe tu email.</value>
+  </data>
+  <data name="EscribeCodigoPostal" xml:space="preserve">
+    <value>Escribe un código postal.</value>
+  </data>
+  <data name="EscribeEmail" xml:space="preserve">
+    <value>Escribe un email.</value>
+  </data>
+  <data name="EscribeTitulo" xml:space="preserve">
+    <value>Escribe un título.</value>
+  </data>
+  <data name="EscribeCiudad" xml:space="preserve">
+    <value>Escribe una ciudad válida.</value>
+  </data>
+  <data name="EscribeContrasena" xml:space="preserve">
+    <value>Escribe una contraseña.</value>
+  </data>
+  <data name="CampoObligatorio" xml:space="preserve">
+    <value>Este campo es obligatorio.</value>
+  </data>
+  <data name="RepiteContrasena" xml:space="preserve">
+    <value>Repite la contraseña.</value>
+  </data>
+  <data name="UsuarioYaExiste" xml:space="preserve">
+    <value>El usuario «{0}» ya existe.</value>
+  </data>
+  <data name="AceptaCondiciones" xml:space="preserve">
+    <value>Tienes que aceptar las condiciones antes de enviar.</value>
+  </data>
+  <data name="NombreObligatorio" xml:space="preserve">
+    <value>El nombre es obligatorio.</value>
+  </data>
+  <data name="ConfiguracionObligatoria" xml:space="preserve">
+    <value>La configuración es obligatoria.</value>
+  </data>
+  <data name="ConfiguracionMinimo" xml:space="preserve">
+    <value>La configuración debe tener al menos 20 caracteres.</value>
+  </data>
+  <data name="AdjuntaFichero" xml:space="preserve">
+    <value>Adjunta al menos un fichero.</value>
+  </data>
+  <data name="ContrasenasNoCoinciden" xml:space="preserve">
+    <value>Las contraseñas no coinciden.</value>
+  </data>
+  <data name="AceptaTerminos" xml:space="preserve">
+    <value>Tienes que aceptar los términos y la política de privacidad.</value>
+  </data>
+  <data name="EligeDosFechas" xml:space="preserve">
+    <value>Elige las dos fechas.</value>
+  </data>
+</root>

@@ -1,0 +1,35 @@
+@* Example card of the component pages. *@
+<section class="ejemplo" aria-labelledby="@Ancla">
+  <h2 id="@Ancla" class="h4">@Titulo</h2>
+  @if (Descripcion is not null)
+  {
+    <p class="text-body-tertiary">@Descripcion</p>
+  }
+  <div class="ejemplo-contenido">@ChildContent</div>
+  @if (Codigo is not null)
+  {
+    <BloqueDeCodigo Codigo="@Codigo" />
+  }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public string Titulo { get; set; } = "";
+
+    [Parameter] public RenderFragment? Descripcion { get; set; }
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// Anchor of the section. Without a value it comes from the title, so it changes with the language (#81): set one if something links to the
+    /// section or a test looks it up.
+    /// </summary>
+    [Parameter] public string? Id { get; set; }
+
+    /// <summary>
+    /// The example code, visible and with a copy button (#38): a <c>Codigo*</c> constant of the page, which the test
+    /// <c>DemoSnippetsTests</c> checks against the library's components and parameters.
+    /// </summary>
+    [Parameter] public string? Codigo { get; set; }
+
+    private string Ancla => Id ?? new string(Titulo.ToLowerInvariant().Select(c => char.IsLetterOrDigit(c) ? c : '-').ToArray());
+}

@@ -1,0 +1,106 @@
+@namespace Phydelta.Ph4Blazor
+@inherits FormControlBase<IReadOnlyList<IBrowserFile>?>
+
+@if (IsStaticRendering)
+{
+  @* Static SSR: a normal <input type="file"> submitted with a multipart/form-data form. *@
+  <input @attributes="AdditionalAttributes" type="file" id="@ControlId" name="@Name" class="@ControlClass(StyleProvider.FormInput(CurrentSize))"
+         style="@CombineStyle((string?)null)" multiple="@AllowsMultiple" accept="@Accept" disabled="@IsDisabled"
+         aria-describedby="@DescribedBy" />
+}
+else
+{
+  <div @attributes="AdditionalAttributes" class="@CombineClass(StyleProvider.FileDropZone(Variant, _dragOver, IsDisabled))" style="@CombineStyle((string?)null)"
+       @ondragenter="() => SetDragOver(true)" @ondragleave="() => SetDragOver(false)" @ondrop="() => SetDragOver(false)">
+    @if (Variant == FileDropZoneVariant.Image && ImageItem is { } imagen)
+    {
+      <div class="@StyleProvider.FileDropZoneImageFrame()">
+        @if (imagen.PreviewUrl is not null)
+        {
+          <img class="@StyleProvider.FileDropZoneImagePreview()" src="@imagen.PreviewUrl" alt="@imagen.Name" />
+        }
+        <span class="@StyleProvider.FileDropZoneImageButton(end: false)" aria-hidden="true">@ChangeLabelOrDefault @FormIcons.Camera</span>
+        @RenderInput(ChangeLabelOrDefault)
+        <button type="button" class="@StyleProvider.FileDropZoneImageButton(end: true)" aria-label="@RemoveLabel(imagen)"
+                disabled="@IsDisabled" @onclick="() => RemoveAsync(imagen)">@FormIcons.Close</button>
+        @if (imagen.Status == FileUploadStatus.Uploading)
+        {
+          <progress class="@StyleProvider.FileDropZoneProgress()" max="100" value="@Percent(imagen)" aria-label="@ProgressLabel(imagen)"></progress>
+        }
+      </div>
+      @if (imagen.Error is not null)
+      {
+        <span class="@StyleProvider.FileDropZoneError()" role="alert">@imagen.Error</span>
+      }
+    }
+    else
+    {
+      <div class="@StyleProvider.FileDropZoneMessage()">
+        @if (ChildContent is not null)
+        {
+          @ChildContent
+        }
+        else
+        {
+          <span class="@StyleProvider.FileDropZoneIcon()">@FormIcons.UploadCloud</span>
+          @MessageOrDefault
+        }
+        @RenderInput(null)
+      </div>
+    }
+    @if (Variant == FileDropZoneVariant.List && _items.Count > 0)
+    {
+      <ul class="@StyleProvider.FileDropZoneFiles()">
+        @foreach (var item in _items)
+        {
+          <li class="@StyleProvider.FileDropZoneFile(item.Status)" @key="item">
+            <div class="@StyleProvider.FileDropZoneThumbnailFrame()">
+              @if (item.PreviewUrl is not null)
+              {
+                <img class="@StyleProvider.FileDropZoneThumbnail()" src="@item.PreviewUrl" alt="" />
+              }
+              else
+              {
+                <span class="@StyleProvider.FileDropZoneThumbnail()">@FormIcons.File</span>
+              }
+            </div>
+            <div class="@StyleProvider.FileDropZoneFileBody()">
+              <span class="@StyleProvider.FileDropZoneFileName()">@item.Name</span>
+              <div class="@StyleProvider.FileDropZoneFileMeta()">
+                <p class="@StyleProvider.FileDropZoneFileSize()">@FormatSize(item.Size)</p>
+                @if (item.Status == FileUploadStatus.Uploading)
+                {
+                  <progress class="@StyleProvider.FileDropZoneProgress()" max="100" value="@Percent(item)" aria-label="@ProgressLabel(item)"></progress>
+                }
+              </div>
+              @if (item.Error is not null)
+              {
+                <span class="@StyleProvider.FileDropZoneError()" role="alert">@item.Error</span>
+              }
+            </div>
+            @if (item.Status == FileUploadStatus.Uploading)
+            {
+              <button type="button" class="@StyleProvider.FileDropZoneFileButton()" aria-label="@CancelLabel(item)"
+                      @onclick="() => Cancel(item)">@FormIcons.Close</button>
+            }
+            else
+            {
+              <button type="button" class="@StyleProvider.FileDropZoneFileButton()" aria-label="@RemoveLabel(item)"
+                      disabled="@IsDisabled" @onclick="() => RemoveAsync(item)">@FormIcons.Close</button>
+            }
+          </li>
+        }
+      </ul>
+    }
+  </div>
+}
+
+@code {
+    // The transparent InputFile over the zone: it receives the click (opens the dialog) and the files that are dropped.
+    private RenderFragment RenderInput(string? label) => __builder =>
+    {
+      <InputFile id="@ControlId" class="@StyleProvider.FileDropZoneInput()" multiple="@AllowsMultiple" accept="@Accept"
+                 disabled="@IsDisabled" aria-label="@(label ?? GetAdditionalAttribute("aria-label") as string ?? MessageOrDefault)"
+                 aria-describedby="@DescribedBy" aria-invalid="@(IsInvalid ? "true" : null)" OnChange="OnChangeAsync" />
+    };
+}

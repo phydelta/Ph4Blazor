@@ -1,0 +1,24 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.ButtonGroup(Size, Vertical))"
+     style="@CombineStyle((string?)null)" role="group" aria-label="@(AriaLabel ?? GetAdditionalAttribute("aria-label"))">
+  @ChildContent
+</div>
+
+@code {
+    /// <summary>Buttons in the group.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>
+    /// Accessible name of the group (<c>aria-label</c>). Recommended: without it, screen readers only announce
+    /// "group".
+    /// </summary>
+    [Parameter] public string? AriaLabel { get; set; }
+
+    /// <summary>Size of all the buttons in the group (<c>btn-group-sm</c>, <c>btn-group-lg</c>).</summary>
+    [Parameter] public Size Size { get; set; }
+
+    /// <summary>Stacks the buttons vertically (<c>btn-group-vertical</c>).</summary>
+    [Parameter] public bool Vertical { get; set; }
+}

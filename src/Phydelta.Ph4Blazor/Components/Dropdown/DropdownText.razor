@@ -1,0 +1,10 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<span @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.DropdownItemText())"
+      style="@CombineStyle((string?)null)" role="@(GetAdditionalAttribute("role") ?? "presentation")">@ChildContent</span>
+
+@code {
+    /// <summary>Text.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

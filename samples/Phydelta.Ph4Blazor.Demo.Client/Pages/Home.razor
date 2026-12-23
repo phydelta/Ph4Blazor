@@ -1,0 +1,18 @@
+@page "/"
+@inject IStringLocalizer<Home> Localizador
+
+<PageTitle>Ph4Blazor</PageTitle>
+
+<h1>Ph4Blazor</h1>
+
+<p>@T.Html("Presentacion")</p>
+
+<p>@T.Html("Guia")</p>
+
+<p>@T.Html("Modos")</p>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+}

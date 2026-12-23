@@ -1,0 +1,240 @@
+@using Phydelta.Ph4Blazor.Tests.Infrastructure
+@inherits Ph4BlazorTestContext
+
+@* Rating (#23, replaces rater-js). *@
+
+@code {
+    private readonly ModeloAvanzado _modelo = new();
+
+    [Fact]
+    public void Render_Default_RadioGroupWithFiveStars()
+    {
+        _modelo.Estrellas = 3;
+        var cut = Render(@<EditForm Model="_modelo"><Rating @bind-Value="_modelo.Estrellas" id="valoracion" aria-label="Valoración" /></EditForm>);
+
+        var grupo = cut.Find("div#valoracion").ShouldHaveRole("radiogroup").ShouldHaveAria("label", "Valoración");
+        grupo.ShouldHaveClasses("p4b-rating").ShouldHaveNoDuplicateClasses();
+        var estrellas = cut.FindAll(".p4b-rating-star");
+        Assert.Equal(5, estrellas.Count);
+        Assert.Equal(3, cut.FindAll(".p4b-rating-star-full").Count);
+        Assert.Empty(cut.FindAll(".p4b-rating-star-half"));
+
+        var radios = cut.FindAll("input[type=radio]");
+        Assert.Equal(5, radios.Count);
+        Assert.All(radios, r => Assert.Equal("_modelo.Estrellas", r.GetAttribute("name")));
+        Assert.Equal(new[] { "1", "2", "3", "4", "5" }, radios.Select(r => r.GetAttribute("value")));
+        Assert.Equal("valoracion-6", radios[2].Id);
+        radios[2].ShouldHaveAria("label", "3 de 5").ShouldHaveClasses("p4b-rating-input");
+        Assert.True(radios[2].HasAttribute("checked"));
+        Assert.False(radios[1].HasAttribute("checked"));
+        Assert.Equal("valoracion-6", cut.FindAll("label.p4b-rating-hit")[2].GetAttribute("for"));
+        Assert.All(cut.FindAll(".p4b-rating-icon"), i => i.ShouldHaveAria("hidden", "true"));
+    }
+
+    [Fact]
+    public void Change_Radio_UpdatesModelAndStars()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><Rating @bind-Value="_modelo.Estrellas" /></EditForm>);
+
+        cut.FindAll("input[type=radio]")[3].Change(true);
+
+        Assert.Equal(4, _modelo.Estrellas);
+        Assert.Equal(4, cut.FindAll(".p4b-rating-star-full").Count);
+    }
+
+    [Fact]
+    public void Render_HalfStars_TwoRadiosPerStarAndHalfFilled()
+    {
+        // Decimal-comma formats: the culture is set (do not depend on the system's; in CI it is the invariant one).
+        using var _ = new CulturaDePrueba("es-ES");
+        _modelo.Media = 2.5;
+        var cut = Render(@<EditForm Model="_modelo"><Rating @bind-Value="_modelo.Media" AllowHalf="true" Max="4" /></EditForm>);
+
+        var radios = cut.FindAll("input[type=radio]");
+        Assert.Equal(8, radios.Count);
+        Assert.Equal("0.5", radios[0].GetAttribute("value"));
+        radios[4].ShouldHaveAria("label", "2,5 de 4");
+        Assert.True(radios[4].HasAttribute("checked"));
+        Assert.Equal(2, cut.FindAll(".p4b-rating-star-full").Count);
+        Assert.Single(cut.FindAll(".p4b-rating-star-half"));
+        cut.FindAll("label")[4].ShouldHaveClasses("p4b-rating-hit", "p4b-rating-hit-start");
+        cut.FindAll("label")[5].ShouldHaveClasses("p4b-rating-hit", "p4b-rating-hit-end");
+
+        radios[0].Change(true);
+
+        Assert.Equal(0.5, _modelo.Media);
+    }
+
+    [Fact]
+    public void MouseEnter_Label_PreviewsValueAndReturnsOnLeave()
+    {
+        _modelo.Estrellas = 1;
+        var cut = Render(@<EditForm Model="_modelo"><Rating @bind-Value="_modelo.Estrellas" /></EditForm>);
+
+        cut.FindAll("label")[3].MouseEnter();
+        Assert.Equal(4, cut.FindAll(".p4b-rating-star-full").Count);
+
+        cut.Find(".p4b-rating").MouseLeave();
+        Assert.Single(cut.FindAll(".p4b-rating-star-full"));
+        Assert.Equal(1, _modelo.Estrellas);
+    }
+
+    [Fact]
+    public void Click_CurrentStarWithAllowClear_ClearsValue()
+    {
+        _modelo.Nota = 3;
+        var cut = Render(@<EditForm Model="_modelo"><Rating @bind-Value="_modelo.Nota" Clearable="true" /></EditForm>);
+
+        cut.FindAll("label")[1].Click();
+        Assert.Equal(3m, _modelo.Nota);
+
+        cut.FindAll("label")[2].Click();
+        Assert.Null(_modelo.Nota);
+        Assert.Empty(cut.FindAll(".p4b-rating-star-full"));
+        Assert.DoesNotContain(cut.FindAll("input[type=radio]"), r => r.HasAttribute("checked"));
+    }
+
+    [Fact]
+    public void Click_CurrentStarWithoutAllowClear_DoesNotChange()
+    {
+        _modelo.Estrellas = 2;
+        var cut = Render(@<EditForm Model="_modelo"><Rating @bind-Value="_modelo.Estrellas" /></EditForm>);
+
+        cut.FindAll("label")[1].Click();
+
+        Assert.Equal(2, _modelo.Estrellas);
+    }
+
+    [Fact]
+    public void Render_ReadOnly_ImageWithSummaryAndNoRadios()
+    {
+        // Decimal-comma formats: the culture is set (do not depend on the system's; in CI it is the invariant one).
+        using var _ = new CulturaDePrueba("es-ES");
+        var cut = Render(@<Rating Value="3.5m" ReadOnly="true" Size="Size.Small" Class="mb-2" />);
+
+        var raiz = cut.Find(".p4b-rating").ShouldHaveRole("img").ShouldHaveAria("label", "Valoración: 3,5 de 5");
+        raiz.ShouldHaveClasses("p4b-rating", "p4b-rating-sm", "p4b-rating-readonly", "mb-2").ShouldHaveNoDuplicateClasses();
+        Assert.Empty(cut.FindAll("input"));
+        Assert.Equal(3, cut.FindAll(".p4b-rating-star-full").Count);
+        Assert.Single(cut.FindAll(".p4b-rating-star-half"));
+    }
+
+    [Fact]
+    public void Render_WithoutBinding_UsedAsOwnRatingWithGeneratedName()
+    {
+        var cut = Render(@<Rating Value="2" Size="Size.Large" />);
+
+        cut.Find(".p4b-rating").ShouldHaveClasses("p4b-rating-lg");
+        var nombre = cut.Find("input").GetAttribute("name");
+        Assert.StartsWith("p4b-rating-", nombre, StringComparison.Ordinal);
+        Assert.NotEqual("Value", nombre);
+    }
+
+    [Fact]
+    public void Render_OwnIcons_UsesThem()
+    {
+        var cut = Render(@<Rating Value="1" ReadOnly="true" Max="2">
+                            <Icon><i class="lleno"></i></Icon>
+                            <EmptyIcon><i class="vacio"></i></EmptyIcon>
+                          </Rating>);
+
+        Assert.Equal(2, cut.FindAll(".p4b-rating-icon-filled > i.lleno").Count);
+        Assert.Equal(2, cut.FindAll(".p4b-rating-icon-empty > i.vacio").Count);
+        Assert.Empty(cut.FindAll("svg"));
+    }
+
+    [Fact]
+    public void Render_IconOnly_AlsoAsBackground()
+    {
+        var cut = Render(@<Rating Value="1" ReadOnly="true" Max="1"><Icon><i class="corazon"></i></Icon></Rating>);
+
+        Assert.Equal(2, cut.FindAll("i.corazon").Count);
+    }
+
+    [Fact]
+    public void Render_Disabled_RadiosDisabled()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><Rating @bind-Value="_modelo.Estrellas" disabled Clearable="true" /></EditForm>);
+
+        Assert.All(cut.FindAll("input[type=radio]"), r => Assert.True(r.HasAttribute("disabled")));
+    }
+
+    [Fact]
+    public void Validation_InsideFormField_MessageAndDescribedBy()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormField Label="Valoración" Group="true" InputId="nota"><Rating @bind-Value="_modelo.Estrellas" /></FormField>
+                          </EditForm>);
+
+        cut.Find("form").Submit();
+
+        Assert.Equal("Valora de 1 a 5.", cut.Find("#nota-error").TextContent);
+        var grupo = cut.Find("div#nota");
+        grupo.ShouldHaveClasses("p4b-rating", "is-invalid").ShouldHaveNoDuplicateClasses().ShouldHaveAria("describedby", "nota-error");
+        Assert.Equal("nota-2", cut.FindAll("input[type=radio]")[0].Id);
+    }
+
+    [Fact]
+    public void Render_StaticSsr_NativeRadiosWithNumberAndFieldName()
+    {
+        UsarStaticSsr();
+        _modelo.Estrellas = 2;
+
+        var cut = Render(@<EditForm Model="_modelo" FormName="opinion"><Rating @bind-Value="_modelo.Estrellas" AllowHalf="false" /></EditForm>);
+
+        cut.Find("div").ShouldHaveClasses("p4b-rating-native");
+        Assert.Empty(cut.FindAll(".p4b-rating-star"));
+        var radios = cut.FindAll("input[type=radio]");
+        Assert.Equal(5, radios.Count);
+        Assert.All(radios, r => Assert.Equal("_modelo.Estrellas", r.GetAttribute("name")));
+        radios[1].ShouldHaveClasses("form-check-input").ShouldHaveAria("label", "2 de 5");
+        Assert.True(radios[1].HasAttribute("checked"));
+        Assert.Equal(new[] { "1", "2", "3", "4", "5" }, cut.FindAll("label.form-check-label").Select(l => l.TextContent));
+        cut.FindAll("div.form-check")[0].ShouldHaveClasses("form-check-inline");
+    }
+
+    [Fact]
+    public void Render_StaticSsrReadOnly_SameAsInteractive()
+    {
+        UsarStaticSsr();
+
+        var cut = Render(@<Rating Value="4" ReadOnly="true" />);
+
+        cut.Find(".p4b-rating").ShouldHaveRole("img");
+        Assert.Equal(4, cut.FindAll(".p4b-rating-star-full").Count);
+    }
+
+    [Fact]
+    public void Render_Prerender_StarsAsInteractiveAndNoJs()
+    {
+        UsarPrerender();
+
+        var cut = Render<ContenedorDePrueba>(p => p
+            .SetAssignedRenderMode(RenderMode.InteractiveServer)
+            .Add(x => x.ChildContent, @<EditForm Model="_modelo"><Rating @bind-Value="_modelo.Estrellas" /></EditForm>));
+
+        Assert.Equal(5, cut.FindAll(".p4b-rating-star").Count);
+        Assert.Equal(5, cut.FindAll("input.p4b-rating-input").Count);
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void Render_NonNumericType_Throws()
+    {
+        var modelo = new ModeloDePrueba();
+        Assert.Throws<InvalidOperationException>(() =>
+            Render(@<EditForm Model="modelo"><Rating @bind-Value="modelo.Nombre" /></EditForm>));
+    }
+
+    [Theory]
+    [InlineData(3, 2.4, RatingStarFill.Empty)]
+    [InlineData(3, 2.5, RatingStarFill.Half)]
+    [InlineData(3, 2.9, RatingStarFill.Half)]
+    [InlineData(3, 3, RatingStarFill.Full)]
+    [InlineData(1, 0, RatingStarFill.Empty)]
+    public void FillOf_ByValue_ReturnsFill(int estrella, double valor, RatingStarFill esperado)
+    {
+        Assert.Equal(esperado, Rating<int>.FillOf(estrella, (decimal)valor));
+    }
+}

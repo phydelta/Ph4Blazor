@@ -1,0 +1,138 @@
+@page "/formularios/subida-de-ficheros"
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject IStringLocalizer<SubidaDeFicheros> Localizador
+
+@* The DropzoneJS examples: Single File Upload, Single image Upload and Multiple File Upload. Without @rendermode: the mode
+   is chosen by the header selector (App.razor). Reading files requires interactivity: in Static SSR each zone is a
+   normal <input type="file">. The demo's "upload" reads the file in blocks with a pause so that the
+   progress is seen; it does not save it anywhere. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+@if (!RendererInfo.IsInteractive)
+{
+  <Alert Color="Color.Info">@T.Html("SinInteractividad")</Alert>
+}
+
+<Ejemplo Titulo="@T["EjemploUnFichero"]" Codigo="@CodigoUno">
+  <Descripcion>@T.Html("EjemploUnFicheroDescripcion")</Descripcion>
+  <ChildContent>
+    <FileDropZone MaxFiles="1" OnUpload="SubirAsync" Name="fichero" />
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploUnaImagen"]" Codigo="@CodigoImagen">
+  <Descripcion>@T.Html("EjemploUnaImagenDescripcion")</Descripcion>
+  <ChildContent>
+    <FileDropZone Variant="FileDropZoneVariant.Image" Accept="image/*" MaxFileSize="5_000_000" OnUpload="SubirAsync" Name="imagen" />
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploVariosFicheros"]" Codigo="@CodigoVarios">
+  <Descripcion>@T.Html("EjemploVariosFicherosDescripcion")</Descripcion>
+  <ChildContent>
+    <FileDropZone Multiple="true" MaxFiles="5" MaxFileSize="2_000_000" Accept=".pdf,.txt,image/*" OnUpload="SubirAsync"
+                  OnFilesAdded="AlAnadir" OnFileRemoved="AlQuitar" Name="ficheros" />
+    @if (_registro.Count > 0)
+    {
+      <ul class="mt-3 mb-0 small" role="status">
+        @foreach (var linea in _registro.TakeLast(5))
+        {
+          <li>@linea</li>
+        }
+      </ul>
+    }
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploSinSubidaAutomatica"]" Codigo="@CodigoFormulario">
+  <Descripcion>@T.Html("EjemploSinSubidaAutomaticaDescripcion")</Descripcion>
+  <ChildContent>
+    <EditForm Model="_adjuntos" OnValidSubmit="EnviarAsync">
+      <DataAnnotationsValidator />
+      <FormField Label="@T["Adjuntos"]" Help="@T["AlMenosUnFichero"]">
+        <FileDropZone @ref="_zona" @bind-Value="_adjuntos.Ficheros" Multiple="true" AutoUpload="false" OnUpload="SubirAsync" />
+      </FormField>
+      <Button Type="ButtonType.Submit" Color="Color.Primary">@T["Subir"]</Button>
+    </EditForm>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(FileDropZone)" />
+
+@code {
+    private const string CodigoUno = """<FileDropZone MaxFiles="1" OnUpload="UploadAsync" />""";
+
+    private const string CodigoImagen = """<FileDropZone Variant="FileDropZoneVariant.Image" Accept="image/*" MaxFileSize="5_000_000" OnUpload="UploadAsync" />""";
+
+    private const string CodigoVarios = """
+        <FileDropZone Multiple="true" MaxFiles="5" MaxFileSize="2_000_000" Accept=".pdf,.txt,image/*" OnUpload="UploadAsync" />
+
+        @code {
+            private async Task UploadAsync(FileUploadEventArgs e)
+            {
+                // Send it to the server (HttpClient + MultipartFormDataContent) or save it to disk. CopyToAsync reports
+                // progress and honours e.CancellationToken (the cancel button of the file).
+                await using var target = File.Create(Path.Combine(folder, Path.GetRandomFileName()));
+                await e.CopyToAsync(target);
+            }
+        }
+        """;
+
+    private const string CodigoFormulario = """
+        <EditForm Model="attachments" OnValidSubmit="SendAsync">
+          <DataAnnotationsValidator />
+          <FormField Label="Attachments">
+            <FileDropZone @ref="zone" @bind-Value="attachments.Files" Multiple="true" AutoUpload="false" OnUpload="UploadAsync" />
+          </FormField>
+          <Button Type="ButtonType.Submit">Upload</Button>
+        </EditForm>
+
+        @code {
+            private Task SendAsync() => zone!.UploadAsync();
+        }
+        """;
+
+    private readonly Adjuntos _adjuntos = new();
+    private readonly List<string> _registro = [];
+    private FileDropZone? _zona;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    // "Uploads" the file by reading it in blocks, with a pause so that the progress is visible.
+    private async Task SubirAsync(FileUploadEventArgs e)
+    {
+        await using var flujo = e.OpenReadStream();
+        var buffer = new byte[Math.Max(1, (int)Math.Min(e.File.Size / 20 + 1, 256 * 1024))];
+        long leidos = 0;
+        int n;
+        while ((n = await flujo.ReadAsync(buffer, e.CancellationToken)) > 0)
+        {
+            leidos += n;
+            e.ReportProgress(e.File.Size == 0 ? 100 : leidos * 100d / e.File.Size);
+            await Task.Delay(60, e.CancellationToken);
+        }
+
+        if (e.File.Name.Equals("fallo.txt", StringComparison.OrdinalIgnoreCase))
+        {
+            e.Fail(T["FalloSimulado"]);
+        }
+    }
+
+    private void AlAnadir(IReadOnlyList<FileDropZoneItem> ficheros) =>
+        _registro.AddRange(ficheros.Select(f => f.Status == FileUploadStatus.Rejected ? T["Rechazado", f.Name, f.Error] : T["Anadido", f.Name]));
+
+    private void AlQuitar(FileDropZoneItem fichero) => _registro.Add(T["Quitado", fichero.Name]);
+
+    private Task EnviarAsync() => _zona?.UploadAsync() ?? Task.CompletedTask;
+
+    private sealed class Adjuntos
+    {
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessageResourceType = typeof(MensajesDeValidacion), ErrorMessageResourceName = nameof(MensajesDeValidacion.AdjuntaFichero))]
+        public IReadOnlyList<IBrowserFile>? Ficheros { get; set; }
+    }
+}

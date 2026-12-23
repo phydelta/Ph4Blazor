@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Collapse · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Collapse</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Collapse&lt;/code&gt; keeps the state in C# (&lt;code&gt;@bind-Expanded&lt;/code&gt;) and animates the height with Bootstrap's &lt;code&gt;collapsing&lt;/code&gt; class, without &lt;code&gt;bootstrap.js&lt;/code&gt;: it only loads a minimal JS module to measure the content. In Static SSR it stays in its initial state (the buttons that open it are disabled; for collapsible content without interactivity use &lt;code&gt;Accordion&lt;/code&gt;, which degrades to &lt;code&gt;&amp;lt;details&amp;gt;&lt;/code&gt;). Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Basic example</value>
+  </data>
+  <data name="EjemploBasicoDescripcion" xml:space="preserve">
+    <value>The button has &lt;code&gt;aria-expanded&lt;/code&gt; and &lt;code&gt;aria-controls&lt;/code&gt;. State: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EstadoAbierto" xml:space="preserve">
+    <value>open</value>
+  </data>
+  <data name="EstadoCerrado" xml:space="preserve">
+    <value>closed</value>
+  </data>
+  <data name="BotonAbreYCierra" xml:space="preserve">
+    <value>Button that opens and closes</value>
+  </data>
+  <data name="RellenoDeEjemplo" xml:space="preserve">
+    <value>Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred nesciunt sapiente ea proident.</value>
+  </data>
+  <data name="VariosDestinos" xml:space="preserve">
+    <value>Several targets</value>
+  </data>
+  <data name="VariosDestinosDescripcion" xml:space="preserve">
+    <value>Each button controls one or both &lt;code&gt;Collapse&lt;/code&gt; (here, with the state in two fields).</value>
+  </data>
+  <data name="AbrirElPrimero" xml:space="preserve">
+    <value>Open the first</value>
+  </data>
+  <data name="AbrirElSegundo" xml:space="preserve">
+    <value>Open the second</value>
+  </data>
+  <data name="AbrirLosDos" xml:space="preserve">
+    <value>Open both</value>
+  </data>
+  <data name="Horizontal" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="HorizontalDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Horizontal&lt;/code&gt; animates the width (&lt;code&gt;collapse-horizontal&lt;/code&gt;); the content needs a fixed width.</value>
+  </data>
+  <data name="AbrirALoAncho" xml:space="preserve">
+    <value>Open widthwise</value>
+  </data>
+  <data name="ContenidoHorizontal" xml:space="preserve">
+    <value>This content appears widthwise when the button is pressed.</value>
+  </data>
+  <data name="SinAnimacion" xml:space="preserve">
+    <value>No animation</value>
+  </data>
+  <data name="SinAnimacionDescripcion" xml:space="preserve">
+    <value>With &lt;code&gt;Animated="false"&lt;/code&gt; it changes state immediately and does not load JavaScript.</value>
+  </data>
+  <data name="AbrirOCerrar" xml:space="preserve">
+    <value>Open or close</value>
+  </data>
+  <data name="ContenidoSinAnimacion" xml:space="preserve">
+    <value>Content without animation.</value>
+  </data>
+</root>

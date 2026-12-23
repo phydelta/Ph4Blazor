@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Multiple selection · Tables · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Multiple selection</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>With &lt;code&gt;Selectable&lt;/code&gt; the table adds a checkbox column and a checkbox in the header that selects or deselects the rows of the page (indeterminate if some are selected and others are not). The selection is bound with &lt;code&gt;@bind-SelectedItems&lt;/code&gt; and is kept when changing page, sorting or searching. While there are selected rows, &lt;code&gt;BulkActions&lt;/code&gt; replaces &lt;code&gt;ToolbarContent&lt;/code&gt; (the “New” button). Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="Ejemplo" xml:space="preserve">
+    <value>Example</value>
+  </data>
+  <data name="Nuevo" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="Seleccionadas" xml:space="preserve">
+    <value>{0} selected</value>
+  </data>
+  <data name="AccionesEnBloque" xml:space="preserve">
+    <value>Bulk actions</value>
+  </data>
+  <data name="Borrar" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Archivar" xml:space="preserve">
+    <value>Archive</value>
+  </data>
+  <data name="Aplicar" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="PulsaParaVer" xml:space="preserve">
+    <value>Press the button to see the selected rows.</value>
+  </data>
+  <data name="VerSeleccionadas" xml:space="preserve">
+    <value>Show selected rows</value>
+  </data>
+  <data name="Nueva" xml:space="preserve">
+    <value>New {0}</value>
+  </data>
+  <data name="Anadida" xml:space="preserve">
+    <value>Added “{0}”.</value>
+  </data>
+  <data name="Borradas" xml:space="preserve">
+    <value>Deleted: {0}.</value>
+  </data>
+  <data name="Archivadas" xml:space="preserve">
+    <value>Archived: {0}.</value>
+  </data>
+</root>

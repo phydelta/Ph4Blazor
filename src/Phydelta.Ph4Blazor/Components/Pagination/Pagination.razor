@@ -1,0 +1,87 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@if (TotalPages > 0)
+{
+  var actual = PaginaActual;
+  <nav @attributes="AdditionalAttributes" id="@Id" aria-label="@(AriaLabel ?? GetText(Ph4TextKeys.PaginationAriaLabel))" class="@CombineClass((string?)null)"
+       style="@CombineStyle((string?)null)">
+    <ul class="@(new CssBuilder(StyleProvider.Pagination(Size, Alignment)).AddClass(ListClass).Build())">
+      @if (ShowFirstLast)
+      {
+        @Control(1, FirstLabel ?? GetText(Ph4TextKeys.PaginationFirst), FirstContent ?? IconoPrimera, disabled: actual <= 1)
+      }
+      @if (ShowPreviousNext)
+      {
+        @Control(actual - 1, PreviousLabel ?? GetText(Ph4TextKeys.PaginationPrevious), PreviousContent ?? IconoAnterior, disabled: actual <= 1)
+      }
+      @foreach (var pagina in PaginationWindow.Calculate(actual, TotalPages, BoundaryCount, SiblingCount))
+      {
+        if (pagina is { } numero)
+        {
+          @Pagina(numero, numero == actual)
+        }
+        else
+        {
+          <li class="@StyleProvider.PageItem(disabled: true)" aria-hidden="true">
+            <span class="@StyleProvider.PageLink()">@EllipsisText</span>
+          </li>
+        }
+      }
+      @if (ShowPreviousNext)
+      {
+        @Control(actual + 1, NextLabel ?? GetText(Ph4TextKeys.PaginationNext), NextContent ?? IconoSiguiente, disabled: actual >= TotalPages)
+      }
+      @if (ShowFirstLast)
+      {
+        @Control(TotalPages, LastLabel ?? GetText(Ph4TextKeys.PaginationLast), LastContent ?? IconoUltima, disabled: actual >= TotalPages)
+      }
+    </ul>
+  </nav>
+}
+
+@code {
+    // Numbered page: active with aria-current="page".
+    private RenderFragment Pagina(int numero, bool activa) =>
+        @<li class="@StyleProvider.PageItem(active: activa)">
+          @if (PageHref is not null)
+          {
+            <a class="@StyleProvider.PageLink()" href="@PageHref(numero)" aria-current="@(activa ? "page" : null)"
+               aria-label="@PageLabel?.Invoke(numero)">@numero</a>
+          }
+          else
+          {
+            <button type="button" class="@StyleProvider.PageLink()" aria-current="@(activa ? "page" : null)"
+                    aria-label="@PageLabel?.Invoke(numero)" disabled="@IsStaticRendering"
+                    @onclick="() => GoToPageAsync(numero)">@numero</button>
+          }
+        </li>;
+
+    // First / previous / next / last.
+    private RenderFragment Control(int destino, string etiqueta, RenderFragment contenido, bool disabled) =>
+        @<li class="@StyleProvider.PageItem(disabled: disabled)">
+          @if (PageHref is not null)
+          {
+            <a class="@StyleProvider.PageLink()" href="@(disabled ? null : PageHref(destino))" aria-label="@etiqueta"
+               aria-disabled="@(disabled ? "true" : null)" tabindex="@(disabled ? "-1" : null)">@contenido</a>
+          }
+          else
+          {
+            <button type="button" class="@StyleProvider.PageLink()" aria-label="@etiqueta" disabled="@(disabled || IsStaticRendering)"
+                    @onclick="() => GoToPageAsync(destino)">@contenido</button>
+          }
+        </li>;
+
+    // Feather chevrons (MIT) in inline SVG, as in the rest of the library: they do not depend on Icons.
+    private static readonly RenderFragment IconoAnterior =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"></polyline></svg>;
+
+    private static readonly RenderFragment IconoSiguiente =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>;
+
+    private static readonly RenderFragment IconoPrimera =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>;
+
+    private static readonly RenderFragment IconoUltima =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>;
+}

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Prosa · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Prosa</value>
+  </data>
+  <data name="IntroA" xml:space="preserve">
+    <value>&lt;code&gt;Prose&lt;/code&gt; da formato de lectura al HTML generado (markdown, documentación) sin clases en sus elementos, al estilo de</value>
+  </data>
+  <data name="IntroB" xml:space="preserve">
+    <value>: ancho de línea, ritmo vertical, títulos con anclas, listas de tareas, tablas que se desplazan en el móvil, código compatible con resaltadores, notas al pie y &lt;code&gt;kbd&lt;/code&gt;. Sin JavaScript; cambia el tema a oscuro o a Bootstrap para ver que se adapta. Renderizador:</value>
+  </data>
+  <data name="TituloEjemplo" xml:space="preserve">
+    <value>Documento de ejemplo</value>
+  </data>
+  <data name="TamanoLabel" xml:space="preserve">
+    <value>Tamaño:</value>
+  </data>
+  <data name="Pequeno" xml:space="preserve">
+    <value>pequeño</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>normal</value>
+  </data>
+  <data name="Grande" xml:space="preserve">
+    <value>grande</value>
+  </data>
+  <data name="SinAnchoMaximo" xml:space="preserve">
+    <value>sin ancho máximo</value>
+  </data>
+  <data name="FiguraSvg" xml:space="preserve">
+    <value>Figura 1</value>
+  </data>
+</root>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Icons · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Icons</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>The &lt;code&gt;Icon&lt;/code&gt; component from &lt;code&gt;Phydelta.Ph4Blazor.Icons&lt;/code&gt;, without JavaScript: Feather as inline SVG ({0} icons, version {1}) and FontAwesome Free / Unicons through CSS classes. Current renderer: &lt;strong&gt;{2}&lt;/strong&gt;.</value>
+  </data>
+  <data name="Ejemplo" xml:space="preserve">
+    <value>Example</value>
+  </data>
+  <data name="DescripcionEjemplo" xml:space="preserve">
+    <value>Icons measure &lt;code&gt;1em&lt;/code&gt; and use the text color: adjust them with &lt;code&gt;Size&lt;/code&gt;, &lt;code&gt;Color&lt;/code&gt;, &lt;code&gt;Class&lt;/code&gt; or &lt;code&gt;Style&lt;/code&gt;.</value>
+  </data>
+  <data name="Notificaciones" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="RequiereHoja" xml:space="preserve">
+    <value>It requires the stylesheet of the package: &lt;code&gt;&amp;lt;link rel="stylesheet" href="@Assets[FontAwesomeIcons.StylesheetPath]" /&amp;gt;&lt;/code&gt;.</value>
+  </data>
+  <data name="Inicio" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Unicons" xml:space="preserve">
+    <value>The package only generates the classes (&lt;code&gt;uil uil-*&lt;/code&gt;); the application loads its CSS, for example from the CDN (&lt;code&gt;UniconsIcons.CdnStylesheet&lt;/code&gt;). This demo doesn't load it.</value>
+  </data>
+  <data name="BuscarIconos" xml:space="preserve">
+    <value>Search icons</value>
+  </data>
+  <data name="BuscarPlaceholder" xml:space="preserve">
+    <value>Search (name or tag)</value>
+  </data>
+  <data name="Buscar" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="CodigoDelIcono" xml:space="preserve">
+    <value>Icon code {0}</value>
+  </data>
+  <data name="NoEncontrado" xml:space="preserve">
+    <value>No icon was found.</value>
+  </data>
+  <data name="ResultadosIconos" xml:space="preserve">
+    <value>{0} icons.</value>
+  </data>
+  <data name="ResultadosDe" xml:space="preserve">
+    <value>{0} of {1} icons.</value>
+  </data>
+</root>

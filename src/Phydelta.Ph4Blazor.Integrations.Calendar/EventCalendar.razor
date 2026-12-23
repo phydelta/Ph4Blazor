@@ -1,0 +1,94 @@
+@namespace Phydelta.Ph4Blazor.Integrations.Calendar
+@inherits Ph4ComponentBase
+
+@if (IsStaticRendering)
+{
+    @* Static SSR: no FullCalendar nor controls. Notice and list of the fixed events. *@
+    <div @attributes="AdditionalAttributes" id="@Id"
+         class="@CombineClass(new CssBuilder(StyleProvider.Calendar()).AddClass(StyleProvider.CalendarStatic()))"
+         style="@CombineStyle((string?)null)">
+        <p>@(StaticText ?? GetText(Ph4TextKeys.CalendarStatic))</p>
+        @if (StaticEvents is { Count: > 0 } eventos)
+        {
+            <ul class="@StyleProvider.CalendarStaticList()">
+                @foreach (var evento in eventos)
+                {
+                    <li>
+                        <time datetime="@CalendarDates.Format(evento.Start, evento.AllDay)">@StaticDate(evento)</time>
+                        <span aria-hidden="true"> · </span>
+                        @if (string.IsNullOrEmpty(evento.Url))
+                        {
+                            @evento.Title
+                        }
+                        else
+                        {
+                            <a href="@evento.Url">@evento.Title</a>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="@StyleProvider.CalendarStaticList()">@GetText(Ph4TextKeys.CalendarNoEvents)</p>
+        }
+    </div>
+}
+else
+{
+    <div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.Calendar())" style="@CombineStyle((string?)null)">
+        @if (ShowToolbar)
+        {
+            <div class="@StyleProvider.CalendarToolbar()" role="toolbar" aria-label="@(ToolbarLabel ?? GetText(Ph4TextKeys.CalendarToolbar))"
+                 aria-controls="@CalendarId">
+                <div class="@StyleProvider.CalendarToolbarGroup()">
+                    <button type="button" class="@StyleProvider.CalendarTodayButton()" @onclick="TodayAsync">
+                        @(TodayText ?? GetText(Ph4TextKeys.CalendarToday))
+                    </button>
+                </div>
+                <div class="@StyleProvider.CalendarToolbarGroup()">
+                    <button type="button" class="@StyleProvider.CalendarNavButton()" aria-label="@(PreviousLabel ?? GetText(Ph4TextKeys.Previous))"
+                            title="@(PreviousLabel ?? GetText(Ph4TextKeys.Previous))" @onclick="PreviousAsync">@CalendarIcons.ChevronLeft</button>
+                    <div class="@StyleProvider.CalendarTitle()" aria-live="polite" aria-atomic="true">@_title</div>
+                    <button type="button" class="@StyleProvider.CalendarNavButton()" aria-label="@(NextLabel ?? GetText(Ph4TextKeys.Next))"
+                            title="@(NextLabel ?? GetText(Ph4TextKeys.Next))" @onclick="NextAsync">@CalendarIcons.ChevronRight</button>
+                </div>
+                @if (CurrentViews.Count > 1)
+                {
+                    <div class="@StyleProvider.CalendarToolbarGroup()">
+                        <div class="@StyleProvider.ButtonGroup(Size.Small)" role="group" aria-label="@GetText(Ph4TextKeys.CalendarViews)">
+                            @foreach (var vista in CurrentViews)
+                            {
+                                var activa = vista == _view;
+                                <button type="button" class="@StyleProvider.CalendarViewButton(activa)" aria-pressed="@(activa ? "true" : "false")"
+                                        data-p4b-view="@vista.ToFullCalendarName()" @onclick="() => SelectViewAsync(vista)">
+                                    @GetText(vista.TextKey())
+                                </button>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        <div id="@CalendarId" @ref="_element"></div>
+    </div>
+}
+
+@code {
+    private List<CalendarEvent>? StaticEvents =>
+        Events?.Where(e => e is not null).OrderBy(e => e.Start).ThenBy(e => e.Title, StringComparer.CurrentCulture).ToList();
+
+    private string StaticDate(CalendarEvent evento)
+    {
+        if (evento.AllDay)
+        {
+            var primero = evento.StartDate.ToString("d", Culture);
+            return evento.LastDate > evento.StartDate
+                ? $"{primero} – {evento.LastDate.ToString("d", Culture)} ({GetText(Ph4TextKeys.CalendarAllDay)})"
+                : $"{primero} ({GetText(Ph4TextKeys.CalendarAllDay)})";
+        }
+
+        var inicio = evento.Start.Kind == DateTimeKind.Utc ? evento.Start.ToLocalTime() : evento.Start;
+        return inicio.ToString("g", Culture);
+    }
+}

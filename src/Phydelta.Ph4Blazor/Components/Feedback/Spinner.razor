@@ -1,0 +1,24 @@
+@namespace Phydelta.Ph4Blazor
+@using System.ComponentModel
+@inherits Ph4ComponentBase
+
+<span @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.Spinner(Type, Color, Size))"
+      style="@CombineStyle((string?)null)" role="status"><span class="@StyleProvider.VisuallyHidden()">@(AriaLabel ?? GetText(Ph4TextKeys.Loading))</span></span>
+
+@code {
+    /// <summary>Rotating ring (default) or growing circle.</summary>
+    [Parameter] public SpinnerType Type { get; set; }
+
+    /// <summary>Color; without a value it uses the text color (<c>currentColor</c>).</summary>
+    [Parameter] public Color? Color { get; set; }
+
+    /// <summary>
+    /// Size: <see cref="Size.Small"/> (<c>-sm</c>) or the normal one. For other sizes use <c>Style</c>
+    /// (<c>width</c>/<c>height</c>).
+    /// </summary>
+    [Parameter] public Size Size { get; set; }
+
+    /// <summary>Text for screen readers (hidden from view). Without a value, the localized text (<see cref="Ph4TextKeys.Loading"/>).</summary>
+    [Parameter] public string? AriaLabel { get; set; }
+
+}

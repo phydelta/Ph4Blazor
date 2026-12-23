@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Modales · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Modales</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Modal&lt;/code&gt;, &lt;code&gt;ModalHeader&lt;/code&gt;, &lt;code&gt;ModalTitle&lt;/code&gt;, &lt;code&gt;ModalBody&lt;/code&gt; y &lt;code&gt;ModalFooter&lt;/code&gt;, sin &lt;code&gt;bootstrap.js&lt;/code&gt;, y &lt;code&gt;ModalService&lt;/code&gt; para abrir un componente como modal y esperar su resultado. Abrirlos requiere interactividad: en Static SSR los botones salen deshabilitados y el ejemplo «Static SSR» muestra un modal abierto desde el servidor.</value>
+  </data>
+  <data name="UltimoResultado" xml:space="preserve">
+    <value>Último resultado:</value>
+  </data>
+  <data name="Ninguno" xml:space="preserve">
+    <value>ninguno</value>
+  </data>
+  <data name="BotonOkay" xml:space="preserve">
+    <value>Aceptar</value>
+  </data>
+  <data name="BotonCancelar" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="ResultadoCancelado" xml:space="preserve">
+    <value>Cancelado</value>
+  </data>
+  <data name="ResultadoBorrado" xml:space="preserve">
+    <value>Borrado ({0})</value>
+  </data>
+  <data name="TituloModal" xml:space="preserve">
+    <value>Título del modal</value>
+  </data>
+  <data name="TextoCorto" xml:space="preserve">
+    <value>Este es un ejemplo de modal estático (su posición y su visualización se han modificado). Incluye la cabecera del modal, el cuerpo (necesario para el espaciado) y el pie (opcional).</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Modal básico</value>
+  </data>
+  <data name="AbrirBasico" xml:space="preserve">
+    <value>Abrir modal básico</value>
+  </data>
+  <data name="FondoEstatico" xml:space="preserve">
+    <value>Fondo estático</value>
+  </data>
+  <data name="FondoEstaticoDescripcion" xml:space="preserve">
+    <value>Con &lt;code&gt;Backdrop="OverlayBackdrop.Static"&lt;/code&gt; un clic fuera no lo cierra: el diálogo «rebota» (&lt;code&gt;modal-static&lt;/code&gt;). Escape sí lo cierra salvo con &lt;code&gt;Keyboard="false"&lt;/code&gt;.</value>
+  </data>
+  <data name="AbrirFondoEstatico" xml:space="preserve">
+    <value>Abrir modal con fondo estático</value>
+  </data>
+  <data name="ContenidoLargo" xml:space="preserve">
+    <value>Contenido largo con desplazamiento (cuerpo)</value>
+  </data>
+  <data name="AbrirContenidoLargo" xml:space="preserve">
+    <value>Abrir modal con contenido largo</value>
+  </data>
+  <data name="ContenidoLargoModal" xml:space="preserve">
+    <value>Contenido largo con desplazamiento (modal)</value>
+  </data>
+  <data name="Centrado" xml:space="preserve">
+    <value>Centrado verticalmente</value>
+  </data>
+  <data name="AbrirCentrado" xml:space="preserve">
+    <value>Modal centrado verticalmente</value>
+  </data>
+  <data name="TooltipsYPopovers" xml:space="preserve">
+    <value>Tooltips y popovers</value>
+  </data>
+  <data name="TooltipsYPopoversDescripcion" xml:space="preserve">
+    <value>Un menú desplegable dentro del modal: Escape cierra primero el menú y después el modal.</value>
+  </data>
+  <data name="DropdownEnModal" xml:space="preserve">
+    <value>Desplegable dentro de un modal</value>
+  </data>
+  <data name="BotonDesplegable" xml:space="preserve">
+    <value>Botón desplegable</value>
+  </data>
+  <data name="Accion" xml:space="preserve">
+    <value>Acción</value>
+  </data>
+  <data name="OtraAccion" xml:space="preserve">
+    <value>Otra acción</value>
+  </data>
+  <data name="TamanoSmall" xml:space="preserve">
+    <value>Pequeño</value>
+  </data>
+  <data name="TamanoDefault" xml:space="preserve">
+    <value>Por defecto</value>
+  </data>
+  <data name="TamanoLarge" xml:space="preserve">
+    <value>Grande</value>
+  </data>
+  <data name="TamanoExtraLarge" xml:space="preserve">
+    <value>Extra grande</value>
+  </data>
+  <data name="TamanosYPantallaCompleta" xml:space="preserve">
+    <value>Tamaños y pantalla completa</value>
+  </data>
+  <data name="PantallaCompleta" xml:space="preserve">
+    <value>Pantalla completa</value>
+  </data>
+  <data name="PantallaCompletaBajoMd" xml:space="preserve">
+    <value>Pantalla completa por debajo de md</value>
+  </data>
+  <data name="ModalesApilados" xml:space="preserve">
+    <value>Modales apilados</value>
+  </data>
+  <data name="ApiladosDescripcion" xml:space="preserve">
+    <value>Un modal que abre otro: el segundo y su fondo quedan por encima del primero, Escape cierra solo el de encima y el foco vuelve al botón que lo abrió.</value>
+  </data>
+  <data name="AbrirElPrimero" xml:space="preserve">
+    <value>Abrir el primero</value>
+  </data>
+  <data name="TituloPrimerModal" xml:space="preserve">
+    <value>Primer modal</value>
+  </data>
+  <data name="DesdeAquiOtro" xml:space="preserve">
+    <value>Desde aquí se abre otro modal.</value>
+  </data>
+  <data name="AbrirElSegundo" xml:space="preserve">
+    <value>Abrir el segundo</value>
+  </data>
+  <data name="TituloSegundoModal" xml:space="preserve">
+    <value>Segundo modal</value>
+  </data>
+  <data name="EncimaDelPrimero" xml:space="preserve">
+    <value>Encima del primero.</value>
+  </data>
+  <data name="BotonCerrar" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="EjemploServicio" xml:space="preserve">
+    <value>ModalService</value>
+  </data>
+  <data name="ServicioDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;ModalService.ShowAsync&amp;lt;TComponent&amp;gt;(parámetros, opciones)&lt;/code&gt; abre un componente como modal (lo pinta el &lt;code&gt;&amp;lt;ModalHost /&amp;gt;&lt;/code&gt; del layout) y devuelve un &lt;code&gt;ModalResult&lt;/code&gt;. Sin interactividad no abre nada.</value>
+  </data>
+  <data name="BotonBorrarArchivo" xml:space="preserve">
+    <value>Borrar «{0}»</value>
+  </data>
+  <data name="TituloBorrarFichero" xml:space="preserve">
+    <value>Borrar fichero</value>
+  </data>
+  <data name="EjemploStaticSsr" xml:space="preserve">
+    <value>Static SSR</value>
+  </data>
+  <data name="StaticSsrDescripcion" xml:space="preserve">
+    <value>Sin interactividad un modal no se abre con un clic, pero el servidor puede renderizarlo abierto (&lt;code&gt;Visible="true"&lt;/code&gt;): este enlace añade &lt;code&gt;?modal=abierto&lt;/code&gt; y el aspa (&lt;code&gt;ModalHeader CloseHref&lt;/code&gt;) vuelve a la página sin él. Pruébalo con &lt;code&gt;?modo=ssr&lt;/code&gt;.</value>
+  </data>
+  <data name="AbrirDesdeElServidor" xml:space="preserve">
+    <value>Abrir desde el servidor</value>
+  </data>
+  <data name="TituloModalServidor" xml:space="preserve">
+    <value>Modal del servidor</value>
+  </data>
+  <data name="ModalServidorCuerpo" xml:space="preserve">
+    <value>Renderizado abierto por el servidor, sin JavaScript.</value>
+  </data>
+  <data name="BotonVolver" xml:space="preserve">
+    <value>Volver</value>
+  </data>
+</root>

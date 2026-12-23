@@ -1,0 +1,150 @@
+@page "/componentes/tooltips"
+@inject IStringLocalizer<Tooltips> Localizador
+
+@* Without @rendermode: the mode is chosen by the header selector (App.razor). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion")</p>
+
+<Ejemplo Titulo="@T["EjemploBasico"]" Id="example" Codigo="@CodigoEjemplo">
+  <Descripcion>
+    @T["EjemploTexto0"]<br />
+    @T["EjemploTexto1"] <Tooltip Text="@T["EjemploTooltip1"]"><a href="@Ancla">@T["EjemploEnlace1"]</a></Tooltip>
+    @T["EjemploTexto2"] <Tooltip Text="@T["EjemploTooltip2"]"><a href="@Ancla">@T["EjemploEnlace2"]</a></Tooltip>
+    @T["EjemploTexto3"] <Tooltip Text="@T["EjemploTooltip3"]"><a href="@Ancla">@T["EjemploEnlace3"]</a></Tooltip>,
+    @T["EjemploTexto4"] <Tooltip Text="@T["EjemploTooltip4"]"><a href="@Ancla">@T["EjemploEnlace4"]</a></Tooltip>
+    @T["EjemploTexto5"]
+  </Descripcion>
+  <ChildContent>
+    @foreach (var (lado, texto) in Lados)
+    {
+      <Tooltip Placement="lado" Text="@texto">
+        <Button Color="Color.Secondary" Size="Size.Small" Class="m-1">@texto</Button>
+      </Tooltip>
+    }
+    <Tooltip Placement="Placement.Top">
+      <Content><em>@T["TooltipPalabra"]</em> <u>@T["Con"]</u> <b>HTML</b></Content>
+      <ChildContent><Button Color="Color.Secondary" Size="Size.Small" Class="m-1">@T["BotonHtml"]</Button></ChildContent>
+    </Tooltip>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploFondoClaro"]" Codigo="@CodigoClaro">
+  <Descripcion>@T.Html("FondoClaroDescripcion")</Descripcion>
+  <ChildContent>
+    <Tooltip Text="@T["TooltipClaro"]" Light="true">
+      <Content><span class="text-body-emphasis">@T["TooltipClaro"]</span></Content>
+      <ChildContent>
+        <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small" Class="m-1">@T["TooltipClaro"]</Button>
+      </ChildContent>
+    </Tooltip>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploDisparadores"]" Codigo="@CodigoDisparadores">
+  <Descripcion>@T.Html("DisparadoresDescripcion")</Descripcion>
+  <ChildContent>
+    <Tooltip Text="@T["TextoSoloPuntero"]" Trigger="TooltipTrigger.Hover">
+      <Button Color="Color.Secondary" Size="Size.Small" Class="m-1">@T["BotonHover"]</Button>
+    </Tooltip>
+    <Tooltip Text="@T["TextoSoloFoco"]" Trigger="TooltipTrigger.Focus">
+      <Button Color="Color.Secondary" Size="Size.Small" Class="m-1">@T["BotonFoco"]</Button>
+    </Tooltip>
+    <Tooltip Text="@T["TextoSoloClic"]" Trigger="TooltipTrigger.Click">
+      <Button Color="Color.Secondary" Size="Size.Small" Class="m-1">@T["BotonClic"]</Button>
+    </Tooltip>
+    <Tooltip Text="@T["TextoMedioSegundo"]" Delay="TimeSpan.FromMilliseconds(500)" HideDelay="TimeSpan.FromMilliseconds(100)">
+      <Button Color="Color.Secondary" Size="Size.Small" Class="m-1">@T["BotonRetardo"]</Button>
+    </Tooltip>
+    <Tooltip Text="@T["TextoBotonDeshabilitado"]" tabindex="0">
+      <Button Color="Color.Secondary" Size="Size.Small" Class="m-1" Disabled="true">@T["BotonDeshabilitado"]</Button>
+    </Tooltip>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploManual"]" Codigo="@CodigoManual">
+  <Descripcion>@T.Html("ManualDescripcion", _abierto ? T["EstadoAbierto"] : T["EstadoCerrado"])</Descripcion>
+  <ChildContent>
+    <Tooltip Text="@T["TextoDesdeCodigo"]" Trigger="TooltipTrigger.Manual" Placement="Placement.End" @bind-Open="_abierto">
+      <span class="badge text-bg-secondary m-1">@T["Destino"]</span>
+    </Tooltip>
+    <Button Variant="ButtonVariant.Neutral" Color="Color.Primary" Size="Size.Small" Class="m-1" OnClick="@(() => _abierto = !_abierto)">
+      @(_abierto ? T["CerrarTooltip"] : T["AbrirTooltip"])
+    </Button>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Tooltip)" />
+
+@code {
+    private const string Ancla = "componentes/tooltips#example";
+
+    private bool _abierto;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private (Placement Lado, string Texto)[] Lados =>
+    [
+        (Placement.Top, T["LadoTop"]),
+        (Placement.End, T["LadoDerecha"]),
+        (Placement.Bottom, T["LadoAbajo"]),
+        (Placement.Start, T["LadoIzquierda"]),
+    ];
+
+    private const string CodigoEjemplo = """
+        <Tooltip Text="Default tooltip"><a href="#">you probably</a></Tooltip>
+
+        <Tooltip Placement="Placement.End" Text="Tooltip on right">
+          <Button Color="Color.Secondary" Size="Size.Small">Tooltip on right</Button>
+        </Tooltip>
+
+        <Tooltip>
+          <Content><em>Tooltip</em> <u>with</u> <b>HTML</b></Content>
+          <ChildContent><Button Color="Color.Secondary" Size="Size.Small">Tooltip with HTML</Button></ChildContent>
+        </Tooltip>
+        """;
+
+    private const string CodigoClaro = """
+        <Tooltip Text="Tooltip light" Light="true">
+          <Content><span class="text-body-emphasis">Tooltip light</span></Content>
+          <ChildContent>
+            <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small">Tooltip light</Button>
+          </ChildContent>
+        </Tooltip>
+        """;
+
+    private const string CodigoDisparadores = """
+        <Tooltip Text="Only on hover" Trigger="TooltipTrigger.Hover">
+          <Button Color="Color.Secondary" Size="Size.Small">Hover</Button>
+        </Tooltip>
+        <Tooltip Text="Only with focus (Tab)" Trigger="TooltipTrigger.Focus">
+          <Button Color="Color.Secondary" Size="Size.Small">Focus</Button>
+        </Tooltip>
+        <Tooltip Text="Click to open and close" Trigger="TooltipTrigger.Click">
+          <Button Color="Color.Secondary" Size="Size.Small">Click</Button>
+        </Tooltip>
+        <Tooltip Text="Half a second of delay" Delay="TimeSpan.FromMilliseconds(500)" HideDelay="TimeSpan.FromMilliseconds(100)">
+          <Button Color="Color.Secondary" Size="Size.Small">Delay 500 ms</Button>
+        </Tooltip>
+        <Tooltip Text="Disabled button" tabindex="0">
+          <Button Color="Color.Secondary" Size="Size.Small" Disabled="true">Disabled button</Button>
+        </Tooltip>
+        """;
+
+    private const string CodigoManual = """
+        <Tooltip Text="Opened from code" Trigger="TooltipTrigger.Manual" Placement="Placement.End" @bind-Open="_open">
+          <span class="badge text-bg-secondary">Target</span>
+        </Tooltip>
+        <Button Variant="ButtonVariant.Neutral" Color="Color.Primary" Size="Size.Small" OnClick="() => _open = !_open">
+          @(_open ? "Close" : "Open")
+        </Button>
+
+        @code {
+            private bool _open;
+        }
+        """;
+}

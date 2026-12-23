@@ -1,0 +1,26 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@implements IDisposable
+
+@if (Href is not null)
+{
+  <a @attributes="AdditionalAttributes" id="@Id" class="@Clases(action: true)" style="@CombineStyle((string?)null)"
+     href="@(Disabled ? null : ResolveAnchorHref(Href))" aria-current="@AriaCurrent" aria-disabled="@(Disabled ? "true" : null)"
+     tabindex="@(Disabled ? "-1" : null)">@ChildContent</a>
+}
+else if (OnClick.HasDelegate)
+{
+  <button @attributes="AdditionalAttributes" type="button" id="@Id" class="@Clases(action: true)"
+          style="@CombineStyle((string?)null)" disabled="@(Disabled || IsStaticRendering)" aria-current="@AriaCurrent"
+          @onclick="OnClick">@ChildContent</button>
+}
+else if (Parent?.Actionable == true)
+{
+  <div @attributes="AdditionalAttributes" id="@Id" class="@Clases(action: false)" style="@CombineStyle((string?)null)"
+       aria-current="@AriaCurrent" aria-disabled="@(Disabled ? "true" : null)">@ChildContent</div>
+}
+else
+{
+  <li @attributes="AdditionalAttributes" id="@Id" class="@Clases(action: false)" style="@CombineStyle((string?)null)"
+      aria-current="@AriaCurrent" aria-disabled="@(Disabled ? "true" : null)">@ChildContent</li>
+}

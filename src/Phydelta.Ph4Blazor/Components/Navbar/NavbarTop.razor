@@ -1,0 +1,68 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<nav @attributes="AdditionalAttributes" id="@(Id ?? DefaultId)"
+     class="@CombineClass(new CssBuilder(StyleProvider.NavbarTop(EffectivePosition, IsSlim, Breakpoint)).AddClass(StyleProvider.NavbarSoftOnScroll(), ScrollEffect == NavbarScrollEffect.Soft).Build())"
+     style="@CombineStyle((string?)null)" aria-label="@(AriaLabel ?? GetText(Ph4TextKeys.NavbarTopAriaLabel))"
+     data-navbar-appearance="@(EffectiveAppearance == NavbarAppearance.Darker ? "darker" : null)"
+     data-p4b-scroll-shadow="@(ScrollEffect == NavbarScrollEffect.Shadow ? StyleProvider.NavbarScrollShadow() : null)"
+     data-p4b-scroll-offset="@(ScrollEffect == NavbarScrollEffect.Shadow ? ScrollOffset.ToString(System.Globalization.CultureInfo.InvariantCulture) : null)"
+     data-p4b-scroll-soft="@(ScrollEffect == NavbarScrollEffect.Soft ? string.Empty : null)">
+  @switch (EffectivePosition)
+  {
+    case NavbarPosition.Vertical:
+      <div class="@StyleProvider.NavbarTopBar()">
+        @RenderLogo()
+        @if (Search is not null && !IsSlim)
+        {
+          <div class="@StyleProvider.NavbarTopSearch()">@Search</div>
+        }
+        @End
+      </div>
+      break;
+    case NavbarPosition.Dual:
+      <div class="@StyleProvider.NavbarDualContainer()">
+        <div class="@StyleProvider.NavbarDualFirstLayer()">
+          @RenderLogo()
+          @if (Search is not null)
+          {
+            <div class="@StyleProvider.NavbarTopSearch()">@Search</div>
+          }
+          @End
+        </div>
+        @RenderCollapse(dual: true)
+      </div>
+      break;
+    default:
+      @RenderLogo()
+      @RenderCollapse(dual: false)
+      @End
+      break;
+  }
+  @ChildContent
+</nav>
+
+@code {
+    private RenderFragment RenderLogo() => __builder =>
+    {
+        <div class="@StyleProvider.NavbarLogo()">
+          @if (ShowToggler)
+          {
+            <NavbarToggler />
+          }
+          @if (Brand is not null)
+          {
+            <a class="@StyleProvider.NavbarBrand(IsSlim)" href="@BrandHref">@Brand</a>
+          }
+        </div>
+    };
+
+    private RenderFragment RenderCollapse(bool dual) => __builder =>
+    {
+        var open = Layout is { HasVerticalNavbar: false, IsTopNavOpen: true };
+        <div id="@(Layout?.TopNavCollapseId ?? "navbarTopCollapse")"
+             class="@(new CssBuilder(StyleProvider.NavbarTopCollapse(dual)).AddClass("show", open).Build())">
+          <NavbarTopMenu Menu="Menu" OpenOnHover="OpenOnHover" ShowMore="ShowMore" MoreText="@MoreText" />
+        </div>
+    };
+}

@@ -1,0 +1,44 @@
+@* Full offcanvas for OffcanvasTests: header with title, body and @bind-Visible against the test state. *@
+<Offcanvas @ref="Offcanvas" Id="panel" Visible="Visible" VisibleChanged="CambiarAsync" OnShown="() => Mostrados++"
+           OnHidden="() => Ocultados++" Placement="Placement" Responsive="Responsive" Backdrop="Backdrop"
+           BodyScroll="BodyScroll" Keyboard="Keyboard" Variant="Variant" Fixed="Fixed" Class="@Class" data-prueba="panel">
+  <OffcanvasHeader CloseHref="@CloseHref"><OffcanvasTitle>Panel</OffcanvasTitle></OffcanvasHeader>
+  <OffcanvasBody>Cuerpo</OffcanvasBody>
+</Offcanvas>
+
+@code {
+    public Offcanvas Offcanvas { get; private set; } = default!;
+
+    public List<bool> Cambios { get; } = [];
+
+    public int Mostrados { get; private set; }
+
+    public int Ocultados { get; private set; }
+
+    [Parameter] public bool Visible { get; set; }
+
+    [Parameter] public Placement Placement { get; set; } = Placement.Start;
+
+    [Parameter] public Breakpoint? Responsive { get; set; }
+
+    [Parameter] public OverlayBackdrop Backdrop { get; set; }
+
+    [Parameter] public bool BodyScroll { get; set; }
+
+    [Parameter] public bool Keyboard { get; set; } = true;
+
+    [Parameter] public OffcanvasVariant Variant { get; set; }
+
+    [Parameter] public bool Fixed { get; set; }
+
+    [Parameter] public string? Class { get; set; }
+
+    [Parameter] public string? CloseHref { get; set; }
+
+    private Task CambiarAsync(bool visible)
+    {
+        Visible = visible;
+        Cambios.Add(visible);
+        return Task.CompletedTask;
+    }
+}

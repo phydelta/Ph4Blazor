@@ -1,0 +1,7 @@
+@namespace Phydelta.Ph4Blazor
+@inherits FormControlBase<string?>
+
+<InputText @attributes="AdditionalAttributes" type="@Type" id="@ControlId" class="@ControlClass(StyleProvider.FormInput(CurrentSize, Plaintext))"
+           style="@CombineStyle((string?)null)" placeholder="@EffectivePlaceholder" aria-describedby="@DescribedBy"
+           readonly="@(Plaintext || IsReadOnly)" disabled="@IsDisabled"
+           Value="@Value" ValueChanged="ValueChanged" ValueExpression="ValueExpression" DisplayName="@DisplayName" />

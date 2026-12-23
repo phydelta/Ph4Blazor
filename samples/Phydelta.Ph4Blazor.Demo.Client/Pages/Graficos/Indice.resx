@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Charts · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Charts</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;EChart&lt;/code&gt; (package &lt;code&gt;Phydelta.Ph4Blazor.Charts&lt;/code&gt;) wraps &lt;a href="https://echarts.apache.org"&gt;Apache ECharts&lt;/a&gt; 6, copied into the package: there is no CDN or npm in your application. Options are written in C# (a minimal typed model and JSON for the rest), colors follow the theme and dark mode, and events reach .NET. It needs interactivity: in Static SSR a placeholder of the same size or the fallback content you pass is rendered. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="IndiceLineas" xml:space="preserve">
+    <value>&lt;a href="graficos/lineas"&gt;Lines&lt;/a&gt;: basic, area, stacked, marks, segments, stepped, gradient, dynamic, logarithmic and shared dataset.</value>
+  </data>
+  <data name="IndiceBarras" xml:space="preserve">
+    <value>&lt;a href="graficos/barras"&gt;Bars&lt;/a&gt;: basic, horizontal, negative values, series, stacked, race, gradient, mixed, waterfall and timeline.</value>
+  </data>
+  <data name="IndiceVelas" xml:space="preserve">
+    <value>&lt;a href="graficos/velas"&gt;Candlesticks&lt;/a&gt;: basic and mixed with volume.</value>
+  </data>
+  <data name="IndiceIndicadores" xml:space="preserve">
+    <value>&lt;a href="graficos/indicadores"&gt;Gauges&lt;/a&gt;: basic &lt;em&gt;gauge&lt;/em&gt;, progress, rings, several titles and by segments.</value>
+  </data>
+  <data name="IndiceMapas" xml:space="preserve">
+    <value>&lt;a href="graficos/mapas"&gt;Maps&lt;/a&gt;: world and United States with GeoJSON registered from C#.</value>
+  </data>
+  <data name="IndiceMapasDeCalor" xml:space="preserve">
+    <value>&lt;a href="graficos/mapas-de-calor"&gt;Heatmaps&lt;/a&gt;.</value>
+  </data>
+  <data name="IndiceTartas" xml:space="preserve">
+    <value>&lt;a href="graficos/tartas"&gt;Pies&lt;/a&gt;: pie, ring, rounded ring, several, aligned labels.</value>
+  </data>
+  <data name="IndiceRadar" xml:space="preserve">
+    <value>&lt;a href="graficos/radar"&gt;Radar&lt;/a&gt;: basic, custom and several.</value>
+  </data>
+  <data name="IndiceDispersion" xml:space="preserve">
+    <value>&lt;a href="graficos/dispersion"&gt;Scatter&lt;/a&gt;: basic, bubbles, quartet and single axis.</value>
+  </data>
+  <data name="IndiceGrafo" xml:space="preserve">
+    <value>&lt;a href="graficos/grafo"&gt;Graph&lt;/a&gt;: links between notes with force layout, categories, click towards C#, neighbours on hover and up to 2,000 nodes.</value>
+  </data>
+  <data name="PrimerosPasos" xml:space="preserve">
+    <value>First steps</value>
+  </data>
+  <data name="PrimerosPasosDescripcion" xml:space="preserve">
+    <value>Reference &lt;code&gt;Phydelta.Ph4Blazor.Charts&lt;/code&gt;, add &lt;code&gt;@using Phydelta.Ph4Blazor.Charts&lt;/code&gt; and pass the options. The chart theme sets the palette, axes, grid and tooltip; &lt;code&gt;ChartColors&lt;/code&gt; gives the theme colors (recalculated when switching to dark) and &lt;code&gt;ChartFunctions&lt;/code&gt;, ready-made formatters.</value>
+  </data>
+  <data name="AriaVentas" xml:space="preserve">
+    <value>Sales by month</value>
+  </data>
+  <data name="TablaMes" xml:space="preserve">
+    <value>Month</value>
+  </data>
+  <data name="TablaVentas" xml:space="preserve">
+    <value>Sales</value>
+  </data>
+  <data name="UltimoClic" xml:space="preserve">
+    <value>Last click: &lt;strong&gt;{0}&lt;/strong&gt;</value>
+  </data>
+  <data name="Ninguno" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="ActualizacionIncremental" xml:space="preserve">
+    <value>Incremental updates and loading</value>
+  </data>
+  <data name="ActualizacionIncrementalDescripcion" xml:space="preserve">
+    <value>Assigning a new &lt;code&gt;Options&lt;/code&gt; instance applies the changes with &lt;code&gt;setOption&lt;/code&gt; without recreating the chart; &lt;code&gt;SetOptionAsync&lt;/code&gt; sends only what changes (here, the data of the series with its &lt;code&gt;Id&lt;/code&gt;). &lt;code&gt;Loading&lt;/code&gt; shows the loading indicator.</value>
+  </data>
+  <data name="DatosNuevos" xml:space="preserve">
+    <value>New data</value>
+  </data>
+  <data name="OcultarCarga" xml:space="preserve">
+    <value>Hide loading</value>
+  </data>
+  <data name="MostrarCarga" xml:space="preserve">
+    <value>Show loading</value>
+  </data>
+  <data name="AriaVisitas" xml:space="preserve">
+    <value>Visits per day</value>
+  </data>
+  <data name="Visitas" xml:space="preserve">
+    <value>Visits</value>
+  </data>
+  <data name="Ventas" xml:space="preserve">
+    <value>Sales</value>
+  </data>
+  <data name="OpcionesEnJson" xml:space="preserve">
+    <value>Options in JSON</value>
+  </data>
+  <data name="OpcionesEnJsonDescripcion" xml:space="preserve">
+    <value>Anything untyped goes in JSON: &lt;code&gt;EChartOptions.FromJson&lt;/code&gt; with a literal copied from the ECharts documentation, or &lt;code&gt;Extra&lt;/code&gt; (a &lt;code&gt;JsonObject&lt;/code&gt;) on any typed object. The &lt;code&gt;var(--…)&lt;/code&gt; colors and the &lt;code&gt;p4b:…&lt;/code&gt; functions work the same inside the JSON.</value>
+  </data>
+  <data name="AriaJson" xml:space="preserve">
+    <value>Precipitation and evaporation</value>
+  </data>
+  <data name="Precipitacion" xml:space="preserve">
+    <value>Precipitation</value>
+  </data>
+  <data name="Evaporacion" xml:space="preserve">
+    <value>Evaporation</value>
+  </data>
+  <data name="MesCorto1" xml:space="preserve">
+    <value>Jan</value>
+  </data>
+  <data name="MesCorto2" xml:space="preserve">
+    <value>Feb</value>
+  </data>
+  <data name="MesCorto3" xml:space="preserve">
+    <value>Mar</value>
+  </data>
+  <data name="MesCorto4" xml:space="preserve">
+    <value>Apr</value>
+  </data>
+  <data name="MesCorto5" xml:space="preserve">
+    <value>May</value>
+  </data>
+  <data name="MesCorto6" xml:space="preserve">
+    <value>Jun</value>
+  </data>
+  <data name="DiaCorto1" xml:space="preserve">
+    <value>Mon</value>
+  </data>
+  <data name="DiaCorto2" xml:space="preserve">
+    <value>Tue</value>
+  </data>
+  <data name="DiaCorto3" xml:space="preserve">
+    <value>Wed</value>
+  </data>
+  <data name="DiaCorto4" xml:space="preserve">
+    <value>Thu</value>
+  </data>
+  <data name="DiaCorto5" xml:space="preserve">
+    <value>Fri</value>
+  </data>
+  <data name="DiaCorto6" xml:space="preserve">
+    <value>Sat</value>
+  </data>
+  <data name="DiaCorto7" xml:space="preserve">
+    <value>Sun</value>
+  </data>
+  <data name="Mes1" xml:space="preserve">
+    <value>January</value>
+  </data>
+  <data name="Mes2" xml:space="preserve">
+    <value>February</value>
+  </data>
+  <data name="Mes3" xml:space="preserve">
+    <value>March</value>
+  </data>
+  <data name="Mes4" xml:space="preserve">
+    <value>April</value>
+  </data>
+  <data name="Mes5" xml:space="preserve">
+    <value>May</value>
+  </data>
+  <data name="Mes6" xml:space="preserve">
+    <value>June</value>
+  </data>
+  <data name="Mes7" xml:space="preserve">
+    <value>July</value>
+  </data>
+  <data name="Mes8" xml:space="preserve">
+    <value>August</value>
+  </data>
+  <data name="Mes9" xml:space="preserve">
+    <value>September</value>
+  </data>
+  <data name="Mes10" xml:space="preserve">
+    <value>October</value>
+  </data>
+  <data name="Mes11" xml:space="preserve">
+    <value>November</value>
+  </data>
+  <data name="Mes12" xml:space="preserve">
+    <value>December</value>
+  </data>
+  <data name="TituloTemaClaroOscuro" xml:space="preserve">
+    <value>Light and dark theme</value>
+  </data>
+  <data name="TemaClaroOscuro" xml:space="preserve">
+    <value>The chart follows &lt;code&gt;ThemeState&lt;/code&gt;: when the scheme changes (the switch in the top bar) it recalculates the ECharts theme and the &lt;code&gt;ChartColors&lt;/code&gt; colors of the options without recreating the chart. With &lt;code&gt;ApplyTheme="false"&lt;/code&gt; it uses the ECharts series theme.</value>
+  </data>
+  <data name="TituloMapas" xml:space="preserve">
+    <value>Maps</value>
+  </data>
+  <data name="Mapas" xml:space="preserve">
+    <value>ECharts has not included maps since version 5. Pass it the GeoJSON with &lt;code&gt;Maps&lt;/code&gt; (&lt;code&gt;EChartMap.FromUrl("mundo", "datos/mundo.json")&lt;/code&gt; or &lt;code&gt;EChartMap.FromGeoJson(nombre, texto)&lt;/code&gt;) and it is registered with &lt;code&gt;echarts.registerMap&lt;/code&gt; before the options are applied; afterwards, with &lt;code&gt;RegisterMapAsync&lt;/code&gt;. See &lt;a href="graficos/mapas"&gt;Maps&lt;/a&gt;.</value>
+  </data>
+  <data name="TituloFuncionesPropias" xml:space="preserve">
+    <value>Custom functions</value>
+  </data>
+  <data name="FuncionesPropias" xml:space="preserve">
+    <value>Options are JSON and cannot hold functions. Register your own from a JS module of the application and use them with &lt;code&gt;ChartFunctions.Named("name")&lt;/code&gt;:</value>
+  </data>
+  <data name="TituloCSP" xml:space="preserve">
+    <value>CSP</value>
+  </data>
+  <data name="CSP" xml:space="preserve">
+    <value>No eval and no inline scripts: it works with the strict CSP of &lt;code&gt;docs/csp.md&lt;/code&gt;. The &lt;code&gt;style&lt;/code&gt; attribute of &lt;code&gt;Height&lt;/code&gt; and the default tooltip color markers of ECharts need &lt;code&gt;style-src-attr 'unsafe-inline'&lt;/code&gt;; the &lt;code&gt;ChartFunctions&lt;/code&gt; tooltips do not.</value>
+  </data>
+</root>

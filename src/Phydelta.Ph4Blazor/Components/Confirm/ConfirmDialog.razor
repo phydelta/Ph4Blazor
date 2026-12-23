@@ -1,0 +1,40 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<Ph4Culture CultureInfo="Options.Culture">
+  <ModalHeader CloseLabel="@Options.CloseLabel">
+    <ModalTitle>@(Options.Title ?? Text(Ph4TextKeys.ConfirmTitle))</ModalTitle>
+  </ModalHeader>
+  <ModalBody @attributes="AdditionalAttributes" Class="@Class" Style="@Style">
+    @if (HasMessage)
+    {
+      <div id="@MessageId(BaseId)">
+        @if (Options.MessageContent is not null)
+        {
+          @Options.MessageContent
+        }
+        else
+        {
+          @Options.Message
+        }
+      </div>
+    }
+    @if (Options.RequiresTypedText)
+    {
+      @* Enter in the field submits the form (implicit submission): it confirms without the key press then reaching
+         the button that receives focus on closing, and respects IME composition. *@
+      <form class="@StyleProvider.ConfirmField()" @onsubmit="Confirm">
+        <label class="@StyleProvider.FormLabel()" for="@InputId">@LabelContent</label>
+        <input id="@InputId" class="@StyleProvider.FormControl()" type="text" autofocus autocomplete="off"
+               autocapitalize="off" spellcheck="false" placeholder="@Options.TypedTextPlaceholder"
+               @bind="_typed" @bind:event="oninput" />
+      </form>
+    }
+  </ModalBody>
+  <ModalFooter>
+    <Button Id="@($"{BaseId}-cancel")" Variant="ButtonVariant.Outline" Color="Color.Secondary"
+            autofocus="@(!Options.RequiresTypedText)" OnClick="Cancel">@(Options.CancelText ?? Text(Ph4TextKeys.ConfirmCancel))</Button>
+    <Button Id="@($"{BaseId}-confirm")" Color="Options.Color" Disabled="!CanConfirm"
+            OnClick="Confirm">@(Options.ConfirmText ?? Text(Ph4TextKeys.ConfirmAccept))</Button>
+  </ModalFooter>
+</Ph4Culture>

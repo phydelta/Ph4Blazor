@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Basic tables · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Basic tables</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Table&lt;/code&gt; renders a &lt;code&gt;&amp;lt;table&amp;gt;&lt;/code&gt; with the theme's classes (&lt;code&gt;table&lt;/code&gt;, &lt;code&gt;table-striped&lt;/code&gt;, &lt;code&gt;table-hover&lt;/code&gt;…) and, if requested, the &lt;code&gt;table-responsive&lt;/code&gt; wrapper. Rows and cells are plain markup; to color them, use &lt;code&gt;IStyleProvider.TableVariant(Color)&lt;/code&gt; and &lt;code&gt;TableActive()&lt;/code&gt;. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="Resumen" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="ResumenDescripcion" xml:space="preserve">
+    <value>Bootstrap tables are &lt;em&gt;opt-in&lt;/em&gt;: only those with &lt;code&gt;table&lt;/code&gt; get styling.</value>
+  </data>
+  <data name="Nombre" xml:space="preserve">
+    <value>First name</value>
+  </data>
+  <data name="Apellido" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+  <data name="Usuario" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="ProgresoDeMark" xml:space="preserve">
+    <value>Mark's progress</value>
+  </data>
+  <data name="Variantes" xml:space="preserve">
+    <value>Variants</value>
+  </data>
+  <data name="VariantesDescripcion" xml:space="preserve">
+    <value>Color on the table (&lt;code&gt;Color&lt;/code&gt;), on a row or on a cell (&lt;code&gt;TableVariant&lt;/code&gt;).</value>
+  </data>
+  <data name="Clase" xml:space="preserve">
+    <value>Class</value>
+  </data>
+  <data name="Cabecera" xml:space="preserve">
+    <value>Header</value>
+  </data>
+  <data name="PorDefecto" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Celda" xml:space="preserve">
+    <value>Cell</value>
+  </data>
+  <data name="TablasAcentuadas" xml:space="preserve">
+    <value>Accented tables</value>
+  </data>
+  <data name="FilasAlternas" xml:space="preserve">
+    <value>Striped rows</value>
+  </data>
+  <data name="Oscura" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="ColumnasAlternas" xml:space="preserve">
+    <value>Striped columns</value>
+  </data>
+  <data name="FilasConHover" xml:space="preserve">
+    <value>Rows with hover</value>
+  </data>
+  <data name="ConFilasAlternas" xml:space="preserve">
+    <value>With striped rows</value>
+  </data>
+  <data name="FilasYCeldasActivas" xml:space="preserve">
+    <value>Active rows and cells</value>
+  </data>
+  <data name="Bordes" xml:space="preserve">
+    <value>Borders</value>
+  </data>
+  <data name="ConBordes" xml:space="preserve">
+    <value>With borders</value>
+  </data>
+  <data name="ColorDelBorde" xml:space="preserve">
+    <value>Border color (utility)</value>
+  </data>
+  <data name="SinBordes" xml:space="preserve">
+    <value>Borderless</value>
+  </data>
+  <data name="Compactas" xml:space="preserve">
+    <value>Compact</value>
+  </data>
+  <data name="ConTitulo" xml:space="preserve">
+    <value>With caption</value>
+  </data>
+  <data name="ListaDeUsuarios" xml:space="preserve">
+    <value>User list</value>
+  </data>
+  <data name="TablasResponsive" xml:space="preserve">
+    <value>Responsive tables</value>
+  </data>
+  <data name="ResponsiveDescripcion" xml:space="preserve">
+    <value>With &lt;code&gt;Responsive="Breakpoint.ExtraSmall"&lt;/code&gt; the table is wrapped in &lt;code&gt;table-responsive&lt;/code&gt; and scrolls horizontally; with another breakpoint, only below it.</value>
+  </data>
+  <data name="SiempreResponsive" xml:space="preserve">
+    <value>Always responsive</value>
+  </data>
+  <data name="PorPuntoDeRuptura" xml:space="preserve">
+    <value>By breakpoint</value>
+  </data>
+  <data name="ColorPrimario" xml:space="preserve">
+    <value>Primary</value>
+  </data>
+  <data name="ColorSecundario" xml:space="preserve">
+    <value>Secondary</value>
+  </data>
+  <data name="ColorExito" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="ColorPeligro" xml:space="preserve">
+    <value>Danger</value>
+  </data>
+  <data name="ColorAviso" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="ColorInformacion" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="ColorClaro" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="ColorOscuro" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+</root>

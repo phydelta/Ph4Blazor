@@ -1,0 +1,248 @@
+@inherits Ph4BlazorTestContext
+@using AngleSharp.Dom
+@using Microsoft.AspNetCore.Components.Web
+
+@* MultiSelect<TItem, TValue> (#21): labels, removal, Backspace, selected options, maximum, creation, Static SSR and validation. *@
+
+@code {
+    private readonly ModeloDeSelect _modelo = new();
+    private readonly SelectJs _js;
+
+    // With interactivity the control loads its module on the first render (keyboard) and overlay.js when the list opens.
+    public MultiSelectTests() => _js = SelectJs.Configurar(JSInterop);
+    private static readonly Organizador[] Lista = ModeloDeSelect.Lista;
+
+    private IRenderedComponent<IComponent> Lista1(RenderFragment contenido) =>
+        Render(@<EditForm Model="_modelo">@contenido</EditForm>);
+
+    private static IElement Campo<T>(IRenderedComponent<T> cut) where T : IComponent => cut.Find("input[role=combobox]");
+
+    private static IReadOnlyList<IElement> Opciones<T>(IRenderedComponent<T> cut) where T : IComponent => cut.FindAll("[role=option]");
+
+    private static IReadOnlyList<IElement> Etiquetas<T>(IRenderedComponent<T> cut) where T : IComponent => cut.FindAll("span.p4b-select-tag");
+
+    [Fact]
+    public void Render_WithValues_TagsWithRemoveButtonAndHiddenFields()
+    {
+        _modelo.Organizadores = [2, 5];
+        var cut = Lista1(@<MultiSelect Items="Lista" ItemValue="o => o.Id" ItemText="o => o.Nombre" @bind-Value="_modelo.Organizadores" Placeholder="Elige…" />);
+
+        cut.Find("div.p4b-select").ShouldHaveClasses("p4b-select-multiple");
+        cut.Find("[role=listbox]").ShouldHaveAria("multiselectable", "true");
+        var etiquetas = Etiquetas(cut);
+        Assert.Equal(2, etiquetas.Count);
+        Assert.StartsWith("University of Chicago", etiquetas[0].TextContent);
+        var quitar = etiquetas[0].QuerySelector("button")!;
+        quitar.ShouldHaveClasses("p4b-select-tag-remove").ShouldHaveAria("label", "Quitar University of Chicago");
+        Assert.Equal("button", quitar.GetAttribute("type"));
+        Assert.Null(Campo(cut).GetAttribute("value"));
+        Assert.False(Campo(cut).HasAttribute("placeholder"));
+        Assert.Equal(["2", "5"], cut.FindAll("input[type=hidden]").Select(i => i.GetAttribute("value")));
+        Assert.All(cut.FindAll("input[type=hidden]"), i => Assert.Equal("_modelo.Organizadores", i.GetAttribute("name")));
+    }
+
+    [Fact]
+    public void Render_WithoutValues_PlaceholderAndNoHiddenFields()
+    {
+        var cut = Lista1(@<MultiSelect Items="Lista" ItemValue="o => o.Id" @bind-Value="_modelo.Organizadores" Placeholder="Elige…" />);
+
+        Assert.Equal("Elige…", Campo(cut).GetAttribute("placeholder"));
+        Assert.Empty(cut.FindAll("input[type=hidden]"));
+        Assert.Empty(Etiquetas(cut));
+    }
+
+    [Fact]
+    public void Render_WithoutButtonsOrTemplate_TagsWithTemplate()
+    {
+        _modelo.Organizadores = [1];
+        var cut = Lista1(@<MultiSelect Items="Lista" ItemValue="o => o.Id" @bind-Value="_modelo.Organizadores" RemoveButtons="false">
+                            <SelectedItemTemplate><em>@context.Pais</em></SelectedItemTemplate>
+                          </MultiSelect>);
+
+        Assert.Equal("Estados Unidos", Etiquetas(cut)[0].QuerySelector("em")!.TextContent);
+        Assert.Empty(cut.FindAll("button"));
+    }
+
+    [Fact]
+    public void Click_Remove_RemovesValueWithoutOpeningList()
+    {
+        _modelo.Organizadores = [2, 5];
+        IReadOnlyList<int>? notificado = null;
+        var cut = Lista1(@<MultiSelect Items="Lista" ItemValue="o => o.Id" ItemText="o => o.Nombre" Value="_modelo.Organizadores"
+                                       ValueChanged="(IReadOnlyList<int> v) => { notificado = v; _modelo.Organizadores = v; }"
+                                       ValueExpression="() => _modelo.Organizadores" RemoveLabel="@(t => "Fuera " + t)" />);
+
+        cut.Find("button[aria-label='Fuera University of Chicago']").Click();
+
+        Assert.Equal([5], notificado);
+        Assert.Single(Etiquetas(cut));
+        Campo(cut).ShouldHaveAria("expanded", "false");
+    }
+
+    [Fact]
+    public void Choose_LeavesListOpenAndRemovesChosen()
+    {
+        var cut = Lista1(@<MultiSelect Items="Lista" ItemValue="o => o.Id" ItemText="o => o.Nombre" @bind-Value="_modelo.Organizadores" />);
+
+        Campo(cut).KeyDown(Key.Down);
+        Campo(cut).KeyDown(Key.Enter);
+
+        Assert.Equal([1], _modelo.Organizadores);
+        Campo(cut).ShouldHaveAria("expanded", "true");
+        var opciones = Opciones(cut);
+        Assert.Equal(5, opciones.Count);
+        Assert.DoesNotContain(opciones, o => o.TextContent.Contains("Massachusetts", StringComparison.Ordinal));
+        opciones[0].ShouldHaveClasses("p4b-select-option-active");
+
+        opciones[1].Click();
+
+        Assert.Equal([1, 3], _modelo.Organizadores);
+        Assert.Equal(2, Etiquetas(cut).Count);
+    }
+
+    [Fact]
+    public void Choose_WithText_ClearsSearch()
+    {
+        var cut = Lista1(@<MultiSelect Items="Lista" ItemValue="o => o.Id" ItemText="o => o.Nombre" @bind-Value="_modelo.Organizadores" />);
+
+        Campo(cut).Input("chicago");
+        Campo(cut).KeyDown(Key.Enter);
+
+        Assert.Equal([2], _modelo.Organizadores);
+        Assert.Null(Campo(cut).GetAttribute("value"));
+        Assert.Equal(5, Opciones(cut).Count);
+    }
+
+    [Fact]
+    public void HideSelectedFalse_EnterTogglesAndMarksChosen()
+    {
+        _modelo.Organizadores = [1];
+        var cut = Lista1(@<MultiSelect Items="Lista" ItemValue="o => o.Id" @bind-Value="_modelo.Organizadores" HideSelected="false" />);
+
+        Campo(cut).KeyDown(Key.Down);
+        var opciones = Opciones(cut);
+        Assert.Equal(6, opciones.Count);
+        opciones[0].ShouldHaveClasses("p4b-select-option-selected").ShouldHaveAria("selected", "true");
+
+        Campo(cut).KeyDown(Key.Enter);
+
+        Assert.Empty(_modelo.Organizadores);
+        Opciones(cut)[0].ShouldHaveAria("selected", "false");
+    }
+
+    [Fact]
+    public void Backspace_WithEmptySearch_RemovesLast()
+    {
+        _modelo.Organizadores = [2, 5];
+        var cut = Lista1(@<MultiSelect Items="Lista" ItemValue="o => o.Id" @bind-Value="_modelo.Organizadores" />);
+
+        Campo(cut).KeyDown(Key.Backspace);
+
+        Assert.Equal([2], _modelo.Organizadores);
+    }
+
+    [Fact]
+    public void MaxItems_WhenReached_ClosesAndNotifies()
+    {
+        _modelo.Organizadores = [1];
+        var cut = Lista1(@<MultiSelect Items="Lista" ItemValue="o => o.Id" @bind-Value="_modelo.Organizadores" MaxItems="2" />);
+
+        Campo(cut).KeyDown(Key.Down);
+        Campo(cut).KeyDown(Key.Enter);
+
+        Assert.Equal(2, _modelo.Organizadores.Count);
+        Campo(cut).ShouldHaveAria("expanded", "false");
+
+        Campo(cut).KeyDown(Key.Down);
+        Assert.Equal("Solo puedes elegir 2", cut.Find("[role=status]").TextContent);
+        Campo(cut).KeyDown(Key.Enter);
+        Assert.Equal(2, _modelo.Organizadores.Count);
+    }
+
+    [Fact]
+    public void AllChosen_NoMoreOptionsText()
+    {
+        _modelo.Etiquetas = ["a", "b"];
+        var cut = Lista1(@<MultiSelect Items="@(new[] { "a", "b" })" @bind-Value="_modelo.Etiquetas" />);
+
+        Campo(cut).KeyDown(Key.Down);
+
+        Assert.Equal("No hay más opciones", cut.Find("[role=status]").TextContent);
+    }
+
+    [Fact]
+    public void AllowCreate_Tags_CreatesWithEnterAndStaysOpen()
+    {
+        var cut = Lista1(@<MultiSelect Items="@(new[] { "blazor", "dotnet" })" @bind-Value="_modelo.Etiquetas" AllowCreate="true" CreateItem="t => t.ToLowerInvariant()" />);
+
+        Campo(cut).Input("Phoenix");
+        Campo(cut).KeyDown(Key.Enter);
+        Campo(cut).Input("Blazor");
+        Campo(cut).KeyDown(Key.Enter);
+
+        Assert.Equal(["phoenix", "blazor"], _modelo.Etiquetas);
+        Assert.Equal(["PHOENIX", "BLAZOR"], Etiquetas(cut).Select(e => e.TextContent.Trim().ToUpperInvariant()));
+        Campo(cut).ShouldHaveAria("expanded", "true");
+        Assert.Equal(2, cut.FindAll("input[type=hidden]").Count);
+    }
+
+    [Fact]
+    public void AllowCreate_WithListClosed_EnterCreates()
+    {
+        var cut = Lista1(@<MultiSelect Items="@(Array.Empty<string>())" @bind-Value="_modelo.Etiquetas" AllowCreate="true" CreateItem="t => t" />);
+
+        Campo(cut).Input("uno");
+        Campo(cut).KeyDown(Key.Escape);
+        Campo(cut).Input("dos");
+        Campo(cut).KeyDown(Key.Enter);
+
+        Assert.Equal(["dos"], _modelo.Etiquetas);
+    }
+
+    [Fact]
+    public void Render_StaticSsr_MultipleSelectWithChosen()
+    {
+        UsarStaticSsr();
+        _modelo.Organizadores = [1, 4];
+
+        var cut = Render(@<EditForm Model="_modelo" FormName="prueba">
+                            <MultiSelect Items="Lista" ItemValue="o => o.Id" ItemText="o => o.Nombre" @bind-Value="_modelo.Organizadores" Placeholder="Elige…" />
+                          </EditForm>);
+
+        var select = cut.Find("select");
+        Assert.True(select.HasAttribute("multiple"));
+        Assert.Equal("_modelo.Organizadores", select.GetAttribute("name"));
+        var opciones = select.QuerySelectorAll("option");
+        Assert.Equal(6, opciones.Length);
+        Assert.Equal(["1", "4"], opciones.Where(o => o.HasAttribute("selected")).Select(o => o.GetAttribute("value")));
+        Assert.Empty(cut.FindAll("input"));
+    }
+
+    [Fact]
+    public void Validation_EmptyList_ErrorFromOwnValidator()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormField Label="Organizadores" InputId="orgs">
+                              <MultiSelect Items="Lista" ItemValue="o => o.Id" @bind-Value="_modelo.Organizadores" />
+                            </FormField>
+                          </EditForm>);
+
+        cut.Find("form").Submit();
+
+        cut.Find("div.p4b-select-control").ShouldHaveClasses("is-invalid");
+        Assert.Equal("Elige al menos uno.", cut.Find("#orgs-error").TextContent);
+    }
+
+    [Fact]
+    public void Texts_English_Localized()
+    {
+        using var _ = new CulturaDePrueba("en-US");
+        _modelo.Organizadores = [2];
+        var cut = Lista1(@<MultiSelect Items="Lista" ItemValue="o => o.Id" ItemText="o => o.Nombre" @bind-Value="_modelo.Organizadores" MaxItems="1" />);
+
+        Assert.Equal("Remove University of Chicago", cut.Find("button.p4b-select-tag-remove").GetAttribute("aria-label"));
+        Campo(cut).KeyDown(Key.Down);
+        Assert.Equal("Only 1 values can be added", cut.Find("[role=status]").TextContent);
+    }
+}

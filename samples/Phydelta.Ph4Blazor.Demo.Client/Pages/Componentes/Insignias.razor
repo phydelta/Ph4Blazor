@@ -1,0 +1,154 @@
+@page "/componentes/insignias"
+@inject IStringLocalizer<Insignias> Localizador
+
+@* Static SSR: badges have no behavior. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<Ejemplo Titulo="@T["InsigniasSuaves"]" Codigo="@CodigoSuaves">
+  @foreach (var color in Colores)
+  {
+    <Badge Variant="BadgeVariant.Soft" Color="color">@NombreDelColor(color)</Badge>
+    @(" ")
+  }
+</Ejemplo>
+
+<Ejemplo Titulo="@T["InsigniasSuavesConIcono"]" Codigo="@CodigoIcono">
+  @foreach (var (color, icono) in Colores.Zip(Iconos))
+  {
+    <Badge Variant="BadgeVariant.Soft" Color="color" Class="fs-10">
+      <ChildContent>@NombreDelColor(color)</ChildContent>
+      <IconEnd><Icon Source="icono" Style="height: 12.8px; width: 12.8px" /></IconEnd>
+    </Badge>
+    @(" ")
+  }
+</Ejemplo>
+
+<Ejemplo Titulo="@T["ColorDeFondo"]" Codigo="@CodigoColorDeFondo">
+  <Descripcion>@T.Html("ColorDeFondoDescripcion")</Descripcion>
+  <ChildContent>
+    @foreach (var color in Colores)
+    {
+      <Badge Color="color">@NombreDelColor(color)</Badge>
+      @(" ")
+    }
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["SuavesYEnPildora"]" Codigo="@CodigoSuavesYEnPildora">
+  @foreach (var color in Colores)
+  {
+    <Badge Variant="BadgeVariant.Subtle" Color="color">@NombreDelColor(color)</Badge>
+    @(" ")
+  }
+  <hr />
+  @foreach (var color in Colores)
+  {
+    <Badge Color="color" Pill="true">@NombreDelColor(color)</Badge>
+    @(" ")
+  }
+  <hr />
+  @foreach (var color in Colores)
+  {
+    <Badge Variant="BadgeVariant.Subtle" Color="color" Pill="true">@NombreDelColor(color)</Badge>
+    @(" ")
+  }
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Botones"]" Codigo="@CodigoBotones">
+  <Descripcion>@T.Html("BotonesDescripcion")</Descripcion>
+  <ChildContent>
+    <Button Class="d-inline-flex align-items-center">
+      @T["Notificaciones"] <Badge Color="Color.Dark" Class="ms-2">4</Badge>
+    </Button>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Posicionadas"]" Codigo="@CodigoPosicionadas">
+  <Descripcion>@T["PosicionadasDescripcion"]</Descripcion>
+  <ChildContent>
+    <Button Class="position-relative">
+      @T["Bandeja"]
+      <Badge Color="Color.Dark" Pill="true" Class="position-absolute top-0 start-100 translate-middle">
+        99+ <span class="visually-hidden">@T["MensajesSinLeer"]</span>
+      </Badge>
+    </Button>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemplosEnTitulos"]" Codigo="@CodigoTitulos">
+  <h1>@T["EncabezadoEjemplo"] <Badge Color="Color.Secondary">@T["Nuevo"]</Badge></h1>
+  <h2>@T["EncabezadoEjemplo"] <Badge Color="Color.Secondary">@T["Nuevo"]</Badge></h2>
+  <h3>@T["EncabezadoEjemplo"] <Badge Color="Color.Secondary">@T["Nuevo"]</Badge></h3>
+  <h4>@T["EncabezadoEjemplo"] <Badge Color="Color.Secondary">@T["Nuevo"]</Badge></h4>
+  <h5>@T["EncabezadoEjemplo"] <Badge Color="Color.Secondary">@T["Nuevo"]</Badge></h5>
+  <h6>@T["EncabezadoEjemplo"] <Badge Color="Color.Secondary">@T["Nuevo"]</Badge></h6>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Badge)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private static readonly Color[] Colores =
+        [Color.Primary, Color.Secondary, Color.Success, Color.Info, Color.Warning, Color.Danger];
+
+    private static readonly IconSource[] Iconos =
+        [FeatherIcons.Package, FeatherIcons.Plus, FeatherIcons.Check, FeatherIcons.Info, FeatherIcons.AlertOctagon, FeatherIcons.X];
+
+    private const string CodigoSuaves = """
+        <Badge Variant="BadgeVariant.Soft" Color="Color.Primary">Primary</Badge>
+        """;
+
+    private const string CodigoIcono = """
+        <Badge Variant="BadgeVariant.Soft" Color="Color.Success">
+          <ChildContent>Success</ChildContent>
+          <IconEnd><Icon Source="FeatherIcons.Check" /></IconEnd>
+        </Badge>
+        """;
+
+    private const string CodigoColorDeFondo = """
+        <Badge Color="Color.Primary">Primary</Badge>
+        <Badge Color="Color.Success">Success</Badge>
+        """;
+
+    private const string CodigoSuavesYEnPildora = """
+        <Badge Variant="BadgeVariant.Subtle" Color="Color.Primary">Primary</Badge>
+        <Badge Color="Color.Primary" Pill="true">Primary</Badge>
+        <Badge Variant="BadgeVariant.Subtle" Color="Color.Primary" Pill="true">Primary</Badge>
+        """;
+
+    private const string CodigoBotones = """
+        <Button>
+          Notifications <Badge Color="Color.Dark" Class="ms-2">4</Badge>
+        </Button>
+        """;
+
+    private const string CodigoPosicionadas = """
+        <Button Class="position-relative">
+          Inbox
+          <Badge Color="Color.Dark" Pill="true" Class="position-absolute top-0 start-100 translate-middle">
+            99+ <span class="visually-hidden">unread messages</span>
+          </Badge>
+        </Button>
+        """;
+
+    private const string CodigoTitulos = """
+        <h1>Example heading <Badge Color="Color.Secondary">New</Badge></h1>
+        """;
+
+    private string NombreDelColor(Color color) => color switch
+    {
+        _ when color == Color.Primary => T["ColorPrimario"],
+        _ when color == Color.Secondary => T["ColorSecundario"],
+        _ when color == Color.Success => T["ColorExito"],
+        _ when color == Color.Danger => T["ColorPeligro"],
+        _ when color == Color.Warning => T["ColorAviso"],
+        _ => T["ColorInformacion"],
+    };
+}

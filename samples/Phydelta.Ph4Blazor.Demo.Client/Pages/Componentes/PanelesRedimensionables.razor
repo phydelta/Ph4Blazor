@@ -1,0 +1,153 @@
+@page "/componentes/split-pane"
+@inject IStringLocalizer<PanelesRedimensionables> Localizador
+
+@* SplitPane (#70). Without @rendermode: the page receives the mode from the demo selector (docs/render-modes.md). In
+   Static SSR the panes are split equally and the splitters do not move; with interactivity they are dragged
+   (mouse and touch) and handled with the keyboard. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Intro") <strong>@RendererInfo.Name</strong>.
+</p>
+
+<Ejemplo Titulo="@T["TituloEditor"]" Codigo="@CodigoEditor">
+  <Descripcion>
+    @T.Html("DescEditor") <strong>@Tamanos(_tamanosEditor)</strong>.
+  </Descripcion>
+  <ChildContent>
+    <p>
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small" Class="me-2"
+              OnClick="() => _sinVistaPrevia = !_sinVistaPrevia">
+        @(_sinVistaPrevia ? T["MostrarVista"] : T["OcultarVista"])
+      </Button>
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small"
+              OnClick="RestablecerAsync">@T["Restablecer"]</Button>
+    </p>
+    <div class="demo-split">
+      <SplitPane @ref="_editor" StorageKey="p4b-demo-split-editor" StackBelow="Breakpoint.Medium"
+                 Class="h-100 border rounded" SizesChanged="t => _tamanosEditor = t"
+                 SeparatorLabel="@T["CambiarTamano"]">
+        <SplitPanel Size="60%" MinSize="240px" Id="panel-editor">
+          <label for="texto-editor" class="visually-hidden">@T["Texto"]</label>
+          <textarea id="texto-editor" class="form-control border-0 rounded-0 h-100 demo-editor" @bind="_texto"
+                    @bind:event="oninput"></textarea>
+        </SplitPanel>
+        <SplitPanel MinSize="20%" Collapsible="true" @bind-Collapsed="_sinVistaPrevia" Id="panel-vista-previa">
+          <Prose Class="p-3" Size="Size.Small">
+            @foreach (var linea in _texto.Split('\n'))
+            {
+              @if (linea.StartsWith("## ", StringComparison.Ordinal))
+              {
+                <h3>@linea[3..]</h3>
+              }
+              else if (linea.StartsWith("# ", StringComparison.Ordinal))
+              {
+                <h2>@linea[2..]</h2>
+              }
+              else if (!string.IsNullOrWhiteSpace(linea))
+              {
+                <p>@linea</p>
+              }
+            }
+          </Prose>
+        </SplitPanel>
+      </SplitPane>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloVertical"]" Codigo="@CodigoVertical">
+  <Descripcion>
+    @T.Html("DescVertical")
+  </Descripcion>
+  <ChildContent>
+    <div class="demo-split">
+      <SplitPane Orientation="Orientation.Vertical" Class="h-100 border rounded">
+        <SplitPanel><div class="p-3">@T["ResultadosConsulta"]</div></SplitPanel>
+        <SplitPanel Size="120px" MinSize="80px" MaxSize="240px" Collapsible="true">
+          <div class="p-3 font-monospace small">@T["Registro"]</div>
+        </SplitPanel>
+      </SplitPane>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloAnidados"]" Codigo="@CodigoAnidado">
+  <Descripcion>
+    @T.Html("DescAnidados")
+  </Descripcion>
+  <ChildContent>
+    <div class="demo-split">
+      <SplitPane Class="h-100 border rounded">
+        <SplitPanel Size="20%" MinSize="10%" Collapsible="true"><div class="p-3">@T["Arbol"]</div></SplitPanel>
+        <SplitPanel>
+          <SplitPane Orientation="Orientation.Vertical" Class="h-100">
+            <SplitPanel Size="70%"><div class="p-3">@T["Documento"]</div></SplitPanel>
+            <SplitPanel><div class="p-3">@T["Diferencias"]</div></SplitPanel>
+          </SplitPane>
+        </SplitPanel>
+        <SplitPanel Size="25%" MinSize="160px"><div class="p-3">@T["Propiedades"]</div></SplitPanel>
+      </SplitPane>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(SplitPane)" />
+<TablaDeParametros Tipo="typeof(SplitPanel)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private SplitPane? _editor;
+    private bool _sinVistaPrevia;
+    private IReadOnlyList<double> _tamanosEditor = [];
+    private string _texto = "";
+
+    protected override void OnInitialized() => _texto = T["TextoEjemplo"];
+
+    private string Tamanos(IReadOnlyList<double> tamanos) =>
+        tamanos.Count == 0 ? T["SinCambios"] : string.Join(" · ", tamanos.Select(t => $"{t:0} %"));
+
+    private async Task RestablecerAsync()
+    {
+        if (_editor is not null)
+        {
+            await _editor.ResetAsync();
+        }
+    }
+
+    private const string CodigoEditor = """
+        <SplitPane StorageKey="editor" StackBelow="Breakpoint.Medium" Class="h-100 border rounded"
+                   SizesChanged="t => sizes = t">
+          <SplitPanel Size="60%" MinSize="240px">…editor…</SplitPanel>
+          <SplitPanel MinSize="20%" Collapsible="true" @bind-Collapsed="hidePreview">
+            <Prose>…preview…</Prose>
+          </SplitPanel>
+        </SplitPane>
+        """;
+
+    private const string CodigoVertical = """
+        <SplitPane Orientation="Orientation.Vertical" Class="h-100 border rounded">
+          <SplitPanel>…</SplitPanel>
+          <SplitPanel Size="120px" MinSize="80px" MaxSize="240px" Collapsible="true">…</SplitPanel>
+        </SplitPane>
+        """;
+
+    private const string CodigoAnidado = """
+        <SplitPane>
+          <SplitPanel Size="20%" MinSize="10%" Collapsible="true">Tree</SplitPanel>
+          <SplitPanel>
+            <SplitPane Orientation="Orientation.Vertical" Class="h-100">
+              <SplitPanel Size="70%">Document</SplitPanel>
+              <SplitPanel>Differences</SplitPanel>
+            </SplitPane>
+          </SplitPanel>
+          <SplitPanel Size="25%" MinSize="160px">Properties</SplitPanel>
+        </SplitPane>
+        """;
+}

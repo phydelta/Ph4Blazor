@@ -1,0 +1,11 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@* role="presentation": a menu (role="menu") only accepts items, groups and separators. *@
+<h6 @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.DropdownHeader())"
+    style="@CombineStyle((string?)null)" role="@(GetAdditionalAttribute("role") ?? "presentation")">@ChildContent</h6>
+
+@code {
+    /// <summary>Header text.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

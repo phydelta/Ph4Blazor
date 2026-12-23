@@ -1,0 +1,14 @@
+/* Layout specific to the demo; colors and borders come from the theme (--p4b-theme-*, which the theme declares, with fallback
+   --bs-*). */
+.ejemplo {
+  /* The Phoenix theme gives section the padding of the landing pages. */
+  padding-bottom: 0;
+  padding-top: 0;
+  margin-bottom: 2.5rem;
+}
+
+.ejemplo-contenido {
+  border: 1px solid var(--p4b-theme-border-color, var(--bs-border-color));
+  border-radius: var(--p4b-theme-border-radius, var(--bs-border-radius));
+  padding: 1.5rem;
+}

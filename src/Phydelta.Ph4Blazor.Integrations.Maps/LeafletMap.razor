@@ -1,0 +1,32 @@
+@namespace Phydelta.Ph4Blazor.Integrations.Maps
+@inherits Ph4ComponentBase
+@implements IAsyncDisposable
+
+@if (IsStaticRendering)
+{
+  @* Static SSR: without JS there is no map. Only the container (with its height) and the fallback content, without controls. *@
+  <div @attributes="AdditionalAttributes" id="@Id" class="@StaticClass" style="@CombineStyle((string?)null)"
+       role="region" aria-label="@Label">
+    @StaticContent
+  </div>
+}
+else
+{
+  @* Leaflet's container is the inner <div>: Blazor never changes its attributes (Leaflet adds classes, tabindex
+     and children), while Class, Style and the consumer's attributes go to the outer one. *@
+  <div @attributes="AdditionalAttributes" id="@Id" class="@MapClass" style="@CombineStyle((string?)null)"
+       role="region" aria-label="@Label">
+    <div @ref="_element"></div>
+  </div>
+  @* Popup store (see "Popups" in the remarks): each template is rendered here, in its own slot with a single child,
+     and the JS module moves that child into the Leaflet popup while it is open and returns it when it closes. *@
+  <div @ref="_store" hidden>
+    @if (PopupTemplate is not null)
+    {
+      @foreach (var marker in _markers)
+      {
+        <div @key="marker.Id" data-p4b-popup="@marker.Id"><div>@PopupTemplate(marker)</div></div>
+      }
+    }
+  </div>
+}

@@ -1,0 +1,25 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/Phydelta.Ph4Blazor.Demo.Client/Phydelta.Ph4Blazor.Demo.Client.csproj" />
+    <Project Path="samples/Phydelta.Ph4Blazor.Demo/Phydelta.Ph4Blazor.Demo.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Phydelta.Ph4Blazor.Charts/Phydelta.Ph4Blazor.Charts.csproj" />
+    <Project Path="src/Phydelta.Ph4Blazor.Icons/Phydelta.Ph4Blazor.Icons.csproj" />
+    <Project Path="src/Phydelta.Ph4Blazor.Integrations.Editor/Phydelta.Ph4Blazor.Integrations.Editor.csproj" />
+    <Project Path="src/Phydelta.Ph4Blazor.Integrations.CodeEditor/Phydelta.Ph4Blazor.Integrations.CodeEditor.csproj" />
+    <Project Path="src/Phydelta.Ph4Blazor.Integrations.Diagrams/Phydelta.Ph4Blazor.Integrations.Diagrams.csproj" />
+    <Project Path="src/Phydelta.Ph4Blazor.Integrations.Gantt/Phydelta.Ph4Blazor.Integrations.Gantt.csproj" />
+    <Project Path="src/Phydelta.Ph4Blazor.Integrations.Maps/Phydelta.Ph4Blazor.Integrations.Maps.csproj" />
+
+    <Project Path="src/Phydelta.Ph4Blazor.Integrations.Calendar/Phydelta.Ph4Blazor.Integrations.Calendar.csproj" />
+    <Project Path="src/Phydelta.Ph4Blazor.Integrations.QuickGrid/Phydelta.Ph4Blazor.Integrations.QuickGrid.csproj" />
+    <Project Path="src/Phydelta.Ph4Blazor.Themes.Bootstrap/Phydelta.Ph4Blazor.Themes.Bootstrap.csproj" />
+    <Project Path="src/Phydelta.Ph4Blazor.Themes.Phoenix/Phydelta.Ph4Blazor.Themes.Phoenix.csproj" />
+    <Project Path="src/Phydelta.Ph4Blazor/Phydelta.Ph4Blazor.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Phydelta.Ph4Blazor.Demo.Tests/Phydelta.Ph4Blazor.Demo.Tests.csproj" />
+    <Project Path="tests/Phydelta.Ph4Blazor.Tests/Phydelta.Ph4Blazor.Tests.csproj" />
+  </Folder>
+</Solution>

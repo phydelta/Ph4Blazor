@@ -1,0 +1,94 @@
+@page "/componentes/spinners"
+@inject IStringLocalizer<Spinners> Localizador
+
+@* Static SSR: spinners are only markup and CSS. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<Ejemplo Titulo="@T["EjemploBasico"]" Codigo="@CodigoBasico">
+  <Spinner />
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Colores"]" Codigo="@CodigoColores">
+  <Descripcion>@T.Html("ColoresDescripcion")</Descripcion>
+  <ChildContent>
+    @foreach (var color in Colores)
+    {
+      <Spinner Color="color" Class="me-2" />
+    }
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["SpinnerQueCrece"]" Codigo="@CodigoQueCrece">
+  <Spinner Type="SpinnerType.Grow" />
+</Ejemplo>
+
+<Ejemplo Titulo="@T["ColoresDelQueCrece"]" Codigo="@CodigoColoresQueCrecen">
+  @foreach (var color in Colores)
+  {
+    <Spinner Type="SpinnerType.Grow" Color="color" Class="me-2" />
+  }
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Tamano"]" Codigo="@CodigoTamano">
+  <Spinner Size="Size.Small" Class="me-2" />
+  <Spinner Class="me-2" />
+  <Spinner Type="SpinnerType.Grow" Size="Size.Small" Class="me-2" />
+  <Spinner Type="SpinnerType.Grow" Class="me-2" />
+  <Spinner Style="width: 3rem; height: 3rem" AriaLabel="@T["CargandoGrande"]" />
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Botones"]" Codigo="@CodigoBotones">
+  <Descripcion>
+    @T.Html("BotonesDescripcion")
+  </Descripcion>
+  <ChildContent>
+    <Button Loading="true" Class="me-1" aria-label="@T["CargandoPuntos"]" />
+    <Button Loading="true">@T["CargandoPuntos"]</Button>
+    <Button Disabled="true" Class="ms-1"><Spinner Type="SpinnerType.Grow" Size="Size.Small" Class="me-1" /> @T["CargandoPuntos"]</Button>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Spinner)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private static readonly Color[] Colores =
+        [Color.Primary, Color.Secondary, Color.Success, Color.Info, Color.Warning, Color.Danger];
+
+    private const string CodigoBasico = """
+        <Spinner />
+        """;
+
+    private const string CodigoColores = """
+        <Spinner Color="Color.Primary" Class="me-2" />
+        <Spinner Color="Color.Danger" Class="me-2" />
+        """;
+
+    private const string CodigoQueCrece = """
+        <Spinner Type="SpinnerType.Grow" />
+        """;
+
+    private const string CodigoColoresQueCrecen = """
+        <Spinner Type="SpinnerType.Grow" Color="Color.Primary" Class="me-2" />
+        <Spinner Type="SpinnerType.Grow" Color="Color.Danger" Class="me-2" />
+        """;
+
+    private const string CodigoTamano = """
+        <Spinner Size="Size.Small" />
+        <Spinner Style="width: 3rem; height: 3rem" AriaLabel="Loading large spinner" />
+        """;
+
+    private const string CodigoBotones = """
+        <Button Loading="true">Loading...</Button>
+        <Button Disabled="true">
+          <Spinner Type="SpinnerType.Grow" Size="Size.Small" Class="me-1" /> Loading...
+        </Button>
+        """;
+}

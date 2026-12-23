@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <Description>Optional Ph4Blazor integration with Mermaid: MermaidDiagram component that renders flowcharts, sequence, class, state, ER, Gantt and other diagrams from text, styled by the theme (light/dark), with node clicks, syntax errors, SVG/PNG export and a strict CSP without nonces.</Description>
+    <PackageTags>$(PackageTags);mermaid;diagram;flowchart;sequence-diagram;uml</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Phydelta.Ph4Blazor/Phydelta.Ph4Blazor.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Phydelta.Ph4Blazor.Tests" />
+  </ItemGroup>
+
+  <!-- Third-party license notices (Mermaid: MIT, and its dependencies). The ESM, its chunks and the licenses ship with
+       the static files in wwwroot/vendor/mermaid/ (scripts/actualizar-mermaid.mjs). -->
+  <ItemGroup>
+    <None Include="THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>

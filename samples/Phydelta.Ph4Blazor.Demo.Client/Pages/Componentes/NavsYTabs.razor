@@ -1,0 +1,247 @@
+@page "/componentes/navs-y-tabs"
+@inject IStringLocalizer<NavsYTabs> Localizador
+
+@* Without @rendermode: the page receives the mode from the demo selector (docs/render-modes.md). The navigations with
+   links work in Static SSR; switching tabs needs interactivity (in Static SSR the inactive tabs are
+   disabled). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<h2 class="mt-5">@T["Navs"]</h2>
+
+<Ejemplo Titulo="@T["EjemploHorizontal"]" Codigo="@CodigoHorizontal">
+  <Nav>
+    <NavItem Href="componentes/navs-y-tabs" Active="true">@T["Activo"]</NavItem>
+    <NavItem Href="componentes/navs-y-tabs#horizontal">@T["Enlace"]</NavItem>
+    <NavItem Href="componentes/navs-y-tabs#horizontal">@T["Enlace"]</NavItem>
+    <NavItem Href="componentes/navs-y-tabs#horizontal" Disabled="true">@T["Deshabilitado"]</NavItem>
+  </Nav>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploVertical"]" Codigo="@CodigoVerticalNav">
+  <Nav Vertical="true">
+    <NavItem Href="componentes/navs-y-tabs" Active="true">@T["Activo"]</NavItem>
+    <NavItem Href="componentes/navs-y-tabs#vertical">@T["Enlace"]</NavItem>
+    <NavItem Href="componentes/navs-y-tabs#vertical">@T["Enlace"]</NavItem>
+    <NavItem Href="componentes/navs-y-tabs#vertical" Disabled="true">@T["Deshabilitado"]</NavItem>
+  </Nav>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploPills"]" Codigo="@CodigoPills">
+  <Nav Variant="NavVariant.Pills">
+    <NavItem Href="componentes/navs-y-tabs" Active="true">@T["Activo"]</NavItem>
+    <NavItem Href="componentes/navs-y-tabs#pills">@T["Enlace"]</NavItem>
+    <NavItem Href="componentes/navs-y-tabs#pills">@T["Enlace"]</NavItem>
+    <NavItem Href="componentes/navs-y-tabs#pills" Disabled="true">@T["Deshabilitado"]</NavItem>
+  </Nav>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploRelleno"]" Id="fill-and-justify" Codigo="@CodigoFill">
+  <Nav Variant="NavVariant.Pills" Fill="NavFill.Fill" Class="mb-4">
+    <NavItem Href="componentes/navs-y-tabs" Active="true">@T["Activo"]</NavItem>
+    <NavItem Href="componentes/navs-y-tabs#fill-and-justify">@T["EnlaceMuyLargo"]</NavItem>
+    <NavItem Href="componentes/navs-y-tabs#fill-and-justify">@T["Enlace"]</NavItem>
+    <NavItem Href="componentes/navs-y-tabs#fill-and-justify" Disabled="true">@T["Deshabilitado"]</NavItem>
+  </Nav>
+  <Nav Variant="NavVariant.Pills" Fill="NavFill.Justified">
+    <NavItem Href="componentes/navs-y-tabs" Active="true">@T["Activo"]</NavItem>
+    <NavItem Href="componentes/navs-y-tabs#fill-and-justify">@T["EnlaceMuyLargo"]</NavItem>
+    <NavItem Href="componentes/navs-y-tabs#fill-and-justify">@T["Enlace"]</NavItem>
+    <NavItem Href="componentes/navs-y-tabs#fill-and-justify" Disabled="true">@T["Deshabilitado"]</NavItem>
+  </Nav>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploBotones"]" Codigo="@CodigoBotones">
+  <Descripcion>@T.Html("BotonesDescripcion", T[_vista])</Descripcion>
+  <ChildContent>
+    <Nav Variant="NavVariant.Pills">
+      @foreach (var vista in Vistas)
+      {
+        <NavItem Active="@(_vista == vista)" OnClick="() => _vista = vista">@T[vista]</NavItem>
+      }
+    </Nav>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploActivoSegunUrl"]" Codigo="@CodigoMatch">
+  <Descripcion>@T.Html("ActivoSegunUrlDescripcion")</Descripcion>
+  <ChildContent>
+    <nav aria-label="@T["Componentes"]">
+      <Nav Variant="NavVariant.Underline">
+        <NavItem Href="componentes/navs-y-tabs" Match="NavLinkMatch.All">@T["NavNavsYTabs"]</NavItem>
+        <NavItem Href="componentes/acordeon" Match="NavLinkMatch.All">@T["NavAcordeon"]</NavItem>
+        <NavItem Href="componentes/collapse" Match="NavLinkMatch.All">@T["NavCollapse"]</NavItem>
+      </Nav>
+    </nav>
+  </ChildContent>
+</Ejemplo>
+
+<h2 class="mt-5">@T["Tabs"]</h2>
+
+<Ejemplo Titulo="@T["EjemploBasico"]" Codigo="@CodigoTabs">
+  <Descripcion>@T.Html("TabsBasicoDescripcion", NombrePestana)</Descripcion>
+  <ChildContent>
+    <Tabs @bind-ActiveTab="_pestana" Variant="NavVariant.Underline" NavClass="fs-9" ContentClass="mt-3" AriaLabel="@T["Ejemplo"]">
+      <TabPanel Name="home" Title="@T["TabInicio"]">
+        @T["PanelInicio"]
+      </TabPanel>
+      <TabPanel Name="profile" Title="@T["TabPerfil"]">
+        @T["PanelPerfil"]
+      </TabPanel>
+      <TabPanel Name="contact" Title="@T["TabContacto"]">
+        @T["PanelContacto"]
+      </TabPanel>
+    </Tabs>
+    <p class="mt-3">
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small"
+              OnClick='() => _pestana = "contact"'>@T["IrAContactDesdeFuera"]</Button>
+    </p>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploVariantes"]" Codigo="@CodigoVariantes">
+  <Descripcion>@T.Html("VariantesDescripcion")</Descripcion>
+  <ChildContent>
+    @foreach (var variante in new[] { NavVariant.Tabs, NavVariant.Pills, NavVariant.Segmented })
+    {
+      <Tabs Variant="variante" ContentClass="mt-3 mb-4" AriaLabel="@variante.ToString()">
+        <TabPanel Title="@T["TabUno"]">@T["PanelPrimerPanel", variante]</TabPanel>
+        <TabPanel Title="@T["TabDos"]">@T["PanelSegundoPanel", variante]</TabPanel>
+        <TabPanel Title="@T["TabDeshabilitada"]" Disabled="true">@T["PanelNoActivable"]</TabPanel>
+        <TabPanel Title="@T["TabCuatro"]">@T["PanelCuartoPanel", variante]</TabPanel>
+      </Tabs>
+    }
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploVerticalPestanas"]" Codigo="@CodigoVertical">
+  <Descripcion>@T["ColumnaDescripcion"]</Descripcion>
+  <ChildContent>
+    <Tabs Vertical="true" Variant="NavVariant.Pills" AriaLabel="@T["EjemploVerticalPestanas"]">
+      <TabPanel Title="@T["TabInicio"]">@T["ContenidoPestana", T["TabInicio"]]</TabPanel>
+      <TabPanel Title="@T["TabPerfil"]">@T["ContenidoPestana", T["TabPerfil"]]</TabPanel>
+      <TabPanel Title="@T["TabMensajes"]">@T["ContenidoPestana", T["TabMensajes"]]</TabPanel>
+      <TabPanel Title="@T["TabAjustes"]">@T["ContenidoPestana", T["TabAjustes"]]</TabPanel>
+    </Tabs>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploCargaPerezosa"]" Codigo="@CodigoLazy">
+  <Descripcion>@T.Html("CargaPerezosaDescripcion")</Descripcion>
+  <ChildContent>
+    <Tabs Lazy="true" Variant="NavVariant.Underline" ContentClass="mt-3" AriaLabel="@T["EjemploCargaPerezosa"]">
+      <TabPanel Title="@T["TabPrimero"]">
+        <p>@T["PanelPrimeroTexto"]</p>
+        <input class="form-control" aria-label="@T["TextoPrimerPanel"]" /></TabPanel>
+      <TabPanel Title="@T["TabSegundoPerezoso"]"><p>@T["PanelSegundoTexto"]</p></TabPanel>
+      <TabPanel Title="@T["TabTerceroSinKeepAlive"]" KeepAlive="false">
+        <p>@T["PanelTerceroTexto"]</p>
+        <input class="form-control" aria-label="@T["TextoTercerPanel"]" />
+      </TabPanel>
+    </Tabs>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Nav)" />
+<TablaDeParametros Tipo="typeof(NavItem)" />
+<TablaDeParametros Tipo="typeof(Tabs)" />
+<TablaDeParametros Tipo="typeof(TabPanel)" />
+
+@code {
+    private static readonly string[] Vistas = ["VistaDia", "VistaSemana", "VistaMes"];
+
+    private string? _pestana = "home";
+    private string _vista = "VistaSemana";
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private string NombrePestana => _pestana switch
+    {
+        "home" => T["TabInicio"],
+        "profile" => T["TabPerfil"],
+        "contact" => T["TabContacto"],
+        _ => _pestana ?? "",
+    };
+
+    private const string CodigoVerticalNav = """
+        <Nav Vertical="true">
+          <NavItem Href="/navs-and-tabs" Active="true">Active</NavItem>
+          <NavItem Href="/navs-and-tabs#vertical">Link</NavItem>
+          <NavItem Href="/navs-and-tabs#vertical" Disabled="true">Disabled</NavItem>
+        </Nav>
+        """;
+
+    private const string CodigoPills = """
+        <Nav Variant="NavVariant.Pills">
+          <NavItem Href="/navs-and-tabs" Active="true">Active</NavItem>
+          <NavItem Href="/navs-and-tabs#pills">Link</NavItem>
+          <NavItem Href="/navs-and-tabs#pills" Disabled="true">Disabled</NavItem>
+        </Nav>
+        """;
+
+    private const string CodigoBotones = """
+        <Nav Variant="NavVariant.Pills">
+          @foreach (var view in views)
+          {
+            <NavItem Active="@(currentView == view)" OnClick="() => currentView = view">@view</NavItem>
+          }
+        </Nav>
+        """;
+
+    private const string CodigoHorizontal = """
+        <Nav>
+          <NavItem Href="…" Active="true">Active</NavItem>
+          <NavItem Href="…">Link</NavItem>
+          <NavItem Href="…" Disabled="true">Disabled</NavItem>
+        </Nav>
+        """;
+
+    private const string CodigoFill = """
+        <Nav Variant="NavVariant.Pills" Fill="NavFill.Fill">…</Nav>
+        <Nav Variant="NavVariant.Pills" Fill="NavFill.Justified">…</Nav>
+        """;
+
+    private const string CodigoMatch = """
+        <nav aria-label="Components">
+          <Nav Variant="NavVariant.Underline">
+            <NavItem Href="/navs-and-tabs" Match="NavLinkMatch.All">Navs and tabs</NavItem>
+            <NavItem Href="/accordion" Match="NavLinkMatch.All">Accordion</NavItem>
+          </Nav>
+        </nav>
+        """;
+
+    private const string CodigoTabs = """
+        <Tabs @bind-ActiveTab="tab" Variant="NavVariant.Underline" NavClass="fs-9" ContentClass="mt-3">
+          <TabPanel Name="home" Title="Home">…</TabPanel>
+          <TabPanel Name="profile" Title="Profile">…</TabPanel>
+          <TabPanel Name="contact" Title="Contact">…</TabPanel>
+        </Tabs>
+        """;
+
+    private const string CodigoVariantes = """
+        <Tabs Variant="NavVariant.Segmented">
+          <TabPanel Title="One">…</TabPanel>
+          <TabPanel Title="Disabled" Disabled="true">…</TabPanel>
+        </Tabs>
+        """;
+
+    private const string CodigoVertical = """
+        <Tabs Vertical="true" Variant="NavVariant.Pills">
+          <TabPanel Title="Home">…</TabPanel>
+          <TabPanel Title="Profile">…</TabPanel>
+        </Tabs>
+        """;
+
+    private const string CodigoLazy = """
+        <Tabs Lazy="true">
+          <TabPanel Title="First">…</TabPanel>
+          <TabPanel Title="Third" KeepAlive="false">…</TabPanel>
+        </Tabs>
+        """;
+}

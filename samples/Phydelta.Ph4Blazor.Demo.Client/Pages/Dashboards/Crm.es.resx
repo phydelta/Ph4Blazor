@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Dashboard de CRM · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Dashboard de CRM</value>
+  </data>
+  <data name="Subtitulo" xml:space="preserve">
+    <value>Comprueba en un solo sitio cómo crece tu negocio. Datos ficticios, sin backend.</value>
+  </data>
+  <data name="Tendencia" xml:space="preserve">
+    <value>{0:+0.0;-0.0} %</value>
+  </data>
+  <data name="Numero" xml:space="preserve">
+    <value>{0:N0}</value>
+  </data>
+  <data name="Euros" xml:space="preserve">
+    <value>{0:N0} €</value>
+  </data>
+  <data name="EurosDecimal" xml:space="preserve">
+    <value>{0:N2} €</value>
+  </data>
+  <data name="PorcentajeDecimal" xml:space="preserve">
+    <value>{0:0.0} %</value>
+  </data>
+  <data name="UltimosSieteDias" xml:space="preserve">
+    <value>Últimos 7 días</value>
+  </data>
+  <data name="ContactosNuevos" xml:space="preserve">
+    <value>Contactos nuevos</value>
+  </data>
+  <data name="AcuerdosNuevos" xml:space="preserve">
+    <value>Acuerdos nuevos</value>
+  </data>
+  <data name="AcuerdosGanados" xml:space="preserve">
+    <value>Acuerdos ganados</value>
+  </data>
+  <data name="ContactosCreados" xml:space="preserve">
+    <value>Contactos creados</value>
+  </data>
+  <data name="ContactosCreadosSubtitulo" xml:space="preserve">
+    <value>Contactos nuevos por día en los últimos 7 días</value>
+  </data>
+  <data name="Contactos" xml:space="preserve">
+    <value>Contactos</value>
+  </data>
+  <data name="AriaContactos" xml:space="preserve">
+    <value>Gráfico de barras: contactos creados por día en los últimos 7 días</value>
+  </data>
+  <data name="ContactosPorOrigen" xml:space="preserve">
+    <value>Contactos por origen</value>
+  </data>
+  <data name="ContactosPorOrigenSubtitulo" xml:space="preserve">
+    <value>Cómo te han encontrado los contactos nuevos</value>
+  </data>
+  <data name="OrigenBusquedaOrganica" xml:space="preserve">
+    <value>Búsqueda orgánica</value>
+  </data>
+  <data name="OrigenBusquedaDePago" xml:space="preserve">
+    <value>Búsqueda de pago</value>
+  </data>
+  <data name="OrigenDirecto" xml:space="preserve">
+    <value>Tráfico directo</value>
+  </data>
+  <data name="OrigenRedesSociales" xml:space="preserve">
+    <value>Redes sociales</value>
+  </data>
+  <data name="OrigenRecomendaciones" xml:space="preserve">
+    <value>Recomendaciones</value>
+  </data>
+  <data name="AriaOrigenes" xml:space="preserve">
+    <value>Gráfico de anillo: contactos por origen</value>
+  </data>
+  <data name="ContactosRecientes" xml:space="preserve">
+    <value>Contactos recientes</value>
+  </data>
+  <data name="ContactosRecientesSubtitulo" xml:space="preserve">
+    <value>Últimas personas añadidas al CRM</value>
+  </data>
+  <data name="ColumnaNombre" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="ColumnaEmail" xml:space="preserve">
+    <value>Correo</value>
+  </data>
+  <data name="ColumnaTelefono" xml:space="preserve">
+    <value>Teléfono</value>
+  </data>
+  <data name="ColumnaEmpresa" xml:space="preserve">
+    <value>Empresa</value>
+  </data>
+  <data name="ColumnaAlta" xml:space="preserve">
+    <value>Alta</value>
+  </data>
+  <data name="Hoy" xml:space="preserve">
+    <value>Hoy</value>
+  </data>
+  <data name="Ayer" xml:space="preserve">
+    <value>Ayer</value>
+  </data>
+  <data name="ClicsEnAnuncios" xml:space="preserve">
+    <value>Clics en anuncios</value>
+  </data>
+  <data name="ClicsEnAnunciosSubtitulo" xml:space="preserve">
+    <value>Clics al mes en las campañas de búsqueda y de redes</value>
+  </data>
+  <data name="ClicsTotales" xml:space="preserve">
+    <value>Clics totales</value>
+  </data>
+  <data name="TasaDeClics" xml:space="preserve">
+    <value>Tasa de clics</value>
+  </data>
+  <data name="CostePorClic" xml:space="preserve">
+    <value>Coste por clic</value>
+  </data>
+  <data name="CampanaBusqueda" xml:space="preserve">
+    <value>Campaña de búsqueda</value>
+  </data>
+  <data name="CampanaRedes" xml:space="preserve">
+    <value>Campaña en redes</value>
+  </data>
+  <data name="AriaClics" xml:space="preserve">
+    <value>Gráfico de líneas: clics en anuncios al mes en los últimos 12 meses</value>
+  </data>
+  <data name="PrevisionDeAcuerdos" xml:space="preserve">
+    <value>Previsión de acuerdos</value>
+  </data>
+  <data name="PrevisionDeAcuerdosSubtitulo" xml:space="preserve">
+    <value>{0:N0} € en acuerdos este trimestre, por etapa</value>
+  </data>
+  <data name="EtapaCita" xml:space="preserve">
+    <value>Cita</value>
+  </data>
+  <data name="EtapaCualificado" xml:space="preserve">
+    <value>Cualificado</value>
+  </data>
+  <data name="EtapaPropuesta" xml:space="preserve">
+    <value>Propuesta enviada</value>
+  </data>
+  <data name="EtapaGanado" xml:space="preserve">
+    <value>Ganado</value>
+  </data>
+  <data name="ConversionDeLeads" xml:space="preserve">
+    <value>Conversión de leads</value>
+  </data>
+  <data name="ConversionDeLeadsSubtitulo" xml:space="preserve">
+    <value>Leads que quedan en cada paso en el último trimestre</value>
+  </data>
+  <data name="EmbudoContactados" xml:space="preserve">
+    <value>Contactados</value>
+  </data>
+  <data name="EmbudoInteresados" xml:space="preserve">
+    <value>Interesados</value>
+  </data>
+  <data name="EmbudoReunion" xml:space="preserve">
+    <value>Reunión</value>
+  </data>
+  <data name="EmbudoPropuesta" xml:space="preserve">
+    <value>Propuesta</value>
+  </data>
+  <data name="EmbudoCerrados" xml:space="preserve">
+    <value>Cerrados</value>
+  </data>
+  <data name="Leads" xml:space="preserve">
+    <value>Leads</value>
+  </data>
+  <data name="AriaEmbudo" xml:space="preserve">
+    <value>Gráfico de barras horizontales: leads en cada paso del embudo</value>
+  </data>
+  <data name="ObjetivoDeIngresos" xml:space="preserve">
+    <value>Objetivo de ingresos</value>
+  </data>
+  <data name="ObjetivoDeIngresosSubtitulo" xml:space="preserve">
+    <value>Objetivo e ingresos reales por país, en miles de euros</value>
+  </data>
+  <data name="Objetivo" xml:space="preserve">
+    <value>Objetivo</value>
+  </data>
+  <data name="Real" xml:space="preserve">
+    <value>Real</value>
+  </data>
+  <data name="RealDeObjetivo" xml:space="preserve">
+    <value>{0:N0} k / {1:N0} k</value>
+  </data>
+  <data name="CumplidoEn" xml:space="preserve">
+    <value>{0}: {1:0} % del objetivo</value>
+  </data>
+  <data name="AriaObjetivo" xml:space="preserve">
+    <value>Gráfico de barras: objetivo e ingresos reales por país</value>
+  </data>
+  <data name="PaisEspana" xml:space="preserve">
+    <value>España</value>
+  </data>
+  <data name="PaisFrancia" xml:space="preserve">
+    <value>Francia</value>
+  </data>
+  <data name="PaisAlemania" xml:space="preserve">
+    <value>Alemania</value>
+  </data>
+  <data name="PaisItalia" xml:space="preserve">
+    <value>Italia</value>
+  </data>
+  <data name="PaisPortugal" xml:space="preserve">
+    <value>Portugal</value>
+  </data>
+</root>

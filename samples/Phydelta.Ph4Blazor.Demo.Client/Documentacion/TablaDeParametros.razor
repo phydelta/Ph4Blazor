@@ -1,0 +1,98 @@
+@* Parameter table of a component (#38): reflection plus the library's XML documentation (in English, #130). *@
+@using System.Diagnostics.CodeAnalysis
+@inject IStringLocalizer<TablaDeParametros> Localizador
+
+<section class="parametros" aria-labelledby="@Ancla">
+  <h2 id="@Ancla" class="h4">@T.Html("Titulo", NombreDelComponente)</h2>
+  @if (ResumenDelTipo is not null)
+  {
+    <p class="text-body-tertiary" lang="en">@((MarkupString)ResumenDelTipo)</p>
+  }
+  <Table Small="true" Responsive="Breakpoint.ExtraSmall" Class="parametros-tabla">
+    <thead>
+      <tr>
+        <th scope="col">@T["Parametro"]</th>
+        <th scope="col">@T["Tipo"]</th>
+        <th scope="col">@T["PorDefecto"]</th>
+        <th scope="col">@T["Descripcion"]</th>
+      </tr>
+    </thead>
+    <tbody>
+      @foreach (var parametro in Propios)
+      {
+        <tr>
+          <th scope="row">
+            <code>@parametro.Nombre</code>
+            @if (parametro.Obligatorio)
+            {
+              <Badge Variant="BadgeVariant.Subtle" Color="Color.Warning" Class="ms-1">@T["Obligatorio"]</Badge>
+            }
+          </th>
+          <td><code class="text-nowrap">@parametro.Tipo</code></td>
+          <td>
+            @if (parametro.PorDefecto is not null)
+            {
+              <code>@parametro.PorDefecto</code>
+            }
+          </td>
+          <td lang="en">
+            @if (parametro.DescripcionHtml is not null)
+            {
+              @((MarkupString)parametro.DescripcionHtml)
+            }
+            @if (parametro.CapturaAtributos)
+            {
+              <span lang="@IdiomaDeLaPagina" class="d-block text-body-tertiary">@T["CapturaAtributos"]</span>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </Table>
+  @if (Comunes.Count > 0)
+  {
+    <p class="small text-body-tertiary">@T.Html("Comunes", string.Join(", ", Comunes.Select(c => c.Nombre)))</p>
+  }
+</section>
+
+@code {
+    private Type? _tipo;
+    private IReadOnlyList<ParametroDeComponente> _parametros = [];
+
+    /// <summary>Component (<c>typeof(Button)</c>; an open generic one: <c>typeof(DataTable&lt;&gt;)</c>).</summary>
+    [Parameter, EditorRequired]
+    [DynamicallyAccessedMembers(ParametrosDeComponente.Miembros)]
+    public Type Tipo { get; set; } = default!;
+
+    /// <summary>
+    /// Anchor of the section; by default, <c>parametros-{componente}</c>. Required if the page has two tables of the same
+    /// component (the anchor would be repeated).
+    /// </summary>
+    [Parameter] public string? Id { get; set; }
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private string IdiomaDeLaPagina => T.CulturaDeLosTextos.TwoLetterISOLanguageName;
+
+    private string NombreDelComponente => ParametrosDeComponente.NombreDelTipo(Tipo);
+
+    private string Ancla => Id ?? "parametros-" + new string(NombreDelComponente.ToLowerInvariant().Where(char.IsLetterOrDigit).ToArray());
+
+    private string? ResumenDelTipo => DocumentacionXml.ResumenEnHtml(Tipo);
+
+    private IEnumerable<ParametroDeComponente> Propios => _parametros.Where(p => !p.Comun);
+
+    private IReadOnlyList<ParametroDeComponente> Comunes => [.. _parametros.Where(p => p.Comun)];
+
+    protected override void OnParametersSet()
+    {
+        ArgumentNullException.ThrowIfNull(Tipo);
+        if (Tipo != _tipo)
+        {
+            _tipo = Tipo;
+            _parametros = ParametrosDeComponente.De(Tipo);
+        }
+    }
+}

@@ -1,0 +1,17 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<CascadingValue Value="this" IsFixed="true">
+  @if (Actionable)
+  {
+    <div @attributes="AdditionalAttributes" id="@Id" class="@Clases" style="@CombineStyle((string?)null)">@ChildContent</div>
+  }
+  else if (Numbered)
+  {
+    <ol @attributes="AdditionalAttributes" id="@Id" class="@Clases" style="@CombineStyle((string?)null)">@ChildContent</ol>
+  }
+  else
+  {
+    <ul @attributes="AdditionalAttributes" id="@Id" class="@Clases" style="@CombineStyle((string?)null)">@ChildContent</ul>
+  }
+</CascadingValue>

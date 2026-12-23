@@ -1,0 +1,32 @@
+@page "/autenticacion/simple/verificacion"
+@page "/autenticacion/tarjeta/verificacion"
+@page "/autenticacion/dividido/verificacion"
+@layout AuthDemoLayout
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Verificacion> Localizador
+
+@* 2FA.pug (#30). With interactivity it jumps between the boxes and distributes a pasted code (2fa-verification.js); in Static SSR
+   they are six normal fields. *@
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<TwoFactorForm Model="Input" OnValidSubmit="Enviar" Message="@Mensaje" MessageColor="Color.Success"
+               Subtitle="@T["Subtitulo"]"
+               ResendHref="@DemoAuth.Ruta(Navigation, "verificacion")">
+  <Help><p class="fs-9 mb-5">@T.Html("SinAcceso", DemoAuth.Ruta(Navigation, "login"))</p></Help>
+</TwoFactorForm>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    protected override void OnInitialized() => Input ??= new();
+
+    [SupplyParameterFromForm(FormName = "two-factor")]
+    private TwoFactorModel? Input { get; set; }
+
+    private string? Mensaje { get; set; }
+
+    private void Enviar(TwoFactorModel datos) =>
+        Mensaje = T["MensajeCodigo", datos.Code, T[datos.RememberDevice ? "Si" : "No"]];
+}

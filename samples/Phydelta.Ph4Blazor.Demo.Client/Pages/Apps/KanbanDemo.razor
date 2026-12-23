@@ -1,0 +1,223 @@
+@page "/apps/kanban"
+@using System.Globalization
+@inject IStringLocalizer<KanbanDemo> Localizador
+
+@* Kanban board (#42). Without @rendermode: the mode is chosen by the header selector. Dragging and the keyboard require
+   interactivity: in Static SSR the board is drawn with its cards in order, without dragging. The page is named
+   KanbanDemo so it does not clash with the Phydelta.Ph4Blazor.Kanban component. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Intro")</p>
+
+<Ejemplo Titulo="@T["TituloTablero"]" Codigo="@CodigoTablero">
+  <Descripcion>@T.Html("DescTablero")</Descripcion>
+  <ChildContent>
+    <Kanban TColumn="Etapa" TItem="Tarjeta" Columns="_tablero" ColumnItems="e => e.Tarjetas" ColumnTitle="e => e.Nombre"
+            ItemLabel="t => t.Titulo" OnItemMoved="AlMover">
+      <ItemTemplate>
+        <div class="fw-semibold mb-2">@context.Titulo</div>
+        <div class="d-flex justify-content-between align-items-center">
+          <Badge Color="@context.Tono" Pill="true">@context.Etiqueta</Badge>
+          @if (context.Persona is { } persona)
+          {
+            <AvatarGroup Dense="true" Size="AvatarSize.Small">
+              <Avatar Name="@persona" />
+            </AvatarGroup>
+          }
+        </div>
+      </ItemTemplate>
+    </Kanban>
+    <p id="kanban-ultimo" class="mt-3 mb-0 text-body-tertiary" aria-live="polite">@(_ultimo ?? T["NingunMovimiento"])</p>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloAsa"]" Codigo="@CodigoAsa">
+  <Descripcion>@T.Html("DescAsa")</Descripcion>
+  <ChildContent>
+    <Kanban TColumn="Etapa" TItem="Tarjeta" Columns="_tableroConAsa" ColumnItems="e => e.Tarjetas" ColumnTitle="e => e.Nombre"
+            ItemLabel="t => t.Titulo" Handle="true" OnItemMoved="AlMoverConAsa">
+      <ItemTemplate>
+        <div class="d-flex align-items-center gap-2">
+          <SortableHandle />
+          <div>
+            <div class="fw-semibold">@context.Titulo</div>
+            <Badge Color="@context.Tono" Pill="true">@context.Etiqueta</Badge>
+          </div>
+        </div>
+      </ItemTemplate>
+      <ColumnFooterContent Context="etapa">
+        <Button Variant="ButtonVariant.Link" Color="Color.Body" Size="Size.Small" Class="w-100" OnClick="() => AnadirTarjeta(etapa)">@T["AnadirTarjeta"]</Button>
+      </ColumnFooterContent>
+    </Kanban>
+    <p id="kanban-asa-ultimo" class="mt-3 mb-0 text-body-tertiary" aria-live="polite">@(_ultimoConAsa ?? T["NingunMovimiento"])</p>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Kanban<,>)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private sealed class Etapa(string nombre, List<Tarjeta> tarjetas)
+    {
+        public string Nombre { get; } = nombre;
+
+        public List<Tarjeta> Tarjetas { get; } = tarjetas;
+    }
+
+    private sealed record Tarjeta(string Titulo, string Etiqueta, Color Tono, string? Persona = null);
+
+    private List<Etapa> _tablero = [];
+    private List<Etapa> _tableroConAsa = [];
+    private string? _ultimo;
+    private string? _ultimoConAsa;
+    private int _nuevas;
+
+    protected override void OnInitialized()
+    {
+        _tablero = CrearTablero();
+        _tableroConAsa = CrearTablero();
+    }
+
+    private List<Etapa> CrearTablero() =>
+    [
+        new(T["ColumnaPorHacer"],
+        [
+            new(T["TarjetaLogin"], T["EtiquetaDiseno"], Color.Info, "Laura Ortega"),
+            new(T["TarjetaExportar"], T["EtiquetaBackend"], Color.Primary, "Irene Navarro"),
+        ]),
+        new(T["ColumnaEnCurso"],
+        [
+            new(T["TarjetaGraficos"], T["EtiquetaFrontend"], Color.Warning, "Pablo Ramos"),
+        ]),
+        new(T["ColumnaRevision"],
+        [
+            new(T["TarjetaPagos"], T["EtiquetaFrontend"], Color.Success, "Lucia Ferrer"),
+        ]),
+        new(T["ColumnaHecho"],
+        [
+            new(T["TarjetaConfiguracion"], T["EtiquetaInfra"], Color.Secondary, "Ana Ruiz"),
+        ]),
+    ];
+
+    private void AlMover(KanbanItemMovedEventArgs<Etapa, Tarjeta> e) => _ultimo = Mover(e);
+
+    private void AlMoverConAsa(KanbanItemMovedEventArgs<Etapa, Tarjeta> e) => _ultimoConAsa = Mover(e);
+
+    private string Mover(KanbanItemMovedEventArgs<Etapa, Tarjeta> e)
+    {
+        e.ApplyTo(e.FromColumn.Tarjetas, e.ToColumn.Tarjetas);
+        return e.IsSameColumn
+            ? T["UltimoReordenado", e.Item.Titulo, e.ToColumn.Nombre]
+            : T["UltimoMovido", e.Item.Titulo, e.FromColumn.Nombre, e.ToColumn.Nombre];
+    }
+
+    private void AnadirTarjeta(Etapa etapa) =>
+        etapa.Tarjetas.Add(new(T["TarjetaNueva", ++_nuevas], T["EtiquetaNueva"], Color.Secondary));
+
+    private const string CodigoTablero = """
+        <Kanban TColumn="Stage" TItem="Card" Columns="_stages" ColumnItems="s => s.Cards" ColumnTitle="s => s.Name"
+                ItemLabel="c => c.Title" OnItemMoved="Moved">
+          <ItemTemplate>
+            <div class="fw-semibold mb-2">@context.Title</div>
+            <div class="d-flex justify-content-between align-items-center">
+              <Badge Color="@context.Color" Pill="true">@context.Label</Badge>
+              <AvatarGroup Dense="true" Size="AvatarSize.Small">
+                <Avatar Name="@context.Owner" />
+              </AvatarGroup>
+            </div>
+          </ItemTemplate>
+        </Kanban>
+
+        <p class="mt-3 mb-0 text-body-tertiary">@_lastMove</p>
+
+        @code {
+            private sealed class Stage(string name, List<Card> cards)
+            {
+                public string Name { get; } = name;
+
+                public List<Card> Cards { get; } = cards;
+            }
+
+            private sealed record Card(string Title, string Label, Color Color, string? Owner = null);
+
+            private readonly List<Stage> _stages =
+            [
+                new("To do",
+                [
+                    new("Login page", "Design", Color.Info, "Laura Ortega"),
+                    new("CSV export", "Backend", Color.Primary, "Irene Navarro"),
+                ]),
+                new("In progress",
+                [
+                    new("Dashboard charts", "Frontend", Color.Warning, "Pablo Ramos"),
+                ]),
+                new("Review",
+                [
+                    new("Payment form", "Frontend", Color.Success, "Lucia Ferrer"),
+                ]),
+                new("Done",
+                [
+                    new("Project setup", "Infra", Color.Secondary, "Ana Ruiz"),
+                ]),
+            ];
+
+            private string _lastMove = "";
+
+            private void Moved(KanbanItemMovedEventArgs<Stage, Card> e)
+            {
+                e.ApplyTo(e.FromColumn.Cards, e.ToColumn.Cards);
+                _lastMove = $"Moved {e.Item.Title} to {e.ToColumn.Name}.";
+            }
+        }
+        """;
+
+    private const string CodigoAsa = """
+        <Kanban TColumn="Stage" TItem="Card" Columns="_stages" ColumnItems="s => s.Cards" ColumnTitle="s => s.Name"
+                ItemLabel="c => c.Title" Handle="true" OnItemMoved="Moved">
+          <ItemTemplate>
+            <div class="d-flex align-items-center gap-2">
+              <SortableHandle />
+              <div>
+                <div class="fw-semibold">@context.Title</div>
+                <Badge Color="@context.Color" Pill="true">@context.Label</Badge>
+              </div>
+            </div>
+          </ItemTemplate>
+          <ColumnFooterContent Context="stage">
+            <Button Variant="ButtonVariant.Link" Color="Color.Body" Size="Size.Small" Class="w-100"
+                    OnClick="() => AddCard(stage)">Add card</Button>
+          </ColumnFooterContent>
+        </Kanban>
+
+        @code {
+            private sealed class Stage(string name, List<Card> cards)
+            {
+                public string Name { get; } = name;
+
+                public List<Card> Cards { get; } = cards;
+            }
+
+            private sealed record Card(string Title, string Label, Color Color);
+
+            private readonly List<Stage> _stages =
+            [
+                new("To do", [new("Login page", "Design", Color.Info)]),
+                new("Done", [new("Project setup", "Infra", Color.Secondary)]),
+            ];
+
+            private int _added;
+
+            private void AddCard(Stage stage) =>
+                stage.Cards.Add(new($"New card {++_added}", "Idea", Color.Secondary));
+
+            private void Moved(KanbanItemMovedEventArgs<Stage, Card> e) =>
+                e.ApplyTo(e.FromColumn.Cards, e.ToColumn.Cards);
+        }
+        """;
+}

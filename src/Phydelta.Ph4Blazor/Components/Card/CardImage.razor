@@ -1,0 +1,11 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<img @attributes="AdditionalAttributes" id="@Id" src="@Src" alt="@Alt"
+     class="@CombineClass(StyleProvider.CardImage(Position))" style="@CombineStyle((string?)null)" />
+@if (Position == CardImagePosition.Overlay)
+{
+  <div class="@(new CssBuilder(StyleProvider.CardImageOverlay()).AddClass(OverlayClass).Build())">
+    @ChildContent
+  </div>
+}

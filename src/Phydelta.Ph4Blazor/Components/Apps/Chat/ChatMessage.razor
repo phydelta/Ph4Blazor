@@ -1,0 +1,40 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@{
+    var hora = Time ?? Timestamp?.ToString("t", Culture);
+}
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.ChatMessage(Own))" style="@CombineStyle((string?)null)">
+  @if (!Own)
+  {
+    @if (ShowAvatar)
+    {
+      <Avatar Size="AvatarSize.Small" Src="@AvatarSrc" Name="@Author" Alt="@(AvatarSrc is null ? null : string.Empty)" Class="@StyleProvider.ChatMessageAvatar()" aria-hidden="true" />
+    }
+    else
+    {
+      <span class="@StyleProvider.ChatMessageAvatarSpacer()" aria-hidden="true"></span>
+    }
+  }
+  <div class="@StyleProvider.ChatMessageBody(Own)">
+    @if (!string.IsNullOrEmpty(Author))
+    {
+      <span class="@(Own ? StyleProvider.VisuallyHidden() : StyleProvider.ChatMessageAuthor())">@Author</span>
+    }
+    <div class="@StyleProvider.ChatMessageBubble(Own)">@ChildContent</div>
+    @if (!string.IsNullOrEmpty(hora) || StatusContent is not null)
+    {
+      <div class="@StyleProvider.ChatMessageMeta(Own)">
+        @if (Timestamp is { } momento)
+        {
+          <time datetime="@momento.ToString("O", System.Globalization.CultureInfo.InvariantCulture)">@hora</time>
+        }
+        else
+        {
+          @hora
+        }
+        @StatusContent
+      </div>
+    }
+  </div>
+</div>

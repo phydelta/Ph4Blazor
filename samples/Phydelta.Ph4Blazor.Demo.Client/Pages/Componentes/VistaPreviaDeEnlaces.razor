@@ -1,0 +1,181 @@
+@page "/componentes/vista-previa-de-enlaces"
+@inject IStringLocalizer<VistaPreviaDeEnlaces> Localizador
+
+@* LinkPreview (#107). Without @rendermode: the mode is chosen by the header selector. The HTML is the one a converter
+   of markdown with wikilinks ([[Popovers]] → <a class="wikilink" data-p4b-preview="popovers">) would produce; the demo does not use a
+   parser. In Static SSR the links work without preview. The sample documents have a version per language
+   (the markup does not go in the resources, ADR-018). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Intro") <strong>@RendererInfo.Name</strong>@(RendererInfo.IsInteractive ? "" : " " + T["SinInteractividad"]).
+</p>
+
+<Ejemplo Titulo="@T["TituloWikilinks"]" Codigo="@CodigoBasico">
+  <Descripcion>
+    @T.Html("DescWikilinks")
+  </Descripcion>
+  <ChildContent>
+    <LinkPreview ContentProvider="VistaPreviaAsync">
+      <Prose Html="@_documento" />
+    </LinkPreview>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloCarga"]" Codigo="@CodigoCarga">
+  <Descripcion>
+    @T.Html("DescCarga1") <strong>@_peticiones</strong>@T.Html("DescCarga2")
+  </Descripcion>
+  <ChildContent>
+    <LinkPreview ContentProvider="VistaPreviaConCacheAsync" ShowLoading="true" CacheContent="true" OpenDelay="TimeSpan.FromMilliseconds(150)"
+                 CloseDelay="TimeSpan.FromMilliseconds(400)" Placement="Placement.End" @ref="_conCache">
+      <Prose Html="@_documentoCorto" />
+    </LinkPreview>
+    <Button Color="Color.Secondary" Size="Size.Small" Class="mt-2" OnClick="VaciarCache"
+            Disabled="@(!RendererInfo.IsInteractive)">@T["VaciarCache"]</Button>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(LinkPreview)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private LinkPreview? _conCache;
+    private int _peticiones;
+    private string _documento = "";
+    private string _documentoCorto = "";
+
+    protected override void OnInitialized()
+    {
+        var es = T.CulturaDeLosTextos.TwoLetterISOLanguageName == "es";
+        _documento = es ? DocumentoEs : DocumentoEn;
+        _documentoCorto = es ? DocumentoCortoEs : DocumentoCortoEn;
+    }
+
+    // What the notes application of each page would store: title, type and summary keys (resources of the page).
+    private sealed record Pagina(string Titulo, string Tipo, Color Color, string Resumen, int Retardo = 300);
+
+    private static readonly Dictionary<string, Pagina> Paginas = new(StringComparer.Ordinal)
+    {
+        ["popovers"] = new("Popovers", "TipoComponente", Color.Primary, "ResumenPopovers"),
+        ["prosa"] = new("Prosa", "TipoComponente", Color.Primary, "ResumenProsa"),
+        ["split-pane"] = new("SplitPane", "TipoComponente", Color.Primary, "ResumenSplitPane", 1500),
+        ["localizacion"] = new("TituloLocalizacion", "TipoGuia", Color.Success, "ResumenLocalizacion"),
+        ["iconos"] = new("TituloIconos", "TipoReferencia", Color.Info, "ResumenIconos"),
+    };
+
+    private const string DocumentoEs = """
+        <h3>Notas de diseño</h3>
+        <p>Los popups de la librería (<a class="wikilink" href="componentes/popovers" data-p4b-preview="popovers">Popovers</a>,
+        tooltips, menús) comparten un módulo de posicionamiento. El texto largo se muestra con
+        <a class="wikilink" href="componentes/prosa" data-p4b-preview="prosa">Prosa</a> y los editores se colocan junto a la
+        vista previa con <a class="wikilink" href="componentes/split-pane" data-p4b-preview="split-pane">SplitPane</a>.</p>
+        <p>Pendiente: enlazar la <a class="wikilink" href="componentes" data-p4b-preview="sin-resumen">Página sin resumen</a>.
+        Los enlaces externos, como <a href="https://learn.microsoft.com/aspnet/core/blazor/">la documentación de Blazor</a>,
+        no tienen vista previa.</p>
+        """;
+
+    private const string DocumentoEn = """
+        <h3>Design notes</h3>
+        <p>The library's popups (<a class="wikilink" href="componentes/popovers" data-p4b-preview="popovers">Popovers</a>,
+        tooltips, menus) share a positioning module. Long text is shown with
+        <a class="wikilink" href="componentes/prosa" data-p4b-preview="prosa">Prose</a>, and the editors are placed next to the
+        preview with <a class="wikilink" href="componentes/split-pane" data-p4b-preview="split-pane">SplitPane</a>.</p>
+        <p>Pending: link the <a class="wikilink" href="componentes" data-p4b-preview="sin-resumen">Page without summary</a>.
+        External links, such as <a href="https://learn.microsoft.com/aspnet/core/blazor/">the Blazor documentation</a>,
+        have no preview.</p>
+        """;
+
+    private const string DocumentoCortoEs = """
+        <p>Antes de publicar, revisa la <a class="wikilink" href="localizacion" data-p4b-preview="localizacion">Localización</a>
+        y el catálogo de <a class="wikilink" href="iconos" data-p4b-preview="iconos">Iconos</a>.</p>
+        """;
+
+    private const string DocumentoCortoEn = """
+        <p>Before publishing, review the <a class="wikilink" href="localizacion" data-p4b-preview="localizacion">Localization</a>
+        page and the catalogue of <a class="wikilink" href="iconos" data-p4b-preview="iconos">Icons</a>.</p>
+        """;
+
+    private async Task<RenderFragment?> VistaPreviaAsync(string clave, CancellationToken ct)
+    {
+        if (!Paginas.TryGetValue(clave, out var pagina))
+        {
+            return null;
+        }
+
+        // As if the server were asked; the token is cancelled if the user leaves before.
+        await Task.Delay(pagina.Retardo, ct);
+        return Resumen(pagina);
+    }
+
+    private async Task<RenderFragment?> VistaPreviaConCacheAsync(string clave, CancellationToken ct)
+    {
+        _peticiones++;
+        StateHasChanged();
+        await Task.Delay(800, ct);
+        return Paginas.TryGetValue(clave, out var pagina) ? Resumen(pagina) : null;
+    }
+
+    private void VaciarCache()
+    {
+        _conCache?.ClearCache();
+        _peticiones = 0;
+    }
+
+    private RenderFragment Resumen(Pagina pagina) =>
+        @<div>
+          <div class="d-flex align-items-center justify-content-between gap-3 mb-1">
+            <strong>@T[pagina.Titulo]</strong>
+            <Badge Color="@pagina.Color" Variant="BadgeVariant.Subtle">@T[pagina.Tipo]</Badge>
+          </div>
+          <p class="mb-0 text-body-secondary">@T[pagina.Resumen]</p>
+        </div>;
+
+    private const string CodigoBasico = """
+        <LinkPreview ContentProvider="PreviewAsync">
+          <p>See the <a class="wikilink" href="componentes/popovers" data-p4b-preview="popovers">Popovers</a> page.</p>
+        </LinkPreview>
+
+        @code {
+            private static readonly Dictionary<string, string> Summaries = new()
+            {
+                ["popovers"] = "Attached to the element that opens them.",
+            };
+
+            private Task<RenderFragment?> PreviewAsync(string key, CancellationToken ct)
+            {
+                if (!Summaries.TryGetValue(key, out var summary))
+                {
+                    return Task.FromResult<RenderFragment?>(null); // no preview
+                }
+
+                RenderFragment content = @<p class="mb-0">@summary</p>;
+                return Task.FromResult<RenderFragment?>(content);
+            }
+        }
+        """;
+
+    private const string CodigoCarga = """
+        <LinkPreview @ref="_preview" ContentProvider="PreviewAsync" ShowLoading="true" CacheContent="true"
+                     OpenDelay="TimeSpan.FromMilliseconds(150)" CloseDelay="TimeSpan.FromMilliseconds(400)" Placement="Placement.End">
+          <p>See the <a class="wikilink" href="componentes/prosa" data-p4b-preview="prosa">Prose</a> page.</p>
+        </LinkPreview>
+        <Button Color="Color.Secondary" Size="Size.Small" OnClick="() => _preview?.ClearCache()">Clear cache</Button>
+
+        @code {
+            private LinkPreview? _preview;
+
+            private Task<RenderFragment?> PreviewAsync(string key, CancellationToken ct)
+            {
+                RenderFragment content = @<p class="mb-0">Prose: a page about long text.</p>;
+                return Task.FromResult<RenderFragment?>(content);
+            }
+        }
+        """;
+}

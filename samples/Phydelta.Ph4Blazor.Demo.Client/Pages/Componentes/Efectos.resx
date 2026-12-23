@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Effects · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Effects</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;CountUp&lt;/code&gt; animates a number up to its final value and &lt;code&gt;TypedText&lt;/code&gt; types and erases phrases. No third-party JavaScript: the timer runs in .NET. In Static SSR, during prerender and with &lt;code&gt;prefers-reduced-motion&lt;/code&gt; they show the final value or the first phrase directly; screen readers always read the final value. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="Contadores" xml:space="preserve">
+    <value>Counters</value>
+  </data>
+  <data name="Clientes" xml:space="preserve">
+    <value>Customers</value>
+  </data>
+  <data name="Descargas" xml:space="preserve">
+    <value>Downloads</value>
+  </data>
+  <data name="Premios" xml:space="preserve">
+    <value>Awards</value>
+  </data>
+  <data name="ConDecimales" xml:space="preserve">
+    <value>With decimals and the culture's thousands separator</value>
+  </data>
+  <data name="ConFormato" xml:space="preserve">
+    <value>With format (&lt;code&gt;P0&lt;/code&gt;)</value>
+  </data>
+  <data name="Repetir" xml:space="preserve">
+    <value>Repeat</value>
+  </data>
+  <data name="TextoQueSeEscribe" xml:space="preserve">
+    <value>Typed text</value>
+  </data>
+  <data name="TextoIntro" xml:space="preserve">
+    <value>A smarter way to tell about</value>
+  </data>
+  <data name="Frase1" xml:space="preserve">
+    <value>new features.</value>
+  </data>
+  <data name="Frase2" xml:space="preserve">
+    <value>product updates.</value>
+  </data>
+  <data name="Frase3" xml:space="preserve">
+    <value>a new idea.</value>
+  </data>
+  <data name="Frase4" xml:space="preserve">
+    <value>an announcement.</value>
+  </data>
+</root>

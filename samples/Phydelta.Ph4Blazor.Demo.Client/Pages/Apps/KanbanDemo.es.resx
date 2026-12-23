@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Tablero Kanban · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Tablero Kanban</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>&lt;code&gt;Kanban&lt;/code&gt; reparte tarjetas en columnas que se pueden reordenar y pasar de una columna a otra, arrastrándolas o con el teclado. Es un componente controlado: no cambia tus listas. Al soltar una tarjeta lanza &lt;code&gt;OnItemMoved&lt;/code&gt;, y aplicas el movimiento con &lt;code&gt;e.ApplyTo(…)&lt;/code&gt;. Necesita interactividad: en Static SSR el tablero se pinta con sus tarjetas en orden, sin arrastre.</value>
+  </data>
+  <data name="TituloTablero" xml:space="preserve">
+    <value>Tablero con contadores y último movimiento</value>
+  </data>
+  <data name="DescTablero" xml:space="preserve">
+    <value>Cada columna muestra su número de tarjetas. El texto bajo el tablero cuenta el último movimiento, tomado del evento &lt;code&gt;OnItemMoved&lt;/code&gt;.</value>
+  </data>
+  <data name="UltimoMovido" xml:space="preserve">
+    <value>Movida «{0}» de {1} a {2}.</value>
+  </data>
+  <data name="UltimoReordenado" xml:space="preserve">
+    <value>Reordenada «{0}» en {1}.</value>
+  </data>
+  <data name="NingunMovimiento" xml:space="preserve">
+    <value>Todavía no se ha movido ninguna tarjeta.</value>
+  </data>
+  <data name="TituloAsa" xml:space="preserve">
+    <value>Asa de arrastre y botón de añadir</value>
+  </data>
+  <data name="DescAsa" xml:space="preserve">
+    <value>Con &lt;code&gt;Handle&lt;/code&gt;, una tarjeta solo se arrastra por su asa (&lt;code&gt;SortableHandle&lt;/code&gt;), así que el resto de la tarjeta sigue siendo usable. Cada columna termina con un botón que añade una tarjeta.</value>
+  </data>
+  <data name="AnadirTarjeta" xml:space="preserve">
+    <value>Añadir tarjeta</value>
+  </data>
+  <data name="TarjetaNueva" xml:space="preserve">
+    <value>Tarjeta nueva {0}</value>
+  </data>
+  <data name="EtiquetaNueva" xml:space="preserve">
+    <value>Idea</value>
+  </data>
+  <data name="ColumnaPorHacer" xml:space="preserve">
+    <value>Por hacer</value>
+  </data>
+  <data name="ColumnaEnCurso" xml:space="preserve">
+    <value>En curso</value>
+  </data>
+  <data name="ColumnaRevision" xml:space="preserve">
+    <value>Revisión</value>
+  </data>
+  <data name="ColumnaHecho" xml:space="preserve">
+    <value>Hecho</value>
+  </data>
+  <data name="TarjetaLogin" xml:space="preserve">
+    <value>Página de acceso</value>
+  </data>
+  <data name="TarjetaExportar" xml:space="preserve">
+    <value>Exportación a CSV</value>
+  </data>
+  <data name="TarjetaGraficos" xml:space="preserve">
+    <value>Gráficos del panel</value>
+  </data>
+  <data name="TarjetaPagos" xml:space="preserve">
+    <value>Formulario de pago</value>
+  </data>
+  <data name="TarjetaConfiguracion" xml:space="preserve">
+    <value>Configuración del proyecto</value>
+  </data>
+  <data name="EtiquetaDiseno" xml:space="preserve">
+    <value>Diseño</value>
+  </data>
+  <data name="EtiquetaBackend" xml:space="preserve">
+    <value>Backend</value>
+  </data>
+  <data name="EtiquetaFrontend" xml:space="preserve">
+    <value>Frontend</value>
+  </data>
+  <data name="EtiquetaInfra" xml:space="preserve">
+    <value>Infraestructura</value>
+  </data>
+</root>

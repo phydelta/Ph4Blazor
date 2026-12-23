@@ -1,0 +1,19 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<span @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.Placeholder(Columns, Color, Size))"
+      style="@CombineStyle((string?)null)" aria-hidden="true"></span>
+
+@code {
+    /// <summary>
+    /// Width in grid columns (1–12). Without a value, the one set by <c>Class</c> (<c>w-75</c>) or <c>Style</c>
+    /// (<c>width: 25%</c>).
+    /// </summary>
+    [Parameter] public int? Columns { get; set; }
+
+    /// <summary>Background color; without a value, it uses the text color (<c>currentColor</c>).</summary>
+    [Parameter] public Color? Color { get; set; }
+
+    /// <summary>Height relative to the text (<c>placeholder-xs</c>…<c>placeholder-lg</c>).</summary>
+    [Parameter] public PlaceholderSize Size { get; set; }
+}

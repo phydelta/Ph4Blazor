@@ -1,0 +1,279 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@typeparam TItem
+@using System.Globalization
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.DataTable(_loading && HasRows))"
+     style="@CombineStyle((string?)null)">
+  <CascadingValue Value="this" IsFixed="true">@ChildContent</CascadingValue>
+  @Deferred(Contenido)
+</div>
+
+@code {
+    // What is painted after the columns are registered (see DataTableInternals.cs).
+    private RenderFragment Contenido =>
+        @<text>
+          @ColumnsCollectedNotifier
+          @if (_collected)
+          {
+            @Toolbar
+            @if (Responsive is { } responsive)
+            {
+              <div class="@(new CssBuilder(StyleProvider.TableResponsive(responsive)).AddClass(WrapperClass).Build())">
+                @TableMarkup
+              </div>
+            }
+            else
+            {
+              @TableMarkup
+            }
+            @Footer
+          }
+        </text>;
+
+    // Top bar: search, own content and bulk actions (bulk-select).
+    private RenderFragment? Toolbar => !ShowSearch && ToolbarContent is null && BulkActions is null ? null :
+        @<div class="@StyleProvider.DataTableToolbar()">
+          @if (ShowSearch)
+          {
+            <div class="@StyleProvider.SearchBox()">
+              <form id="@FormId" class="@StyleProvider.SearchBoxForm()" role="search" method="get" action="@(UseQueryString ? FormAction : null)"
+                    @onsubmit="OnSearchSubmitAsync" @onsubmit:preventDefault="true">
+                @if (UseQueryString)
+                {
+                  @foreach (var (nombre, valor) in PreservedQuery())
+                  {
+                    <input type="hidden" name="@nombre" value="@valor" />
+                  }
+                }
+                <input type="search" name="@(UseQueryString ? QueryName(QuerySearch) : null)" class="@StyleProvider.SearchBoxInput(false, Size.Small)"
+                       placeholder="@(SearchPlaceholder ?? GetText(Ph4TextKeys.SearchBoxPlaceholder))"
+                       aria-label="@(SearchLabel ?? GetText(Ph4TextKeys.DataTableSearchLabel))" aria-controls="@TableId"
+                       autocomplete="off" value="@_searchInput" disabled="@ControlsDisabled"
+                       @oninput="OnSearchInputAsync" @onkeydown="OnSearchKeyDownAsync" />
+                <span class="@StyleProvider.SearchBoxIcon()" aria-hidden="true">@SearchIcon</span>
+              </form>
+            </div>
+          }
+          @if (BulkActions is not null && _selected.Count > 0)
+          {
+            <div class="@StyleProvider.DataTableBulkActions()" role="group" aria-label="@FormatText(Ph4TextKeys.DataTableSelectedCount, _selected.Count)">
+              @BulkActions(_selected.AsReadOnly())
+            </div>
+          }
+          else if (ToolbarContent is not null)
+          {
+            <div class="@StyleProvider.DataTableBulkActions()">@ToolbarContent</div>
+          }
+        </div>;
+
+    private RenderFragment TableMarkup =>
+        @<table id="@TableId" class="@(new CssBuilder(StyleProvider.Table(Color, Striped, false, Hover, Bordered, Borderless, Small)).AddClass(StyleProvider.DataTableTable()).AddClass(TableClass).Build())"
+                aria-label="@AriaLabel" aria-busy="@(_loading ? "true" : null)"
+                aria-rowcount="@(IsPaging ? (_total + HeaderRowCount).ToString(CultureInfo.InvariantCulture) : null)">
+          @if (Caption is not null)
+          {
+            <caption>@Caption</caption>
+          }
+          <thead class="@HeadClass">
+            <tr aria-rowindex="@(IsPaging ? "1" : null)">
+              @if (Selectable)
+              {
+                <th scope="col" class="@StyleProvider.DataTableCheckCell()">
+                  <div class="@StyleProvider.DataTableCheck()">
+                    <input @ref="_selectAllInput" type="checkbox" class="@StyleProvider.FormCheckInput()"
+                           aria-label="@(SelectAllLabel ?? GetText(Ph4TextKeys.DataTableSelectAll))"
+                           checked="@AllRowsSelected" disabled="@(IsStaticRendering || _rows.Count == 0)"
+                           @onchange="OnSelectAllChangedAsync" />
+                  </div>
+                </th>
+              }
+              @foreach (var columna in _columns)
+              {
+                var orden = SortIndex(columna);
+                var direccion = orden >= 0 ? _sort[orden].Direction : (DataTableSortDirection?)null;
+                <th scope="col" class="@(new CssBuilder(StyleProvider.DataTableHeaderCell(columna.Alignment)).AddClass(columna.HeaderClass).Build())"
+                    aria-sort="@(orden == 0 ? (direccion == DataTableSortDirection.Descending ? "descending" : "ascending") : null)">
+                  @if (columna.IsSortable && UseQueryString)
+                  {
+                    <a href="@SortHref(columna)" class="@StyleProvider.DataTableSortButton(direccion)">@HeaderText(columna)@SortOrderBadge(orden)</a>
+                  }
+                  else if (columna.IsSortable && !IsStaticRendering)
+                  {
+                    <button type="button" class="@StyleProvider.DataTableSortButton(direccion)"
+                            @onclick="() => ToggleSortAsync(columna)">@HeaderText(columna)@SortOrderBadge(orden)</button>
+                  }
+                  else
+                  {
+                    @HeaderText(columna)
+                  }
+                </th>
+              }
+            </tr>
+            @if (HasFilters)
+            {
+              <tr aria-rowindex="@(IsPaging ? "2" : null)">
+                @if (Selectable)
+                {
+                  <td class="@StyleProvider.DataTableCheckCell()"></td>
+                }
+                @foreach (var columna in _columns)
+                {
+                  <td class="@StyleProvider.DataTableCell(columna.Alignment)">
+                    @if (columna.Filterable)
+                    {
+                      <input type="search" class="@StyleProvider.FormInput(Size.Small)" autocomplete="off"
+                             name="@(UseQueryString ? QueryName(QueryFilterPrefix + columna.EffectiveKey) : null)"
+                             form="@(UseQueryString && ShowSearch ? FormId : null)"
+                             aria-label="@FormatText(Ph4TextKeys.DataTableFilterColumn, columna.EffectiveTitle)"
+                             aria-controls="@TableId" placeholder="@columna.FilterPlaceholder"
+                             value="@(_filters.TryGetValue(columna, out var filtro) ? filtro : null)" disabled="@ControlsDisabled"
+                             @oninput="e => OnFilterInputAsync(columna, e)" @onkeydown="e => OnFilterKeyDownAsync(columna, e)" />
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          </thead>
+          <tbody>
+            @if (UsesVirtualize)
+            {
+              <Virtualize @ref="_virtualize" TItem="TItem" ItemsProvider="_virtualProvider" ItemComparer="VirtualizeComparer" ItemSize="ItemSize"
+                          OverscanCount="OverscanCount" SpacerElement="tr" Context="fila">
+                <ItemContent>@Row(fila, null)</ItemContent>
+                <Placeholder>
+                  <tr aria-hidden="true"><td colspan="@ColumnCount">&nbsp;</td></tr>
+                </Placeholder>
+                <EmptyContent>@StatusRow(Vacio)</EmptyContent>
+              </Virtualize>
+            }
+            else if (!_loaded && _loading)
+            {
+              @StatusRow(Cargando)
+            }
+            else if (_rows.Count == 0)
+            {
+              @StatusRow(Vacio)
+            }
+            else
+            {
+              var primera = HeaderRowCount + PageStart + 1;
+              for (var i = 0; i < _rows.Count; i++)
+              {
+                @Row(_rows[i], IsPaging ? primera + i : null)
+              }
+            }
+          </tbody>
+        </table>;
+
+    private RenderFragment Row(TItem item, int? rowIndex)
+    {
+        var seleccionada = Selectable && IsSelected(item);
+        return @<tr class="@RowClass?.Invoke(item)" aria-rowindex="@rowIndex?.ToString(CultureInfo.InvariantCulture)">
+          @if (Selectable)
+          {
+            <td class="@StyleProvider.DataTableCheckCell()">
+              <div class="@StyleProvider.DataTableCheck()">
+                <input type="checkbox" class="@StyleProvider.FormCheckInput()" aria-label="@RowCheckLabel(item, rowIndex)"
+                       checked="@seleccionada" disabled="@IsStaticRendering"
+                       @onchange="e => OnRowSelectedChangedAsync(item, e)" />
+              </div>
+            </td>
+          }
+          @foreach (var columna in _columns)
+          {
+            <td class="@(new CssBuilder(StyleProvider.DataTableCell(columna.Alignment)).AddClass(columna.CellClass).Build())">@((RenderFragment)(builder => columna.RenderCell(builder, item)))</td>
+          }
+        </tr>;
+    }
+
+    private RenderFragment StatusRow(RenderFragment content) =>
+        @<tr>
+          <td colspan="@ColumnCount" class="@StyleProvider.DataTableStatus()">@content</td>
+        </tr>;
+
+    private RenderFragment Cargando => LoadingContent ?? SpinnerPorDefecto;
+
+    private RenderFragment SpinnerPorDefecto => @<Spinner Color="Phydelta.Ph4Blazor.Color.Primary" />;
+
+    private RenderFragment Vacio
+    {
+        get
+        {
+            if (HasCriteria)
+            {
+                return NoMatchesContent ?? (RenderFragment)(@<span role="status">@(NoMatchesText ?? GetText(Ph4TextKeys.DataTableNoMatches))</span>);
+            }
+
+            return EmptyContent ?? (RenderFragment)(@<span>@(EmptyText ?? GetText(Ph4TextKeys.DataTableEmpty))</span>);
+        }
+    }
+
+    private RenderFragment? SortOrderBadge(int orden) => orden < 0 || _sort.Count < 2 ? null :
+        @<span class="@StyleProvider.DataTableSortOrder()" aria-hidden="true">@((orden + 1).ToString(CultureInfo.InvariantCulture))</span>;
+
+    private RenderFragment HeaderText(DataTableColumn<TItem> columna) =>
+        columna.HeaderContent ?? (RenderFragment)(@<text>@columna.EffectiveTitle</text>);
+
+    // Footer: summary ("1 to 5 of 43 items — Show all") and pagination, or the consumer template.
+    private RenderFragment? Footer
+    {
+        get
+        {
+            if (UsesVirtualize)
+            {
+                return !ShowInfo ? null :
+                    @<div class="@StyleProvider.DataTableFooter()">
+                      <p class="@StyleProvider.DataTableInfo()" role="status">@FormatText(Ph4TextKeys.DataTableInfo, _total == 0 ? 0 : 1, _total, _total)</p>
+                    </div>;
+            }
+
+            var contexto = PagerContext();
+            if (PagerContent is not null)
+            {
+                return @<div class="@StyleProvider.DataTableFooter()">@PagerContent(contexto)</div>;
+            }
+
+            var paginacion = IsPaging && contexto.TotalPages > 1;
+            if (!ShowInfo && !paginacion)
+            {
+                return null;
+            }
+
+            return @<div class="@StyleProvider.DataTableFooter()">
+              @if (ShowInfo)
+              {
+                <p class="@StyleProvider.DataTableInfo()" role="status">
+                  @contexto.InfoText
+                  @if (ShowViewAll && PageSize > 0 && _total > PageSize)
+                  {
+                    <text> &mdash; </text>
+                    @if (UseQueryString)
+                    {
+                      <a class="@StyleProvider.DataTableViewAll()" href="@contexto.ShowAllHref">@ViewAllText</a>
+                    }
+                    else
+                    {
+                      <button type="button" class="@StyleProvider.DataTableViewAll()" disabled="@IsStaticRendering"
+                              @onclick="ToggleShowAllAsync">@ViewAllText</button>
+                    }
+                  }
+                </p>
+              }
+              @if (paginacion)
+              {
+                <Pagination TotalPages="contexto.TotalPages" CurrentPage="contexto.CurrentPage" CurrentPageChanged="GoToPageAsync"
+                            PageHref="@(UseQueryString ? PageHref : null)" Size="PaginationSize" Alignment="Alignment"
+                            ListClass="@StyleProvider.DataTablePagination()" aria-controls="@TableId" />
+              }
+            </div>;
+        }
+    }
+
+    private string ViewAllText => _showAll ? GetText(Ph4TextKeys.DataTableViewLess) : GetText(Ph4TextKeys.DataTableViewAll);
+
+    // Feather magnifier (MIT), as in SearchBox.
+    private static readonly RenderFragment SearchIcon =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>;
+}

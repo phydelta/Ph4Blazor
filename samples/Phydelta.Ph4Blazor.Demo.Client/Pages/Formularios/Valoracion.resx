@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Rating · Forms · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Rating</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Rating&lt;/code&gt; replaces &lt;a href="https://fredolss.github.io/rater-js/"&gt;rater-js&lt;/a&gt;: whole or half stars, read-only, custom icons and keyboard support (each value is a radio: Tab enters the group and the arrow keys change the value). Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploSencillo" xml:space="preserve">
+    <value>Example</value>
+  </data>
+  <data name="Valor" xml:space="preserve">
+    <value>Value: {0}</value>
+  </data>
+  <data name="EjemploEnUnFormulario" xml:space="preserve">
+    <value>In a form</value>
+  </data>
+  <data name="EjemploEnUnFormularioDescripcion" xml:space="preserve">
+    <value>With &lt;code&gt;FormField Group="true"&lt;/code&gt; the label is the legend of the radio group. &lt;code&gt;Clearable&lt;/code&gt; clears the value when the marked star is pressed again; with a nullable type it stays empty.</value>
+  </data>
+  <data name="Atencion" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="Limpieza" xml:space="preserve">
+    <value>Cleanliness</value>
+  </data>
+  <data name="DeUnoACinco" xml:space="preserve">
+    <value>From 1 to 5 stars.</value>
+  </data>
+  <data name="EjemploSoloLectura" xml:space="preserve">
+    <value>Read only</value>
+  </data>
+  <data name="EjemploSoloLecturaDescripcion" xml:space="preserve">
+    <value>To show a rating (product cards, reviews): an image with the summary as its accessible name.</value>
+  </data>
+  <data name="EjemploIconosPropios" xml:space="preserve">
+    <value>Custom icons</value>
+  </data>
+  <data name="Enviar" xml:space="preserve">
+    <value>Submit</value>
+  </data>
+  <data name="Enviado" xml:space="preserve">
+    <value>Submitted: {0} stars, service {1}, cleanliness {2}.</value>
+  </data>
+  <data name="SinValorar" xml:space="preserve">
+    <value>(not rated)</value>
+  </data>
+</root>

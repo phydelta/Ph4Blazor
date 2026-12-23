@@ -1,0 +1,26 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<li class="@StyleProvider.EmailAttachmentItem()">
+  @if (Href is not null)
+  {
+    <a @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.EmailAttachment())" style="@CombineStyle((string?)null)"
+       href="@Href" download="@(Download ? Name ?? string.Empty : null)">@Contenido</a>
+  }
+  else
+  {
+    <span @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.EmailAttachment())" style="@CombineStyle((string?)null)">@Contenido</span>
+  }
+</li>
+
+@code {
+    private RenderFragment Contenido => __builder =>
+    {
+        <span class="@StyleProvider.EmailAttachmentIcon()">@(Icon ?? AppIcons.Clip)</span>
+        <span class="@StyleProvider.EmailAttachmentName()">@Name</span>
+        @if (Size is { } tamano)
+        {
+          <span class="@StyleProvider.EmailAttachmentSize()">@FileSizes.Format(tamano, Culture)</span>
+        }
+    };
+}

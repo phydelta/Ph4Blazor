@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>SplitPane · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>SplitPane</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>Resizable panels: the separator is dragged with the mouse or the finger and, with the focus on it, it moves with the arrow keys, Home and End; Enter collapses or expands the collapsible panel. The sizes are applied through CSSOM from a JS module (without &lt;code&gt;style&lt;/code&gt; attributes, compatible with a strict CSP). In Static SSR the panels are shared equally and the separators are decorative. Renderer:</value>
+  </data>
+  <data name="TituloEditor" xml:space="preserve">
+    <value>Editor and preview</value>
+  </data>
+  <data name="DescEditor" xml:space="preserve">
+    <value>Two panels side by side (60 % and 40 %, minimums of 240 px and 20 %), saved in &lt;code&gt;localStorage&lt;/code&gt; with &lt;code&gt;StorageKey&lt;/code&gt; and stacked below &lt;code&gt;md&lt;/code&gt;. The preview can be collapsed with Enter from the separator or with the button. Sizes:</value>
+  </data>
+  <data name="MostrarVista" xml:space="preserve">
+    <value>Show the preview</value>
+  </data>
+  <data name="OcultarVista" xml:space="preserve">
+    <value>Hide the preview</value>
+  </data>
+  <data name="Restablecer" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="CambiarTamano" xml:space="preserve">
+    <value>Resize the editor</value>
+  </data>
+  <data name="Texto" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="TextoEjemplo" xml:space="preserve">
+    <value># Preview
+Write on the left and see the result on the right.
+## Keyboard
+With the focus on the separator: arrows, Home, End and Enter.</value>
+  </data>
+  <data name="SinCambios" xml:space="preserve">
+    <value>no changes</value>
+  </data>
+  <data name="TituloVertical" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="DescVertical" xml:space="preserve">
+    <value>&lt;code&gt;Orientation="Orientation.Vertical"&lt;/code&gt;: one above the other; the container needs a height. The bottom panel has a minimum and a maximum in pixels.</value>
+  </data>
+  <data name="ResultadosConsulta" xml:space="preserve">
+    <value>Query results.</value>
+  </data>
+  <data name="Registro" xml:space="preserve">
+    <value>Log: 3 warnings, 0 errors.</value>
+  </data>
+  <data name="TituloAnidados" xml:space="preserve">
+    <value>Nested and with three panels</value>
+  </data>
+  <data name="DescAnidados" xml:space="preserve">
+    <value>A horizontal &lt;code&gt;SplitPane&lt;/code&gt; with three panels (each separator moves its two neighbours) and a vertical one in the middle.</value>
+  </data>
+  <data name="Arbol" xml:space="preserve">
+    <value>Tree</value>
+  </data>
+  <data name="Documento" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="Diferencias" xml:space="preserve">
+    <value>Differences</value>
+  </data>
+  <data name="Propiedades" xml:space="preserve">
+    <value>Properties</value>
+  </data>
+</root>

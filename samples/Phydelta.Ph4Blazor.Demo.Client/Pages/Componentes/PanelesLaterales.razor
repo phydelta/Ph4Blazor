@@ -1,0 +1,193 @@
+@page "/componentes/offcanvas"
+@inject IStyleProvider Styles
+@using Phydelta.Ph4Blazor.Styling
+@inject IStringLocalizer<PanelesLaterales> Localizador
+
+@* The page is not called Offcanvas.razor, so as not to hide the library's Offcanvas component.
+   Without @rendermode: the mode is chosen by the header selector (App.razor). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion")</p>
+
+<Ejemplo Titulo="@T["EjemploBasico"]" Codigo="@CodigoEjemplo">
+  <Descripcion>@T.Html("EjemploDescripcion")</Descripcion>
+  <ChildContent>
+    <Button Class="me-1" Href="componentes/offcanvas?panel=ejemplo&modo=ssr">@T["EnlaceConHref"]</Button>
+    <Button Id="abrir-offcanvas" OnClick="() => _ejemplo = true">@T["BotonDataBsTarget"]</Button>
+    <Offcanvas Id="offcanvas-ejemplo" Visible="@(_ejemplo || (Panel == "ejemplo" && !_ejemploCerrado))" VisibleChanged="CambiarEjemplo">
+      <OffcanvasHeader CloseHref="componentes/offcanvas?modo=ssr"><OffcanvasTitle>Offcanvas</OffcanvasTitle></OffcanvasHeader>
+      <OffcanvasBody>
+        <div>@T["TextoPlaceholder"]</div>
+        <Dropdown Class="mt-3">
+          <DropdownToggle Color="Color.Secondary">@T["BotonDesplegable"]</DropdownToggle>
+          <DropdownMenu>
+            <DropdownItem>@T["Accion"]</DropdownItem>
+            <DropdownItem>@T["OtraAccion"]</DropdownItem>
+            <DropdownItem>@T["OtraCosa"]</DropdownItem>
+          </DropdownMenu>
+        </Dropdown>
+      </OffcanvasBody>
+    </Offcanvas>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploPlacement"]" Codigo="@CodigoPlacement">
+  <Descripcion>@T.Html("PlacementDescripcion")</Descripcion>
+  <ChildContent>
+    @foreach (var (posicion, texto, titulo) in Posiciones)
+    {
+      <Button Class="me-1 mb-1" OnClick="() => _posicion = posicion">@texto</Button>
+      <Offcanvas Placement="posicion" Visible="_posicion == posicion" VisibleChanged="v => CambiarPosicion(posicion, v)">
+        <OffcanvasHeader><OffcanvasTitle>@titulo</OffcanvasTitle></OffcanvasHeader>
+        <OffcanvasBody Class="@(posicion == Placement.Bottom ? "small" : null)">...</OffcanvasBody>
+      </Offcanvas>
+    }
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploFondo"]" Codigo="@CodigoFondo">
+  <Descripcion>@T.Html("FondoDescripcion")</Descripcion>
+  <ChildContent>
+    <Button Class="me-1 mb-1" OnClick="() => _fondo = 1">@T["HabilitarScroll"]</Button>
+    <Button Class="me-1 mb-1" OnClick="() => _fondo = 2">@T["HabilitarFondo"]</Button>
+    <Button Class="me-1 mb-1" OnClick="() => _fondo = 3">@T["HabilitarAmbos"]</Button>
+    <Button Class="me-1 mb-1" OnClick="() => _fondo = 4">@T["FondoEstatico"]</Button>
+    <Offcanvas Visible="_fondo == 1" VisibleChanged="v => CambiarFondo(1, v)" BodyScroll="true" Backdrop="OverlayBackdrop.None">
+      <OffcanvasHeader><OffcanvasTitle>@T["TituloColorConScroll"]</OffcanvasTitle></OffcanvasHeader>
+      <OffcanvasBody><p>@T["PruebaScroll"]</p></OffcanvasBody>
+    </Offcanvas>
+    <Offcanvas Visible="_fondo == 2" VisibleChanged="v => CambiarFondo(2, v)">
+      <OffcanvasHeader><OffcanvasTitle>@T["TituloConFondo"]</OffcanvasTitle></OffcanvasHeader>
+      <OffcanvasBody><p>.....</p></OffcanvasBody>
+    </Offcanvas>
+    <Offcanvas Visible="_fondo == 3" VisibleChanged="v => CambiarFondo(3, v)" BodyScroll="true">
+      <OffcanvasHeader><OffcanvasTitle>@T["TituloFondoConScroll"]</OffcanvasTitle></OffcanvasHeader>
+      <OffcanvasBody><p>@T["PruebaScroll"]</p></OffcanvasBody>
+    </Offcanvas>
+    <Offcanvas Visible="_fondo == 4" VisibleChanged="v => CambiarFondo(4, v)" Backdrop="OverlayBackdrop.Static">
+      <OffcanvasHeader><OffcanvasTitle>@T["FondoEstatico"]</OffcanvasTitle></OffcanvasHeader>
+      <OffcanvasBody><p>@T["FondoEstaticoTexto"]</p></OffcanvasBody>
+    </Offcanvas>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploResponsive"]" Codigo="@CodigoResponsive">
+  <Descripcion>@T.Html("ResponsiveDescripcion")</Descripcion>
+  <ChildContent>
+    <Button Class="d-lg-none" OnClick="() => _responsive = true">@T["AlternarOffcanvas"]</Button>
+    <div class="alert alert-info d-none d-lg-block">@T.Html("AvisoResponsive")</div>
+    <Offcanvas Responsive="Breakpoint.Large" Placement="Placement.End" @bind-Visible="_responsive">
+      <OffcanvasHeader><OffcanvasTitle>@T["TituloResponsive"]</OffcanvasTitle></OffcanvasHeader>
+      <OffcanvasBody><p class="mb-0">@T.Html("CuerpoResponsive")</p></OffcanvasBody>
+    </Offcanvas>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploContenido"]" Codigo="@CodigoContenido">
+  <Descripcion>@T.Html("ContenidoDescripcion")</Descripcion>
+  <ChildContent>
+    <div class="@Styles.ContainedOffcanvasContainer() border rounded" style="height: 260px;">
+      <Offcanvas Id="offcanvas-filtros" Variant="OffcanvasVariant.Contained" @bind-Visible="_contenido"
+                 Class="bg-body-emphasis border-end p-4" Style="width: 260px;">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="mb-0">@T["Filtros"]</h5>
+          <CloseButton OnClick="() => _contenido = false" />
+        </div>
+        <p class="mb-0 text-body-tertiary">@T["ContenidoPanelLateral"]</p>
+      </Offcanvas>
+      <div class="p-4">
+        <Button Id="abrir-filtros" Variant="ButtonVariant.Neutral" OnClick="() => _contenido = true">@T["MostrarFiltros"]</Button>
+        <p class="mt-3 mb-0 text-body-tertiary">@T["ContenidoPagina"]</p>
+      </div>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Offcanvas)" />
+<TablaDeParametros Tipo="typeof(OffcanvasHeader)" />
+<TablaDeParametros Tipo="typeof(OffcanvasTitle)" />
+<TablaDeParametros Tipo="typeof(OffcanvasBody)" />
+
+@code {
+    private bool _ejemplo;
+    private bool _ejemploCerrado;
+    private Placement? _posicion;
+    private int _fondo;
+    private bool _responsive;
+    private bool _contenido;
+
+    [SupplyParameterFromQuery(Name = "panel")] private string? Panel { get; set; }
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private (Placement Posicion, string Texto, string Titulo)[] Posiciones =>
+    [
+        (Placement.Top, T["PosicionTop"], T["TituloPosicionTop"]),
+        (Placement.End, T["PosicionEnd"], T["TituloPosicionEnd"]),
+        (Placement.Start, T["PosicionStart"], T["TituloPosicionStart"]),
+        (Placement.Bottom, T["PosicionBottom"], T["TituloPosicionBottom"]),
+    ];
+
+    private void CambiarEjemplo(bool visible)
+    {
+        _ejemplo = visible;
+        _ejemploCerrado = !visible;
+    }
+
+    private void CambiarPosicion(Placement posicion, bool visible) =>
+        _posicion = visible ? posicion : (_posicion == posicion ? null : _posicion);
+
+    private void CambiarFondo(int fondo, bool visible) =>
+        _fondo = visible ? fondo : (_fondo == fondo ? 0 : _fondo);
+
+    private const string CodigoPlacement = """
+        <Button OnClick="() => visible = true">Open the top offcanvas</Button>
+        <Offcanvas Placement="Placement.Top" @bind-Visible="visible">
+          <OffcanvasHeader><OffcanvasTitle>Offcanvas top</OffcanvasTitle></OffcanvasHeader>
+          <OffcanvasBody>…</OffcanvasBody>
+        </Offcanvas>
+
+        @code {
+            private bool visible;
+        }
+        """;
+
+    private const string CodigoResponsive = """
+        <Button Class="d-lg-none" OnClick="() => visible = true">Toggle offcanvas</Button>
+        <Offcanvas Responsive="Breakpoint.Large" Placement="Placement.End" @bind-Visible="visible">
+          <OffcanvasHeader><OffcanvasTitle>Responsive offcanvas</OffcanvasTitle></OffcanvasHeader>
+          <OffcanvasBody><p class="mb-0">This is only a panel below lg.</p></OffcanvasBody>
+        </Offcanvas>
+
+        @code {
+            private bool visible;
+        }
+        """;
+
+    private const string CodigoEjemplo = """
+        <Button OnClick="() => open = true">Button with data-bs-target</Button>
+        <Offcanvas @bind-Visible="open">
+          <OffcanvasHeader><OffcanvasTitle>Offcanvas</OffcanvasTitle></OffcanvasHeader>
+          <OffcanvasBody>…</OffcanvasBody>
+        </Offcanvas>
+        """;
+
+    private const string CodigoFondo = """
+        <Offcanvas BodyScroll="true" Backdrop="OverlayBackdrop.None">…</Offcanvas>
+        <Offcanvas BodyScroll="true">…</Offcanvas>
+        <Offcanvas Backdrop="OverlayBackdrop.Static">…</Offcanvas>
+        """;
+
+    private const string CodigoContenido = """
+        <div class="@Styles.ContainedOffcanvasContainer()">
+          <Offcanvas Variant="OffcanvasVariant.Contained" @bind-Visible="filters" Class="bg-body-emphasis p-4" Style="width: 260px">
+            …
+          </Offcanvas>
+          …
+        </div>
+        """;
+}

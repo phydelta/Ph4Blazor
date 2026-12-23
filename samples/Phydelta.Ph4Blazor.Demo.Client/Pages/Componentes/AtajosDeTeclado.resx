@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Keyboard shortcuts · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Keyboard shortcuts</value>
+  </data>
+  <data name="IntroRegistro" xml:space="preserve">
+    <value>&lt;code&gt;Hotkey&lt;/code&gt; registers a key combination in &lt;code&gt;HotkeyService&lt;/code&gt; while the page is open; &lt;code&gt;HotkeyScope&lt;/code&gt; limits it to its content, and &lt;code&gt;HotkeysHelp&lt;/code&gt; lists the active ones in a modal (press</value>
+  </data>
+  <data name="IntroMod" xml:space="preserve">
+    <value>). &lt;code&gt;Mod&lt;/code&gt; is Cmd on Mac and Ctrl on PC: &lt;code&gt;Mod+K&lt;/code&gt; shows as</value>
+  </data>
+  <data name="IntroEnMac" xml:space="preserve">
+    <value>on Mac and</value>
+  </data>
+  <data name="IntroEnPc" xml:space="preserve">
+    <value>on PC. They require interactivity. Renderer:</value>
+  </data>
+  <data name="TituloGlobales" xml:space="preserve">
+    <value>Global shortcuts</value>
+  </data>
+  <data name="GlobalesPulsa" xml:space="preserve">
+    <value>Press</value>
+  </data>
+  <data name="GlobalesTambien" xml:space="preserve">
+    <value>(also inside the text field and without the browser saving the page) or</value>
+  </data>
+  <data name="GlobalesNoSe" xml:space="preserve">
+    <value>does not fire while the focus is in the field. Last shortcut:</value>
+  </data>
+  <data name="Ninguno" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="AccionBuscar" xml:space="preserve">
+    <value>search</value>
+  </data>
+  <data name="AccionIrBusqueda" xml:space="preserve">
+    <value>go to search</value>
+  </data>
+  <data name="AccionGuardar" xml:space="preserve">
+    <value>save</value>
+  </data>
+  <data name="AccionSiguiente" xml:space="preserve">
+    <value>next</value>
+  </data>
+  <data name="AccionInsertarEnlace" xml:space="preserve">
+    <value>insert a link</value>
+  </data>
+  <data name="Buscar" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="IrBusqueda" xml:space="preserve">
+    <value>Go to search</value>
+  </data>
+  <data name="Guardar" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Edicion" xml:space="preserve">
+    <value>Editing</value>
+  </data>
+  <data name="Navegacion" xml:space="preserve">
+    <value>Navigation</value>
+  </data>
+  <data name="SiguienteElemento" xml:space="preserve">
+    <value>Next item</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Mensaje" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="EnviarMensaje" xml:space="preserve">
+    <value>Send the message</value>
+  </data>
+  <data name="InsertarEnlace" xml:space="preserve">
+    <value>Insert a link</value>
+  </data>
+  <data name="CampoDeTexto" xml:space="preserve">
+    <value>Text field</value>
+  </data>
+  <data name="EscribeAqui" xml:space="preserve">
+    <value>Type / or ? here</value>
+  </data>
+  <data name="ActivarNavegacion" xml:space="preserve">
+    <value>Enable</value>
+  </data>
+  <data name="TituloAmbito" xml:space="preserve">
+    <value>Scoped</value>
+  </data>
+  <data name="AmbitoDesc1" xml:space="preserve">
+    <value>Inside &lt;code&gt;HotkeyScope&lt;/code&gt;,</value>
+  </data>
+  <data name="AmbitoDesc2" xml:space="preserve">
+    <value>only works with the focus in the box, and</value>
+  </data>
+  <data name="AmbitoDesc3" xml:space="preserve">
+    <value>takes priority over the global one. Messages sent:</value>
+  </data>
+  <data name="TituloAyuda" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="AyudaDesc1" xml:space="preserve">
+    <value>&lt;code&gt;HotkeysHelp&lt;/code&gt; (one per page, usually in the layout) opens with</value>
+  </data>
+  <data name="AyudaDesc2" xml:space="preserve">
+    <value>, with &lt;code&gt;HotkeyService.ShowHelp()&lt;/code&gt; or with &lt;code&gt;@bind-Visible&lt;/code&gt;. The texts are parameters.</value>
+  </data>
+  <data name="VerAtajos" xml:space="preserve">
+    <value>Show shortcuts</value>
+  </data>
+</root>

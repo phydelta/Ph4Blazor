@@ -1,0 +1,14 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<button @attributes="AdditionalAttributes" type="@(Submits ? "submit" : "button")" id="@Id"
+        name="@(Submits ? Wizard.ActionFieldName : null)" value="@(Submits ? Wizard.ActionReset : null)" formnovalidate="@Submits"
+        class="@CombineClass(StyleProvider.Button(Variant, Color, Size))" style="@CombineStyle((string?)null)"
+        disabled="@IsDisabled" @onclick="OnClickAsync">@if (ChildContent is not null)
+  {
+    @ChildContent
+  }
+  else
+  {
+    @GetText(Ph4TextKeys.WizardStartOver)
+  }</button>

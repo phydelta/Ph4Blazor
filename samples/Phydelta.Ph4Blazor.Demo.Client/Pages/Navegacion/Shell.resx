@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Titulo" xml:space="preserve">
+    <value>Shell and navigation</value>
+  </data>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Shell and navigation · Ph4Blazor</value>
+  </data>
+  <data name="Subtitulo" xml:space="preserve">
+    <value>Ph4Layout, the menu model (NavMenu) and the common page pieces.</value>
+  </data>
+  <data name="Componentes" xml:space="preserve">
+    <value>Components</value>
+  </data>
+  <data name="Tema" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Inicio" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Layout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="ShellYNavegacion" xml:space="preserve">
+    <value>Shell and navigation</value>
+  </data>
+  <data name="DescripcionLayout" xml:space="preserve">
+    <value>It reproduces the structure of the reference template: &lt;code&gt;&amp;lt;main class="main" id="top"&amp;gt;&lt;/code&gt; with the side menu, the top navbar and the content area (&lt;code&gt;.content&lt;/code&gt;) with the page and the footer. It composes the navbars according to the theme's menu position (&lt;code&gt;ThemeSettings.NavbarPosition&lt;/code&gt;, the cookie in Static SSR): the side one only in &lt;em&gt;vertical&lt;/em&gt; and &lt;em&gt;combo&lt;/em&gt;. It cascades a &lt;code&gt;Ph4LayoutContext&lt;/code&gt; with the position, the menu and the active route.</value>
+  </data>
+  <data name="PosicionDelMenuTema" xml:space="preserve">
+    <value>Menu position (theme)</value>
+  </data>
+  <data name="RutaActivaDeEstaPagina" xml:space="preserve">
+    <value>Active route of this page</value>
+  </data>
+  <data name="DescripcionVertical" xml:space="preserve">
+    <value>The side menu of this demo. Collapsible groups with the active route open (the first-level ones behave like an accordion), badges, disabled items and a collapse button in the footer: when collapsed it only shows the icons and it expands on pointer hover. On small screens it is a panel opened by the hamburger button (&lt;code&gt;NavbarToggler&lt;/code&gt;) of the top bar and it closes when navigating. In Static SSR and in the prerender, the clicks are handled by the theme script.</value>
+  </data>
+  <data name="Apariencia" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="AparienciaDelMenuLateral" xml:space="preserve">
+    <value>Side menu appearance</value>
+  </data>
+  <data name="Vista" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="Expandir" xml:space="preserve">
+    <value>Expand</value>
+  </data>
+  <data name="Contraer" xml:space="preserve">
+    <value>Collapse</value>
+  </data>
+  <data name="DescripcionTop" xml:space="preserve">
+    <value>The top bar of this demo. A single &lt;code&gt;NavbarTop&lt;/code&gt; that takes the shape of the menu position: &lt;em&gt;vertical&lt;/em&gt; (logo, search and icons next to the side menu), &lt;em&gt;horizontal&lt;/em&gt; (the &lt;code&gt;NavbarTopMenu&lt;/code&gt; menu in the bar), &lt;em&gt;combo&lt;/em&gt; (both navbars; on small screens the top menu moves to the side) and &lt;em&gt;dual&lt;/em&gt; (two rows). Normal or slim shape (&lt;code&gt;navbar-slim&lt;/code&gt;; the dual one doesn't have it) and normal or dark appearance. Changes are saved in the theme, as in the customization panel.</value>
+  </data>
+  <data name="Posicion" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="PosicionDelMenu" xml:space="preserve">
+    <value>Menu position</value>
+  </data>
+  <data name="Forma" xml:space="preserve">
+    <value>Shape</value>
+  </data>
+  <data name="FormaDeLaBarraSuperior" xml:space="preserve">
+    <value>Top bar shape</value>
+  </data>
+  <data name="AparienciaDeLaBarraSuperior" xml:space="preserve">
+    <value>Top bar appearance</value>
+  </data>
+  <data name="EjemploDeNavbarTopMenu" xml:space="preserve">
+    <value>NavbarTopMenu example</value>
+  </data>
+  <data name="DescripcionTopMenu" xml:space="preserve">
+    <value>The top bar menu in the horizontal, combo and dual positions (here, the demo's &lt;code&gt;TopMenu&lt;/code&gt;). Each section with a label is a dropdown; sections without a label go directly in the bar. Nested groups are submenus and a section with &lt;code&gt;MegaMenu&lt;/code&gt; unfolds in columns. With the bar horizontal, the dropdowns also open on mouse hover, and what doesn't fit goes to &lt;em&gt;More&lt;/em&gt; (narrow the window to see it). The theme script handles it, the same in all render modes. Below, the same menu loose in a Bootstrap navbar.</value>
+  </data>
+  <data name="ModeloDeMenu" xml:space="preserve">
+    <value>Menu model</value>
+  </data>
+  <data name="DescripcionMenu" xml:space="preserve">
+    <value>&lt;code&gt;NavMenu&lt;/code&gt; → &lt;code&gt;NavMenuSection&lt;/code&gt; (with an optional label) → hierarchical &lt;code&gt;NavMenuItem&lt;/code&gt;: title, icon, &lt;code&gt;Href&lt;/code&gt;, &lt;code&gt;Match&lt;/code&gt;, badge and &lt;code&gt;Children&lt;/code&gt;. The active item is the one with the most specific URL that matches the current one; its ancestor groups form the active route (in bold) and the navbars unfold them. Browse the demo menu: the route is recalculated also after enhanced navigation.</value>
+  </data>
+  <data name="DescripcionCabecera" xml:space="preserve">
+    <value>Breadcrumbs, title (an &lt;code&gt;&amp;lt;h2&amp;gt;&lt;/code&gt;), subtitle, actions and content below. It also sets the document title with &lt;code&gt;PageTitle&lt;/code&gt; (global format in &lt;code&gt;Ph4BlazorOptions.DocumentTitleFormat&lt;/code&gt;); this page's header is a &lt;code&gt;PageHeader&lt;/code&gt;.</value>
+  </data>
+  <data name="EjemploPedidos" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="EjemploUltimosDias" xml:space="preserve">
+    <value>Last 30 days</value>
+  </data>
+  <data name="Exportar" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="NuevoPedido" xml:space="preserve">
+    <value>New order</value>
+  </data>
+  <data name="DescripcionPie" xml:space="preserve">
+    <value>The footer, fixed at the bottom of &lt;code&gt;.content&lt;/code&gt; (here, in a box with a height to see it): a text at the start and an optional one at the end.</value>
+  </data>
+  <data name="PieGracias" xml:space="preserve">
+    <value>Thanks for using Ph4Blazor</value>
+  </data>
+</root>

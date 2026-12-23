@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Validation · Forms · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Validation</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>DataAnnotations and custom validators with the theme's classes: &lt;code&gt;is-invalid&lt;/code&gt;/&lt;code&gt;is-valid&lt;/code&gt; on the control and &lt;code&gt;invalid-feedback&lt;/code&gt;/&lt;code&gt;valid-feedback&lt;/code&gt; (or the &lt;em&gt;tooltips&lt;/em&gt;) below it. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploEstilosPropios" xml:space="preserve">
+    <value>Custom styles</value>
+  </data>
+  <data name="EjemploEstilosPropiosDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;FieldValidationClasses ShowValid="true"&lt;/code&gt; also marks the correct fields (by default only the wrong ones) and &lt;code&gt;ValidText&lt;/code&gt; sets the valid-field text. The user “admin” and the checkbox are checked by a custom validator with &lt;code&gt;ValidationMessageStore&lt;/code&gt;.</value>
+  </data>
+  <data name="Nombre" xml:space="preserve">
+    <value>First name</value>
+  </data>
+  <data name="Bien" xml:space="preserve">
+    <value>Good!</value>
+  </data>
+  <data name="Apellidos" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+  <data name="Usuario" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Ciudad" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="Provincia" xml:space="preserve">
+    <value>Province</value>
+  </data>
+  <data name="CodigoPostal" xml:space="preserve">
+    <value>Postal code</value>
+  </data>
+  <data name="Elige" xml:space="preserve">
+    <value>Choose…</value>
+  </data>
+  <data name="Madrid" xml:space="preserve">
+    <value>Madrid</value>
+  </data>
+  <data name="Sevilla" xml:space="preserve">
+    <value>Seville</value>
+  </data>
+  <data name="AceptoLasCondiciones" xml:space="preserve">
+    <value>I accept the terms</value>
+  </data>
+  <data name="Enviar" xml:space="preserve">
+    <value>Submit</value>
+  </data>
+  <data name="RegistroValido" xml:space="preserve">
+    <value>Registration of “{0}” is valid (the demo does not save anything).</value>
+  </data>
+  <data name="EjemploTooltips" xml:space="preserve">
+    <value>Tooltips</value>
+  </data>
+  <data name="EjemploTooltipsDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;FeedbackTooltip&lt;/code&gt; shows the messages as &lt;em&gt;tooltips&lt;/em&gt; (&lt;code&gt;invalid-tooltip&lt;/code&gt;) over the field, which becomes &lt;code&gt;position-relative&lt;/code&gt;.</value>
+  </data>
+  <data name="FormularioValido" xml:space="preserve">
+    <value>Valid form.</value>
+  </data>
+  <data name="EjemploResumen" xml:space="preserve">
+    <value>Summary and Blazor controls</value>
+  </data>
+  <data name="EjemploResumenDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;FormValidationSummary&lt;/code&gt; gathers the errors in a theme alert. With Blazor's &lt;code&gt;Input*&lt;/code&gt;, &lt;code&gt;FieldValidationClasses&lt;/code&gt; replaces its classes (&lt;code&gt;invalid&lt;/code&gt;) with the theme's ones and &lt;code&gt;FormValidationMessage&lt;/code&gt; shows the message with &lt;code&gt;invalid-feedback&lt;/code&gt;.</value>
+  </data>
+  <data name="RevisaElFormulario" xml:space="preserve">
+    <value>Review the form</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+</root>

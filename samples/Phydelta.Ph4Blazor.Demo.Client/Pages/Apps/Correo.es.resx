@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Correo · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Correo</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;EmailList&lt;/code&gt; es la bandeja de entrada y &lt;code&gt;EmailView&lt;/code&gt; el mensaje abierto. La lista está controlada: la selección y las estrellas las cambia la página, no el componente.</value>
+  </data>
+  <data name="TituloBandeja" xml:space="preserve">
+    <value>Bandeja de entrada</value>
+  </data>
+  <data name="DescripcionBandeja" xml:space="preserve">
+    <value>Las casillas seleccionan mensajes y la barra actúa sobre ellos; la estrella marca un mensaje (la cambia la página). Abre un mensaje para leerlo y «Volver» regresa a la lista. Renderizado: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="MarcarLeido" xml:space="preserve">
+    <value>Marcar como leído</value>
+  </data>
+  <data name="Archivar" xml:space="preserve">
+    <value>Archivar</value>
+  </data>
+  <data name="Seleccionados.One" xml:space="preserve">
+    <value>{0} mensaje seleccionado</value>
+  </data>
+  <data name="Seleccionados.Other" xml:space="preserve">
+    <value>{0} mensajes seleccionados</value>
+  </data>
+  <data name="Volver" xml:space="preserve">
+    <value>Volver</value>
+  </data>
+  <data name="Responder" xml:space="preserve">
+    <value>Responder</value>
+  </data>
+  <data name="Reenviar" xml:space="preserve">
+    <value>Reenviar</value>
+  </data>
+  <data name="AvisoAccion" xml:space="preserve">
+    <value>Esto es una demo: «{0}» no envía nada.</value>
+  </data>
+  <data name="TituloVacia" xml:space="preserve">
+    <value>Lista vacía</value>
+  </data>
+  <data name="DescripcionVacia" xml:space="preserve">
+    <value>Sin mensajes, la lista muestra &lt;code&gt;EmptyText&lt;/code&gt; (o &lt;code&gt;EmptyContent&lt;/code&gt;, para marcado).</value>
+  </data>
+  <data name="BandejaVacia" xml:space="preserve">
+    <value>No hay mensajes en esta carpeta.</value>
+  </data>
+  <data name="RemitenteLaura" xml:space="preserve">
+    <value>Laura Ortega</value>
+  </data>
+  <data name="RemitenteMarta" xml:space="preserve">
+    <value>Marta Gil</value>
+  </data>
+  <data name="RemitenteSoporte" xml:space="preserve">
+    <value>Soporte técnico</value>
+  </data>
+  <data name="RemitenteJavier" xml:space="preserve">
+    <value>Javier Ruiz</value>
+  </data>
+  <data name="RemitenteSofia" xml:space="preserve">
+    <value>Sofía Navarro</value>
+  </data>
+  <data name="RemitenteBoletin" xml:space="preserve">
+    <value>Boletín semanal</value>
+  </data>
+  <data name="AsuntoPresupuesto" xml:space="preserve">
+    <value>Presupuesto del T3: revisión antes del viernes</value>
+  </data>
+  <data name="ResumenPresupuesto" xml:space="preserve">
+    <value>Te adjunto el borrador nuevo. Ha cambiado la partida de viajes.</value>
+  </data>
+  <data name="CuerpoPresupuesto" xml:space="preserve">
+    <value>¡Hola! Te adjunto el borrador nuevo del presupuesto del tercer trimestre. Ha cambiado la partida de viajes tras la revisión con el proveedor, así que revísalo antes del viernes. Las notas están en el segundo fichero.</value>
+  </data>
+  <data name="AsuntoReunion" xml:space="preserve">
+    <value>La reunión se pasa a las 16:00</value>
+  </data>
+  <data name="ResumenReunion" xml:space="preserve">
+    <value>La sala es la misma.</value>
+  </data>
+  <data name="CuerpoReunion" xml:space="preserve">
+    <value>La reunión se pasa a las 16:00. La sala es la misma. Trae las cifras del último sprint.</value>
+  </data>
+  <data name="AsuntoIncidencia" xml:space="preserve">
+    <value>[Incidencia 4821] Error al iniciar sesión en Safari</value>
+  </data>
+  <data name="ResumenIncidencia" xml:space="preserve">
+    <value>En la captura se ve el mensaje.</value>
+  </data>
+  <data name="CuerpoIncidencia" xml:space="preserve">
+    <value>Una clienta no puede iniciar sesión con Safari 17. En la captura se ve el mensaje. Lo estamos revisando.</value>
+  </data>
+  <data name="AsuntoCurso" xml:space="preserve">
+    <value>Certificado del curso</value>
+  </data>
+  <data name="ResumenCurso" xml:space="preserve">
+    <value>Aquí tienes tu certificado, enhorabuena.</value>
+  </data>
+  <data name="CuerpoCurso" xml:space="preserve">
+    <value>Aquí tienes tu certificado del curso. Enhorabuena, y gracias por terminarlo.</value>
+  </data>
+  <data name="AsuntoFotos" xml:space="preserve">
+    <value>Fotos del equipo de la jornada</value>
+  </data>
+  <data name="ResumenFotos" xml:space="preserve">
+    <value>Todas las fotos en un fichero.</value>
+  </data>
+  <data name="CuerpoFotos" xml:space="preserve">
+    <value>Todas las fotos del día, en un solo fichero. Elige las que quieras para el boletín.</value>
+  </data>
+  <data name="AsuntoBoletin" xml:space="preserve">
+    <value>Resumen semanal</value>
+  </data>
+  <data name="ResumenBoletin" xml:space="preserve">
+    <value>Esta semana: novedades de las versiones y tres artículos.</value>
+  </data>
+  <data name="CuerpoBoletin" xml:space="preserve">
+    <value>Esta semana: las novedades de las versiones, tres artículos y el calendario de eventos del mes que viene.</value>
+  </data>
+  <data name="Yo" xml:space="preserve">
+    <value>yo</value>
+  </data>
+  <data name="YoYMarta" xml:space="preserve">
+    <value>yo, Marta Gil</value>
+  </data>
+  <data name="AdjuntoPresupuesto" xml:space="preserve">
+    <value>Presupuesto-2027.txt</value>
+  </data>
+  <data name="AdjuntoNotas" xml:space="preserve">
+    <value>Notas.pdf</value>
+  </data>
+  <data name="AdjuntoCaptura" xml:space="preserve">
+    <value>Captura.png</value>
+  </data>
+  <data name="AdjuntoFotos" xml:space="preserve">
+    <value>Fotos-equipo.zip</value>
+  </data>
+</root>

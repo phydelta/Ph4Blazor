@@ -1,0 +1,732 @@
+@inherits Ph4BlazorTestContext
+@using Microsoft.AspNetCore.Components.Web
+
+@* Wizard, WizardStep and WizardResetButton (#24, replaces wizard.js). *@
+
+@code {
+    private readonly AltaDePrueba _modelo = new();
+    private readonly List<WizardStepChangingEventArgs> _cambios = [];
+    private readonly List<WizardFinishEventArgs> _finales = [];
+    private bool _cancelarCambio;
+    private bool _cancelarFinal;
+    private int _reinicios;
+    private int _paso;
+
+    private static readonly RenderFragment IconoUno = @<i class="icono-uno"></i>;
+
+    // Account (theme controls), Profile (optional), Payment (Blazor Input* with Fields) and Done (final).
+    private RenderFragment Pasos => @<text>
+        <DataAnnotationsValidator />
+        <WizardStep Title="Cuenta">
+          <FormField Label="Nombre" InputId="nombre"><FormInput @bind-Value="_modelo.Nombre" /></FormField>
+          <FormField Label="Email" InputId="email"><FormInput @bind-Value="_modelo.Email" /></FormField>
+        </WizardStep>
+        <WizardStep Title="Perfil" Optional="true">
+          <FormField Label="Teléfono" InputId="telefono"><FormInput @bind-Value="_modelo.Telefono" /></FormField>
+        </WizardStep>
+        <WizardStep Title="Pago" Fields="@(["Tarjeta"])">
+          <InputText id="tarjeta" class="form-control" @bind-Value="_modelo.Tarjeta" />
+        </WizardStep>
+        <WizardStep Title="Hecho" Final="true">
+          <p id="listo">¡Listo!</p>
+          <WizardResetButton Class="px-6" />
+        </WizardStep>
+    </text>;
+
+    private IRenderedComponent<Wizard> RenderAsistente(Action<ComponentParameterCollectionBuilder<Wizard>>? parametros = null) =>
+        Render<Wizard>(p =>
+        {
+            p.Add(x => x.Model, _modelo)
+                .Add(x => x.ChildContent, Pasos)
+                .Add(x => x.OnStepChanging, (WizardStepChangingEventArgs e) => { _cambios.Add(e); e.Cancel = _cancelarCambio; })
+                .Add(x => x.OnFinish, (WizardFinishEventArgs e) => { _finales.Add(e); e.Cancel = _cancelarFinal; })
+                .Add(x => x.OnReset, () => _reinicios++);
+            parametros?.Invoke(p);
+        });
+
+    private static IReadOnlyList<AngleSharp.Dom.IElement> BotonesDePaso(IRenderedComponent<Wizard> cut) => cut.FindAll("ol > li > button");
+
+    private static AngleSharp.Dom.IElement PanelActivo(IRenderedComponent<Wizard> cut) => cut.Find("div.tab-pane.active");
+
+    private static void Siguiente(IRenderedComponent<Wizard> cut) => cut.Find("form").Submit();
+
+    // Render --------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void Render_Default_CardWithIndicatorPanelsAndFooter()
+    {
+        var cut = RenderAsistente();
+
+        var form = cut.Find("form");
+        form.ShouldHaveClasses("card", "theme-wizard").ShouldHaveNoDuplicateClasses();
+        cut.Find("form > div.card-header").ShouldHaveClasses("bg-body-highlight", "pt-3", "pb-2", "border-bottom-0");
+        cut.Find("form > div.card-body").ShouldHaveClasses("pt-4", "pb-0");
+        cut.Find("form > div.card-footer").ShouldHaveClasses("border-top-0");
+
+        var lista = cut.Find("div.card-header > ol");
+        lista.ShouldHaveClasses("nav", "justify-content-between", "nav-wizard", "nav-wizard-success").ShouldHaveAria("label", "Pasos del formulario");
+        var botones = BotonesDePaso(cut);
+        Assert.Equal(4, botones.Count);
+        botones[0].ShouldHaveClasses("nav-link", "text-start", "fw-semibold", "active").ShouldHaveAria("current", "step")
+            .ShouldHaveAria("label", "Paso 1 de 4: Cuenta");
+        Assert.Equal("button", botones[0].GetAttribute("type"));
+        Assert.False(botones[0].HasAttribute("disabled"));
+        Assert.All(botones.Skip(1), b => Assert.True(b.HasAttribute("disabled")));
+        botones[1].ShouldHaveAria("label", "Paso 2 de 4: Perfil, opcional").ShouldNotHaveAria("current");
+        Assert.Equal("1", botones[0].QuerySelector(".nav-item-circle")!.TextContent.Trim());
+        Assert.Equal("Cuenta", botones[0].QuerySelector("span.d-none.d-md-block.mt-1.fs-9")!.TextContent.Trim());
+        Assert.Contains("Opcional", botones[1].QuerySelector(".fs-10")!.TextContent, StringComparison.Ordinal);
+
+        var paneles = cut.FindAll("div.tab-content > div.tab-pane");
+        Assert.Equal(4, paneles.Count);
+        paneles[0].ShouldHaveClasses("active").ShouldHaveRole("group").ShouldHaveAria("labelledby", botones[0].Id!);
+        Assert.Equal("-1", paneles[0].GetAttribute("tabindex"));
+        Assert.Equal(paneles[0].Id, botones[0].GetAttribute("aria-controls"));
+        Assert.All(paneles.Skip(1), p => p.ShouldNotHaveClasses("active"));
+        // All steps are in the form (the fields of the previous ones are also sent in Static SSR).
+        Assert.NotNull(cut.Find("input#tarjeta"));
+
+        cut.Find("div.card-footer > div").ShouldHaveClasses("d-flex", "list-inline", "mb-0");
+        Assert.Empty(cut.FindAll("button.btn-link"));
+        var siguiente = cut.Find("div.card-footer button.btn-primary");
+        Assert.Equal("submit", siguiente.GetAttribute("type"));
+        Assert.Equal("Siguiente", siguiente.TextContent.Trim());
+        Assert.Null(siguiente.GetAttribute("name"));
+        // Without FormName there are no hidden state fields.
+        Assert.Empty(cut.FindAll("input[type=hidden][name^=p4b-wizard]"));
+    }
+
+    [Fact]
+    public void Render_ClassStyleAndAttributes_GoToFormAddedToThemeClasses()
+    {
+        var cut = RenderAsistente(p => p
+            .Add(x => x.Id, "alta")
+            .Add(x => x.Class, "mb-5 card")
+            .Add(x => x.Style, "max-width: 40rem")
+            .AddUnmatched("data-prueba", "1")
+            .AddUnmatched("aria-label", "Alta de cliente"));
+
+        var form = cut.Find("form");
+        form.ShouldHaveClasses("card", "theme-wizard", "mb-5").ShouldHaveNoDuplicateClasses().ShouldHaveAria("label", "Alta de cliente");
+        Assert.Equal("alta", form.Id);
+        Assert.Equal("max-width: 40rem", form.GetAttribute("style"));
+        Assert.Equal("1", form.GetAttribute("data-prueba"));
+    }
+
+    [Fact]
+    public void Render_Vertical_IndicatorInColumnWithMarkAndNoHeader()
+    {
+        var cut = RenderAsistente(p => p.Add(x => x.Vertical, true));
+
+        Assert.Empty(cut.FindAll("div.card-header"));
+        cut.Find("div.card-body > div").ShouldHaveClasses("row", "justify-content-between");
+        cut.Find("div.col-md-3").ShouldHaveClasses("order-md-1");
+        cut.Find("div.col-md-3 > div").ShouldHaveClasses("scrollbar", "mb-4");
+        cut.Find("div.col-md-8 > div.tab-content");
+        var lista = cut.Find("ol");
+        lista.ShouldHaveClasses("nav", "flex-nowrap", "nav-wizard", "nav-wizard-vertical-md").ShouldNotHaveClasses("nav-wizard-success");
+        var boton = BotonesDePaso(cut)[0];
+        boton.ShouldHaveClasses("nav-link", "py-0", "py-md-3").ShouldNotHaveClasses("fw-semibold");
+        Assert.NotNull(boton.QuerySelector(".nav-item-circle > .nav-item-icon"));
+        Assert.NotNull(boton.QuerySelector(".nav-item-circle > .check-icon svg"));
+        Assert.Equal("Cuenta", boton.QuerySelector(".nav-item-title")!.TextContent.Trim());
+        boton.QuerySelector("span.text-center")!.ShouldHaveClasses("d-inline-block", "d-md-flex", "align-items-center", "gap-3");
+    }
+
+    [Fact]
+    public void Render_SuccessShowCheckAndBreakpoint_ChangeIndicator()
+    {
+        var cut = RenderAsistente(p => p
+            .Add(x => x.Vertical, true)
+            .Add(x => x.Success, true)
+            .Add(x => x.ShowCheck, false)
+            .Add(x => x.Breakpoint, Breakpoint.Large));
+
+        cut.Find("ol").ShouldHaveClasses("nav-wizard-success", "nav-wizard-vertical-lg");
+        cut.Find("div.col-lg-3").ShouldHaveClasses("order-lg-1");
+        Assert.Empty(cut.FindAll(".check-icon"));
+        Assert.Empty(cut.FindAll(".nav-item-icon"));
+    }
+
+    [Fact]
+    public void Render_StepIcon_ReplacesNumber()
+    {
+        var cut = Render<Wizard>(p => p.Add(x => x.ChildContent, @<text>
+            <WizardStep Title="Uno" Icon="IconoUno">A</WizardStep>
+            <WizardStep Title="Dos">B</WizardStep>
+        </text>));
+
+        var circulos = cut.FindAll(".nav-item-circle");
+        Assert.NotNull(circulos[0].QuerySelector("i.icono-uno"));
+        Assert.Equal("2", circulos[1].TextContent.Trim());
+        Assert.Equal("Siguiente", cut.Find("div.card-footer button.btn-primary").TextContent.Trim());
+    }
+
+    [Fact]
+    public void Render_WithoutSteps_NoIndicatorOrFooter()
+    {
+        var cut = Render<Wizard>();
+
+        Assert.Empty(cut.FindAll("ol"));
+        Assert.Empty(cut.FindAll("div.card-footer"));
+        Assert.Null(cut.Instance.Current);
+        Assert.Equal(0, cut.Instance.CurrentIndex);
+    }
+
+    [Fact]
+    public void Render_OwnTexts_ReplaceLocalizedTexts()
+    {
+        var cut = RenderAsistente(p => p
+            .Add(x => x.NextText, "Continuar")
+            .Add(x => x.PreviousText, "Volver")
+            .Add(x => x.SkipText, "Omitir")
+            .Add(x => x.OptionalText, "Si quieres")
+            .Add(x => x.FinishText, "Terminar")
+            .Add(x => x.AriaLabel, "Alta"));
+        _modelo.Completa();
+
+        Assert.Equal("Continuar", cut.Find("div.card-footer button.btn-primary").TextContent.Trim());
+        cut.Find("ol").ShouldHaveAria("label", "Alta");
+        Assert.Contains("Si quieres", BotonesDePaso(cut)[1].TextContent, StringComparison.Ordinal);
+
+        Siguiente(cut);
+
+        Assert.Equal("Volver", cut.Find("button.btn-link.ps-0").TextContent.Trim());
+        Assert.Equal("Omitir", cut.Find("button.btn-link.me-2").TextContent.Trim());
+
+        Siguiente(cut);
+
+        Assert.Equal("Terminar", cut.Find("div.card-footer button.btn-primary").TextContent.Trim());
+    }
+
+    // Navigation and validation per step -------------------------------------------------------------------
+
+    [Fact]
+    public void Next_WithEmptyFields_DoesNotAdvanceAndValidatesOnlyStepFields()
+    {
+        var cut = RenderAsistente();
+
+        Siguiente(cut);
+
+        Assert.Equal(0, cut.Instance.CurrentIndex);
+        Assert.Empty(_cambios);
+        cut.Find("input#nombre").ShouldHaveClasses("is-invalid");
+        Assert.Contains("Escribe el nombre.", cut.Markup, StringComparison.Ordinal);
+        Assert.Contains("Escribe el email.", cut.Markup, StringComparison.Ordinal);
+        // The following steps do not show errors too early.
+        Assert.DoesNotContain("Escribe el teléfono.", cut.Markup, StringComparison.Ordinal);
+        Assert.DoesNotContain("Escribe la tarjeta.", cut.Markup, StringComparison.Ordinal);
+        cut.Find("input#tarjeta").ShouldNotHaveClasses("is-invalid");
+    }
+
+    [Fact]
+    public void Next_ValidStep_AdvancesMarksDoneAndFocusesPanel()
+    {
+        _modelo.Nombre = "Ana";
+        _modelo.Email = "ana@example.com";
+        var cut = RenderAsistente(p => p.Add(x => x.ActiveIndexChanged, (int i) => _paso = i));
+
+        Siguiente(cut);
+
+        Assert.Equal(1, cut.Instance.CurrentIndex);
+        Assert.Equal(1, _paso);
+        var cambio = Assert.Single(_cambios);
+        Assert.Equal(0, cambio.CurrentStep);
+        Assert.Equal(1, cambio.NewStep);
+        Assert.Equal(WizardNavigation.Next, cambio.Navigation);
+        Assert.Same(_modelo, cambio.EditContext.Model);
+
+        var botones = BotonesDePaso(cut);
+        botones[0].ShouldHaveClasses("done").ShouldNotHaveClasses("active", "complete").ShouldHaveAria("label", "Paso 1 de 4: Cuenta, completado");
+        botones[1].ShouldHaveClasses("active").ShouldHaveAria("current", "step");
+        Assert.False(botones[0].HasAttribute("disabled"));
+        Assert.True(botones[2].HasAttribute("disabled"));
+        Assert.Equal(cut.FindAll("div.tab-pane")[1].Id, PanelActivo(cut).Id);
+
+        var enfocado = Assert.IsType<ElementReference>(JSInterop.VerifyFocusAsyncInvoke().Arguments[0]);
+        Assert.False(string.IsNullOrEmpty(enfocado.Id));
+        Assert.Equal("Anterior", cut.Find("button.btn-link.ps-0").TextContent.Trim());
+    }
+
+    [Fact]
+    public void Next_TwoSteps_FirstCompletesForTheLine()
+    {
+        _modelo.Completa();
+        var cut = RenderAsistente();
+
+        Siguiente(cut);
+        Siguiente(cut);
+
+        var botones = BotonesDePaso(cut);
+        botones[0].ShouldHaveClasses("done", "complete");
+        botones[1].ShouldHaveClasses("done").ShouldNotHaveClasses("complete");
+        botones[2].ShouldHaveClasses("active");
+        Assert.Equal("Finalizar", cut.Find("div.card-footer button.btn-primary").TextContent.Trim());
+    }
+
+    [Fact]
+    public void Previous_WithoutValidating_GoesBackAndNotifies()
+    {
+        _modelo.Nombre = "Ana";
+        _modelo.Email = "ana@example.com";
+        var cut = RenderAsistente();
+        Siguiente(cut);
+
+        cut.Find("button.btn-link.ps-0").Click();
+
+        Assert.Equal(0, cut.Instance.CurrentIndex);
+        Assert.Equal(WizardNavigation.Previous, _cambios[^1].Navigation);
+        Assert.DoesNotContain("Escribe el teléfono.", cut.Markup, StringComparison.Ordinal);
+        Assert.Empty(cut.FindAll("button.btn-link.ps-0"));
+        // Can still go to step 2 through the indicator (already visited).
+        Assert.False(BotonesDePaso(cut)[1].HasAttribute("disabled"));
+    }
+
+    [Fact]
+    public void Skip_OptionalStep_PassesWithoutValidatingAndNotMarkedDone()
+    {
+        _modelo.Nombre = "Ana";
+        _modelo.Email = "ana@example.com";
+        var cut = RenderAsistente();
+        Siguiente(cut);
+
+        var saltar = cut.Find("button.btn-link.me-2");
+        Assert.Equal("Saltar", saltar.TextContent.Trim());
+        Assert.Equal("button", saltar.GetAttribute("type"));
+        saltar.Click();
+
+        Assert.Equal(2, cut.Instance.CurrentIndex);
+        Assert.Equal(WizardNavigation.Skip, _cambios[^1].Navigation);
+        Assert.True(cut.Instance.Steps[1].IsSkipped);
+        Assert.DoesNotContain("Escribe el teléfono.", cut.Markup, StringComparison.Ordinal);
+        BotonesDePaso(cut)[1].ShouldNotHaveClasses("done").ShouldHaveAria("label", "Paso 2 de 4: Perfil, opcional");
+        BotonesDePaso(cut)[0].ShouldHaveClasses("done", "complete");
+        // On a required step there is no "Skip".
+        Assert.Empty(cut.FindAll("button.btn-link.me-2"));
+    }
+
+    [Fact]
+    public async Task Skip_RequiredStep_DoesNothing()
+    {
+        var cut = RenderAsistente();
+        var saltado = true;
+
+        await cut.InvokeAsync(async () => saltado = await cut.Instance.SkipAsync());
+
+        Assert.False(saltado);
+        Assert.Equal(0, cut.Instance.CurrentIndex);
+    }
+
+    [Fact]
+    public void Fields_WithBlazorInput_ValidatesStepField()
+    {
+        _modelo.Nombre = "Ana";
+        _modelo.Email = "ana@example.com";
+        var cut = RenderAsistente();
+        Siguiente(cut);
+        cut.Find("button.btn-link.me-2").Click();
+
+        Siguiente(cut);
+
+        Assert.Equal(2, cut.Instance.CurrentIndex);
+        Assert.Empty(_finales);
+        cut.Find("input#tarjeta").ShouldHaveClasses("is-invalid");
+        Assert.Equal(["Escribe la tarjeta."], cut.Instance.CurrentEditContext.GetValidationMessages());
+    }
+
+    [Fact]
+    public void Finish_AllValid_RaisesOnFinishAndGoesToFinalStep()
+    {
+        _modelo.Completa();
+        var cut = RenderAsistente(p => p.Add(x => x.ActiveIndexChanged, (int i) => _paso = i));
+        Siguiente(cut);
+        Siguiente(cut);
+
+        Siguiente(cut);
+
+        var final = Assert.Single(_finales);
+        Assert.Same(_modelo, final.EditContext.Model);
+        Assert.True(cut.Instance.IsFinished);
+        Assert.Equal(3, cut.Instance.CurrentIndex);
+        Assert.Equal(3, _paso);
+        Assert.Equal("listo", PanelActivo(cut).QuerySelector("p")!.Id);
+        Assert.Empty(cut.FindAll("div.card-footer"));
+        var botones = BotonesDePaso(cut);
+        Assert.All(botones, b => Assert.True(b.HasAttribute("disabled")));
+        Assert.All(botones.Take(3), b => b.ShouldHaveClasses("done"));
+        botones[3].ShouldHaveClasses("active").ShouldHaveAria("current", "step");
+        // The move to "Done" does not go through OnStepChanging: OnFinish governs it.
+        Assert.Equal(2, _cambios.Count);
+    }
+
+    [Fact]
+    public void Finish_Cancelled_StaysOnLastStep()
+    {
+        _modelo.Completa();
+        _cancelarFinal = true;
+        var cut = RenderAsistente();
+        Siguiente(cut);
+        Siguiente(cut);
+
+        Siguiente(cut);
+
+        Assert.Single(_finales);
+        Assert.False(cut.Instance.IsFinished);
+        Assert.Equal(2, cut.Instance.CurrentIndex);
+        Assert.NotEmpty(cut.FindAll("div.card-footer"));
+    }
+
+    [Fact]
+    public void Finish_PreviousStepInvalid_GoesBackToThatStep()
+    {
+        _modelo.Completa();
+        var cut = RenderAsistente();
+        Siguiente(cut);
+        Siguiente(cut);
+        _modelo.Email = null;
+
+        Siguiente(cut);
+
+        Assert.Empty(_finales);
+        Assert.Equal(0, cut.Instance.CurrentIndex);
+        Assert.Equal(WizardNavigation.Jump, _cambios[^1].Navigation);
+        Assert.Contains("Escribe el email.", cut.Markup, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Finish_WithoutFinalStep_EndsAndMarksAllDone()
+    {
+        var cut = Render<Wizard>(p => p
+            .Add(x => x.OnFinish, (WizardFinishEventArgs e) => _finales.Add(e))
+            .Add(x => x.ChildContent, @<text><WizardStep Title="Uno">A</WizardStep><WizardStep Title="Dos">B</WizardStep></text>));
+
+        Siguiente(cut);
+        Siguiente(cut);
+
+        Assert.Single(_finales);
+        Assert.True(cut.Instance.IsFinished);
+        Assert.Equal(1, cut.Instance.CurrentIndex);
+        Assert.All(BotonesDePaso(cut), b => b.ShouldHaveClasses("done"));
+        // Without a final step you can keep reviewing.
+        Assert.False(BotonesDePaso(cut)[0].HasAttribute("disabled"));
+    }
+
+    [Fact]
+    public void Finish_SkippedOptionalStepWithErrors_DoesNotBlock()
+    {
+        _modelo.Nombre = "Ana";
+        _modelo.Email = "ana@example.com";
+        _modelo.Tarjeta = "4111";
+        var cut = RenderAsistente();
+        Siguiente(cut);
+        cut.Find("button.btn-link.me-2").Click();
+
+        Siguiente(cut);
+
+        Assert.Single(_finales);
+        Assert.True(cut.Instance.IsFinished);
+    }
+
+    [Fact]
+    public void OnStepChanging_Cancelled_StaysOnStep()
+    {
+        _modelo.Completa();
+        _cancelarCambio = true;
+        var cut = RenderAsistente(p => p.Add(x => x.ActiveIndexChanged, (int i) => _paso = 99));
+
+        Siguiente(cut);
+
+        Assert.Single(_cambios);
+        Assert.Equal(0, cut.Instance.CurrentIndex);
+        Assert.Equal(0, _paso);
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void Indicator_VisitedStep_GoesBackAndAdvancesValidatingIntermediate()
+    {
+        _modelo.Completa();
+        var cut = RenderAsistente();
+        Siguiente(cut);
+        Siguiente(cut);
+
+        BotonesDePaso(cut)[0].Click();
+
+        Assert.Equal(0, cut.Instance.CurrentIndex);
+        Assert.Equal(WizardNavigation.Jump, _cambios[^1].Navigation);
+        Assert.False(BotonesDePaso(cut)[2].HasAttribute("disabled"));
+
+        _modelo.Telefono = null;
+        BotonesDePaso(cut)[2].Click();
+
+        // Step 2 (not skipped) is no longer valid: it stays on it.
+        Assert.Equal(1, cut.Instance.CurrentIndex);
+        Assert.Contains("Escribe el teléfono.", cut.Markup, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Indicator_UnvisitedStep_IsDisabledAndGoToDoesNothing()
+    {
+        var cut = RenderAsistente();
+        bool? adelante = null, fuera = null;
+
+        await cut.InvokeAsync(async () =>
+        {
+            adelante = await cut.Instance.GoToAsync(2);
+            fuera = await cut.Instance.GoToAsync(-1);
+        });
+
+        Assert.False(adelante);
+        Assert.False(fuera);
+        Assert.Equal(0, cut.Instance.CurrentIndex);
+    }
+
+    [Fact]
+    public void ActiveIndex_ChangedFromOutside_GoesToStepWithoutValidating()
+    {
+        var cut = RenderAsistente(p => p.Add(x => x.ActiveIndex, 0));
+
+        cut.Render(p => p.Add(x => x.ActiveIndex, 2));
+
+        Assert.Equal(2, cut.Instance.CurrentIndex);
+        BotonesDePaso(cut)[2].ShouldHaveClasses("active");
+        Assert.False(BotonesDePaso(cut)[1].HasAttribute("disabled"));
+        Assert.Empty(_cambios);
+    }
+
+    [Fact]
+    public void ActiveIndex_Initial_StartsAtThatStep()
+    {
+        var cut = RenderAsistente(p => p.Add(x => x.ActiveIndex, 1));
+
+        Assert.Equal(1, cut.Instance.CurrentIndex);
+        Assert.Equal("Perfil", cut.Instance.Current!.Title);
+        Assert.True(cut.Instance.Steps[1].IsActive);
+        Assert.Equal(1, cut.Instance.Steps[1].Index);
+    }
+
+    [Fact]
+    public void StartOver_FromFinalStep_FirstStepAndOnReset()
+    {
+        _modelo.Completa();
+        var cut = RenderAsistente(p => p.Add(x => x.ActiveIndexChanged, (int i) => _paso = i));
+        Siguiente(cut);
+        Siguiente(cut);
+        Siguiente(cut);
+
+        var boton = cut.Find("#listo + button");
+        boton.ShouldHaveClasses("btn", "btn-primary", "px-6").ShouldHaveNoDuplicateClasses();
+        Assert.Equal("button", boton.GetAttribute("type"));
+        Assert.Equal("Volver a empezar", boton.TextContent.Trim());
+        boton.Click();
+
+        Assert.Equal(1, _reinicios);
+        Assert.Equal(0, cut.Instance.CurrentIndex);
+        Assert.Equal(0, _paso);
+        Assert.False(cut.Instance.IsFinished);
+        Assert.All(BotonesDePaso(cut).Skip(1), b => Assert.True(b.HasAttribute("disabled")));
+        Assert.All(BotonesDePaso(cut), b => b.ShouldNotHaveClasses("done"));
+        Assert.NotEmpty(cut.FindAll("div.card-footer"));
+    }
+
+    [Fact]
+    public void Next_StepWithoutKnownFields_DoesNotBlock()
+    {
+        var cut = Render<Wizard>(p => p.Add(x => x.Model, _modelo).Add(x => x.ChildContent, @<text>
+            <DataAnnotationsValidator />
+            <WizardStep Title="Uno"><InputText @bind-Value="_modelo.Nombre" /></WizardStep>
+            <WizardStep Title="Dos">B</WizardStep>
+        </text>));
+
+        Siguiente(cut);
+
+        Assert.Equal(1, cut.Instance.CurrentIndex);
+    }
+
+    [Fact]
+    public void EditContext_Own_IsUsedInsteadOfModel()
+    {
+        var contexto = new EditContext(_modelo);
+        var cut = Render<Wizard>(p => p.Add(x => x.EditContext, contexto).Add(x => x.ChildContent, Pasos));
+
+        Siguiente(cut);
+
+        Assert.Same(contexto, cut.Instance.CurrentEditContext);
+        Assert.Contains("Escribe el nombre.", contexto.GetValidationMessages());
+    }
+
+    [Fact]
+    public void Model_NewOnReset_CreatesAnotherEditContext()
+    {
+        var cut = RenderAsistente();
+        var anterior = cut.Instance.CurrentEditContext;
+
+        cut.Render(p => p.Add(x => x.Model, new AltaDePrueba()));
+
+        Assert.NotSame(anterior, cut.Instance.CurrentEditContext);
+        Assert.Equal(4, cut.Instance.Steps.Count);
+        Assert.Equal(4, BotonesDePaso(cut).Count);
+    }
+
+    // Keyboard and accessibility ----------------------------------------------------------------------------
+
+    [Fact]
+    public void Keyboard_EnterInField_IsNext()
+    {
+        _modelo.Nombre = "Ana";
+        _modelo.Email = "ana@example.com";
+        var cut = RenderAsistente();
+
+        // With interactivity "Next" is the only submit button: Enter in a field submits the form.
+        Assert.Single(cut.FindAll("button[type=submit]"));
+        Siguiente(cut);
+
+        Assert.Equal(1, cut.Instance.CurrentIndex);
+        Assert.Single(cut.FindAll("button[type=submit]"));
+    }
+
+    [Fact]
+    public void Accessibility_FinalStep_NamedButtonsAndPanelNamedByItsButton()
+    {
+        _modelo.Completa();
+        var cut = RenderAsistente();
+        Siguiente(cut);
+        Siguiente(cut);
+        Siguiente(cut);
+
+        var botones = BotonesDePaso(cut);
+        botones[2].ShouldHaveAria("label", "Paso 3 de 4: Pago, completado");
+        botones[3].ShouldHaveAria("label", "Paso 4 de 4: Hecho");
+        PanelActivo(cut).ShouldHaveAria("labelledby", botones[3].Id!);
+        Assert.All(cut.FindAll(".nav-item-circle > span"), s => Assert.Equal("true", s.GetAttribute("aria-hidden")));
+    }
+
+    [Fact]
+    public void Rtl_ArrowsInverted()
+    {
+        _modelo.Nombre = "Ana";
+        _modelo.Email = "ana@example.com";
+        var cut = Render<CascadingValue<Phydelta.Ph4Blazor.ThemeSettings>>(p => p
+            .Add(x => x.Value, new Phydelta.Ph4Blazor.ThemeSettings { IsRtl = true })
+            .Add(x => x.ChildContent, @<Wizard Model="_modelo">@Pasos</Wizard>));
+        var ltr = Render<Wizard>(p => p.Add(x => x.Model, new AltaDePrueba()).Add(x => x.ChildContent, Pasos));
+
+        Assert.NotEqual(ltr.Find("div.card-footer button.btn-primary svg").InnerHtml, cut.Find("button.btn-primary svg").InnerHtml);
+    }
+
+    // Lifecycle ---------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void Dispose_RemovedStep_DisappearsFromIndicator()
+    {
+        var mostrar = true;
+        var cut = Render<ContenedorDePrueba>(p => p.Add(x => x.ChildContent, @<Wizard>
+            <WizardStep Title="Uno">A</WizardStep>
+            @if (mostrar)
+            {
+              <WizardStep Title="Dos">B</WizardStep>
+            }
+            <WizardStep Title="Tres">C</WizardStep>
+        </Wizard>));
+        Assert.Equal(3, cut.FindAll("ol > li").Count);
+
+        mostrar = false;
+        cut.Render();
+
+        Assert.Equal(2, cut.FindAll("ol > li").Count);
+        Assert.Equal("Paso 2 de 2: Tres", cut.FindAll("ol > li > button")[1].GetAttribute("aria-label"));
+    }
+
+    [Fact]
+    public void Errors_IncorrectUse_Throw()
+    {
+        Assert.Throws<InvalidOperationException>(() => Render<WizardStep>(p => p.Add(x => x.Title, "Suelto")));
+        Assert.Throws<InvalidOperationException>(() => Render<WizardResetButton>());
+        Assert.Throws<InvalidOperationException>(() => Render<Wizard>(p => p
+            .Add(x => x.Model, _modelo)
+            .Add(x => x.EditContext, new EditContext(_modelo))));
+    }
+
+    // Render modes ------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void StaticSsr_WithFormName_HiddenFieldsAndSubmitButtonsWithTheirAction()
+    {
+        UsarStaticSsr();
+        var cut = RenderAsistente(p => p.Add(x => x.FormName, "alta").Add(x => x.ActiveIndex, 1));
+
+        Assert.Equal("alta", cut.Find("input[type=hidden][name=p4b-wizard]").GetAttribute("value"));
+        Assert.Equal("1", cut.Find("input[type=hidden][name=p4b-wizard-step]").GetAttribute("value"));
+        Assert.Equal("1", cut.Find("input[type=hidden][name=p4b-wizard-furthest]").GetAttribute("value"));
+        Assert.Equal("", cut.Find("input[type=hidden][name=p4b-wizard-skipped]").GetAttribute("value"));
+        Assert.Equal("false", cut.Find("input[type=hidden][name=p4b-wizard-finished]").GetAttribute("value"));
+
+        // Default button (Enter) before "Previous", which is also a submit button.
+        var envios = cut.FindAll("button[type=submit]");
+        Assert.True(envios[0].HasAttribute("hidden"));
+        Assert.Equal("next", envios[0].GetAttribute("value"));
+        Assert.Equal("p4b-wizard-action", envios[0].GetAttribute("name"));
+
+        var anterior = cut.Find("button.btn-link.ps-0");
+        Assert.Equal("submit", anterior.GetAttribute("type"));
+        Assert.Equal("prev", anterior.GetAttribute("value"));
+        Assert.True(anterior.HasAttribute("formnovalidate"));
+        var saltar = cut.Find("button.btn-link.me-2");
+        Assert.Equal("skip", saltar.GetAttribute("value"));
+        var siguiente = cut.Find("div.card-footer button.btn-primary");
+        Assert.Equal("next", siguiente.GetAttribute("value"));
+        Assert.Equal("p4b-wizard-action", siguiente.GetAttribute("name"));
+
+        var pasos = BotonesDePaso(cut);
+        Assert.Equal("submit", pasos[0].GetAttribute("type"));
+        Assert.Equal("step-0", pasos[0].GetAttribute("value"));
+        // The current one sends nothing and the unvisited ones stay disabled.
+        Assert.Equal("button", pasos[1].GetAttribute("type"));
+        Assert.Null(pasos[1].GetAttribute("name"));
+        Assert.True(pasos[2].HasAttribute("disabled"));
+        Assert.Equal("button", pasos[2].GetAttribute("type"));
+    }
+
+    [Fact]
+    public void StaticSsr_WithoutFormName_NoHiddenFields()
+    {
+        UsarStaticSsr();
+        var cut = RenderAsistente();
+
+        Assert.Empty(cut.FindAll("input[type=hidden][name^=p4b-wizard]"));
+        Assert.Equal("next", cut.Find("div.card-footer button.btn-primary").GetAttribute("value"));
+    }
+
+    [Fact]
+    public void StaticSsr_FinalStep_ResetSubmitButtonOrDisabled()
+    {
+        UsarStaticSsr();
+        var conNombre = RenderAsistente(p => p.Add(x => x.FormName, "alta").Add(x => x.ActiveIndex, 3));
+        var sinNombre = RenderAsistente(p => p.Add(x => x.ActiveIndex, 3));
+
+        var boton = conNombre.Find("#listo + button");
+        Assert.Equal("submit", boton.GetAttribute("type"));
+        Assert.Equal("reset", boton.GetAttribute("value"));
+        Assert.Equal("p4b-wizard-action", boton.GetAttribute("name"));
+        Assert.False(boton.HasAttribute("disabled"));
+        Assert.True(sinNombre.Find("#listo + button").HasAttribute("disabled"));
+    }
+
+    [Fact]
+    public void Prerender_SameMarkupAsInteractive()
+    {
+        UsarPrerender();
+        var cut = Render<Wizard>(p => p
+            .SetAssignedRenderMode(RenderMode.InteractiveServer)
+            .Add(x => x.Model, _modelo)
+            .Add(x => x.FormName, "alta")
+            .Add(x => x.ActiveIndex, 1)
+            .Add(x => x.ChildContent, Pasos));
+
+        Assert.Single(cut.FindAll("button[type=submit]"));
+        Assert.Equal("button", cut.Find("button.btn-link.ps-0").GetAttribute("type"));
+        Assert.Null(cut.Find("div.card-footer button.btn-primary").GetAttribute("name"));
+        Assert.Equal("button", BotonesDePaso(cut)[0].GetAttribute("type"));
+        Assert.Empty(JSInterop.Invocations);
+    }
+}

@@ -1,0 +1,584 @@
+@page "/integraciones/diagramas"
+@using Phydelta.Ph4Blazor.Integrations.CodeEditor
+@using Phydelta.Ph4Blazor.Integrations.Diagrams
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject IStringLocalizer<Diagramas> Localizador
+
+@* MermaidDiagram (#126, package Phydelta.Ph4Blazor.Integrations.Diagrams): Mermaid bundled. Without @rendermode: the page
+   receives the mode from the demo selector. With interactivity, the diagrams; in Static SSR, their text in a <pre>. It works
+   with the demo's strict CSP (DEMO_STRICT_CSP) without a nonce. The diagram texts have a version per language
+   in the code (they have braces and markup, which do not fit in the resources; ADR-018). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("IntroA") @MermaidDiagram.MermaidVersion@T.Html("IntroB") <strong>@RendererInfo.Name</strong>@(SinInteractividad ? " " + T["SinInteractividadTexto"] : "").
+</p>
+
+<Ejemplo Titulo="@T["TituloEditorVivo"]" Codigo="@CodigoEditor">
+  <Descripcion>
+    @T.Html("DescEditorVivo")
+  </Descripcion>
+  <ChildContent>
+    <div class="row g-3">
+      <div class="col-lg-5">
+        <CodeEditor @bind-Value="_vivo" Language="CodeEditorLanguage.PlainText" AriaLabel="@T["TextoDiagrama"]"
+                    Debounce="TimeSpan.FromMilliseconds(100)" Rows="14" />
+        <p class="small text-body-secondary mt-2 mb-0" aria-live="polite" data-estado-diagrama>
+          @(_errorVivo is null ? T["DiagramaValido"] : _errorVivo.Line is { } l ? T["ErrorEnLinea", l] : T["ErrorGenerico"])
+        </p>
+      </div>
+      <div class="col-lg-7">
+        <MermaidDiagram Definition="@_vivo" Title="@T["DiagEditor"]" ShowToolbar="true" FileName="flujo-de-alta"
+                        OnError="@(e => _errorVivo = e)" OnRendered="@(() => _errorVivo = null)" />
+      </div>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloClic"]" Codigo="@CodigoClic">
+  <Descripcion>
+    @T.Html("DescClic")
+  </Descripcion>
+  <ChildContent>
+    <MermaidDiagram Definition="@Proceso" Title="@T["DiagProceso"]" OnNodeClick="@(e => _nodo = e)" />
+    <p class="small mt-2 mb-0" aria-live="polite" data-nodo-pulsado>
+      @if (_nodo is null)
+      {
+        @T["PulsaNodo"]
+      }
+      else
+      {
+        @T.Html("NodoPulsado", _nodo.NodeId, _nodo.Text, _nodo.DiagramType)
+      }
+    </p>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloTipos"]" Codigo="@CodigoTipos">
+  <Descripcion>
+    @T.Html("DescTipos")
+  </Descripcion>
+  <ChildContent>
+    <div class="row g-4" data-galeria-diagramas>
+      @foreach (var (titulo, texto) in Galeria)
+      {
+        <div class="col-xl-6">
+          <h3 class="h6">@titulo</h3>
+          <MermaidDiagram Definition="@texto" Title="@titulo" />
+        </div>
+      }
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloZoom"]" Codigo="@CodigoZoom">
+  <Descripcion>
+    @T.Html("DescZoom")
+  </Descripcion>
+  <ChildContent>
+    <MermaidDiagram Definition="@Arquitectura" Title="@T["DiagArquitectura"]" Zoomable="true" Height="22rem" />
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloElk"]" Codigo="@CodigoElk">
+  <Descripcion>
+    @T.Html("DescElk")
+  </Descripcion>
+  <ChildContent>
+    <div class="row g-4" data-maquetacion>
+      <div class="col-xl-6">
+        <h3 class="h6"><code>dagre</code> (@T["PorDefecto"])</h3>
+        <MermaidDiagram Definition="@Dependencias" Title="@T["DiagDagre"]" />
+      </div>
+      <div class="col-xl-6">
+        <h3 class="h6"><code>Layout="elk"</code></h3>
+        <MermaidDiagram Definition="@Dependencias" Title="@T["DiagElk"]" Layout="elk" />
+      </div>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloConfiguracion"]" Codigo="@CodigoSeguro">
+  <Descripcion>
+    @T.Html("DescConfiguracion")
+  </Descripcion>
+  <ChildContent>
+    <div class="row g-4" data-configuracion-diagrama>
+      <div class="col-md-6">
+        <h3 class="h6">@T["ClavesProtegidas"]</h3>
+        <MermaidDiagram Definition="@ConDirectiva" Title="@T["DiagDirectiva"]" />
+      </div>
+      <div class="col-md-6">
+        <h3 class="h6"><code>AllowDiagramConfiguration="false"</code></h3>
+        <MermaidDiagram Definition="@ConFrontmatter" Title="@T["DiagFrontmatter"]" AllowDiagramConfiguration="false" />
+      </div>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloTemas"]" Codigo="@CodigoTemas">
+  <Descripcion>
+    @T.Html("DescTemas")
+  </Descripcion>
+  <ChildContent>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h3 class="h6">@T.Html("AutoConVariables")</h3>
+        <MermaidDiagram Definition="@Pequeno" Title="@T["DiagVariables"]" ThemeVariables="@Variables" />
+      </div>
+      <div class="col-md-4">
+        <h3 class="h6"><code>MermaidTheme.Forest</code></h3>
+        <MermaidDiagram Definition="@Pequeno" Title="@T["DiagForest"]" Theme="MermaidTheme.Forest" />
+      </div>
+      <div class="col-md-4">
+        <h3 class="h6"><code>MermaidTheme.Neutral</code></h3>
+        <MermaidDiagram Definition="@Pequeno" Title="@T["DiagNeutral"]" Theme="MermaidTheme.Neutral" />
+      </div>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(MermaidDiagram)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private bool Es => T.CulturaDeLosTextos.TwoLetterISOLanguageName == "es";
+
+    private string _vivo = "";
+
+    private MermaidErrorEventArgs? _errorVivo;
+    private MermaidNodeClickEventArgs? _nodo;
+
+    private bool SinInteractividad => AssignedRenderMode is null && !RendererInfo.IsInteractive;
+
+    protected override void OnInitialized() => _vivo = Es ? VivoEs : VivoEn;
+
+    private static readonly IReadOnlyDictionary<string, string> Variables = new Dictionary<string, string>
+    {
+        ["primaryColor"] = "var(--p4b-theme-success-bg-subtle, var(--bs-success-bg-subtle))",
+        ["primaryBorderColor"] = "var(--p4b-theme-success, var(--bs-success))",
+        ["lineColor"] = "var(--p4b-theme-success, var(--bs-success))",
+    };
+
+    private string Proceso => Es ? ProcesoEs : ProcesoEn;
+
+    private string Pequeno => Es ? PequenoEs : PequenoEn;
+
+    private string Arquitectura => Es ? ArquitecturaEs : ArquitecturaEn;
+
+    private string Dependencias => Es ? DependenciasEs : DependenciasEn;
+
+    private string ConDirectiva => Es ? ConDirectivaEs : ConDirectivaEn;
+
+    private string ConFrontmatter => Es ? ConFrontmatterEs : ConFrontmatterEn;
+
+    private IEnumerable<(string Titulo, string Texto)> Galeria => Es ? GaleriaEs : GaleriaEn;
+
+    private const string VivoEs = """
+        flowchart LR
+          A[Inicio del alta] --> B{¿Datos válidos?}
+          B -- Sí --> C[Guardar cliente]
+          B -- No --> D[Mostrar errores]
+          C --> E((Fin))
+          D --> A
+        """;
+
+    private const string VivoEn = """
+        flowchart LR
+          A[Start of sign-up] --> B{Valid data?}
+          B -- Yes --> C[Save customer]
+          B -- No --> D[Show errors]
+          C --> E((End))
+          D --> A
+        """;
+
+    private const string ProcesoEs = """
+        flowchart TD
+          A[Borrador] --> B[Revisión]
+          B -->|Cambios| A
+          B --> C[Aprobado]
+          C --> D[(Publicado)]
+        """;
+
+    private const string ProcesoEn = """
+        flowchart TD
+          A[Draft] --> B[Review]
+          B -->|Changes| A
+          B --> C[Approved]
+          C --> D[(Published)]
+        """;
+
+    private const string PequenoEs = """
+        flowchart LR
+          A[Idea] --> B[Nota] --> C[Proyecto]
+        """;
+
+    private const string PequenoEn = """
+        flowchart LR
+          A[Idea] --> B[Note] --> C[Project]
+        """;
+
+    private const string ArquitecturaEs = """
+        flowchart LR
+          subgraph Cliente
+            UI[Interfaz Blazor] --> CP[Paleta de órdenes]
+            UI --> ED[Editor de notas]
+            UI --> GR[Grafo de enlaces]
+          end
+          subgraph Servidor
+            API[API] --> IDX[Índice de búsqueda]
+            API --> ST[(Almacén de notas)]
+            API --> SYNC[Sincronización]
+            IDX --> ST
+          end
+          subgraph Externos
+            GIT[(Repositorio Git)]
+            LLM[Servicio de resúmenes]
+          end
+          CP --> API
+          ED --> API
+          GR --> API
+          SYNC --> GIT
+          API --> LLM
+          ST --> BK[(Copias de seguridad)]
+        """;
+
+    private const string ArquitecturaEn = """
+        flowchart LR
+          subgraph Client
+            UI[Blazor UI] --> CP[Command palette]
+            UI --> ED[Notes editor]
+            UI --> GR[Link graph]
+          end
+          subgraph Server
+            API[API] --> IDX[Search index]
+            API --> ST[(Notes store)]
+            API --> SYNC[Sync]
+            IDX --> ST
+          end
+          subgraph External
+            GIT[(Git repository)]
+            LLM[Summary service]
+          end
+          CP --> API
+          ED --> API
+          GR --> API
+          SYNC --> GIT
+          API --> LLM
+          ST --> BK[(Backups)]
+        """;
+
+    private const string DependenciasEs = """
+        flowchart TB
+          subgraph Paquetes
+            N[Núcleo] --> T[Temas]
+            N --> I[Iconos]
+            N --> G[Gráficas]
+          end
+          subgraph Integraciones
+            D[Diagramas] --> N
+            E[Editor] --> N
+            C[Editor de código] --> N
+            Q[QuickGrid] --> N
+          end
+          A[Aplicación] --> D
+          A --> E
+          A --> C
+          A --> Q
+          A --> T
+          D --> Z[Visor con zoom]
+          Z --> N
+        """;
+
+    private const string DependenciasEn = """
+        flowchart TB
+          subgraph Packages
+            N[Core] --> T[Themes]
+            N --> I[Icons]
+            N --> G[Charts]
+          end
+          subgraph Integrations
+            D[Diagrams] --> N
+            E[Editor] --> N
+            C[Code editor] --> N
+            Q[QuickGrid] --> N
+          end
+          A[Application] --> D
+          A --> E
+          A --> C
+          A --> Q
+          A --> T
+          D --> Z[Zoom viewer]
+          Z --> N
+        """;
+
+    private const string ConDirectivaEs = """
+        %%{init: {"htmlLabels": true, "themeCSS": ".node rect { fill: rgb(255, 0, 0) !important; }", "flowchart": {"curve": "step"}}}%%
+        flowchart LR
+          A[Texto] --> B[Diagrama]
+          A --> C[Error]
+        """;
+
+    private const string ConDirectivaEn = """
+        %%{init: {"htmlLabels": true, "themeCSS": ".node rect { fill: rgb(255, 0, 0) !important; }", "flowchart": {"curve": "step"}}}%%
+        flowchart LR
+          A[Text] --> B[Diagram]
+          A --> C[Error]
+        """;
+
+    private const string ConFrontmatterEs = """
+        ---
+        title: Título del frontmatter
+        config:
+          themeVariables:
+            primaryColor: "#ff0000"
+          flowchart:
+            curve: step
+        ---
+        flowchart LR
+          A[Texto] --> B[Diagrama]
+          A --> C[Error]
+        """;
+
+    private const string ConFrontmatterEn = """
+        ---
+        title: Front matter title
+        config:
+          themeVariables:
+            primaryColor: "#ff0000"
+          flowchart:
+            curve: step
+        ---
+        flowchart LR
+          A[Text] --> B[Diagram]
+          A --> C[Error]
+        """;
+
+    private static readonly (string Titulo, string Texto)[] GaleriaEs =
+    [
+        ("Secuencia", """
+            sequenceDiagram
+              participant U as Usuario
+              participant S as Servidor
+              U->>S: Iniciar sesión
+              S-->>U: Token de sesión
+              Note over U,S: Canal cifrado
+            """),
+        ("Clases", """
+            classDiagram
+              class Cliente {
+                +string Nombre
+                +Guardar()
+              }
+              class Pedido {
+                +decimal Total
+              }
+              Cliente "1" --> "*" Pedido
+            """),
+        ("Estados", """
+            stateDiagram-v2
+              [*] --> Borrador
+              Borrador --> Revisión
+              Revisión --> Publicado
+              Publicado --> [*]
+            """),
+        ("Entidad-relación", """
+            erDiagram
+              CLIENTE ||--o{ PEDIDO : realiza
+              PEDIDO ||--|{ LINEA : contiene
+            """),
+        ("Gantt", """
+            gantt
+              dateFormat YYYY-MM-DD
+              axisFormat %d/%m
+              tickInterval 1week
+              section Diseño
+                Prototipo :a1, 2026-01-05, 10d
+              section Desarrollo
+                Componentes :after a1, 20d
+                Pruebas :15d
+            """),
+        ("Tarta", """
+            pie
+              "Componentes" : 45
+              "Integraciones" : 25
+              "Temas" : 30
+            """),
+        ("Mapa mental", """
+            mindmap
+              root((Ph4Blazor))
+                Componentes
+                  Formularios
+                  Tablas
+                Integraciones
+                  Diagramas
+                Temas
+            """),
+        ("Cronología", """
+            timeline
+              2026-11 : Hitos M3 y M4
+              2026-12 : Versión 1.0
+                      : Diagramas Mermaid
+            """),
+    ];
+
+    private static readonly (string Titulo, string Texto)[] GaleriaEn =
+    [
+        ("Sequence", """
+            sequenceDiagram
+              participant U as User
+              participant S as Server
+              U->>S: Sign in
+              S-->>U: Session token
+              Note over U,S: Encrypted channel
+            """),
+        ("Classes", """
+            classDiagram
+              class Customer {
+                +string Name
+                +Save()
+              }
+              class Order {
+                +decimal Total
+              }
+              Customer "1" --> "*" Order
+            """),
+        ("States", """
+            stateDiagram-v2
+              [*] --> Draft
+              Draft --> Review
+              Review --> Published
+              Published --> [*]
+            """),
+        ("Entity-relationship", """
+            erDiagram
+              CUSTOMER ||--o{ ORDER : places
+              ORDER ||--|{ LINE : contains
+            """),
+        ("Gantt", """
+            gantt
+              dateFormat YYYY-MM-DD
+              axisFormat %d/%m
+              tickInterval 1week
+              section Design
+                Prototype :a1, 2026-01-05, 10d
+              section Development
+                Components :after a1, 20d
+                Testing :15d
+            """),
+        ("Pie", """
+            pie
+              "Components" : 45
+              "Integrations" : 25
+              "Themes" : 30
+            """),
+        ("Mind map", """
+            mindmap
+              root((Ph4Blazor))
+                Components
+                  Forms
+                  Tables
+                Integrations
+                  Diagrams
+                Themes
+            """),
+        ("Timeline", """
+            timeline
+              2026-11 : Milestones M3 and M4
+              2026-12 : Version 1.0
+                      : Mermaid diagrams
+            """),
+    ];
+
+    private const string CodigoEditor = """
+        @* Page.razor: the diagram follows the text of the editor *@
+        <CodeEditor @bind-Value="text" />
+        <MermaidDiagram Definition="@text" Title="Editor diagram" ShowToolbar="true" FileName="sign-up-flow"
+                        OnError="@(e => error = e)" OnRendered="@(() => error = null)" />
+
+        @code {
+            private string text = "flowchart LR\n  A[Draft] --> B[Review] --> C[Publish]";
+            private MermaidErrorEventArgs? error;
+        }
+        """;
+
+    private const string CodigoClic = """
+        @* Page.razor *@
+        <MermaidDiagram Definition="@Process" Title="Publishing process" OnNodeClick="@(e => node = e)" />
+        <p>Node @node?.NodeId (“@node?.Text”)</p>
+
+        @code {
+            private const string Process = "flowchart LR\n  Draft --> Review --> Publish";
+
+            private MermaidNodeClickEventArgs? node;
+        }
+        """;
+
+    private const string CodigoTipos = """
+        <MermaidDiagram Definition="@("sequenceDiagram\n  User->>Server: Sign in")" Title="Sequence" />
+        """;
+
+    private const string CodigoZoom = """
+        <MermaidDiagram Definition="@Architecture" Title="Architecture" Zoomable="true" Height="22rem" />
+
+        @code {
+            private const string Architecture = "flowchart LR\n  Browser --> Web[Web app] --> Db[(Database)]";
+        }
+        """;
+
+    private const string CodigoElk = """
+        // Program.cs (server and client): ELK served by the application (EPL-2.0, not included in the package).
+        builder.Services.AddPh4Blazor()
+            .AddMermaidDiagrams(o => o.LayoutLoaders.Add("lib/mermaid-layout-elk/mermaid-layout-elk.esm.min.js"));
+
+        @* Page.razor *@
+        <MermaidDiagram Definition="@Dependencies" Title="Dependencies with ELK" Layout="elk" />
+
+        @code {
+            private const string Dependencies = "flowchart TD\n  App --> Core\n  App --> Ui";
+        }
+        """;
+
+    private const string CodigoSeguro = """
+        // Program.cs: the same protection for all diagrams.
+        builder.Services.AddPh4Blazor()
+            .AddMermaidDiagrams(o =>
+            {
+                o.AllowDiagramConfiguration = false;
+                o.SecureKeys.Add("themeVariables"); // more protected keys
+                o.MaxEdges = 300;
+            });
+
+        @* Page.razor: a single diagram with untrusted text (written by users or agents) *@
+        <MermaidDiagram Definition="@Diagram" />
+        <MermaidDiagram Definition="@UserText" AllowDiagramConfiguration="false" />
+
+        @code {
+            private const string Diagram = "flowchart LR\n  A --> B";
+            private const string UserText = "flowchart LR\n  C --> D";
+        }
+        """;
+
+    private const string CodigoTemas = """
+        @* Page.razor: the colors of one diagram *@
+        <MermaidDiagram Definition="@Diagram" ThemeVariables="@(new Dictionary<string, string>
+        {
+            ["primaryColor"] = "var(--p4b-theme-success-bg-subtle, var(--bs-success-bg-subtle))",
+            ["primaryBorderColor"] = "var(--p4b-theme-success, var(--bs-success))",
+        })" />
+        <MermaidDiagram Definition="@Diagram" Theme="MermaidTheme.Forest" />
+
+        @code {
+            private const string Diagram = "flowchart LR\n  A --> B";
+        }
+
+        /* app.css: the same variables for all diagrams */
+        :root { --p4b-mermaid-primary-color: #e7f1ff; --p4b-mermaid-line-color: #6c757d; }
+        """;
+}

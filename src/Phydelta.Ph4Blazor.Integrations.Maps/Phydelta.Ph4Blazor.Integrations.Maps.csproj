@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <Description>Optional Ph4Blazor integration with Leaflet: maps with tile layers, markers with Blazor popups, clusters and a color filter tied to the light/dark theme.</Description>
+    <PackageTags>$(PackageTags);leaflet;maps;map;openstreetmap</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Phydelta.Ph4Blazor/Phydelta.Ph4Blazor.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Phydelta.Ph4Blazor.Tests" />
+  </ItemGroup>
+
+  <!-- Third-party license notices (Leaflet: BSD-2-Clause; Leaflet.markercluster and Leaflet.TileLayer.ColorFilter: MIT).
+       Their LICENSE.txt files ship with the static files in wwwroot/vendor/. Updated with scripts/actualizar-leaflet.mjs. -->
+  <ItemGroup>
+    <None Include="THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>

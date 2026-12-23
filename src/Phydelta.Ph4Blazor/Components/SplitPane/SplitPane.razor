@@ -1,0 +1,8 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@implements IAsyncDisposable
+
+<CascadingValue Value="this" IsFixed="true">
+  <div @ref="_element" @attributes="AdditionalAttributes" id="@Id" class="@ClassValue" style="@CombineStyle((string?)null)"
+       data-p4b-split-pane="">@ChildContent</div>
+</CascadingValue>

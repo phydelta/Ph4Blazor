@@ -1,0 +1,7 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<nav @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.ChatConversationList())" style="@CombineStyle((string?)null)"
+     aria-label="@(AriaLabel ?? GetAdditionalAttribute("aria-label") ?? GetText(Ph4TextKeys.ChatConversations))">
+  <ul class="@StyleProvider.ChatConversationListItems()">@ChildContent</ul>
+</nav>

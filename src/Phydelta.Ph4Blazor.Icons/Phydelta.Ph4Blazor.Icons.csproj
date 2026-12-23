@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <Description>Icon component for Blazor without JavaScript: Feather (inline SVG), Font Awesome Free (webfont) and Unicons (CSS classes).</Description>
+    <PackageTags>$(PackageTags);icons;feather;fontawesome;unicons;svg</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Phydelta.Ph4Blazor/Phydelta.Ph4Blazor.csproj" />
+  </ItemGroup>
+
+  <!-- Third-party license notices (Feather: MIT). The one for Font Awesome Free ships with its static files in
+       wwwroot/fontawesome/LICENSE.txt. -->
+  <ItemGroup>
+    <None Include="Licencias/*.txt" Pack="true" PackagePath="licencias/" />
+    <None Include="THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>

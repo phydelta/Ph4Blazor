@@ -1,0 +1,18 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<nav @attributes="AdditionalAttributes" id="@Id" aria-label="@(AriaLabel ?? GetText(Ph4TextKeys.BreadcrumbAriaLabel))" class="@CombineClass((string?)null)" style="@Estilo">
+  <ol class="@(new CssBuilder(StyleProvider.Breadcrumb()).AddClass(ListClass).Build())">
+    @if (Items is not null)
+    {
+      var elementos = Items as IReadOnlyList<BreadcrumbItemModel> ?? Items.ToList();
+      for (var i = 0; i < elementos.Count; i++)
+      {
+        var elemento = elementos[i];
+        var activo = i == elementos.Count - 1;
+        <BreadcrumbItem @key="i" Href="@elemento.Href" Active="activo">@elemento.Text</BreadcrumbItem>
+      }
+    }
+    @ChildContent
+  </ol>
+</nav>

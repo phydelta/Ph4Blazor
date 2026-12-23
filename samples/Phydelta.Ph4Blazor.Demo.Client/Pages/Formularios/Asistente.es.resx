@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Asistente · Formularios · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Asistente (wizard)</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Un formulario para completar una tarea en varios pasos. &lt;code&gt;Wizard&lt;/code&gt; es un &lt;code&gt;EditForm&lt;/code&gt; con el indicador de progreso del tema y los botones de navegación; cada &lt;code&gt;WizardStep&lt;/code&gt; valida solo sus campos al pulsar «Siguiente». Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploProgreso" xml:space="preserve">
+    <value>Indicador de progreso</value>
+  </data>
+  <data name="EjemploProgresoDescripcion" xml:space="preserve">
+    <value>Sin validador en el formulario ningún paso bloquea. Los pasos ya visitados se pueden pulsar en el indicador; «Finalizar» lleva al paso final (&lt;code&gt;Final&lt;/code&gt;), sin pie ni vuelta atrás.</value>
+  </data>
+  <data name="EjemploValidacion" xml:space="preserve">
+    <value>Con validación</value>
+  </data>
+  <data name="EjemploValidacionDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;DataAnnotationsValidator&lt;/code&gt; y un validador propio (contraseñas iguales y términos aceptados): cada paso valida solo sus campos y los mensajes de los siguientes no salen antes de tiempo. &lt;code&gt;OnStepChanging&lt;/code&gt; (cancelable) y &lt;code&gt;OnFinish&lt;/code&gt; avisan de cada cambio.</value>
+  </data>
+  <data name="EjemploVertical" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="EjemploVerticalDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Vertical="true"&lt;/code&gt;: el indicador va en columna a partir de &lt;code&gt;md&lt;/code&gt; (&lt;code&gt;Breakpoint&lt;/code&gt;) y los pasos completados muestran una marca (&lt;code&gt;ShowCheck&lt;/code&gt;).</value>
+  </data>
+  <data name="EventoCambioDePaso" xml:space="preserve">
+    <value>OnStepChanging: del paso {0} al {1} ({2}).</value>
+  </data>
+  <data name="EventoFinal" xml:space="preserve">
+    <value>OnFinish: alta de «{0}» completa (la demo no guarda nada).</value>
+  </data>
+</root>

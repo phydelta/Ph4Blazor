@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Spinners · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Spinners</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Spinner&lt;/code&gt; component. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Basic example</value>
+  </data>
+  <data name="Colores" xml:space="preserve">
+    <value>Colors</value>
+  </data>
+  <data name="ColoresDescripcion" xml:space="preserve">
+    <value>The ring uses &lt;code&gt;currentColor&lt;/code&gt;: &lt;code&gt;Color&lt;/code&gt; applies the text color utility.</value>
+  </data>
+  <data name="SpinnerQueCrece" xml:space="preserve">
+    <value>Growing spinner</value>
+  </data>
+  <data name="ColoresDelQueCrece" xml:space="preserve">
+    <value>Growing spinner colors</value>
+  </data>
+  <data name="Tamano" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="CargandoGrande" xml:space="preserve">
+    <value>Loading (large)...</value>
+  </data>
+  <data name="Botones" xml:space="preserve">
+    <value>Buttons</value>
+  </data>
+  <data name="BotonesDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Button.Loading&lt;/code&gt; sets the indicator (decorative), &lt;code&gt;aria-busy&lt;/code&gt; and disables the button. A &lt;code&gt;Spinner&lt;/code&gt; can also be used inside any button.</value>
+  </data>
+  <data name="CargandoPuntos" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+</root>

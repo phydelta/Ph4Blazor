@@ -1,0 +1,7 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.ProgressStacked())"
+     style="@CombineStyle(new StyleBuilder().AddStyle("height", Height))">
+  <CascadingValue Value="this" IsFixed="true">@ChildContent</CascadingValue>
+</div>

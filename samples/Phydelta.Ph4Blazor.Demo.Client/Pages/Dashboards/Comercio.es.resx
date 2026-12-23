@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Dashboard de comercio · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Dashboard de comercio electrónico</value>
+  </data>
+  <data name="Subtitulo" xml:space="preserve">
+    <value>Lo que está pasando ahora en tu tienda. Datos ficticios, sin backend.</value>
+  </data>
+  <data name="PedidosNuevos" xml:space="preserve">
+    <value>{0} pedidos nuevos</value>
+  </data>
+  <data name="PendientesDeTramitar" xml:space="preserve">
+    <value>Pendientes de tramitar</value>
+  </data>
+  <data name="PedidosEnEspera" xml:space="preserve">
+    <value>{0} pedidos</value>
+  </data>
+  <data name="EnEspera" xml:space="preserve">
+    <value>En espera</value>
+  </data>
+  <data name="ProductosAgotados" xml:space="preserve">
+    <value>{0} productos</value>
+  </data>
+  <data name="Agotados" xml:space="preserve">
+    <value>Agotados</value>
+  </data>
+  <data name="VentasTotales" xml:space="preserve">
+    <value>Ventas totales</value>
+  </data>
+  <data name="VentasTotalesSubtitulo" xml:space="preserve">
+    <value>Ingresos de todos los canales de venta, día a día</value>
+  </data>
+  <data name="Euros" xml:space="preserve">
+    <value>{0:N0} €</value>
+  </data>
+  <data name="Tendencia" xml:space="preserve">
+    <value>{0:+0.0;-0.0} %</value>
+  </data>
+  <data name="Numero" xml:space="preserve">
+    <value>{0:N0}</value>
+  </data>
+  <data name="Porcentaje" xml:space="preserve">
+    <value>{0:0} %</value>
+  </data>
+  <data name="PorcentajeDecimal" xml:space="preserve">
+    <value>{0:0.0} %</value>
+  </data>
+  <data name="Variacion" xml:space="preserve">
+    <value>{0:+0.0;-0.0} % frente al mes anterior</value>
+  </data>
+  <data name="EsteMes" xml:space="preserve">
+    <value>Este mes</value>
+  </data>
+  <data name="MesAnterior" xml:space="preserve">
+    <value>Mes anterior</value>
+  </data>
+  <data name="AriaVentas" xml:space="preserve">
+    <value>Gráfico de líneas: ventas diarias de este mes frente al anterior</value>
+  </data>
+  <data name="TotalPedidos" xml:space="preserve">
+    <value>Pedidos totales</value>
+  </data>
+  <data name="UltimosSieteDias" xml:space="preserve">
+    <value>Últimos 7 días</value>
+  </data>
+  <data name="Pedidos" xml:space="preserve">
+    <value>Pedidos</value>
+  </data>
+  <data name="AriaPedidos" xml:space="preserve">
+    <value>Gráfico de barras: pedidos por día en los últimos 7 días</value>
+  </data>
+  <data name="ClientesNuevos" xml:space="preserve">
+    <value>Clientes nuevos</value>
+  </data>
+  <data name="AriaClientes" xml:space="preserve">
+    <value>Gráfico de líneas: clientes nuevos por día en los últimos 7 días</value>
+  </data>
+  <data name="Cupones" xml:space="preserve">
+    <value>Cupones usados</value>
+  </data>
+  <data name="CuponPorcentaje" xml:space="preserve">
+    <value>Descuento porcentual</value>
+  </data>
+  <data name="CuponImporteFijo" xml:space="preserve">
+    <value>Importe fijo</value>
+  </data>
+  <data name="CuponEnvioGratis" xml:space="preserve">
+    <value>Envío gratis</value>
+  </data>
+  <data name="AriaCupones" xml:space="preserve">
+    <value>Gráfico de anillo: proporción de cada tipo de cupón</value>
+  </data>
+  <data name="ClientesDePago" xml:space="preserve">
+    <value>Clientes de pago</value>
+  </data>
+  <data name="DePago" xml:space="preserve">
+    <value>De pago</value>
+  </data>
+  <data name="SinPago" xml:space="preserve">
+    <value>Sin pago</value>
+  </data>
+  <data name="AriaPago" xml:space="preserve">
+    <value>Gráfico de anillo: clientes de pago y sin pago</value>
+  </data>
+  <data name="UltimasResenas" xml:space="preserve">
+    <value>Últimas reseñas</value>
+  </data>
+  <data name="UltimasResenasSubtitulo" xml:space="preserve">
+    <value>Busca, ordena y pagina lo que opinan los clientes de tus productos</value>
+  </data>
+  <data name="BuscarResenas" xml:space="preserve">
+    <value>Buscar reseñas</value>
+  </data>
+  <data name="ColumnaProducto" xml:space="preserve">
+    <value>Producto</value>
+  </data>
+  <data name="ColumnaCliente" xml:space="preserve">
+    <value>Cliente</value>
+  </data>
+  <data name="ColumnaValoracion" xml:space="preserve">
+    <value>Valoración</value>
+  </data>
+  <data name="ColumnaResena" xml:space="preserve">
+    <value>Reseña</value>
+  </data>
+  <data name="ColumnaEstado" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="ColumnaHace" xml:space="preserve">
+    <value>Hace</value>
+  </data>
+  <data name="EstadoAprobada" xml:space="preserve">
+    <value>Aprobada</value>
+  </data>
+  <data name="EstadoPendiente" xml:space="preserve">
+    <value>Pendiente</value>
+  </data>
+  <data name="EstadoRechazada" xml:space="preserve">
+    <value>Rechazada</value>
+  </data>
+  <data name="HaceHoras.One" xml:space="preserve">
+    <value>Hace {0} hora</value>
+  </data>
+  <data name="HaceHoras.Other" xml:space="preserve">
+    <value>Hace {0} horas</value>
+  </data>
+  <data name="ProductoAuriculares" xml:space="preserve">
+    <value>Auriculares inalámbricos</value>
+  </data>
+  <data name="ProductoReloj" xml:space="preserve">
+    <value>Reloj inteligente</value>
+  </data>
+  <data name="ProductoMochila" xml:space="preserve">
+    <value>Mochila de viaje</value>
+  </data>
+  <data name="ProductoLampara" xml:space="preserve">
+    <value>Lámpara de escritorio</value>
+  </data>
+  <data name="ProductoTeclado" xml:space="preserve">
+    <value>Teclado mecánico</value>
+  </data>
+  <data name="ProductoCafetera" xml:space="preserve">
+    <value>Cafetera espresso</value>
+  </data>
+  <data name="ProductoZapatillas" xml:space="preserve">
+    <value>Zapatillas de correr</value>
+  </data>
+  <data name="ProductoAltavoz" xml:space="preserve">
+    <value>Altavoz portátil</value>
+  </data>
+  <data name="ResenaAuriculares" xml:space="preserve">
+    <value>Suenan genial y la batería dura toda la semana.</value>
+  </data>
+  <data name="ResenaReloj" xml:space="preserve">
+    <value>Buena pantalla; la correa podría ser más suave.</value>
+  </data>
+  <data name="ResenaMochila" xml:space="preserve">
+    <value>Cabe todo lo que necesito para un fin de semana fuera.</value>
+  </data>
+  <data name="ResenaLampara" xml:space="preserve">
+    <value>Llegó rayada y la luz parpadea.</value>
+  </data>
+  <data name="ResenaTeclado" xml:space="preserve">
+    <value>Da gusto escribir y no hace demasiado ruido en la oficina.</value>
+  </data>
+  <data name="ResenaCafetera" xml:space="preserve">
+    <value>Buen café, aunque tarda un rato en calentarse.</value>
+  </data>
+  <data name="ResenaZapatillas" xml:space="preserve">
+    <value>Ligeras y cómodas desde la primera carrera.</value>
+  </data>
+  <data name="ResenaAltavoz" xml:space="preserve">
+    <value>Dejó de cargar a las dos semanas.</value>
+  </data>
+  <data name="MejoresRegiones" xml:space="preserve">
+    <value>Mejores regiones</value>
+  </data>
+  <data name="MejoresRegionesSubtitulo" xml:space="preserve">
+    <value>Usuarios, transacciones e ingresos por país</value>
+  </data>
+  <data name="ColumnaPais" xml:space="preserve">
+    <value>País</value>
+  </data>
+  <data name="ColumnaUsuarios" xml:space="preserve">
+    <value>Usuarios</value>
+  </data>
+  <data name="ColumnaTransacciones" xml:space="preserve">
+    <value>Transacciones</value>
+  </data>
+  <data name="ColumnaIngresos" xml:space="preserve">
+    <value>Ingresos</value>
+  </data>
+  <data name="ColumnaConversion" xml:space="preserve">
+    <value>Conversión</value>
+  </data>
+  <data name="PaisEspana" xml:space="preserve">
+    <value>España</value>
+  </data>
+  <data name="PaisFrancia" xml:space="preserve">
+    <value>Francia</value>
+  </data>
+  <data name="PaisAlemania" xml:space="preserve">
+    <value>Alemania</value>
+  </data>
+  <data name="PaisItalia" xml:space="preserve">
+    <value>Italia</value>
+  </data>
+  <data name="PaisPortugal" xml:space="preserve">
+    <value>Portugal</value>
+  </data>
+  <data name="PaisPaisesBajos" xml:space="preserve">
+    <value>Países Bajos</value>
+  </data>
+  <data name="UsuariosPorRegion" xml:space="preserve">
+    <value>Usuarios por región</value>
+  </data>
+  <data name="UsuariosPorRegionSubtitulo" xml:space="preserve">
+    <value>De dónde vienen tus visitantes</value>
+  </data>
+  <data name="AriaRegiones" xml:space="preserve">
+    <value>Gráfico de barras horizontales: usuarios por país</value>
+  </data>
+  <data name="PrevisionFrenteAReal" xml:space="preserve">
+    <value>Ingresos previstos y reales</value>
+  </data>
+  <data name="PrevisionFrenteARealSubtitulo" xml:space="preserve">
+    <value>Ingresos mensuales en miles de euros</value>
+  </data>
+  <data name="Real" xml:space="preserve">
+    <value>Real</value>
+  </data>
+  <data name="Prevision" xml:space="preserve">
+    <value>Previsión</value>
+  </data>
+  <data name="AriaPrevision" xml:space="preserve">
+    <value>Gráfico de barras: ingresos previstos y reales en los últimos 12 meses</value>
+  </data>
+  <data name="ClientesQueRepiten" xml:space="preserve">
+    <value>Clientes que repiten</value>
+  </data>
+  <data name="ClientesQueRepitenSubtitulo" xml:space="preserve">
+    <value>Porcentaje de clientes que vuelven a comprar</value>
+  </data>
+  <data name="SegundaCompra" xml:space="preserve">
+    <value>Segunda compra</value>
+  </data>
+  <data name="TerceraCompra" xml:space="preserve">
+    <value>Tercera compra</value>
+  </data>
+  <data name="CuartaCompra" xml:space="preserve">
+    <value>Cuarta compra</value>
+  </data>
+  <data name="AriaRepiten" xml:space="preserve">
+    <value>Gráfico de líneas: clientes que repiten en los últimos 12 meses</value>
+  </data>
+</root>

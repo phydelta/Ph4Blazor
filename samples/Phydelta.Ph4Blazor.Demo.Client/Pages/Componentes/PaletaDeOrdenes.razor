@@ -1,0 +1,192 @@
+@page "/componentes/paleta-de-ordenes"
+@using System.Globalization
+@inject IStringLocalizer<PaletaDeOrdenes> Localizador
+@inject IStringLocalizer<TextosDelMenu> TextosDelMenu
+
+@* Command palette (#105). Without @rendermode: the page receives the mode from the demo selector. It requires
+   interactivity: in Static SSR the palette is not drawn and the buttons that open it are disabled. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("IntroPaleta1") <KeyboardShortcut Keys="Mod+K" /> @T.Html("IntroPaleta2") <strong>@RendererInfo.Name</strong>.
+</p>
+
+<Ejemplo Titulo="@T["TituloPaginas"]" Codigo="@CodigoPrincipal">
+  <Descripcion>
+    @T["DescPaginas1"] <KeyboardShortcut Keys="Mod+K" /> @T.Html("DescPaginas2")
+    @T["UltimaOrden"] <strong>@(_ultima ?? T["Ninguna"])</strong>.
+  </Descripcion>
+  <ChildContent>
+    <Button Variant="ButtonVariant.Neutral" Color="Color.Primary" OnClick="() => _paleta!.ShowAsync()">
+      @T["AbrirPaleta"] <KeyboardShortcut Keys="Mod+K" Class="ms-1" />
+    </Button>
+    <CommandPalette @ref="_paleta" TItem="Orden" Search="BuscarAsync" RecentItems="_recientes"
+                    ItemText="o => o.Titulo" ItemHref="o => o.Href" ItemDetail="o => o.Detalle" ItemShortcut="o => o.Atajo"
+                    OnItemSelected="Elegir" HotkeyGroup="@T["General"]" />
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloPlantilla"]" Codigo="@CodigoPlantilla">
+  <Descripcion>
+    @T.Html("DescPlantilla")
+  </Descripcion>
+  <ChildContent>
+    <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" OnClick="() => _lentaVisible = true">@T["AbrirLenta"]</Button>
+    <CommandPalette TItem="Orden" Keys="@null" @bind-Visible="_lentaVisible" Search="BuscarDespacioAsync"
+                    ItemHref="o => o.Href" Placeholder="@T["BuscaComponente"]" OnItemSelected="Elegir">
+      <ItemTemplate>
+        <CommandHighlight Text="@context.Titulo" />
+        <small class="text-body-tertiary ms-2">@context.Href</small>
+      </ItemTemplate>
+    </CommandPalette>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(CommandPalette<>)" />
+<TablaDeParametros Tipo="typeof(CommandHighlight)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private sealed record Orden(string Titulo, string? Href = null, string? Detalle = null, string? Atajo = null);
+
+    private CommandPalette<Orden>? _paleta;
+    private bool _lentaVisible;
+    private string? _ultima;
+    private List<Orden> _recientes = [];
+    private Orden[] _paginas = [];
+    private Orden[] _acciones = [];
+
+    protected override void OnInitialized()
+    {
+        _recientes =
+        [
+            new(T["RecienteBotones"], "componentes/botones", T["DetalleBasicos"]),
+            new(T["RecienteModales"], "componentes/modales", T["DetalleInteractivos"]),
+        ];
+        _paginas =
+        [
+            .. DemoMenu.Traducir(DemoMenu.Menu, TextosDelMenu).Descendants()
+                .Where(i => i.Href is not null)
+                .Select(i => new Orden(i.Title, i.Href, string.IsNullOrEmpty(i.Href) ? "/" : i.Href))
+                .DistinctBy(o => o.Href),
+        ];
+        _acciones =
+        [
+            new(T["AccionNueva"], Atajo: "Mod+Alt+N"),
+            new(T["AccionSincronizar"], Atajo: "Mod+Shift+S"),
+            new(T["AccionBuscarContenido"], Atajo: "Mod+Shift+F"),
+        ];
+    }
+
+    private static bool Coincide(string texto, string consulta) =>
+        consulta.Split(' ', StringSplitOptions.RemoveEmptyEntries).All(palabra =>
+            CultureInfo.CurrentCulture.CompareInfo.IndexOf(texto, palabra, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) >= 0);
+
+    private Task<IEnumerable<CommandGroup<Orden>>> BuscarAsync(string texto, CancellationToken token)
+    {
+        IEnumerable<CommandGroup<Orden>> grupos =
+        [
+            new(T["GrupoPaginas"], [.. _paginas.Where(p => Coincide(p.Titulo, texto)).Take(8)]),
+            new(T["GrupoAcciones"], [.. _acciones.Where(a => Coincide(a.Titulo, texto))]),
+        ];
+        return Task.FromResult(grupos);
+    }
+
+    private async Task<IEnumerable<CommandGroup<Orden>>> BuscarDespacioAsync(string texto, CancellationToken token)
+    {
+        await Task.Delay(500, token);
+        return [new(T["GrupoComponentes"], [.. _paginas.Where(p => p.Href!.StartsWith("componentes/", StringComparison.Ordinal) && Coincide(p.Titulo, texto))])];
+    }
+
+    private void Elegir(Orden orden)
+    {
+        _ultima = orden.Titulo;
+        if (orden.Href is not null)
+        {
+            _recientes = [orden, .. _recientes.Where(r => r.Href != orden.Href).Take(4)];
+        }
+    }
+
+    private const string CodigoPrincipal = """
+        <CommandPalette @ref="palette" TItem="Command" Search="SearchAsync" RecentItems="RecentItems"
+                        ItemText="c => c.Title" ItemHref="c => c.Href" ItemDetail="c => c.Detail"
+                        ItemShortcut="c => c.Shortcut" OnItemSelected="Choose" />
+        <Button OnClick="() => palette.ShowAsync()">Open the palette</Button>
+
+        @code {
+            private CommandPalette<Command>? palette;
+
+            private readonly List<Command> RecentItems = [];
+
+            private sealed record Command(string Title, string? Href = null, string? Detail = null, string? Shortcut = null);
+
+            private static readonly Command[] Pages =
+            [
+                new("Buttons", "components/buttons", "Components"),
+                new("Modals", "components/modals", "Components"),
+            ];
+
+            private static readonly Command[] Actions =
+            [
+                new("New page", Shortcut: "Mod+Alt+N"),
+                new("Sync", Shortcut: "Mod+Shift+S"),
+            ];
+
+            private Task<IEnumerable<CommandGroup<Command>>> SearchAsync(string query, CancellationToken token)
+            {
+                IEnumerable<CommandGroup<Command>> groups =
+                [
+                    new("Pages", Pages.Where(p => Matches(p.Title, query)).ToList()),
+                    new("Actions", Actions.Where(a => Matches(a.Title, query)).ToList()),
+                ];
+                return Task.FromResult(groups);
+            }
+
+            private static bool Matches(string text, string query) =>
+                text.Contains(query, StringComparison.OrdinalIgnoreCase);
+
+            private void Choose(Command command)
+            {
+                RecentItems.Remove(command);
+                RecentItems.Insert(0, command);
+            }
+        }
+        """;
+
+    private const string CodigoPlantilla = """
+        <Button OnClick="() => visible = true">Open the palette</Button>
+        <CommandPalette TItem="Command" Keys="@null" @bind-Visible="visible" Search="SearchPagesAsync" ItemHref="c => c.Href">
+          <ItemTemplate>
+            <CommandHighlight Text="@context.Title" />
+            <small class="text-body-tertiary ms-2">@context.Href</small>
+          </ItemTemplate>
+        </CommandPalette>
+
+        @code {
+            private bool visible;
+
+            private sealed record Command(string Title, string? Href = null);
+
+            private static readonly Command[] Pages =
+            [
+                new("Buttons", "components/buttons"),
+                new("Modals", "components/modals"),
+            ];
+
+            private async Task<IEnumerable<CommandGroup<Command>>> SearchPagesAsync(string query, CancellationToken token)
+            {
+                // A slow search, for example an HTTP call; the palette cancels it when the query changes.
+                await Task.Delay(500, token);
+
+                var matches = Pages.Where(p => p.Title.Contains(query, StringComparison.OrdinalIgnoreCase)).ToList();
+                return [new("Components", matches)];
+            }
+        }
+        """;
+}

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Selección múltiple · Tablas · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Selección múltiple</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Con &lt;code&gt;Selectable&lt;/code&gt; la tabla añade una columna de casillas y una casilla en la cabecera que selecciona o deselecciona las filas de la página (indeterminada si hay unas sí y otras no). La selección se enlaza con &lt;code&gt;@bind-SelectedItems&lt;/code&gt; y se mantiene al cambiar de página, ordenar o buscar. Mientras haya filas seleccionadas, &lt;code&gt;BulkActions&lt;/code&gt; sustituye a &lt;code&gt;ToolbarContent&lt;/code&gt; (el botón «Nuevo»). Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="Ejemplo" xml:space="preserve">
+    <value>Ejemplo</value>
+  </data>
+  <data name="Nuevo" xml:space="preserve">
+    <value>Nuevo</value>
+  </data>
+  <data name="Seleccionadas" xml:space="preserve">
+    <value>{0} seleccionadas</value>
+  </data>
+  <data name="AccionesEnBloque" xml:space="preserve">
+    <value>Acciones en bloque</value>
+  </data>
+  <data name="Borrar" xml:space="preserve">
+    <value>Borrar</value>
+  </data>
+  <data name="Archivar" xml:space="preserve">
+    <value>Archivar</value>
+  </data>
+  <data name="Aplicar" xml:space="preserve">
+    <value>Aplicar</value>
+  </data>
+  <data name="PulsaParaVer" xml:space="preserve">
+    <value>Pulsa el botón para ver las filas seleccionadas.</value>
+  </data>
+  <data name="VerSeleccionadas" xml:space="preserve">
+    <value>Ver filas seleccionadas</value>
+  </data>
+  <data name="Nueva" xml:space="preserve">
+    <value>Nueva {0}</value>
+  </data>
+  <data name="Anadida" xml:space="preserve">
+    <value>Añadida «{0}».</value>
+  </data>
+  <data name="Borradas" xml:space="preserve">
+    <value>Borradas: {0}.</value>
+  </data>
+  <data name="Archivadas" xml:space="preserve">
+    <value>Archivadas: {0}.</value>
+  </data>
+</root>

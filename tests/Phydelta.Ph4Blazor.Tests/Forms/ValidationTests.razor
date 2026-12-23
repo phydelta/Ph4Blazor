@@ -1,0 +1,261 @@
+@inherits Ph4BlazorTestContext
+
+@* ThemeFieldCssClassProvider, FieldValidationClasses, FormValidationMessage and FormValidationSummary (#20). *@
+
+@code {
+    private readonly ModeloDePrueba _modelo = new();
+
+    // ThemeFieldCssClassProvider --------------------------------------------------------------------------
+
+    [Fact]
+    public void Provider_FieldWithErrors_IsInvalid()
+    {
+        var contexto = new EditContext(_modelo);
+        var proveedor = ThemeFieldCssClassProvider.Install(contexto, new Bootstrap5StyleProvider());
+        var campo = contexto.Field(nameof(ModeloDePrueba.Nombre));
+        var store = new ValidationMessageStore(contexto);
+
+        Assert.Equal("", contexto.FieldCssClass(campo));
+        store.Add(campo, "Mal");
+        Assert.Equal("is-invalid", contexto.FieldCssClass(campo));
+        Assert.Same(proveedor, ThemeFieldCssClassProvider.GetInstalled(contexto));
+        Assert.False(proveedor.ShowValid);
+    }
+
+    [Fact]
+    public async Task Provider_WithShowValid_ValidOnChangeOrFormValidation()
+    {
+        var contexto = new EditContext(_modelo);
+        var proveedor = ThemeFieldCssClassProvider.Install(contexto, new Bootstrap5StyleProvider(), showValid: true);
+        var nombre = contexto.Field(nameof(ModeloDePrueba.Nombre));
+        var email = contexto.Field(nameof(ModeloDePrueba.Email));
+
+        Assert.Equal("", contexto.FieldCssClass(nombre));
+        contexto.NotifyFieldChanged(nombre);
+        Assert.Equal("is-valid", contexto.FieldCssClass(nombre));
+        Assert.Equal("", contexto.FieldCssClass(email));
+
+        await contexto.ValidateAsync(Xunit.TestContext.Current.CancellationToken);
+
+        Assert.Equal("is-valid", contexto.FieldCssClass(email));
+        Assert.True(proveedor.IsValidShown(contexto, email));
+    }
+
+    [Fact]
+    public async Task Provider_ReinstallKeepsAlreadyValid()
+    {
+        var contexto = new EditContext(_modelo);
+        ThemeFieldCssClassProvider.Install(contexto, new Bootstrap5StyleProvider());
+        await contexto.ValidateAsync(Xunit.TestContext.Current.CancellationToken);
+
+        ThemeFieldCssClassProvider.Install(contexto, new Bootstrap5StyleProvider(), showValid: true);
+
+        Assert.Equal("is-valid", contexto.FieldCssClass(contexto.Field(nameof(ModeloDePrueba.Nombre))));
+    }
+
+    [Fact]
+    public void Provider_NotInstalled_GetInstalledIsNull()
+    {
+        Assert.Null(ThemeFieldCssClassProvider.GetInstalled(new EditContext(_modelo)));
+    }
+
+    [Fact]
+    public void Provider_NullArguments_Throw()
+    {
+        Assert.Throws<ArgumentNullException>(() => new ThemeFieldCssClassProvider(null!));
+        Assert.Throws<ArgumentNullException>(() => ThemeFieldCssClassProvider.Install(null!, new Bootstrap5StyleProvider()));
+    }
+
+    [Fact]
+    public void Provider_WithPhoenixTheme_UsesItsClasses()
+    {
+        var contexto = new EditContext(_modelo);
+        ThemeFieldCssClassProvider.Install(contexto, new Phydelta.Ph4Blazor.Themes.Phoenix.PhoenixStyleProvider());
+        var store = new ValidationMessageStore(contexto);
+        store.Add(contexto.Field(nameof(ModeloDePrueba.Nombre)), "Mal");
+
+        Assert.Equal("is-invalid", contexto.FieldCssClass(contexto.Field(nameof(ModeloDePrueba.Nombre))));
+    }
+
+    // FieldValidationClasses ------------------------------------------------------------------------------
+
+    [Fact]
+    public void FieldValidationClasses_WithBlazorInputs_ThemeClassesInsteadOfBlazorOnes()
+    {
+        _modelo.Email = "mark@example.com";
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FieldValidationClasses ShowValid="true" />
+                            <InputText id="nombre" class="form-control" @bind-Value="_modelo.Nombre" />
+                            <InputText id="email" class="form-control" @bind-Value="_modelo.Email" />
+                          </EditForm>);
+        Assert.Equal("form-control", cut.Find("#nombre").GetAttribute("class"));
+
+        cut.Find("form").Submit();
+
+        cut.Find("#nombre").ShouldHaveClasses("form-control", "is-invalid").ShouldNotHaveClasses("invalid", "modified");
+        cut.Find("#email").ShouldHaveClasses("form-control", "is-valid").ShouldNotHaveClasses("valid");
+    }
+
+    [Fact]
+    public void FieldValidationClasses_WithOwnProvider_InstallsItAndControlsRespectIt()
+    {
+        var propio = new ProveedorConstante("mio");
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FieldValidationClasses Provider="propio" />
+                            <FormInput @bind-Value="_modelo.Nombre" />
+                          </EditForm>);
+
+        var contexto = cut.FindComponent<EditForm>().Instance.EditContext!;
+        Assert.Null(ThemeFieldCssClassProvider.GetInstalled(contexto));
+        cut.Find("input").ShouldHaveClasses("form-control", "mio");
+    }
+
+    [Fact]
+    public void FieldValidationClasses_OutsideEditForm_Throws()
+    {
+        var ex = Assert.Throws<InvalidOperationException>(() => Render(@<FieldValidationClasses />));
+
+        Assert.Contains("EditForm", ex.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void FieldValidationClasses_RendersNothing()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><FieldValidationClasses /></EditForm>);
+
+        Assert.Empty(cut.Find("form").Children);
+    }
+
+    // FormValidationMessage -------------------------------------------------------------------------------
+
+    [Fact]
+    public void FormValidationMessage_WithoutErrors_RendersNothing()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><FormValidationMessage For="() => _modelo.Nombre" /></EditForm>);
+
+        Assert.Empty(cut.Find("form").Children);
+    }
+
+    [Fact]
+    public void FormValidationMessage_WithErrors_InvalidFeedbackWithIdAndAttributes()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormValidationMessage For="() => _modelo.Nombre" Id="nombre-error" Class="mt-0" Style="color: red" data-prueba="x" />
+                          </EditForm>);
+
+        cut.Find("form").Submit();
+
+        var mensaje = cut.Find("div#nombre-error");
+        mensaje.ShouldHaveClasses("invalid-feedback", "d-block", "mt-0").ShouldHaveNoDuplicateClasses();
+        Assert.Equal("color: red", mensaje.GetAttribute("style"));
+        Assert.Equal("x", mensaje.GetAttribute("data-prueba"));
+        Assert.Equal("Escribe el nombre.", mensaje.TextContent);
+    }
+
+    [Fact]
+    public void FormValidationMessage_AsTooltip_InvalidTooltip()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormValidationMessage For="() => _modelo.Nombre" Tooltip="true" />
+                          </EditForm>);
+
+        cut.Find("form").Submit();
+
+        cut.Find("div").ShouldHaveClasses("invalid-tooltip", "d-block");
+    }
+
+    [Fact]
+    public void FormValidationMessage_OutsideEditForm_Throws()
+    {
+        Assert.Throws<InvalidOperationException>(() => Render(@<FormValidationMessage For="() => _modelo.Nombre" />));
+    }
+
+    // FormValidationSummary -------------------------------------------------------------------------------
+
+    [Fact]
+    public void FormValidationSummary_WithErrors_AlertWithList()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormValidationSummary Title="Revisa el formulario" Class="mb-4" Id="resumen" />
+                          </EditForm>);
+        Assert.Empty(cut.FindAll("[role=alert]"));
+
+        cut.Find("form").Submit();
+
+        var alerta = cut.Find("div#resumen");
+        alerta.ShouldHaveRole("alert").ShouldHaveClasses("alert", "mb-4");
+        Assert.Equal("Revisa el formulario", cut.Find("div#resumen > h4").TextContent);
+        var lista = cut.Find("div#resumen ul");
+        lista.ShouldHaveClasses("mb-0", "ps-3");
+        var mensajes = lista.QuerySelectorAll("li").Select(li => li.TextContent).ToArray();
+        Assert.Contains("Escribe el nombre.", mensajes);
+        Assert.Contains("Elige un plan.", mensajes);
+        Assert.Equal(mensajes.Length, mensajes.Distinct().Count());
+    }
+
+    [Fact]
+    public void FormValidationSummary_WithColorAndVariant_UsesAlertClasses()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormValidationSummary Color="Color.Warning" Variant="AlertVariant.Outline" />
+                          </EditForm>);
+
+        cut.Find("form").Submit();
+
+        cut.Find("[role=alert]").ShouldHaveClasses("alert", "alert-outline-warning");
+        Assert.Empty(cut.FindAll("h4"));
+    }
+
+    [Fact]
+    public void FormValidationSummary_WithModel_OnlyThatObjectsErrors()
+    {
+        var otro = new ModeloDePrueba();
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormValidationSummary Model="otro" />
+                          </EditForm>);
+        var contexto = cut.FindComponent<EditForm>().Instance.EditContext!;
+        var store = new ValidationMessageStore(contexto);
+        store.Add(new FieldIdentifier(otro, string.Empty), "Error del otro.");
+        cut.InvokeAsync(contexto.NotifyValidationStateChanged);
+
+        Assert.Equal(["Error del otro."], cut.FindAll("li").Select(li => li.TextContent));
+    }
+
+    [Fact]
+    public void FormValidationSummary_OutsideEditForm_Throws()
+    {
+        Assert.Throws<InvalidOperationException>(() => Render(@<FormValidationSummary />));
+    }
+
+    // Static SSR: the POST validates on the server and renders the errors in the response ----------------------
+
+    [Fact]
+    public async Task StaticSsr_ValidateAsInPost_MessagesAndClassesInHtml()
+    {
+        UsarStaticSsr();
+        var cut = Render(@<EditForm Model="_modelo" FormName="validacion" Enhance="true">
+                            <DataAnnotationsValidator />
+                            <FormValidationSummary />
+                            <FormField Label="Nombre" InputId="nombre"><FormInput @bind-Value="_modelo.Nombre" /></FormField>
+                          </EditForm>);
+        var contexto = cut.FindComponent<EditForm>().Instance.EditContext!;
+
+        await cut.InvokeAsync(() => contexto.ValidateAsync(Xunit.TestContext.Current.CancellationToken));
+
+        Assert.NotNull(cut.Find("[role=alert] li"));
+        cut.Find("input#nombre").ShouldHaveClasses("is-invalid");
+        Assert.Equal("Escribe el nombre.", cut.Find("#nombre-error").TextContent);
+        Assert.NotNull(cut.Find("form[data-enhance]"));
+    }
+
+    private sealed class ProveedorConstante(string clase) : FieldCssClassProvider
+    {
+        public override string GetFieldCssClass(EditContext editContext, in FieldIdentifier fieldIdentifier) => clase;
+    }
+}

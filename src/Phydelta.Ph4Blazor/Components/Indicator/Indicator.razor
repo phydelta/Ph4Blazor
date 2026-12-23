@@ -1,0 +1,30 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@if (Href is not null)
+{
+  <a @attributes="AdditionalAttributes" id="@Id" class="@Clases" style="@CombineStyle((string?)null)" href="@Href">@Contenido</a>
+}
+else if (OnClick.HasDelegate)
+{
+  <button @attributes="AdditionalAttributes" type="button" id="@Id" class="@Clases" style="@CombineStyle((string?)null)"
+          @onclick="OnClick">@Contenido</button>
+}
+else
+{
+  <span @attributes="AdditionalAttributes" id="@Id" class="@Clases" style="@CombineStyle((string?)null)">@Contenido</span>
+}
+
+@code {
+    private RenderFragment Contenido => @<text>
+      @ChildContent
+      @if (Show && Count is not null)
+      {
+        <span class="@StyleProvider.IndicatorNumber()" aria-hidden="@(AriaLabel is null ? null : "true")">@TextoContador</span>
+      }
+      @if (Show && !string.IsNullOrEmpty(AriaLabel))
+      {
+        <span class="@StyleProvider.VisuallyHidden()">@AriaLabel</span>
+      }
+    </text>;
+}

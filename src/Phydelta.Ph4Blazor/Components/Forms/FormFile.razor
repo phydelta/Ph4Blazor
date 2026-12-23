@@ -1,0 +1,7 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<InputFile @attributes="AdditionalAttributes" id="@(Id ?? FormField?.InputId)" class="@CombineClass(StyleProvider.FormInput(CurrentSize))"
+           style="@CombineStyle((string?)null)" multiple="@(Multiple ? (object)true : GetAdditionalAttribute("multiple"))"
+           aria-describedby="@FormFieldContext.Join(GetAdditionalAttribute("aria-describedby") as string, FormField?.DescribedBy)"
+           OnChange="OnChange" />

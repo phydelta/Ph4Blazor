@@ -1,0 +1,104 @@
+@using Phydelta.Ph4Blazor.Tests.Infrastructure
+@inherits Ph4BlazorTestContext
+
+@* EmptyState (#32). *@
+
+@code {
+    [Fact]
+    public void Render_Full_IconTitleDescriptionAndActions()
+    {
+        var cut = Render(@<EmptyState Title="Sin pedidos" Description="Cuando entre uno aparecerá aquí.">
+                            <Icon><i class="carrito"></i></Icon>
+                            <Actions><a class="btn btn-primary" href="pedidos/nuevo">Crear</a></Actions>
+                          </EmptyState>);
+
+        cut.MarkupMatches("""
+            <div class="text-center py-5">
+              <div class="d-inline-block mb-3 fs-1 lh-1 text-body-quaternary" aria-hidden="true"><i class="carrito"></i></div>
+              <h3 class="h4 mb-2">Sin pedidos</h3>
+              <div class="text-body-tertiary mb-0 mx-auto p4b-empty-state-text">Cuando entre uno aparecerá aquí.</div>
+              <div class="d-flex flex-wrap justify-content-center gap-2 mt-4"><a class="btn btn-primary" href="pedidos/nuevo">Crear</a></div>
+            </div>
+            """);
+    }
+
+    [Fact]
+    public void Render_WithoutTitle_UsesLocalizedText()
+    {
+        var cut = Render(@<EmptyState />);
+
+        Assert.Equal("No hay nada que mostrar", cut.Find("h3").TextContent);
+    }
+
+    [Fact]
+    public void Render_WithoutTitleInEnglish_UsesEnglishText()
+    {
+        using var _ = new CulturaDePrueba("en-US");
+
+        var cut = Render(@<EmptyState />);
+
+        Assert.Equal("Nothing to show", cut.Find("h3").TextContent);
+    }
+
+    [Fact]
+    public void Render_EmptyTitle_DoesNotRenderTitle()
+    {
+        var cut = Render(@<EmptyState Title="" Description="Nada" HeadingLevel="2" />);
+
+        Assert.Empty(cut.FindAll("h2, h3"));
+    }
+
+    [Fact]
+    public void Render_LightAndDarkImages_OnePerSchemeInPlaceOfIcon()
+    {
+        var cut = Render(@<EmptyState ImageSrc="clara.png" DarkImageSrc="oscura.png" ImageAlt="Caja vacía" Title="T">
+                            <Icon><i class="ignorado"></i></Icon>
+                          </EmptyState>);
+
+        var imagenes = cut.FindAll("img");
+        Assert.Equal(2, imagenes.Count);
+        imagenes[0].ShouldHaveClasses("img-fluid", "p4b-empty-state-image", "d-dark-none");
+        imagenes[1].ShouldHaveClasses("img-fluid", "p4b-empty-state-image", "d-light-none");
+        Assert.All(imagenes, i => Assert.Equal("Caja vacía", i.GetAttribute("alt")));
+        Assert.Empty(cut.FindAll("i.ignorado"));
+    }
+
+    [Fact]
+    public void Render_SingleImageWithoutAlt_DecorativeWithoutSchemeClass()
+    {
+        var cut = Render(@<EmptyState ImageSrc="vacio.svg" Title="T" />);
+
+        var imagen = cut.Find("img");
+        Assert.Equal("img-fluid mb-4 p4b-empty-state-image", imagen.GetAttribute("class"));
+        Assert.Equal("", imagen.GetAttribute("alt"));
+    }
+
+    [Fact]
+    public void Render_ClassStyleAndAttributes_CombineInRoot()
+    {
+        var cut = Render(@<EmptyState Id="vacio" Class="border py-5" Style="min-height: 20rem" role="status"><TitleContent><span>Busca otra cosa</span></TitleContent></EmptyState>);
+
+        var raiz = cut.Find("#vacio");
+        raiz.ShouldHaveClasses("text-center", "py-5", "border").ShouldHaveNoDuplicateClasses();
+        Assert.Equal("min-height: 20rem", raiz.GetAttribute("style"));
+        raiz.ShouldHaveRole("status");
+        cut.Find("h3 > span").MarkupMatches("<span>Busca otra cosa</span>");
+    }
+
+    [Fact]
+    public void Render_HeadingLevelOutOfRange_Throws()
+    {
+        Assert.Throws<InvalidOperationException>(() => Render(@<EmptyState HeadingLevel="9" />));
+    }
+
+    [Fact]
+    public void Render_StaticSsr_SameMarkupWithoutJs()
+    {
+        UsarStaticSsr();
+
+        var cut = Render(@<EmptyState Title="T" />);
+
+        Assert.Equal("T", cut.Find("h3").TextContent);
+        Assert.Empty(JSInterop.Invocations);
+    }
+}

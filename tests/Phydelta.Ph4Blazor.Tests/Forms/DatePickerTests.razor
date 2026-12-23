@@ -1,0 +1,595 @@
+@inherits Ph4BlazorTestContext
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components.Forms
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.Extensions.DependencyInjection
+@using Phydelta.Ph4Blazor.Interop
+
+@* DatePicker (#22): date picker, date and time or time with its own calendar (replaces flatpickr). "Today" is the
+   Wednesday 11/11/2026 at 10:30 UTC (RelojDePrueba) and the culture is set in each test. *@
+
+@code {
+    private const string Foco = "Blazor._internal.domWrapper.focus";
+
+    private readonly ModeloDeFechas _modelo = new();
+    private readonly CalendarioJs _js;
+
+    public DatePickerTests()
+    {
+        Services.AddSingleton<TimeProvider>(new RelojDePrueba());
+        _js = CalendarioJs.Configurar(JSInterop);
+    }
+
+    private static DateOnly D(int dia, int mes = 11, int anio = 2026) => new(anio, mes, dia);
+
+    private static AngleSharp.Dom.IElement Dia(IRenderedComponent<IComponent> cut, DateOnly fecha) =>
+        cut.Find($"button[data-p4b-day='{fecha.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)}']");
+
+    private int Enfoques => JSInterop.Invocations[Foco].Count;
+
+    [Fact]
+    public void Render_Default_TextFieldAndClosedButton()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+        _modelo.Fecha = D(3, 2, 2027);
+
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Fecha" id="inicio" /></EditForm>);
+
+        cut.Find("div.p4b-datepicker").ShouldHaveClasses("p4b-datepicker", "position-relative");
+        var campo = cut.Find("input#inicio");
+        Assert.Equal("text", campo.GetAttribute("type"));
+        Assert.Equal("3/2/2027", campo.GetAttribute("value"));
+        Assert.Equal("_modelo.Fecha", campo.GetAttribute("name"));
+        Assert.Equal("off", campo.GetAttribute("autocomplete"));
+        campo.ShouldHaveClasses("form-control", "p4b-datepicker-input").ShouldHaveNoDuplicateClasses();
+
+        var boton = cut.Find("button.p4b-datepicker-toggle");
+        Assert.Equal("button", boton.GetAttribute("type"));
+        boton.ShouldHaveClasses("btn", "position-absolute", "end-0").ShouldHaveAria("label", "Elegir fecha")
+            .ShouldHaveAria("haspopup", "dialog").ShouldHaveAria("expanded", "false");
+        Assert.False(boton.HasAttribute("aria-controls"));
+        Assert.NotNull(boton.QuerySelector("svg[aria-hidden=true]"));
+        Assert.Empty(cut.FindAll("[role=dialog]"));
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void Render_ClassAndAttributes_GoToFieldAndAddToThemeClasses()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DatePicker @bind-Value="_modelo.Fecha" class="mi-fecha form-control" placeholder="dd/mm/aaaa" aria-label="Inicio"
+                                        data-prueba="1" Size="Size.Small" />
+                          </EditForm>);
+
+        var campo = cut.Find("input");
+        campo.ShouldHaveClasses("form-control", "form-control-sm", "p4b-datepicker-input", "mi-fecha").ShouldHaveNoDuplicateClasses();
+        Assert.Equal("dd/mm/aaaa", campo.GetAttribute("placeholder"));
+        Assert.Equal("1", campo.GetAttribute("data-prueba"));
+        campo.ShouldHaveAria("label", "Inicio");
+    }
+
+    [Fact]
+    public void Click_Button_OpensDialogWithFocusOnCalendar()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Fecha" /></EditForm>);
+
+        cut.Find("button.p4b-datepicker-toggle").Click();
+
+        var dialogo = cut.Find("[role=dialog]");
+        dialogo.ShouldHaveClasses("dropdown-menu", "p4b-datepicker-popup", "show").ShouldHaveAria("modal", "true")
+            .ShouldHaveAria("label", "Elegir fecha");
+        Assert.Equal("static", dialogo.GetAttribute("data-bs-popper"));
+        var boton = cut.Find("button.p4b-datepicker-toggle");
+        boton.ShouldHaveAria("expanded", "true").ShouldHaveAria("controls", dialogo.Id!);
+        dialogo.QuerySelector(".p4b-calendar")!.ShouldNotHaveClasses("p4b-calendar-inline");
+        // Without a value, the calendar starts on today and the footer has "Today" and "Clear".
+        Assert.Equal("0", Dia(cut, D(11)).GetAttribute("tabindex"));
+        var pie = cut.FindAll(".p4b-datepicker-footer button");
+        Assert.Equal(["Hoy", "Borrar"], pie.Select(b => b.TextContent));
+        Assert.All(pie, b => b.ShouldHaveClasses("btn", "btn-link", "btn-sm"));
+
+        Assert.Single(_js.Superposicion.Invocations[OverlayJsModule.PositionFunction]);
+        Assert.Single(_js.Superposicion.Invocations[OverlayJsModule.DismissFunction]);
+        Assert.Single(_js.Calendario.Invocations[DatePickerJsModule.CycleFocusFunction]);
+        Assert.Single(_js.Calendario.Invocations[DatePickerJsModule.GridFunction]);
+        Assert.Equal(1, Enfoques);
+    }
+
+    [Fact]
+    public void Click_Day_ChoosesClosesAndReturnsFocusToButton()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Fecha" /></EditForm>);
+        cut.Find("button.p4b-datepicker-toggle").Click();
+
+        Dia(cut, D(20)).Click();
+
+        Assert.Equal(D(20), _modelo.Fecha);
+        Assert.Empty(cut.FindAll("[role=dialog]"));
+        Assert.Equal("20/11/2026", cut.Find("input").GetAttribute("value"));
+        Assert.Equal(1, CalendarioJs.Liberaciones(_js.Posicion));
+        Assert.Equal(1, CalendarioJs.Liberaciones(_js.Cierre));
+        Assert.Equal(1, CalendarioJs.Liberaciones(_js.Ciclo));
+        Assert.Equal(1, CalendarioJs.Liberaciones(_js.Rejilla));
+        // One when opening (calendar) and another when closing (button).
+        Assert.Equal(2, Enfoques);
+    }
+
+    [Fact]
+    public void Click_Field_OpensWithoutTakingFocus()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Fecha" /></EditForm>);
+
+        cut.Find("input").Click();
+        cut.Find("input").Click();
+
+        Assert.Single(cut.FindAll("[role=dialog]"));
+        Assert.Equal(0, Enfoques);
+    }
+
+    [Fact]
+    public void KeyDown_ArrowDownOnField_OpensWithFocusOnCalendar()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Fecha" /></EditForm>);
+
+        cut.Find("input").KeyDown(new KeyboardEventArgs { Key = "ArrowDown", AltKey = true });
+        Assert.Single(cut.FindAll("[role=dialog]"));
+        Assert.Equal(1, Enfoques);
+
+        cut.Find("input").KeyDown(new KeyboardEventArgs { Key = "ArrowDown" });
+        Assert.Equal(2, Enfoques);
+
+        cut.Find("input").KeyDown(new KeyboardEventArgs { Key = "a" });
+        Assert.Equal(2, Enfoques);
+    }
+
+    [Fact]
+    public async Task Dismiss_Escape_ClosesAndReturnsFocus()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Fecha" /></EditForm>);
+        cut.Find("button.p4b-datepicker-toggle").Click();
+
+        await cut.InvokeAsync(() => _js.CallbacksDelCierre().OnOverlayDismiss("escape"));
+
+        Assert.Empty(cut.FindAll("[role=dialog]"));
+        cut.Find("button.p4b-datepicker-toggle").ShouldHaveAria("expanded", "false");
+        Assert.Equal(2, Enfoques);
+        Assert.Null(_modelo.Fecha);
+    }
+
+    [Fact]
+    public async Task Dismiss_ClickOrFocusOutside_ClosesWithoutMovingFocus()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Fecha" /></EditForm>);
+        cut.Find("input").Click();
+        await cut.InvokeAsync(() => _js.CallbacksDelCierre().OnOverlayDismiss("outside"));
+        Assert.Empty(cut.FindAll("[role=dialog]"));
+
+        cut.Find("input").Click();
+        await cut.InvokeAsync(() => _js.CallbacksDelCierre().OnOverlayDismiss("inside"));
+        Assert.Single(cut.FindAll("[role=dialog]"));
+        await cut.InvokeAsync(() => _js.CallbacksDelCierre().OnOverlayDismiss("focusout"));
+
+        Assert.Empty(cut.FindAll("[role=dialog]"));
+        Assert.Equal(0, Enfoques);
+    }
+
+    [Fact]
+    public void Click_ButtonWithDialogOpen_ClosesIt()
+    {
+        bool? abierto = null;
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Fecha" OnOpenChanged="a => abierto = a" /></EditForm>);
+
+        cut.Find("button.p4b-datepicker-toggle").Click();
+        Assert.True(abierto);
+        cut.Find("button.p4b-datepicker-toggle").Click();
+
+        Assert.False(abierto);
+        Assert.Empty(cut.FindAll("[role=dialog]"));
+    }
+
+    [Fact]
+    public async Task ShowAsyncAndHideAsync_OpenAndClose()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Fecha" /></EditForm>);
+        var selector = cut.FindComponent<DatePicker<DateOnly?>>();
+
+        await cut.InvokeAsync(selector.Instance.OpenAsync);
+        Assert.True(selector.Instance.IsOpen);
+        Assert.NotNull(selector.Instance.Element);
+
+        await cut.InvokeAsync(selector.Instance.CloseAsync);
+        Assert.False(selector.Instance.IsOpen);
+    }
+
+    [Fact]
+    public void Change_TextInCulture_UpdatesModel()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Fecha" /></EditForm>);
+
+        cut.Find("input").Change("25/12/2026");
+        Assert.Equal(D(25, 12), _modelo.Fecha);
+
+        cut.Find("input").Change("2027-01-06");
+        Assert.Equal(D(6, 1, 2027), _modelo.Fecha);
+        Assert.Equal("6/1/2027", cut.Find("input").GetAttribute("value"));
+
+        cut.Find("input").Change("");
+        Assert.Null(_modelo.Fecha);
+    }
+
+    [Fact]
+    public void Change_TextNotADate_LocalizedErrorClearedOnChoose()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="Fecha" InputId="fecha"><DatePicker @bind-Value="_modelo.Fecha" DisplayName="Fecha" /></FormField>
+                          </EditForm>);
+
+        cut.Find("input").Change("mañana");
+
+        Assert.Equal("El campo Fecha tiene que ser una fecha.", cut.Find("#fecha-error").TextContent);
+        cut.Find("input#fecha").ShouldHaveClasses("is-invalid").ShouldHaveAria("invalid", "true").ShouldHaveAria("describedby", "fecha-error");
+        Assert.Equal("mañana", cut.Find("input").GetAttribute("value"));
+
+        cut.Find("button.p4b-datepicker-toggle").Click();
+        Dia(cut, D(12)).Click();
+
+        Assert.Empty(cut.FindAll("#fecha-error"));
+        cut.Find("input#fecha").ShouldNotHaveClasses("is-invalid");
+        Assert.Equal(D(12), _modelo.Fecha);
+    }
+
+    [Fact]
+    public void Change_UnavailableDate_ValidationError()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="Fecha" InputId="fecha">
+                              <DatePicker @bind-Value="_modelo.Fecha" DisplayName="Fecha" Min="D(1)" Max="D(30)" DisabledDates="[D(15)]" />
+                            </FormField>
+                          </EditForm>);
+
+        foreach (var texto in new[] { "31/10/2026", "01/12/2026", "15/11/2026" })
+        {
+            cut.Find("input").Change(texto);
+            Assert.Equal("La fecha del campo Fecha no está disponible.", cut.Find("#fecha-error").TextContent);
+        }
+
+        Assert.Null(_modelo.Fecha);
+        cut.Find("input").Change("16/11/2026");
+        Assert.Equal(D(16), _modelo.Fecha);
+    }
+
+    [Fact]
+    public void Render_OwnFormat_UsesItWhenShowingAndTyping()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+        _modelo.Fecha = D(5, 3, 2027);
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Fecha" Format="d 'de' MMMM 'de' yyyy" /></EditForm>);
+
+        Assert.Equal("5 de marzo de 2027", cut.Find("input").GetAttribute("value"));
+
+        cut.Find("input").Change("7 de abril de 2027");
+        Assert.Equal(D(7, 4, 2027), _modelo.Fecha);
+    }
+
+    [Fact]
+    public void Click_TodayAndClear_ChooseTodayOrClearAndClose()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Fecha" /></EditForm>);
+
+        cut.Find("button.p4b-datepicker-toggle").Click();
+        cut.Find(".p4b-datepicker-footer button").Click();
+        Assert.Equal(D(11), _modelo.Fecha);
+        Assert.Empty(cut.FindAll("[role=dialog]"));
+
+        cut.Find("button.p4b-datepicker-toggle").Click();
+        cut.FindAll(".p4b-datepicker-footer button")[1].Click();
+        Assert.Null(_modelo.Fecha);
+        Assert.Null(cut.Find("input").GetAttribute("value"));
+    }
+
+    [Fact]
+    public void Render_NonNullableAndTodayUnavailable_NoClearAndTodayDisabled()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Dia" Min="D(12)" /></EditForm>);
+
+        cut.Find("button.p4b-datepicker-toggle").Click();
+
+        var pie = cut.FindAll(".p4b-datepicker-footer button");
+        Assert.Single(pie);
+        Assert.True(pie[0].HasAttribute("disabled"));
+        // The calendar starts on the value.
+        Assert.Equal("0", Dia(cut, D(20)).GetAttribute("tabindex"));
+    }
+
+    [Fact]
+    public void Render_WithoutFooter_ShowTodayAndShowClearDisabled()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Fecha" ShowToday="false" Clearable="false" /></EditForm>);
+
+        cut.Find("button.p4b-datepicker-toggle").Click();
+
+        Assert.Empty(cut.FindAll(".p4b-datepicker-footer"));
+    }
+
+    [Fact]
+    public void DateTime_ChooseDay_KeepsTimeAndStaysOpen()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Momento" Mode="DatePickerMode.DateTime" /></EditForm>);
+        cut.Find("button.p4b-datepicker-toggle").Click();
+
+        var hora = cut.FindAll("input.p4b-datepicker-time-input");
+        Assert.Equal(2, hora.Count);
+        hora[0].ShouldHaveAria("label", "Hora");
+        Assert.Equal("12", hora[0].GetAttribute("value"));
+        Assert.Equal("0", hora[0].GetAttribute("min"));
+        Assert.Equal("23", hora[0].GetAttribute("max"));
+        hora[1].ShouldHaveAria("label", "Minutos");
+        Assert.Equal("00", hora[1].GetAttribute("value"));
+        cut.Find(".p4b-datepicker-time").ShouldHaveRole("group");
+        Assert.Empty(cut.FindAll(".p4b-datepicker-meridiem"));
+
+        Dia(cut, D(20)).Click();
+
+        Assert.Equal(new DateTime(2026, 11, 20, 12, 0, 0), _modelo.Momento);
+        Assert.Single(cut.FindAll("[role=dialog]"));
+
+        cut.FindAll("input.p4b-datepicker-time-input")[0].Change("9");
+        cut.FindAll("input.p4b-datepicker-time-input")[1].Change("45");
+
+        Assert.Equal(new DateTime(2026, 11, 20, 9, 45, 0), _modelo.Momento);
+        Assert.Equal("20/11/2026 9:45", cut.Find("input.p4b-datepicker-input").GetAttribute("value"));
+        Assert.Equal("Ahora", cut.Find(".p4b-datepicker-footer button").TextContent);
+    }
+
+    [Fact]
+    public void DateTime_Clock12Hours_AmPmButton()
+    {
+        _modelo.Momento = new DateTime(2026, 11, 20, 15, 5, 0);
+        var cut = Render(@<Ph4Culture Culture="en-US">
+                            <EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Momento" Mode="DatePickerMode.DateTime" /></EditForm>
+                          </Ph4Culture>);
+
+        // Depending on the ICU version, en-US separates "PM" with a normal space or with U+202F (narrow no-break space).
+        Assert.Equal("11/20/2026 3:05 PM", cut.Find("input").GetAttribute("value")!.Replace(' ', ' '));
+        cut.Find("button.p4b-datepicker-toggle").ShouldHaveAria("label", "Choose date").Click();
+        var hora = cut.FindAll("input.p4b-datepicker-time-input")[0];
+        Assert.Equal("3", hora.GetAttribute("value"));
+        Assert.Equal("1", hora.GetAttribute("min"));
+        Assert.Equal("12", hora.GetAttribute("max"));
+        var meridiano = cut.Find("button.p4b-datepicker-meridiem");
+        Assert.Equal("PM", meridiano.TextContent);
+
+        meridiano.Click();
+        Assert.Equal(new DateTime(2026, 11, 20, 3, 5, 0), _modelo.Momento);
+
+        cut.FindAll("input.p4b-datepicker-time-input")[0].Change("12");
+        Assert.Equal(new DateTime(2026, 11, 20, 0, 5, 0), _modelo.Momento);
+        Assert.Equal(["Now", "Clear"], cut.FindAll(".p4b-datepicker-footer button").Select(b => b.TextContent));
+    }
+
+    [Fact]
+    public void Time_HourOnly_NoCalendarWithClockIconAndNow()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Hora" /></EditForm>);
+
+        cut.Find("button.p4b-datepicker-toggle").ShouldHaveAria("label", "Elegir hora").Click();
+
+        Assert.Empty(cut.FindAll(".p4b-calendar"));
+        // Without a calendar, focus goes to the hours.
+        Assert.Equal(1, Enfoques);
+        cut.Find(".p4b-datepicker-footer button").Click();
+        Assert.Equal(new TimeOnly(10, 30), _modelo.Hora);
+        Assert.Equal("10:30", cut.Find("input").GetAttribute("value"));
+
+        cut.Find("input").Change("18:15");
+        Assert.Equal(new TimeOnly(18, 15), _modelo.Hora);
+        cut.Find("input").Change("las seis");
+        Assert.Equal(new TimeOnly(18, 15), _modelo.Hora);
+    }
+
+    [Fact]
+    public void Time_ValidationError_TimeText()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="Hora" InputId="hora"><DatePicker @bind-Value="_modelo.Hora" DisplayName="Hora" /></FormField>
+                          </EditForm>);
+
+        cut.Find("input").Change("xx");
+
+        Assert.Equal("El campo Hora tiene que ser una hora.", cut.Find("#hora-error").TextContent);
+    }
+
+    [Fact]
+    public void DateTimeOffset_NewValue_WithClockZoneOffset()
+    {
+        var zona = TimeZoneInfo.CreateCustomTimeZone("P4B+2", TimeSpan.FromHours(2), "P4B+2", "P4B+2");
+        Services.AddSingleton<TimeProvider>(new RelojDePrueba(RelojDePrueba.Instante, zona));
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Reunion" /></EditForm>);
+
+        cut.Find("button.p4b-datepicker-toggle").Click();
+        Dia(cut, D(20)).Click();
+
+        Assert.Equal(new DateTimeOffset(2026, 11, 20, 0, 0, 0, TimeSpan.FromHours(2)), _modelo.Reunion);
+    }
+
+    [Fact]
+    public void DateTimeOffset_ExistingValue_KeepsItsOffset()
+    {
+        _modelo.Reunion = new DateTimeOffset(2026, 11, 3, 8, 0, 0, TimeSpan.FromHours(-5));
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Reunion" Mode="DatePickerMode.DateTime" /></EditForm>);
+
+        cut.Find("button.p4b-datepicker-toggle").Click();
+        Dia(cut, D(4)).Click();
+
+        Assert.Equal(new DateTimeOffset(2026, 11, 4, 8, 0, 0, TimeSpan.FromHours(-5)), _modelo.Reunion);
+    }
+
+    [Fact]
+    public void Inline_CalendarAlwaysVisibleWithoutFieldOrDialog()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Fecha" Inline="true" id="enlinea" class="mi-clase" /></EditForm>);
+
+        Assert.Empty(cut.FindAll("input.p4b-datepicker-input"));
+        Assert.Empty(cut.FindAll("button.p4b-datepicker-toggle"));
+        var grupo = cut.Find("div#enlinea");
+        grupo.ShouldHaveRole("group").ShouldHaveClasses("p4b-datepicker-inline", "mi-clase").ShouldHaveAria("label", "Elegir fecha");
+        grupo.QuerySelector(".p4b-calendar")!.ShouldNotHaveClasses("p4b-calendar-inline");
+
+        Dia(cut, D(18)).Click();
+
+        Assert.Equal(D(18), _modelo.Fecha);
+        Assert.Empty(_js.Superposicion.Invocations);
+        Assert.Null(cut.FindComponent<DatePicker<DateOnly?>>().Instance.Element);
+    }
+
+    [Fact]
+    public void Render_DisabledOrReadOnly_DoesNotOpen()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DatePicker @bind-Value="_modelo.Fecha" disabled />
+                            <DatePicker @bind-Value="_modelo.Momento" readonly />
+                          </EditForm>);
+
+        var botones = cut.FindAll("button.p4b-datepicker-toggle");
+        Assert.All(botones, b => Assert.True(b.HasAttribute("disabled")));
+        foreach (var campo in cut.FindAll("input"))
+        {
+            campo.Click();
+        }
+
+        Assert.Empty(cut.FindAll("[role=dialog]"));
+    }
+
+    [Fact]
+    public void Render_FloatingLabel_PlaceholderWithLabel()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><FloatingLabel Label="Fecha"><DatePicker @bind-Value="_modelo.Fecha" /></FloatingLabel></EditForm>);
+
+        Assert.Equal("Fecha", cut.Find("input.p4b-datepicker-input").GetAttribute("placeholder"));
+    }
+
+    [Fact]
+    public void Validation_Required_MessageInFormFieldAndThemeClass()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormField Label="Fecha" InputId="fecha"><DatePicker @bind-Value="_modelo.Fecha" /></FormField>
+                            <button type="submit">Enviar</button>
+                          </EditForm>);
+
+        cut.Find("form").Submit();
+
+        Assert.Equal("Elige una fecha.", cut.Find("#fecha-error").TextContent);
+        cut.Find("input#fecha").ShouldHaveClasses("is-invalid").ShouldHaveNoDuplicateClasses();
+        Assert.Equal("fecha", cut.Find("label").GetAttribute("for"));
+    }
+
+    [Theory]
+    [InlineData(DatePickerMode.Date, "date", "2026-11-20", "2026-11-01", "2026-11-30")]
+    [InlineData(DatePickerMode.DateTime, "datetime-local", "2026-11-20T09:15", "2026-11-01T00:00", "2026-11-30T23:59")]
+    public void Render_StaticSsr_NativeControlWithNameMinAndMax(DatePickerMode modo, string tipo, string valor, string min, string max)
+    {
+        UsarStaticSsr();
+        _modelo.Momento = new DateTime(2026, 11, 20, 9, 15, 0);
+
+        var cut = Render(@<EditForm Model="_modelo" FormName="prueba">
+                            <DatePicker @bind-Value="_modelo.Momento" Mode="modo" Min="D(1)" Max="D(30)" id="momento" class="extra" />
+                          </EditForm>);
+
+        var campo = cut.Find("input#momento");
+        Assert.Equal(tipo, campo.GetAttribute("type"));
+        Assert.Equal(valor, campo.GetAttribute("value"));
+        Assert.Equal(min, campo.GetAttribute("min"));
+        Assert.Equal(max, campo.GetAttribute("max"));
+        Assert.Equal("_modelo.Momento", campo.GetAttribute("name"));
+        campo.ShouldHaveClasses("form-control", "extra").ShouldNotHaveClasses("p4b-datepicker-input");
+        Assert.Empty(cut.FindAll("button"));
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void Render_StaticSsr_TimeAndInlineAlsoNative()
+    {
+        UsarStaticSsr();
+        _modelo.Hora = new TimeOnly(7, 5);
+
+        var cut = Render(@<EditForm Model="_modelo" FormName="prueba">
+                            <DatePicker @bind-Value="_modelo.Hora" />
+                            <DatePicker @bind-Value="_modelo.Fecha" Inline="true" />
+                          </EditForm>);
+
+        var campos = cut.FindAll("input");
+        Assert.Equal("time", campos[0].GetAttribute("type"));
+        Assert.Equal("07:05", campos[0].GetAttribute("value"));
+        Assert.Equal("date", campos[1].GetAttribute("type"));
+        Assert.Empty(cut.FindAll(".p4b-calendar"));
+    }
+
+    [Fact]
+    public void Render_Prerender_InteractiveMarkupWithoutJs()
+    {
+        UsarPrerender();
+
+        var cut = Render<DatePicker<DateOnly?>>(p => p
+            .Add(c => c.Value, D(1))
+            .Add(c => c.ValueExpression, () => _modelo.Fecha)
+            .SetAssignedRenderMode(Microsoft.AspNetCore.Components.Web.RenderMode.InteractiveServer));
+
+        Assert.Equal("text", cut.Find("input").GetAttribute("type"));
+        Assert.False(cut.Find("button.p4b-datepicker-toggle").HasAttribute("disabled"));
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public async Task Dispose_WithDialogOpen_ReleasesJavaScript()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Fecha" /></EditForm>);
+        cut.Find("button.p4b-datepicker-toggle").Click();
+
+        await DisposeComponentsAsync();
+
+        Assert.Equal(1, CalendarioJs.Liberaciones(_js.Posicion));
+        Assert.Equal(1, CalendarioJs.Liberaciones(_js.Cierre));
+        Assert.Equal(1, CalendarioJs.Liberaciones(_js.Ciclo));
+        Assert.Equal(1, CalendarioJs.Liberaciones(_js.Rejilla));
+    }
+
+    [Fact]
+    public void Render_UnsupportedType_Throws()
+    {
+        var ex = Assert.Throws<InvalidOperationException>(() =>
+            Render(@<EditForm Model="_modelo"><DatePicker @bind-Value="_modelo.Texto" /></EditForm>));
+
+        Assert.Contains("DateOnly", ex.Message);
+    }
+
+    [Fact]
+    public void Render_OwnTexts_UsesThem()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DatePicker @bind-Value="_modelo.Momento" Mode="DatePickerMode.DateTime" ToggleLabel="Calendario" TodayLabel="Ya"
+                                        ClearLabel="Quitar" HourLabel="H" MinuteLabel="M" TimeLabel="Hora de la cita"
+                                        PreviousMonthLabel="Antes" NextMonthLabel="Después">
+                              <ToggleContent><i>c</i></ToggleContent>
+                            </DatePicker>
+                          </EditForm>);
+
+        var boton = cut.Find("button.p4b-datepicker-toggle");
+        boton.ShouldHaveAria("label", "Calendario");
+        Assert.Equal("c", boton.TextContent);
+        boton.Click();
+        Assert.Equal(["Ya", "Quitar"], cut.FindAll(".p4b-datepicker-footer button").Select(b => b.TextContent));
+        cut.Find(".p4b-datepicker-time").ShouldHaveAria("label", "Hora de la cita");
+        cut.FindAll("input.p4b-datepicker-time-input")[0].ShouldHaveAria("label", "H");
+        cut.FindAll("button.p4b-calendar-nav")[0].ShouldHaveAria("label", "Antes");
+    }
+}

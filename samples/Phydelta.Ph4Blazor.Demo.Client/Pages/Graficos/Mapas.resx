@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Maps · Charts · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Maps</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;map&lt;/code&gt; series with GeoJSON outlines. Since ECharts 5 maps do not come with the library: the application provides the GeoJSON and registers it with a name. Here they are the countries and the US states from &lt;a href="https://www.naturalearthdata.com/"&gt;Natural Earth&lt;/a&gt; (public domain), reduced and served from &lt;code&gt;wwwroot/datos&lt;/code&gt;. Wheel or pinch to zoom, drag to pan; the button resets it.</value>
+  </data>
+  <data name="Registrar" xml:space="preserve">
+    <value>&lt;strong&gt;Registering maps from C#.&lt;/strong&gt; The &lt;code&gt;Maps&lt;/code&gt; parameter of &lt;code&gt;EChart&lt;/code&gt; takes a list of &lt;code&gt;EChartMap&lt;/code&gt; that are registered before the options are applied: &lt;code&gt;EChartMap.FromUrl("mundo", "datos/mundo.json")&lt;/code&gt; downloads the GeoJSON with &lt;code&gt;fetch&lt;/code&gt; (same origin, works with &lt;code&gt;connect-src 'self'&lt;/code&gt;) and &lt;code&gt;EChartMap.FromGeoJson("zonas", texto)&lt;/code&gt; sends the text through the interop (useful if you generate it or read it in .NET). The name is the one used by &lt;code&gt;series.map&lt;/code&gt; or &lt;code&gt;geo.map&lt;/code&gt;, and the &lt;code&gt;name&lt;/code&gt; values of the data must match the &lt;code&gt;name&lt;/code&gt; property of each region. Registration is global to the page: it is enough to do it once. To register a map after creating the chart, use &lt;code&gt;await grafico.RegisterMapAsync(mapa)&lt;/code&gt; (it returns &lt;code&gt;false&lt;/code&gt; if it could not be done) and then &lt;code&gt;SetOptionAsync&lt;/code&gt; with the series that uses it.</value>
+  </data>
+  <data name="MapaDelMundo" xml:space="preserve">
+    <value>World map</value>
+  </data>
+  <data name="MapaEeuu" xml:space="preserve">
+    <value>Map of the USA</value>
+  </data>
+  <data name="RestablecerMundo" xml:space="preserve">
+    <value>Reset the zoom of the world map</value>
+  </data>
+  <data name="RestablecerEeuu" xml:space="preserve">
+    <value>Reset the zoom of the USA map</value>
+  </data>
+  <data name="RestablecerZoom" xml:space="preserve">
+    <value>Reset zoom</value>
+  </data>
+  <data name="AriaMundo" xml:space="preserve">
+    <value>Sessions by country on the world map</value>
+  </data>
+  <data name="AriaEeuu" xml:space="preserve">
+    <value>Estimated population by US state</value>
+  </data>
+  <data name="Sesiones" xml:space="preserve">
+    <value>Sessions</value>
+  </data>
+  <data name="PoblacionEstimada" xml:space="preserve">
+    <value>Estimated population</value>
+  </data>
+  <data name="Alta" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="Baja" xml:space="preserve">
+    <value>Low</value>
+  </data>
+</root>

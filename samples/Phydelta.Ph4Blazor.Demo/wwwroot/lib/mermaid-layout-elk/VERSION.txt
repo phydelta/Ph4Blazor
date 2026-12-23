@@ -1,0 +1,2 @@
+@mermaid-js/layout-elk 1.0.2 (npm), para Mermaid 12. Licencia: MIT; incluye elkjs (EPL-2.0) y otras
+dependencias (licenses/README.txt). Generado por scripts/actualizar-mermaid-elk.mjs de Ph4Blazor.

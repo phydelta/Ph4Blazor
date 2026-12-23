@@ -1,0 +1,14 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@if (Href is not null)
+{
+  <a @attributes="AdditionalAttributes" id="@Id" class="@_class" style="@_style" role="@Role" href="@(Disabled ? null : Href)"
+     aria-current="@AriaCurrent" aria-disabled="@(Disabled ? "true" : null)"
+     tabindex="@(Disabled ? "-1" : GetAdditionalAttribute("tabindex"))" @onclick="OnClickAsync">@ChildContent</a>
+}
+else
+{
+  <button @attributes="AdditionalAttributes" type="button" id="@Id" class="@_class" style="@_style" role="@Role"
+          disabled="@IsDisabled" aria-current="@AriaCurrent" @onclick="OnClickAsync">@ChildContent</button>
+}

@@ -1,0 +1,15 @@
+/* Icons measure 1em (width/height attributes of the SVG or the font size) and align with the text
+   like FontAwesome icons. The size classes scale the font-size of the icon itself. */
+svg.p4b-icon {
+  display: inline-block;
+  vertical-align: -0.125em;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.p4b-icon-xs { font-size: 0.75em; }
+.p4b-icon-sm { font-size: 0.875em; }
+.p4b-icon-lg { font-size: 1.25em; }
+.p4b-icon-xl { font-size: 1.5em; }
+.p4b-icon-2x { font-size: 2em; }
+.p4b-icon-3x { font-size: 3em; }

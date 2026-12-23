@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Lightbox · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Lightbox</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Lightbox&lt;/code&gt; y &lt;code&gt;LightboxItem&lt;/code&gt; sustituyen a glightbox y bigpicture: cada miniatura abre la galería a pantalla completa sobre un &lt;code&gt;Modal&lt;/code&gt;, con un &lt;code&gt;Carousel&lt;/code&gt; dentro (controles, flechas del teclado y gesto táctil), contador y cierre con el aspa, Escape o el fondo. En Static SSR cada miniatura es un enlace a su imagen.</value>
+  </data>
+  <data name="GaleriaEnRejilla" xml:space="preserve">
+    <value>Galería en rejilla</value>
+  </data>
+  <data name="GaleriaEnRejillaDescripcion" xml:space="preserve">
+    <value>Como la galería en rejilla de la plantilla de referencia: una rejilla de miniaturas que forman una sola galería.</value>
+  </data>
+  <data name="GaleriaDeEjemplo" xml:space="preserve">
+    <value>Galería de ejemplo</value>
+  </data>
+  <data name="ImagenesEnUnaPublicacion" xml:space="preserve">
+    <value>Imágenes en una publicación</value>
+  </data>
+  <data name="PublicacionDescripcion" xml:space="preserve">
+    <value>Como las publicaciones de una red social: otra galería en la misma página, con miniaturas propias (&lt;code&gt;ChildContent&lt;/code&gt;) y sin dar la vuelta al llegar al final (&lt;code&gt;Wrap="false"&lt;/code&gt;).</value>
+  </data>
+  <data name="FotosDeLaPublicacion" xml:space="preserve">
+    <value>Fotos de la publicación</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>Vídeo</value>
+  </data>
+  <data name="VideoDescripcion" xml:space="preserve">
+    <value>Un &lt;code&gt;LightboxItem Type="LightboxMediaType.Video"&lt;/code&gt; muestra un &lt;code&gt;&amp;lt;video controls&amp;gt;&lt;/code&gt; (que solo suena mientras es la diapositiva actual), con &lt;code&gt;Thumbnail&lt;/code&gt; como póster. La demo no incluye vídeos; vídeos de YouTube o Vimeo (iframes) no se cubren (ver ADR-006).</value>
+  </data>
+  <data name="FotoPerroSentado" xml:space="preserve">
+    <value>Perro sentado</value>
+  </data>
+  <data name="FotoArbolLago" xml:space="preserve">
+    <value>Árbol junto al lago</value>
+  </data>
+  <data name="FotoMontanas" xml:space="preserve">
+    <value>Montañas</value>
+  </data>
+  <data name="FotoCiudadNoche" xml:space="preserve">
+    <value>Ciudad de noche</value>
+  </data>
+  <data name="FotoPlaya" xml:space="preserve">
+    <value>Playa</value>
+  </data>
+  <data name="FotoBosque" xml:space="preserve">
+    <value>Bosque</value>
+  </data>
+  <data name="FotoDesierto" xml:space="preserve">
+    <value>Desierto</value>
+  </data>
+  <data name="FotoCascada" xml:space="preserve">
+    <value>Cascada</value>
+  </data>
+</root>

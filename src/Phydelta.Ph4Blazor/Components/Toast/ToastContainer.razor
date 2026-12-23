@@ -1,0 +1,18 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.ToastContainer(Position, Fixed))"
+     style="@CombineStyle((string?)null)">
+  @ChildContent
+</div>
+
+@code {
+    ///     <summary>Stacked notifications (<see cref="Toast"/>).</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    ///     <summary>Position in the window (or in the positioned container, with <see cref="Fixed"/> set to <see langword="false"/>); without it, it follows the page flow.</summary>
+    [Parameter] public ToastPosition? Position { get; set; }
+
+    ///     <summary>With <see cref="Position"/>, fixed to the window (<c>position-fixed</c>, default) or absolute in its container (<c>position-absolute</c>).</summary>
+    [Parameter] public bool Fixed { get; set; } = true;
+}

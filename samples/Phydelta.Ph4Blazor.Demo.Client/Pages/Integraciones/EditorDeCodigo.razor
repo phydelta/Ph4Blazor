@@ -1,0 +1,389 @@
+@page "/integraciones/editor-de-codigo"
+@using System.ComponentModel.DataAnnotations
+@using Phydelta.Ph4Blazor.Integrations.CodeEditor
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject IStringLocalizer<EditorDeCodigo> Localizador
+
+@* CodeEditor (#68, package Phydelta.Ph4Blazor.Integrations.CodeEditor): CodeMirror 6 bundled. Without @rendermode: the page
+   receives the mode from the demo selector. With interactivity, the editor; in Static SSR, a <textarea> that is sent with the
+   form (the toolbar buttons are disabled). S-Brain cases: markdown note with preview view
+   preview and autocomplete of [[enlaces]], [@citas] and #etiquetas; YAML header with errors per line. The examples of
+   text (note, YAML header, JSON) have a version per language: in the resources (ADR-018) except for the JSON, which carries
+   braces and goes in the code. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("IntroA") <strong>@RendererInfo.Name</strong>@if (SinInteractividad) { @T.Html("SinTextarea") }.
+</p>
+
+<Ejemplo Titulo="@T["TituloNota"]" Codigo="@CodigoMarkdown">
+  <Descripcion>
+    @T.Html("DescNota")
+  </Descripcion>
+  <ChildContent>
+    <div class="btn-toolbar gap-1 mb-2" role="toolbar" aria-label="@T["FormatoNota"]">
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small" Disabled="SinInteractividad"
+              OnClick="@(() => _nota!.WrapSelectionAsync("**", "**"))">@T["Negrita"]</Button>
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small" Disabled="SinInteractividad"
+              OnClick="@(() => _nota!.WrapSelectionAsync("_", "_"))">@T["Cursiva"]</Button>
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small" Disabled="SinInteractividad"
+              OnClick="@(() => _nota!.WrapSelectionAsync("[[", "]]"))">@T["EnlaceInterno"]</Button>
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small" Disabled="SinInteractividad"
+              OnClick="@(() => _nota!.InsertAsync($"{DateTime.Now:yyyy-MM-dd} "))">@T["InsertarFecha"]</Button>
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small" Disabled="SinInteractividad"
+              OnClick="@(() => _nota!.StartCompletionAsync())">@T["Sugerencias"]</Button>
+    </div>
+    <div class="row g-3">
+      <div class="col-lg-6">
+        <CodeEditor @ref="_nota" @bind-Value="_markdown" Language="CodeEditorLanguage.Markdown" LineWrapping="true"
+                    CompletionTriggers="@Disparadores" CompletionProvider="SugerirAsync" AriaLabel="@T["TextoNota"]"
+                    Placeholder="@T["EscribeNota"]" />
+      </div>
+      <div class="col-lg-6">
+        <div class="border rounded p-3 h-100 overflow-auto" aria-label="@T["VistaPrevia"]" role="region">
+          <Prose Html="@MarkdownDeDemo.ToHtml(_markdown)" Size="Size.Small" FullWidth="true" />
+        </div>
+      </div>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloYaml"]" Codigo="@CodigoYaml">
+  <Descripcion>
+    @T.Html("DescYaml")
+  </Descripcion>
+  <ChildContent>
+    <CodeEditor @ref="_cabecera" @bind-Value="_yaml" Language="CodeEditorLanguage.Yaml" Diagnostics="@DiagnosticosYaml"
+                Debounce="TimeSpan.FromMilliseconds(150)" AriaLabel="@T["CabeceraYaml"]" />
+    <div class="d-flex align-items-center gap-2 mt-2">
+      <span class="small" aria-live="polite">@(DiagnosticosYaml.Count == 0 ? T["SinErrores"] : T["Problemas", DiagnosticosYaml.Count])</span>
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Primary" Size="Size.Small"
+              Disabled="@(SinInteractividad || DiagnosticosYaml.Count == 0)"
+              OnClick="@(() => _cabecera!.GoToLineAsync(DiagnosticosYaml[0].Line, DiagnosticosYaml[0].Column))">@T["IrAlPrimero"]</Button>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloCabecera"]" Codigo="@CodigoCabecera">
+  <Descripcion>
+    @T.Html("DescCabecera")
+  </Descripcion>
+  <ChildContent>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <FormField Label="@T["CampoTitulo"]">
+          <FormInput @bind-Value="_tituloNota" @bind-Value:after="ActualizarCabecera" />
+        </FormField>
+      </div>
+      <div class="col-md-8">
+        <CodeEditor @bind-Value="_notaConCabecera" Language="CodeEditorLanguage.Markdown" LineWrapping="true"
+                    AriaLabel="@T["NotaConCabecera"]" />
+      </div>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloFormulario"]" Codigo="@CodigoFormulario">
+  <Descripcion>
+    @T.Html("DescFormulario")
+  </Descripcion>
+  <ChildContent>
+    <EditForm Model="Plantilla!" FormName="editor-de-codigo-plantilla" OnValidSubmit="Guardar">
+      <DataAnnotationsValidator />
+      <FormField Label="@T["CampoNombre"]">
+        <FormInput @bind-Value="Plantilla!.Nombre" />
+      </FormField>
+      <FormField Label="@T["ConfiguracionJson"]" Help="@T["AlMenos20"]">
+        <CodeEditor @bind-Value="Plantilla!.Configuracion" Language="CodeEditorLanguage.Json" TabIndents="true" Rows="6" />
+      </FormField>
+      <Button Type="ButtonType.Submit" Color="Color.Primary">@T["Guardar"]</Button>
+      @if (_guardada is not null)
+      {
+        <span class="ms-2 small" role="status">@_guardada</span>
+      }
+    </EditForm>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloLectura"]" Codigo="@CodigoLectura">
+  <Descripcion>
+    @T.Html("DescLectura")
+  </Descripcion>
+  <ChildContent>
+    <CodeEditor Value="@_jsonEjemplo" Language="CodeEditorLanguage.Json" ReadOnly="true" ShowLineNumbers="false"
+                AriaLabel="@T["RespuestaEjemplo"]" Style="--p4b-code-editor-min-height: 6rem" />
+  </ChildContent>
+</Ejemplo>
+
+<section aria-labelledby="atajos">
+  <h2 id="atajos" class="h4">@T["TituloTeclado"]</h2>
+  <p>
+    @T.Html("DescTeclado")
+  </p>
+  <Table Small="true" Class="w-auto">
+    <thead><tr><th scope="col">@T["Atajo"]</th><th scope="col">@T["Accion"]</th></tr></thead>
+    <tbody>
+      @foreach (var (atajo, accion) in _atajos)
+      {
+        <tr><td><kbd>@atajo</kbd></td><td>@accion</td></tr>
+      }
+    </tbody>
+  </Table>
+</section>
+
+<TablaDeParametros Tipo="typeof(CodeEditor)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private bool Es => T.CulturaDeLosTextos.TwoLetterISOLanguageName == "es";
+
+    private CodeEditor? _nota;
+    private CodeEditor? _cabecera;
+    private string? _guardada;
+
+    private string _markdown = "";
+    private string _yaml = "";
+    private string _notaConCabecera = "";
+    private string? _tituloNota;
+    private string _jsonEjemplo = "";
+
+    private List<(string Titulo, string Carpeta)> _notas = [];
+    private List<(string Clave, string Referencia)> _fuentes = [];
+    private string[] _etiquetas = [];
+    private List<(string Atajo, string Accion)> _atajos = [];
+
+    // In Static SSR the editor's <textarea> is sent with the form and arrives here (name = that of @bind-Value).
+    [SupplyParameterFromForm(FormName = "editor-de-codigo-plantilla")]
+    private PlantillaDemo? Plantilla { get; set; }
+
+    protected override void OnInitialized()
+    {
+        Plantilla ??= new()
+        {
+            Nombre = T["PlantillaNota"],
+            Configuracion = Es ? "{ \"tema\": \"oscuro\" }" : "{ \"theme\": \"dark\" }",
+        };
+        _markdown = T["NotaEjemplo"];
+        _yaml = T["YamlEjemplo"];
+        _notaConCabecera = T["NotaConCabeceraEjemplo"];
+        _tituloNota = T["NotaReunion"];
+        _jsonEjemplo = Es
+            ? "{\n  \"id\": 42,\n  \"titulo\": \"Reunión de arquitectura\",\n  \"etiquetas\": [\"arquitectura\", \"s-brain\"],\n  \"publicada\": false\n}"
+            : "{\n  \"id\": 42,\n  \"title\": \"Architecture meeting\",\n  \"tags\": [\"architecture\", \"s-brain\"],\n  \"published\": false\n}";
+        _notas =
+        [
+            (T["NotaArquitectura"], T["CarpetaDiseno"]),
+            (T["NotaMigracion"], T["CarpetaProyecto"]),
+            (T["NotaReunion"], T["CarpetaReuniones"]),
+            (T["NotaModos"], T["CarpetaBlazor"]),
+            (T["NotaCsp"], T["CarpetaSeguridad"]),
+            (T["NotaCodeMirror"], T["CarpetaHerramientas"]),
+            (T["NotaDiario"], T["CarpetaDiario"]),
+        ];
+        _fuentes =
+        [
+            ("fowler2002", T["FuenteFowler"]),
+            ("evans2003", T["FuenteEvans"]),
+            ("haverbeke2018", T["FuenteHaverbeke"]),
+        ];
+        _etiquetas = Es
+            ? ["arquitectura", "blazor", "csp", "diario", "reunion", "s-brain"]
+            : ["architecture", "blazor", "csp", "diary", "meeting", "s-brain"];
+        _atajos = Es ? AtajosEs : AtajosEn;
+    }
+
+    private bool SinInteractividad => AssignedRenderMode is null && !RendererInfo.IsInteractive;
+
+    private static readonly string[] Disparadores = ["[[", "[@", "#"];
+
+    private static readonly List<(string Atajo, string Accion)> AtajosEs =
+    [
+        ("Ctrl+Espacio", "Pedir sugerencias"),
+        ("↑ / ↓, Intro, Esc", "Elegir, aceptar o cerrar una sugerencia"),
+        ("Ctrl+F", "Buscar (y reemplazar)"),
+        ("F3 / Mayús+F3", "Coincidencia siguiente / anterior"),
+        ("Ctrl+Alt+G", "Ir a la línea"),
+        ("F8", "Diagnóstico siguiente"),
+        ("Ctrl+Mayús+M", "Panel de diagnósticos"),
+        ("Ctrl+Z / Ctrl+Y", "Deshacer / rehacer"),
+        ("Ctrl+[ / Ctrl+]", "Quitar / añadir sangría"),
+        ("Ctrl+/", "Comentar la línea (YAML)"),
+        ("Alt+↑ / Alt+↓", "Mover la línea"),
+        ("Ctrl+D", "Seleccionar la siguiente coincidencia"),
+        ("Esc y después Tab, o Ctrl+M", "Salir del editor con Tab cuando Tab sangra"),
+    ];
+
+    private static readonly List<(string Atajo, string Accion)> AtajosEn =
+    [
+        ("Ctrl+Space", "Request suggestions"),
+        ("↑ / ↓, Enter, Esc", "Choose, accept or close a suggestion"),
+        ("Ctrl+F", "Search (and replace)"),
+        ("F3 / Shift+F3", "Next / previous match"),
+        ("Ctrl+Alt+G", "Go to line"),
+        ("F8", "Next diagnostic"),
+        ("Ctrl+Shift+M", "Diagnostics panel"),
+        ("Ctrl+Z / Ctrl+Y", "Undo / redo"),
+        ("Ctrl+[ / Ctrl+]", "Remove / add indentation"),
+        ("Ctrl+/", "Comment the line (YAML)"),
+        ("Alt+↑ / Alt+↓", "Move the line"),
+        ("Ctrl+D", "Select the next match"),
+        ("Esc and then Tab, or Ctrl+M", "Leave the editor with Tab when Tab indents"),
+    ];
+
+    private async Task<IEnumerable<CodeCompletionItem>> SugerirAsync(CodeCompletionContext contexto, CancellationToken cancelacion)
+    {
+        // As if an index of notes were queried: a short, cancellable wait.
+        await Task.Delay(30, cancelacion);
+        var consulta = contexto.Query;
+        return contexto.Trigger switch
+        {
+            "[[" => _notas.Where(n => n.Titulo.Contains(consulta, StringComparison.CurrentCultureIgnoreCase))
+                .Select(n => new CodeCompletionItem(n.Titulo) { Detail = n.Carpeta, InsertText = n.Titulo + "]]", Type = "text" }),
+            "[@" => _fuentes.Where(f => f.Clave.Contains(consulta, StringComparison.OrdinalIgnoreCase)
+                    || f.Referencia.Contains(consulta, StringComparison.CurrentCultureIgnoreCase))
+                .Select(f => new CodeCompletionItem(f.Clave) { Info = f.Referencia, InsertText = f.Clave + "]", Type = "variable" }),
+            "#" => _etiquetas.Where(e => e.StartsWith(consulta, StringComparison.OrdinalIgnoreCase))
+                .Select(e => new CodeCompletionItem(e) { Detail = "etiqueta", Type = "keyword" }),
+            // Ctrl+Space over a word: note titles.
+            _ => _notas.Where(n => n.Titulo.StartsWith(consulta, StringComparison.CurrentCultureIgnoreCase))
+                .Select(n => new CodeCompletionItem(n.Titulo) { Detail = n.Carpeta }),
+        };
+    }
+
+    // Example rules for a note's YAML header (the keys, in each language, are those of the sample text).
+    private IReadOnlyList<CodeDiagnostic> DiagnosticosYaml => ValidarCabecera(_yaml);
+
+    private IReadOnlyList<CodeDiagnostic> ValidarCabecera(string? yaml)
+    {
+        var errores = new List<CodeDiagnostic>();
+        var lineas = (yaml ?? "").Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n');
+        var tieneTitulo = false;
+        for (var i = 0; i < lineas.Length; i++)
+        {
+            var linea = lineas[i];
+            if (string.IsNullOrWhiteSpace(linea) || linea.TrimStart().StartsWith('#'))
+            {
+                continue;
+            }
+
+            var tab = linea.IndexOf('\t', StringComparison.Ordinal);
+            if (tab >= 0)
+            {
+                errores.Add(new(i + 1, tab + 1, T["YamlTabuladores"]) { Source = "yaml" });
+            }
+
+            var dosPuntos = linea.IndexOf(':', StringComparison.Ordinal);
+            if (dosPuntos < 0 && !linea.TrimStart().StartsWith('-'))
+            {
+                errores.Add(new(i + 1, 1, T["FaltaDosPuntos"]) { EndLine = i + 1, Source = "yaml" });
+                continue;
+            }
+
+            var clave = dosPuntos < 0 ? "" : linea[..dosPuntos].Trim();
+            var valor = dosPuntos < 0 ? "" : linea[(dosPuntos + 1)..].Trim();
+            if (clave is "titulo" or "title")
+            {
+                tieneTitulo = true;
+            }
+
+            if (clave is ("fecha" or "date") && !DateOnly.TryParseExact(valor, "yyyy-MM-dd", out _))
+            {
+                errores.Add(new(i + 1, dosPuntos + 3, T["FechaFormato"], CodeDiagnosticSeverity.Warning)
+                {
+                    EndLine = i + 1,
+                    Source = "nota",
+                });
+            }
+
+            if (clave.Length > 0 && valor.Length == 0 && i == lineas.Length - 1)
+            {
+                errores.Add(new(i + 1, 1, T["SinValor", clave], CodeDiagnosticSeverity.Info) { Source = "nota" });
+            }
+        }
+
+        if (!tieneTitulo)
+        {
+            errores.Add(new(1, 1, T["CabeceraTitulo"]) { Source = "nota" });
+        }
+
+        return errores;
+    }
+
+    // Like a frontmatter form: only the "titulo:" (or "title:") line of the header changes; the rest of the text stays the same.
+    private void ActualizarCabecera() =>
+        _notaConCabecera = LineaTitulo().Replace(_notaConCabecera, $"{(Es ? "titulo" : "title")}: {_tituloNota}", 1);
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"^(titulo|title):.*$", System.Text.RegularExpressions.RegexOptions.Multiline)]
+    private static partial System.Text.RegularExpressions.Regex LineaTitulo();
+
+    private void Guardar() => _guardada = T["GuardadaMensaje", Plantilla!.Nombre, Plantilla.Configuracion?.Length ?? 0];
+
+    private sealed class PlantillaDemo
+    {
+        [Required(ErrorMessageResourceType = typeof(MensajesDeValidacion), ErrorMessageResourceName = nameof(MensajesDeValidacion.NombreObligatorio))]
+        public string? Nombre { get; set; }
+
+        [Required(ErrorMessageResourceType = typeof(MensajesDeValidacion), ErrorMessageResourceName = nameof(MensajesDeValidacion.ConfiguracionObligatoria))]
+        [MinLength(20, ErrorMessageResourceType = typeof(MensajesDeValidacion), ErrorMessageResourceName = nameof(MensajesDeValidacion.ConfiguracionMinimo))]
+        public string? Configuracion { get; set; }
+    }
+
+    private const string CodigoMarkdown = """
+        <CodeEditor @ref="note" @bind-Value="markdown" Language="CodeEditorLanguage.Markdown" LineWrapping="true"
+                    CompletionTriggers="@(["[[", "[@", "#"])" CompletionProvider="SuggestAsync" />
+        <Prose Html="@MarkdownToHtml(markdown)" />
+        <Button OnClick="@(() => note.WrapSelectionAsync("**", "**"))">Bold</Button>
+
+        @code {
+            async Task<IEnumerable<CodeCompletionItem>> SuggestAsync(CodeCompletionContext c, CancellationToken ct) =>
+                c.Trigger == "[["
+                    ? (await notes.SearchAsync(c.Query, ct)).Select(n => new CodeCompletionItem(n.Title)
+                        { Detail = n.Folder, InsertText = n.Title + "]]" })
+                    : [];
+        }
+        """;
+
+    private const string CodigoYaml = """
+        <CodeEditor @ref="header" @bind-Value="yaml" Language="CodeEditorLanguage.Yaml" Diagnostics="@Validate(yaml)" />
+        <Button OnClick="@(() => header.GoToLineAsync(errors[0].Line, errors[0].Column))">Go to first</Button>
+
+        @code {
+            IReadOnlyList<CodeDiagnostic> Validate(string text) =>
+            [
+                new(4, 1, "Missing «:» between the key and the value.") { EndLine = 4, Source = "yaml" },
+                new(2, 8, "The date must use the format YYYY-MM-DD.", CodeDiagnosticSeverity.Warning),
+            ];
+        }
+        """;
+
+    private const string CodigoCabecera = """
+        <FormInput @bind-Value="title" @bind-Value:after="UpdateHeader" />
+        <CodeEditor @bind-Value="note" Language="CodeEditorLanguage.Markdown" />
+
+        @code {
+            // Only the «title:» line changes: the editor applies that span and keeps the cursor, selection and history.
+            void UpdateHeader() => note = TitleLine().Replace(note, $"title: {title}", 1);
+        }
+        """;
+
+    private const string CodigoFormulario = """
+        <EditForm Model="template" OnValidSubmit="Save">
+            <DataAnnotationsValidator />
+            <FormField Label="Configuration (JSON)" Help="At least 20 characters.">
+                <CodeEditor @bind-Value="template.Configuration" Language="CodeEditorLanguage.Json" TabIndents="true" />
+            </FormField>
+            <Button Type="ButtonType.Submit">Save</Button>
+        </EditForm>
+        """;
+
+    private const string CodigoLectura = """
+        <CodeEditor Value="@json" Language="CodeEditorLanguage.Json" ReadOnly="true" ShowLineNumbers="false"
+                    Style="--p4b-code-editor-min-height: 6rem" />
+        """;
+}

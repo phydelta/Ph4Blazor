@@ -1,0 +1,9 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<CascadingValue Name="@BackgroundCascadeName" Value="Background">
+  <div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.Card(Background, BorderColor))"
+       style="@CombineStyle((string?)null)">
+    @ChildContent
+  </div>
+</CascadingValue>

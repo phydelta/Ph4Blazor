@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Mapas de calor · Gráficos · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Mapas de calor</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Series &lt;code&gt;heatmap&lt;/code&gt; sobre dos ejes de categorías (horas y días de la semana) con un &lt;code&gt;visualMap&lt;/code&gt; que asigna el color según el valor: con la escala visible y arrastrable, o sin ella y con un degradado de dos colores.</value>
+  </data>
+  <data name="MapaDeCalor" xml:space="preserve">
+    <value>Mapa de calor</value>
+  </data>
+  <data name="MapaDeCalorSerie" xml:space="preserve">
+    <value>Mapa de calor de una serie</value>
+  </data>
+  <data name="AriaBasico" xml:space="preserve">
+    <value>Actividad por hora y día de la semana</value>
+  </data>
+  <data name="AriaSerie" xml:space="preserve">
+    <value>Actividad por hora y día de la semana, en degradado</value>
+  </data>
+  <data name="Actividad" xml:space="preserve">
+    <value>Actividad</value>
+  </data>
+  <data name="Hora" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="Dia1" xml:space="preserve">
+    <value>Lunes</value>
+  </data>
+  <data name="Dia2" xml:space="preserve">
+    <value>Martes</value>
+  </data>
+  <data name="Dia3" xml:space="preserve">
+    <value>Miércoles</value>
+  </data>
+  <data name="Dia4" xml:space="preserve">
+    <value>Jueves</value>
+  </data>
+  <data name="Dia5" xml:space="preserve">
+    <value>Viernes</value>
+  </data>
+  <data name="Dia6" xml:space="preserve">
+    <value>Sábado</value>
+  </data>
+  <data name="Dia7" xml:space="preserve">
+    <value>Domingo</value>
+  </data>
+</root>

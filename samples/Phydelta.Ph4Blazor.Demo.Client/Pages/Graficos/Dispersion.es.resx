@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Dispersión · Gráficos · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Dispersión</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Series &lt;code&gt;scatter&lt;/code&gt;: puntos sobre dos ejes de valores, burbujas con el tamaño según un tercer dato, el cuarteto de Anscombe en cuatro rejillas y una tarjeta perforada sobre dos ejes de categorías. Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="DispersionBasica" xml:space="preserve">
+    <value>Dispersión básica</value>
+  </data>
+  <data name="AriaBasica" xml:space="preserve">
+    <value>Nube de 22 puntos</value>
+  </data>
+  <data name="Burbujas" xml:space="preserve">
+    <value>Burbujas</value>
+  </data>
+  <data name="AriaBurbujas" xml:space="preserve">
+    <value>PIB per cápita y esperanza de vida por país en 1990 y 2015</value>
+  </data>
+  <data name="TituloBurbujas" xml:space="preserve">
+    <value>PIB per cápita y esperanza de vida en 1990 y 2015</value>
+  </data>
+  <data name="Puntos" xml:space="preserve">
+    <value>Puntos</value>
+  </data>
+  <data name="Cuarteto" xml:space="preserve">
+    <value>Cuarteto de Anscombe</value>
+  </data>
+  <data name="AriaCuarteto" xml:space="preserve">
+    <value>Cuarteto de Anscombe: cuatro conjuntos de puntos con la misma recta de regresión</value>
+  </data>
+  <data name="Recta" xml:space="preserve">
+    <value>y = 0,5 · x + 3</value>
+  </data>
+  <data name="Grupo" xml:space="preserve">
+    <value>Grupo</value>
+  </data>
+  <data name="DispersionSobreCategorias" xml:space="preserve">
+    <value>Dispersión sobre categorías</value>
+  </data>
+  <data name="AriaTarjeta" xml:space="preserve">
+    <value>Actividad por día de la semana y hora</value>
+  </data>
+  <data name="TarjetaPerforada" xml:space="preserve">
+    <value>Tarjeta perforada</value>
+  </data>
+  <data name="PaisAustralia" xml:space="preserve">
+    <value>Australia</value>
+  </data>
+  <data name="PaisCanada" xml:space="preserve">
+    <value>Canadá</value>
+  </data>
+  <data name="PaisChina" xml:space="preserve">
+    <value>China</value>
+  </data>
+  <data name="PaisFinlandia" xml:space="preserve">
+    <value>Finlandia</value>
+  </data>
+  <data name="PaisFrancia" xml:space="preserve">
+    <value>Francia</value>
+  </data>
+  <data name="PaisAlemania" xml:space="preserve">
+    <value>Alemania</value>
+  </data>
+  <data name="PaisIndia" xml:space="preserve">
+    <value>India</value>
+  </data>
+  <data name="PaisJapon" xml:space="preserve">
+    <value>Japón</value>
+  </data>
+  <data name="PaisCoreaDelSur" xml:space="preserve">
+    <value>Corea del Sur</value>
+  </data>
+  <data name="PaisNuevaZelanda" xml:space="preserve">
+    <value>Nueva Zelanda</value>
+  </data>
+  <data name="PaisNoruega" xml:space="preserve">
+    <value>Noruega</value>
+  </data>
+  <data name="PaisPolonia" xml:space="preserve">
+    <value>Polonia</value>
+  </data>
+  <data name="PaisRusia" xml:space="preserve">
+    <value>Rusia</value>
+  </data>
+  <data name="PaisReinoUnido" xml:space="preserve">
+    <value>Reino Unido</value>
+  </data>
+  <data name="PaisEstadosUnidos" xml:space="preserve">
+    <value>Estados Unidos</value>
+  </data>
+  <data name="Dia1" xml:space="preserve">
+    <value>Lunes</value>
+  </data>
+  <data name="Dia2" xml:space="preserve">
+    <value>Martes</value>
+  </data>
+  <data name="Dia3" xml:space="preserve">
+    <value>Miércoles</value>
+  </data>
+  <data name="Dia4" xml:space="preserve">
+    <value>Jueves</value>
+  </data>
+  <data name="Dia5" xml:space="preserve">
+    <value>Viernes</value>
+  </data>
+  <data name="Dia6" xml:space="preserve">
+    <value>Sábado</value>
+  </data>
+  <data name="Dia7" xml:space="preserve">
+    <value>Domingo</value>
+  </data>
+  <data name="PibPerCapita" xml:space="preserve">
+    <value>PIB per cápita</value>
+  </data>
+  <data name="EsperanzaDeVida" xml:space="preserve">
+    <value>Esperanza de vida</value>
+  </data>
+  <data name="Anios" xml:space="preserve">
+    <value>años</value>
+  </data>
+</root>

@@ -1,0 +1,27 @@
+@using Phydelta.Ph4Blazor.Styling
+@inject IStyleProvider Styles
+@inject IStringLocalizer<SelectorDeIdioma> Localizador
+
+@* Demo language selector (#81): links to the /demo/idioma/{idioma} endpoint, which saves the culture cookie and
+   returns here with a full reload (WebAssembly loads the satellite assemblies at startup and the Server circuit
+   takes the culture when it opens). It works without interactivity. Language names are not translated. *@
+<div class="@Styles.ButtonGroup(Size.Small) @Class" role="group" aria-label="@T["IdiomaDeLaDemo"]" id="p4b-demo-idioma">
+  @foreach (var (codigo, nombre) in IdiomasDeLaDemo.Nombres)
+  {
+    var activo = codigo == IdiomasDeLaDemo.Actual;
+    <a class="@Styles.Button(activo ? ButtonVariant.Solid : ButtonVariant.Outline, Color.Secondary, Size.Small)"
+       href="@($"demo/idioma/{codigo}?volver={Uri.EscapeDataString(Ruta)}")" data-enhance-nav="false"
+       hreflang="@codigo" lang="@codigo" title="@nombre" aria-label="@nombre" aria-current="@(activo ? "true" : null)"
+       data-idioma-demo="@codigo">@codigo.ToUpperInvariant()</a>
+  }
+</div>
+
+@code {
+    /// <summary>Current path relative to the base, with the query, to return to it after changing language.</summary>
+    [Parameter, EditorRequired] public string Ruta { get; set; } = "/";
+
+    /// <summary>Additional classes of the button group.</summary>
+    [Parameter] public string? Class { get; set; }
+
+    private TextosLocales T => new(Localizador);
+}

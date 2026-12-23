@@ -1,0 +1,40 @@
+// ----------------------------------------------------------------------------
+// Authentication pages (AuthLayout: simple, card and split) and error pages. The layout is the one of the
+// compatibility layer; here, the card background, the form width and the side illustration.
+// ----------------------------------------------------------------------------
+
+$_v: "--#{$prefix}";
+
+// Card over the page's gray background, with the white of the panels.
+.auth-card {
+  background-color: var(#{$_v}emphasis-bg);
+}
+
+// In dark mode the card is the darkest background and the side panel (dark__bg-gray-1100) stands out over it.
+@include color-mode(dark) {
+  .auth-card {
+    background-color: var(#{$_v}body-bg);
+  }
+}
+
+// The card's form does not grow on very wide screens: the card keeps its proportions (the layer
+// compatibility widens it from 1400px on).
+@media (min-width: 1400px) {
+  .auth-card .auth-form-box {
+    max-inline-size: 18.75rem;
+  }
+}
+
+// The side panel creates its own stacking context: the illustration (in a footer with z-n1) stays behind the text
+// but above the side panel background.
+.auth-title-box {
+  isolation: isolate;
+}
+
+.auth-title-box-img {
+  display: block;
+  inline-size: 15rem;
+  max-inline-size: 100%;
+  block-size: auto;
+  margin-inline: auto;
+}

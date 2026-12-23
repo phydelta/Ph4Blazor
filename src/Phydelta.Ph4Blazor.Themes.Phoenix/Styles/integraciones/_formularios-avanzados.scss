@@ -1,0 +1,120 @@
+// ----------------------------------------------------------------------------
+// Advanced form controls: Select/MultiSelect (p4b-select-*), FileDropZone (p4b-dropzone-*),
+// Rating (p4b-rating-*) and RangeSlider (p4b-range-slider-*). Structure in the compatibility layer; here the
+// colors, focus and texts of the theme's fields.
+// ----------------------------------------------------------------------------
+
+$_v: "--#{$prefix}";
+
+// --- Select -------------------------------------------------------------------
+// Focus like the theme's .form-control: border and ring. With is-invalid/is-valid the border and ring of
+// color of the compatibility layer take precedence (more specific), as in the inputs.
+.p4b-select-control:focus-within {
+  border-color: var(#{$_v}input-focus-border-color);
+  box-shadow: $input-focus-box-shadow;
+}
+
+.p4b-select-search::placeholder {
+  color: var(#{$_v}quaternary-color);
+}
+
+.p4b-select-tag {
+  color: var(#{$_v}choices-item-color);
+  background-color: var(#{$_v}choices-item-bg);
+}
+
+.p4b-select-menu {
+  background-color: var(#{$_v}emphasis-bg);
+  border-color: var(#{$_v}border-color);
+  box-shadow: var(#{$_v}box-shadow);
+}
+
+.p4b-select-option {
+  color: var(#{$_v}body-highlight-color);
+}
+
+.p4b-select-option-selected {
+  font-weight: $font-weight-bold;
+}
+
+.p4b-select-option-active {
+  color: var(#{$_v}emphasis-bg);
+  background-color: var(#{$_v}primary);
+}
+
+.p4b-select-group-header,
+.p4b-select-status {
+  color: var(#{$_v}quaternary-color);
+}
+
+// Floating label: small caps, like the label of the theme's fields.
+.form-floating > .p4b-select ~ label {
+  color: var(#{$_v}body-highlight-color);
+  font-size: $form-label-font-size;
+  font-weight: $font-weight-bold;
+  text-transform: uppercase;
+  transform: translateY(-.125rem);
+}
+
+// In :root and in each [data-bs-theme], so that the cards follow the mode of their container.
+:root,
+[data-bs-theme] {
+  #{$_v}choices-item-bg: var(#{$_v}primary-bg-subtle);
+  #{$_v}choices-item-color: var(#{$_v}body-highlight-color);
+}
+
+@include color-mode(dark, true) {
+  #{$_v}choices-item-bg: rgba(var(#{$_v}primary-light-rgb), .25);
+}
+
+// --- FileDropZone ---------------------------------------------------------------
+.p4b-dropzone .p4b-dropzone-message {
+  background-color: transparent;
+  border-color: var(#{$_v}border-color);
+}
+
+.p4b-dropzone-icon {
+  color: var(#{$_v}body-color);
+}
+
+.p4b-dropzone-drag-over .p4b-dropzone-message {
+  background-color: rgba(var(#{$_v}primary-rgb), .04);
+}
+
+// --- Rating ---------------------------------------------------------------------
+.p4b-rating-icon-empty {
+  color: var(#{$_v}warning-light);
+}
+
+// --- RangeSlider ------------------------------------------------------------------
+// Light track with a thin border, white handle and small marks in the secondary text gray.
+.p4b-range-slider {
+  --p4b-range-track-bg: var(#{$_v}body-highlight-bg);
+}
+
+// Default handle (the handle variants and the thick track set their own in the compatibility layer).
+.p4b-range-slider:not(.p4b-range-slider-handle-solid, .p4b-range-slider-large) {
+  --p4b-range-thumb-bg: var(#{$_v}emphasis-bg);
+  --p4b-range-thumb-border: #{$border-width} solid var(#{$_v}border-color);
+}
+
+.p4b-range-slider:not(.p4b-range-slider-handle-circle, .p4b-range-slider-handle-square, .p4b-range-slider-handle-solid) {
+  --p4b-range-grip: linear-gradient(var(#{$_v}quaternary-color), var(#{$_v}quaternary-color)),
+    linear-gradient(var(#{$_v}quaternary-color), var(#{$_v}quaternary-color));
+}
+
+.p4b-range-slider-rail {
+  box-shadow: inset 0 0 0 1px var(#{$_v}border-color-translucent);
+}
+
+.p4b-range-slider-marks {
+  font-size: .64rem;
+  color: var(#{$_v}quaternary-color);
+}
+
+.p4b-range-slider-tooltip {
+  color: var(#{$_v}body-highlight-color);
+  background: var(#{$_v}emphasis-bg);
+  border-color: var(#{$_v}border-color-translucent);
+  box-shadow: var(#{$_v}box-shadow);
+}

@@ -1,0 +1,113 @@
+@page "/componentes/atajos-de-teclado"
+@inject HotkeyService Atajos
+@inject IStringLocalizer<AtajosDeTeclado> Localizador
+
+@* Keyboard shortcuts (#71). Without @rendermode: the page receives the mode from the demo selector. They require
+   interactivity: in Static SSR and in the prerender they are not listened to (KeyboardShortcut is shown, with the PC keys). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("IntroRegistro") <KeyboardShortcut Keys="?" />@T.Html("IntroMod") <KeyboardShortcut Keys="Mod+K" Mac="true" />
+  @T["IntroEnMac"] <KeyboardShortcut Keys="Mod+K" Mac="false" /> @T["IntroEnPc"] <strong>@RendererInfo.Name</strong>.
+</p>
+
+<Ejemplo Titulo="@T["TituloGlobales"]" Codigo="@CodigoGlobales">
+  <Descripcion>
+    @T["GlobalesPulsa"] <KeyboardShortcut Keys="Mod+K" />, <KeyboardShortcut Keys="Mod+S" /> @T["GlobalesTambien"]
+    <KeyboardShortcut Keys="G" />. <KeyboardShortcut Keys="/" /> @T["GlobalesNoSe"] <strong>@(_ultimo ?? T["Ninguno"])</strong>.
+  </Descripcion>
+  <ChildContent>
+    <Hotkey Keys="Mod+K" Description="@T["Buscar"]" Group="@T["General"]" OnPressed='() => Pulsado(T["AccionBuscar"])' />
+    <Hotkey Keys="/" Description="@T["IrBusqueda"]" Group="@T["General"]" OnPressed='() => Pulsado(T["AccionIrBusqueda"])' />
+    <Hotkey Keys="Mod+S" Description="@T["Guardar"]" Group="@T["Edicion"]" AllowInInputs="true" OnPressed='() => Pulsado(T["AccionGuardar"])' />
+    <Hotkey Keys="G" Description="@T["SiguienteElemento"]" Group="@T["Navegacion"]" Enabled="_navegacion"
+            OnPressed='() => Pulsado(T["AccionSiguiente"])' />
+    <div class="row g-3 align-items-center">
+      <div class="col-sm-6">
+        <label for="campo-atajos" class="form-label">@T["CampoDeTexto"]</label>
+        <input id="campo-atajos" class="form-control" placeholder="@T["EscribeAqui"]" />
+      </div>
+      <div class="col-sm-6">
+        <div class="form-check form-switch mt-sm-4">
+          <input id="activar-navegacion" class="form-check-input" type="checkbox" role="switch"
+                 disabled="@(!RendererInfo.IsInteractive)" @bind="_navegacion" />
+          <label for="activar-navegacion" class="form-check-label">
+            @T["ActivarNavegacion"] <KeyboardShortcut Keys="G" /> (<code>Enabled</code>)
+          </label>
+        </div>
+      </div>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloAmbito"]" Codigo="@CodigoAmbito">
+  <Descripcion>
+    @T.Html("AmbitoDesc1") <KeyboardShortcut Keys="Mod+Enter" /> @T["AmbitoDesc2"] <KeyboardShortcut Keys="Mod+K" />
+    @T["AmbitoDesc3"] <strong>@_enviados</strong>.
+  </Descripcion>
+  <ChildContent>
+    <HotkeyScope Class="border rounded p-3">
+      <Hotkey Keys="Mod+Enter" Description="@T["EnviarMensaje"]" Group="@T["Mensaje"]" AllowInInputs="true"
+              OnPressed="() => _enviados++" />
+      <Hotkey Keys="Mod+K" Description="@T["InsertarEnlace"]" Group="@T["Mensaje"]" AllowInInputs="true"
+              OnPressed='() => Pulsado(T["AccionInsertarEnlace"])' />
+      <label for="mensaje-atajos" class="form-label">@T["Mensaje"]</label>
+      <textarea id="mensaje-atajos" class="form-control" rows="3"></textarea>
+    </HotkeyScope>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloAyuda"]" Codigo="@CodigoAyuda">
+  <Descripcion>
+    @T.Html("AyudaDesc1") <KeyboardShortcut Keys="?" />@T.Html("AyudaDesc2")
+  </Descripcion>
+  <ChildContent>
+    <Button Variant="ButtonVariant.Neutral" Color="Color.Primary" OnClick="() => Atajos.ShowHelp()">
+      @T["VerAtajos"] <KeyboardShortcut Keys="?" Class="ms-1" />
+    </Button>
+    <HotkeysHelp />
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Hotkey)" />
+<TablaDeParametros Tipo="typeof(HotkeyScope)" />
+<TablaDeParametros Tipo="typeof(HotkeysHelp)" />
+<TablaDeParametros Tipo="typeof(KeyboardShortcut)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private string? _ultimo;
+    private bool _navegacion = true;
+    private int _enviados;
+
+    private void Pulsado(string accion) => _ultimo = accion;
+
+    private const string CodigoGlobales = """
+        <Hotkey Keys="Mod+K" Description="Search" Group="General" OnPressed="SearchAsync" />
+        <Hotkey Keys="/" Description="Go to search" OnPressed="…" />
+        <Hotkey Keys="Mod+S" Description="Save" Group="Editing" AllowInInputs="true" OnPressed="SaveAsync" />
+        <Hotkey Keys="G" Description="Next item" Enabled="navigation" OnPressed="…" />
+        """;
+
+    private const string CodigoAmbito = """
+        <HotkeyScope Class="border rounded p-3">
+          <Hotkey Keys="Mod+Enter" Description="Send the message" AllowInInputs="true" OnPressed="SendAsync" />
+          <textarea class="form-control"></textarea>
+        </HotkeyScope>
+        """;
+
+    private const string CodigoAyuda = """
+        <HotkeysHelp />   @* «?» opens it; Title, EmptyText… to translate *@
+        <Button OnClick="() => Shortcuts.ShowHelp()">Show shortcuts <KeyboardShortcut Keys="?" /></Button>
+
+        // From code:
+        var registration = await Shortcuts.RegisterAsync("Mod+P", PrintAsync, new HotkeyOptions { Description = "Print" });
+        await registration.DisposeAsync();
+        """;
+}

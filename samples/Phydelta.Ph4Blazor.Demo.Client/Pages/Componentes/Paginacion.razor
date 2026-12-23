@@ -1,0 +1,108 @@
+@page "/componentes/paginacion"
+@inject IStringLocalizer<Paginacion> Localizador
+
+@* Interactive (Auto) through the buttons mode; the links mode (PageHref) also works in Static SSR. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Introduccion", RendererInfo.Name)
+</p>
+
+<section aria-labelledby="ejemplo" class="mb-5">
+  <h2 id="ejemplo">@T["Ejemplo"]</h2>
+  <Pagination TotalPages="5" @bind-CurrentPage="paginaEjemplo" ListClass="mb-0" />
+  <p role="status" class="mt-2">@T["PaginaDeCinco", paginaEjemplo]</p>
+  <BloqueDeCodigo Codigo="@CodigoBasico" />
+</section>
+
+<section aria-labelledby="ventana" class="mb-5">
+  <h2 id="ventana">@T["MuchasPaginas"]</h2>
+  <p>@T.Html("VentanaDescripcion")</p>
+  <Pagination TotalPages="50" @bind-CurrentPage="paginaLarga" ShowFirstLast="true" ListClass="mb-2" />
+  <Pagination TotalPages="50" @bind-CurrentPage="paginaLarga" BoundaryCount="2" SiblingCount="2" ListClass="mb-0" />
+  <p role="status" class="mt-2">@T["PaginaDeCincuenta", paginaLarga]</p>
+  <BloqueDeCodigo Codigo="@CodigoVentana" />
+</section>
+
+<section aria-labelledby="enlaces" class="mb-5">
+  <h2 id="enlaces">@T["ModoEnlaces"]</h2>
+  <p>@T.Html("EnlacesDescripcion")</p>
+  <Pagination TotalPages="12" CurrentPage="@(PaginaDeLaUrl ?? 1)" PageHref="@(p => $"componentes/paginacion?pagina={p}#enlaces")"
+              ListClass="mb-0" />
+  <p class="mt-2">@T["PaginaDeLaUrl", PaginaDeLaUrl ?? 1]</p>
+  <BloqueDeCodigo Codigo="@CodigoEnlaces" />
+</section>
+
+<section aria-labelledby="tamanos" class="mb-5">
+  <h2 id="tamanos">@T["Tamanos"]</h2>
+  <Pagination TotalPages="5" @bind-CurrentPage="paginaEjemplo" Size="Size.Large" ListClass="mb-2" />
+  <Pagination TotalPages="5" @bind-CurrentPage="paginaEjemplo" ListClass="mb-2" />
+  <Pagination TotalPages="5" @bind-CurrentPage="paginaEjemplo" Size="Size.Small" ListClass="mb-0" />
+</section>
+
+<section aria-labelledby="alineacion" class="mb-5">
+  <h2 id="alineacion">@T["AlineacionYTexto"]</h2>
+  <Pagination TotalPages="5" @bind-CurrentPage="paginaEjemplo" Alignment="Alignment.Center">
+    <PreviousContent>@T["Anterior"]</PreviousContent>
+    <NextContent>@T["Siguiente"]</NextContent>
+  </Pagination>
+  <Pagination TotalPages="5" @bind-CurrentPage="paginaEjemplo" Alignment="Alignment.End" ListClass="mb-0">
+    <PreviousContent>@T["Anterior"]</PreviousContent>
+    <NextContent>@T["Siguiente"]</NextContent>
+  </Pagination>
+  <BloqueDeCodigo Codigo="@CodigoAlineacion" />
+</section>
+
+<TablaDeParametros Tipo="typeof(Pagination)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private int paginaEjemplo = 4;
+    private int paginaLarga = 1;
+
+    [SupplyParameterFromQuery(Name = "pagina")]
+    public int? PaginaDeLaUrl { get; set; }
+
+    private const string CodigoBasico = """
+        <Pagination TotalPages="5" @bind-CurrentPage="page" />
+
+        @code {
+            private int page = 4;
+        }
+        """;
+
+    private const string CodigoVentana = """
+        <Pagination TotalPages="50" @bind-CurrentPage="page" ShowFirstLast="true" />
+        <Pagination TotalPages="50" @bind-CurrentPage="page" BoundaryCount="2" SiblingCount="2" />
+
+        @code {
+            private int page = 1;
+        }
+        """;
+
+    private const string CodigoEnlaces = """
+        <Pagination TotalPages="12" CurrentPage="@(Page ?? 1)" PageHref="@(p => $"/products?page={p}")" />
+
+        @code {
+            [SupplyParameterFromQuery(Name = "page")]
+            public int? Page { get; set; }
+        }
+        """;
+
+    private const string CodigoAlineacion = """
+        <Pagination TotalPages="5" @bind-CurrentPage="page" Alignment="Alignment.Center">
+          <PreviousContent>Previous</PreviousContent>
+          <NextContent>Next</NextContent>
+        </Pagination>
+
+        @code {
+            private int page = 4;
+        }
+        """;
+}

@@ -1,0 +1,88 @@
+// ----------------------------------------------------------------------------
+// Theme utilities with the Bootstrap utilities API (emits no CSS: it extends $utilities, which is generated at the end
+// of phoenix.scss with bootstrap/scss/utilities/api).
+// ----------------------------------------------------------------------------
+
+// rgba() value of a -rgb custom property with the utility's opacity (text-opacity / bg-opacity).
+@function tema-rgba($nombre, $opacidad) {
+  @return rgba(var(--#{$prefix}#{$nombre}-rgb), var(--#{$prefix}#{$opacidad}));
+}
+
+// Text colors with the theme shades (text-primary-dark, text-success-light…) and the body's own levels.
+$textos-del-tema: (
+  "body-quaternary": tema-rgba("quaternary-color", "text-opacity"),
+  "body-highlight": tema-rgba("body-highlight-color", "text-opacity")
+);
+@each $color, $tonos-color in $tonos {
+  @each $tono in (lighter, light, dark, darker) {
+    $textos-del-tema: map-merge($textos-del-tema, ("#{$color}-#{$tono}": tema-rgba("#{$color}-#{$tono}", "text-opacity")));
+  }
+}
+
+// Backgrounds: gray scale (bg-gray-50…1100) and the body's own levels.
+$fondos-del-tema: (
+  "body-emphasis": tema-rgba("emphasis-bg", "bg-opacity"),
+  "body-quaternary": tema-rgba("quaternary-bg", "bg-opacity"),
+  "body-highlight": tema-rgba("body-highlight-bg", "bg-opacity")
+);
+@each $gris, $valor in $grays {
+  $fondos-del-tema: map-merge($fondos-del-tema, ("gray-#{$gris}": tema-rgba("gray-#{$gris}", "bg-opacity")));
+}
+
+$_borde: var(--#{$prefix}border-width) var(--#{$prefix}border-style) var(--#{$prefix}border-color);
+
+$utilities: map-merge(
+  $utilities,
+  (
+    "color-del-tema": (
+      property: color,
+      class: text,
+      local-vars: ("text-opacity": 1),
+      values: $textos-del-tema
+    ),
+    "background-color-del-tema": (
+      property: background-color,
+      class: bg,
+      local-vars: ("bg-opacity": 1),
+      values: $fondos-del-tema
+    ),
+    // Sizes of the theme scale (fs-1…fs-11), also per breakpoint (fs-md-6, fs-xl-8).
+    "font-size": map-merge(
+      map-get($utilities, "font-size"),
+      (values: $font-sizes, responsive: true)
+    ),
+    "font-weight": map-merge(
+      map-get($utilities, "font-weight"),
+      (
+        values: map-merge(
+          map-get(map-get($utilities, "font-weight"), "values"),
+          (thin: $font-weight-thin, extrabold: $font-weight-extrabold, black: $font-weight-black)
+        )
+      )
+    ),
+    "letter-spacing": (
+      property: letter-spacing,
+      class: ls,
+      values: $letter-spacings
+    ),
+    "width": map-merge(
+      map-get($utilities, "width"),
+      (values: $anchos, responsive: true)
+    ),
+    "white-space-del-tema": (
+      property: white-space,
+      class: white-space,
+      values: (nowrap: nowrap, normal: normal)
+    ),
+    "border-x": (
+      property: border-inline,
+      class: border-x,
+      values: (null: $_borde)
+    ),
+    "border-y": (
+      property: border-block,
+      class: border-y,
+      values: (null: $_borde)
+    )
+  )
+);

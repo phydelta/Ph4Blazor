@@ -1,0 +1,47 @@
+@* Full modal for ModalTests: header with title, body, footer and @bind-Visible against the test state. *@
+<Modal @ref="Modal" Id="modal" Visible="Visible" VisibleChanged="CambiarAsync" OnShown="() => Mostrados++"
+       OnHidden="() => Ocultados++" Size="Size" Centered="Centered" Scrollable="Scrollable" Fullscreen="Fullscreen"
+       Backdrop="Backdrop" Keyboard="Keyboard" Animated="Animation" DialogClass="@DialogClass" data-prueba="modal">
+  <ModalHeader CloseHref="@CloseHref"><ModalTitle Id="@TitleId">Título</ModalTitle></ModalHeader>
+  <ModalBody>Cuerpo</ModalBody>
+  <ModalFooter>Pie</ModalFooter>
+</Modal>
+
+@code {
+    public Modal Modal { get; private set; } = default!;
+
+    public List<bool> Cambios { get; } = [];
+
+    public int Mostrados { get; private set; }
+
+    public int Ocultados { get; private set; }
+
+    [Parameter] public bool Visible { get; set; }
+
+    [Parameter] public ModalSize Size { get; set; }
+
+    [Parameter] public bool Centered { get; set; }
+
+    [Parameter] public bool Scrollable { get; set; }
+
+    [Parameter] public ModalFullscreen Fullscreen { get; set; }
+
+    [Parameter] public OverlayBackdrop Backdrop { get; set; }
+
+    [Parameter] public bool Keyboard { get; set; } = true;
+
+    [Parameter] public bool Animation { get; set; } = true;
+
+    [Parameter] public string? DialogClass { get; set; }
+
+    [Parameter] public string? TitleId { get; set; }
+
+    [Parameter] public string? CloseHref { get; set; }
+
+    private Task CambiarAsync(bool visible)
+    {
+        Visible = visible;
+        Cambios.Add(visible);
+        return Task.CompletedTask;
+    }
+}

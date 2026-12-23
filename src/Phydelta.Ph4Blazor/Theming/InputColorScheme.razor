@@ -1,0 +1,106 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@implements IDisposable
+@inject ThemeState Theme
+
+<div @attributes="AdditionalAttributes" id="@Id" role="radiogroup" aria-label="@(Label ?? GetText(Ph4TextKeys.InputColorSchemeLabel))"
+     class="@CombineClass((string?)null)" style="@CombineStyle((string?)null)">
+  @foreach (var option in Options)
+  {
+    var token = ThemeSettingsSerializer.ToToken(option);
+    var inputId = $"{RadioName}-{token}";
+    <div class="@StyleProvider.FormCheck(Inline)" @key="option">
+      <input class="@StyleProvider.FormCheckInput()" type="radio" id="@inputId" name="@RadioName" value="@token"
+             checked="@(CurrentValue == option)" disabled="@IsDisabled"
+             data-p4b-color-scheme="@(HandledByScript ? string.Empty : null)"
+             @onchange="() => SelectAsync(option)" />
+      <label class="@StyleProvider.FormCheckLabel()" for="@inputId">@TextFor(option)</label>
+    </div>
+  }
+</div>
+
+@code {
+    private static readonly ColorScheme[] Options = [ColorScheme.Light, ColorScheme.Dark, ColorScheme.Auto];
+    private readonly string _generatedName = "p4b-color-scheme-" + Guid.NewGuid().ToString("N")[..8];
+
+    /// <summary>
+    /// Selected value when used with <c>@bind-Value</c>. If <see cref="ValueChanged"/> is not passed, the
+    /// component is bound to <see cref="ThemeState"/> and this parameter is ignored.
+    /// </summary>
+    [Parameter] public ColorScheme Value { get; set; }
+
+    /// <summary>
+    /// Invoked when another option is chosen. If it has a handler, the component is controlled: it does not change the theme,
+    /// it only notifies.
+    /// </summary>
+    [Parameter] public EventCallback<ColorScheme> ValueChanged { get; set; }
+
+    /// <summary>Accessible name of the group (<c>aria-label</c>). If no value, the localized text (<see cref="Ph4TextKeys.InputColorSchemeLabel"/>).</summary>
+    [Parameter] public string? Label { get; set; }
+
+    /// <summary>Text of the light option. If no value, the localized text (<see cref="Ph4TextKeys.ColorSchemeLight"/>).</summary>
+    [Parameter] public string? LightText { get; set; }
+
+    /// <summary>Text of the dark option. If no value, the localized text (<see cref="Ph4TextKeys.ColorSchemeDark"/>).</summary>
+    [Parameter] public string? DarkText { get; set; }
+
+    /// <summary>Text of the automatic option. If no value, the localized text (<see cref="Ph4TextKeys.ColorSchemeAuto"/>).</summary>
+    [Parameter] public string? AutoText { get; set; }
+
+    /// <summary>Inline options (<c>form-check-inline</c>). Default: <see langword="true"/>.</summary>
+    [Parameter] public bool Inline { get; set; } = true;
+
+    /// <summary>Disables the options.</summary>
+    [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>
+    /// <c>name</c> attribute of the radios (and prefix of their <c>id</c>). Default: the <see
+    /// cref="Ph4ComponentBase.Id"/> or a generated one.
+    /// </summary>
+    [Parameter] public string? Name { get; set; }
+
+    private string RadioName => Name ?? Id ?? _generatedName;
+
+    private bool IsBound => ValueChanged.HasDelegate;
+
+    private ColorScheme CurrentValue => IsBound ? Value : Theme.Settings.ColorScheme;
+
+    // Without interactivity and bound to ThemeState, the ThemeInitScript script applies the change.
+    private bool HandledByScript => !IsBound && !RendererInfo.IsInteractive;
+
+    // Controlled in Static SSR: ValueChanged would never fire and nobody would apply the change.
+    private bool IsDisabled => Disabled || (IsBound && IsStaticRendering);
+
+    private string TextFor(ColorScheme option) => option switch
+    {
+        ColorScheme.Dark => DarkText ?? GetText(Ph4TextKeys.ColorSchemeDark),
+        ColorScheme.Auto => AutoText ?? GetText(Ph4TextKeys.ColorSchemeAuto),
+        _ => LightText ?? GetText(Ph4TextKeys.ColorSchemeLight),
+    };
+
+    /// <inheritdoc />
+    protected override void OnInitialized() => Theme.Changed += OnThemeChanged;
+
+    /// <inheritdoc />
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !IsBound && RendererInfo.IsInteractive)
+        {
+            await Theme.InitializeAsync();
+        }
+    }
+
+    private Task SelectAsync(ColorScheme option) =>
+        IsBound ? ValueChanged.InvokeAsync(option) : Theme.SetColorSchemeAsync(option);
+
+    private void OnThemeChanged()
+    {
+        if (!IsBound)
+        {
+            _ = InvokeAsync(StateHasChanged);
+        }
+    }
+
+    /// <inheritdoc />
+    public void Dispose() => Theme.Changed -= OnThemeChanged;
+}

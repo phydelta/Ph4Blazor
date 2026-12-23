@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <Description>Charts for Ph4Blazor with Apache ECharts 6 (JS interop): EChart component with typed and JSON options, light/dark theme synced with the app, events and GeoJSON maps.</Description>
+    <PackageTags>$(PackageTags);charts;echarts;graph;visualization</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Phydelta.Ph4Blazor/Phydelta.Ph4Blazor.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Phydelta.Ph4Blazor.Tests" />
+  </ItemGroup>
+
+  <!-- Third-party license notices (Apache ECharts: Apache 2.0). Its LICENSE.txt and NOTICE.txt ship with the static files in
+       wwwroot/vendor/echarts/ (copied with scripts/actualizar-echarts.mjs). -->
+  <ItemGroup>
+    <None Include="THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>

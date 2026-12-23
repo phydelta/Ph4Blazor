@@ -1,0 +1,27 @@
+@page "/autenticacion/simple/olvido"
+@page "/autenticacion/tarjeta/olvido"
+@page "/autenticacion/dividido/olvido"
+@layout AuthDemoLayout
+@inject NavigationManager Navigation
+@inject IStringLocalizer<OlvidoDeContrasena> Localizador
+
+@* forgot-password.pug (#30). *@
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<ForgotPasswordForm Model="Input" OnValidSubmit="Enviar" Message="@Mensaje" MessageColor="Color.Success"
+                    HelpHref="@DemoAuth.Ruta(Navigation, "restablecer")" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    protected override void OnInitialized() => Input ??= new();
+
+    [SupplyParameterFromForm(FormName = "forgot-password")]
+    private ForgotPasswordModel? Input { get; set; }
+
+    private string? Mensaje { get; set; }
+
+    private void Enviar(ForgotPasswordModel datos) => Mensaje = T["MensajeEnvio", datos.Email];
+}

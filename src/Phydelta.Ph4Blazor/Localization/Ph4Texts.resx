@@ -1,0 +1,1161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <!-- Internal texts of the components in English (neutral culture of the assembly, ADR-007 and #130). The keys are in Ph4TextKeys. -->
+  <!-- Common -->
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="More" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="SlideLabel" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="ColorSchemeLight" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="ColorSchemeDark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="ColorSchemeAuto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <!-- Avatar -->
+  <data name="AvatarOnline" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="AvatarOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="AvatarAway" xml:space="preserve">
+    <value>Away</value>
+  </data>
+  <data name="AvatarDoNotDisturb" xml:space="preserve">
+    <value>Do not disturb</value>
+  </data>
+  <data name="AvatarGroupMore" xml:space="preserve">
+    <value>{0} more</value>
+  </data>
+  <!-- Breadcrumb -->
+  <data name="BreadcrumbAriaLabel" xml:space="preserve">
+    <value>Breadcrumb</value>
+  </data>
+  <!-- Carousel and Lightbox -->
+  <data name="CarouselAriaLabel" xml:space="preserve">
+    <value>Carousel</value>
+  </data>
+  <data name="CarouselRoleDescription" xml:space="preserve">
+    <value>carousel</value>
+  </data>
+  <data name="CarouselSlideRoleDescription" xml:space="preserve">
+    <value>slide</value>
+  </data>
+  <data name="CarouselPause" xml:space="preserve">
+    <value>Pause the carousel</value>
+  </data>
+  <data name="CarouselPlay" xml:space="preserve">
+    <value>Resume the carousel</value>
+  </data>
+  <data name="CarouselIndicatorLabel" xml:space="preserve">
+    <value>Slide {0}</value>
+  </data>
+  <data name="LightboxTitle" xml:space="preserve">
+    <value>Gallery</value>
+  </data>
+  <!-- Dropdown -->
+  <data name="DropdownSplitLabel" xml:space="preserve">
+    <value>Toggle dropdown</value>
+  </data>
+  <!-- Pagination -->
+  <data name="PaginationAriaLabel" xml:space="preserve">
+    <value>Pagination</value>
+  </data>
+  <data name="PaginationPrevious" xml:space="preserve">
+    <value>Previous page</value>
+  </data>
+  <data name="PaginationNext" xml:space="preserve">
+    <value>Next page</value>
+  </data>
+  <data name="PaginationFirst" xml:space="preserve">
+    <value>First page</value>
+  </data>
+  <data name="PaginationLast" xml:space="preserve">
+    <value>Last page</value>
+  </data>
+  <data name="PaginationPage" xml:space="preserve">
+    <value>Page {0}</value>
+  </data>
+  <!-- SplitPane -->
+  <data name="SplitPaneSeparatorLabel" xml:space="preserve">
+    <value>Resize panels</value>
+  </data>
+  <!-- Shortcuts -->
+  <data name="HotkeysHelpTitle" xml:space="preserve">
+    <value>Keyboard shortcuts</value>
+  </data>
+  <data name="HotkeysHelpHotkeyDescription" xml:space="preserve">
+    <value>Show keyboard shortcuts</value>
+  </data>
+  <data name="HotkeysHelpEmpty" xml:space="preserve">
+    <value>There are no active keyboard shortcuts.</value>
+  </data>
+  <data name="HotkeysHelpDescriptionHeader" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="HotkeysHelpKeysHeader" xml:space="preserve">
+    <value>Shortcut</value>
+  </data>
+  <!-- Confirmation dialog -->
+  <data name="ConfirmTitle" xml:space="preserve">
+    <value>Are you sure you want to continue?</value>
+  </data>
+  <data name="ConfirmAccept" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="ConfirmCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ConfirmTypedTextLabel" xml:space="preserve">
+    <value>Type {0} to confirm.</value>
+  </data>
+  <!-- Theme -->
+  <data name="ThemeToggleLabel" xml:space="preserve">
+    <value>Dark mode</value>
+  </data>
+  <data name="InputColorSchemeLabel" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <!-- Layout and top bar -->
+  <data name="AppLauncherAriaLabel" xml:space="preserve">
+    <value>Apps</value>
+  </data>
+  <data name="NavbarTogglerAriaLabel" xml:space="preserve">
+    <value>Toggle navigation</value>
+  </data>
+  <data name="NavbarTopAriaLabel" xml:space="preserve">
+    <value>Top bar</value>
+  </data>
+  <data name="NavbarVerticalAriaLabel" xml:space="preserve">
+    <value>Main menu</value>
+  </data>
+  <data name="NavbarVerticalCollapse" xml:space="preserve">
+    <value>Collapsed view</value>
+  </data>
+  <data name="NotificationsTitle" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="NotificationsAriaLabel" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="NotificationsUnread" xml:space="preserve">
+    <value>{0} unread</value>
+  </data>
+  <data name="NotificationsMarkAll" xml:space="preserve">
+    <value>Mark all as read</value>
+  </data>
+  <data name="NotificationsMarkAsRead" xml:space="preserve">
+    <value>Mark as read</value>
+  </data>
+  <data name="NotificationsMarkAsUnread" xml:space="preserve">
+    <value>Mark as unread</value>
+  </data>
+  <data name="NotificationsActions" xml:space="preserve">
+    <value>Notification actions</value>
+  </data>
+  <data name="NotificationsEmpty" xml:space="preserve">
+    <value>There are no notifications.</value>
+  </data>
+  <data name="NotificationsHistory" xml:space="preserve">
+    <value>Notification history</value>
+  </data>
+  <data name="SearchBoxPlaceholder" xml:space="preserve">
+    <value>Search…</value>
+  </data>
+  <data name="SearchBoxAriaLabel" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="SearchBoxDismiss" xml:space="preserve">
+    <value>Clear search</value>
+  </data>
+  <data name="SearchBoxSearching" xml:space="preserve">
+    <value>Searching…</value>
+  </data>
+  <data name="SearchBoxNoResults" xml:space="preserve">
+    <value>No results</value>
+  </data>
+  <data name="SearchBoxCountOne" xml:space="preserve">
+    <value>1 result</value>
+  </data>
+  <data name="SearchBoxCountMany" xml:space="preserve">
+    <value>{0} results</value>
+  </data>
+  <data name="UserDropdownAriaLabel" xml:space="preserve">
+    <value>User account</value>
+  </data>
+  <data name="UserDropdownAriaLabelNamed" xml:space="preserve">
+    <value>Account: {0}</value>
+  </data>
+  <data name="UserDropdownSignOut" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <!-- Settings panel -->
+  <data name="SettingsPanelTitle" xml:space="preserve">
+    <value>Theme customizer</value>
+  </data>
+  <data name="SettingsPanelSubtitle" xml:space="preserve">
+    <value>Explore different styles according to your preferences</value>
+  </data>
+  <data name="SettingsPanelReset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="SettingsPanelColorScheme" xml:space="preserve">
+    <value>Color scheme</value>
+  </data>
+  <data name="SettingsPanelRtl" xml:space="preserve">
+    <value>RTL</value>
+  </data>
+  <data name="SettingsPanelRtlDescription" xml:space="preserve">
+    <value>Change the text direction</value>
+  </data>
+  <data name="SettingsPanelNavigationType" xml:space="preserve">
+    <value>Navigation type</value>
+  </data>
+  <data name="SettingsPanelVertical" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="SettingsPanelHorizontal" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="SettingsPanelCombo" xml:space="preserve">
+    <value>Combo</value>
+  </data>
+  <data name="SettingsPanelDual" xml:space="preserve">
+    <value>Dual</value>
+  </data>
+  <data name="SettingsPanelVerticalNavbarAppearance" xml:space="preserve">
+    <value>Vertical navbar appearance</value>
+  </data>
+  <data name="SettingsPanelTopNavbarShape" xml:space="preserve">
+    <value>Top navbar shape</value>
+  </data>
+  <data name="SettingsPanelTopNavbarAppearance" xml:space="preserve">
+    <value>Top navbar appearance</value>
+  </data>
+  <data name="SettingsPanelDefaultOption" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="SettingsPanelDarker" xml:space="preserve">
+    <value>Darker</value>
+  </data>
+  <data name="SettingsPanelSlim" xml:space="preserve">
+    <value>Slim</value>
+  </data>
+  <data name="SettingsPanelVerticalNavbarAppearanceUnavailable" xml:space="preserve">
+    <value>Not available without a vertical navbar (horizontal or dual navigation).</value>
+  </data>
+  <data name="SettingsPanelTopNavbarShapeUnavailable" xml:space="preserve">
+    <value>Not available with dual navigation.</value>
+  </data>
+  <data name="SettingsPanelToggle" xml:space="preserve">
+    <value>Customize</value>
+  </data>
+  <data name="SettingsPanelToggleLabel" xml:space="preserve">
+    <value>Customize the theme</value>
+  </data>
+  <!-- Error pages -->
+  <data name="ErrorPageHome" xml:space="preserve">
+    <value>Go to home</value>
+  </data>
+  <data name="ErrorPageTitle403" xml:space="preserve">
+    <value>Access forbidden!</value>
+  </data>
+  <data name="ErrorPageTitle404" xml:space="preserve">
+    <value>Page not found!</value>
+  </data>
+  <data name="ErrorPageTitle500" xml:space="preserve">
+    <value>Unexpected error!</value>
+  </data>
+  <data name="ErrorPageTitle" xml:space="preserve">
+    <value>Something went wrong!</value>
+  </data>
+  <data name="ErrorPageText403" xml:space="preserve">
+    <value>You don't have permission to view this page.</value>
+  </data>
+  <data name="ErrorPageText404" xml:space="preserve">
+    <value>The page you are looking for doesn't exist or has been moved.</value>
+  </data>
+  <data name="ErrorPageText500" xml:space="preserve">
+    <value>A server error occurred. Please try again later.</value>
+  </data>
+  <data name="ErrorPageText" xml:space="preserve">
+    <value>The request could not be completed.</value>
+  </data>
+  <!-- Authentication -->
+  <data name="QuantityDecrease" xml:space="preserve">
+    <value>Decrease</value>
+  </data>
+  <data name="QuantityIncrease" xml:space="preserve">
+    <value>Increase</value>
+  </data>
+  <data name="ValidationNumber" xml:space="preserve">
+    <value>The {0} field must be a number.</value>
+  </data>
+  <data name="AuthDivider" xml:space="preserve">
+    <value>or use your email</value>
+  </data>
+  <data name="AuthEmail" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="AuthEmailPlaceholder" xml:space="preserve">
+    <value>name@example.com</value>
+  </data>
+  <data name="AuthPassword" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="AuthShowPassword" xml:space="preserve">
+    <value>Show password</value>
+  </data>
+  <data name="SignInTitle" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="SignInSubtitle" xml:space="preserve">
+    <value>Get access to your account</value>
+  </data>
+  <data name="SignInSubmit" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="SignInRememberMe" xml:space="preserve">
+    <value>Remember me</value>
+  </data>
+  <data name="SignInForgotPassword" xml:space="preserve">
+    <value>Forgot password?</value>
+  </data>
+  <data name="SignInSignUp" xml:space="preserve">
+    <value>Create an account</value>
+  </data>
+  <data name="SignUpTitle" xml:space="preserve">
+    <value>Sign up</value>
+  </data>
+  <data name="SignUpSubtitle" xml:space="preserve">
+    <value>Create your account today</value>
+  </data>
+  <data name="SignUpSubmit" xml:space="preserve">
+    <value>Sign up</value>
+  </data>
+  <data name="SignUpName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="SignUpConfirmPassword" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="SignUpTerms" xml:space="preserve">
+    <value>I accept the terms and privacy policy</value>
+  </data>
+  <data name="SignUpSignIn" xml:space="preserve">
+    <value>Sign in to an existing account</value>
+  </data>
+  <data name="ForgotPasswordTitle" xml:space="preserve">
+    <value>Forgot your password?</value>
+  </data>
+  <data name="ForgotPasswordSubtitle" xml:space="preserve">
+    <value>Enter your email and we'll send you a link to reset it</value>
+  </data>
+  <data name="ForgotPasswordSubmit" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="ForgotPasswordHelp" xml:space="preserve">
+    <value>Still having problems?</value>
+  </data>
+  <data name="ResetPasswordTitle" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="ResetPasswordSubtitle" xml:space="preserve">
+    <value>Type your new password</value>
+  </data>
+  <data name="ResetPasswordSubmit" xml:space="preserve">
+    <value>Set password</value>
+  </data>
+  <data name="ResetPasswordPassword" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="ResetPasswordConfirmPassword" xml:space="preserve">
+    <value>Confirm the new password</value>
+  </data>
+  <data name="TwoFactorTitle" xml:space="preserve">
+    <value>Enter the verification code</value>
+  </data>
+  <data name="TwoFactorSubtitle" xml:space="preserve">
+    <value>We've sent you a {0}-digit code by email.</value>
+  </data>
+  <data name="TwoFactorSubmit" xml:space="preserve">
+    <value>Verify</value>
+  </data>
+  <data name="TwoFactorCode" xml:space="preserve">
+    <value>Verification code</value>
+  </data>
+  <data name="TwoFactorDigit" xml:space="preserve">
+    <value>Digit {0} of {1}</value>
+  </data>
+  <data name="TwoFactorRememberDevice" xml:space="preserve">
+    <value>Don't ask again on this device</value>
+  </data>
+  <data name="TwoFactorResend" xml:space="preserve">
+    <value>Didn't receive the code?</value>
+  </data>
+  <data name="LockScreenTitle" xml:space="preserve">
+    <value>Session locked</value>
+  </data>
+  <data name="LockScreenSubtitle" xml:space="preserve">
+    <value>Enter your password to unlock</value>
+  </data>
+  <data name="LockScreenSubmit" xml:space="preserve">
+    <value>Unlock</value>
+  </data>
+  <data name="LockScreenGreeting" xml:space="preserve">
+    <value>Hi</value>
+  </data>
+  <data name="SignOutTitle" xml:space="preserve">
+    <value>Come back soon!</value>
+  </data>
+  <data name="SignOutText" xml:space="preserve">
+    <value>Thanks for visiting. You have signed out successfully.</value>
+  </data>
+  <data name="SignOutSignIn" xml:space="preserve">
+    <value>Go to sign in</value>
+  </data>
+  <data name="SignOutSubmit" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <!-- Validation of the authentication forms -->
+  <data name="ValidationEmailRequired" xml:space="preserve">
+    <value>Enter your email.</value>
+  </data>
+  <data name="ValidationEmailInvalid" xml:space="preserve">
+    <value>The email is not valid.</value>
+  </data>
+  <data name="ValidationPasswordRequired" xml:space="preserve">
+    <value>Enter your password.</value>
+  </data>
+  <data name="ValidationNameRequired" xml:space="preserve">
+    <value>Enter your name.</value>
+  </data>
+  <data name="ValidationNewPasswordRequired" xml:space="preserve">
+    <value>Enter a password.</value>
+  </data>
+  <data name="ValidationConfirmPasswordRequired" xml:space="preserve">
+    <value>Repeat the password.</value>
+  </data>
+  <data name="ValidationResetPasswordRequired" xml:space="preserve">
+    <value>Enter the new password.</value>
+  </data>
+  <data name="ValidationResetConfirmPasswordRequired" xml:space="preserve">
+    <value>Repeat the new password.</value>
+  </data>
+  <data name="ValidationPasswordMismatch" xml:space="preserve">
+    <value>The passwords don't match.</value>
+  </data>
+  <data name="ValidationTermsRequired" xml:space="preserve">
+    <value>You have to accept the terms.</value>
+  </data>
+  <data name="ValidationCodeRequired" xml:space="preserve">
+    <value>Enter the verification code.</value>
+  </data>
+  <data name="ValidationCodeLength" xml:space="preserve">
+    <value>The code must have {0} digits.</value>
+  </data>
+  <!-- Wizard (#24) -->
+  <data name="WizardFinish" xml:space="preserve">
+    <value>Finish</value>
+  </data>
+  <data name="WizardSkip" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="WizardOptional" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+  <data name="WizardStartOver" xml:space="preserve">
+    <value>Start over</value>
+  </data>
+  <data name="WizardProgressLabel" xml:space="preserve">
+    <value>Form steps</value>
+  </data>
+  <data name="WizardStepLabel" xml:space="preserve">
+    <value>Step {0} of {1}: {2}</value>
+  </data>
+  <data name="WizardStepCompleted" xml:space="preserve">
+    <value>{0}, completed</value>
+  </data>
+  <data name="WizardStepOptional" xml:space="preserve">
+    <value>{0}, optional</value>
+  </data>
+  <!-- DatePicker (#22) -->
+  <data name="DatePickerChooseDate" xml:space="preserve">
+    <value>Choose date</value>
+  </data>
+  <data name="DatePickerChooseDates" xml:space="preserve">
+    <value>Choose dates</value>
+  </data>
+  <data name="DatePickerChooseTime" xml:space="preserve">
+    <value>Choose time</value>
+  </data>
+  <data name="DatePickerPreviousMonth" xml:space="preserve">
+    <value>Previous month</value>
+  </data>
+  <data name="DatePickerNextMonth" xml:space="preserve">
+    <value>Next month</value>
+  </data>
+  <data name="DatePickerYear" xml:space="preserve">
+    <value>Year</value>
+  </data>
+  <data name="DatePickerHour" xml:space="preserve">
+    <value>Hour</value>
+  </data>
+  <data name="DatePickerMinute" xml:space="preserve">
+    <value>Minutes</value>
+  </data>
+  <data name="DatePickerToday" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="DatePickerNow" xml:space="preserve">
+    <value>Now</value>
+  </data>
+  <data name="DatePickerClear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="DatePickerRangeSeparator" xml:space="preserve">
+    <value>to</value>
+  </data>
+  <data name="DatePickerRangeEnd" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="ValidationDate" xml:space="preserve">
+    <value>The {0} field must be a date.</value>
+  </data>
+  <data name="ValidationTime" xml:space="preserve">
+    <value>The {0} field must be a time.</value>
+  </data>
+  <data name="ValidationDateUnavailable" xml:space="preserve">
+    <value>The date in the {0} field is not available.</value>
+  </data>
+  <!-- FileDropZone, Rating and RangeSlider (#23) -->
+  <data name="FileDropZoneMessage" xml:space="preserve">
+    <value>Drop your files here</value>
+  </data>
+  <data name="FileDropZoneMessageSingle" xml:space="preserve">
+    <value>Drop your file here</value>
+  </data>
+  <data name="FileDropZoneChange" xml:space="preserve">
+    <value>Change picture</value>
+  </data>
+  <data name="FileDropZoneRemove" xml:space="preserve">
+    <value>Remove {0}</value>
+  </data>
+  <data name="FileDropZoneCancel" xml:space="preserve">
+    <value>Cancel uploading {0}</value>
+  </data>
+  <data name="FileDropZoneProgress" xml:space="preserve">
+    <value>{0} progress</value>
+  </data>
+  <data name="FileDropZoneRejectedType" xml:space="preserve">
+    <value>File type not allowed.</value>
+  </data>
+  <data name="FileDropZoneRejectedSize" xml:space="preserve">
+    <value>The file exceeds the maximum size ({0}).</value>
+  </data>
+  <data name="FileDropZoneRejectedCount" xml:space="preserve">
+    <value>Only {0} files are allowed.</value>
+  </data>
+  <data name="FileDropZoneCanceled" xml:space="preserve">
+    <value>Upload canceled.</value>
+  </data>
+  <data name="FileDropZoneFailed" xml:space="preserve">
+    <value>The file could not be uploaded.</value>
+  </data>
+  <data name="RatingValue" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="RatingSummary" xml:space="preserve">
+    <value>Rating: {0} of {1}</value>
+  </data>
+  <data name="RangeSliderLower" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="RangeSliderUpper" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <!-- Select and MultiSelect (#21) -->
+  <data name="SelectNoResults" xml:space="preserve">
+    <value>No results found</value>
+  </data>
+  <data name="SelectNoChoices" xml:space="preserve">
+    <value>No choices to choose from</value>
+  </data>
+  <data name="SelectSearching" xml:space="preserve">
+    <value>Searching…</value>
+  </data>
+  <data name="SelectMinLength" xml:space="preserve">
+    <value>Type at least {0} characters</value>
+  </data>
+  <data name="SelectCreate" xml:space="preserve">
+    <value>Add "{0}"</value>
+  </data>
+  <data name="SelectMaxItems" xml:space="preserve">
+    <value>Only {0} values can be added</value>
+  </data>
+  <data name="SelectRemoveItem" xml:space="preserve">
+    <value>Remove {0}</value>
+  </data>
+  <data name="SelectClear" xml:space="preserve">
+    <value>Clear selection</value>
+  </data>
+  <data name="ValidationSelect" xml:space="preserve">
+    <value>The {0} field is not valid.</value>
+  </data>
+  <data name="DiffLabel" xml:space="preserve">
+    <value>Differences</value>
+  </data>
+  <data name="DiffOldTitle" xml:space="preserve">
+    <value>Original</value>
+  </data>
+  <data name="DiffNewTitle" xml:space="preserve">
+    <value>Modified</value>
+  </data>
+  <data name="DiffInserted" xml:space="preserve">
+    <value>Added</value>
+  </data>
+  <data name="DiffDeleted" xml:space="preserve">
+    <value>Deleted</value>
+  </data>
+  <data name="DiffStatsSummary" xml:space="preserve">
+    <value>Added: {0}. Removed: {1}.</value>
+  </data>
+  <data name="DiffNoChanges" xml:space="preserve">
+    <value>No changes</value>
+  </data>
+  <data name="DiffHiddenLines" xml:space="preserve">
+    <value>{0} unchanged lines</value>
+  </data>
+  <data name="DiffModeLabel" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="DiffSideBySide" xml:space="preserve">
+    <value>Side by side</value>
+  </data>
+  <data name="DiffUnified" xml:space="preserve">
+    <value>Unified</value>
+  </data>
+  <data name="MergeLabel" xml:space="preserve">
+    <value>Three-way merge</value>
+  </data>
+  <data name="MergeBaseTitle" xml:space="preserve">
+    <value>Common base</value>
+  </data>
+  <data name="MergeLeftTitle" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="MergeRightTitle" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="MergeConflictLabel" xml:space="preserve">
+    <value>Conflict {0} of {1}</value>
+  </data>
+  <data name="MergeInConflict" xml:space="preserve">
+    <value>In conflict</value>
+  </data>
+  <data name="MergeDiscarded" xml:space="preserve">
+    <value>Discarded</value>
+  </data>
+  <data name="MergeUse" xml:space="preserve">
+    <value>Use {0}</value>
+  </data>
+  <data name="MergeUseBoth" xml:space="preserve">
+    <value>Use both</value>
+  </data>
+  <data name="MergeUnresolved" xml:space="preserve">
+    <value>{0} unresolved conflicts</value>
+  </data>
+  <data name="MergeUnresolvedOne" xml:space="preserve">
+    <value>One unresolved conflict</value>
+  </data>
+  <data name="MergeResolved" xml:space="preserve">
+    <value>All conflicts resolved</value>
+  </data>
+  <data name="MergeNoConflicts" xml:space="preserve">
+    <value>No conflicts</value>
+  </data>
+  <data name="MergeResultTitle" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="TreeViewLabel" xml:space="preserve">
+    <value>Tree</value>
+  </data>
+  <data name="EmptyStateTitle" xml:space="preserve">
+    <value>Nothing to show</value>
+  </data>
+  <data name="DataTableSearchLabel" xml:space="preserve">
+    <value>Search the table</value>
+  </data>
+  <data name="DataTableInfo" xml:space="preserve">
+    <value>{0} to {1} of {2} items</value>
+  </data>
+  <data name="DataTableViewAll" xml:space="preserve">
+    <value>View all</value>
+  </data>
+  <data name="DataTableViewLess" xml:space="preserve">
+    <value>View less</value>
+  </data>
+  <data name="DataTableEmpty" xml:space="preserve">
+    <value>No items to show.</value>
+  </data>
+  <data name="DataTableNoMatches" xml:space="preserve">
+    <value>No results found.</value>
+  </data>
+  <data name="DataTableSelectAll" xml:space="preserve">
+    <value>Select all rows on this page</value>
+  </data>
+  <data name="DataTableSelectRow" xml:space="preserve">
+    <value>Select row {0}</value>
+  </data>
+  <data name="DataTableSelectedCount" xml:space="preserve">
+    <value>{0} selected</value>
+  </data>
+  <data name="DataTableFilterColumn" xml:space="preserve">
+    <value>Filter by {0}</value>
+  </data>
+  <!-- Sortable (#33) -->
+  <data name="SortableInstructions" xml:space="preserve">
+    <value>Press Space to pick up the item. Then use the arrow keys to move it, Space to drop it and Escape to cancel.</value>
+  </data>
+  <data name="SortableRoleDescription" xml:space="preserve">
+    <value>sortable item</value>
+  </data>
+  <data name="SortableHandleLabel" xml:space="preserve">
+    <value>Drag to reorder</value>
+  </data>
+  <data name="SortableItem" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="SortableList" xml:space="preserve">
+    <value>list {0}</value>
+  </data>
+  <data name="SortableGrabbed" xml:space="preserve">
+    <value>{0} picked up. Position {1} of {2}.</value>
+  </data>
+  <data name="SortableMoved" xml:space="preserve">
+    <value>{0}: position {1} of {2}.</value>
+  </data>
+  <data name="SortableMovedToList" xml:space="preserve">
+    <value>{0}: {1}, position {2} of {3}.</value>
+  </data>
+  <data name="SortableDropped" xml:space="preserve">
+    <value>{0} dropped at position {1} of {2}.</value>
+  </data>
+  <data name="SortableDroppedInList" xml:space="preserve">
+    <value>{0} dropped in {1}, position {2} of {3}.</value>
+  </data>
+  <data name="SortableCancelled" xml:space="preserve">
+    <value>Move cancelled: {0} returns to position {1} of {2}.</value>
+  </data>
+  <data name="QuickGridColumnOptions" xml:space="preserve">
+    <value>Column options</value>
+  </data>
+  <data name="QuickGridColumnOptionsFor" xml:space="preserve">
+    <value>{0} column options</value>
+  </data>
+  <data name="CodeEditorControlCharacter" xml:space="preserve">
+    <value>Control character</value>
+  </data>
+  <data name="CodeEditorSelectionDeleted" xml:space="preserve">
+    <value>Selection deleted</value>
+  </data>
+  <data name="CodeEditorFoldedLines" xml:space="preserve">
+    <value>Folded lines</value>
+  </data>
+  <data name="CodeEditorUnfoldedLines" xml:space="preserve">
+    <value>Unfolded lines</value>
+  </data>
+  <data name="CodeEditorTo" xml:space="preserve">
+    <value>to</value>
+  </data>
+  <data name="CodeEditorFoldedCode" xml:space="preserve">
+    <value>folded code</value>
+  </data>
+  <data name="CodeEditorUnfold" xml:space="preserve">
+    <value>unfold</value>
+  </data>
+  <data name="CodeEditorFoldLine" xml:space="preserve">
+    <value>Fold line</value>
+  </data>
+  <data name="CodeEditorUnfoldLine" xml:space="preserve">
+    <value>Unfold line</value>
+  </data>
+  <data name="CodeEditorFind" xml:space="preserve">
+    <value>Find</value>
+  </data>
+  <data name="CodeEditorReplace" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="CodeEditorNext" xml:space="preserve">
+    <value>next</value>
+  </data>
+  <data name="CodeEditorPrevious" xml:space="preserve">
+    <value>previous</value>
+  </data>
+  <data name="CodeEditorAll" xml:space="preserve">
+    <value>all</value>
+  </data>
+  <data name="CodeEditorMatchCase" xml:space="preserve">
+    <value>match case</value>
+  </data>
+  <data name="CodeEditorRegexp" xml:space="preserve">
+    <value>regexp</value>
+  </data>
+  <data name="CodeEditorByWord" xml:space="preserve">
+    <value>by word</value>
+  </data>
+  <data name="CodeEditorReplaceOne" xml:space="preserve">
+    <value>replace</value>
+  </data>
+  <data name="CodeEditorReplaceAll" xml:space="preserve">
+    <value>replace all</value>
+  </data>
+  <data name="CodeEditorClose" xml:space="preserve">
+    <value>close</value>
+  </data>
+  <data name="CodeEditorCurrentMatch" xml:space="preserve">
+    <value>current match</value>
+  </data>
+  <data name="CodeEditorOnLine" xml:space="preserve">
+    <value>on line</value>
+  </data>
+  <data name="CodeEditorReplacedMatchOnLine" xml:space="preserve">
+    <value>replaced match on line $</value>
+  </data>
+  <data name="CodeEditorReplacedMatches" xml:space="preserve">
+    <value>replaced $ matches</value>
+  </data>
+  <data name="CodeEditorGoToLine" xml:space="preserve">
+    <value>Go to line</value>
+  </data>
+  <data name="CodeEditorGo" xml:space="preserve">
+    <value>go</value>
+  </data>
+  <data name="CodeEditorDiagnostics" xml:space="preserve">
+    <value>Diagnostics</value>
+  </data>
+  <data name="CodeEditorNoDiagnostics" xml:space="preserve">
+    <value>No diagnostics</value>
+  </data>
+  <data name="CodeEditorCompletions" xml:space="preserve">
+    <value>Completions</value>
+  </data>
+  <data name="MapLabel" xml:space="preserve">
+    <value>Map</value>
+  </data>
+  <data name="MapZoomIn" xml:space="preserve">
+    <value>Zoom in</value>
+  </data>
+  <data name="MapZoomOut" xml:space="preserve">
+    <value>Zoom out</value>
+  </data>
+  <data name="CalendarToolbar" xml:space="preserve">
+    <value>Calendar navigation</value>
+  </data>
+  <data name="CalendarToday" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="CalendarViews" xml:space="preserve">
+    <value>Calendar views</value>
+  </data>
+  <data name="CalendarViewMonth" xml:space="preserve">
+    <value>Month</value>
+  </data>
+  <data name="CalendarViewWeek" xml:space="preserve">
+    <value>Week</value>
+  </data>
+  <data name="CalendarViewDay" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="CalendarViewList" xml:space="preserve">
+    <value>List</value>
+  </data>
+  <data name="CalendarViewListMonth" xml:space="preserve">
+    <value>Month list</value>
+  </data>
+  <data name="CalendarViewListYear" xml:space="preserve">
+    <value>Year</value>
+  </data>
+  <data name="CalendarStatic" xml:space="preserve">
+    <value>The interactive calendar is not available on this page.</value>
+  </data>
+  <data name="CalendarNoEvents" xml:space="preserve">
+    <value>No events.</value>
+  </data>
+  <data name="CalendarAllDay" xml:space="preserve">
+    <value>All day</value>
+  </data>
+  <data name="ChartLabel" xml:space="preserve">
+    <value>Chart</value>
+  </data>
+  <data name="ChartLoading" xml:space="preserve">
+    <value>Loading…</value>
+  </data>
+  <!-- TableOfContents (#106) -->
+  <data name="TableOfContentsLabel" xml:space="preserve">
+    <value>Table of contents</value>
+  </data>
+  <data name="CommandPaletteAriaLabel" xml:space="preserve">
+    <value>Command palette</value>
+  </data>
+  <data name="CommandPalettePlaceholder" xml:space="preserve">
+    <value>Search for a page or command…</value>
+  </data>
+  <data name="CommandPaletteSearching" xml:space="preserve">
+    <value>Searching…</value>
+  </data>
+  <data name="CommandPaletteNoResults" xml:space="preserve">
+    <value>No results</value>
+  </data>
+  <data name="CommandPaletteRecent" xml:space="preserve">
+    <value>Recent</value>
+  </data>
+  <data name="CommandPaletteCountOne" xml:space="preserve">
+    <value>1 result</value>
+  </data>
+  <data name="CommandPaletteCountMany" xml:space="preserve">
+    <value>{0} results</value>
+  </data>
+  <data name="CommandPaletteHotkeyDescription" xml:space="preserve">
+    <value>Open the command palette</value>
+  </data>
+  <!-- LinkPreview (#107) -->
+  <data name="LinkPreviewLoading" xml:space="preserve">
+    <value>Loading preview…</value>
+  </data>
+  <!-- ZoomPanViewer (#108) -->
+  <data name="ZoomPanViewerLabel" xml:space="preserve">
+    <value>Zoomable viewer</value>
+  </data>
+  <data name="ZoomPanViewerToolbar" xml:space="preserve">
+    <value>Viewer controls</value>
+  </data>
+  <data name="ZoomPanViewerZoomIn" xml:space="preserve">
+    <value>Zoom in</value>
+  </data>
+  <data name="ZoomPanViewerZoomOut" xml:space="preserve">
+    <value>Zoom out</value>
+  </data>
+  <data name="ZoomPanViewerFit" xml:space="preserve">
+    <value>Fit to view</value>
+  </data>
+  <data name="ZoomPanViewerActualSize" xml:space="preserve">
+    <value>Actual size</value>
+  </data>
+  <data name="ZoomPanViewerFullscreen" xml:space="preserve">
+    <value>Full screen</value>
+  </data>
+  <data name="ZoomPanViewerHint" xml:space="preserve">
+    <value>Plus and minus, or Control and the mouse wheel, zoom in and out; the arrow keys or dragging pan; 0 fits to view and 1 shows the actual size.</value>
+  </data>
+  <data name="MermaidDiagramLabel" xml:space="preserve">
+    <value>Diagram</value>
+  </data>
+  <data name="MermaidDiagramError" xml:space="preserve">
+    <value>Diagram error</value>
+  </data>
+  <data name="MermaidDiagramErrorLine" xml:space="preserve">
+    <value>Diagram error (line {0})</value>
+  </data>
+  <data name="MermaidDiagramToolbar" xml:space="preserve">
+    <value>Diagram actions</value>
+  </data>
+  <data name="MermaidDiagramCopy" xml:space="preserve">
+    <value>Copy code</value>
+  </data>
+  <data name="MermaidDiagramCopied" xml:space="preserve">
+    <value>Code copied</value>
+  </data>
+  <data name="MermaidDiagramDownloadSvg" xml:space="preserve">
+    <value>Download SVG</value>
+  </data>
+  <data name="MermaidDiagramDownloadPng" xml:space="preserve">
+    <value>Download PNG</value>
+  </data>
+  <data name="KanbanLabel" xml:space="preserve">
+    <value>Board</value>
+  </data>
+  <data name="KanbanColumnCount" xml:space="preserve">
+    <value>Cards: {0}</value>
+  </data>
+  <data name="ChatConversations" xml:space="preserve">
+    <value>Conversations</value>
+  </data>
+  <data name="ChatMessages" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="ChatUnread" xml:space="preserve">
+    <value>Unread messages: {0}</value>
+  </data>
+  <data name="ChatComposerLabel" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="ChatComposerPlaceholder" xml:space="preserve">
+    <value>Write a message…</value>
+  </data>
+  <data name="ChatSend" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="EmojiPickerLabel" xml:space="preserve">
+    <value>Insert emoji</value>
+  </data>
+  <data name="EmojiPickerSmileys" xml:space="preserve">
+    <value>Smileys</value>
+  </data>
+  <data name="EmojiPickerGestures" xml:space="preserve">
+    <value>People and gestures</value>
+  </data>
+  <data name="EmojiPickerAnimals" xml:space="preserve">
+    <value>Animals and nature</value>
+  </data>
+  <data name="EmojiPickerFood" xml:space="preserve">
+    <value>Food and drink</value>
+  </data>
+  <data name="EmojiPickerActivities" xml:space="preserve">
+    <value>Activities</value>
+  </data>
+  <data name="EmojiPickerTravel" xml:space="preserve">
+    <value>Travel and places</value>
+  </data>
+  <data name="EmojiPickerObjects" xml:space="preserve">
+    <value>Objects</value>
+  </data>
+  <data name="EmojiPickerSymbols" xml:space="preserve">
+    <value>Symbols</value>
+  </data>
+  <data name="EmailListLabel" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="EmailEmpty" xml:space="preserve">
+    <value>No messages</value>
+  </data>
+  <data name="EmailSelectAll" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="EmailSelect" xml:space="preserve">
+    <value>Select the message from {0}: {1}</value>
+  </data>
+  <data name="EmailStar" xml:space="preserve">
+    <value>Starred</value>
+  </data>
+  <data name="EmailUnread" xml:space="preserve">
+    <value>Unread:</value>
+  </data>
+  <data name="EmailAttachments" xml:space="preserve">
+    <value>Attachments</value>
+  </data>
+  <data name="EmailTo" xml:space="preserve">
+    <value>To:</value>
+  </data>
+  <data name="FileManagerLabel" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="FileManagerViewLabel" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="FileManagerGridView" xml:space="preserve">
+    <value>Grid view</value>
+  </data>
+  <data name="FileManagerListView" xml:space="preserve">
+    <value>List view</value>
+  </data>
+  <data name="FileManagerName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="FileManagerSize" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="FileManagerModified" xml:space="preserve">
+    <value>Modified</value>
+  </data>
+  <data name="FileManagerFolder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="FileManagerEmpty" xml:space="preserve">
+    <value>This folder is empty</value>
+  </data>
+  <data name="FileManagerSelect" xml:space="preserve">
+    <value>Select {0}</value>
+  </data>
+  <data name="FileManagerSelectAll" xml:space="preserve">
+    <value>Select all</value>
+  </data>
+  <data name="GanttChartLabel" xml:space="preserve">
+    <value>Gantt chart</value>
+  </data>
+  <data name="GanttToolbar" xml:space="preserve">
+    <value>Gantt chart tools</value>
+  </data>
+  <data name="GanttToday" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="GanttScales" xml:space="preserve">
+    <value>Time scale</value>
+  </data>
+  <data name="GanttScaleDay" xml:space="preserve">
+    <value>Days</value>
+  </data>
+  <data name="GanttScaleWeek" xml:space="preserve">
+    <value>Weeks</value>
+  </data>
+  <data name="GanttScaleMonth" xml:space="preserve">
+    <value>Months</value>
+  </data>
+  <data name="GanttScaleQuarter" xml:space="preserve">
+    <value>Quarters</value>
+  </data>
+  <data name="GanttScaleYear" xml:space="preserve">
+    <value>Years</value>
+  </data>
+  <data name="GanttTaskName" xml:space="preserve">
+    <value>Task</value>
+  </data>
+  <data name="GanttStart" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="GanttEnd" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="GanttDuration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="GanttProgress" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="GanttStatic" xml:space="preserve">
+    <value>The interactive chart needs JavaScript. These are its tasks:</value>
+  </data>
+  <data name="GanttNoTasks" xml:space="preserve">
+    <value>No tasks</value>
+  </data>
+</root>

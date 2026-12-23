@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Velas · Gráficos · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Velas</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Series &lt;code&gt;candlestick&lt;/code&gt; (apertura, cierre, mínimo y máximo) para cotizaciones: una básica con zoom y otra combinada con el volumen en barras y una media móvil, con dos rejillas enlazadas.</value>
+  </data>
+  <data name="VelasBasico" xml:space="preserve">
+    <value>Velas básico</value>
+  </data>
+  <data name="VelasCombinado" xml:space="preserve">
+    <value>Velas combinado</value>
+  </data>
+  <data name="AriaBasico" xml:space="preserve">
+    <value>Cotización diaria en velas</value>
+  </data>
+  <data name="AriaMixto" xml:space="preserve">
+    <value>Cotización en velas con volumen y media móvil de 5 días</value>
+  </data>
+  <data name="Volumen" xml:space="preserve">
+    <value>Volumen</value>
+  </data>
+  <data name="FechaCorta" xml:space="preserve">
+    <value>{0:00} {1}</value>
+  </data>
+  <data name="MesCorto1" xml:space="preserve">
+    <value>ene</value>
+  </data>
+  <data name="MesCorto2" xml:space="preserve">
+    <value>feb</value>
+  </data>
+  <data name="MesCorto3" xml:space="preserve">
+    <value>mar</value>
+  </data>
+  <data name="MesCorto4" xml:space="preserve">
+    <value>abr</value>
+  </data>
+  <data name="MesCorto5" xml:space="preserve">
+    <value>may</value>
+  </data>
+  <data name="MesCorto6" xml:space="preserve">
+    <value>jun</value>
+  </data>
+  <data name="MesCorto7" xml:space="preserve">
+    <value>jul</value>
+  </data>
+  <data name="MesCorto8" xml:space="preserve">
+    <value>ago</value>
+  </data>
+  <data name="MesCorto9" xml:space="preserve">
+    <value>sep</value>
+  </data>
+  <data name="MesCorto10" xml:space="preserve">
+    <value>oct</value>
+  </data>
+  <data name="MesCorto11" xml:space="preserve">
+    <value>nov</value>
+  </data>
+  <data name="MesCorto12" xml:space="preserve">
+    <value>dic</value>
+  </data>
+</root>

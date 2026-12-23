@@ -1,0 +1,91 @@
+@inherits Ph4BlazorTestContext
+
+@* Table (#31): HTML tables from basic-tables.pug. *@
+
+@code {
+    private static readonly RenderFragment Titulo = @<text>Usuarios</text>;
+
+    [Fact]
+    public void Render_ByDefault_TableWithContent()
+    {
+        var cut = Render(@<Table><tbody><tr><td>Mark</td></tr></tbody></Table>);
+
+        var tabla = cut.Find("table");
+        Assert.Equal("table", tabla.GetAttribute("class"));
+        Assert.Equal("Mark", cut.Find("td").TextContent);
+        Assert.Null(tabla.ParentElement!.GetAttribute("class"));
+        Assert.Empty(cut.FindAll("caption"));
+    }
+
+    [Fact]
+    public void Render_Variants_ProviderClasses()
+    {
+        var cut = Render(@<Table Color="Color.Dark" Striped="true" StripedColumns="true" Hover="true" Bordered="true" Small="true" />);
+
+        cut.Find("table")
+            .ShouldHaveClasses("table", "table-dark", "table-striped", "table-striped-columns", "table-hover", "table-bordered", "table-sm")
+            .ShouldHaveNoDuplicateClasses();
+    }
+
+    [Fact]
+    public void Render_WithoutBorders_TableBorderless()
+    {
+        var cut = Render(@<Table Borderless="true" Color="Color.Success" />);
+
+        cut.Find("table").ShouldHaveClasses("table", "table-borderless", "table-success");
+    }
+
+    [Fact]
+    public void Render_ClassStyleAndAttributes_GoToTableCombined()
+    {
+        var cut = Render(@<Table Id="t" Class="border-primary table" Style="color: red" aria-describedby="nota" data-x="1" />);
+
+        var tabla = cut.Find("table#t");
+        tabla.ShouldHaveClasses("table", "border-primary").ShouldHaveNoDuplicateClasses();
+        Assert.Equal("color: red", tabla.GetAttribute("style"));
+        tabla.ShouldHaveAria("describedby", "nota");
+        Assert.Equal("1", tabla.GetAttribute("data-x"));
+    }
+
+    [Fact]
+    public void Render_Responsive_WrapperWithBreakpointAndClasses()
+    {
+        var siempre = Render(@<Table Responsive="Breakpoint.ExtraSmall" />);
+        var hastaMd = Render(@<Table Responsive="Breakpoint.Medium" WrapperClass="mb-3" />);
+
+        Assert.Equal("table-responsive", siempre.Find("table").ParentElement!.GetAttribute("class"));
+        hastaMd.Find("table").ParentElement!.ShouldHaveClasses("table-responsive-md", "mb-3");
+    }
+
+    [Fact]
+    public void Render_Caption_TitleAboveWithCaptionTop()
+    {
+        var abajo = Render(@<Table Caption="Titulo" />);
+        var arriba = Render(@<Table Caption="Titulo" CaptionTop="true" />);
+
+        Assert.Equal("Usuarios", abajo.Find("caption").TextContent);
+        Assert.False(abajo.Find("caption").HasAttribute("class"));
+        arriba.Find("caption").ShouldHaveClasses("caption-top");
+    }
+
+    [Fact]
+    public void Render_PhoenixTheme_WrapperWithScrollbar()
+    {
+        Services.AddPh4Blazor().AddPhoenixTheme();
+
+        var cut = Render(@<Table Responsive="Breakpoint.ExtraSmall" />);
+
+        cut.Find("table").ParentElement!.ShouldHaveClasses("table-responsive", "scrollbar");
+    }
+
+    [Fact]
+    public void Render_StaticSsr_SameMarkup()
+    {
+        UsarStaticSsr();
+
+        var cut = Render(@<Table Striped="true"><tbody><tr><td>1</td></tr></tbody></Table>);
+
+        cut.Find("table").ShouldHaveClasses("table", "table-striped");
+        Assert.Empty(JSInterop.Invocations);
+    }
+}

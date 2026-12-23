@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <Description>Optional Ph4Blazor integration with CodeMirror 6: plain-text editor with syntax highlighting (Markdown, YAML, JSON), autocompletion served from C#, line diagnostics and EditForm validation, styled by the theme.</Description>
+    <PackageTags>$(PackageTags);codemirror;editor;code-editor;markdown;yaml</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Phydelta.Ph4Blazor/Phydelta.Ph4Blazor.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Phydelta.Ph4Blazor.Tests" />
+  </ItemGroup>
+
+  <!-- Third-party license notices (CodeMirror 6 and its dependencies: MIT). The bundle and its LICENSE.txt ship with the
+       static files in wwwroot/vendor/codemirror/ (scripts/actualizar-codemirror.mjs). -->
+  <ItemGroup>
+    <None Include="THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>

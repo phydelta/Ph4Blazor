@@ -1,0 +1,204 @@
+@page "/graficos/mapas-de-calor"
+@inject IStringLocalizer<MapasDeCalor> Localizador
+
+@* Heatmaps (#34): ports the heatmaps of the reference template (the basic one and the single-series one). The
+   random values from getRandomNumber come from a Random with a fixed seed. Without
+   @rendermode: the mode is chosen by the header selector. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion")</p>
+
+<div class="row g-4">
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["MapaDeCalor"]" Codigo="@CodigoBasico">
+      <EChart Options="_basico" Height="350px" AriaLabel="@T["AriaBasico"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["MapaDeCalorSerie"]" Codigo="@CodigoSerie">
+      <EChart Options="_serie" Height="350px" AriaLabel="@T["AriaSerie"]" />
+    </Ejemplo>
+  </div>
+</div>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private string[] Horas => [.. Enumerable.Range(0, 12).Select(i => T["Hora", i * 2])];
+    private string[] Dias => [.. Enumerable.Range(1, 7).Select(d => T[$"Dia{d}"])];
+
+    private EChartOptions _basico = default!;
+    private EChartOptions _serie = default!;
+
+    protected override void OnInitialized()
+    {
+        _basico = Basico();
+        _serie = Serie();
+    }
+
+    // [hour, day, value] for each cell; getRandomNumber(min, max) with a fixed seed.
+    private JsonArray Celdas(int minimo, int maximo, int semilla)
+    {
+        var azar = new Random(semilla);
+        var datos = new JsonArray();
+        for (var dia = 0; dia < Dias.Length; dia++)
+        {
+            for (var hora = 0; hora < Horas.Length; hora++)
+            {
+                datos.Add(new JsonArray(hora, dia, azar.Next(minimo, maximo)));
+            }
+        }
+
+        return datos;
+    }
+
+    private static EChartAxis Eje(string[] categorias, bool abreviar, bool marcas) => new()
+    {
+        Type = "category",
+        Data = categorias,
+        Extra = new()
+        {
+            ["splitArea"] = new JsonObject { ["show"] = true },
+            ["axisLabel"] = abreviar ? new JsonObject { ["formatter"] = ChartFunctions.Abbreviate3 } : new JsonObject(),
+            ["axisLine"] = new JsonObject { ["show"] = true, ["lineStyle"] = new JsonObject { ["color"] = ChartColors.QuaternaryColor } },
+            ["axisTick"] = new JsonObject { ["show"] = marcas },
+        },
+    };
+
+    private static JsonObject Sombra() => new()
+    {
+        ["itemStyle"] = new JsonObject { ["shadowBlur"] = 10, ["shadowColor"] = "rgba(0, 0, 0, 0.5)" },
+    };
+
+    private EChartOptions Basico() => new()
+    {
+        Tooltip = new() { Position = "top" },
+        Grid = new() { Right = "5", Left = "5", Top = "5", Bottom = "60", ContainLabel = true }, // Original example: 15 %; with 60 px the scale does not cover the hours
+        XAxis = [Eje(Horas, abreviar: false, marcas: true)],
+        YAxis = [Eje(Dias, abreviar: true, marcas: true)],
+        Series =
+        [
+            new()
+            {
+                Type = "heatmap",
+                Name = T["Actividad"],
+                Data = Celdas(5, 12, 7),
+                Label = new() { ["show"] = true },
+                Emphasis = Sombra(),
+            },
+        ],
+        Extra = new()
+        {
+            ["visualMap"] = new JsonObject
+            {
+                ["min"] = 0,
+                ["max"] = 10,
+                ["calculable"] = true,
+                ["orient"] = "horizontal",
+                ["left"] = "center",
+                ["bottom"] = "0%",
+                ["textStyle"] = new JsonObject { ["color"] = ChartColors.TertiaryColor, ["fontWeight"] = 500 },
+                ["inRange"] = new JsonObject { ["color"] = new JsonArray(ChartColors.Primary, ChartColors.Info, ChartColors.Success) },
+            },
+        },
+    };
+
+    private EChartOptions Serie() => new()
+    {
+        Tooltip = new() { Position = "top" },
+        Grid = new() { Right = "5", Left = "5", Top = "5", Bottom = "5", ContainLabel = true },
+        XAxis = [Eje(Horas, abreviar: false, marcas: false)],
+        YAxis = [Eje(Dias, abreviar: true, marcas: false)],
+        Series =
+        [
+            new()
+            {
+                Type = "heatmap",
+                Name = T["Actividad"],
+                Data = Celdas(1, 12, 11),
+                Label = new() { ["show"] = true },
+                // Cells separated with the card's background color.
+                ItemStyle = new() { ["borderColor"] = ChartColors.BodyHighlightBg, ["borderWidth"] = 3 },
+                Emphasis = Sombra(),
+            },
+        ],
+        Extra = new()
+        {
+            // Without inRange, the visualMap uses gradientColor: from info to primary.
+            ["gradientColor"] = new JsonArray(ChartColors.Info, ChartColors.Primary),
+            ["visualMap"] = new JsonObject
+            {
+                ["show"] = false,
+                ["min"] = 0,
+                ["max"] = 10,
+                ["calculable"] = true,
+                ["orient"] = "horizontal",
+                ["left"] = "center",
+                ["bottom"] = "0%",
+            },
+        },
+    };
+
+    private const string CodigoBasico = """
+        <EChart Options="_options" Height="350px" AriaLabel="Activity by hour and day of the week" />
+
+        @code {
+            private static readonly string[] Hours = ["00h", "01h", "02h"];
+            private static readonly string[] Days = ["Mon", "Tue", "Wed"];
+
+            // One [hour, day, value] entry per cell.
+            private static readonly double[][] Cells = [[0, 0, 5], [1, 0, 3], [2, 0, 8], [0, 1, 2], [1, 1, 6], [2, 1, 9], [0, 2, 4], [1, 2, 7], [2, 2, 1]];
+
+            private readonly EChartOptions _options = new()
+            {
+                XAxis = [new() { Type = "category", Data = Hours, Extra = new() { ["splitArea"] = new JsonObject { ["show"] = true } } }],
+                YAxis = [new()
+                {
+                    Type = "category", Data = Days,
+                    Extra = new() { ["axisLabel"] = new JsonObject { ["formatter"] = ChartFunctions.Abbreviate3 } },
+                }],
+                Series = [new() { Type = "heatmap", Data = EChartData.From(Cells), Label = new() { ["show"] = true } }],
+                Extra = new()
+                {
+                    ["visualMap"] = new JsonObject
+                    {
+                        ["min"] = 0, ["max"] = 10, ["calculable"] = true, ["orient"] = "horizontal",
+                        ["inRange"] = new JsonObject { ["color"] = new JsonArray(ChartColors.Primary, ChartColors.Info, ChartColors.Success) },
+                    },
+                },
+            };
+        }
+        """;
+
+    private const string CodigoSerie = """
+        <EChart Options="_options" Height="350px" AriaLabel="Heatmap with one color scale" />
+
+        @code {
+            private static readonly string[] Hours = ["00h", "01h", "02h"];
+            private static readonly string[] Days = ["Mon", "Tue", "Wed"];
+            private static readonly double[][] Cells = [[0, 0, 5], [1, 0, 3], [2, 0, 8], [0, 1, 2], [1, 1, 6], [2, 1, 9], [0, 2, 4], [1, 2, 7], [2, 2, 1]];
+
+            // The scale is hidden: the color comes from gradientColor, and the borders take the background color to separate the cells.
+            private readonly EChartOptions _options = new()
+            {
+                XAxis = [new() { Type = "category", Data = Hours }],
+                YAxis = [new() { Type = "category", Data = Days }],
+                Series = [new()
+                {
+                    Type = "heatmap", Data = EChartData.From(Cells), Label = new() { ["show"] = true },
+                    ItemStyle = new() { ["borderColor"] = ChartColors.BodyHighlightBg, ["borderWidth"] = 3 },
+                }],
+                Extra = new()
+                {
+                    ["gradientColor"] = new JsonArray(ChartColors.Info, ChartColors.Primary),
+                    ["visualMap"] = new JsonObject { ["show"] = false, ["min"] = 0, ["max"] = 10 },
+                },
+            };
+        }
+        """;
+}

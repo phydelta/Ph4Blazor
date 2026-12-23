@@ -1,0 +1,16 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@{
+    var clases = CombineClass(StyleProvider.CardTitle(CardBackground));
+    var estilo = CombineStyle((string?)null);
+}
+@switch (NivelEfectivo)
+{
+  case 1: <h1 @attributes="AdditionalAttributes" id="@Id" class="@clases" style="@estilo">@ChildContent</h1> break;
+  case 2: <h2 @attributes="AdditionalAttributes" id="@Id" class="@clases" style="@estilo">@ChildContent</h2> break;
+  case 3: <h3 @attributes="AdditionalAttributes" id="@Id" class="@clases" style="@estilo">@ChildContent</h3> break;
+  case 4: <h4 @attributes="AdditionalAttributes" id="@Id" class="@clases" style="@estilo">@ChildContent</h4> break;
+  case 6: <h6 @attributes="AdditionalAttributes" id="@Id" class="@clases" style="@estilo">@ChildContent</h6> break;
+  default: <h5 @attributes="AdditionalAttributes" id="@Id" class="@clases" style="@estilo">@ChildContent</h5> break;
+}

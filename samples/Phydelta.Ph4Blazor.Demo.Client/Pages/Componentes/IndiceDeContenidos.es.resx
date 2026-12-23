@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Índice de contenidos · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Índice de contenidos</value>
+  </data>
+  <data name="IntroIndice" xml:space="preserve">
+    <value>&lt;code&gt;TableOfContents&lt;/code&gt; pinta el índice de los encabezados de un documento como una lista anidada por niveles y marca, con un &lt;code&gt;Scrollspy&lt;/code&gt; interno, la sección que se está viendo. Las entradas se escriben a mano (&lt;code&gt;TocEntry&lt;/code&gt;) o se sacan de un HTML generado con &lt;code&gt;TocEntries.FromHtml&lt;/code&gt;. Sin interactividad (Static SSR) es una lista de anclas normales. Renderizador:</value>
+  </data>
+  <data name="TituloLateral" xml:space="preserve">
+    <value>Documento con índice lateral</value>
+  </data>
+  <data name="DescLateral" xml:space="preserve">
+    <value>Un documento largo en &lt;code&gt;Prose&lt;/code&gt; con el índice fijo a su lado (&lt;code&gt;Sticky="true"&lt;/code&gt;), niveles &lt;code&gt;h2&lt;/code&gt;–&lt;code&gt;h3&lt;/code&gt; (los de por defecto), &lt;code&gt;Offset="96"&lt;/code&gt; por la barra superior y desplazamiento suave.</value>
+  </data>
+  <data name="SeccionActiva" xml:space="preserve">
+    <value>Sección activa:</value>
+  </data>
+  <data name="Ninguna" xml:space="preserve">
+    <value>ninguna</value>
+  </data>
+  <data name="EnEstaPagina" xml:space="preserve">
+    <value>En esta página</value>
+  </data>
+  <data name="TituloHtml" xml:space="preserve">
+    <value>Desde HTML generado</value>
+  </data>
+  <data name="DescHtml" xml:space="preserve">
+    <value>&lt;code&gt;TocEntries.FromHtml&lt;/code&gt; lee los encabezados con &lt;code&gt;id&lt;/code&gt; del HTML de un markdown (sin ejecutarlo): quita las etiquetas internas y los enlaces de ancla (&lt;code&gt;.header-anchor&lt;/code&gt;) y decodifica las entidades. Aquí el documento hace scroll en su propio contenedor (&lt;code&gt;ContainerId&lt;/code&gt;) y el índice muestra hasta &lt;code&gt;h4&lt;/code&gt; (&lt;code&gt;MaxLevel="4"&lt;/code&gt;).</value>
+  </data>
+  <data name="IndiceMarkdown" xml:space="preserve">
+    <value>Índice del documento markdown</value>
+  </data>
+  <data name="CaptionEntradas" xml:space="preserve">
+    <value>Entradas que devuelve &lt;code&gt;TocEntries.FromHtml&lt;/code&gt;</value>
+  </data>
+  <data name="Nivel" xml:space="preserve">
+    <value>Nivel</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>Id</value>
+  </data>
+  <data name="Texto" xml:space="preserve">
+    <value>Texto</value>
+  </data>
+  <data name="SecIntroduccion" xml:space="preserve">
+    <value>Introducción</value>
+  </data>
+  <data name="SecInstalacion" xml:space="preserve">
+    <value>Instalación</value>
+  </data>
+  <data name="SecRequisitos" xml:space="preserve">
+    <value>Requisitos</value>
+  </data>
+  <data name="SecPaquetes" xml:space="preserve">
+    <value>Paquetes</value>
+  </data>
+  <data name="SecConfiguracion" xml:space="preserve">
+    <value>Configuración</value>
+  </data>
+  <data name="SecTemas" xml:space="preserve">
+    <value>Temas</value>
+  </data>
+  <data name="SecTextos" xml:space="preserve">
+    <value>Textos y localización</value>
+  </data>
+  <data name="SecUso" xml:space="preserve">
+    <value>Uso</value>
+  </data>
+  <data name="SecPreguntas" xml:space="preserve">
+    <value>Preguntas frecuentes</value>
+  </data>
+</root>

@@ -1,0 +1,132 @@
+@page "/componentes/linea-de-tiempo"
+@inject IStringLocalizer<LineaDeTiempo> Localizador
+
+@* Timeline (#32). Without @rendermode: only markup and CSS, the same in all modes. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Introduccion")
+</p>
+
+<Ejemplo Titulo="@T["EventosPorDia"]" Codigo="@Codigo">
+  @foreach (var dia in Dias)
+  {
+    <h3 class="h4 py-3 border-y mb-5 ms-8">@T[dia.Fecha]</h3>
+    <Timeline Class="mb-9">
+      <TimeIcon><Icon Source='@FontAwesomeIcons.Regular("clock")' /></TimeIcon>
+      <ChildContent>
+        @foreach (var evento in dia.Eventos)
+        {
+          <TimelineItem Time="@evento.Hora" IconColor="evento.Color">
+            <Icon><Icon Source="@FontAwesomeIcons.Solid(evento.Icono)" /></Icon>
+            <TitleContent>@((MarkupString)T[evento.Titulo, Salto])</TitleContent>
+            <TitleEnd>
+              @if (evento.Fichero is not null)
+              {
+                <span class="h6 mb-0 fs-9">
+                  <Icon Source='@FontAwesomeIcons.Solid("file-pdf")' Class="me-1 text-body-tertiary" />
+                  <a href="componentes/linea-de-tiempo">@evento.Fichero</a>
+                </span>
+              }
+            </TitleEnd>
+            <Byline>@T["Por"] <a class="fw-semibold" href="componentes/linea-de-tiempo">@evento.Autor</a></Byline>
+            <ChildContent>@(string.IsNullOrEmpty(evento.Texto) ? "" : T[evento.Texto])</ChildContent>
+          </TimelineItem>
+        }
+      </ChildContent>
+    </Timeline>
+  }
+</Ejemplo>
+
+<Ejemplo Titulo="@T["FechaLegible"]" Codigo="@CodigoFecha">
+  <Descripcion>
+    @T.Html("FechaDescripcion")
+  </Descripcion>
+  <ChildContent>
+    <Timeline HeadingLevel="3">
+      <TimelineItem Title="@T["VersionPublicada"]" DateTime="@Publicada" IconColor="Color.Success">
+        <Icon><Icon Source='@FontAwesomeIcons.Solid("rocket")' /></Icon>
+      </TimelineItem>
+      <TimelineItem Title="@T["Revision"]" DateTime="@Revisada" IconColor="Color.Warning">
+        <Icon><Icon Source='@FontAwesomeIcons.Solid("magnifying-glass")' /></Icon>
+      </TimelineItem>
+    </Timeline>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Timeline)" />
+<TablaDeParametros Tipo="typeof(TimelineItem)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    // Line break only on small screens: it is inserted as argument {0} of the title keys.
+    private const string Salto = "<br class=\"d-sm-none\">";
+
+    // The events store resource keys (title, text and date) that are translated when painted.
+    private sealed record Evento(string Hora, string Icono, Color Color, string Titulo, string Texto, string Autor, string? Fichero = null);
+
+    private sealed record Dia(string Fecha, Evento[] Eventos);
+
+    private static readonly DateTimeOffset Publicada = new(2026, 10, 15, 16, 33, 0, TimeSpan.FromHours(2));
+    private static readonly DateTimeOffset Revisada = new(2026, 10, 15, 18, 5, 0, TimeSpan.FromHours(2));
+
+    private static readonly Dia[] Dias =
+    [
+        new("FechaHoy",
+        [
+            new("4:33pm", "clipboard", Color.Success, "EventoAsignado", "EventoAsignadoTexto", "John N. Ward"),
+            new("6:30pm", "envelope", Color.Danger, "EventoConsulta", "EventoConsultaTexto", "Edward Hopper"),
+            new("9:33pm", "video", Color.Info, "EventoReunion", "", "John N. Ward"),
+        ]),
+        new("FechaOctubre15",
+        [
+            new("1:30pm", "swatchbook", Color.Primary, "EventoDiseno", "EventoDisenoTexto", "John N. Ward"),
+            new("8:32pm", "skull-crossbones", Color.Danger, "EventoDolorDeCabeza", "EventoDolorDeCabezaTexto", "Edward Hopper"),
+            new("9:30pm", "stethoscope", Color.Primary, "EventoRevision", "EventoRevisionTexto", "Eye before Thy Hospital"),
+            new("10:33pm", "rocket", Color.Info, "EventoLanzamiento", "", "John N. Ward"),
+        ]),
+        new("FechaOctubre20",
+        [
+            new("8:32pm", "screwdriver-wrench", Color.Warning, "EventoHormigas", "EventoHormigasTexto", "Edward Hopper"),
+            new("10:33pm", "paperclip", Color.Info, "EventoArchivo", "", "John N. Ward", "Readme.pdf"),
+        ]),
+    ];
+
+    private const string Codigo = """
+        <Timeline>
+          <TimeIcon><Icon Source='@FontAwesomeIcons.Regular("clock")' /></TimeIcon>
+          <ChildContent>
+            <TimelineItem Time="4:33pm" IconColor="Color.Success">
+              <Icon><Icon Source='@FontAwesomeIcons.Solid("clipboard")' /></Icon>
+              <TitleContent>Assigned to serve as the project's director</TitleContent>
+              <Byline>by <a href="#">John N. Ward</a></Byline>
+              <ChildContent>Utilizing best practices to better leverage our assets.</ChildContent>
+            </TimelineItem>
+            <TimelineItem Time="6:30pm" IconColor="Color.Danger">
+              <Icon><Icon Source='@FontAwesomeIcons.Solid("envelope")' /></Icon>
+              <TitleContent>Query about purchased soccer socks</TitleContent>
+              <Byline>by <a href="#">Edward Hopper</a></Byline>
+            </TimelineItem>
+          </ChildContent>
+        </Timeline>
+        """;
+
+    private const string CodigoFecha = """
+        <Timeline HeadingLevel="3">
+          <TimelineItem Title="Published version" DateTime="@publishedAt" IconColor="Color.Success">
+            <Icon><Icon Source='@FontAwesomeIcons.Solid("rocket")' /></Icon>
+          </TimelineItem>
+        </Timeline>
+
+        @code {
+            // The time goes into a <time datetime="…"> element.
+            private readonly DateTimeOffset publishedAt = new(2026, 10, 15, 16, 33, 0, TimeSpan.FromHours(2));
+        }
+        """;
+}

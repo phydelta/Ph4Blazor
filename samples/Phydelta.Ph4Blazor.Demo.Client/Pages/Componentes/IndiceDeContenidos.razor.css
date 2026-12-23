@@ -1,0 +1,5 @@
+/* Document with its own scroll for the second example (ContainerId): fixed height so that scrolling is needed. */
+.documento-con-scroll {
+  height: 22rem;
+  overflow-y: auto;
+}

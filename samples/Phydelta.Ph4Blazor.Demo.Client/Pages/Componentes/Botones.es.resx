@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Botones · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Botones</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Button&lt;/code&gt;, &lt;code&gt;ButtonGroup&lt;/code&gt;, &lt;code&gt;ButtonToolbar&lt;/code&gt; y &lt;code&gt;CloseButton&lt;/code&gt;. Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="BotonesNeutros" xml:space="preserve">
+    <value>Botones neutros</value>
+  </data>
+  <data name="BotonesSolidos" xml:space="preserve">
+    <value>Botones sólidos</value>
+  </data>
+  <data name="BotonesSuaves" xml:space="preserve">
+    <value>Botones suaves</value>
+  </data>
+  <data name="BotonesConBorde" xml:space="preserve">
+    <value>Botones con borde</value>
+  </data>
+  <data name="BotonesDeCerrar" xml:space="preserve">
+    <value>Botones de cerrar</value>
+  </data>
+  <data name="BotonesDeCerrarBlancos" xml:space="preserve">
+    <value>Botones de cerrar blancos</value>
+  </data>
+  <data name="BotonesCapsula" xml:space="preserve">
+    <value>Botones cápsula</value>
+  </data>
+  <data name="BotonesConIcono" xml:space="preserve">
+    <value>Botones con icono</value>
+  </data>
+  <data name="Tamanos" xml:space="preserve">
+    <value>Tamaños</value>
+  </data>
+  <data name="Enlace" xml:space="preserve">
+    <value>Enlace</value>
+  </data>
+  <data name="BordeDescripcion" xml:space="preserve">
+    <value>¿Un botón sin el color de fondo? &lt;code&gt;ButtonVariant.Outline&lt;/code&gt; usa las clases &lt;code&gt;btn-outline-*&lt;/code&gt;.</value>
+  </data>
+  <data name="CerrarDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;CloseButton&lt;/code&gt; (&lt;code&gt;btn-close&lt;/code&gt;) lleva &lt;code&gt;aria-label="Cerrar"&lt;/code&gt; por defecto. Pulsaciones: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="BlancosDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;White="true"&lt;/code&gt; emite &lt;code&gt;data-bs-theme="dark"&lt;/code&gt; en el botón; también vale ponerlo en un contenedor, como aquí.</value>
+  </data>
+  <data name="SolicitarPago" xml:space="preserve">
+    <value>Solicitar pago</value>
+  </data>
+  <data name="Pequeno" xml:space="preserve">
+    <value>Pequeño</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Grande" xml:space="preserve">
+    <value>Grande</value>
+  </data>
+  <data name="ConBorde" xml:space="preserve">
+    <value>Con borde</value>
+  </data>
+  <data name="Eliminar" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="AriaAnadir" xml:space="preserve">
+    <value>Añadir</value>
+  </data>
+  <data name="Ejemplo" xml:space="preserve">
+    <value>Ejemplo</value>
+  </data>
+  <data name="IconoIzquierda" xml:space="preserve">
+    <value>Icono izquierda</value>
+  </data>
+  <data name="IconoDerecha" xml:space="preserve">
+    <value>Icono derecha</value>
+  </data>
+  <data name="CapsulaPequena" xml:space="preserve">
+    <value>Cápsula pequeña</value>
+  </data>
+  <data name="CapsulaNormal" xml:space="preserve">
+    <value>Cápsula normal</value>
+  </data>
+  <data name="CapsulaGrande" xml:space="preserve">
+    <value>Cápsula grande</value>
+  </data>
+  <data name="GrupoDeBotones" xml:space="preserve">
+    <value>Grupo de botones</value>
+  </data>
+  <data name="AriaEjemploBasico" xml:space="preserve">
+    <value>Ejemplo básico</value>
+  </data>
+  <data name="Izquierda" xml:space="preserve">
+    <value>Izquierda</value>
+  </data>
+  <data name="Centro" xml:space="preserve">
+    <value>Centro</value>
+  </data>
+  <data name="Derecha" xml:space="preserve">
+    <value>Derecha</value>
+  </data>
+  <data name="BarraDeBotones" xml:space="preserve">
+    <value>Barra de botones</value>
+  </data>
+  <data name="AriaBarra" xml:space="preserve">
+    <value>Barra con grupos de botones</value>
+  </data>
+  <data name="PrimerGrupo" xml:space="preserve">
+    <value>Primer grupo</value>
+  </data>
+  <data name="SegundoGrupo" xml:space="preserve">
+    <value>Segundo grupo</value>
+  </data>
+  <data name="TercerGrupo" xml:space="preserve">
+    <value>Tercer grupo</value>
+  </data>
+  <data name="BarraDeBotonesConGrupoDeCampo" xml:space="preserve">
+    <value>Barra de botones con grupo de campo</value>
+  </data>
+  <data name="EjemploGrupoDeEntrada" xml:space="preserve">
+    <value>Ejemplo de grupo de entrada</value>
+  </data>
+  <data name="TamanosDeGrupo" xml:space="preserve">
+    <value>Tamaños de grupo</value>
+  </data>
+  <data name="GrupoGrande" xml:space="preserve">
+    <value>Grupo grande</value>
+  </data>
+  <data name="GrupoNormal" xml:space="preserve">
+    <value>Grupo normal</value>
+  </data>
+  <data name="GrupoPequeno" xml:space="preserve">
+    <value>Grupo pequeño</value>
+  </data>
+  <data name="GrupoVertical" xml:space="preserve">
+    <value>Grupo vertical</value>
+  </data>
+  <data name="Boton" xml:space="preserve">
+    <value>Botón</value>
+  </data>
+  <data name="Deshabilitados" xml:space="preserve">
+    <value>Deshabilitados</value>
+  </data>
+  <data name="BotonPrimario" xml:space="preserve">
+    <value>Botón primario</value>
+  </data>
+  <data name="AnchoCompleto" xml:space="preserve">
+    <value>Ancho completo</value>
+  </data>
+  <data name="Bloque" xml:space="preserve">
+    <value>Bloque</value>
+  </data>
+  <data name="CargandoYEnlaces" xml:space="preserve">
+    <value>Cargando y enlaces</value>
+  </data>
+  <data name="CargandoDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Loading&lt;/code&gt; muestra el indicador, marca &lt;code&gt;aria-busy&lt;/code&gt; y deshabilita; con &lt;code&gt;Href&lt;/code&gt; el botón es un enlace (&lt;code&gt;&amp;lt;a role="button"&amp;gt;&lt;/code&gt;).</value>
+  </data>
+  <data name="Enviando" xml:space="preserve">
+    <value>Enviando...</value>
+  </data>
+  <data name="Enviar" xml:space="preserve">
+    <value>Enviar</value>
+  </data>
+  <data name="Cargando" xml:space="preserve">
+    <value>Cargando</value>
+  </data>
+  <data name="VolverAlIndice" xml:space="preserve">
+    <value>Volver al índice</value>
+  </data>
+  <data name="ColorPrimario" xml:space="preserve">
+    <value>Primario</value>
+  </data>
+  <data name="ColorSecundario" xml:space="preserve">
+    <value>Secundario</value>
+  </data>
+  <data name="ColorExito" xml:space="preserve">
+    <value>Éxito</value>
+  </data>
+  <data name="ColorPeligro" xml:space="preserve">
+    <value>Peligro</value>
+  </data>
+  <data name="ColorAviso" xml:space="preserve">
+    <value>Aviso</value>
+  </data>
+  <data name="ColorInformacion" xml:space="preserve">
+    <value>Información</value>
+  </data>
+</root>

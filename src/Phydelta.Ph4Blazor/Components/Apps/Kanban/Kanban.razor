@@ -1,0 +1,39 @@
+@namespace Phydelta.Ph4Blazor
+@typeparam TColumn
+@typeparam TItem
+@inherits Ph4ComponentBase
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.Kanban())" style="@CombineStyle((string?)null)"
+     role="region" aria-label="@(AriaLabel ?? GetAdditionalAttribute("aria-label") ?? GetText(Ph4TextKeys.KanbanLabel))">
+  @for (var i = 0; i < Columns.Count; i++)
+  {
+    var columna = Columns[i];
+    var items = ColumnItems(columna);
+    var tituloId = $"{_idBase}-{i}";
+    var titulo = TitleOf(columna);
+    <section @key="ColumnKeyOf(columna)" class="@StyleProvider.KanbanColumn()" aria-labelledby="@tituloId">
+      <div class="@StyleProvider.KanbanColumnHeader()">
+        <h3 id="@tituloId" class="@StyleProvider.KanbanColumnTitle()">
+          @titulo
+          @if (ShowCount)
+          {
+            <span class="@StyleProvider.KanbanColumnCount()" aria-hidden="true">@items.Count.ToString(Culture)</span>
+            <span class="@StyleProvider.VisuallyHidden()">@FormatText(Ph4TextKeys.KanbanColumnCount, items.Count)</span>
+          }
+        </h3>
+        @if (ColumnHeaderContent is not null)
+        {
+          <div class="@StyleProvider.KanbanColumnActions()">@ColumnHeaderContent(columna)</div>
+        }
+      </div>
+      <SortableList TItem="TItem" Items="items" ItemTemplate="ItemTemplate" ItemKey="ItemKey" Group="@_idBase" Data="columna"
+                    Handle="Handle" Disabled="Disabled" ItemDisabled="ItemDisabled" ItemLabel="ItemLabel"
+                    AriaLabel="@titulo" Class="@StyleProvider.KanbanColumnBody()" ItemClass="@StyleProvider.KanbanItem()"
+                    OnEnd="OnSortableEnd" />
+      @if (ColumnFooterContent is not null)
+      {
+        <div class="@StyleProvider.KanbanColumnFooter()">@ColumnFooterContent(columna)</div>
+      }
+    </section>
+  }
+</div>

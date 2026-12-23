@@ -1,0 +1,150 @@
+@page "/componentes/avatares"
+@inject IStringLocalizer<Avatares> Localizador
+
+@* Avatars and indicators of the top bar. Static SSR: they have no behavior. The images are the avatars
+   of the demo itself (DemoImagenes). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Introduccion")
+</p>
+
+<div class="row g-4 mb-5">
+  <section aria-labelledby="circular" class="col-md-4 col-sm-6">
+    <h2 id="circular" class="h4">@T["Redondo"]</h2>
+    <Avatar Size="AvatarSize.ExtraLarge" Src="@Assets[DemoImagenes.Avatar1]" Alt="@T["AltRedondo"]" />
+  </section>
+  <section aria-labelledby="cuadrado" class="col-md-4 col-sm-6">
+    <h2 id="cuadrado" class="h4">@T["Cuadrado"]</h2>
+    <Avatar Size="AvatarSize.ExtraLarge" Src="@Assets[DemoImagenes.Avatar1]" Shape="AvatarShape.Square" Alt="@T["AltCuadrado"]" />
+  </section>
+  <section aria-labelledby="suave" class="col-md-4 col-sm-6">
+    <h2 id="suave" class="h4">@T["EsquinasSuaves"]</h2>
+    <Avatar Size="AvatarSize.ExtraLarge" Src="@Assets[DemoImagenes.Avatar1]" Shape="AvatarShape.Rounded" Alt="@T["AltEsquinasSuaves"]" />
+  </section>
+  <section aria-labelledby="contenido" class="col-md-4 col-sm-6">
+    <h2 id="contenido" class="h4">@T["Contenido"]</h2>
+    <Avatar Size="AvatarSize.ExtraLarge" Text="+2" Alt="@T["AltMasDos"]" />
+  </section>
+  <section aria-labelledby="nombre" class="col-md-4 col-sm-6">
+    <h2 id="nombre" class="h4">@T["Nombre"]</h2>
+    <Avatar Size="AvatarSize.ExtraLarge" Name="Asif" Class="me-3" />
+    <span translate="no"><Avatar Size="AvatarSize.ExtraLarge" Name="Ana María López" /></span>
+  </section>
+  <section aria-labelledby="emoji" class="col-md-4 col-sm-6">
+    <h2 id="emoji" class="h4">@T["EmojiEIcono"]</h2>
+    <Avatar Size="AvatarSize.ExtraLarge" Emoji="🎁" Alt="@T["AltRegalo"]" Class="me-3" />
+    <Avatar Size="AvatarSize.ExtraLarge"><Icon Source="FeatherIcons.User" /></Avatar>
+  </section>
+  <section aria-labelledby="estado" class="col-lg-6">
+    <h2 id="estado" class="h4">@T["Estado"]</h2>
+    @foreach (var estado in Estados)
+    {
+      <Avatar @key="estado" Size="AvatarSize.ExtraLarge" Src="@Assets[DemoImagenes.Avatar1]" Status="estado" Class="me-4" />
+    }
+  </section>
+  <section aria-labelledby="tamanos" class="col-lg-6">
+    <h2 id="tamanos" class="h4">@T["Tamanos"]</h2>
+    @foreach (var tamano in Tamanos)
+    {
+      <Avatar @key="tamano" Size="tamano" Src="@Assets[DemoImagenes.Avatar1]" Bordered="true" Class="me-4" />
+    }
+  </section>
+</div>
+
+<div class="mb-5">
+  <BloqueDeCodigo Codigo="@CodigoAvatar" />
+</div>
+
+<section aria-labelledby="grupo" class="mb-5">
+  <h2 id="grupo">@T["GruposDeAvatares"]</h2>
+  <p>@T.Html("GrupoTamano")</p>
+  @foreach (var tamano in Tamanos)
+  {
+    <AvatarGroup @key="tamano" Size="tamano" MoreCount="3" Class="mb-4" aria-label="@T["AriaEquipo"]">
+      <Avatar Src="@Assets[DemoImagenes.Avatar1]" Alt="Ana" />
+      <Avatar Src="@Assets[DemoImagenes.Avatar2]" Alt="Luis" />
+      <Avatar Name="Marta Ruiz" />
+      <Avatar Src="@Assets[DemoImagenes.SinFoto]" Alt="@T["AltSinFoto"]" />
+    </AvatarGroup>
+  }
+  <h3 class="h4">@T["Denso"]</h3>
+  <AvatarGroup Size="AvatarSize.ExtraLarge2" Dense="true" MoreCount="12" aria-label="@T["AriaEquipo"]">
+    <Avatar Src="@Assets[DemoImagenes.Avatar1]" Alt="Ana" />
+    <Avatar Src="@Assets[DemoImagenes.Avatar2]" Alt="Luis" />
+    <Avatar Name="Marta Ruiz" />
+  </AvatarGroup>
+  <BloqueDeCodigo Codigo="@CodigoGrupo" />
+</section>
+
+<section aria-labelledby="indicadores" class="mb-5">
+  <h2 id="indicadores">@T["Indicadores"]</h2>
+  <p>
+    @T.Html("Indicador")
+  </p>
+  <ul class="nav align-items-center gap-2">
+    <li class="nav-item">
+      <Indicator Href="componentes/avatares" Class="nav-link px-2" Count="3" AriaLabel="@T.Plural("ArticulosEnElCarrito", 3)">
+        <Icon Source="FeatherIcons.ShoppingCart" Class="text-body-tertiary" Style="height: 20px; width: 20px" />
+      </Indicator>
+    </li>
+    <li class="nav-item">
+      <Indicator Href="componentes/avatares" Class="nav-link px-2" Small="true" Color="Color.Danger" AriaLabel="@T["AriaNotificaciones"]">
+        <Icon Source="FeatherIcons.Bell" Class="text-body-tertiary" Style="height: 20px; width: 20px" />
+      </Indicator>
+    </li>
+    <li class="nav-item">
+      <Indicator Href="componentes/avatares" Class="nav-link px-2" Count="120" Color="Color.Success" AriaLabel="@T["AriaMasDe99"]">
+        <Icon Source="FeatherIcons.Gift" Class="text-body-tertiary" Style="height: 20px; width: 20px" />
+      </Indicator>
+    </li>
+    <li class="nav-item">
+      <Indicator Href="componentes/avatares" Class="nav-link px-2" Show="false">
+        <Icon Source="FeatherIcons.User" Class="text-body-tertiary" Style="height: 20px; width: 20px" Title="@T["TituloSinAvisos"]" />
+      </Indicator>
+    </li>
+  </ul>
+  <BloqueDeCodigo Codigo="@CodigoIndicador" />
+</section>
+
+<TablaDeParametros Tipo="typeof(Avatar)" />
+<TablaDeParametros Tipo="typeof(AvatarGroup)" />
+<TablaDeParametros Tipo="typeof(Indicator)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private static readonly AvatarStatus[] Estados =
+        [AvatarStatus.Online, AvatarStatus.Offline, AvatarStatus.Away, AvatarStatus.DoNotDisturb];
+
+    private static readonly AvatarSize[] Tamanos =
+    [
+        AvatarSize.ExtraLarge5, AvatarSize.ExtraLarge4, AvatarSize.ExtraLarge3, AvatarSize.ExtraLarge2,
+        AvatarSize.ExtraLarge, AvatarSize.Large, AvatarSize.Medium, AvatarSize.Small,
+    ];
+
+    private const string CodigoAvatar = """
+        <Avatar Size="AvatarSize.ExtraLarge" Src="..." Alt="Ana" Status="AvatarStatus.Online" />
+        <Avatar Size="AvatarSize.ExtraLarge" Name="Alex Lee" />   @* initials "AL" *@
+        <Avatar Emoji="🎁" Alt="Gift" Shape="AvatarShape.Rounded" />
+        """;
+
+    private const string CodigoGrupo = """
+        <AvatarGroup Size="AvatarSize.ExtraLarge2" Dense="true" MoreCount="12" aria-label="Team">
+          <Avatar Src="..." Alt="Ana" />
+          <Avatar Name="Mary Ruiz" />
+        </AvatarGroup>
+        """;
+
+    private const string CodigoIndicador = """
+        <Indicator Href="/cart" Class="nav-link px-2" Count="3" AriaLabel="3 items in the cart">
+          <Icon Source="FeatherIcons.ShoppingCart" />
+        </Indicator>
+        <Indicator Href="/notifications" Class="nav-link px-2" Small="true" Color="Color.Danger" AriaLabel="New notifications">…</Indicator>
+        """;
+}

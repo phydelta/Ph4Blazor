@@ -1,0 +1,79 @@
+@page "/componentes/efectos"
+@inject IStringLocalizer<Efectos> Localizador
+
+@* CountUp and TypedText (#32): the counters of FunFacts/VisitorsCard (countUp.js) and the text that types itself on the
+   landing page (typed.js). Without @rendermode: in Static SSR and in the prerender they show the final value / the first phrase. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Introduccion", RendererInfo.Name)
+</p>
+
+<Ejemplo Titulo="@T["Contadores"]" Codigo="@CodigoContador">
+  <div class="row g-4 text-center">
+    <div class="col-sm-4">
+      <p class="display-5 fw-bold mb-1"><CountUp End="125" Suffix="+" @ref="_c1" /></p>
+      <p class="text-body-tertiary mb-0">@T["Clientes"]</p>
+    </div>
+    <div class="col-sm-4">
+      <p class="display-5 fw-bold mb-1"><CountUp End="308" Suffix="k" Duration="TimeSpan.FromSeconds(3)" @ref="_c2" /></p>
+      <p class="text-body-tertiary mb-0">@T["Descargas"]</p>
+    </div>
+    <div class="col-sm-4">
+      <p class="display-5 fw-bold mb-1"><CountUp End="12" Easing="false" @ref="_c3" /></p>
+      <p class="text-body-tertiary mb-0">@T["Premios"]</p>
+    </div>
+    <div class="col-sm-6">
+      <p class="h2 mb-1"><CountUp End="1234.56" Decimals="2" Prefix="€ " @ref="_c4" /></p>
+      <p class="text-body-tertiary mb-0">@T["ConDecimales"]</p>
+    </div>
+    <div class="col-sm-6">
+      <p class="h2 mb-1"><CountUp End="0.42" Format="P0" @ref="_c5" /></p>
+      <p class="text-body-tertiary mb-0">@T.Html("ConFormato")</p>
+    </div>
+  </div>
+  <Button Color="Color.Primary" Variant="ButtonVariant.Outline" Class="mt-4" OnClick="Reiniciar">@T["Repetir"]</Button>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TextoQueSeEscribe"]" Codigo="@CodigoTexto">
+  <p class="h2 mb-0">@T["TextoIntro"] <TypedText Strings="Frases" Class="text-primary" /></p>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(CountUp)" />
+<TablaDeParametros Tipo="typeof(TypedText)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    // A single instance: TypedText restarts the animation if it receives another list on each render.
+    private string[] Frases = [];
+
+    private CountUp? _c1, _c2, _c3, _c4, _c5;
+
+    protected override void OnInitialized() =>
+        Frases = [T["Frase1"], T["Frase2"], T["Frase3"], T["Frase4"]];
+
+    private void Reiniciar()
+    {
+        foreach (var contador in new[] { _c1, _c2, _c3, _c4, _c5 })
+        {
+            contador?.Restart();
+        }
+    }
+
+    private const string CodigoContador = """
+        <CountUp End="125" Suffix="+" />
+        <CountUp End="1234.56" Decimals="2" Prefix="€ " />
+        <CountUp End="0.42" Format="P0" />
+        """;
+
+    private const string CodigoTexto = """
+        A smarter way to tell about
+        <TypedText Strings='["new features.", "product updates.", "a new idea.", "an announcment."]' Class="text-primary" />
+        """;
+}

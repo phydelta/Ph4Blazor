@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Mermaid diagrams · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Mermaid diagrams</value>
+  </data>
+  <data name="IntroA" xml:space="preserve">
+    <value>&lt;code&gt;MermaidDiagram&lt;/code&gt; draws diagrams from &lt;a href="https://mermaid.js.org" rel="noopener"&gt;Mermaid&lt;/a&gt; from their text, with the colours and font of the theme (light or dark). Mermaid</value>
+  </data>
+  <data name="IntroB" xml:space="preserve">
+    <value> is included in the package (no CDN) and works with the strict CSP without a nonce. Renderer:</value>
+  </data>
+  <data name="SinInteractividadTexto" xml:space="preserve">
+    <value>(without interactivity: the diagram text is shown)</value>
+  </data>
+  <data name="TituloEditorVivo" xml:space="preserve">
+    <value>Live editor</value>
+  </data>
+  <data name="DescEditorVivo" xml:space="preserve">
+    <value>The diagram is drawn again 300 ms after you stop typing (&lt;code&gt;RenderDelay&lt;/code&gt;). If the text has an error, the last valid diagram is kept and the error is shown below it, with its line (&lt;code&gt;OnError&lt;/code&gt;). The bar copies the code and downloads the diagram as SVG or PNG.</value>
+  </data>
+  <data name="TextoDiagrama" xml:space="preserve">
+    <value>Diagram text</value>
+  </data>
+  <data name="DiagramaValido" xml:space="preserve">
+    <value>Valid diagram.</value>
+  </data>
+  <data name="ErrorEnLinea" xml:space="preserve">
+    <value>Error on line {0}.</value>
+  </data>
+  <data name="ErrorGenerico" xml:space="preserve">
+    <value>Error.</value>
+  </data>
+  <data name="DiagEditor" xml:space="preserve">
+    <value>Editor diagram</value>
+  </data>
+  <data name="TituloClic" xml:space="preserve">
+    <value>Clicking on nodes</value>
+  </data>
+  <data name="DescClic" xml:space="preserve">
+    <value>With &lt;code&gt;OnNodeClick&lt;/code&gt; the nodes are buttons: they are activated with the mouse or the keyboard (Tab, Enter or Space). The event carries the id of the node in the text (&lt;code&gt;A&lt;/code&gt; in &lt;code&gt;A[Draft]&lt;/code&gt;), its text and the diagram type.</value>
+  </data>
+  <data name="DiagProceso" xml:space="preserve">
+    <value>Publishing process</value>
+  </data>
+  <data name="PulsaNodo" xml:space="preserve">
+    <value>Press a node.</value>
+  </data>
+  <data name="NodoPulsado" xml:space="preserve">
+    <value>Node &lt;strong&gt;{0}&lt;/strong&gt; (“{1}”, {2}).</value>
+  </data>
+  <data name="TituloTipos" xml:space="preserve">
+    <value>Diagram types</value>
+  </data>
+  <data name="DescTipos" xml:space="preserve">
+    <value>Each diagram type loads its part of Mermaid on demand. The accessible name comes from &lt;code&gt;Title&lt;/code&gt; or from the &lt;code&gt;accTitle&lt;/code&gt; of the text.</value>
+  </data>
+  <data name="TituloZoom" xml:space="preserve">
+    <value>Large diagram with zoom</value>
+  </data>
+  <data name="DescZoom" xml:space="preserve">
+    <value>With &lt;code&gt;Zoomable&lt;/code&gt; the diagram goes inside a &lt;code&gt;ZoomPanViewer&lt;/code&gt;: Ctrl and the wheel zoom in, dragging pans and there is full screen.</value>
+  </data>
+  <data name="DiagArquitectura" xml:space="preserve">
+    <value>Architecture of S-Brain</value>
+  </data>
+  <data name="TituloElk" xml:space="preserve">
+    <value>Layout with ELK</value>
+  </data>
+  <data name="DescElk" xml:space="preserve">
+    <value>The package lays out with &lt;code&gt;dagre&lt;/code&gt; and does not include ELK (elkjs is EPL-2.0). The application can host it (&lt;code&gt;node scripts/actualizar-mermaid-elk.mjs&lt;/code&gt;) and register it with &lt;code&gt;AddMermaidDiagrams&lt;/code&gt;, as this demo does; then &lt;code&gt;Layout="elk"&lt;/code&gt; asks for it (or &lt;code&gt;layout: elk&lt;/code&gt; in the text). ELK reduces crossings and draws the edges at right angles.</value>
+  </data>
+  <data name="PorDefecto" xml:space="preserve">
+    <value>default</value>
+  </data>
+  <data name="DiagDagre" xml:space="preserve">
+    <value>Dependencies with dagre</value>
+  </data>
+  <data name="DiagElk" xml:space="preserve">
+    <value>Dependencies with ELK</value>
+  </data>
+  <data name="TituloConfiguracion" xml:space="preserve">
+    <value>Configuration written in the diagram</value>
+  </data>
+  <data name="DescConfiguracion" xml:space="preserve">
+    <value>A text can change the Mermaid configuration with a &lt;code&gt;%%{{init: …}}%%&lt;/code&gt; directive or with &lt;code&gt;config&lt;/code&gt; in the front matter. The component protects the dangerous keys (HTML labels, DOMPurify configuration, CSS injected with &lt;code&gt;themeCSS&lt;/code&gt;, fonts): here the CSS that would paint the nodes red is not applied, but the edge curve is. With &lt;code&gt;AllowDiagramConfiguration="false"&lt;/code&gt; (for texts from users or agents) they are ignored altogether and only the &lt;code&gt;title&lt;/code&gt; of the front matter is kept.</value>
+  </data>
+  <data name="ClavesProtegidas" xml:space="preserve">
+    <value>Protected keys</value>
+  </data>
+  <data name="DiagDirectiva" xml:space="preserve">
+    <value>Directive with protected keys</value>
+  </data>
+  <data name="DiagFrontmatter" xml:space="preserve">
+    <value>Ignored front matter</value>
+  </data>
+  <data name="TituloTemas" xml:space="preserve">
+    <value>Themes</value>
+  </data>
+  <data name="DescTemas" xml:space="preserve">
+    <value>&lt;code&gt;MermaidTheme.Auto&lt;/code&gt; (default) uses the theme of the library. It can be tuned with &lt;code&gt;ThemeVariables&lt;/code&gt; or with the custom properties &lt;code&gt;--p4b-mermaid-*&lt;/code&gt;, or you can use the Mermaid themes.</value>
+  </data>
+  <data name="AutoConVariables" xml:space="preserve">
+    <value>Auto with &lt;code&gt;ThemeVariables&lt;/code&gt;</value>
+  </data>
+  <data name="DiagVariables" xml:space="preserve">
+    <value>Theme with variables</value>
+  </data>
+  <data name="DiagForest" xml:space="preserve">
+    <value>Forest theme</value>
+  </data>
+  <data name="DiagNeutral" xml:space="preserve">
+    <value>Neutral theme</value>
+  </data>
+</root>

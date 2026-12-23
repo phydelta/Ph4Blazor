@@ -1,0 +1,156 @@
+@page "/componentes/arbol"
+@using Phydelta.Ph4Blazor.Styling
+@inject IStyleProvider Styles
+@inject IStringLocalizer<Arbol> Localizador
+
+@* TreeView (#32), with the folder tree of a file manager. Without @rendermode: in Static SSR it degrades to
+   <details>/<summary>. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Introduccion", RendererInfo.Name)
+</p>
+
+<Ejemplo Titulo="@T["GestorDeFicheros"]" Codigo="@Codigo">
+  <TreeView TItem="Fichero" Items="Carpetas" ItemChildren="f => f.Hijos" ItemText="f => NombreDe(f)" AriaLabel="@T["AriaMisFicheros"]"
+            @bind-ExpandedItems="_abiertas">
+    <IconTemplate><Icon Source="@(context.Icono ?? Carpeta_)" /></IconTemplate>
+    <EndTemplate>
+      @if (context.Contador is { } contador)
+      {
+        <span class="@Styles.TreeViewBadge()">@contador</span>
+      }
+      @if (context.Punto is { } punto)
+      {
+        <span class="@Styles.TreeViewDot(punto)"></span>
+      }
+    </EndTemplate>
+  </TreeView>
+</Ejemplo>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <Ejemplo Titulo="@T["SeleccionSimple"]" Codigo="@CodigoSimple">
+      <TreeView TItem="Fichero" Items="Carpetas" ItemChildren="f => f.Hijos" ItemText="f => NombreDe(f)" AriaLabel="@T["AriaElegirCarpeta"]"
+                SelectionMode="TreeViewSelectionMode.Single" @bind-SelectedItem="_elegida" />
+      <p class="mt-3 mb-0">@T.Html("Elegido", _elegida is null ? T["Ninguno"] : NombreDe(_elegida))</p>
+    </Ejemplo>
+  </div>
+  <div class="col-md-6">
+    <Ejemplo Titulo="@T["Casillas"]" Codigo="@CodigoCasillas">
+      <TreeView TItem="Fichero" Items="Carpetas" ItemChildren="f => f.Hijos" ItemText="f => NombreDe(f)" AriaLabel="@T["AriaMarcarFicheros"]"
+                SelectionMode="TreeViewSelectionMode.Multiple" @bind-SelectedItems="_marcadas" />
+      <p class="mt-3 mb-0">@T.Html("Marcados", _marcadas.Count)</p>
+    </Ejemplo>
+  </div>
+</div>
+
+<TablaDeParametros Tipo="typeof(TreeView<>)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    // Sample folder names that are translated; the rest (file names, tags) is shown as they are.
+    private static readonly Dictionary<string, string> ClavesDeCarpetas = new()
+    {
+        ["Code Backup"] = "CopiaDeSeguridad",
+        ["Files"] = "Ficheros",
+        ["Images"] = "Imagenes",
+        ["Travel"] = "Viajes",
+        ["My Drive"] = "MiUnidad",
+        ["UI Design"] = "DisenoUI",
+        ["Illustrations"] = "Ilustraciones",
+        ["Brand Identity"] = "IdentidadDeMarca",
+        ["Source Code"] = "CodigoFuente",
+        ["Shared with me"] = "CompartidoConmigo",
+        ["Recent"] = "Recientes",
+        ["Favourite"] = "Favoritos",
+        ["Trash"] = "Papelera",
+    };
+
+    private string NombreDe(Fichero fichero) =>
+        ClavesDeCarpetas.TryGetValue(fichero.Nombre, out var clave) ? T[clave] : fichero.Nombre;
+
+    private sealed record Fichero(string Nombre, IconSource? Icono = null, int? Contador = null, Color? Punto = null, Fichero[]? Hijos = null)
+    {
+        public override string ToString() => Nombre;
+    }
+
+    private static Fichero Archivo(string nombre, IconSource icono, Color? punto = null) => new(nombre, icono, Punto: punto);
+
+    private static Fichero Carpeta(string nombre, params Fichero[] hijos) => new(nombre, Hijos: hijos);
+
+    private static readonly IconSource Carpeta_ = FontAwesomeIcons.Solid("folder");
+    private static readonly IconSource Zip = FontAwesomeIcons.Solid("file-zipper");
+    private static readonly IconSource Html = FontAwesomeIcons.Brands("html5");
+    private static readonly IconSource Css = FontAwesomeIcons.Brands("css3-alt");
+
+    private static readonly Fichero CodeBackup = Carpeta("Code Backup",
+        Carpeta("Files", Archivo("main.zip", Zip), Archivo("Report.docx", FontAwesomeIcons.Solid("file"))),
+        Archivo("backup.zip", Zip));
+
+    private static readonly Fichero Landing = Carpeta("Landing",
+        Archivo("Landing.png", FontAwesomeIcons.Solid("image")),
+        Carpeta("Images", Archivo("images.zip", Zip)),
+        Archivo("index.html", Html), Archivo("Style.css", Css));
+
+    private static readonly Fichero Travel = new("Travel", Contador: 4, Punto: Color.Danger, Hijos:
+    [
+        Carpeta("Files", Archivo("main.zip", Zip), Archivo("index.html", Html), Archivo("Style.css", Css)),
+        Archivo("Notes.txt", FontAwesomeIcons.Solid("file-lines")),
+    ]);
+
+    private static readonly Fichero MyDrive = Carpeta("My Drive",
+        new("Illustrations", Contador: 3, Punto: Color.Danger, Hijos:
+        [
+            Archivo("Read.txt", FontAwesomeIcons.Solid("file-lines")),
+            Archivo("error.jpg", FontAwesomeIcons.Solid("image"), Color.Danger),
+            Archivo("Illustration.zip", Zip),
+        ]),
+        Carpeta("UI Design", Archivo("Pages.zip", Zip),
+            Carpeta("Brand Identity", Archivo("information.doc", FontAwesomeIcons.Solid("file-word")))),
+        Carpeta("Source Code", Archivo("getting-started.html", Html), Archivo("Source Code.zip", Zip)),
+        CodeBackup, Landing, Travel,
+        Archivo("Phydelta.Ph4Blazor.html", Html));
+
+    private static readonly Fichero[] Carpetas =
+    [
+        MyDrive,
+        Archivo("Shared with me", FontAwesomeIcons.Solid("share-nodes")),
+        Archivo("Recent", FontAwesomeIcons.Solid("clock")),
+        Archivo("Favourite", FontAwesomeIcons.Solid("heart")),
+        Archivo("Trash", FontAwesomeIcons.Solid("trash")),
+        Archivo("Google Drive", FontAwesomeIcons.Brands("google-drive")),
+        Archivo("Dropbox", FontAwesomeIcons.Brands("dropbox")),
+    ];
+
+    private IReadOnlyCollection<Fichero> _abiertas = [MyDrive, CodeBackup, Landing, Travel];
+    private Fichero? _elegida;
+    private IReadOnlyCollection<Fichero> _marcadas = [];
+
+    private const string Codigo = """
+        <TreeView TItem="File" Items="folders" ItemChildren="f => f.Children" ItemText="f => f.Name"
+                  @bind-ExpandedItems="expanded">
+          <IconTemplate><Icon Source="@(context.Icon ?? folderIcon)" /></IconTemplate>
+          <EndTemplate>
+            @if (context.Count is { } count) { <span class="@Styles.TreeViewBadge()">@count</span> }
+            @if (context.Dot is { } color) { <span class="@Styles.TreeViewDot(color)"></span> }
+          </EndTemplate>
+        </TreeView>
+        """;
+
+    private const string CodigoSimple = """
+        <TreeView TItem="File" Items="folders" ItemChildren="f => f.Children" ItemText="f => f.Name"
+                  SelectionMode="TreeViewSelectionMode.Single" @bind-SelectedItem="selected" />
+        """;
+
+    private const string CodigoCasillas = """
+        <TreeView TItem="File" Items="folders" ItemChildren="f => f.Children" ItemText="f => f.Name"
+                  SelectionMode="TreeViewSelectionMode.Multiple" @bind-SelectedItems="checkedItems" />
+        """;
+}

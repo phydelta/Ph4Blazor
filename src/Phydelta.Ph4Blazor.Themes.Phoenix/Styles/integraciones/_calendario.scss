@@ -1,0 +1,156 @@
+// ----------------------------------------------------------------------------
+// Event calendar (EventCalendar, Integrations.Calendar, p4b-calendar class over FullCalendar).
+// The package declares its --p4b-calendar-* variables in .p4b-calendar: the theme redefines them with :root .p4b-calendar,
+// more specific, to win without depending on the load order. Look: gray cells separated by lines of the color
+// of the page, numbers at the start, weekend in orange and events as light cards with a color dot.
+// ----------------------------------------------------------------------------
+
+$_v: "--#{$prefix}";
+
+:root .p4b-calendar {
+  --p4b-calendar-bg: var(#{$_v}calendar-bg);
+  --p4b-calendar-color: var(#{$_v}body-color);
+  --p4b-calendar-muted-color: var(#{$_v}tertiary-color);
+  --p4b-calendar-border-color: var(#{$_v}calendar-border-color);
+  --p4b-calendar-header-bg: var(#{$_v}body-highlight-bg);
+  --p4b-calendar-other-month-bg: rgba(var(#{$_v}secondary-lighter-rgb), .4);
+  --p4b-calendar-other-month-opacity: .4;
+  --p4b-calendar-hover-bg: var(#{$_v}body-highlight-bg);
+  --p4b-calendar-primary: var(#{$_v}primary);
+  --p4b-calendar-popover-bg: var(#{$_v}emphasis-bg);
+  --p4b-calendar-radius: var(#{$_v}border-radius);
+  --p4b-calendar-shadow: var(#{$_v}box-shadow);
+  --p4b-calendar-event-font-size: .64rem;
+  --p4b-calendar-day-number-size: 1.875rem;
+  --p4b-calendar-slot-height: 2rem;
+  --p4b-calendar-line-translucent: var(#{$_v}border-color-translucent);
+  --p4b-calendar-primary-dark: var(#{$_v}primary-dark);
+  --p4b-calendar-weekend-color: var(#{$_v}warning-dark);
+  --fc-page-bg-color: transparent;
+  --fc-today-bg-color: transparent;
+  --fc-highlight-color: rgba(var(#{$_v}primary-rgb), .12);
+}
+
+@include media-breakpoint-up(md) {
+  :root .p4b-calendar {
+    --p4b-calendar-event-font-size: .8rem;
+  }
+}
+
+:root[data-bs-theme="dark"] .p4b-calendar,
+:root [data-bs-theme="dark"] .p4b-calendar,
+:root .p4b-calendar[data-bs-theme="dark"] {
+  --p4b-calendar-other-month-bg: rgba(var(#{$_v}emphasis-bg-rgb), .4);
+}
+
+// Month and time-slot cells with the calendar gray; the lines in the page color.
+:root .p4b-calendar .fc .fc-daygrid-day,
+:root .p4b-calendar .fc .fc-timegrid-col,
+:root .p4b-calendar .fc .fc-timegrid-slot-lane {
+  background-color: var(--p4b-calendar-bg);
+}
+
+:root .p4b-calendar .fc .fc-daygrid-day.fc-day-other {
+  background-color: var(--p4b-calendar-other-month-bg);
+}
+
+:root .p4b-calendar .fc .fc-col-header-cell {
+  color: var(--p4b-calendar-color);
+  font-weight: $font-weight-normal;
+}
+
+:root .p4b-calendar .fc .fc-col-header-cell-cushion {
+  padding-block: .75rem;
+}
+
+// Day number at the start of the cell.
+:root .p4b-calendar .fc .fc-daygrid-day-top {
+  flex-direction: row;
+  padding: .5rem .875rem .25rem;
+}
+
+:root .p4b-calendar .fc .fc-daygrid-day-number {
+  padding: 0;
+  text-align: start;
+}
+
+:root .p4b-calendar .fc .fc-day-today:not(.fc-popover) .fc-daygrid-day-number {
+  text-align: center;
+}
+
+:root .p4b-calendar .fc .fc-day-sat .fc-daygrid-day-number,
+:root .p4b-calendar .fc .fc-day-sun .fc-daygrid-day-number {
+  color: var(--p4b-calendar-weekend-color);
+}
+
+:root .p4b-calendar .fc .fc-day-today.fc-day-sat .fc-daygrid-day-number,
+:root .p4b-calendar .fc .fc-day-today.fc-day-sun .fc-daygrid-day-number {
+  color: var(--p4b-calendar-primary-contrast);
+}
+
+// Events: card background with a thin border, dot and text in the event's color.
+:root .p4b-calendar .fc .fc-event {
+  background-color: var(#{$_v}emphasis-bg);
+  border: var(#{$_v}border-width) solid var(#{$_v}border-color);
+  border-radius: var(--p4b-calendar-radius);
+  color: var(--p4b-calendar-event-color);
+}
+
+:root .p4b-calendar .fc .fc-daygrid-event {
+  margin-inline: .5rem;
+  margin-block-end: .25rem;
+}
+
+:root .p4b-calendar .fc .fc-event .fc-event-main {
+  color: var(--p4b-calendar-event-color);
+}
+
+:root .p4b-calendar .fc .fc-daygrid-event .fc-event-main,
+:root .p4b-calendar .fc .fc-daygrid-dot-event {
+  padding: .4375rem .5rem;
+}
+
+:root .p4b-calendar .fc .fc-daygrid-event .fc-event-time {
+  display: none;
+}
+
+:root .p4b-calendar .fc .fc-event-title,
+:root .p4b-calendar .fc .fc-event-time {
+  font-weight: $font-weight-semibold;
+}
+
+// Color dot in front of the title of block events (dot events already have their own).
+:root .p4b-calendar .fc .fc-daygrid-block-event .fc-event-title::before {
+  display: inline-block;
+  inline-size: .5em;
+  block-size: .5em;
+  margin-inline-end: .375em;
+  vertical-align: .06em;
+  content: "";
+  background-color: currentcolor;
+  border-radius: 50%;
+}
+
+:root .p4b-calendar .fc .fc-daygrid-dot-event {
+  background-color: var(#{$_v}emphasis-bg);
+  border-inline-start: var(#{$_v}border-width) solid var(#{$_v}border-color);
+}
+
+:root .p4b-calendar .fc .fc-daygrid-dot-event .fc-event-title {
+  color: var(--p4b-calendar-event-color);
+}
+
+:root .p4b-calendar .fc .fc-daygrid-event-dot {
+  border-width: .25em;
+}
+
+:root .p4b-calendar .fc .fc-daygrid-more-link {
+  margin-inline-start: .875rem;
+  color: var(--p4b-calendar-weekend-color);
+}
+
+:root .p4b-calendar .fc .fc-timegrid-event {
+  background-color: color-mix(in srgb, var(--p4b-calendar-event-color) 12%, var(#{$_v}emphasis-bg));
+  border-color: transparent;
+  border-inline-start: 3px solid var(--p4b-calendar-event-color);
+}

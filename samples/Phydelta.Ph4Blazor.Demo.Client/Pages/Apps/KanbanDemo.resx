@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Kanban board · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Kanban board</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>&lt;code&gt;Kanban&lt;/code&gt; lays out columns of cards that can be reordered, and moved from one column to another, by dragging them or with the keyboard. It is controlled: it does not change your lists. When a card is dropped it raises &lt;code&gt;OnItemMoved&lt;/code&gt;, and you apply the move with &lt;code&gt;e.ApplyTo(…)&lt;/code&gt;. It requires interactivity: in Static SSR the board is painted with its cards in order, without dragging.</value>
+  </data>
+  <data name="TituloTablero" xml:space="preserve">
+    <value>Board with counts and the last move</value>
+  </data>
+  <data name="DescTablero" xml:space="preserve">
+    <value>Each column shows its number of cards. The text under the board reports the last move, taken from the &lt;code&gt;OnItemMoved&lt;/code&gt; event.</value>
+  </data>
+  <data name="UltimoMovido" xml:space="preserve">
+    <value>Moved “{0}” from {1} to {2}.</value>
+  </data>
+  <data name="UltimoReordenado" xml:space="preserve">
+    <value>Reordered “{0}” in {1}.</value>
+  </data>
+  <data name="NingunMovimiento" xml:space="preserve">
+    <value>No card has been moved yet.</value>
+  </data>
+  <data name="TituloAsa" xml:space="preserve">
+    <value>Drag handle and add button</value>
+  </data>
+  <data name="DescAsa" xml:space="preserve">
+    <value>With &lt;code&gt;Handle&lt;/code&gt;, a card is only dragged by its handle (&lt;code&gt;SortableHandle&lt;/code&gt;), so the rest of the card stays usable. Each column ends with a button that adds a card.</value>
+  </data>
+  <data name="AnadirTarjeta" xml:space="preserve">
+    <value>Add card</value>
+  </data>
+  <data name="TarjetaNueva" xml:space="preserve">
+    <value>New card {0}</value>
+  </data>
+  <data name="EtiquetaNueva" xml:space="preserve">
+    <value>Idea</value>
+  </data>
+  <data name="ColumnaPorHacer" xml:space="preserve">
+    <value>To do</value>
+  </data>
+  <data name="ColumnaEnCurso" xml:space="preserve">
+    <value>In progress</value>
+  </data>
+  <data name="ColumnaRevision" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="ColumnaHecho" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="TarjetaLogin" xml:space="preserve">
+    <value>Login page</value>
+  </data>
+  <data name="TarjetaExportar" xml:space="preserve">
+    <value>CSV export</value>
+  </data>
+  <data name="TarjetaGraficos" xml:space="preserve">
+    <value>Dashboard charts</value>
+  </data>
+  <data name="TarjetaPagos" xml:space="preserve">
+    <value>Payment form</value>
+  </data>
+  <data name="TarjetaConfiguracion" xml:space="preserve">
+    <value>Project setup</value>
+  </data>
+  <data name="EtiquetaDiseno" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="EtiquetaBackend" xml:space="preserve">
+    <value>Backend</value>
+  </data>
+  <data name="EtiquetaFrontend" xml:space="preserve">
+    <value>Frontend</value>
+  </data>
+  <data name="EtiquetaInfra" xml:space="preserve">
+    <value>Infra</value>
+  </data>
+</root>

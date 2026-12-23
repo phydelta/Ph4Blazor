@@ -1,0 +1,25 @@
+@inherits LayoutComponentBase
+@inject NavigationManager Navigation
+@inject IStringLocalizer<PantallaCompletaLayout> Localizador
+
+@* Empty layout of the demo's error pages (#30): as in the reference template, the page fills all of
+   the window, without navbars. Below it, the demo bar (back, render mode and theme). *@
+<main class="main" id="top" style="padding-bottom: 3.5rem">
+  @Body
+</main>
+
+<div class="position-fixed bottom-0 start-0 end-0 z-3 bg-body-emphasis border-top border-translucent px-3 py-2 small">
+  <div class="d-flex flex-wrap align-items-center gap-3">
+    <a href="autenticacion">← @T["Volver"]</a>
+    <SelectorDeModo Ruta="@RutaActual" />
+    <SelectorDeIdioma Ruta="@RutaActual" />
+    <ThemeToggle />
+    <EstadoDeRender />
+  </div>
+</div>
+
+@code {
+    private TextosLocales T => new(Localizador);
+
+    private string RutaActual => "/" + Navigation.ToBaseRelativePath(Navigation.Uri);
+}

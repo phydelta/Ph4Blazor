@@ -1,0 +1,113 @@
+@page "/formularios/deslizador"
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject IStringLocalizer<Deslizador> Localizador
+
+@* The noUiSlider examples: Default, Range Connect, Colored Sliders and Styling. Without @rendermode: the mode is chosen by the
+   header selector (App.razor). In Static SSR each slider is an <input type="range" class="form-range">
+   native input that is sent with the form. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<EditForm Model="_filtros" FormName="deslizador" OnSubmit="Enviar">
+  <Ejemplo Titulo="@T["EjemploPorDefecto"]" Codigo="@CodigoDefecto">
+    <Descripcion>@T.Html("EjemploPorDefectoDescripcion")</Descripcion>
+    <ChildContent>
+      <RangeSlider @bind-Value="_filtros.Volumen" LowerLabel="@T["Volumen"]" />
+      <p class="mt-3 mb-0" role="status">@T["VolumenEstado", _filtros.Volumen]</p>
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploIntervalo"]" Codigo="@CodigoIntervalo">
+    <Descripcion>@T.Html("EjemploIntervaloDescripcion")</Descripcion>
+    <ChildContent>
+      <RangeSlider @bind-Lower="_filtros.Desde" @bind-Upper="_filtros.Hasta" Immediate="true" MarkStep="20" />
+      <p class="mt-3 mb-0" role="status">@T["IntervaloEstado", _filtros.Desde, _filtros.Hasta]</p>
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploColores"]" Codigo="@CodigoColores">
+    <RangeSlider @bind-Value="_filtros.Primario" Color="Color.Primary" LowerLabel="@T["Primario"]" Class="mb-4" />
+    <RangeSlider @bind-Value="_filtros.Exito" Color="Color.Success" LowerLabel="@T["Exito"]" Class="mb-4" />
+    <RangeSlider @bind-Value="_filtros.Info" Color="Color.Info" LowerLabel="@T["Informacion"]" Class="mb-4" />
+    <RangeSlider @bind-Value="_filtros.Aviso" Color="Color.Warning" LowerLabel="@T["Aviso"]" Class="mb-4" />
+    <RangeSlider @bind-Value="_filtros.Peligro" Color="Color.Danger" LowerLabel="@T["Peligro"]" />
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploEstilos"]" Codigo="@CodigoEstilos">
+    <Descripcion>@T.Html("EjemploEstilosDescripcion")</Descripcion>
+    <ChildContent>
+      <RangeSlider @bind-Value="_filtros.Fino" Track="RangeSliderTrack.Slim" Handle="RangeSliderHandle.Circle" SolidHandle="true"
+                   LowerLabel="@T["Fino"]" Class="mb-4" />
+      <RangeSlider @bind-Value="_filtros.Medio" Track="RangeSliderTrack.Medium" Handle="RangeSliderHandle.Circle" SolidHandle="true"
+                   LowerLabel="@T["Medio"]" Class="mb-4 px-1" />
+      <RangeSlider @bind-Lower="_filtros.PrecioDesde" @bind-Upper="_filtros.PrecioHasta" Min="0" Max="250" MarkStep="50"
+                   Track="RangeSliderTrack.Large" Handle="RangeSliderHandle.Circle" SolidHandle="true"
+                   Format="@(v => v.ToString("C0", Precio))" LowerLabel="@T["PrecioMinimo"]" UpperLabel="@T["PrecioMaximo"]" Class="ps-5 pe-3" />
+      <p class="mt-3 mb-0" role="status">@T["PrecioEstado", _filtros.PrecioDesde.ToString("C0", Precio), _filtros.PrecioHasta.ToString("C0", Precio)]</p>
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploEnUnFormulario"]" Codigo="@CodigoFormulario">
+    <FormField Label="@T["Volumen"]" Help="@T["AyudaVolumen"]">
+      <RangeSlider @bind-Value="_filtros.Volumen" MarkStep="25" />
+    </FormField>
+    <FormField Label="@T["Deshabilitado"]" BottomMargin="false">
+      <RangeSlider @bind-Value="_filtros.Volumen" Disabled="true" />
+    </FormField>
+  </Ejemplo>
+
+  <Button Type="ButtonType.Submit" Color="Color.Primary">@T["Enviar"]</Button>
+  @if (_enviado)
+  {
+    <p class="mt-3" role="status">@T["Enviado", _filtros.Volumen, _filtros.Desde, _filtros.Hasta]</p>
+  }
+</EditForm>
+
+<TablaDeParametros Tipo="typeof(RangeSlider<>)" />
+
+@code {
+    private static readonly System.Globalization.CultureInfo Precio = System.Globalization.CultureInfo.GetCultureInfo("es-ES");
+
+    private const string CodigoDefecto = """<RangeSlider @bind-Value="filters.Volume" LowerLabel="Volume" />""";
+
+    private const string CodigoIntervalo = """<RangeSlider @bind-Lower="filters.From" @bind-Upper="filters.To" Immediate="true" MarkStep="20" />""";
+
+    private const string CodigoColores = """
+        <RangeSlider @bind-Value="filters.Primary" Color="Color.Primary" />
+        <RangeSlider @bind-Value="filters.Success" Color="Color.Success" />
+        <RangeSlider @bind-Value="filters.Info" Color="Color.Info" />
+        <RangeSlider @bind-Value="filters.Warning" Color="Color.Warning" />
+        <RangeSlider @bind-Value="filters.Danger" Color="Color.Danger" />
+        """;
+
+    private const string CodigoEstilos = """
+        <RangeSlider @bind-Value="filters.Thin" Track="RangeSliderTrack.Slim" Handle="RangeSliderHandle.Circle" SolidHandle="true" />
+        <RangeSlider @bind-Value="filters.Medium" Track="RangeSliderTrack.Medium" Handle="RangeSliderHandle.Circle" SolidHandle="true" />
+        <RangeSlider @bind-Lower="filters.PriceFrom" @bind-Upper="filters.PriceTo" Min="0" Max="250" MarkStep="50"
+                     Track="RangeSliderTrack.Large" Handle="RangeSliderHandle.Circle" SolidHandle="true"
+                     Format="@(v => v.ToString("C0"))" />
+        """;
+
+    private const string CodigoFormulario = """
+        <FormField Label="Volume" Help="…">
+          <RangeSlider @bind-Value="filters.Volume" MarkStep="25" />
+        </FormField>
+        """;
+
+    [SupplyParameterFromForm(FormName = "deslizador")]
+    private Filtros? Input { get; set; }
+
+    private Filtros _filtros = new();
+    private bool _enviado;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    protected override void OnInitialized() => _filtros = Input ??= new();
+
+    private void Enviar() => _enviado = true;
+}

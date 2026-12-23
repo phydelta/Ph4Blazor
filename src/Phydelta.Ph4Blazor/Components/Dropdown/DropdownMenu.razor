@@ -1,0 +1,8 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@* data-bs-popper="static": positioning by Bootstrap's CSS until the JavaScript places it (or if there is none). *@
+<div @ref="Element" @attributes="AdditionalAttributes" id="@Id" class="@_class" style="@_style"
+     role="@(GetAdditionalAttribute("role") ?? "menu")"
+     aria-labelledby="@(GetAdditionalAttribute("aria-labelledby") ?? (Parent.HasToggle ? Parent.ToggleId : null))"
+     data-bs-popper="static">@ChildContent</div>

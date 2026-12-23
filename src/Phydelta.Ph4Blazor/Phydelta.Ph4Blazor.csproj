@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <Description>Native Blazor components (layout, navigation, forms, tables, overlays) with the Bootstrap 5.3 class vocabulary and no theme CSS: the look comes from a theme package. Works in Static SSR, Server, WebAssembly and Auto.</Description>
+    <!-- Internal texts (ADR-007, #130): English goes in the main assembly (Localization/Ph4Texts.resx) and the
+         rest of the languages in satellite assemblies (es/Phydelta.Ph4Blazor.resources.dll). -->
+    <NeutralLanguage>en</NeutralLanguage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Phydelta.Ph4Blazor.Tests" />
+  </ItemGroup>
+
+  <!-- Third-party license notices (Floating UI: MIT). Its LICENSE.txt goes with the static files in
+       wwwroot/vendor/floating-ui/. -->
+  <ItemGroup>
+    <None Include="THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,22 @@
+@* Lightbox for LightboxTests: three images (one with its own thumbnail), optionally a video. *@
+<Lightbox @ref="Lightbox" Id="galeria" Title="@Title" Wrap="Wrap" Class="row" data-prueba="galeria">
+  <LightboxItem Class="col-4" Src="1.png" Thumbnail="1-mini.png" Alt="Uno" Caption="Primera" />
+  <LightboxItem Class="col-4" Src="2.png" Alt="Dos" />
+  <LightboxItem Class="col-4" Src="3.png" Alt="Tres">
+    <span class="propia">Ver la tercera</span>
+  </LightboxItem>
+  @if (ConVideo)
+  {
+    <LightboxItem Src="paseo.mp4" Type="LightboxMediaType.Video" Alt="Paseo" />
+  }
+</Lightbox>
+
+@code {
+    public Lightbox Lightbox { get; private set; } = default!;
+
+    [Parameter] public string? Title { get; set; }
+
+    [Parameter] public bool Wrap { get; set; } = true;
+
+    [Parameter] public bool ConVideo { get; set; }
+}

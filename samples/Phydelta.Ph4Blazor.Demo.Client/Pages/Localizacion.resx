@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Titulo" xml:space="preserve">
+    <value>Localization</value>
+  </data>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Localization · Ph4Blazor</value>
+  </data>
+  <data name="Subtitulo" xml:space="preserve">
+    <value>The components' built-in texts in Spanish and English, with Ph4Culture.</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>The components ship their own texts (accessible names, screen-reader-only texts, default titles and buttons, formats such as “1 of 3”, dates and validation messages) in &lt;strong&gt;Spanish&lt;/strong&gt; and &lt;strong&gt;English&lt;/strong&gt;. In an application they follow its culture (&lt;code&gt;CultureInfo.CurrentUICulture&lt;/code&gt;; see &lt;code&gt;docs/localization.md&lt;/code&gt;). The whole demo follows the language chosen in the top bar; on this page the switch also changes the content without reloading, and &lt;code&gt;Ph4Culture&lt;/code&gt; sets the culture of the components inside it. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="TextosPropios" xml:space="preserve">
+    <value>This page's own texts come from its resources (&lt;code&gt;Localizacion.resx&lt;/code&gt; in English and &lt;code&gt;Localizacion.es.resx&lt;/code&gt;) through &lt;code&gt;IStringLocalizer&lt;/code&gt;, in the culture of the switch (ADR-018).</value>
+  </data>
+  <data name="IdiomaDeLaPagina" xml:space="preserve">
+    <value>Page language:</value>
+  </data>
+  <data name="EnlacesConIdioma" xml:space="preserve">
+    <value>Links with &lt;code&gt;{0}&lt;/code&gt;: they also work in Static SSR.</value>
+  </data>
+  <data name="AlertaTitulo" xml:space="preserve">
+    <value>Dismissible alert</value>
+  </data>
+  <data name="AlertaDescripcion" xml:space="preserve">
+    <value>The × button's accessible name is “Close” (no × in Static SSR).</value>
+  </data>
+  <data name="AlertaTexto" xml:space="preserve">
+    <value>A demo alert you can dismiss.</value>
+  </data>
+  <data name="VolverAMostrar" xml:space="preserve">
+    <value>Show it again</value>
+  </data>
+  <data name="BreadcrumbTitulo" xml:space="preserve">
+    <value>Breadcrumb and Spinner</value>
+  </data>
+  <data name="BreadcrumbDescripcion" xml:space="preserve">
+    <value>The breadcrumb is named “Breadcrumb” and the spinner says “Loading...” to screen readers.</value>
+  </data>
+  <data name="Inicio" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="TextoDelSpinner" xml:space="preserve">
+    <value>Spinner text: “{0}”</value>
+  </data>
+  <data name="PaginationDescripcion" xml:space="preserve">
+    <value>“Previous page”, “Page 3”, “First page”… (the buttons need interactivity).</value>
+  </data>
+  <data name="AvatarGroupDescripcion" xml:space="preserve">
+    <value>The hidden-members counter (“3 more”) and the status (“Online”).</value>
+  </data>
+  <data name="Equipo" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="SinFoto" xml:space="preserve">
+    <value>No photo</value>
+  </data>
+  <data name="NotificacionesDescripcion" xml:space="preserve">
+    <value>Title, “unread”, “Mark all as read” and each notification's time and date in the culture's format (“Saturday, August 7, 2021”). Open it (with interactivity). The messages are sample data stored with their resource key and translated when rendered.</value>
+  </data>
+  <data name="SinLeer.One" xml:space="preserve">
+    <value>{0} unread notification</value>
+  </data>
+  <data name="SinLeer.Other" xml:space="preserve">
+    <value>{0} unread notifications</value>
+  </data>
+  <data name="CarruselDescripcion" xml:space="preserve">
+    <value>“Carousel”, “1 of 3”, “Previous”, “Pause”…</value>
+  </data>
+  <data name="Imagen" xml:space="preserve">
+    <value>Image {0}</value>
+  </data>
+  <data name="SplitPaneDescripcion" xml:space="preserve">
+    <value>The divider is named “Resize panels” (drag and keyboard with interactivity).</value>
+  </data>
+  <data name="PanelIzquierdo" xml:space="preserve">
+    <value>Left panel</value>
+  </data>
+  <data name="PanelDerecho" xml:space="preserve">
+    <value>Right panel</value>
+  </data>
+  <data name="SignInDescripcion" xml:space="preserve">
+    <value>Title, labels, button, the show-password button and the validation messages (submit it empty). In Static SSR it is a normal POST to this same URL, language included.</value>
+  </data>
+  <data name="DatosValidos" xml:space="preserve">
+    <value>Valid data for {0}. The demo does not sign in.</value>
+  </data>
+  <data name="LadoALado" xml:space="preserve">
+    <value>Side by side</value>
+  </data>
+  <data name="LadoALadoDescripcion" xml:space="preserve">
+    <value>Each column in its own &lt;code&gt;Ph4Culture&lt;/code&gt;, regardless of the switch: the markup is the same and only the texts change, the built-in ones and the page's own (the alert). Outside any &lt;code&gt;Ph4Culture&lt;/code&gt; (the rest of the demo, such as the top bar) the components follow the language of the demo.</value>
+  </data>
+  <data name="AvisoDeLaDemo" xml:space="preserve">
+    <value>Demo alert.</value>
+  </data>
+</root>

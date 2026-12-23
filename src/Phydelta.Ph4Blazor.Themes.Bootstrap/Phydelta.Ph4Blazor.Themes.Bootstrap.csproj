@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <Description>Unmodified Bootstrap 5.3 theme for Ph4Blazor, with a compatibility layer for the Ph4Blazor class extensions.</Description>
+    <PackageTags>$(PackageTags);bootstrap;theme</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Phydelta.Ph4Blazor/Phydelta.Ph4Blazor.csproj" />
+  </ItemGroup>
+
+  <!-- The Bootstrap CSS (wwwroot/css/bootstrap*.css) is a versioned copy of the npm package, with no pipeline in the
+       build: it is updated with scripts/actualizar-bootstrap.mjs (README.md). Its license (MIT) goes with it in
+       wwwroot/css/bootstrap-LICENSE.txt. -->
+  <ItemGroup>
+    <None Include="THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,207 @@
+@page "/dashboards/comercio"
+@inject IStringLocalizer<Comercio> Localizador
+
+@* E-commerce dashboard (#39): only library components (StatCard, Card, EChart, DataTable, Rating,
+   Avatar, Badge, Table) and theme utilities, with the fictitious data of DatosDeLosDashboards. Without @rendermode: the
+   mode is chosen by the header selector; in Static SSR the charts stay empty (they need JS) and the table
+   paginates reviews with links. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<div class="row g-4 mb-4">
+  <div class="col-12 col-xxl-6">
+    <h1 class="mb-2">@T["Titulo"]</h1>
+    <p class="h5 text-body-tertiary fw-semibold mb-4">@T["Subtitulo"]</p>
+
+    <div class="row g-3 mb-4">
+      <div class="col-sm-4">
+        <StatCard Layout="StatCardLayout.Inline" Title="@T["PedidosNuevos", 57]" Subtitle="@T["PendientesDeTramitar"]" IconColor="Color.Success">
+          <Icon><Icon Source='@FontAwesomeIcons.Solid("star")' /></Icon>
+        </StatCard>
+      </div>
+      <div class="col-sm-4">
+        <StatCard Layout="StatCardLayout.Inline" Title="@T["PedidosEnEspera", 5]" Subtitle="@T["EnEspera"]" IconColor="Color.Warning">
+          <Icon><Icon Source='@FontAwesomeIcons.Solid("pause")' /></Icon>
+        </StatCard>
+      </div>
+      <div class="col-sm-4">
+        <StatCard Layout="StatCardLayout.Inline" Title="@T["ProductosAgotados", 15]" Subtitle="@T["Agotados"]" IconColor="Color.Danger">
+          <Icon><Icon Source='@FontAwesomeIcons.Solid("xmark")' /></Icon>
+        </StatCard>
+      </div>
+    </div>
+
+    <Card>
+      <CardBody>
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+          <div>
+            <h2 class="h4 mb-1">@T["VentasTotales"]</h2>
+            <p class="text-body-tertiary mb-0">@T["VentasTotalesSubtitulo"]</p>
+          </div>
+          <div class="text-end">
+            <div class="h4 mb-0">@T["Euros", _ventasDelMes]</div>
+            <Badge Color="Color.Success" Variant="BadgeVariant.Subtle">@T["Variacion", _variacionVentas]</Badge>
+          </div>
+        </div>
+        <EChart Options="_ventas" Height="320px" AutoDescription="true" AriaLabel="@T["AriaVentas"]" />
+      </CardBody>
+    </Card>
+  </div>
+
+  <div class="col-12 col-xxl-6">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <StatCard Title="@T["TotalPedidos"]" Value="@T["Numero", _pedidosDeLaSemana]" Subtitle="@T["UltimosSieteDias"]" Trend="@T["Tendencia", -4.3]" TrendColor="Color.Warning" Class="h-100">
+          <Icon><Icon Source='@FontAwesomeIcons.Solid("cart-shopping")' /></Icon>
+          <ChildContent>
+            <EChart Options="_pedidos" Height="110px" AriaLabel="@T["AriaPedidos"]" />
+          </ChildContent>
+        </StatCard>
+      </div>
+      <div class="col-md-6">
+        <StatCard Title="@T["ClientesNuevos"]" Value="@T["Numero", _clientesDeLaSemana]" Subtitle="@T["UltimosSieteDias"]" Trend="@T["Tendencia", 18.2]" Class="h-100">
+          <Icon><Icon Source='@FontAwesomeIcons.Solid("user-plus")' /></Icon>
+          <ChildContent>
+            <EChart Options="_clientes" Height="110px" AriaLabel="@T["AriaClientes"]" />
+          </ChildContent>
+        </StatCard>
+      </div>
+      <div class="col-md-6">
+        <Card Class="h-100">
+          <CardBody>
+            <h2 class="h5 mb-1">@T["Cupones"]</h2>
+            <p class="text-body-tertiary small mb-2">@T["UltimosSieteDias"]</p>
+            <EChart Options="_cupones" Height="150px" AutoDescription="true" AriaLabel="@T["AriaCupones"]" />
+            <ul class="list-unstyled mb-0 mt-3">
+              @foreach (var (cupon, porcentaje, tono) in Cupones)
+              {
+                <li class="d-flex align-items-center mb-1">
+                  <span class="d-inline-block rounded-circle me-2 bg-@tono" style="width: .625rem; height: .625rem" aria-hidden="true"></span>
+                  <span class="flex-grow-1">@cupon</span>
+                  <span class="fw-bold">@T["Porcentaje", porcentaje]</span>
+                </li>
+              }
+            </ul>
+          </CardBody>
+        </Card>
+      </div>
+      <div class="col-md-6">
+        <Card Class="h-100">
+          <CardBody>
+            <h2 class="h5 mb-1">@T["ClientesDePago"]</h2>
+            <p class="text-body-tertiary small mb-2">@T["UltimosSieteDias"]</p>
+            <EChart Options="_pago" Height="150px" AutoDescription="true" AriaLabel="@T["AriaPago"]" />
+            <div class="d-flex justify-content-around mt-3 text-center">
+              <div>
+                <div class="h4 mb-0 text-primary">@T["Porcentaje", DatosDeLosDashboards.ClientesDePago]</div>
+                <div class="small text-body-tertiary">@T["DePago"]</div>
+              </div>
+              <div>
+                <div class="h4 mb-0 text-body-tertiary">@T["Porcentaje", 100 - DatosDeLosDashboards.ClientesDePago]</div>
+                <div class="small text-body-tertiary">@T["SinPago"]</div>
+              </div>
+            </div>
+          </CardBody>
+        </Card>
+      </div>
+    </div>
+  </div>
+</div>
+
+<SectionTitle Title="@T["UltimasResenas"]" Subtitle="@T["UltimasResenasSubtitulo"]" Color="Color.Warning" HeadingLevel="2" Class="mt-5 mb-3">
+  <Icon><Icon Source='@FontAwesomeIcons.Solid("star")' /></Icon>
+</SectionTitle>
+
+<Card Class="mb-5">
+  <CardBody>
+    <DataTable Items="DatosDeLosDashboards.Resenas" PageSize="5" Hover="true" ShowSearch="true" SortMode="DataTableSortMode.Single"
+               SearchPlaceholder="@T["BuscarResenas"]" SearchLabel="@T["BuscarResenas"]" AriaLabel="@T["UltimasResenas"]"
+               QueryPrefix="resenas" UseQueryString="true">
+      <TemplateColumn Title="@T["ColumnaProducto"]" Key="producto" SortBy="DataTableSort<Resena>.By(r => T[r.Producto])" SearchValue="r => T[r.Producto]">
+        <span class="fw-semibold">@T[context.Producto]</span>
+      </TemplateColumn>
+      <TemplateColumn Title="@T["ColumnaCliente"]" Key="cliente" SortBy="DataTableSort<Resena>.By(r => r.Cliente)" SearchValue="r => r.Cliente">
+        <div class="d-flex align-items-center gap-2" translate="no">
+          <Avatar Src="@context.Avatar" Name="@context.Cliente" Alt="" Size="AvatarSize.Small" />
+          <span>@context.Cliente</span>
+        </div>
+      </TemplateColumn>
+      <TemplateColumn Title="@T["ColumnaValoracion"]" Key="valoracion" SortBy="DataTableSort<Resena>.By(r => r.Estrellas)">
+        <Rating Value="context.Estrellas" ReadOnly="true" AllowHalf="true" Size="Size.Small" />
+      </TemplateColumn>
+      <TemplateColumn Title="@T["ColumnaResena"]" Key="resena" CellClass="text-wrap" SearchValue="r => T[r.Texto]">
+        <span class="text-body-secondary">@T[context.Texto]</span>
+      </TemplateColumn>
+      <TemplateColumn Title="@T["ColumnaEstado"]" Key="estado" SortBy="DataTableSort<Resena>.By(r => r.Estado)" SearchValue="EstadoTexto">
+        <Badge Color="@TonoDe(context.Estado)" Variant="BadgeVariant.Subtle">@EstadoTexto(context)</Badge>
+      </TemplateColumn>
+      <TemplateColumn Title="@T["ColumnaHace"]" Key="hace" Alignment="Alignment.End" SortBy="DataTableSort<Resena>.By(r => r.HaceHoras)" InitialSort="DataTableSortDirection.Ascending">
+        <span class="text-body-tertiary text-nowrap">@T.Plural("HaceHoras", context.HaceHoras)</span>
+      </TemplateColumn>
+    </DataTable>
+  </CardBody>
+</Card>
+
+<div class="row g-4 mb-5">
+  <div class="col-12 col-xl-6">
+    <Card Class="h-100">
+      <CardBody>
+        <h2 class="h4 mb-1">@T["MejoresRegiones"]</h2>
+        <p class="text-body-tertiary">@T["MejoresRegionesSubtitulo"]</p>
+        <Table Hover="true" Small="true" Responsive="Breakpoint.ExtraSmall" Class="mb-0">
+          <thead>
+            <tr>
+              <th scope="col">@T["ColumnaPais"]</th>
+              <th scope="col" class="text-end">@T["ColumnaUsuarios"]</th>
+              <th scope="col" class="text-end">@T["ColumnaTransacciones"]</th>
+              <th scope="col" class="text-end">@T["ColumnaIngresos"]</th>
+              <th scope="col" class="text-end">@T["ColumnaConversion"]</th>
+            </tr>
+          </thead>
+          <tbody>
+            @foreach (var region in DatosDeLosDashboards.Regiones)
+            {
+              <tr>
+                <th scope="row" class="fw-semibold">@T[region.Pais]</th>
+                <td class="text-end">@T["Numero", region.Usuarios]</td>
+                <td class="text-end">@T["Numero", region.Transacciones]</td>
+                <td class="text-end">@T["Euros", region.Ingresos]</td>
+                <td class="text-end">@T["PorcentajeDecimal", region.Conversion]</td>
+              </tr>
+            }
+          </tbody>
+        </Table>
+      </CardBody>
+    </Card>
+  </div>
+  <div class="col-12 col-xl-6">
+    <Card Class="h-100">
+      <CardBody>
+        <h2 class="h4 mb-1">@T["UsuariosPorRegion"]</h2>
+        <p class="text-body-tertiary">@T["UsuariosPorRegionSubtitulo"]</p>
+        <EChart Options="_regiones" Height="300px" AutoDescription="true" AriaLabel="@T["AriaRegiones"]" />
+      </CardBody>
+    </Card>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-12 col-xl-6">
+    <Card Class="h-100">
+      <CardBody>
+        <h2 class="h4 mb-1">@T["PrevisionFrenteAReal"]</h2>
+        <p class="text-body-tertiary">@T["PrevisionFrenteARealSubtitulo"]</p>
+        <EChart Options="_prevision" Height="300px" AutoDescription="true" AriaLabel="@T["AriaPrevision"]" />
+      </CardBody>
+    </Card>
+  </div>
+  <div class="col-12 col-xl-6">
+    <Card Class="h-100">
+      <CardBody>
+        <h2 class="h4 mb-1">@T["ClientesQueRepiten"]</h2>
+        <p class="text-body-tertiary">@T["ClientesQueRepitenSubtitulo"]</p>
+        <EChart Options="_repiten" Height="300px" AutoDescription="true" AriaLabel="@T["AriaRepiten"]" />
+      </CardBody>
+    </Card>
+  </div>
+</div>

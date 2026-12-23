@@ -1,0 +1,287 @@
+@using Phydelta.Ph4Blazor.Tests.Infrastructure
+@inherits Ph4BlazorTestContext
+
+@* RangeSlider (#23, replaces nouislider). *@
+
+@code {
+    private readonly ModeloAvanzado _modelo = new();
+    private BunitJSModuleInterop _modulo = default!;
+    private BunitJSModuleInterop _handle = default!;
+
+    // RangeSlider module: create(track) returns an object with update() and dispose().
+    private void ConfigurarJs()
+    {
+        _modulo = JSInterop.SetupModule(RangeSlider<int>.ModulePath);
+        _handle = _modulo.SetupModule(RangeSlider<int>.CreateFunction, _ => true);
+        _handle.SetupVoid(RangeSlider<int>.UpdateFunction).SetVoidResult();
+        _handle.SetupVoid(RangeSlider<int>.DisposeFunction).SetVoidResult();
+    }
+
+    [Fact]
+    public void Render_Simple_TrackSegmentAndNativeThumb()
+    {
+        ConfigurarJs();
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="Volumen" InputId="volumen"><RangeSlider @bind-Value="_modelo.Volumen" Id="deslizador" Class="mb-4" Style="max-width: 20rem" data-prueba="1" /></FormField>
+                          </EditForm>);
+
+        var raiz = cut.Find("div#deslizador");
+        raiz.ShouldHaveClasses("p4b-range-slider", "p4b-range-slider-primary", "mb-4").ShouldHaveNoDuplicateClasses()
+            .ShouldNotHaveClasses("p4b-range-slider-double");
+        Assert.Equal("max-width: 20rem", raiz.GetAttribute("style"));
+        Assert.Equal("1", raiz.GetAttribute("data-prueba"));
+        Assert.NotNull(cut.Find(".p4b-range-slider-rail > .p4b-range-slider-connect"));
+
+        var tirador = cut.Find("input[type=range]");
+        Assert.Equal("volumen", tirador.Id);
+        tirador.ShouldHaveClasses("p4b-range-slider-input");
+        Assert.Equal("0", tirador.GetAttribute("min"));
+        Assert.Equal("100", tirador.GetAttribute("max"));
+        Assert.Equal("1", tirador.GetAttribute("step"));
+        Assert.Equal("10", tirador.GetAttribute("value"));
+        Assert.Equal("_modelo.Volumen", tirador.GetAttribute("name"));
+        Assert.Null(tirador.GetAttribute("aria-label"));
+        tirador.ShouldHaveAria("valuetext", "10");
+        Assert.Equal("10", cut.Find(".p4b-range-slider-tooltip").TextContent);
+        cut.Find(".p4b-range-slider-tooltip").ShouldHaveAria("hidden", "true");
+        Assert.Single(cut.FindAll("input[type=range]"));
+    }
+
+    [Fact]
+    public void Change_Simple_UpdatesModel()
+    {
+        ConfigurarJs();
+        var cut = Render(@<EditForm Model="_modelo"><RangeSlider @bind-Value="_modelo.Volumen" /></EditForm>);
+
+        cut.Find("input").Change("35");
+
+        Assert.Equal(35, _modelo.Volumen);
+        Assert.Equal("35", cut.Find(".p4b-range-slider-tooltip").TextContent);
+        Assert.Single(_handle.Invocations[RangeSlider<int>.UpdateFunction]);
+    }
+
+    [Fact]
+    public void Input_WithoutImmediate_OnlyChangesTooltipUntilReleased()
+    {
+        ConfigurarJs();
+        var cut = Render(@<EditForm Model="_modelo"><RangeSlider @bind-Value="_modelo.Volumen" /></EditForm>);
+
+        cut.Find("input").Input("60");
+
+        Assert.Equal(10, _modelo.Volumen);
+        Assert.Equal("60", cut.Find(".p4b-range-slider-tooltip").TextContent);
+        cut.Find("input").ShouldHaveAria("valuetext", "60");
+    }
+
+    [Fact]
+    public void Input_Immediate_UpdatesModelWhileDragging()
+    {
+        ConfigurarJs();
+        var cut = Render(@<EditForm Model="_modelo"><RangeSlider @bind-Value="_modelo.Volumen" Immediate="true" /></EditForm>);
+
+        cut.Find("input").Input("42");
+
+        Assert.Equal(42, _modelo.Volumen);
+    }
+
+    [Fact]
+    public void Render_Double_TwoThumbsWithLocalizedNamesAndCrossedLimits()
+    {
+        ConfigurarJs();
+        var cut = Render(@<EditForm Model="_modelo"><RangeSlider @bind-Lower="_modelo.Desde" @bind-Upper="_modelo.Hasta" Id="precio" /></EditForm>);
+
+        cut.Find("#precio").ShouldHaveClasses("p4b-range-slider-double");
+        var tiradores = cut.FindAll("input[type=range]");
+        Assert.Equal(2, tiradores.Count);
+        Assert.Equal("precio-lower", tiradores[0].Id);
+        Assert.Equal("precio-upper", tiradores[1].Id);
+        tiradores[0].ShouldHaveAria("label", "Mínimo").ShouldHaveAria("valuetext", "20");
+        tiradores[1].ShouldHaveAria("label", "Máximo").ShouldHaveAria("valuetext", "80").ShouldHaveClasses("p4b-range-slider-input-upper");
+        Assert.Equal("_modelo.Desde", tiradores[0].GetAttribute("name"));
+        Assert.Equal("_modelo.Hasta", tiradores[1].GetAttribute("name"));
+        Assert.Equal(new[] { "20", "80" }, cut.FindAll(".p4b-range-slider-tooltip").Select(t => t.TextContent));
+        cut.FindAll(".p4b-range-slider-tooltip")[1].ShouldHaveClasses("p4b-range-slider-tooltip-upper");
+    }
+
+    [Fact]
+    public void Change_Double_UpdatesEachValueWithoutCrossing()
+    {
+        ConfigurarJs();
+        var cut = Render(@<EditForm Model="_modelo"><RangeSlider @bind-Lower="_modelo.Desde" @bind-Upper="_modelo.Hasta" /></EditForm>);
+
+        cut.FindAll("input")[0].Change("30");
+        Assert.Equal(30, _modelo.Desde);
+
+        cut.FindAll("input")[0].Change("95");
+        Assert.Equal(80, _modelo.Desde);
+
+        cut.FindAll("input")[1].Change("10");
+        Assert.Equal(80, _modelo.Hasta);
+
+        cut.FindAll("input")[1].Change("90");
+        Assert.Equal(90, _modelo.Hasta);
+    }
+
+    [Fact]
+    public void Render_LimitsStepAndFormat_UsesThem()
+    {
+        // Decimal-comma formats: the culture is set (do not depend on the system's; in CI it is the invariant one).
+        using var _ = new CulturaDePrueba("es-ES");
+        ConfigurarJs();
+        _modelo.Precio = 12.5m;
+        var cut = Render(@<EditForm Model="_modelo">
+                            <RangeSlider @bind-Value="_modelo.Precio" Min="0" Max="250" Step="0.5m" Format="@(v => $"{v} €")" LowerLabel="Precio" />
+                          </EditForm>);
+
+        var tirador = cut.Find("input");
+        Assert.Equal("250", tirador.GetAttribute("max"));
+        Assert.Equal("0.5", tirador.GetAttribute("step"));
+        Assert.Equal("12.5", tirador.GetAttribute("value"));
+        tirador.ShouldHaveAria("label", "Precio").ShouldHaveAria("valuetext", "12,5 €");
+    }
+
+    [Fact]
+    public void Render_Marks_SpreadWithTheirValueAndDecorative()
+    {
+        ConfigurarJs();
+        var cut = Render(@<EditForm Model="_modelo"><RangeSlider @bind-Value="_modelo.Volumen" MarkStep="25" /></EditForm>);
+
+        var marcas = cut.Find(".p4b-range-slider-marks").ShouldHaveAria("hidden", "true");
+        Assert.Equal(new[] { "0", "25", "50", "75", "100" }, cut.FindAll(".p4b-range-slider-mark").Select(m => m.TextContent));
+        Assert.Null(cut.Find("input").GetAttribute("list"));
+        Assert.NotNull(marcas);
+    }
+
+    [Fact]
+    public void Render_MarksWithoutText_OnlyTicks()
+    {
+        ConfigurarJs();
+        var cut = Render(@<EditForm Model="_modelo"><RangeSlider @bind-Value="_modelo.Volumen" MarkStep="50" MarkLabels="false" Tooltips="false" /></EditForm>);
+
+        Assert.All(cut.FindAll(".p4b-range-slider-mark"), m => Assert.Equal("", m.TextContent));
+        Assert.Empty(cut.FindAll(".p4b-range-slider-tooltip"));
+    }
+
+    [Theory]
+    [InlineData(Color.Success, RangeSliderTrack.Slim, RangeSliderHandle.Circle, true, "p4b-range-slider-success p4b-range-slider-slim p4b-range-slider-handle-circle p4b-range-slider-handle-solid")]
+    [InlineData(Color.Danger, RangeSliderTrack.Large, RangeSliderHandle.Square, false, "p4b-range-slider-danger p4b-range-slider-large p4b-range-slider-handle-square")]
+    public void Render_Styles_ProviderClasses(Color color, RangeSliderTrack pista, RangeSliderHandle tirador, bool solido, string esperadas)
+    {
+        ConfigurarJs();
+        var cut = Render<RangeSlider<int>>(p => p
+            .Add(x => x.Value, 5)
+            .Add(x => x.Color, color)
+            .Add(x => x.Track, pista)
+            .Add(x => x.Handle, tirador)
+            .Add(x => x.SolidHandle, solido));
+
+        cut.Find(".p4b-range-slider").ShouldHaveClasses(esperadas.Split(' '));
+    }
+
+    [Fact]
+    public void Render_Disabled_ThumbsDisabled()
+    {
+        ConfigurarJs();
+        var cut = Render(@<EditForm Model="_modelo"><RangeSlider @bind-Lower="_modelo.Desde" @bind-Upper="_modelo.Hasta" Disabled="true" /></EditForm>);
+
+        Assert.All(cut.FindAll("input"), i => Assert.True(i.HasAttribute("disabled")));
+    }
+
+    [Fact]
+    public void Render_WithoutBinding_FixedValues()
+    {
+        ConfigurarJs();
+        var cut = Render(@<RangeSlider TValue="int" Lower="20" Upper="80" />);
+
+        Assert.Equal(new[] { "20", "80" }, cut.FindAll("input").Select(i => i.GetAttribute("value")));
+    }
+
+    [Fact]
+    public void Js_FirstInteractiveRender_ConnectsTrack()
+    {
+        ConfigurarJs();
+        var cut = Render(@<EditForm Model="_modelo"><RangeSlider @bind-Value="_modelo.Volumen" /></EditForm>);
+
+        Assert.Single(_modulo.Invocations[RangeSlider<int>.CreateFunction]);
+        Assert.IsType<ElementReference>(_modulo.Invocations[RangeSlider<int>.CreateFunction][0].Arguments[0]);
+        Assert.Empty(_handle.Invocations[RangeSlider<int>.UpdateFunction]);
+        Assert.NotNull(cut);
+    }
+
+    [Fact]
+    public async Task DisposeAsync_Connected_ReleasesBrowserObject()
+    {
+        ConfigurarJs();
+        Render(@<EditForm Model="_modelo"><RangeSlider @bind-Value="_modelo.Volumen" /></EditForm>);
+
+        await DisposeComponentsAsync();
+
+        Assert.Single(_handle.Invocations[RangeSlider<int>.DisposeFunction]);
+    }
+
+    [Fact]
+    public void Validation_NonNumericText_LocalizedMessage()
+    {
+        ConfigurarJs();
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="Volumen" InputId="volumen"><RangeSlider @bind-Value="_modelo.Volumen" DisplayName="Volumen" /></FormField>
+                          </EditForm>);
+
+        cut.Find("input").Change("mucho");
+
+        Assert.Equal("El campo Volumen tiene que ser un número.", cut.Find("#volumen-error").TextContent);
+        cut.Find("input#volumen").ShouldHaveClasses("is-invalid").ShouldHaveAria("invalid", "true").ShouldHaveAria("describedby", "volumen-error");
+    }
+
+    [Fact]
+    public void Render_StaticSsrSimple_NativeInputRangeWithDatalist()
+    {
+        UsarStaticSsr();
+
+        var cut = Render(@<EditForm Model="_modelo" FormName="ajustes"><RangeSlider @bind-Value="_modelo.Volumen" Id="volumen" MarkStep="50" Class="mt-2" /></EditForm>);
+
+        cut.Find("div#volumen").ShouldHaveClasses("p4b-range-slider-native", "mt-2");
+        var tirador = cut.Find("input[type=range]");
+        Assert.Equal("form-range", tirador.GetAttribute("class"));
+        Assert.Equal("_modelo.Volumen", tirador.GetAttribute("name"));
+        Assert.Equal("volumen-marks", tirador.GetAttribute("list"));
+        Assert.Equal(new[] { "0", "50", "100" }, cut.FindAll("datalist#volumen-marks option").Select(o => o.GetAttribute("value")));
+        Assert.Empty(cut.FindAll(".p4b-range-slider-rail"));
+        Assert.Empty(cut.FindAll("label"));
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void Render_StaticSsrDouble_TwoInputsWithTheirLabel()
+    {
+        UsarStaticSsr();
+
+        var cut = Render(@<EditForm Model="_modelo" FormName="filtro"><RangeSlider @bind-Lower="_modelo.Desde" @bind-Upper="_modelo.Hasta" Id="precio" /></EditForm>);
+
+        var etiquetas = cut.FindAll("label.form-text");
+        Assert.Equal(new[] { "Mínimo", "Máximo" }, etiquetas.Select(e => e.TextContent));
+        Assert.Equal(new[] { "precio-lower", "precio-upper" }, etiquetas.Select(e => e.GetAttribute("for")));
+        Assert.Equal(new[] { "_modelo.Desde", "_modelo.Hasta" }, cut.FindAll("input.form-range").Select(i => i.GetAttribute("name")));
+    }
+
+    [Fact]
+    public void Render_Prerender_InteractiveMarkupWithoutJs()
+    {
+        UsarPrerender();
+
+        var cut = Render<ContenedorDePrueba>(p => p
+            .SetAssignedRenderMode(RenderMode.InteractiveServer)
+            .Add(x => x.ChildContent, @<EditForm Model="_modelo"><RangeSlider @bind-Value="_modelo.Volumen" /></EditForm>));
+
+        Assert.NotNull(cut.Find(".p4b-range-slider-rail"));
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void Render_NonNumericType_Throws()
+    {
+        var modelo = new ModeloDePrueba();
+        Assert.Throws<InvalidOperationException>(() =>
+            Render(@<EditForm Model="modelo"><RangeSlider @bind-Value="modelo.Nombre" /></EditForm>));
+    }
+}

@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Render modes · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Render modes</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Compatibility of every Ph4Blazor component with the Blazor render modes: Static SSR, Interactive Server, Interactive WebAssembly and Interactive Auto, with and without prerendering. All of them render in the four modes; what changes without interactivity is what they can do.</value>
+  </data>
+  <data name="Resumen" xml:space="preserve">
+    <value>In short</value>
+  </data>
+  <data name="ResumenModo" xml:space="preserve">
+    <value>The library &lt;strong&gt;does not set&lt;/strong&gt; &lt;code&gt;@rendermode&lt;/code&gt;: the application decides it, per page, per own component or for the whole application.</value>
+  </data>
+  <data name="ResumenStaticSsr" xml:space="preserve">
+    <value>In &lt;strong&gt;Static SSR&lt;/strong&gt; there are no events. No component leaves a control that looks usable but does nothing: it uses an alternative without events (link, form, &lt;code&gt;&amp;lt;details&amp;gt;&lt;/code&gt;, theme script), comes out disabled or is not rendered.</value>
+  </data>
+  <data name="ResumenPrerender" xml:space="preserve">
+    <value>In the &lt;strong&gt;prerender&lt;/strong&gt; of an interactive mode the markup is the same as when interactive, with no flicker at startup; events work as soon as the circuit or WebAssembly starts.</value>
+  </data>
+  <data name="ResumenFronteras" xml:space="preserve">
+    <value>Do not apply &lt;code&gt;@rendermode&lt;/code&gt; directly to a library component: almost all of them take &lt;code&gt;RenderFragment&lt;/code&gt; or delegates, which cannot cross the render mode boundary. Put it on the page, on your own component or on &lt;code&gt;&amp;lt;Routes&amp;gt;&lt;/code&gt;.</value>
+  </data>
+  <data name="Pruebalo" xml:space="preserve">
+    <value>Try it</value>
+  </data>
+  <data name="RenderizadorActual" xml:space="preserve">
+    <value>Current renderer: &lt;strong&gt;{0}&lt;/strong&gt; ({1}). Change the mode with the selector in the header: in Auto the first visit uses Server while WebAssembly downloads, and the next ones use WebAssembly. In Static SSR the &lt;code&gt;Button&lt;/code&gt; with &lt;code&gt;OnClick&lt;/code&gt; is disabled.</value>
+  </data>
+  <data name="Interactivo" xml:space="preserve">
+    <value>interactive</value>
+  </data>
+  <data name="Prerender" xml:space="preserve">
+    <value>prerender</value>
+  </data>
+  <data name="Clics" xml:space="preserve">
+    <value>Clicks: {0}</value>
+  </data>
+  <data name="Sumar" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Leyenda" xml:space="preserve">
+    <value>Legend</value>
+  </data>
+  <data name="SoporteCompleto" xml:space="preserve">
+    <value>Full</value>
+  </data>
+  <data name="SoporteDegrada" xml:space="preserve">
+    <value>Degrades</value>
+  </data>
+  <data name="SoporteRequiere" xml:space="preserve">
+    <value>Needs interactivity</value>
+  </data>
+  <data name="LeyendaCompleto" xml:space="preserve">
+    <value>Works the same as when interactive: markup only, links, forms or the theme script.</value>
+  </data>
+  <data name="LeyendaDegrada" xml:space="preserve">
+    <value>Works with an alternative without events or with limitations (native or disabled controls).</value>
+  </data>
+  <data name="LeyendaRequiere" xml:space="preserve">
+    <value>Its main feature needs interactivity: without it, it does nothing or only shows an accessible substitute.</value>
+  </data>
+  <data name="LeyendaColumnas" xml:space="preserve">
+    <value>Server, WebAssembly and Auto behave the same. The “Prerender” column is the HTML that arrives before interactivity, and the last one, what changes in Static SSR (and, for the services, also in the prerender). Select the names to go to the demo.</value>
+  </data>
+  <data name="ColumnaComponentes" xml:space="preserve">
+    <value>Components</value>
+  </data>
+  <data name="ColumnaSinInteractividad" xml:space="preserve">
+    <value>What changes without interactivity</value>
+  </data>
+  <data name="MasDetalles" xml:space="preserve">
+    <value>More details</value>
+  </data>
+  <data name="MasDetallesDescripcion" xml:space="preserve">
+    <value>The full table, with the interactive behaviour of each component and the degradation criteria (&lt;code&gt;IsStaticRendering&lt;/code&gt; and &lt;code&gt;IsPrerendering&lt;/code&gt; in &lt;code&gt;Ph4ComponentBase&lt;/code&gt;), is in &lt;code&gt;docs/render-modes.md&lt;/code&gt; in the repository. The XML documentation of each component details it in its &lt;code&gt;&amp;lt;remarks&amp;gt;&lt;/code&gt;.</value>
+  </data>
+  <data name="GrupoTemaYLayout" xml:space="preserve">
+    <value>Theme and layout</value>
+  </data>
+  <data name="GrupoBasicos" xml:space="preserve">
+    <value>Basics</value>
+  </data>
+  <data name="GrupoContenido" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="GrupoInteractivos" xml:space="preserve">
+    <value>Interactive</value>
+  </data>
+  <data name="GrupoAvanzados" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="GrupoVisualizacion" xml:space="preserve">
+    <value>Visualization</value>
+  </data>
+  <data name="GrupoFormularios" xml:space="preserve">
+    <value>Forms</value>
+  </data>
+  <data name="GrupoTablas" xml:space="preserve">
+    <value>Tables</value>
+  </data>
+  <data name="GrupoGraficos" xml:space="preserve">
+    <value>Charts</value>
+  </data>
+  <data name="GrupoIntegraciones" xml:space="preserve">
+    <value>Integrations</value>
+  </data>
+  <data name="GrupoApps" xml:space="preserve">
+    <value>Apps</value>
+  </data>
+  <data name="GrupoServicios" xml:space="preserve">
+    <value>Services</value>
+  </data>
+  <data name="NotaTema" xml:space="preserve">
+    <value>Inline script: applies the theme before the first paint and survives enhanced navigation. Without interactivity, the &lt;code&gt;ThemeToggle&lt;/code&gt; click is handled by that script.</value>
+  </data>
+  <data name="NotaInputColorScheme" xml:space="preserve">
+    <value>Bound to &lt;code&gt;ThemeState&lt;/code&gt;, the theme script handles it. Controlled with &lt;code&gt;@bind-Value&lt;/code&gt;, the radios are disabled.</value>
+  </data>
+  <data name="NotaLayout" xml:space="preserve">
+    <value>Menu position and active route from the theme cookie and the request URL.</value>
+  </data>
+  <data name="NotaNavbars" xml:space="preserve">
+    <value>Same markup (&lt;code&gt;NavbarIcons&lt;/code&gt; is markup only). Groups, collapse, hamburger, dropdowns and submenus are handled by the &lt;code&gt;ThemeInitScript&lt;/code&gt; script.</value>
+  </data>
+  <data name="NotaBarraSuperior" xml:space="preserve">
+    <value>With &lt;code&gt;Href&lt;/code&gt;/&lt;code&gt;HistoryHref&lt;/code&gt; the icon is a link; without it, a disabled button. &lt;code&gt;SearchBox&lt;/code&gt; with &lt;code&gt;Action&lt;/code&gt; is a GET form; without it, it is disabled.</value>
+  </data>
+  <data name="NotaSettingsPanel" xml:space="preserve">
+    <value>Opens and closes with links (&lt;code&gt;ToggleHref&lt;/code&gt;/&lt;code&gt;CloseHref&lt;/code&gt;); the theme script handles the controls and reloads the page if the navigation changes.</value>
+  </data>
+  <data name="NotaPh4Culture" xml:space="preserve">
+    <value>Fixed culture of the request (e.g. from &lt;code&gt;?idioma=&lt;/code&gt;).</value>
+  </data>
+  <data name="NotaIcon" xml:space="preserve">
+    <value>Markup only (SVG).</value>
+  </data>
+  <data name="NotaButton" xml:space="preserve">
+    <value>With &lt;code&gt;Href&lt;/code&gt;, &lt;code&gt;Type="Submit"&lt;/code&gt; or without &lt;code&gt;OnClick&lt;/code&gt;, the same. With &lt;code&gt;OnClick&lt;/code&gt; and no &lt;code&gt;Href&lt;/code&gt; it is disabled (also &lt;code&gt;CloseButton&lt;/code&gt;).</value>
+  </data>
+  <data name="NotaBadge" xml:space="preserve">
+    <value>Markup only, also with a link.</value>
+  </data>
+  <data name="NotaAlert" xml:space="preserve">
+    <value>&lt;code&gt;Dismissible&lt;/code&gt;: no close button.</value>
+  </data>
+  <data name="NotaIndicadores" xml:space="preserve">
+    <value>Markup only.</value>
+  </data>
+  <data name="NotaAvatar" xml:space="preserve">
+    <value>Markup only.</value>
+  </data>
+  <data name="NotaCard" xml:space="preserve">
+    <value>Markup only.</value>
+  </data>
+  <data name="NotaListGroup" xml:space="preserve">
+    <value>&lt;code&gt;ListGroupItem&lt;/code&gt; with &lt;code&gt;OnClick&lt;/code&gt;: disabled button (use &lt;code&gt;Href&lt;/code&gt;).</value>
+  </data>
+  <data name="NotaBreadcrumb" xml:space="preserve">
+    <value>Links.</value>
+  </data>
+  <data name="NotaPagination" xml:space="preserve">
+    <value>With &lt;code&gt;PageHref&lt;/code&gt; it works with links (the page reads &lt;code&gt;?pagina=&lt;/code&gt;). With &lt;code&gt;@bind-CurrentPage&lt;/code&gt;, disabled buttons.</value>
+  </data>
+  <data name="NotaCollapse" xml:space="preserve">
+    <value>Stays in its initial state (&lt;code&gt;Expanded&lt;/code&gt;), without animation; the trigger with &lt;code&gt;OnClick&lt;/code&gt; is disabled.</value>
+  </data>
+  <data name="NotaAccordion" xml:space="preserve">
+    <value>Native &lt;code&gt;&amp;lt;details&amp;gt;&lt;/code&gt;/&lt;code&gt;&amp;lt;summary&amp;gt;&lt;/code&gt; opened by the browser; no &lt;code&gt;ExpandedChanged&lt;/code&gt;.</value>
+  </data>
+  <data name="NotaNav" xml:space="preserve">
+    <value>With &lt;code&gt;Href&lt;/code&gt;, the same (&lt;code&gt;Match&lt;/code&gt; reads the request URL). With &lt;code&gt;OnClick&lt;/code&gt; and no &lt;code&gt;Href&lt;/code&gt;, disabled.</value>
+  </data>
+  <data name="NotaTabs" xml:space="preserve">
+    <value>Only the &lt;code&gt;ActiveTab&lt;/code&gt; panel; the other tabs are disabled (alternative: &lt;code&gt;Nav&lt;/code&gt; with links).</value>
+  </data>
+  <data name="NotaDropdown" xml:space="preserve">
+    <value>Closed menu and disabled button; with &lt;code&gt;Href&lt;/code&gt; the trigger is a link. &lt;code&gt;Open="true"&lt;/code&gt;: visible menu with static position.</value>
+  </data>
+  <data name="NotaTooltip" xml:space="preserve">
+    <value>Does not open: with &lt;code&gt;Text&lt;/code&gt; the native browser tooltip (&lt;code&gt;title&lt;/code&gt;) remains; with only &lt;code&gt;Content&lt;/code&gt;, nothing.</value>
+  </data>
+  <data name="NotaPopover" xml:space="preserve">
+    <value>Does not open: a native &lt;code&gt;title&lt;/code&gt; with the title and text remains.</value>
+  </data>
+  <data name="NotaModal" xml:space="preserve">
+    <value>Closed renders nothing. &lt;code&gt;Visible="true"&lt;/code&gt;: static modal without close button (&lt;code&gt;CloseHref&lt;/code&gt; turns it into a link).</value>
+  </data>
+  <data name="NotaOffcanvas" xml:space="preserve">
+    <value>&lt;code&gt;Visible="true"&lt;/code&gt;: open panel without close button, except with &lt;code&gt;CloseHref&lt;/code&gt; (link).</value>
+  </data>
+  <data name="NotaToast" xml:space="preserve">
+    <value>Static notification, no close button or auto-hide.</value>
+  </data>
+  <data name="NotaCarousel" xml:space="preserve">
+    <value>Only the &lt;code&gt;ActiveIndex&lt;/code&gt; slide, no controls or autoplay.</value>
+  </data>
+  <data name="NotaScrollspy" xml:space="preserve">
+    <value>Plain anchors; the visible section is not highlighted.</value>
+  </data>
+  <data name="NotaLightbox" xml:space="preserve">
+    <value>Thumbnails as links to the image, no viewer.</value>
+  </data>
+  <data name="NotaSplitPane" xml:space="preserve">
+    <value>Panels split equally and decorative separators, no dragging.</value>
+  </data>
+  <data name="NotaHotkeys" xml:space="preserve">
+    <value>They do nothing: shortcuts are not registered and the closed help renders nothing.</value>
+  </data>
+  <data name="NotaKeyboardShortcut" xml:space="preserve">
+    <value>Markup only; &lt;code&gt;KeyboardShortcut&lt;/code&gt; shows the PC keys.</value>
+  </data>
+  <data name="NotaProse" xml:space="preserve">
+    <value>Markup and CSS only.</value>
+  </data>
+  <data name="NotaDiffView" xml:space="preserve">
+    <value>Computed in C#; folded hunks with &lt;code&gt;&amp;lt;details&amp;gt;&lt;/code&gt;, no view buttons or &lt;code&gt;Virtualize&lt;/code&gt;.</value>
+  </data>
+  <data name="NotaMergeView" xml:space="preserve">
+    <value>Read-only: choice buttons disabled.</value>
+  </data>
+  <data name="NotaSortable" xml:space="preserve">
+    <value>List in &lt;code&gt;Items&lt;/code&gt; order, no dragging or keyboard.</value>
+  </data>
+  <data name="NotaTableOfContents" xml:space="preserve">
+    <value>Plain anchors, the active section is not highlighted.</value>
+  </data>
+  <data name="NotaCommandPalette" xml:space="preserve">
+    <value>The palette is not rendered and its shortcut is not registered; &lt;code&gt;CommandHighlight&lt;/code&gt; is rendered.</value>
+  </data>
+  <data name="NotaLinkPreview" xml:space="preserve">
+    <value>Links work, without preview.</value>
+  </data>
+  <data name="NotaZoomPanViewer" xml:space="preserve">
+    <value>Content at natural size with native scrollbars, no toolbar.</value>
+  </data>
+  <data name="NotaTimeline" xml:space="preserve">
+    <value>Markup and CSS only.</value>
+  </data>
+  <data name="NotaTreeView" xml:space="preserve">
+    <value>Nested &lt;code&gt;&amp;lt;details&amp;gt;&lt;/code&gt;/&lt;code&gt;&amp;lt;summary&amp;gt;&lt;/code&gt; and &lt;code&gt;ItemHref&lt;/code&gt; links; disabled checkboxes, no keyboard.</value>
+  </data>
+  <data name="NotaWidgets" xml:space="preserve">
+    <value>Markup only.</value>
+  </data>
+  <data name="NotaEfectos" xml:space="preserve">
+    <value>No animation: &lt;code&gt;CountUp&lt;/code&gt; shows the final value and &lt;code&gt;TypedText&lt;/code&gt;, the first phrase.</value>
+  </data>
+  <data name="NotaControles" xml:space="preserve">
+    <value>Native controls with &lt;code&gt;name&lt;/code&gt;: they are posted with an &lt;code&gt;EditForm&lt;/code&gt; with &lt;code&gt;FormName&lt;/code&gt; and validated on the server. &lt;code&gt;FormFile&lt;/code&gt; does not raise &lt;code&gt;OnChange&lt;/code&gt;.</value>
+  </data>
+  <data name="NotaValidacion" xml:space="preserve">
+    <value>Classes and messages in the response to the form post.</value>
+  </data>
+  <data name="NotaInputPassword" xml:space="preserve">
+    <value>&lt;code&gt;InputPassword&lt;/code&gt; without the show button; &lt;code&gt;InputQuantity&lt;/code&gt; without buttons (numeric field).</value>
+  </data>
+  <data name="NotaWizard" xml:space="preserve">
+    <value>With &lt;code&gt;FormName&lt;/code&gt;, one post per step; without it the step cannot change.</value>
+  </data>
+  <data name="NotaSelect" xml:space="preserve">
+    <value>Native &lt;code&gt;&amp;lt;select&amp;gt;&lt;/code&gt; with &lt;code&gt;name&lt;/code&gt;; no search, templates or new tags.</value>
+  </data>
+  <data name="NotaDatePicker" xml:space="preserve">
+    <value>Native controls (&lt;code&gt;date&lt;/code&gt;, &lt;code&gt;datetime-local&lt;/code&gt;, &lt;code&gt;time&lt;/code&gt;); read-only &lt;code&gt;DateCalendar&lt;/code&gt;.</value>
+  </data>
+  <data name="NotaFileDropZone" xml:space="preserve">
+    <value>A plain &lt;code&gt;&amp;lt;input type="file"&amp;gt;&lt;/code&gt; in a &lt;code&gt;multipart/form-data&lt;/code&gt; form; dragging, progress and events need interactivity.</value>
+  </data>
+  <data name="NotaRating" xml:space="preserve">
+    <value>Native radios with the number of each value.</value>
+  </data>
+  <data name="NotaRangeSlider" xml:space="preserve">
+    <value>Native &lt;code&gt;&amp;lt;input type="range"&amp;gt;&lt;/code&gt;; no coloured range or tooltips.</value>
+  </data>
+  <data name="NotaTinyMceEditor" xml:space="preserve">
+    <value>A &lt;code&gt;&amp;lt;textarea&amp;gt;&lt;/code&gt; with the HTML, posted with the form.</value>
+  </data>
+  <data name="NotaAutenticacion" xml:space="preserve">
+    <value>&lt;code&gt;EditForm&lt;/code&gt; with &lt;code&gt;FormName&lt;/code&gt; posted to the server; validation and errors on the server.</value>
+  </data>
+  <data name="NotaTwoFactorForm" xml:space="preserve">
+    <value>No focus jump or splitting of a pasted code; the server validates the full code.</value>
+  </data>
+  <data name="NotaErrorPage" xml:space="preserve">
+    <value>Markup only.</value>
+  </data>
+  <data name="NotaTable" xml:space="preserve">
+    <value>Markup only.</value>
+  </data>
+  <data name="NotaDataTable" xml:space="preserve">
+    <value>First page in the initial order and disabled controls. With &lt;code&gt;UseQueryString&lt;/code&gt;, sort, page, search and filters go in the URL.</value>
+  </data>
+  <data name="NotaQuickGrid" xml:space="preserve">
+    <value>Sort and page as links in the URL; no options button. Standalone &lt;code&gt;ThemedPaginator&lt;/code&gt;: summary and disabled pages.</value>
+  </data>
+  <data name="NotaEChart" xml:space="preserve">
+    <value>A placeholder of the same height or the alternative &lt;code&gt;ChildContent&lt;/code&gt; (e.g. a table with the data).</value>
+  </data>
+  <data name="NotaCodeEditor" xml:space="preserve">
+    <value>A &lt;code&gt;&amp;lt;textarea&amp;gt;&lt;/code&gt; with the field &lt;code&gt;name&lt;/code&gt;, posted with the form.</value>
+  </data>
+  <data name="NotaMermaidDiagram" xml:space="preserve">
+    <value>The diagram text in a &lt;code&gt;&amp;lt;pre&amp;gt;&lt;/code&gt;.</value>
+  </data>
+  <data name="NotaLeafletMap" xml:space="preserve">
+    <value>Only the container and &lt;code&gt;StaticContent&lt;/code&gt;.</value>
+  </data>
+  <data name="NotaEventCalendar" xml:space="preserve">
+    <value>Notice and list of the events.</value>
+  </data>
+  <data name="NotaGanttChart" xml:space="preserve">
+    <value>Notice and table of the tasks.</value>
+  </data>
+  <data name="NotaKanban" xml:space="preserve">
+    <value>Read-only board, no dragging.</value>
+  </data>
+  <data name="NotaChat" xml:space="preserve">
+    <value>Markup only; conversations with &lt;code&gt;Href&lt;/code&gt; are links and those with only &lt;code&gt;OnClick&lt;/code&gt; are disabled.</value>
+  </data>
+  <data name="NotaChatComposer" xml:space="preserve">
+    <value>Field and buttons disabled.</value>
+  </data>
+  <data name="NotaEmail" xml:space="preserve">
+    <value>&lt;code&gt;EmailView&lt;/code&gt; and &lt;code&gt;EmailAttachment&lt;/code&gt; are markup only. In &lt;code&gt;EmailList&lt;/code&gt;, &lt;code&gt;ItemHref&lt;/code&gt; links work; checkboxes, stars and rows with only &lt;code&gt;OnItemClick&lt;/code&gt; are disabled.</value>
+  </data>
+  <data name="NotaFileManager" xml:space="preserve">
+    <value>&lt;code&gt;ItemHref&lt;/code&gt; links work; view, sort and selection disabled.</value>
+  </data>
+  <data name="NotaThemeState" xml:space="preserve">
+    <value>One per request, read from the cookie (&lt;code&gt;UseThemeCookie&lt;/code&gt;). In Auto it is kept when moving from Server to WebAssembly.</value>
+  </data>
+  <data name="NotaModalService" xml:space="preserve">
+    <value>Does nothing: &lt;code&gt;IsAvailable&lt;/code&gt; is &lt;code&gt;false&lt;/code&gt; and &lt;code&gt;ShowAsync&lt;/code&gt; returns &lt;code&gt;ModalResult.Cancel()&lt;/code&gt;. It is not available in the prerender either: open modals from an event or check &lt;code&gt;IsAvailable&lt;/code&gt;.</value>
+  </data>
+  <data name="NotaConfirmService" xml:space="preserve">
+    <value>&lt;code&gt;ConfirmAsync&lt;/code&gt; returns &lt;code&gt;false&lt;/code&gt;; to confirm without interactivity, use your own page or form. The same in the prerender.</value>
+  </data>
+  <data name="NotaToastService" xml:space="preserve">
+    <value>&lt;code&gt;Show&lt;/code&gt; returns an already closed reference, also in the prerender.</value>
+  </data>
+  <data name="NotaHotkeyService" xml:space="preserve">
+    <value>Listens to no shortcut until there is interactivity.</value>
+  </data>
+</root>

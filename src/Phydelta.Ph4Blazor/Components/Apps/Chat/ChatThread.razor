@@ -1,0 +1,7 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.ChatThread())" style="@CombineStyle((string?)null)"
+     role="log" aria-live="polite" tabindex="0" aria-label="@(AriaLabel ?? GetAdditionalAttribute("aria-label") ?? GetText(Ph4TextKeys.ChatMessages))">
+  <div class="@StyleProvider.ChatThreadContent()">@ChildContent</div>
+</div>

@@ -1,0 +1,20 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@implements IDisposable
+
+@* Static SSR: a normal link to the image. With interactivity, the click opens the gallery and does not navigate. *@
+<a @attributes="AdditionalAttributes" id="@Id" class="@CombineClass((string?)null)" style="@CombineStyle((string?)null)"
+   href="@Src" aria-haspopup="@(Parent!.IsStatic ? null : "dialog")" @onclick="OpenAsync" @onclick:preventDefault="true">
+  @if (ChildContent is not null)
+  {
+    @ChildContent
+  }
+  else if (ThumbnailSource is { } miniatura)
+  {
+    <img class="@StyleProvider.LightboxThumbnail()" src="@miniatura" alt="@Alt" />
+  }
+  else
+  {
+    @(Caption ?? Alt ?? Src)
+  }
+</a>

@@ -1,0 +1,89 @@
+@page "/guia/modos-de-render"
+@inject IStringLocalizer<ModosDeRenderGuia> Localizador
+
+@* Guide: compatibility of each component with the render modes (summary of docs/render-modes.md) and a test in
+   live with a Button with OnClick (used by the E2E tests: #sumar and #clics). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion")</p>
+
+<h2 class="h4 mt-5">@T["Resumen"]</h2>
+<ul>
+  <li>@T.Html("ResumenModo")</li>
+  <li>@T.Html("ResumenStaticSsr")</li>
+  <li>@T.Html("ResumenPrerender")</li>
+  <li>@T.Html("ResumenFronteras")</li>
+</ul>
+
+<h2 class="h4 mt-5">@T["Pruebalo"]</h2>
+<p>
+  @T.Html("RenderizadorActual", RendererInfo.Name,
+          RendererInfo.IsInteractive ? T["Interactivo"] : AssignedRenderMode is null ? "Static SSR" : T["Prerender"])
+</p>
+<div class="d-flex align-items-center gap-3">
+  <Button Id="sumar" OnClick="() => clics++">@T["Sumar"]</Button>
+  <span role="status" id="clics">@T["Clics", clics]</span>
+</div>
+
+<h2 class="h4 mt-5">@T["Leyenda"]</h2>
+<ul class="list-unstyled">
+  <li class="mb-2">@Insignia(Soporte.Completo) @T["LeyendaCompleto"]</li>
+  <li class="mb-2">@Insignia(Soporte.Degrada) @T["LeyendaDegrada"]</li>
+  <li class="mb-2">@Insignia(Soporte.RequiereInteractividad) @T["LeyendaRequiere"]</li>
+</ul>
+<p>@T.Html("LeyendaColumnas")</p>
+
+@foreach (var grupo in Compatibilidad.Grupos)
+{
+  <h2 class="h4 mt-5" id="@($"compatibilidad-{grupo.Id.ToLowerInvariant()}")">@T[$"Grupo{grupo.Id}"]</h2>
+  <Table Small="true" Hover="true" Responsive="Breakpoint.ExtraSmall">
+    <thead>
+      <tr>
+        <th scope="col" class="w-25">@T["ColumnaComponentes"]</th>
+        <th scope="col" class="text-nowrap">Static SSR</th>
+        <th scope="col">Prerender</th>
+        <th scope="col" class="text-nowrap">Server · WebAssembly · Auto</th>
+        <th scope="col">@T["ColumnaSinInteractividad"]</th>
+      </tr>
+    </thead>
+    <tbody>
+      @foreach (var fila in grupo.Filas)
+      {
+        <tr>
+          <td>
+            <a href="@fila.Pagina" class="d-inline-flex flex-wrap gap-1">
+              @foreach (var componente in fila.Componentes)
+              {
+                <code>@componente</code>
+              }
+            </a>
+          </td>
+          <td>@Insignia(fila.StaticSsr)</td>
+          <td>@Insignia(fila.Prerender)</td>
+          <td>@Insignia(Soporte.Completo)</td>
+          <td class="small">@T.Html($"Nota{fila.Id}")</td>
+        </tr>
+      }
+    </tbody>
+  </Table>
+}
+
+<h2 class="h4 mt-5">@T["MasDetalles"]</h2>
+<p>@T.Html("MasDetallesDescripcion")</p>
+
+@code {
+    private int clics;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private RenderFragment Insignia(Soporte soporte) => soporte switch
+    {
+        Soporte.Completo => @<Badge Variant="BadgeVariant.Subtle" Color="Color.Success">@T["SoporteCompleto"]</Badge>,
+        Soporte.Degrada => @<Badge Variant="BadgeVariant.Subtle" Color="Color.Warning">@T["SoporteDegrada"]</Badge>,
+        _ => @<Badge Variant="BadgeVariant.Subtle" Color="Color.Danger">@T["SoporteRequiere"]</Badge>,
+    };
+}

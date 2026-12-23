@@ -1,0 +1,17 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<footer @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.Footer())"
+        style="@CombineStyle((string?)null)">
+  <div class="@StyleProvider.FooterRow()">
+    <div class="@StyleProvider.FooterColumn()">
+      <p class="@StyleProvider.FooterText()">@ChildContent</p>
+    </div>
+    @if (End is not null)
+    {
+      <div class="@StyleProvider.FooterColumn()">
+        <p class="@StyleProvider.FooterText(end: true)">@End</p>
+      </div>
+    }
+  </div>
+</footer>

@@ -1,0 +1,110 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@if (Icons is not null)
+{
+  <li class="@StyleProvider.NavbarIconsItem(dropdown: true)">@RenderDropdown()</li>
+}
+else
+{
+  @RenderDropdown()
+}
+
+@code {
+    private RenderFragment RenderDropdown() => __builder =>
+    {
+        <Dropdown @attributes="AdditionalAttributes" Id="@Id" Class="@Class" Style="@Style" AutoClose="DropdownAutoClose.Outside"
+                  Open="Open" OpenChanged="OpenChanged">
+          <DropdownToggle Appearance="DropdownToggleAppearance.NavLink" Caret="false" Href="@Href"
+                          Class="@StyleProvider.NavbarUserToggle(IsSlim)" aria-label="@ToggleLabel">
+            @if (IsSlim)
+            {
+              @Name @ChevronIcon
+            }
+            else
+            {
+              <Avatar Size="ToggleAvatarSize" Src="@AvatarSrc" Name="@Name" Alt="@string.Empty" Status="AvatarStatus" aria-hidden="true" />
+            }
+          </DropdownToggle>
+          <DropdownMenu Alignment="Alignment.End" Class="@StyleProvider.UserDropdownMenu()" role="dialog" aria-label="@ToggleLabel">
+            <div class="@StyleProvider.NavbarDropdownCard()">
+              <div class="@StyleProvider.NotificationBody()">
+                <div class="@StyleProvider.UserDropdownHeader()">
+                  <Avatar Size="HeaderAvatarSize" Src="@AvatarSrc" Name="@Name" Alt="@string.Empty" Status="AvatarStatus" />
+                  @if (!string.IsNullOrEmpty(Name))
+                  {
+                    <h6 class="@StyleProvider.UserDropdownName()">@Name</h6>
+                  }
+                  @Subtitle
+                </div>
+                @if (ChildContent is not null)
+                {
+                  <div class="@StyleProvider.UserDropdownContent()">@ChildContent</div>
+                }
+              </div>
+              @if (_links.Count > 0)
+              {
+                <div class="@StyleProvider.NavbarDropdownScroll()">
+                  @RenderLinks(_links, footer: false)
+                </div>
+              }
+              @if (_footerLinks.Count > 0 || SignOut is not null || SignOutHref is not null || FooterContent is not null)
+              {
+                <div class="@StyleProvider.UserDropdownFooter()">
+                  @if (_footerLinks.Count > 0)
+                  {
+                    @RenderLinks(_footerLinks, footer: true)
+                  }
+                  @if (SignOut is not null || SignOutHref is not null)
+                  {
+                    <hr />
+                    <div class="@StyleProvider.UserDropdownSignOut()">
+                      @if (SignOut is not null)
+                      {
+                        @SignOut
+                      }
+                      else
+                      {
+                        <a class="@StyleProvider.UserDropdownSignOutButton()" href="@SignOutHref">
+                          <span class="@StyleProvider.UserDropdownLinkIcon()">@LogOutIcon</span>@(SignOutText ?? GetText(Ph4TextKeys.UserDropdownSignOut))
+                        </a>
+                      }
+                    </div>
+                  }
+                  @if (FooterContent is not null)
+                  {
+                    <div class="@StyleProvider.UserDropdownLegal()">@FooterContent</div>
+                  }
+                </div>
+              }
+            </div>
+          </DropdownMenu>
+        </Dropdown>
+    };
+
+    private RenderFragment RenderLinks(IReadOnlyList<NavMenuItem> links, bool footer) => __builder =>
+    {
+        <ul class="@StyleProvider.UserDropdownLinks(footer)">
+          @foreach (var link in links)
+          {
+            <li class="@StyleProvider.NavItem()" @key="link">
+              <a class="@StyleProvider.UserDropdownLink()" href="@(link.Disabled ? null : link.Href)" target="@link.Target"
+                 aria-disabled="@(link.Disabled ? "true" : null)">
+                @if (link.Icon is not null)
+                {
+                  <span class="@StyleProvider.UserDropdownLinkIcon()" aria-hidden="true">@link.Icon</span>
+                }
+                <span>@link.Title</span>
+              </a>
+            </li>
+          }
+        </ul>
+    };
+
+    // Feather icons (MIT) in inline SVG: chevron-down (narrow form) and log-out.
+    private static readonly RenderFragment ChevronIcon =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg>;
+
+    private static readonly RenderFragment LogOutIcon =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>;
+}

@@ -1,0 +1,241 @@
+@page "/componentes/prosa"
+@inject IStringLocalizer<Prosa> Localizador
+
+@* Prose (#73). Without @rendermode: only markup and CSS, the same in all modes. The size is chosen with ?tamano= in the URL
+   (normal links: it also works in Static SSR). The document is already generated HTML from markdown (as
+   Markdig would give it with the advanced extensions); the demo does not use a parser. The sample document has a version per
+   language (the markup does not go in the resources, ADR-018). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("IntroA") <i>Tailwind Typography</i>@T.Html("IntroB") <strong>@RendererInfo.Name</strong>.
+</p>
+
+<Ejemplo Titulo="@T["TituloEjemplo"]" Codigo="@CodigoProsa">
+  <Descripcion>
+    @T["TamanoLabel"]
+    <a href="componentes/prosa?tamano=sm" aria-current="@Actual("sm")">@T["Pequeno"]</a> ·
+    <a href="componentes/prosa" aria-current="@Actual(null)">@T["Normal"]</a> ·
+    <a href="componentes/prosa?tamano=lg" aria-current="@Actual("lg")">@T["Grande"]</a> ·
+    <a href="componentes/prosa?tamano=@(Tamano ?? "md")&ancho=completo" aria-current="@(AnchoCompleto ? "true" : null)">@T["SinAnchoMaximo"]</a>
+  </Descripcion>
+  <ChildContent>
+    <Prose Size="@TamanoProse" FullWidth="AnchoCompleto" Html="@_documento" />
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Prose)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    [SupplyParameterFromQuery(Name = "tamano")] private string? Tamano { get; set; }
+
+    [SupplyParameterFromQuery(Name = "ancho")] private string? Ancho { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private string _documento = "";
+
+    protected override void OnInitialized()
+    {
+        var imagen = ImagenDeEjemplo.Svg(3, T["FiguraSvg"], 1200, 500);
+        _documento = (T.CulturaDeLosTextos.TwoLetterISOLanguageName == "es" ? DocumentoEs : DocumentoEn)
+            .Replace("__IMAGEN__", imagen, StringComparison.Ordinal);
+    }
+
+    private bool AnchoCompleto => Ancho == "completo";
+
+    private Size TamanoProse => Tamano switch
+    {
+        "sm" => Size.Small,
+        "lg" => Size.Large,
+        _ => Size.Medium,
+    };
+
+    private string? Actual(string? tamano) =>
+        (Tamano is "sm" or "lg" ? Tamano : null) == tamano && !AnchoCompleto ? "page" : null;
+
+    private const string DocumentoEs = """
+        <h1 id="guia-de-estilo">Guía de estilo <a class="header-anchor" href="#guia-de-estilo" aria-label="Enlace a esta sección">#</a></h1>
+        <p>Este documento recorre los elementos que genera un conversor de <strong>markdown</strong> para comprobar que
+        se leen bien. Incluye <em>énfasis</em>, <a href="https://commonmark.org">enlaces</a>, código en línea como
+        <code>dotnet build</code> y teclas como <kbd>Ctrl</kbd> + <kbd>K</kbd> o <kbd><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></kbd>.
+        También <mark>texto resaltado</mark> y una nota al pie<sup id="fnref-1"><a class="footnote-ref" href="#fn-1">1</a></sup>.</p>
+        <h2 id="listas">Listas <a class="header-anchor" href="#listas" aria-label="Enlace a esta sección">#</a></h2>
+        <p>Una lista sin orden con otra anidada:</p>
+        <ul>
+          <li>Paneles redimensionables.</li>
+          <li>Atajos de teclado
+            <ul>
+              <li>Globales.</li>
+              <li>Con ámbito.</li>
+            </ul>
+          </li>
+          <li>Estilos de lectura.</li>
+        </ul>
+        <p>Una lista ordenada:</p>
+        <ol>
+          <li>Escribir el texto en markdown.</li>
+          <li>Convertirlo a HTML en el servidor.</li>
+          <li>Mostrarlo dentro de <code>Prose</code>.</li>
+        </ol>
+        <h3 id="tareas">Lista de tareas</h3>
+        <ul class="contains-task-list">
+          <li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled checked> Diseñar los estilos</li>
+          <li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled checked> Probar en modo oscuro</li>
+          <li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled> Revisar con lector de pantalla</li>
+        </ul>
+        <h2 id="citas">Citas</h2>
+        <blockquote>
+          <p>La simplicidad es la máxima sofisticación.</p>
+          <p>— Atribuida a Leonardo da Vinci</p>
+        </blockquote>
+        <h2 id="tablas">Tablas</h2>
+        <p>En pantallas estrechas la tabla se desplaza en horizontal sin romper la página.</p>
+        <table>
+          <thead>
+            <tr><th>Componente</th><th>Static SSR</th><th>Interactivo</th><th>JavaScript</th><th>Notas</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>SplitPane</code></td><td>Paneles fijos</td><td>Arrastre y teclado</td><td>Sí</td><td>Tamaños por CSSOM</td></tr>
+            <tr><td><code>Hotkey</code></td><td>No hace nada</td><td>Atajos activos</td><td>Sí</td><td>Un escuchador por página</td></tr>
+            <tr><td><code>Prose</code></td><td>Igual</td><td>Igual</td><td>No</td><td>Solo CSS</td></tr>
+          </tbody>
+        </table>
+        <h2 id="codigo">Código</h2>
+        <p>Un bloque sin resaltar:</p>
+        <pre><code>dotnet new blazor -o MiApp
+        cd MiApp
+        dotnet add package Ph4Blazor</code></pre>
+        <p>Y uno con las clases de Prism (en el tema Phoenix se ven sus colores):</p>
+        <pre class="language-csharp"><code class="language-csharp"><span class="token keyword">builder</span><span class="token punctuation">.</span>Services<span class="token punctuation">.</span><span class="token function">AddPh4Blazor</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+            <span class="token punctuation">.</span><span class="token function">AddPhoenixTheme</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// o AddBootstrapTheme()</span></code></pre>
+        <h2 id="imagenes">Imágenes</h2>
+        <figure>
+          <img src="__IMAGEN__" alt="Degradado de ejemplo" width="1200" height="500">
+          <figcaption>Figura 1. Una imagen con su pie.</figcaption>
+        </figure>
+        <hr>
+        <h2 id="otros">Otros elementos</h2>
+        <h3>Definiciones</h3>
+        <dl>
+          <dt>Static SSR</dt>
+          <dd>El servidor envía HTML sin interactividad.</dd>
+          <dt>Prerender</dt>
+          <dd>El HTML inicial de un componente interactivo.</dd>
+        </dl>
+        <h4>Título de nivel 4</h4>
+        <p>Texto bajo un título de nivel 4.</p>
+        <h5>Título de nivel 5</h5>
+        <p>Texto bajo un título de nivel 5.</p>
+        <h6>Título de nivel 6</h6>
+        <p>Texto bajo un título de nivel 6.</p>
+        <details>
+          <summary>Más detalles</summary>
+          <p>Contenido desplegable nativo, sin JavaScript.</p>
+        </details>
+        <div class="footnotes">
+          <hr>
+          <ol>
+            <li id="fn-1"><p>Las notas al pie de Markdig usan <code>.footnotes</code>, <code>.footnote-ref</code> y <code>.footnote-back-ref</code>. <a class="footnote-back-ref" href="#fnref-1">↩</a></p></li>
+          </ol>
+        </div>
+        """;
+
+    private const string DocumentoEn = """
+        <h1 id="guia-de-estilo">Style guide <a class="header-anchor" href="#guia-de-estilo" aria-label="Link to this section">#</a></h1>
+        <p>This document walks through the elements that a <strong>markdown</strong> converter generates, to check that
+        they read well. It includes <em>emphasis</em>, <a href="https://commonmark.org">links</a>, inline code such as
+        <code>dotnet build</code> and keys such as <kbd>Ctrl</kbd> + <kbd>K</kbd> or <kbd><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></kbd>.
+        It also has <mark>highlighted text</mark> and a footnote<sup id="fnref-1"><a class="footnote-ref" href="#fn-1">1</a></sup>.</p>
+        <h2 id="listas">Lists <a class="header-anchor" href="#listas" aria-label="Link to this section">#</a></h2>
+        <p>An unordered list with a nested one:</p>
+        <ul>
+          <li>Resizable panels.</li>
+          <li>Keyboard shortcuts
+            <ul>
+              <li>Global.</li>
+              <li>Scoped.</li>
+            </ul>
+          </li>
+          <li>Reading styles.</li>
+        </ul>
+        <p>An ordered list:</p>
+        <ol>
+          <li>Write the text in markdown.</li>
+          <li>Convert it to HTML on the server.</li>
+          <li>Show it inside <code>Prose</code>.</li>
+        </ol>
+        <h3 id="tareas">Task list</h3>
+        <ul class="contains-task-list">
+          <li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled checked> Design the styles</li>
+          <li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled checked> Test in dark mode</li>
+          <li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled> Check with a screen reader</li>
+        </ul>
+        <h2 id="citas">Quotes</h2>
+        <blockquote>
+          <p>Simplicity is the ultimate sophistication.</p>
+          <p>— Attributed to Leonardo da Vinci</p>
+        </blockquote>
+        <h2 id="tablas">Tables</h2>
+        <p>On narrow screens the table scrolls horizontally without breaking the page.</p>
+        <table>
+          <thead>
+            <tr><th>Component</th><th>Static SSR</th><th>Interactive</th><th>JavaScript</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>SplitPane</code></td><td>Fixed panels</td><td>Dragging and keyboard</td><td>Yes</td><td>Sizes through CSSOM</td></tr>
+            <tr><td><code>Hotkey</code></td><td>Does nothing</td><td>Active shortcuts</td><td>Yes</td><td>One listener per page</td></tr>
+            <tr><td><code>Prose</code></td><td>Same</td><td>Same</td><td>No</td><td>CSS only</td></tr>
+          </tbody>
+        </table>
+        <h2 id="codigo">Code</h2>
+        <p>A block without highlighting:</p>
+        <pre><code>dotnet new blazor -o MyApp
+        cd MyApp
+        dotnet add package Ph4Blazor</code></pre>
+        <p>And one with Prism classes (in the Phoenix theme its colours show):</p>
+        <pre class="language-csharp"><code class="language-csharp"><span class="token keyword">builder</span><span class="token punctuation">.</span>Services<span class="token punctuation">.</span><span class="token function">AddPh4Blazor</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+            <span class="token punctuation">.</span><span class="token function">AddPhoenixTheme</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">// or AddBootstrapTheme()</span></code></pre>
+        <h2 id="imagenes">Images</h2>
+        <figure>
+          <img src="__IMAGEN__" alt="Example gradient" width="1200" height="500">
+          <figcaption>Figure 1. An image with its caption.</figcaption>
+        </figure>
+        <hr>
+        <h2 id="otros">Other elements</h2>
+        <h3>Definitions</h3>
+        <dl>
+          <dt>Static SSR</dt>
+          <dd>The server sends HTML without interactivity.</dd>
+          <dt>Prerender</dt>
+          <dd>The initial HTML of an interactive component.</dd>
+        </dl>
+        <h4>Level 4 heading</h4>
+        <p>Text under a level 4 heading.</p>
+        <h5>Level 5 heading</h5>
+        <p>Text under a level 5 heading.</p>
+        <h6>Level 6 heading</h6>
+        <p>Text under a level 6 heading.</p>
+        <details>
+          <summary>More details</summary>
+          <p>Native collapsible content, without JavaScript.</p>
+        </details>
+        <div class="footnotes">
+          <hr>
+          <ol>
+            <li id="fn-1"><p>Markdig footnotes use <code>.footnotes</code>, <code>.footnote-ref</code> and <code>.footnote-back-ref</code>. <a class="footnote-back-ref" href="#fnref-1">↩</a></p></li>
+          </ol>
+        </div>
+        """;
+
+    private const string CodigoProsa = """
+        @* HTML generado en el servidor, por ejemplo con Markdig (y saneado si viene del usuario). *@
+        <Prose Html="@html" />
+        <Prose Size="Size.Large" FullWidth="true"><h1>Title</h1><p>Some text.</p></Prose>
+        """;
+}

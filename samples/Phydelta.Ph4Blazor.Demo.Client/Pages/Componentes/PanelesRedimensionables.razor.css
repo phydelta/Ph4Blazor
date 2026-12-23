@@ -1,0 +1,9 @@
+/* Own layout of the demo: the SplitPane needs a height (especially in vertical). */
+.demo-split {
+  height: 22rem;
+}
+
+.demo-editor {
+  resize: none;
+  font-family: var(--p4b-theme-font-monospace, var(--bs-font-monospace));
+}

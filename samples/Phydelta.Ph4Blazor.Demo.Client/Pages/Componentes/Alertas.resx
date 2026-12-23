@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Alerts · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Alerts</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Component &lt;code&gt;Alert&lt;/code&gt; with &lt;code&gt;AlertVariant&lt;/code&gt;: the same look with the Phoenix theme and with Bootstrap. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="ColorPrimary" xml:space="preserve">
+    <value>primary</value>
+  </data>
+  <data name="ColorSecondary" xml:space="preserve">
+    <value>secondary</value>
+  </data>
+  <data name="ColorSuccess" xml:space="preserve">
+    <value>success</value>
+  </data>
+  <data name="ColorDanger" xml:space="preserve">
+    <value>danger</value>
+  </data>
+  <data name="ColorWarning" xml:space="preserve">
+    <value>warning</value>
+  </data>
+  <data name="ColorInfo" xml:space="preserve">
+    <value>info</value>
+  </data>
+  <data name="Alerta" xml:space="preserve">
+    <value>A simple {0} alert—check it out!</value>
+  </data>
+  <data name="VarianteSuave" xml:space="preserve">
+    <value>Subtle alerts</value>
+  </data>
+  <data name="VarianteBorde" xml:space="preserve">
+    <value>Outline alerts</value>
+  </data>
+  <data name="VarianteNeutra" xml:space="preserve">
+    <value>Neutral alerts</value>
+  </data>
+  <data name="VarianteSolida" xml:space="preserve">
+    <value>Solid alerts</value>
+  </data>
+  <data name="AlertasConIcono" xml:space="preserve">
+    <value>Alerts with icon</value>
+  </data>
+  <data name="AlertaPrimariaIcono" xml:space="preserve">
+    <value>A simple primary alert—check it out!</value>
+  </data>
+  <data name="AlertaPeligroIcono" xml:space="preserve">
+    <value>A simple danger alert—check it out!</value>
+  </data>
+  <data name="ContenidoAdicional" xml:space="preserve">
+    <value>Additional content</value>
+  </data>
+  <data name="ExitoTitulo" xml:space="preserve">
+    <value>Well done!</value>
+  </data>
+  <data name="ContenidoAdicionalTexto" xml:space="preserve">
+    <value>Aww yeah, you successfully read this important alert message. This example text is going to run a bit longer so that you can see how spacing within an alert works with this kind of content.</value>
+  </data>
+  <data name="ContenidoAdicionalMargenes" xml:space="preserve">
+    <value>Whenever you need to, be sure to use margin utilities to keep things nice and tidy.</value>
+  </data>
+  <data name="Cerrar" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="CerrarDescripcion" xml:space="preserve">
+    <value>Native close in C# (without &lt;code&gt;bootstrap.js&lt;/code&gt;): the alert leaves the DOM and &lt;code&gt;OnHidden&lt;/code&gt; fires. Closed: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="AvisoCerrar" xml:space="preserve">
+    <value>&lt;strong&gt;Holy guacamole!&lt;/strong&gt; You should check in on some of those fields below.</value>
+  </data>
+  <data name="MostrarOtraVez" xml:space="preserve">
+    <value>Show again</value>
+  </data>
+</root>

@@ -1,0 +1,71 @@
+@namespace Phydelta.Ph4Blazor
+@typeparam TValue
+@inherits Ph4InputBase<TValue>
+
+@if (IsReadOnly)
+{
+  <div @attributes="AdditionalAttributes" id="@InputId" class="@ControlClass(StyleProvider.Rating(CurrentSize, readOnly: true))"
+       role="img" aria-label="@SummaryLabel" aria-describedby="@DescribedBy">
+    @for (var i = 1; i <= StarCount; i++)
+    {
+      @RenderStar(i, Current)
+    }
+  </div>
+}
+else if (IsStaticRendering)
+{
+  @* Static SSR: native radios with their number; submitted with the form (name). *@
+  <div @attributes="AdditionalAttributes" id="@InputId" class="@ControlClass(StyleProvider.RatingNative())" role="radiogroup"
+       aria-describedby="@DescribedBy">
+    @foreach (var opcion in Options)
+    {
+      var id = OptionId(opcion);
+      <div class="@StyleProvider.FormCheck(inline: true)">
+        <input class="@StyleProvider.FormCheckInput()" type="radio" id="@id" name="@GroupName" value="@Invariant(opcion)"
+               checked="@(Current == opcion)" disabled="@IsDisabled" aria-label="@ValueLabel(opcion)" />
+        <label class="@StyleProvider.FormCheckLabel()" for="@id">@Display(opcion)</label>
+      </div>
+    }
+  </div>
+}
+else
+{
+  <div @attributes="AdditionalAttributes" id="@InputId" class="@ControlClass(StyleProvider.Rating(CurrentSize))" role="radiogroup"
+       aria-describedby="@DescribedBy" @onmouseleave="ClearHover">
+    @for (var i = 1; i <= StarCount; i++)
+    {
+      var estrella = i;
+      <span class="@StyleProvider.RatingStar(FillOf(estrella, Shown))">
+        <span class="@StyleProvider.RatingIcon(filled: false)" aria-hidden="true">@(EmptyIcon ?? (Icon is null ? FormIcons.StarEmpty : Icon))</span>
+        <span class="@StyleProvider.RatingIcon(filled: true)" aria-hidden="true">@(Icon ?? FormIcons.StarFilled)</span>
+        @if (AllowHalf)
+        {
+          @RenderOption(estrella - 0.5m, half: true, end: false)
+        }
+        @RenderOption(estrella, half: AllowHalf, end: true)
+      </span>
+    }
+  </div>
+}
+
+@code {
+    // Read-only star: the background icon and the fill clipped according to the value.
+    private RenderFragment RenderStar(int star, decimal value) => __builder =>
+    {
+      <span class="@StyleProvider.RatingStar(FillOf(star, value))">
+        <span class="@StyleProvider.RatingIcon(filled: false)" aria-hidden="true">@(EmptyIcon ?? (Icon is null ? FormIcons.StarEmpty : Icon))</span>
+        <span class="@StyleProvider.RatingIcon(filled: true)" aria-hidden="true">@(Icon ?? FormIcons.StarFilled)</span>
+      </span>
+    };
+
+    // One hidden radio per value and its label (the clickable area: half a star or the whole star).
+    private RenderFragment RenderOption(decimal value, bool half, bool end) => __builder =>
+    {
+      var id = OptionId(value);
+      <input class="@StyleProvider.RatingInput()" type="radio" id="@id" name="@GroupName" value="@Invariant(value)"
+             checked="@(Current == value)" disabled="@IsDisabled" aria-label="@ValueLabel(value)"
+             @onchange="() => SelectAsync(value)" />
+      <label class="@StyleProvider.RatingHit(half, end)" for="@id" @onmouseenter="() => Hover(value)"
+             @onclick="() => ClickAsync(value)"></label>
+    };
+}

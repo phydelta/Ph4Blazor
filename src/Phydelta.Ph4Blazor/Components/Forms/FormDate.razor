@@ -1,0 +1,12 @@
+@namespace Phydelta.Ph4Blazor
+@typeparam TValue
+@inherits FormControlBase<TValue>
+
+<InputDate TValue="TValue" @attributes="AdditionalAttributes" id="@ControlId" class="@ControlClass(StyleProvider.FormInput(CurrentSize))"
+           style="@CombineStyle((string?)null)" placeholder="@EffectivePlaceholder" aria-describedby="@DescribedBy" Type="Type" disabled="@IsDisabled" readonly="@IsReadOnly"
+           Value="@Value" ValueChanged="ValueChanged" ValueExpression="ValueExpression" DisplayName="@DisplayName" />
+
+@code {
+    /// <summary>Control type: date (default), date and time, month, or time (<see cref="InputDateType"/>).</summary>
+    [Parameter] public InputDateType Type { get; set; } = InputDateType.Date;
+}

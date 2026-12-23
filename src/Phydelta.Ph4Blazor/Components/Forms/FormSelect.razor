@@ -1,0 +1,14 @@
+@namespace Phydelta.Ph4Blazor
+@typeparam TValue
+@inherits FormControlBase<TValue>
+
+<InputSelect TValue="TValue" @attributes="AdditionalAttributes" id="@ControlId" class="@ControlClass(StyleProvider.FormSelect(CurrentSize))"
+             style="@CombineStyle((string?)null)" aria-describedby="@DescribedBy" disabled="@IsDisabled"
+             Value="@Value" ValueChanged="ValueChanged" ValueExpression="ValueExpression" DisplayName="@DisplayName">
+  @ChildContent
+</InputSelect>
+
+@code {
+        /// <summary>The options (<c>&lt;option&gt;</c>, <c>&lt;optgroup&gt;</c>).</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

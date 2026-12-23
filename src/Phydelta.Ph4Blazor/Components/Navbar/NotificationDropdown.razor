@@ -1,0 +1,152 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@if (Icons is not null)
+{
+  <li class="@StyleProvider.NavbarIconsItem(dropdown: true)">@RenderDropdown()</li>
+}
+else
+{
+  @RenderDropdown()
+}
+
+@code {
+    private RenderFragment RenderDropdown() => __builder =>
+    {
+        <Dropdown @attributes="AdditionalAttributes" Id="@Id" Class="@Class" Style="@Style" AutoClose="DropdownAutoClose.Outside"
+                  Open="Open" OpenChanged="OpenChanged">
+          <DropdownToggle Appearance="DropdownToggleAppearance.NavLink" Caret="false" Href="@HistoryHref"
+                          aria-label="@ToggleLabel" title="@AriaLabelOrDefault">
+            @(Icon ?? (IsSlim ? BellSmallIcon : BellIcon))
+          </DropdownToggle>
+          <DropdownMenu Alignment="Alignment.End" Class="@StyleProvider.NotificationDropdownMenu()" role="dialog"
+                        aria-label="@TitleOrDefault">
+            <div class="@StyleProvider.NavbarDropdownCard()">
+              <div class="@StyleProvider.NotificationHeader()">
+                <div class="@StyleProvider.NotificationHeaderContent()">
+                  <h5 class="@StyleProvider.NotificationTitle()">@TitleOrDefault</h5>
+                  @if (OnMarkAllAsRead.HasDelegate && UnreadCount > 0)
+                  {
+                    <button type="button" class="@StyleProvider.NotificationMarkAllButton()" disabled="@IsStaticRendering"
+                            @onclick="() => OnMarkAllAsRead.InvokeAsync()">@(MarkAllText ?? GetText(Ph4TextKeys.NotificationsMarkAll))</button>
+                  }
+                </div>
+              </div>
+              <div class="@StyleProvider.NotificationBody()">
+                <div class="@StyleProvider.NavbarDropdownScroll()">
+                  @if (_items.Count == 0)
+                  {
+                    @if (EmptyContent is not null)
+                    {
+                      @EmptyContent
+                    }
+                    else
+                    {
+                      <p class="@StyleProvider.NotificationEmpty()">@(EmptyText ?? GetText(Ph4TextKeys.NotificationsEmpty))</p>
+                    }
+                  }
+                  @for (var i = 0; i < _items.Count; i++)
+                  {
+                    var item = _items[i];
+                    <div class="@StyleProvider.NotificationItem(item.IsRead, last: i == _items.Count - 1)" @key="(object?)item.Id ?? item"
+                         data-p4b-notification="@(item.IsRead ? "read" : "unread")">
+                      <div class="@StyleProvider.NotificationItemContent()">
+                        <div class="@StyleProvider.NotificationItemMain()">
+                          @if (ItemTemplate is not null)
+                          {
+                            @ItemTemplate(item)
+                          }
+                          else
+                          {
+                            @RenderItem(item)
+                          }
+                        </div>
+                        @if (OnReadChanged.HasDelegate)
+                        {
+                          <Dropdown Class="@StyleProvider.NotificationItemActions()">
+                            <DropdownToggle Appearance="DropdownToggleAppearance.Bare" Size="Size.Small" Caret="false"
+                                            Class="@StyleProvider.NotificationItemActionsToggle()" aria-label="@ActionsLabelOrDefault" title="@ActionsLabelOrDefault">
+                              @EllipsisIcon
+                            </DropdownToggle>
+                            <DropdownMenu Alignment="Alignment.End">
+                              <DropdownItem OnClick="() => OnReadChanged.InvokeAsync(new NotificationReadChangedEventArgs(item, !item.IsRead))">
+                                @(item.IsRead ? MarkAsUnreadText ?? GetText(Ph4TextKeys.NotificationsMarkAsUnread) : MarkAsReadText ?? GetText(Ph4TextKeys.NotificationsMarkAsRead))
+                              </DropdownItem>
+                            </DropdownMenu>
+                          </Dropdown>
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+              @if (FooterContent is not null || HistoryHref is not null)
+              {
+                <div class="@StyleProvider.NotificationFooter()">
+                  <div class="@StyleProvider.NotificationFooterContent()">
+                    @if (FooterContent is not null)
+                    {
+                      @FooterContent
+                    }
+                    else
+                    {
+                      <a class="@StyleProvider.NotificationFooterLink()" href="@HistoryHref">@(HistoryText ?? GetText(Ph4TextKeys.NotificationsHistory))</a>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          </DropdownMenu>
+        </Dropdown>
+    };
+
+    private RenderFragment RenderItem(NotificationItem item) => __builder =>
+    {
+        var time = item.Time ?? item.Timestamp?.ToString("t", Culture);
+        var date = item.Date ?? item.Timestamp?.ToString("D", Culture);
+        <Avatar Size="AvatarSize.Medium" Src="@item.AvatarSrc" Name="@(item.AvatarName ?? item.Title)" Alt="@(item.AvatarSrc is null ? null : string.Empty)"
+                Status="item.AvatarStatus" Class="@StyleProvider.NotificationItemAvatar()" />
+        <div class="@StyleProvider.NotificationItemText()">
+          <h4 class="@StyleProvider.NotificationItemTitle()">
+            @if (item.Href is not null)
+            {
+              <a href="@item.Href">@item.Title</a>
+            }
+            else
+            {
+              @item.Title
+            }
+          </h4>
+          <p class="@StyleProvider.NotificationItemMessage()">
+            @item.Message
+            @if (!string.IsNullOrEmpty(item.Ago))
+            {
+              <span class="@StyleProvider.NotificationItemAgo()">@item.Ago</span>
+            }
+          </p>
+          @if (!string.IsNullOrEmpty(time) || !string.IsNullOrEmpty(date))
+          {
+            <p class="@StyleProvider.NotificationItemTime()">
+              @if (!string.IsNullOrEmpty(time))
+              {
+                <span>@ClockIcon</span> <strong>@time</strong>@(" ")
+              }
+              @date
+            </p>
+          }
+        </div>
+    };
+
+    // Feather icons (MIT) in inline SVG (bell, more-horizontal and clock).
+    private static readonly RenderFragment BellIcon =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>;
+
+    private static readonly RenderFragment BellSmallIcon =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>;
+
+    private static readonly RenderFragment EllipsisIcon =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>;
+
+    private static readonly RenderFragment ClockIcon =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>;
+}

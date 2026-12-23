@@ -1,0 +1,200 @@
+@page "/componentes/toasts"
+@inject ToastService Notificaciones
+@inject IStringLocalizer<Toasts> Localizador
+
+@* Without @rendermode: the mode is chosen by the header selector (App.razor). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion")</p>
+
+<Ejemplo Titulo="@T["EjemploBasico"]" Codigo="@CodigoBasico">
+  <Toast Visible="true" AutoHide="false" Assertive="true" Title="Bootstrap" Subtitle="@T["HaceOnce"]">
+    @T["Mensaje"]
+  </Toast>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploPosicion"]" Codigo="@CodigoPosicion">
+  <Descripcion>@T.Html("PosicionDescripcion")</Descripcion>
+  <ChildContent>
+    <div class="position-relative mb-4 border rounded" aria-live="polite" aria-atomic="true" style="min-height: 130px;">
+      <ToastContainer Position="ToastPosition.TopEnd" Fixed="false">
+        <Toast Visible="true" AutoHide="false" Title="Bootstrap" Subtitle="@T["HaceOnce"]">@T["Mensaje"]</Toast>
+      </ToastContainer>
+    </div>
+    <div class="d-flex justify-content-center align-items-center border rounded" aria-live="polite" aria-atomic="true" style="min-height: 300px;">
+      <Toast Visible="true" AutoHide="false" Assertive="true" Title="Bootstrap" Subtitle="@T["HaceOnce"]">@T["Mensaje"]</Toast>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploVivo"]" Codigo="@CodigoVivo">
+  <Descripcion>@T.Html("VivoDescripcion")</Descripcion>
+  <ChildContent>
+    <Button Id="liveToastBtn" OnClick="() => _vivo = true">@T["MostrarToastVivo"]</Button>
+    <ToastContainer Position="ToastPosition.BottomStart">
+      <Toast Id="liveToast" @bind-Visible="_vivo" Assertive="true" Title="Bootstrap" Subtitle="@T["HaceOnce"]">
+        @T["Mensaje"]
+      </Toast>
+    </ToastContainer>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploTranslucido"]" Codigo="@CodigoTranslucido">
+  <Descripcion>@T.Html("TranslucidoDescripcion")</Descripcion>
+  <ChildContent>
+    <div class="bg-dark p-4 rounded">
+      <Toast Visible="true" AutoHide="false" Assertive="true" Title="Bootstrap" Subtitle="@T["HaceOnce"]">
+        @T["Mensaje"]
+      </Toast>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploEsquemas"]" Codigo="@CodigoEsquemas">
+  <div class="d-flex flex-wrap gap-2">
+    @foreach (var color in Colores)
+    {
+      <Toast Visible="true" AutoHide="false" Assertive="true" Color="color" Class="align-items-center">@T["Mensaje"]</Toast>
+    }
+  </div>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploContenido"]" Codigo="@CodigoContenido">
+  <Descripcion>@T.Html("ContenidoDescripcion")</Descripcion>
+  <ChildContent>
+    <Toast Visible="_personalizado" VisibleChanged="v => _personalizado = v" AutoHide="false" Assertive="true" Class="align-items-center">
+      @T["Mensaje"]
+      <div class="mt-2 pt-2 border-top border-translucent">
+        <Button Size="Size.Small" OnClick="() => _accion++">@T["TomarAccion"]</Button>
+        <Button Size="Size.Small" Color="Color.Secondary" Class="ms-2" OnClick="() => _personalizado = false">@T["CerrarToast"]</Button>
+      </div>
+    </Toast>
+    @if (_accion > 0)
+    {
+      <p class="mt-2 mb-0">@T["Acciones", _accion]</p>
+    }
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploServicio"]" Codigo="@CodigoServicio">
+  <Descripcion>@T.Html("ServicioDescripcion")</Descripcion>
+  <ChildContent>
+    <Button Id="lanzar-toast" Class="me-1 mb-1" OnClick="Lanzar">@T["LanzarNotificacion"]</Button>
+    <Button Class="me-1 mb-1" Color="Color.Success" OnClick="LanzarColor">@T["LanzarEnColor"]</Button>
+    <Button Class="me-1 mb-1" Variant="ButtonVariant.Outline" OnClick="LanzarFija">@T["LanzarSinAutocierre"]</Button>
+    <Button Class="me-1 mb-1" Variant="ButtonVariant.Outline" Color="Color.Secondary" OnClick="Notificaciones.CloseAll">@T["CerrarTodas"]</Button>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Toast)" />
+<TablaDeParametros Tipo="typeof(ToastContainer)" />
+<TablaDeParametros Tipo="typeof(ToastHost)" />
+
+@code {
+    private bool _vivo;
+    private bool _personalizado = true;
+    private int _accion;
+    private int _lanzadas;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private static readonly Color[] Colores = [Color.Primary, Color.Success, Color.Danger, Color.Warning, Color.Info, Color.Dark];
+
+    private void Lanzar() =>
+        Notificaciones.Show(T["NotificacionNumero", ++_lanzadas], new ToastOptions { Title = "Ph4Blazor", Subtitle = T["Ahora"] });
+
+    private void LanzarColor() =>
+        Notificaciones.Show(T["Guardado", ++_lanzadas], new ToastOptions { Color = Color.Success, Delay = TimeSpan.FromSeconds(3) });
+
+    private void LanzarFija() =>
+        Notificaciones.Show(@<span>@T.Html("LanzadaFija", ++_lanzadas)</span>,
+            new ToastOptions { Title = T["Aviso"], AutoHide = false, Assertive = true });
+
+    private const string CodigoBasico = """
+        <Toast Visible="true" AutoHide="false" Title="Bootstrap" Subtitle="11 mins ago">
+          Hello, world! This is a toast message.
+        </Toast>
+        """;
+
+    private const string CodigoPosicion = """
+        <div class="position-relative" style="min-height: 130px">
+          <ToastContainer Position="ToastPosition.TopEnd" Fixed="false">
+            <Toast Visible="true" AutoHide="false" Title="Bootstrap" Subtitle="11 mins ago">Hello, world! This is a toast message.</Toast>
+          </ToastContainer>
+        </div>
+        """;
+
+    private const string CodigoVivo = """
+        <Button OnClick="() => _visible = true">Show live toast</Button>
+        <ToastContainer Position="ToastPosition.BottomStart">
+          <Toast @bind-Visible="_visible" Assertive="true" Title="Bootstrap" Subtitle="11 mins ago">
+            Hello, world! This is a toast message.
+          </Toast>
+        </ToastContainer>
+
+        @code {
+            private bool _visible;
+        }
+        """;
+
+    private const string CodigoTranslucido = """
+        <div class="bg-dark p-4 rounded">
+          <Toast Visible="true" AutoHide="false" Title="Bootstrap" Subtitle="11 mins ago">
+            Hello, world! This is a toast message.
+          </Toast>
+        </div>
+        """;
+
+    private const string CodigoEsquemas = """
+        @foreach (var color in Colors)
+        {
+            <Toast Visible="true" AutoHide="false" Assertive="true" Color="color" Class="align-items-center">Hello, world! This is a toast message.</Toast>
+        }
+
+        @code {
+            private static readonly Color[] Colors = [Color.Primary, Color.Success, Color.Danger, Color.Warning, Color.Info, Color.Dark];
+        }
+        """;
+
+    private const string CodigoContenido = """
+        <Toast @bind-Visible="_visible" AutoHide="false" Class="align-items-center">
+          Hello, world! This is a toast message.
+          <div class="mt-2 pt-2 border-top border-translucent">
+            <Button Size="Size.Small" OnClick="() => _actions++">Take action</Button>
+            <Button Size="Size.Small" Color="Color.Secondary" Class="ms-2" OnClick="() => _visible = false">Close</Button>
+          </div>
+        </Toast>
+        @if (_actions > 0)
+        {
+          <p class="mt-2 mb-0">Actions taken: @_actions</p>
+        }
+
+        @code {
+            private bool _visible = true;
+            private int _actions;
+        }
+        """;
+
+    private const string CodigoServicio = """
+        @inject ToastService Toasts
+
+        <Button OnClick="Launch">Show notification</Button>
+        <Button Color="Color.Success" OnClick="LaunchSaved">Show in color</Button>
+        <Button Variant="ButtonVariant.Outline" OnClick="LaunchSticky">Show without autohide</Button>
+
+        @code {
+            private void Launch() =>
+                Toasts.Show("Notification.", new ToastOptions { Title = "Ph4Blazor", Subtitle = "now" });
+
+            private void LaunchSaved() =>
+                Toasts.Show("Saved.", new ToastOptions { Color = Color.Success, Delay = TimeSpan.FromSeconds(3) });
+
+            private void LaunchSticky() =>
+                Toasts.Show(@<span>This one <strong>does not</strong> close by itself.</span>, new ToastOptions { AutoHide = false });
+        }
+        """;
+}

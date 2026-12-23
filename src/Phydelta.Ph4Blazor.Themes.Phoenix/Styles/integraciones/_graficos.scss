@@ -1,0 +1,39 @@
+// ----------------------------------------------------------------------------
+// Charts (EChart, Charts package) and diagrams (MermaidDiagram, Integrations.Diagrams).
+// Their JS modules read custom properties (--p4b-chart-*, --p4b-mermaid-*) with getComputedStyle: the theme declares them
+// in :root and in each [data-bs-theme] so that they follow light/dark mode. Series palette: blue, sky blue, green,
+// orange, red and gray; discrete axes and dashed split lines.
+// ----------------------------------------------------------------------------
+
+$_v: "--#{$prefix}";
+
+:root,
+[data-bs-theme] {
+  --p4b-chart-color-1: var(#{$_v}primary);
+  --p4b-chart-color-2: var(#{$_v}info);
+  --p4b-chart-color-3: var(#{$_v}success);
+  --p4b-chart-color-4: var(#{$_v}warning);
+  --p4b-chart-color-5: var(#{$_v}danger);
+  --p4b-chart-color-6: var(#{$_v}secondary);
+  --p4b-chart-text: var(#{$_v}body-color);
+  --p4b-chart-text-strong: var(#{$_v}emphasis-color);
+  --p4b-chart-text-muted: var(#{$_v}tertiary-color);
+  --p4b-chart-text-subtle: var(#{$_v}quaternary-color);
+  --p4b-chart-surface: var(#{$_v}body-highlight-bg);
+  --p4b-chart-background: var(#{$_v}body-bg);
+  --p4b-chart-border: var(#{$_v}border-color);
+  --p4b-chart-fill: var(#{$_v}secondary-bg);
+  --p4b-chart-hover: var(#{$_v}warning);
+  --p4b-chart-axis-line: var(#{$_v}tertiary-bg);
+  --p4b-chart-axis-label: var(#{$_v}quaternary-color);
+  --p4b-chart-axis-label-margin: 15;
+  --p4b-chart-split-line: var(#{$_v}secondary-bg);
+  --p4b-chart-split-line-type: dashed;
+  --p4b-chart-tooltip-color: var(#{$_v}light-text-emphasis);
+  --p4b-chart-tooltip-padding-y: 7;
+  --p4b-chart-tooltip-padding-x: 10;
+
+  // Diagrams: the theme's tertiary backgrounds are medium grays; groups and notes go on the light gray.
+  --p4b-mermaid-tertiary-color: var(#{$_v}body-highlight-bg);
+  --p4b-mermaid-cluster-bkg: var(#{$_v}body-highlight-bg);
+}

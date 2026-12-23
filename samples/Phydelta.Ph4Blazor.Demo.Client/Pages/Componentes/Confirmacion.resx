@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Confirmation dialog · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Confirmation dialog</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;ConfirmService.ConfirmAsync(options)&lt;/code&gt; opens a confirmation dialog over &lt;code&gt;ModalService&lt;/code&gt; (it is drawn by the same &lt;code&gt;&amp;lt;ModalHost /&amp;gt;&lt;/code&gt; of the layout) and returns &lt;code&gt;true&lt;/code&gt; only if it is confirmed: cancelling, the cross, Escape or a click on the backdrop return &lt;code&gt;false&lt;/code&gt;. With &lt;code&gt;RequireTypedText&lt;/code&gt; the confirm button is not enabled until the requested text is typed, as GitHub does when deleting a repository. Requires interactivity. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="UltimoResultado" xml:space="preserve">
+    <value>Last result: &lt;strong&gt;{0}&lt;/strong&gt;</value>
+  </data>
+  <data name="Confirmado" xml:space="preserve">
+    <value>confirmed</value>
+  </data>
+  <data name="Cancelado" xml:space="preserve">
+    <value>cancelled</value>
+  </data>
+  <data name="AccionDescartar" xml:space="preserve">
+    <value>Discard</value>
+  </data>
+  <data name="AccionVaciar" xml:space="preserve">
+    <value>Empty the trash</value>
+  </data>
+  <data name="AccionBorrarPagina" xml:space="preserve">
+    <value>Delete the page</value>
+  </data>
+  <data name="AccionRetirarFuente" xml:space="preserve">
+    <value>Remove the source</value>
+  </data>
+  <data name="AccionPublicar" xml:space="preserve">
+    <value>Publish</value>
+  </data>
+  <data name="AccionIngles" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="EjemploSimple" xml:space="preserve">
+    <value>Simple</value>
+  </data>
+  <data name="SimpleDescripcion" xml:space="preserve">
+    <value>A message and the default texts (localized). Focus starts on the cancel button, the safe choice.</value>
+  </data>
+  <data name="BotonDescartar" xml:space="preserve">
+    <value>Discard changes</value>
+  </data>
+  <data name="MensajeDescartar" xml:space="preserve">
+    <value>Unsaved changes will be lost.</value>
+  </data>
+  <data name="EjemploDanger" xml:space="preserve">
+    <value>Danger</value>
+  </data>
+  <data name="DangerDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Color = Color.Danger&lt;/code&gt; for a destructive action, with a title and custom button texts.</value>
+  </data>
+  <data name="BotonVaciarPapelera" xml:space="preserve">
+    <value>Empty the trash</value>
+  </data>
+  <data name="TituloVaciar" xml:space="preserve">
+    <value>Empty the trash</value>
+  </data>
+  <data name="MensajeVaciar" xml:space="preserve">
+    <value>The 12 items in the trash will be deleted forever.</value>
+  </data>
+  <data name="BotonVaciar" xml:space="preserve">
+    <value>Empty</value>
+  </data>
+  <data name="BotonMantener" xml:space="preserve">
+    <value>No, keep them</value>
+  </data>
+  <data name="EjemploExacta" xml:space="preserve">
+    <value>Exact typed confirmation</value>
+  </data>
+  <data name="ExactaDescripcion" xml:space="preserve">
+    <value>Delete a page by typing its slug: the default comparison is exact (&lt;code&gt;StringComparison.Ordinal&lt;/code&gt;), so &lt;code&gt;Guia-de-estilo&lt;/code&gt; does not match. Focus starts in the field; Enter confirms when it matches.</value>
+  </data>
+  <data name="BotonBorrarExacta" xml:space="preserve">
+    <value>Delete the page</value>
+  </data>
+  <data name="TituloBorrarPagina" xml:space="preserve">
+    <value>Delete the page</value>
+  </data>
+  <data name="MensajeBorrarPagina" xml:space="preserve">
+    <value>The page “Style guide”, its history and its incoming links will be deleted. This cannot be undone.</value>
+  </data>
+  <data name="BotonBorrarPagina" xml:space="preserve">
+    <value>Delete the page</value>
+  </data>
+  <data name="EjemploSinMayusculas" xml:space="preserve">
+    <value>Typed confirmation, case-insensitive</value>
+  </data>
+  <data name="SinMayusculasDescripcion" xml:space="preserve">
+    <value>Remove a source by typing its path, ignoring case (&lt;code&gt;TypedTextComparison = StringComparison.OrdinalIgnoreCase&lt;/code&gt;) and with its own label.</value>
+  </data>
+  <data name="BotonRetirarRuta" xml:space="preserve">
+    <value>Remove “{0}”</value>
+  </data>
+  <data name="TituloRetirarFuente" xml:space="preserve">
+    <value>Remove the source</value>
+  </data>
+  <data name="MensajeRetirarFuente" xml:space="preserve">
+    <value>The pages that cite it will stop linking to it and will be marked for review.</value>
+  </data>
+  <data name="BotonRetirar" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="EtiquetaRuta" xml:space="preserve">
+    <value>Type the path {0} (case-insensitive):</value>
+  </data>
+  <data name="EjemploFragmento" xml:space="preserve">
+    <value>Message with RenderFragment</value>
+  </data>
+  <data name="FragmentoDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;MessageContent&lt;/code&gt; accepts markup: lists, bold text, links. It takes priority over &lt;code&gt;Message&lt;/code&gt;.</value>
+  </data>
+  <data name="BotonPublicar3" xml:space="preserve">
+    <value>Publish 3 pages</value>
+  </data>
+  <data name="TituloPublicar" xml:space="preserve">
+    <value>Publish the pages</value>
+  </data>
+  <data name="MensajePublicar" xml:space="preserve">
+    <value>These pages will be published and visible to &lt;strong&gt;all readers&lt;/strong&gt;:</value>
+  </data>
+  <data name="PaginaGuia" xml:space="preserve">
+    <value>Style guide</value>
+  </data>
+  <data name="PaginaGlosario" xml:space="preserve">
+    <value>Glossary</value>
+  </data>
+  <data name="PaginaPreguntas" xml:space="preserve">
+    <value>Frequently asked questions</value>
+  </data>
+  <data name="BotonPublicar" xml:space="preserve">
+    <value>Publish</value>
+  </data>
+  <data name="EjemploIdioma" xml:space="preserve">
+    <value>In another language</value>
+  </data>
+  <data name="IdiomaDescripcion" xml:space="preserve">
+    <value>The default texts come from the library resources (Spanish and English, ADR-007) according to the application culture. The dialog is drawn in the &lt;code&gt;ModalHost&lt;/code&gt; of the layout, outside any &lt;code&gt;Ph4Culture&lt;/code&gt; of the page: &lt;code&gt;Culture&lt;/code&gt; opens it in another language.</value>
+  </data>
+  <data name="BotonIngles" xml:space="preserve">
+    <value>Confirm in Spanish</value>
+  </data>
+  <data name="MensajeIngles" xml:space="preserve">
+    <value>The default texts come from the library resources.</value>
+  </data>
+</root>

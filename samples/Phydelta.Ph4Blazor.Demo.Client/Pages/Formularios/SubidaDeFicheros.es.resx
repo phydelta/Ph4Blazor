@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Subida de ficheros · Formularios · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Subida de ficheros</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;FileDropZone&lt;/code&gt; sustituye a &lt;a href="https://www.dropzonejs.com/"&gt;DropzoneJS&lt;/a&gt; sobre el &lt;code&gt;InputFile&lt;/code&gt; de Blazor: arrastrar y soltar o pulsar para elegir, miniaturas de las imágenes, límites de tipo, tamaño y número, y subida con progreso y cancelación por fichero (&lt;code&gt;OnUpload&lt;/code&gt;). Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="SinInteractividad" xml:space="preserve">
+    <value>Sin interactividad (Static SSR o prerender) cada zona funciona como un &lt;code&gt;&amp;lt;input type="file"&amp;gt;&lt;/code&gt; normal que se envía con un formulario &lt;code&gt;multipart/form-data&lt;/code&gt;: no hay arrastre, miniaturas, progreso ni eventos. Elige otro modo en el selector para probar la subida.</value>
+  </data>
+  <data name="EjemploUnFichero" xml:space="preserve">
+    <value>Un fichero</value>
+  </data>
+  <data name="EjemploUnFicheroDescripcion" xml:space="preserve">
+    <value>Con un solo fichero (&lt;code&gt;MaxFiles="1"&lt;/code&gt; o sin &lt;code&gt;Multiple&lt;/code&gt;), el nuevo sustituye al anterior.</value>
+  </data>
+  <data name="EjemploUnaImagen" xml:space="preserve">
+    <value>Una imagen</value>
+  </data>
+  <data name="EjemploUnaImagenDescripcion" xml:space="preserve">
+    <value>La imagen elegida ocupa la zona, con botones para cambiarla y quitarla (como &lt;code&gt;dropzone-single&lt;/code&gt;). Solo imágenes de hasta 5 MB.</value>
+  </data>
+  <data name="EjemploVariosFicheros" xml:space="preserve">
+    <value>Varios ficheros</value>
+  </data>
+  <data name="EjemploVariosFicherosDescripcion" xml:space="preserve">
+    <value>Hasta cinco ficheros de 2 MB como máximo (PDF, imágenes o texto). Los que no cumplen los límites quedan en la lista con el motivo; mientras se sube un fichero, su botón lo cancela. &lt;code&gt;fallo.txt&lt;/code&gt; simula un error del servidor.</value>
+  </data>
+  <data name="EjemploSinSubidaAutomatica" xml:space="preserve">
+    <value>Sin subida automática y en un formulario</value>
+  </data>
+  <data name="EjemploSinSubidaAutomaticaDescripcion" xml:space="preserve">
+    <value>Con &lt;code&gt;AutoUpload="false"&lt;/code&gt; los ficheros esperan a &lt;code&gt;UploadAsync()&lt;/code&gt;. Con &lt;code&gt;@bind-Value&lt;/code&gt; el modelo recibe los ficheros aceptados y se validan con el formulario.</value>
+  </data>
+  <data name="Adjuntos" xml:space="preserve">
+    <value>Adjuntos</value>
+  </data>
+  <data name="AlMenosUnFichero" xml:space="preserve">
+    <value>Al menos un fichero.</value>
+  </data>
+  <data name="Subir" xml:space="preserve">
+    <value>Subir</value>
+  </data>
+  <data name="FalloSimulado" xml:space="preserve">
+    <value>El servidor ha rechazado el fichero (simulado).</value>
+  </data>
+  <data name="Rechazado" xml:space="preserve">
+    <value>Rechazado {0}: {1}</value>
+  </data>
+  <data name="Anadido" xml:space="preserve">
+    <value>Añadido {0}</value>
+  </data>
+  <data name="Quitado" xml:space="preserve">
+    <value>Quitado {0}</value>
+  </data>
+</root>

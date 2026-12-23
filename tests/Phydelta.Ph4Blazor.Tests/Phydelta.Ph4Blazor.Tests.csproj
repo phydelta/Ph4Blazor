@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <!-- xUnit v3: the test projects are executables. They run with dotnet test in
+         Microsoft.Testing.Platform mode (global.json) or directly with dotnet run. -->
+    <OutputType>Exe</OutputType>
+    <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
+    <!-- The test API is not documented. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="bunit" />
+    <PackageReference Include="coverlet.MTP" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor/Phydelta.Ph4Blazor.csproj" />
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Icons/Phydelta.Ph4Blazor.Icons.csproj" />
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Themes.Phoenix/Phydelta.Ph4Blazor.Themes.Phoenix.csproj" />
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Themes.Bootstrap/Phydelta.Ph4Blazor.Themes.Bootstrap.csproj" />
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.QuickGrid/Phydelta.Ph4Blazor.Integrations.QuickGrid.csproj" />
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.Editor/Phydelta.Ph4Blazor.Integrations.Editor.csproj" />
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.CodeEditor/Phydelta.Ph4Blazor.Integrations.CodeEditor.csproj" />
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.Diagrams/Phydelta.Ph4Blazor.Integrations.Diagrams.csproj" />
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.Gantt/Phydelta.Ph4Blazor.Integrations.Gantt.csproj" />
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.Maps/Phydelta.Ph4Blazor.Integrations.Maps.csproj" />
+
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.Calendar/Phydelta.Ph4Blazor.Integrations.Calendar.csproj" />
+
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Charts/Phydelta.Ph4Blazor.Charts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Bunit" />
+    <Using Include="Xunit" />
+    <Using Include="Phydelta.Ph4Blazor.Tests.Infrastructure" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,96 @@
+@page "/formularios/valoracion"
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject IStringLocalizer<Valoracion> Localizador
+
+@* The rater-js examples (with starSize 32 and step 0.5). Without
+   @rendermode: the mode is chosen by the header selector (App.razor). In Static SSR the radios are seen as radios
+   native and are sent with the form. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<EditForm Model="_opinion" FormName="valoracion" OnSubmit="Enviar">
+  <Ejemplo Titulo="@T["EjemploSencillo"]" Codigo="@CodigoEjemplo">
+    <Rating @bind-Value="_opinion.Estrellas" AllowHalf="true" Size="Size.Large" aria-label="@T["Titulo"]" class="d-block" />
+    <p class="mt-2 mb-0" role="status">@T["Valor", _opinion.Estrellas]</p>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploEnUnFormulario"]" Codigo="@CodigoFormulario">
+    <Descripcion>@T.Html("EjemploEnUnFormularioDescripcion")</Descripcion>
+    <ChildContent>
+      <FormField Label="@T["Atencion"]" Group="true" Help="@T["DeUnoACinco"]">
+        <Rating @bind-Value="_opinion.Servicio" />
+      </FormField>
+      <FormField Label="@T["Limpieza"]" Group="true" BottomMargin="false">
+        <Rating @bind-Value="_opinion.Limpieza" Clearable="true" Size="Size.Small" />
+      </FormField>
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploSoloLectura"]" Codigo="@CodigoSoloLectura">
+    <Descripcion>@T["EjemploSoloLecturaDescripcion"]</Descripcion>
+    <ChildContent>
+      <div class="d-flex flex-column gap-2">
+        <Rating Value="4.5m" ReadOnly="true" Size="Size.Small" />
+        <Rating Value="3" ReadOnly="true" />
+        <Rating Value="2.5m" ReadOnly="true" Size="Size.Large" />
+      </div>
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploIconosPropios"]" Codigo="@CodigoIconos">
+    <Rating Value="3" ReadOnly="true" class="text-danger" Icon="CorazonLleno" EmptyIcon="CorazonVacio" />
+  </Ejemplo>
+
+  <Button Type="ButtonType.Submit" Color="Color.Primary">@T["Enviar"]</Button>
+  @if (_enviado)
+  {
+    <p class="mt-3" role="status">@T["Enviado", _opinion.Estrellas, _opinion.Servicio, _opinion.Limpieza?.ToString() ?? T["SinValorar"]]</p>
+  }
+</EditForm>
+
+<TablaDeParametros Tipo="typeof(Rating<>)" />
+
+@code {
+    private const string CodigoEjemplo = """<Rating @bind-Value="review.Stars" AllowHalf="true" Size="Size.Large" aria-label="Rating" />""";
+
+    private const string CodigoFormulario = """
+        <FormField Label="Service" Group="true" Help="From 1 to 5 stars.">
+          <Rating @bind-Value="review.Service" />
+        </FormField>
+        <FormField Label="Cleanliness" Group="true">
+          <Rating @bind-Value="review.Cleanliness" Clearable="true" Size="Size.Small" />
+        </FormField>
+        """;
+
+    private const string CodigoSoloLectura = """<Rating Value="4.5m" ReadOnly="true" Size="Size.Small" />""";
+
+    private const string CodigoIconos = """
+        <Rating Value="3" ReadOnly="true" class="text-danger" Icon="HeartFilled" EmptyIcon="HeartEmpty" />
+
+        @code {
+            private static readonly RenderFragment HeartFilled = @<Icon Source='@FontAwesomeIcons.Solid("heart")' />;
+            private static readonly RenderFragment HeartEmpty = @<Icon Source='@FontAwesomeIcons.Regular("heart")' />;
+        }
+        """;
+
+    private static readonly RenderFragment CorazonLleno = @<Icon Source='@FontAwesomeIcons.Solid("heart")' />;
+
+    private static readonly RenderFragment CorazonVacio = @<Icon Source='@FontAwesomeIcons.Regular("heart")' />;
+
+    [SupplyParameterFromForm(FormName = "valoracion")]
+    private Opinion? Input { get; set; }
+
+    private Opinion _opinion = new();
+    private bool _enviado;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    protected override void OnInitialized() => _opinion = Input ??= new();
+
+    private void Enviar() => _enviado = true;
+}

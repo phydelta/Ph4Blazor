@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Graph · Charts · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Graph</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Links between notes with the &lt;code&gt;graph&lt;/code&gt; series: force layout, one category per note type (click the legend to filter), directed edges, zoom with the wheel and panning by dragging the background. Hovering over a node highlights its neighbours; clicking it sends its data to C#. “New data” changes the nodes with &lt;code&gt;SetOptionAsync&lt;/code&gt; without recreating the chart. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EnlacesEntreNotas" xml:space="preserve">
+    <value>Links between notes</value>
+  </data>
+  <data name="Nodos" xml:space="preserve">
+    <value>Nodes</value>
+  </data>
+  <data name="DatosNuevos" xml:space="preserve">
+    <value>New data</value>
+  </data>
+  <data name="OcultarEtiquetas" xml:space="preserve">
+    <value>Hide labels</value>
+  </data>
+  <data name="MostrarEtiquetas" xml:space="preserve">
+    <value>Show labels</value>
+  </data>
+  <data name="AriaGrafo" xml:space="preserve">
+    <value>Link graph between {0} notes</value>
+  </data>
+  <data name="GrafoNota" xml:space="preserve">
+    <value>Link graph between {0} notes in {1} categories. Needs interactivity.</value>
+  </data>
+  <data name="NodoSeleccionado" xml:space="preserve">
+    <value>Selected node</value>
+  </data>
+  <data name="PulsaUnNodo" xml:space="preserve">
+    <value>Click a node.</value>
+  </data>
+  <data name="Nombre" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Categoria" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Enlaces" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="Datos" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="CategoriasVisibles" xml:space="preserve">
+    <value>Visible categories</value>
+  </data>
+  <data name="Notas" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="CategoriaProyectos" xml:space="preserve">
+    <value>Projects</value>
+  </data>
+  <data name="CategoriaAreas" xml:space="preserve">
+    <value>Areas</value>
+  </data>
+  <data name="CategoriaRecursos" xml:space="preserve">
+    <value>Resources</value>
+  </data>
+  <data name="CategoriaArchivo" xml:space="preserve">
+    <value>Archive</value>
+  </data>
+  <data name="CategoriaDiario" xml:space="preserve">
+    <value>Journal</value>
+  </data>
+  <data name="SingularProyecto" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="SingularArea" xml:space="preserve">
+    <value>Area</value>
+  </data>
+  <data name="SingularRecurso" xml:space="preserve">
+    <value>Resource</value>
+  </data>
+  <data name="SingularArchivo" xml:space="preserve">
+    <value>Archive</value>
+  </data>
+  <data name="SingularDiario" xml:space="preserve">
+    <value>Journal entry</value>
+  </data>
+</root>

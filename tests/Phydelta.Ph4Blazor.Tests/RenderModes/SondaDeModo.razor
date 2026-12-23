@@ -1,0 +1,4 @@
+@* Exposes the render-mode helpers of Ph4ComponentBase so they can be tested. *@
+@inherits Ph4ComponentBase
+
+<span data-static="@(IsStaticRendering ? "true" : "false")" data-prerender="@(IsPrerendering ? "true" : "false")"></span>

@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Líneas · Gráficos · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Líneas</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Series &lt;code&gt;line&lt;/code&gt; de ECharts: básica, de área, apiladas, con marcas, por tramos, escalonada, con degradado, dinámica, logarítmica y con un &lt;code&gt;dataset&lt;/code&gt; compartido con una tarta. Las opciones sencillas están tipadas (&lt;code&gt;EChartOptions&lt;/code&gt;) y las complejas, en JSON. Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="LineaBasica" xml:space="preserve">
+    <value>Línea básica</value>
+  </data>
+  <data name="AriaBasica" xml:space="preserve">
+    <value>Línea básica: valores por mes</value>
+  </data>
+  <data name="LineaConArea" xml:space="preserve">
+    <value>Línea con área</value>
+  </data>
+  <data name="AriaLineaConArea" xml:space="preserve">
+    <value>Línea con área degradada: valores por mes</value>
+  </data>
+  <data name="LineasApiladas" xml:space="preserve">
+    <value>Líneas apiladas</value>
+  </data>
+  <data name="AriaLineasApiladas" xml:space="preserve">
+    <value>Líneas apiladas: ventas de cinco productos por día de la semana</value>
+  </data>
+  <data name="AreasApiladas" xml:space="preserve">
+    <value>Áreas apiladas</value>
+  </data>
+  <data name="AriaAreasApiladas" xml:space="preserve">
+    <value>Áreas apiladas: ventas de cinco productos por día de la semana</value>
+  </data>
+  <data name="LineaConMarcas" xml:space="preserve">
+    <value>Línea con marcas</value>
+  </data>
+  <data name="AriaMarcas" xml:space="preserve">
+    <value>Temperaturas máximas y mínimas de la semana con marcas de máximo, mínimo y media</value>
+  </data>
+  <data name="AreaPorTramos" xml:space="preserve">
+    <value>Área por tramos</value>
+  </data>
+  <data name="AriaTramos" xml:space="preserve">
+    <value>Línea suavizada con dos tramos del área resaltados</value>
+  </data>
+  <data name="LineaEscalonada" xml:space="preserve">
+    <value>Línea escalonada</value>
+  </data>
+  <data name="AriaEscalonada" xml:space="preserve">
+    <value>Tres líneas escalonadas: al inicio, en medio y al final</value>
+  </data>
+  <data name="LineaConDegradado" xml:space="preserve">
+    <value>Línea con degradado</value>
+  </data>
+  <data name="AriaDegradado" xml:space="preserve">
+    <value>Línea diaria de junio y julio con color degradado</value>
+  </data>
+  <data name="LineaDinamica" xml:space="preserve">
+    <value>Línea dinámica</value>
+  </data>
+  <data name="AriaDinamica" xml:space="preserve">
+    <value>Línea dinámica: serie temporal que avanza cada segundo</value>
+  </data>
+  <data name="DinamicaNota" xml:space="preserve">
+    <value>Serie temporal que avanza cada segundo. Necesita interactividad.</value>
+  </data>
+  <data name="EscalaLogaritmica" xml:space="preserve">
+    <value>Escala logarítmica</value>
+  </data>
+  <data name="AriaLogaritmica" xml:space="preserve">
+    <value>Potencias de 3, de 2 y de un medio en escala logarítmica</value>
+  </data>
+  <data name="DatasetCompartido" xml:space="preserve">
+    <value>Dataset compartido</value>
+  </data>
+  <data name="AriaDataset" xml:space="preserve">
+    <value>Ventas de cuatro productos de 2012 a 2017 en líneas y reparto de 2012 en una tarta</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Mes1" xml:space="preserve">
+    <value>Enero</value>
+  </data>
+  <data name="Mes2" xml:space="preserve">
+    <value>Febrero</value>
+  </data>
+  <data name="Mes3" xml:space="preserve">
+    <value>Marzo</value>
+  </data>
+  <data name="Mes4" xml:space="preserve">
+    <value>Abril</value>
+  </data>
+  <data name="Mes5" xml:space="preserve">
+    <value>Mayo</value>
+  </data>
+  <data name="Mes6" xml:space="preserve">
+    <value>Junio</value>
+  </data>
+  <data name="Mes7" xml:space="preserve">
+    <value>Julio</value>
+  </data>
+  <data name="Mes8" xml:space="preserve">
+    <value>Agosto</value>
+  </data>
+  <data name="Mes9" xml:space="preserve">
+    <value>Septiembre</value>
+  </data>
+  <data name="Mes10" xml:space="preserve">
+    <value>Octubre</value>
+  </data>
+  <data name="Mes11" xml:space="preserve">
+    <value>Noviembre</value>
+  </data>
+  <data name="Mes12" xml:space="preserve">
+    <value>Diciembre</value>
+  </data>
+  <data name="Dia1" xml:space="preserve">
+    <value>Lunes</value>
+  </data>
+  <data name="Dia2" xml:space="preserve">
+    <value>Martes</value>
+  </data>
+  <data name="Dia3" xml:space="preserve">
+    <value>Miércoles</value>
+  </data>
+  <data name="Dia4" xml:space="preserve">
+    <value>Jueves</value>
+  </data>
+  <data name="Dia5" xml:space="preserve">
+    <value>Viernes</value>
+  </data>
+  <data name="Dia6" xml:space="preserve">
+    <value>Sábado</value>
+  </data>
+  <data name="Dia7" xml:space="preserve">
+    <value>Domingo</value>
+  </data>
+  <data name="MesCorto1" xml:space="preserve">
+    <value>ene</value>
+  </data>
+  <data name="MesCorto2" xml:space="preserve">
+    <value>feb</value>
+  </data>
+  <data name="MesCorto3" xml:space="preserve">
+    <value>mar</value>
+  </data>
+  <data name="MesCorto4" xml:space="preserve">
+    <value>abr</value>
+  </data>
+  <data name="MesCorto5" xml:space="preserve">
+    <value>may</value>
+  </data>
+  <data name="MesCorto6" xml:space="preserve">
+    <value>jun</value>
+  </data>
+  <data name="MesCorto7" xml:space="preserve">
+    <value>jul</value>
+  </data>
+  <data name="MesCorto8" xml:space="preserve">
+    <value>ago</value>
+  </data>
+  <data name="MesCorto9" xml:space="preserve">
+    <value>sep</value>
+  </data>
+  <data name="MesCorto10" xml:space="preserve">
+    <value>oct</value>
+  </data>
+  <data name="MesCorto11" xml:space="preserve">
+    <value>nov</value>
+  </data>
+  <data name="MesCorto12" xml:space="preserve">
+    <value>dic</value>
+  </data>
+  <data name="FechaCorta" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="ProductoMatcha" xml:space="preserve">
+    <value>Matcha latte</value>
+  </data>
+  <data name="ProductoTe" xml:space="preserve">
+    <value>Té con leche</value>
+  </data>
+  <data name="ProductoCacaoQueso" xml:space="preserve">
+    <value>Cacao con queso</value>
+  </data>
+  <data name="ProductoBrownieQueso" xml:space="preserve">
+    <value>Brownie de queso</value>
+  </data>
+  <data name="ProductoCacaoMatcha" xml:space="preserve">
+    <value>Cacao matcha</value>
+  </data>
+  <data name="ProductoBrownieNueces" xml:space="preserve">
+    <value>Brownie de nueces</value>
+  </data>
+  <data name="Maxima" xml:space="preserve">
+    <value>Máxima</value>
+  </data>
+  <data name="Minima" xml:space="preserve">
+    <value>Mínima</value>
+  </data>
+  <data name="Media" xml:space="preserve">
+    <value>Media</value>
+  </data>
+  <data name="MinimaSemana" xml:space="preserve">
+    <value>Mínima de la semana</value>
+  </data>
+  <data name="Max" xml:space="preserve">
+    <value>Máx.</value>
+  </data>
+  <data name="PuntoMasAlto" xml:space="preserve">
+    <value>Punto más alto</value>
+  </data>
+  <data name="AlInicio" xml:space="preserve">
+    <value>Al inicio</value>
+  </data>
+  <data name="EnMedio" xml:space="preserve">
+    <value>En medio</value>
+  </data>
+  <data name="AlFinal" xml:space="preserve">
+    <value>Al final</value>
+  </data>
+  <data name="Potencias3" xml:space="preserve">
+    <value>Potencias de 3</value>
+  </data>
+  <data name="Potencias2" xml:space="preserve">
+    <value>Potencias de 2</value>
+  </data>
+  <data name="PotenciasMedio" xml:space="preserve">
+    <value>Potencias de 1/2</value>
+  </data>
+</root>

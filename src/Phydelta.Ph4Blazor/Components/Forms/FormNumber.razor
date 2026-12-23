@@ -1,0 +1,20 @@
+@namespace Phydelta.Ph4Blazor
+@typeparam TValue
+@inherits FormControlBase<TValue>
+
+<InputNumber TValue="TValue" @attributes="AdditionalAttributes" id="@ControlId"
+             class="@ControlClass(new CssBuilder(StyleProvider.FormInput(CurrentSize)).AddClass(StyleProvider.InputSpinNone(), !SpinButtons).Build())"
+             style="@CombineStyle((string?)null)" placeholder="@EffectivePlaceholder" aria-describedby="@DescribedBy" disabled="@IsDisabled" readonly="@IsReadOnly"
+             Value="@Value" ValueChanged="ValueChanged" ValueExpression="ValueExpression" DisplayName="@DisplayName"
+             ParsingErrorMessage="@(ParsingErrorMessage ?? GetText(Ph4TextKeys.ValidationNumber))" />
+
+@code {
+    /// <summary>Whether the browser's arrows are visible. Default <see langword="true"/>; <see langword="false"/> adds <c>input-spin-none</c>.</summary>
+    [Parameter] public bool SpinButtons { get; set; } = true;
+
+        /// <summary>
+        /// Message if the text is not a number (<c>{0}</c> = field name). Without a value, the localized text
+        /// (<see cref="Localization.Ph4TextKeys.ValidationNumber"/>).
+        /// </summary>
+    [Parameter] public string? ParsingErrorMessage { get; set; }
+}

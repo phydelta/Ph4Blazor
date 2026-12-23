@@ -1,0 +1,49 @@
+@* Scrollspy for ScrollspyTests: a Nav and a ListGroup with anchors, @bind-ActiveSection against the test state. *@
+<Scrollspy @ref="Scrollspy" ActiveSection="@ActiveSection" ActiveSectionChanged="CambiarAsync" Offset="Offset" Smooth="Smooth"
+           ContainerId="@ContainerId" Class="@Class" data-prueba="scrollspy">
+  <Nav Variant="NavVariant.Pills" Vertical="true">
+    @foreach (var seccion in Secciones)
+    {
+      <NavItem @key="seccion" Href="@($"#{seccion}")">@seccion</NavItem>
+    }
+    <NavItem Href="otra-pagina">Otra página</NavItem>
+    <NavItem Href="#portada" Active="true">Portada</NavItem>
+  </Nav>
+  @if (ConLista)
+  {
+    <ListGroup Actionable="true">
+      <ListGroupItem Href="#uno">Uno (lista)</ListGroupItem>
+    </ListGroup>
+  }
+  @foreach (var seccion in Secciones)
+  {
+    <h3 id="@seccion">@seccion</h3>
+  }
+</Scrollspy>
+
+@code {
+    public Scrollspy Scrollspy { get; private set; } = default!;
+
+    public List<string?> Cambios { get; } = [];
+
+    [Parameter] public string[] Secciones { get; set; } = ["uno", "dos", "tres"];
+
+    [Parameter] public string? ActiveSection { get; set; }
+
+    [Parameter] public int Offset { get; set; }
+
+    [Parameter] public bool Smooth { get; set; }
+
+    [Parameter] public string? ContainerId { get; set; }
+
+    [Parameter] public bool ConLista { get; set; } = true;
+
+    [Parameter] public string? Class { get; set; }
+
+    private Task CambiarAsync(string? seccion)
+    {
+        ActiveSection = seccion;
+        Cambios.Add(seccion);
+        return Task.CompletedTask;
+    }
+}

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Barra superior · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Barra superior</value>
+  </data>
+  <data name="Subtitulo" xml:space="preserve">
+    <value>SearchBox, NotificationDropdown, UserDropdown, AppLauncher y ThemeToggle en NavbarIcons.</value>
+  </data>
+  <data name="Inicio" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="Layout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="BarraSuperior" xml:space="preserve">
+    <value>Barra superior</value>
+  </data>
+  <data name="Shell" xml:space="preserve">
+    <value>Shell</value>
+  </data>
+  <data name="Personalizacion" xml:space="preserve">
+    <value>Personalización</value>
+  </data>
+  <data name="EjemploDeNavbarIcons" xml:space="preserve">
+    <value>Ejemplo de NavbarIcons</value>
+  </data>
+  <data name="EjemploDeNavbarIconsEstrecha" xml:space="preserve">
+    <value>Ejemplo de NavbarIcons estrecha</value>
+  </data>
+  <data name="DescripcionIconos" xml:space="preserve">
+    <value>Los iconos del final de la barra (&lt;code&gt;NavbarIcons&lt;/code&gt;): interruptor de tema, notificaciones, lanzador de aplicaciones y menú del usuario. Cada widget se envuelve en su &lt;code&gt;&amp;lt;li class="nav-item"&amp;gt;&lt;/code&gt;. Con la barra estrecha (&lt;code&gt;Slim&lt;/code&gt;, o la forma del tema) usan la variante estrecha: iconos pequeños, el interruptor con texto y el nombre del usuario en lugar del avatar. Arriba, la barra normal; debajo, la estrecha.</value>
+  </data>
+  <data name="DescripcionBusqueda" xml:space="preserve">
+    <value>La búsqueda de la barra (&lt;code&gt;SearchBox&lt;/code&gt;): espera 300 ms tras la última tecla, busca de forma asíncrona y cancelable y muestra los resultados por grupos con el total. Flechas para recorrerlos, Intro para elegir (o enviar la búsqueda a &lt;code&gt;/buscar&lt;/code&gt;), Escape para cerrar y el aspa para vaciar. Prueba «bot», «tab» o «menú». Sin texto y con el foco muestra &lt;code&gt;EmptyContent&lt;/code&gt; (las búsquedas recientes). El segundo ejemplo usa una plantilla con avatar, como una búsqueda de «miembros», sin redondear y sin espera.</value>
+  </data>
+  <data name="BuscarPaginas" xml:space="preserve">
+    <value>Buscar páginas…</value>
+  </data>
+  <data name="BuscarMiembros" xml:space="preserve">
+    <value>Buscar miembros…</value>
+  </data>
+  <data name="BuscarMiembrosAria" xml:space="preserve">
+    <value>Buscar miembros</value>
+  </data>
+  <data name="Miembros" xml:space="preserve">
+    <value>Miembros</value>
+  </data>
+  <data name="TextoYElegido" xml:space="preserve">
+    <value>Texto: «{0}» · Último resultado elegido: {1}</value>
+  </data>
+  <data name="BusquedasRecientes" xml:space="preserve">
+    <value>Búsquedas recientes</value>
+  </data>
+  <data name="Botones" xml:space="preserve">
+    <value>Botones</value>
+  </data>
+  <data name="MenusDesplegables" xml:space="preserve">
+    <value>Menús desplegables</value>
+  </data>
+  <data name="DescripcionNotificaciones" xml:space="preserve">
+    <value>La campana: tarjeta con las notificaciones (leídas y sin leer), «Marcar todas como leídas», el «…» de cada una para marcarla como leída o no leída y el enlace al historial. El componente no cambia la lista: avisa con &lt;code&gt;OnReadChanged&lt;/code&gt;/&lt;code&gt;OnMarkAllAsRead&lt;/code&gt; y la página la actualiza. Sin leer: &lt;strong id="sin-leer"&gt;{0}&lt;/strong&gt;. A la derecha, con una plantilla de elemento y sin notificaciones.</value>
+  </data>
+  <data name="Avisos" xml:space="preserve">
+    <value>Avisos</value>
+  </data>
+  <data name="Vacio" xml:space="preserve">
+    <value>Vacío</value>
+  </data>
+  <data name="NotificacionesVacio" xml:space="preserve">
+    <value>Notificaciones (vacío)</value>
+  </data>
+  <data name="DescripcionUsuario" xml:space="preserve">
+    <value>El menú del usuario: avatar, nombre, contenido libre (un campo de estado), enlaces con icono (uno deshabilitado), enlaces del pie, el cierre de sesión como &lt;strong&gt;hueco&lt;/strong&gt; (&lt;code&gt;SignOut&lt;/code&gt;, aquí un formulario) y enlaces legales. Sin imagen usa las iniciales.</value>
+  </data>
+  <data name="ActualizaTuEstado" xml:space="preserve">
+    <value>Actualiza tu estado</value>
+  </data>
+  <data name="Estado" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="CerrarSesion" xml:space="preserve">
+    <value>Cerrar sesión</value>
+  </data>
+  <data name="Privacidad" xml:space="preserve">
+    <value>Privacidad</value>
+  </data>
+  <data name="Cookies" xml:space="preserve">
+    <value>Cookies</value>
+  </data>
+  <data name="DescripcionAplicaciones" xml:space="preserve">
+    <value>El lanzador de aplicaciones: rejilla de tres columnas con el logotipo o el icono y el nombre de cada aplicación.</value>
+  </data>
+  <data name="DescripcionInterruptor" xml:space="preserve">
+    <value>El interruptor de tema de la barra (&lt;code&gt;ToggleThemeBtn&lt;/code&gt; y &lt;code&gt;ToggleThemeBtnSlim&lt;/code&gt;): normal y estrecho. Funciona en todos los modos (sin interactividad lo maneja el script del tema).</value>
+  </data>
+</root>

@@ -1,0 +1,64 @@
+# Continuous integration: restore, build, test and pack the solution (docs/workflow.md).
+# Required check to merge a pull request into main: "build-and-test".
+# Runs inside the .NET 11 SDK Alpine image, the same environment as the release workflow.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/dotnet/sdk:11.0-alpine
+    timeout-minutes: 30
+    env:
+      DOTNET_NOLOGO: "1"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      NUGET_PACKAGES: /root/.nuget/packages
+    steps:
+      # Node must be installed BEFORE actions/checkout (JavaScript actions run inside the container).
+      # npm is also needed by the SCSS pipeline of Phydelta.Ph4Blazor.Themes.Phoenix.
+      - name: Prepare the environment (Node, npm, git, ICU, grep, unzip)
+        run: apk add --no-cache git nodejs npm icu-libs grep unzip
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Mark the workspace as safe for git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      # ADR-014: "Phoenix" only in the Phoenix theme and the allowed files (ci/comprobar-marca.sh).
+      - name: Check branding
+        run: sh ci/comprobar-marca.sh
+
+      - name: Restore, build, test and pack
+        run: sh ci/build-y-test.sh
+
+      - name: Audit the public packages
+        run: sh ci/auditar-paquetes.sh
+
+      - name: Upload test results (trx)
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults/
+          if-no-files-found: ignore
+
+      - name: Upload packages (nupkg)
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: artifacts/nupkg/
+          if-no-files-found: ignore

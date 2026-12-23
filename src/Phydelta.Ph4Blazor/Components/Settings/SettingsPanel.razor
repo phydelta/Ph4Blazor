@@ -1,0 +1,188 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@implements IDisposable
+@inject ThemeState Theme
+
+<Offcanvas @attributes="AdditionalAttributes" Id="@PanelId" Class="@CombineClass(StyleProvider.SettingsPanel())" Style="@Style"
+           Placement="Placement.End" Visible="_visible" VisibleChanged="OnOffcanvasVisibleChangedAsync">
+  <OffcanvasHeader Dismissible="false" Class="@StyleProvider.SettingsPanelHeader()">
+    <div class="@StyleProvider.SettingsPanelHeaderTop()">
+      <div>
+        <OffcanvasTitle Class="@StyleProvider.SettingsPanelTitle()">
+          <span class="@StyleProvider.SettingsPanelTitleIcon()" aria-hidden="true">@PaletteIcon</span>@_labels.Title
+        </OffcanvasTitle>
+        @if (!string.IsNullOrEmpty(_labels.Subtitle))
+        {
+          <p class="@StyleProvider.SettingsPanelSubtitle()">@_labels.Subtitle</p>
+        }
+      </div>
+      @if (!IsStaticRendering)
+      {
+        <button type="button" class="@StyleProvider.SettingsPanelCloseButton()" aria-label="@_labels.Close" @onclick="HideAsync">@CloseIcon</button>
+      }
+      else if (CloseHref is not null)
+      {
+        @* Static SSR: the X would do nothing; with CloseHref it is a link to the page without the open panel. *@
+        <a class="@StyleProvider.SettingsPanelCloseButton()" href="@CloseHref" aria-label="@_labels.Close">@CloseIcon</a>
+      }
+    </div>
+    @if (ShowReset)
+    {
+      <button type="button" class="@StyleProvider.SettingsPanelResetButton()" data-p4b-theme-reset="@(HandledByScript ? string.Empty : null)"
+              @onclick="ResetAsync">
+        <span class="@StyleProvider.SettingsPanelResetIcon()" aria-hidden="true">@ResetIcon</span>@_labels.Reset
+      </button>
+    }
+  </OffcanvasHeader>
+  <OffcanvasBody Class="@StyleProvider.SettingsPanelBody()">
+    @{
+        var settings = Theme.Settings;
+        var first = true;
+    }
+    @if (ShowColorScheme)
+    {
+      <div class="@StyleProvider.SettingsPanelItem(first)" data-p4b-setting-section="@ThemeSettingsSerializer.ColorSchemeKey">
+        <h5 class="@StyleProvider.SettingsPanelItemTitle()" id="@SectionId(ThemeSettingsSerializer.ColorSchemeKey)">@_labels.ColorScheme</h5>
+        @(RenderOptions(ThemeSettingsSerializer.ColorSchemeKey, 3, disabled: false, hint: null,
+            [
+                Option(ColorScheme.Light, _labels.Light, settings.ColorScheme, v => s => s with { ColorScheme = v }),
+                Option(ColorScheme.Dark, _labels.Dark, settings.ColorScheme, v => s => s with { ColorScheme = v }),
+                Option(ColorScheme.Auto, _labels.Auto, settings.ColorScheme, v => s => s with { ColorScheme = v }),
+            ]))
+      </div>
+      first = false;
+    }
+    @if (ShowRtl)
+    {
+      var rtlId = SectionId(ThemeSettingsSerializer.RtlKey);
+      <div class="@StyleProvider.SettingsPanelSwitchItem()" data-p4b-setting-section="@ThemeSettingsSerializer.RtlKey">
+        <div class="@StyleProvider.SettingsPanelSwitchRow()">
+          <h5 class="@StyleProvider.SettingsPanelItemTitle(compact: true)" id="@rtlId">@_labels.Rtl</h5>
+          <div class="@StyleProvider.SettingsPanelSwitch()">
+            <input class="@StyleProvider.SettingsPanelSwitchInput()" type="checkbox" role="switch" id="@($"{rtlId}-input")"
+                   checked="@settings.IsRtl" aria-labelledby="@rtlId" aria-describedby="@($"{rtlId}-description")"
+                   data-p4b-theme-setting="@(HandledByScript ? ThemeSettingsSerializer.RtlKey : null)"
+                   @onchange="OnRtlChangedAsync" />
+          </div>
+        </div>
+        <p class="@StyleProvider.SettingsPanelItemDescription()" id="@($"{rtlId}-description")">@_labels.RtlDescription</p>
+      </div>
+      first = false;
+    }
+    @if (ShowNavigationType)
+    {
+      <div class="@StyleProvider.SettingsPanelItem(first)" data-p4b-setting-section="@ThemeSettingsSerializer.NavigationTypeKey">
+        <h5 class="@StyleProvider.SettingsPanelItemTitle()" id="@SectionId(ThemeSettingsSerializer.NavigationTypeKey)">@_labels.NavigationType</h5>
+        @(RenderOptions(ThemeSettingsSerializer.NavigationTypeKey, 2, disabled: false, hint: null,
+            [
+                Option(NavbarPosition.Vertical, _labels.Vertical, settings.NavbarPosition, v => s => s with { NavbarPosition = v }),
+                Option(NavbarPosition.Horizontal, _labels.Horizontal, settings.NavbarPosition, v => s => s with { NavbarPosition = v }),
+                Option(NavbarPosition.Combo, _labels.Combo, settings.NavbarPosition, v => s => s with { NavbarPosition = v }),
+                Option(NavbarPosition.Dual, _labels.Dual, settings.NavbarPosition, v => s => s with { NavbarPosition = v }),
+            ]))
+      </div>
+      first = false;
+    }
+    @if (ShowVerticalNavbarAppearance)
+    {
+      <div class="@StyleProvider.SettingsPanelItem(first)" data-p4b-setting-section="@ThemeSettingsSerializer.VerticalAppearanceKey">
+        <h5 class="@StyleProvider.SettingsPanelItemTitle()" id="@SectionId(ThemeSettingsSerializer.VerticalAppearanceKey)">@_labels.VerticalNavbarAppearance</h5>
+        @(RenderOptions(ThemeSettingsSerializer.VerticalAppearanceKey, 2, disabled: IsVerticalAppearanceDisabled(settings),
+            hint: _labels.VerticalNavbarAppearanceUnavailable,
+            [
+                Option(NavbarAppearance.Default, _labels.DefaultOption, settings.NavbarVerticalStyle, v => s => s with { NavbarVerticalStyle = v }),
+                Option(NavbarAppearance.Darker, _labels.Darker, settings.NavbarVerticalStyle, v => s => s with { NavbarVerticalStyle = v }),
+            ]))
+      </div>
+      first = false;
+    }
+    @if (ShowTopNavbarShape)
+    {
+      <div class="@StyleProvider.SettingsPanelItem(first)" data-p4b-setting-section="@ThemeSettingsSerializer.TopShapeKey">
+        <h5 class="@StyleProvider.SettingsPanelItemTitle()" id="@SectionId(ThemeSettingsSerializer.TopShapeKey)">@_labels.TopNavbarShape</h5>
+        @(RenderOptions(ThemeSettingsSerializer.TopShapeKey, 2, disabled: IsTopShapeDisabled(settings), hint: _labels.TopNavbarShapeUnavailable,
+            [
+                Option(NavbarTopShape.Default, _labels.DefaultOption, settings.NavbarTopShape, v => s => s with { NavbarTopShape = v }),
+                Option(NavbarTopShape.Slim, _labels.Slim, settings.NavbarTopShape, v => s => s with { NavbarTopShape = v }),
+            ]))
+      </div>
+      first = false;
+    }
+    @if (ShowTopNavbarAppearance)
+    {
+      <div class="@StyleProvider.SettingsPanelItem(first)" data-p4b-setting-section="@ThemeSettingsSerializer.TopAppearanceKey">
+        <h5 class="@StyleProvider.SettingsPanelItemTitle()" id="@SectionId(ThemeSettingsSerializer.TopAppearanceKey)">@_labels.TopNavbarAppearance</h5>
+        @(RenderOptions(ThemeSettingsSerializer.TopAppearanceKey, 2, disabled: false, hint: null,
+            [
+                Option(NavbarAppearance.Default, _labels.DefaultOption, settings.NavbarTopStyle, v => s => s with { NavbarTopStyle = v }),
+                Option(NavbarAppearance.Darker, _labels.Darker, settings.NavbarTopStyle, v => s => s with { NavbarTopStyle = v }),
+            ]))
+      </div>
+    }
+    @ChildContent
+  </OffcanvasBody>
+</Offcanvas>
+@if (ShowToggle)
+{
+  @if (!IsStaticRendering)
+  {
+    <button type="button" class="@StyleProvider.SettingsToggle()" aria-controls="@PanelId" aria-expanded="@(_visible ? "true" : "false")"
+            aria-label="@_labels.ToggleLabel" @onclick="ToggleAsync">@RenderToggleContent()</button>
+  }
+  else if (ToggleHref is not null)
+  {
+    @* Static SSR: the panel cannot be opened; with ToggleHref it is a link to a page that shows it (Visible="true"). *@
+    <a class="@StyleProvider.SettingsToggle()" href="@ToggleHref" aria-label="@_labels.ToggleLabel">@RenderToggleContent()</a>
+  }
+}
+
+@code {
+    private RenderFragment RenderOptions(string key, int perRow, bool disabled, string? hint, IReadOnlyList<SettingOption> options) => __builder =>
+    {
+        <div class="@StyleProvider.SettingsPanelOptions()" role="radiogroup" aria-labelledby="@SectionId(key)"
+             aria-describedby="@(disabled && hint is not null ? $"{SectionId(key)}-hint" : null)">
+          @foreach (var option in options)
+          {
+            var inputId = $"{SectionId(key)}-{option.Token}";
+            <div class="@StyleProvider.SettingsPanelOptionColumn(perRow)" @key="option.Token">
+              <input class="@StyleProvider.SettingsPanelOptionInput()" type="radio" id="@inputId" name="@SectionId(key)" value="@option.Token"
+                     checked="@option.Checked" disabled="@disabled"
+                     data-p4b-theme-setting="@(HandledByScript ? key : null)" @onchange="option.Select" />
+              <label class="@StyleProvider.SettingsPanelOptionLabel()" for="@inputId">
+                @if (PreviewImage?.Invoke(key, option.Token) is { } src)
+                {
+                  <span class="@StyleProvider.SettingsPanelOptionPreview()"><img class="@StyleProvider.SettingsPanelOptionImage()" src="@src" alt="" /></span>
+                }
+                <span class="@StyleProvider.SettingsPanelOptionText()">@option.Text</span>
+              </label>
+            </div>
+          }
+        </div>
+        @if (disabled && hint is not null)
+        {
+          <p class="@StyleProvider.SettingsPanelHint()" id="@($"{SectionId(key)}-hint")">@hint</p>
+        }
+    };
+
+    private RenderFragment RenderToggleContent() => __builder =>
+    {
+        <span class="@StyleProvider.SettingsToggleBody()">
+          <span class="@StyleProvider.SettingsToggleIcon()" aria-hidden="true">@GearIcon</span>
+          <small class="@StyleProvider.SettingsToggleText()">@_labels.Toggle</small>
+        </span>
+    };
+
+    // Feather icons (MIT): settings for the floating button and sliders, x and rotate-ccw for the rest, in SVG
+    // inline so as not to depend on Icons.
+    private static readonly RenderFragment GearIcon =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>;
+
+    private static readonly RenderFragment PaletteIcon =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>;
+
+    private static readonly RenderFragment CloseIcon =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>;
+
+    private static readonly RenderFragment ResetIcon =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>;
+}

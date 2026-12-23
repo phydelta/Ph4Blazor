@@ -1,0 +1,326 @@
+@page "/graficos/mapas"
+@inject IStringLocalizer<Mapas> Localizador
+
+@* Maps (#34): ports the ECharts maps of the reference template (sessions by country and United States), each one
+   with its reset-zoom button. The outlines are NOT the template's: they are GeoJSON from Natural Earth (public
+   domain) reduced in wwwroot/datos (see its README.md); that is why some country names differ compared with the
+   original data. Without @rendermode: the mode is chosen by the header selector. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion")</p>
+
+<p>@T.Html("Registrar")</p>
+
+<div class="row g-4">
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["MapaDelMundo"]" Codigo="@CodigoMundo">
+      <div class="position-relative">
+        <Button Color="Color.Secondary" Variant="ButtonVariant.Neutral" Size="Size.Small"
+                Class="position-absolute top-0 end-0 z-2" OnClick="RestablecerMundo"
+                aria-label="@T["RestablecerMundo"]" title="@T["RestablecerZoom"]">
+          <Icon Source='@FontAwesomeIcons.Solid("rotate")' />
+        </Button>
+        <EChart @ref="_mundo" Options="_opcionesMundo" Maps="MapasMundo" Height="400px"
+                AriaLabel="@T["AriaMundo"]" />
+      </div>
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["MapaEeuu"]" Codigo="@CodigoEeuu">
+      <div class="position-relative">
+        <Button Color="Color.Secondary" Variant="ButtonVariant.Neutral" Size="Size.Small"
+                Class="position-absolute top-0 end-0 z-2" OnClick="RestablecerEeuu"
+                aria-label="@T["RestablecerEeuu"]" title="@T["RestablecerZoom"]">
+          <Icon Source='@FontAwesomeIcons.Solid("rotate")' />
+        </Button>
+        <EChart @ref="_eeuu" Options="_opcionesEeuu" Maps="MapasEeuu" Height="400px"
+                AriaLabel="@T["AriaEeuu"]" />
+      </div>
+    </Ejemplo>
+  </div>
+</div>
+
+@code {
+    private static readonly IReadOnlyList<EChartMap> MapasMundo = [EChartMap.FromUrl("mundo", "datos/mundo.json")];
+    private static readonly IReadOnlyList<EChartMap> MapasEeuu = [EChartMap.FromUrl("eeuu", "datos/eeuu.json")];
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    // Total with which the original example computes the percentage of sessions of each country.
+    private const double TotalSesiones = 6961500;
+
+    // Sessions by country, with the Natural Earth names (NAME_LONG): "Russia" → "Russian Federation",
+    // "South Korea" → "Republic of Korea", "West Bank" → "Palestine"… No Bermuda or French Guiana (they have no shape
+    // of their own in the 1:110 m map).
+    private static readonly (string Pais, double Sesiones)[] SesionesPorPais =
+    [
+        ("Afghanistan", 28397.812), ("Angola", 19549.124), ("Albania", 3150.143), ("United Arab Emirates", 8441.537),
+        ("Argentina", 40374.224), ("Armenia", 2963.496), ("French Southern and Antarctic Lands", 268.065),
+        ("Australia", 22404.488), ("Austria", 8401.924), ("Azerbaijan", 9094.718), ("Burundi", 9232.753),
+        ("Belgium", 10941.288), ("Benin", 9509.798), ("Burkina Faso", 15540.284), ("Bangladesh", 151125.475),
+        ("Bulgaria", 7389.175), ("Bahamas", 66402.316), ("Bosnia and Herzegovina", 3845.929), ("Belarus", 9491.07),
+        ("Belize", 308.595), ("Bolivia", 716.939), ("Brazil", 195210.154), ("Brunei Darussalam", 27.223),
+        ("Bhutan", 716.939), ("Botswana", 1969.341), ("Central African Republic", 4349.921), ("Canada", 34126.24),
+        ("Switzerland", 7830.534), ("Chile", 17150.76), ("China", 1359821.465), ("Cameroon", 20624.343),
+        ("Democratic Republic of the Congo", 62191.161), ("Republic of the Congo", 3573.024), ("Colombia", 46444.798),
+        ("Costa Rica", 4669.685), ("Cuba", 11281.768), ("Northern Cyprus", 1.468), ("Cyprus", 1103.685),
+        ("Czech Republic", 10553.701), ("Germany", 83017.404), ("Djibouti", 834.036), ("Denmark", 5550.959),
+        ("Dominican Republic", 10016.797), ("Algeria", 37062.82), ("Ecuador", 15001.072), ("Egypt", 78075.705),
+        ("Eritrea", 5741.159), ("Spain", 46182.038), ("Estonia", 1298.533), ("Ethiopia", 87095.281),
+        ("Finland", 5367.693), ("Fiji", 860.559), ("Falkland Islands / Malvinas", 49.581), ("France", 63230.866),
+        ("Gabon", 1556.222), ("United Kingdom", 62066.35), ("Georgia", 4388.674), ("Ghana", 24262.901),
+        ("Guinea", 10876.033), ("The Gambia", 1680.64), ("Guinea-Bissau", 10876.033),
+        ("Equatorial Guinea", 696.167), ("Greece", 11109.999), ("Greenland", 56.546), ("Guatemala", 14341.576),
+        ("Guyana", 786.126), ("Honduras", 7621.204), ("Croatia", 4338.027), ("Haiti", 9896.4), ("Hungary", 10014.633),
+        ("Indonesia", 240676.485), ("India", 1205624.648), ("Ireland", 4467.561), ("Iran", 240676.485),
+        ("Iraq", 30962.38), ("Iceland", 318.042), ("Israel", 7420.368), ("Italy", 60508.978), ("Jamaica", 2741.485),
+        ("Jordan", 6454.554), ("Japan", 127352.833), ("Kazakhstan", 15921.127), ("Kenya", 40909.194),
+        ("Kyrgyzstan", 5334.223), ("Cambodia", 14364.931), ("Republic of Korea", 51452.352), ("Kosovo", 97.743),
+        ("Kuwait", 2991.58), ("Lao PDR", 6395.713), ("Lebanon", 4341.092), ("Liberia", 3957.99), ("Libya", 6040.612),
+        ("Sri Lanka", 20758.779), ("Lesotho", 2008.921), ("Lithuania", 3068.457), ("Luxembourg", 507.885),
+        ("Latvia", 2090.519), ("Morocco", 31642.36), ("Moldova", 103.619), ("Madagascar", 21079.532),
+        ("Mexico", 117886.404), ("North Macedonia", 507.885), ("Mali", 13985.961), ("Myanmar", 51931.231),
+        ("Montenegro", 620.078), ("Mongolia", 2712.738), ("Mozambique", 23967.265), ("Mauritania", 3609.42),
+        ("Malawi", 15013.694), ("Malaysia", 28275.835), ("Namibia", 2178.967), ("New Caledonia", 246.379),
+        ("Niger", 15893.746), ("Nigeria", 159707.78), ("Nicaragua", 5822.209), ("Netherlands", 16615.243),
+        ("Norway", 4891.251), ("Nepal", 26846.016), ("New Zealand", 4368.136), ("Oman", 2802.768),
+        ("Pakistan", 173149.306), ("Panama", 3678.128), ("Peru", 29262.83), ("Philippines", 93444.322),
+        ("Papua New Guinea", 6858.945), ("Poland", 38198.754), ("Puerto Rico", 3709.671), ("Dem. Rep. Korea", 1.468),
+        ("Portugal", 10589.792), ("Paraguay", 6459.721), ("Qatar", 1749.713), ("Romania", 21861.476),
+        ("Russian Federation", 21861.476), ("Rwanda", 10836.732), ("Western Sahara", 514.648),
+        ("Saudi Arabia", 27258.387), ("Sudan", 35652.002), ("South Sudan", 9940.929), ("Senegal", 12950.564),
+        ("Solomon Islands", 526.447), ("Sierra Leone", 5751.976), ("El Salvador", 6218.195), ("Somaliland", 9636.173),
+        ("Somalia", 9636.173), ("Serbia", 3573.024), ("Suriname", 524.96), ("Slovakia", 5433.437),
+        ("Slovenia", 2054.232), ("Sweden", 9382.297), ("Kingdom of eSwatini", 1193.148), ("Syria", 7830.534),
+        ("Chad", 11720.781), ("Togo", 6306.014), ("Thailand", 66402.316), ("Tajikistan", 7627.326),
+        ("Turkmenistan", 5041.995), ("Timor-Leste", 10016.797), ("Trinidad and Tobago", 1328.095),
+        ("Tunisia", 10631.83), ("Turkey", 72137.546), ("Tanzania", 44973.33), ("Uganda", 33987.213),
+        ("Ukraine", 46050.22), ("Uruguay", 3371.982), ("United States", 312247.116), ("Uzbekistan", 27769.27),
+        ("Venezuela", 236.299), ("Vietnam", 89047.397), ("Vanuatu", 236.299), ("Palestine", 13.565),
+        ("Yemen", 22763.008), ("South Africa", 51452.352), ("Zambia", 13216.985), ("Zimbabwe", 13076.978),
+    ];
+
+    // Population per state of the United States (without Puerto Rico, which is not in the states GeoJSON).
+    private static readonly (string Estado, int Poblacion)[] PoblacionPorEstado =
+    [
+        ("Alabama", 4822023), ("Alaska", 731449), ("Arizona", 6553255), ("Arkansas", 2949131),
+        ("California", 38041430), ("Colorado", 5187582), ("Connecticut", 3590347), ("Delaware", 917092),
+        ("District of Columbia", 632323), ("Florida", 19317568), ("Georgia", 9919945), ("Hawaii", 1392313),
+        ("Idaho", 1595728), ("Illinois", 12875255), ("Indiana", 6537334), ("Iowa", 3074186), ("Kansas", 2885905),
+        ("Kentucky", 4380415), ("Louisiana", 4601893), ("Maine", 1329192), ("Maryland", 5884563),
+        ("Massachusetts", 6646144), ("Michigan", 9883360), ("Minnesota", 5379139), ("Mississippi", 2984926),
+        ("Missouri", 6021988), ("Montana", 1005141), ("Nebraska", 1855525), ("Nevada", 2758931),
+        ("New Hampshire", 1320718), ("New Jersey", 8864590), ("New Mexico", 2085538), ("New York", 19570261),
+        ("North Carolina", 9752073), ("North Dakota", 699628), ("Ohio", 11544225), ("Oklahoma", 3814820),
+        ("Oregon", 3899353), ("Pennsylvania", 12763536), ("Rhode Island", 1050292), ("South Carolina", 4723723),
+        ("South Dakota", 833354), ("Tennessee", 6456243), ("Texas", 26059203), ("Utah", 2855287),
+        ("Vermont", 626011), ("Virginia", 8185867), ("Washington", 6897012), ("West Virginia", 1855413),
+        ("Wisconsin", 5726398), ("Wyoming", 576412),
+    ];
+
+    private EChart? _mundo;
+    private EChart? _eeuu;
+    private EChartOptions _opcionesMundo = default!;
+    private EChartOptions _opcionesEeuu = default!;
+
+    protected override void OnInitialized()
+    {
+        _opcionesMundo = Mundo();
+        _opcionesEeuu = Eeuu();
+    }
+
+    // The hidden toolbox with "restore" registers the restore action, which returns the zoom and the pan to the start.
+    private static JsonObject ToolboxOculto() => new()
+    {
+        ["show"] = false,
+        ["feature"] = new JsonObject { ["restore"] = new JsonObject() },
+    };
+
+    private EChartOptions Mundo()
+    {
+        // The original example's formatter computes the percentage in JS: here it is computed in C# and goes in the tooltip of
+        // each country.
+        var es = T.CulturaDeLosFormatos;
+        var datos = new JsonArray([.. SesionesPorPais.Select(p => (JsonNode)new JsonObject
+        {
+            ["name"] = p.Pais,
+            ["value"] = p.Sesiones,
+            ["tooltip"] = new JsonObject
+            {
+                ["formatter"] = $"<strong>{p.Pais} :</strong> {(p.Sesiones / TotalSesiones * 100).ToString("0.00", es)} %",
+            },
+        })]);
+
+        return new EChartOptions
+        {
+            Tooltip = new() { Trigger = "item", Extra = new() { ["transitionDuration"] = 0 } },
+            Series =
+            [
+                new()
+                {
+                    Type = "map",
+                    Name = T["Sesiones"],
+                    Data = datos,
+                    Roam = true,
+                    Label = new() { ["show"] = false },
+                    ItemStyle = new() { ["borderColor"] = ChartColors.BorderColor },
+                    Emphasis = new()
+                    {
+                        ["label"] = new JsonObject { ["show"] = false },
+                        ["itemStyle"] = new JsonObject { ["areaColor"] = ChartColors.Warning },
+                    },
+                    Extra = new()
+                    {
+                        ["map"] = "mundo",
+                        ["scaleLimit"] = new JsonObject { ["min"] = 1, ["max"] = 5 },
+                        ["left"] = 0,
+                        ["right"] = 0,
+                    },
+                },
+            ],
+            Extra = new()
+            {
+                ["toolbox"] = ToolboxOculto(),
+                ["visualMap"] = new JsonObject
+                {
+                    ["show"] = false,
+                    ["min"] = 800,
+                    ["max"] = 50000,
+                    ["inRange"] = new JsonObject
+                    {
+                        ["color"] = new JsonArray(
+                            ChartColors.WithAlpha("primary", 0.2),
+                            ChartColors.WithAlpha("primary", 0.4),
+                            ChartColors.WithAlpha("primary", 0.6),
+                            ChartColors.WithAlpha("primary", 0.8),
+                            ChartColors.Primary),
+                    },
+                },
+            },
+        };
+    }
+
+    private EChartOptions Eeuu() => new()
+    {
+        Tooltip = new()
+        {
+            Trigger = "item",
+            Formatter = ChartFunctions.TooltipItem,
+            Position = ChartFunctions.TooltipPosition,
+            Extra = new() { ["transitionDuration"] = 0 },
+        },
+        Series =
+        [
+            new()
+            {
+                Type = "map",
+                Name = T["PoblacionEstimada"],
+                Data = new JsonArray([.. PoblacionPorEstado.Select(e => (JsonNode)new JsonObject { ["name"] = e.Estado, ["value"] = e.Poblacion })]),
+                Roam = true,
+                ItemStyle = new() { ["borderColor"] = ChartColors.BorderColor },
+                Label = new() { ["color"] = "#fff" },
+                Emphasis = new()
+                {
+                    ["label"] = new JsonObject { ["show"] = true, ["color"] = "#fff" },
+                    ["itemStyle"] = new JsonObject { ["areaColor"] = ChartColors.Warning },
+                },
+                Extra = new()
+                {
+                    ["map"] = "eeuu",
+                    ["left"] = 10,
+                    ["zoom"] = 1.2,
+                    ["scaleLimit"] = new JsonObject { ["min"] = 1, ["max"] = 5 },
+                },
+            },
+        ],
+        Extra = new()
+        {
+            ["toolbox"] = ToolboxOculto(),
+            ["visualMap"] = new JsonObject
+            {
+                ["left"] = "right",
+                ["min"] = 500000,
+                ["max"] = 38000000,
+                ["inRange"] = new JsonObject { ["color"] = new JsonArray(ChartColors.Primary, ChartColors.Info) },
+                ["text"] = new JsonArray(T["Alta"], T["Baja"]),
+                ["calculable"] = true,
+                ["textStyle"] = new JsonObject { ["color"] = ChartColors.QuaternaryColor },
+                // Original example: value => `${value / 1000}k`; here, thousands separators.
+                ["formatter"] = ChartFunctions.Thousands,
+            },
+        },
+    };
+
+    private Task RestablecerMundo() => Restablecer(_mundo);
+
+    private Task RestablecerEeuu() => Restablecer(_eeuu);
+
+    private static Task Restablecer(EChart? grafico) =>
+        grafico?.DispatchActionAsync(new JsonObject { ["type"] = "restore" }) ?? Task.CompletedTask;
+
+    private const string CodigoMundo = """
+        <Button OnClick="Reset" aria-label="Reset zoom">Reset zoom</Button>
+        <EChart @ref="chart" Options="_options" Maps="_maps" Height="400px" />
+
+        @code {
+            private EChart? chart;
+
+            // The GeoJSON is served from wwwroot/data and registered with the name "world" before the options are applied.
+            private static readonly IReadOnlyList<EChartMap> _maps = [EChartMap.FromUrl("world", "data/world.json")];
+
+            private readonly EChartOptions _options = new()
+            {
+                Tooltip = new() { Trigger = "item" },
+                Series = [new()
+                {
+                    Type = "map", Roam = true,
+                    Data = new JsonArray(new JsonObject { ["name"] = "Spain", ["value"] = 46182 }),   // [{ "name": …, "value": … }, …]
+                    Extra = new() { ["map"] = "world", ["scaleLimit"] = new JsonObject { ["min"] = 1, ["max"] = 5 } },
+                }],
+                Extra = new()
+                {
+                    ["visualMap"] = new JsonObject { ["show"] = false, ["min"] = 800, ["max"] = 50000 },
+                },
+            };
+
+            // Back to the initial zoom and position.
+            private Task Reset() => chart!.DispatchActionAsync(new JsonObject { ["type"] = "restore" });
+        }
+        """;
+
+    private const string CodigoEeuu = """"
+        <EChart @ref="chart" Options="_options" Maps="_maps" Height="400px" />
+
+        @code {
+            private EChart? chart;
+
+            // Inline map (no download): the GeoJSON text is registered from a constant.
+            private static readonly IReadOnlyList<EChartMap> _maps = [EChartMap.FromGeoJson("usa", UsaGeoJson)];
+
+            private const string UsaGeoJson = """{ "type": "FeatureCollection", "features": [] }""";
+
+            private readonly EChartOptions _options = new()
+            {
+                Tooltip = new() { Trigger = "item" },
+                Series = [new() { Type = "map", Extra = new() { ["map"] = "usa" } }],
+            };
+
+            // Or register another map after creating the chart and only then point the series to it.
+            private async Task ChangeMapAsync()
+            {
+                if (await chart!.RegisterMapAsync(EChartMap.FromUrl("usa", "data/usa.json")))
+                {
+                    await chart.SetOptionAsync(new EChartOptions
+                    {
+                        Series = [new() { Type = "map", Extra = new() { ["map"] = "usa" } }],
+                    });
+                }
+            }
+        }
+        """";
+}

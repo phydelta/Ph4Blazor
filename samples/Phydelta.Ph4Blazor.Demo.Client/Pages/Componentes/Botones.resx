@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Buttons · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Buttons</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Button&lt;/code&gt;, &lt;code&gt;ButtonGroup&lt;/code&gt;, &lt;code&gt;ButtonToolbar&lt;/code&gt; and &lt;code&gt;CloseButton&lt;/code&gt;. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="BotonesNeutros" xml:space="preserve">
+    <value>Neutral buttons</value>
+  </data>
+  <data name="BotonesSolidos" xml:space="preserve">
+    <value>Solid buttons</value>
+  </data>
+  <data name="BotonesSuaves" xml:space="preserve">
+    <value>Subtle buttons</value>
+  </data>
+  <data name="BotonesConBorde" xml:space="preserve">
+    <value>Outline buttons</value>
+  </data>
+  <data name="BotonesDeCerrar" xml:space="preserve">
+    <value>Close buttons</value>
+  </data>
+  <data name="BotonesDeCerrarBlancos" xml:space="preserve">
+    <value>White close buttons</value>
+  </data>
+  <data name="BotonesCapsula" xml:space="preserve">
+    <value>Pill buttons</value>
+  </data>
+  <data name="BotonesConIcono" xml:space="preserve">
+    <value>Buttons with icon</value>
+  </data>
+  <data name="Tamanos" xml:space="preserve">
+    <value>Sizes</value>
+  </data>
+  <data name="Enlace" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="BordeDescripcion" xml:space="preserve">
+    <value>A button without a background color? &lt;code&gt;ButtonVariant.Outline&lt;/code&gt; uses the &lt;code&gt;btn-outline-*&lt;/code&gt; classes.</value>
+  </data>
+  <data name="CerrarDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;CloseButton&lt;/code&gt; (&lt;code&gt;btn-close&lt;/code&gt;) has &lt;code&gt;aria-label="Close"&lt;/code&gt; by default. Presses: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="BlancosDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;White="true"&lt;/code&gt; sets &lt;code&gt;data-bs-theme="dark"&lt;/code&gt; on the button; it also works when set on a container, as here.</value>
+  </data>
+  <data name="SolicitarPago" xml:space="preserve">
+    <value>Request payout</value>
+  </data>
+  <data name="Pequeno" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Regular</value>
+  </data>
+  <data name="Grande" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="ConBorde" xml:space="preserve">
+    <value>Outline</value>
+  </data>
+  <data name="Eliminar" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="AriaAnadir" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Ejemplo" xml:space="preserve">
+    <value>Example</value>
+  </data>
+  <data name="IconoIzquierda" xml:space="preserve">
+    <value>Icon left</value>
+  </data>
+  <data name="IconoDerecha" xml:space="preserve">
+    <value>Icon right</value>
+  </data>
+  <data name="CapsulaPequena" xml:space="preserve">
+    <value>Small capsule</value>
+  </data>
+  <data name="CapsulaNormal" xml:space="preserve">
+    <value>Regular capsule</value>
+  </data>
+  <data name="CapsulaGrande" xml:space="preserve">
+    <value>Large capsule</value>
+  </data>
+  <data name="GrupoDeBotones" xml:space="preserve">
+    <value>Button group</value>
+  </data>
+  <data name="AriaEjemploBasico" xml:space="preserve">
+    <value>Basic example</value>
+  </data>
+  <data name="Izquierda" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Centro" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="Derecha" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="BarraDeBotones" xml:space="preserve">
+    <value>Button toolbar</value>
+  </data>
+  <data name="AriaBarra" xml:space="preserve">
+    <value>Toolbar with button groups</value>
+  </data>
+  <data name="PrimerGrupo" xml:space="preserve">
+    <value>First group</value>
+  </data>
+  <data name="SegundoGrupo" xml:space="preserve">
+    <value>Second group</value>
+  </data>
+  <data name="TercerGrupo" xml:space="preserve">
+    <value>Third group</value>
+  </data>
+  <data name="BarraDeBotonesConGrupoDeCampo" xml:space="preserve">
+    <value>Button toolbar with input group</value>
+  </data>
+  <data name="EjemploGrupoDeEntrada" xml:space="preserve">
+    <value>Input group example</value>
+  </data>
+  <data name="TamanosDeGrupo" xml:space="preserve">
+    <value>Group sizes</value>
+  </data>
+  <data name="GrupoGrande" xml:space="preserve">
+    <value>Large group</value>
+  </data>
+  <data name="GrupoNormal" xml:space="preserve">
+    <value>Regular group</value>
+  </data>
+  <data name="GrupoPequeno" xml:space="preserve">
+    <value>Small group</value>
+  </data>
+  <data name="GrupoVertical" xml:space="preserve">
+    <value>Vertical group</value>
+  </data>
+  <data name="Boton" xml:space="preserve">
+    <value>Button</value>
+  </data>
+  <data name="Deshabilitados" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="BotonPrimario" xml:space="preserve">
+    <value>Primary button</value>
+  </data>
+  <data name="AnchoCompleto" xml:space="preserve">
+    <value>Full width</value>
+  </data>
+  <data name="Bloque" xml:space="preserve">
+    <value>Block</value>
+  </data>
+  <data name="CargandoYEnlaces" xml:space="preserve">
+    <value>Loading and links</value>
+  </data>
+  <data name="CargandoDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Loading&lt;/code&gt; shows the indicator, sets &lt;code&gt;aria-busy&lt;/code&gt; and disables the button; with &lt;code&gt;Href&lt;/code&gt; the button becomes a link (&lt;code&gt;&amp;lt;a role="button"&amp;gt;&lt;/code&gt;).</value>
+  </data>
+  <data name="Enviando" xml:space="preserve">
+    <value>Sending...</value>
+  </data>
+  <data name="Enviar" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="Cargando" xml:space="preserve">
+    <value>Loading</value>
+  </data>
+  <data name="VolverAlIndice" xml:space="preserve">
+    <value>Back to index</value>
+  </data>
+  <data name="ColorPrimario" xml:space="preserve">
+    <value>Primary</value>
+  </data>
+  <data name="ColorSecundario" xml:space="preserve">
+    <value>Secondary</value>
+  </data>
+  <data name="ColorExito" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="ColorPeligro" xml:space="preserve">
+    <value>Danger</value>
+  </data>
+  <data name="ColorAviso" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="ColorInformacion" xml:space="preserve">
+    <value>Info</value>
+  </data>
+</root>

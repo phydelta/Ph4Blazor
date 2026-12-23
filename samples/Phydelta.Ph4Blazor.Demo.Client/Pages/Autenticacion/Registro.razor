@@ -1,0 +1,30 @@
+@page "/autenticacion/simple/registro"
+@page "/autenticacion/tarjeta/registro"
+@page "/autenticacion/dividido/registro"
+@layout AuthDemoLayout
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Registro> Localizador
+
+@* sign-up.pug (#30). *@
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<SignUpForm Model="Input" OnValidSubmit="Enviar" Message="@Mensaje" MessageColor="Color.Success"
+            SignInHref="@DemoAuth.Ruta(Navigation, "login")">
+  <Providers><ProveedoresDemo Accion="Registrarse" /></Providers>
+  <Terms>@T.Html("Terminos")</Terms>
+</SignUpForm>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    protected override void OnInitialized() => Input ??= new();
+
+    [SupplyParameterFromForm(FormName = "signup")]
+    private SignUpModel? Input { get; set; }
+
+    private string? Mensaje { get; set; }
+
+    private void Enviar(SignUpModel datos) => Mensaje = T["MensajeCuenta", datos.Name, datos.Email];
+}

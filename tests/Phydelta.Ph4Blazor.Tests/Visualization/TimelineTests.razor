@@ -1,0 +1,171 @@
+@using Phydelta.Ph4Blazor.Tests.Infrastructure
+@inherits Ph4BlazorTestContext
+
+@* Timeline and TimelineItem (#32, pages/timeline.pug of the Phoenix theme). *@
+
+@code {
+    [Fact]
+    public void Render_WithItems_ListsWithIconBarTitleTimeAuthorAndContent()
+    {
+        var cut = Render(@<Timeline>
+                            <TimelineItem Title="Onboarding Meeting" Time="9:33pm" IconColor="Color.Info">
+                              <Icon><i class="fa-video"></i></Icon>
+                              <Byline>by <a href="#">John N. Ward</a></Byline>
+                              <ChildContent>Texto del elemento</ChildContent>
+                            </TimelineItem>
+                          </Timeline>);
+
+        var lista = cut.Find("div.p4b-timeline").ShouldHaveRole("list");
+        lista.ShouldHaveNoDuplicateClasses();
+        var item = cut.Find(".p4b-timeline-item").ShouldHaveRole("listitem");
+        Assert.Single(cut.FindAll(".p4b-timeline > .p4b-timeline-item"));
+        cut.Find(".p4b-timeline-item > .row.g-3 > .col-auto > .p4b-timeline-marker.position-relative > .p4b-timeline-icon > span.fs-9.text-info > i.fa-video");
+        cut.Find(".p4b-timeline-bar").ShouldHaveAria("hidden", "true");
+        var titulo = cut.Find("h6");
+        titulo.ShouldHaveClasses("lh-sm", "mb-0", "me-2", "text-body-secondary", "p4b-timeline-title");
+        Assert.Equal("Onboarding Meeting", titulo.TextContent);
+        var hora = cut.Find("p.p4b-timeline-time");
+        Assert.Equal("9:33pm", hora.TextContent.Trim());
+        Assert.Empty(hora.QuerySelectorAll("time"));
+        cut.Find("p.h6.fs-10.fw-normal.mb-3 > a").MarkupMatches("""<a href="#">John N. Ward</a>""");
+        Assert.Equal("Texto del elemento", cut.Find("div.p4b-timeline-content").TextContent);
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void Render_WithoutTimeAuthorOrContent_RendersOnlyWhatExists()
+    {
+        var cut = Render(@<Timeline><TimelineItem Title="Solo título" /></Timeline>);
+
+        Assert.Empty(cut.FindAll(".p4b-timeline-time"));
+        Assert.Empty(cut.FindAll("p.h6"));
+        // Empty content renders the same: it keeps the separation between elements.
+        Assert.Equal("", cut.Find(".p4b-timeline-content").TextContent);
+    }
+
+    [Fact]
+    public void Render_ClassStyleAndAttributes_MergeIntoListAndItem()
+    {
+        var cut = Render(@<Timeline Id="historial" Class="mb-9 p4b-timeline" Style="max-width: 40rem" data-prueba="1">
+                            <TimelineItem Id="evento" Class="destacado" Style="opacity: .9" aria-current="step" Title="A" />
+                          </Timeline>);
+
+        var lista = cut.Find("#historial");
+        lista.ShouldHaveClasses("p4b-timeline", "mb-9").ShouldHaveNoDuplicateClasses();
+        Assert.Equal("max-width: 40rem", lista.GetAttribute("style"));
+        Assert.Equal("1", lista.GetAttribute("data-prueba"));
+        var item = cut.Find("#evento");
+        item.ShouldHaveClasses("p4b-timeline-item", "destacado");
+        Assert.Equal("opacity: .9", item.GetAttribute("style"));
+        item.ShouldHaveAria("current", "step");
+    }
+
+    [Fact]
+    public void Render_HeadingLevel_FromParentAndItem()
+    {
+        var cut = Render(@<Timeline HeadingLevel="3">
+                            <TimelineItem Title="Del padre" />
+                            <TimelineItem Title="Propio" HeadingLevel="4" />
+                          </Timeline>);
+
+        Assert.Equal("Del padre", cut.Find("h3").TextContent);
+        Assert.Equal("Propio", cut.Find("h4").TextContent);
+    }
+
+    [Fact]
+    public void Render_HeadingLevelOutOfRange_Throws()
+    {
+        Assert.Throws<InvalidOperationException>(() => Render(@<Timeline HeadingLevel="7" />));
+        Assert.Throws<InvalidOperationException>(() => Render(@<TimelineItem HeadingLevel="0" />));
+    }
+
+    [Fact]
+    public void Render_TitleContentAndTitleEnd_ReplaceTitleAndRenderBeside()
+    {
+        var cut = Render(@<Timeline>
+                            <TimelineItem Title="Ignorado">
+                              <TitleContent>Added <b>file</b></TitleContent>
+                              <TitleEnd><a class="adjunto" href="#">Readme.pdf</a></TitleEnd>
+                            </TimelineItem>
+                          </Timeline>);
+
+        cut.Find("h6").MarkupMatches("""<h6 class="lh-sm mb-0 me-2 text-body-secondary p4b-timeline-title">Added <b>file</b></h6>""");
+        var grupo = cut.Find(".d-flex.mb-2");
+        Assert.Equal(2, grupo.Children.Length);
+        Assert.Equal("adjunto", grupo.Children[1].ClassName);
+    }
+
+    [Fact]
+    public void Render_TimeIcon_FromParentAndChangedOnItem()
+    {
+        var cut = Render(@<Timeline>
+                            <TimeIcon><i class="reloj"></i></TimeIcon>
+                            <ChildContent>
+                              <TimelineItem Title="A" Time="1:30pm" />
+                              <TimelineItem Title="B" Time="8:32pm"><TimeIcon><i class="otro"></i></TimeIcon></TimelineItem>
+                            </ChildContent>
+                          </Timeline>);
+
+        var iconos = cut.FindAll(".p4b-timeline-time > span.me-1");
+        Assert.Equal(2, iconos.Count);
+        Assert.All(iconos, i => i.ShouldHaveAria("hidden", "true"));
+        Assert.NotNull(iconos[0].QuerySelector("i.reloj"));
+        Assert.NotNull(iconos[1].QuerySelector("i.otro"));
+    }
+
+    [Fact]
+    public void Render_DateTime_TimeWithDatetimeAndCultureHour()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+        var momento = new DateTimeOffset(2026, 10, 15, 16, 33, 0, TimeSpan.FromHours(2));
+
+        var cut = Render(@<Timeline>
+                            <TimelineItem Title="A" DateTime="momento" />
+                            <TimelineItem Title="B" DateTime="momento" Time="4:33pm" />
+                          </Timeline>);
+
+        var horas = cut.FindAll("time");
+        Assert.Equal(2, horas.Count);
+        Assert.Equal("2026-10-15T16:33:00+02:00", horas[0].GetAttribute("datetime"));
+        Assert.Equal("16:33", horas[0].TextContent);
+        Assert.Equal("4:33pm", horas[1].TextContent);
+    }
+
+    [Fact]
+    public void Render_DateTimeInEnglish_UsesCultureShortFormat()
+    {
+        using var _ = new CulturaDePrueba("en-US");
+
+        var cut = Render(@<TimelineItem Title="A" DateTime="new DateTimeOffset(2026, 10, 15, 16, 33, 0, TimeSpan.Zero)" />);
+
+        // Alpine's CLDR (CI) separates AM/PM with U+202F; Windows, with a space.
+        Assert.Equal("4:33 PM", cut.Find("time").TextContent.Replace(' ', ' '));
+    }
+
+    [Fact]
+    public void Render_StaticSsr_SameMarkupWithoutJs()
+    {
+        UsarStaticSsr();
+
+        var cut = Render(@<Timeline><TimelineItem Title="A" Time="1:00" /></Timeline>);
+
+        cut.Find(".p4b-timeline").ShouldHaveRole("list");
+        cut.Find(".p4b-timeline-item").ShouldHaveRole("listitem");
+        Assert.Equal("A", cut.Find("h6").TextContent);
+        Assert.Equal("1:00", cut.Find(".p4b-timeline-time").TextContent.Trim());
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void Render_Prerender_SameMarkupWithoutJs()
+    {
+        UsarPrerender();
+
+        var cut = Render<Timeline>(p => p
+            .Add(x => x.ChildContent, (RenderFragment)(@<TimelineItem Title="A" />))
+            .SetAssignedRenderMode(RenderMode.InteractiveServer));
+
+        Assert.Single(cut.FindAll(".p4b-timeline-item"));
+        Assert.Empty(JSInterop.Invocations);
+    }
+}

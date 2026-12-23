@@ -1,0 +1,21 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@if (!_dismissed)
+{
+  <div @attributes="AdditionalAttributes" id="@Id" class="@_class" style="@_style" role="alert">
+    @if (IconStart is not null)
+    {
+      <span class="@StyleProvider.AlertIcon()">@IconStart</span>
+      <div class="@StyleProvider.AlertBody()">@RenderHeading@ChildContent</div>
+    }
+    else
+    {
+      @RenderHeading@ChildContent
+    }
+    @if (_closable)
+    {
+      <CloseButton AriaLabel="@CloseLabel" OnClick="DismissAsync" />
+    }
+  </div>
+}

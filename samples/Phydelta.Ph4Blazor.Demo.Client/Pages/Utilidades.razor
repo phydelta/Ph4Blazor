@@ -1,0 +1,849 @@
+@page "/utilidades"
+@inject IStringLocalizer<Utilidades> Localizador
+
+@* Bootstrap 5.3 utility classes and those of the Phoenix theme (#38). Each example applies them live; those that exist only in
+   the Phoenix theme say so in their description (the Bootstrap theme, with ph4blazor-compat.css, includes the rest). The samples
+   of color are empty boxes with a border: the class name goes alongside, in <code>, so that it does not depend on the color.
+   The arrays with the TemaPhoenix suffix are the only ones whose classes do not exist in the Bootstrap theme. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<Ejemplo Id="fondos" Titulo="@T["Fondos"]" Codigo="@CodigoFondos">
+  <Descripcion>@T.Html("FondosDescripcion") @T.Html("SoloTemaPhoenix", "bg-gray-50 … bg-gray-1100")</Descripcion>
+  <ChildContent>
+    <div class="utilidades-fila">
+      @foreach (var clase in FondosDeColor)
+      {
+        <figure class="utilidades-figura">
+          <span class="utilidades-muestra border rounded @clase" aria-hidden="true"></span>
+          <figcaption><code>@clase</code></figcaption>
+        </figure>
+      }
+    </div>
+    <div class="utilidades-fila">
+      @foreach (var clase in FondosSubtle)
+      {
+        <figure class="utilidades-figura">
+          <span class="utilidades-muestra border rounded @clase" aria-hidden="true"></span>
+          <figcaption><code>@clase</code></figcaption>
+        </figure>
+      }
+    </div>
+    <div class="utilidades-fila">
+      @foreach (var clase in FondosDelCuerpo)
+      {
+        <figure class="utilidades-figura">
+          <span class="utilidades-muestra border rounded @clase" aria-hidden="true"></span>
+          <figcaption><code>@clase</code></figcaption>
+        </figure>
+      }
+      <figure class="utilidades-figura">
+        <span class="utilidades-muestra border rounded bg-primary bg-gradient" aria-hidden="true"></span>
+        <figcaption><code>bg-gradient</code></figcaption>
+      </figure>
+    </div>
+    <div class="utilidades-fila">
+      @foreach (var clase in FondosDeNivel)
+      {
+        <figure class="utilidades-figura">
+          <span class="utilidades-muestra border rounded @clase" aria-hidden="true"></span>
+          <figcaption><code>@clase</code></figcaption>
+        </figure>
+      }
+      @foreach (var clase in GrisesTemaPhoenix)
+      {
+        <figure class="utilidades-figura">
+          <span class="utilidades-muestra border rounded @clase" aria-hidden="true"></span>
+          <figcaption><code>@clase</code></figcaption>
+        </figure>
+      }
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Id="texto-color" Titulo="@T["ColoresDeTexto"]" Codigo="@CodigoTextoColor">
+  <Descripcion>@T.Html("TextoColorDescripcion") @T.Html("TextoColorTemaPhoenixClaro") @T.Html("SoloTemaPhoenix", "text-primary-dark, text-danger-dark, text-success-dark, text-primary-light, text-success-light")</Descripcion>
+  <ChildContent>
+    <ul class="utilidades-lista">
+      @foreach (var clase in TextoDeColor)
+      {
+        <li><span class="@clase">@T["Muestra"]</span> <code>@clase</code></li>
+      }
+      @foreach (var clase in TextoConEnfasis)
+      {
+        <li><span class="@clase">@T["Muestra"]</span> <code>@clase</code></li>
+      }
+      @foreach (var clase in TextoDelCuerpo)
+      {
+        <li><span class="@clase">@T["Muestra"]</span> <code>@clase</code></li>
+      }
+      @foreach (var clase in TextoDeNivel)
+      {
+        <li><span class="@clase">@T["Muestra"]</span> <code>@clase</code></li>
+      }
+      @foreach (var clase in TextoTemaPhoenix)
+      {
+        <li><span class="@clase">@T["Muestra"]</span> <code>@clase</code></li>
+      }
+    </ul>
+    <div class="bg-dark text-white rounded p-3">
+      <ul class="utilidades-lista mb-0">
+        @foreach (var clase in TextoTemaPhoenixClaro)
+        {
+          <li><span class="@clase">@T["Muestra"]</span> <code class="text-white">@clase</code></li>
+        }
+      </ul>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Id="opacidad" Titulo="@T["Opacidad"]" Codigo="@CodigoOpacidad">
+  <Descripcion>@T.Html("OpacidadDescripcion")</Descripcion>
+  <ChildContent>
+    <div class="utilidades-fila">
+      @foreach (var clase in OpacidadDelElemento)
+      {
+        <figure class="utilidades-figura">
+          <span class="utilidades-muestra bg-primary rounded @clase" aria-hidden="true"></span>
+          <figcaption><code>@clase</code></figcaption>
+        </figure>
+      }
+    </div>
+    <div class="utilidades-fila">
+      @foreach (var clase in OpacidadDelFondo)
+      {
+        <figure class="utilidades-figura">
+          <span class="utilidades-muestra bg-primary @clase" aria-hidden="true"></span>
+          <figcaption><code>@clase</code></figcaption>
+        </figure>
+      }
+    </div>
+    <ul class="utilidades-lista">
+      @foreach (var clase in OpacidadDelTexto)
+      {
+        <li><span class="text-primary fw-bold @clase">@T["Muestra"]</span> <code>@clase</code></li>
+      }
+    </ul>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Id="bordes" Titulo="@T["Bordes"]" Codigo="@CodigoBordes">
+  <Descripcion>@T.Html("BordesDescripcion") @T.Html("SoloTemaPhoenix", "border-dashed, border-x, border-y")</Descripcion>
+  <ChildContent>
+    <div class="utilidades-fila">
+      @foreach (var clase in BordesDeLado)
+      {
+        <figure class="utilidades-figura">
+          <span class="utilidades-muestra @clase" aria-hidden="true"></span>
+          <figcaption><code>@clase</code></figcaption>
+        </figure>
+      }
+    </div>
+    <div class="utilidades-fila">
+      @foreach (var clase in BordesDeColor)
+      {
+        <figure class="utilidades-figura">
+          <span class="utilidades-muestra border border-2 @clase" aria-hidden="true"></span>
+          <figcaption><code>@clase</code></figcaption>
+        </figure>
+      }
+    </div>
+    <div class="utilidades-fila">
+      @foreach (var clase in BordesDeGrosor)
+      {
+        <figure class="utilidades-figura">
+          <span class="utilidades-muestra border @clase" aria-hidden="true"></span>
+          <figcaption><code>@clase</code></figcaption>
+        </figure>
+      }
+    </div>
+    <div class="utilidades-fila">
+      @foreach (var clase in Radios)
+      {
+        <figure class="utilidades-figura">
+          <span class="utilidades-muestra bg-primary @clase" aria-hidden="true"></span>
+          <figcaption><code>@clase</code></figcaption>
+        </figure>
+      }
+    </div>
+    <ul class="utilidades-lista">
+      <li><span class="d-inline-block px-3 py-1 bg-primary text-white rounded-pill">@T["Muestra"]</span> <code>rounded-pill</code></li>
+    </ul>
+    <div class="utilidades-fila">
+      @foreach (var clase in BordeTranslucido)
+      {
+        <figure class="utilidades-figura">
+          <span class="utilidades-muestra border border-2 @clase" aria-hidden="true"></span>
+          <figcaption><code>@clase</code></figcaption>
+        </figure>
+      }
+      @foreach (var clase in BordesTemaPhoenix)
+      {
+        <figure class="utilidades-figura">
+          <span class="utilidades-muestra border border-2 border-primary @clase" aria-hidden="true"></span>
+          <figcaption><code>@clase</code></figcaption>
+        </figure>
+      }
+      @* border-x and border-y already set both sides: without "border" or "border-2", which do not change their thickness. *@
+      @foreach (var clase in BordesDeLadoTemaPhoenix)
+      {
+        <figure class="utilidades-figura">
+          <span class="utilidades-muestra border-primary @clase" aria-hidden="true"></span>
+          <figcaption><code>@clase</code></figcaption>
+        </figure>
+      }
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Id="sombras" Titulo="@T["Sombras"]" Codigo="@CodigoSombras">
+  <Descripcion>@T.Html("SombrasDescripcion")</Descripcion>
+  <ChildContent>
+    <div class="utilidades-fila">
+      @foreach (var clase in Sombras)
+      {
+        <figure class="utilidades-figura">
+          <span class="utilidades-muestra bg-body rounded @clase" aria-hidden="true"></span>
+          <figcaption><code>@clase</code></figcaption>
+        </figure>
+      }
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Id="tipografia" Titulo="@T["Tipografia"]" Codigo="@CodigoTipografia">
+  <Descripcion>@T.Html("TipografiaDescripcion") @T.Html("SoloTemaPhoenix", "fs-11, fw-thin, fw-black, ls-2, ls-3")</Descripcion>
+  <ChildContent>
+    <h3 class="h6">@T["Tamanos"]</h3>
+    <ul class="utilidades-lista">
+      @foreach (var clase in TamanosDeFuente)
+      {
+        <li><span class="@clase">@T["Muestra"]</span> <code>@clase</code></li>
+      }
+      @foreach (var clase in TamanosDeFuenteExtra)
+      {
+        <li><span class="@clase">@T["Muestra"]</span> <code>@clase</code></li>
+      }
+      @foreach (var clase in TamanosDeFuenteTemaPhoenix)
+      {
+        <li><span class="@clase">@T["Muestra"]</span> <code>@clase</code></li>
+      }
+    </ul>
+    <h3 class="h6">@T["Grosor"]</h3>
+    <ul class="utilidades-lista">
+      @foreach (var clase in PesosDeFuente)
+      {
+        <li><span class="@clase">@T["Muestra"]</span> <code>@clase</code></li>
+      }
+      @foreach (var clase in PesosDeFuenteTemaPhoenix)
+      {
+        <li><span class="@clase">@T["Muestra"]</span> <code>@clase</code></li>
+      }
+      <li><span class="fst-italic">@T["Muestra"]</span> <code>fst-italic</code></li>
+    </ul>
+    <h3 class="h6">@T["AlturaDeLinea"]</h3>
+    @foreach (var clase in AlturasDeLinea)
+    {
+      <figure class="utilidades-figura-ancha">
+        <figcaption><code>@clase</code></figcaption>
+        <p class="@clase border rounded p-2">@T["TextoLargo"]</p>
+      </figure>
+    }
+    <h3 class="h6">@T["EspaciadoDeLetras"]</h3>
+    <ul class="utilidades-lista">
+      @foreach (var clase in EspaciadosDeLetraTemaPhoenix)
+      {
+        <li><span class="@clase">@T["Muestra"]</span> <code>@clase</code></li>
+      }
+    </ul>
+    <h3 class="h6">@T["Alineacion"]</h3>
+    <div class="utilidades-fila-ancha">
+      @foreach (var clase in AlineacionDeTexto)
+      {
+        <figure class="utilidades-figura-ancha">
+          <figcaption><code>@clase</code></figcaption>
+          <div class="@clase border rounded p-2">@T["Muestra"]</div>
+        </figure>
+      }
+    </div>
+    <h3 class="h6">@T["AjusteDeLineas"]</h3>
+    <div class="utilidades-fila-ancha">
+      <figure class="utilidades-figura-ancha">
+        <figcaption><code>text-wrap</code></figcaption>
+        <div class="utilidades-estrecho border rounded p-1 text-wrap">@T["TextoLargo"]</div>
+      </figure>
+      <figure class="utilidades-figura-ancha">
+        <figcaption><code>text-nowrap</code></figcaption>
+        <div class="utilidades-estrecho border rounded p-1 text-nowrap overflow-hidden">@T["TextoLargo"]</div>
+      </figure>
+      <figure class="utilidades-figura-ancha">
+        <figcaption><code>text-break</code></figcaption>
+        <div class="utilidades-estrecho border rounded p-1 text-break">@T["PalabraLarga"]</div>
+      </figure>
+    </div>
+    <h3 class="h6">@T["Mayusculas"]</h3>
+    <ul class="utilidades-lista">
+      <li><span class="text-lowercase">@T["Muestra"]</span> <code>text-lowercase</code></li>
+      <li><span class="text-uppercase">@T["Muestra"]</span> <code>text-uppercase</code></li>
+      <li><span class="text-capitalize">@T["MuestraMinusculas"]</span> <code>text-capitalize</code></li>
+    </ul>
+    <h3 class="h6">@T["Decoracion"]</h3>
+    <ul class="utilidades-lista">
+      <li><span class="text-decoration-underline">@T["Muestra"]</span> <code>text-decoration-underline</code></li>
+      <li><span class="text-decoration-line-through">@T["Muestra"]</span> <code>text-decoration-line-through</code></li>
+      <li><span class="text-decoration-none">@T["Muestra"]</span> <code>text-decoration-none</code></li>
+    </ul>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Id="display" Titulo="@T["DisplayYVisibilidad"]" Codigo="@CodigoDisplay">
+  <Descripcion>@T.Html("DisplayDescripcion")</Descripcion>
+  <ChildContent>
+    @foreach (var clase in TiposDeDisplay)
+    {
+      <figure class="utilidades-figura-ancha">
+        <figcaption><code>@clase</code></figcaption>
+        <div class="border rounded p-2">
+          @T["TextoAntes"] <span class="@clase bg-primary-subtle text-primary-emphasis rounded px-2 py-1">@T["Muestra"]</span> @T["TextoDespues"]
+        </div>
+      </figure>
+    }
+    <ul class="utilidades-lista">
+      <li><div class="d-none d-md-block bg-primary-subtle text-primary-emphasis rounded px-2 py-1">@T["SoloEnPantallaGrande"]</div> <code>d-none d-md-block</code></li>
+      <li><div class="d-block d-md-none bg-primary-subtle text-primary-emphasis rounded px-2 py-1">@T["SoloEnPantallaPequena"]</div> <code>d-block d-md-none</code></li>
+      <li><span class="d-print-none bg-primary-subtle text-primary-emphasis rounded px-2 py-1">@T["OcultoAlImprimir"]</span> <code>d-print-none</code></li>
+      <li><span class="visible bg-primary-subtle text-primary-emphasis rounded px-2 py-1">@T["Visible"]</span> <code>visible</code></li>
+      <li><span class="invisible bg-primary-subtle text-primary-emphasis rounded px-2 py-1">@T["Invisible"]</span> <code>invisible</code></li>
+      <li>
+        <button type="button" class="btn btn-outline-secondary"><span aria-hidden="true">&times;</span><span class="visually-hidden">@T["Cerrar"]</span></button>
+        <code>visually-hidden</code>
+      </li>
+    </ul>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Id="flex" Titulo="@T["FlexYStacks"]" Codigo="@CodigoFlex">
+  <Descripcion>@T.Html("FlexDescripcion")</Descripcion>
+  <ChildContent>
+    @foreach (var clase in Justificados)
+    {
+      <figure class="utilidades-figura-ancha">
+        <figcaption><code>@clase</code></figcaption>
+        <div class="d-flex gap-2 bg-body-tertiary rounded p-2 @clase">
+          <span class="bg-primary-subtle text-primary-emphasis rounded px-3">1</span>
+          <span class="bg-primary-subtle text-primary-emphasis rounded px-3">2</span>
+          <span class="bg-primary-subtle text-primary-emphasis rounded px-3">3</span>
+        </div>
+      </figure>
+    }
+    @foreach (var clase in Alineados)
+    {
+      <figure class="utilidades-figura-ancha">
+        <figcaption><code>@clase</code></figcaption>
+        <div class="d-flex gap-2 bg-body-tertiary rounded p-2 @clase">
+          <span class="bg-primary-subtle text-primary-emphasis rounded px-3 py-1">1</span>
+          <span class="bg-primary-subtle text-primary-emphasis rounded px-3 py-3">2</span>
+          <span class="bg-primary-subtle text-primary-emphasis rounded px-3 py-2">3</span>
+        </div>
+      </figure>
+    }
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>flex-column</code></figcaption>
+      <div class="d-flex flex-column gap-1 bg-body-tertiary rounded p-2">
+        <span class="bg-primary-subtle text-primary-emphasis rounded px-3">1</span>
+        <span class="bg-primary-subtle text-primary-emphasis rounded px-3">2</span>
+        <span class="bg-primary-subtle text-primary-emphasis rounded px-3">3</span>
+      </div>
+    </figure>
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>flex-wrap</code></figcaption>
+      <div class="d-flex flex-wrap gap-1 utilidades-estrecho bg-body-tertiary rounded p-2">
+        <span class="bg-primary-subtle text-primary-emphasis rounded px-3">1</span>
+        <span class="bg-primary-subtle text-primary-emphasis rounded px-3">2</span>
+        <span class="bg-primary-subtle text-primary-emphasis rounded px-3">3</span>
+        <span class="bg-primary-subtle text-primary-emphasis rounded px-3">4</span>
+        <span class="bg-primary-subtle text-primary-emphasis rounded px-3">5</span>
+        <span class="bg-primary-subtle text-primary-emphasis rounded px-3">6</span>
+      </div>
+    </figure>
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>flex-grow-1</code></figcaption>
+      <div class="d-flex gap-2 bg-body-tertiary rounded p-2">
+        <span class="bg-primary-subtle text-primary-emphasis rounded px-3">1</span>
+        <span class="flex-grow-1 bg-primary-subtle text-primary-emphasis rounded px-3">2</span>
+        <span class="bg-primary-subtle text-primary-emphasis rounded px-3">3</span>
+      </div>
+    </figure>
+    @foreach (var clase in Espacios)
+    {
+      <figure class="utilidades-figura-ancha">
+        <figcaption><code>@clase</code></figcaption>
+        <div class="d-flex @clase bg-body-tertiary rounded p-2">
+          <span class="bg-primary-subtle text-primary-emphasis rounded px-3">1</span>
+          <span class="bg-primary-subtle text-primary-emphasis rounded px-3">2</span>
+          <span class="bg-primary-subtle text-primary-emphasis rounded px-3">3</span>
+        </div>
+      </figure>
+    }
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>hstack gap-2 ms-auto</code></figcaption>
+      <div class="hstack gap-2 bg-body-tertiary rounded p-2">
+        <span class="bg-primary-subtle text-primary-emphasis rounded px-3">1</span>
+        <span class="bg-primary-subtle text-primary-emphasis rounded px-3">2</span>
+        <span class="bg-primary-subtle text-primary-emphasis rounded px-3 ms-auto">3</span>
+      </div>
+    </figure>
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>vstack gap-2</code></figcaption>
+      <div class="vstack gap-2 utilidades-estrecho bg-body-tertiary rounded p-2">
+        <span class="bg-primary-subtle text-primary-emphasis rounded px-3">1</span>
+        <span class="bg-primary-subtle text-primary-emphasis rounded px-3">2</span>
+      </div>
+    </figure>
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>d-flex flex-center</code></figcaption>
+      <div class="d-flex flex-center utilidades-alto border rounded">
+        <span class="bg-primary-subtle text-primary-emphasis rounded px-3">@T["Muestra"]</span>
+      </div>
+    </figure>
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>d-flex flex-between-center</code></figcaption>
+      <div class="d-flex flex-between-center border rounded p-2">
+        <span class="bg-primary-subtle text-primary-emphasis rounded px-3">1</span>
+        <span class="bg-primary-subtle text-primary-emphasis rounded px-3">2</span>
+      </div>
+    </figure>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Id="rejilla" Titulo="@T["RejillaYTamano"]" Codigo="@CodigoRejilla">
+  <Descripcion>@T.Html("RejillaDescripcion") @T.Html("SoloTemaPhoenix", "w-30, w-60, w-70")</Descripcion>
+  <ChildContent>
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>row</code> / <code>col</code></figcaption>
+      <div class="row g-2">
+        <div class="col"><span class="d-block bg-primary-subtle text-primary-emphasis rounded p-2">1</span></div>
+        <div class="col"><span class="d-block bg-primary-subtle text-primary-emphasis rounded p-2">2</span></div>
+        <div class="col"><span class="d-block bg-primary-subtle text-primary-emphasis rounded p-2">3</span></div>
+      </div>
+    </figure>
+    <ul class="utilidades-lista">
+      @foreach (var clase in Anchos)
+      {
+        <li><span class="@clase bg-primary-subtle text-primary-emphasis rounded p-2">@T["Muestra"]</span> <code>@clase</code></li>
+      }
+      @foreach (var clase in AnchosTemaPhoenix)
+      {
+        <li><span class="@clase bg-primary-subtle text-primary-emphasis rounded p-2">@T["Muestra"]</span> <code>@clase</code></li>
+      }
+    </ul>
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>h-25</code> <code>h-50</code> <code>h-75</code> <code>h-100</code></figcaption>
+      <div class="utilidades-alto d-flex align-items-start gap-2 border rounded p-2">
+        <span class="utilidades-caja h-25 bg-primary-subtle rounded"></span>
+        <span class="utilidades-caja h-50 bg-primary-subtle rounded"></span>
+        <span class="utilidades-caja h-75 bg-primary-subtle rounded"></span>
+        <span class="utilidades-caja h-100 bg-primary-subtle rounded"></span>
+      </div>
+    </figure>
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>mw-100</code> <code>text-break</code></figcaption>
+      <div class="utilidades-estrecho border rounded p-1">
+        <span class="d-inline-block mw-100 text-break bg-primary-subtle text-primary-emphasis rounded px-1">@T["PalabraLarga"]</span>
+      </div>
+    </figure>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Id="espaciado" Titulo="@T["Espaciado"]" Codigo="@CodigoEspaciado">
+  <Descripcion>@T.Html("EspaciadoDescripcion")</Descripcion>
+  <ChildContent>
+    <div class="utilidades-fila">
+      @foreach (var clase in RellenoEscala)
+      {
+        <figure class="utilidades-figura">
+          <span class="d-inline-block bg-primary-subtle border rounded @clase"><span class="d-block bg-primary text-white rounded px-1">1</span></span>
+          <figcaption><code>@clase</code></figcaption>
+        </figure>
+      }
+    </div>
+    <div class="utilidades-fila">
+      @foreach (var clase in MargenEscala)
+      {
+        <figure class="utilidades-figura">
+          <span class="d-inline-block bg-body-tertiary border rounded"><span class="d-block bg-primary text-white rounded px-1 @clase">1</span></span>
+          <figcaption><code>@clase</code></figcaption>
+        </figure>
+      }
+    </div>
+    <div class="utilidades-fila">
+      @foreach (var clase in LadosDelRelleno)
+      {
+        <figure class="utilidades-figura">
+          <span class="d-inline-block bg-primary-subtle border rounded @clase"><span class="d-block bg-primary text-white rounded px-1">1</span></span>
+          <figcaption><code>@clase</code></figcaption>
+        </figure>
+      }
+    </div>
+    <div class="utilidades-fila">
+      @foreach (var clase in LadosDelMargen)
+      {
+        <figure class="utilidades-figura">
+          <span class="d-inline-block bg-body-tertiary border rounded"><span class="d-block bg-primary text-white rounded px-1 @clase">1</span></span>
+          <figcaption><code>@clase</code></figcaption>
+        </figure>
+      }
+    </div>
+    <ul class="utilidades-lista">
+      <li><span class="d-block w-50 mx-auto bg-primary-subtle text-primary-emphasis rounded p-2">@T["Muestra"]</span> <code>w-50 mx-auto</code></li>
+      <li><span class="d-block w-25 ms-auto bg-primary-subtle text-primary-emphasis rounded p-2">@T["Muestra"]</span> <code>w-25 ms-auto</code></li>
+    </ul>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Id="posicion" Titulo="@T["Posicion"]" Codigo="@CodigoPosicion">
+  <Descripcion>@T.Html("PosicionDescripcion")</Descripcion>
+  <ChildContent>
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>position-relative</code> + <code>position-absolute top-0 end-0</code></figcaption>
+      <div class="position-relative utilidades-alto border rounded">
+        <span class="position-absolute top-0 end-0 m-1 bg-primary text-white rounded px-2">1</span>
+      </div>
+    </figure>
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>position-absolute top-50 start-50 translate-middle</code></figcaption>
+      <div class="position-relative utilidades-alto border rounded">
+        <span class="position-absolute top-50 start-50 translate-middle bg-primary text-white rounded px-2">@T["Muestra"]</span>
+      </div>
+    </figure>
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>position-fixed bottom-0 start-0</code> <code>position-static</code></figcaption>
+      <div class="utilidades-alto border rounded position-relative">
+        <span class="position-fixed bottom-0 start-0 m-1 bg-primary-subtle text-primary-emphasis rounded px-2">1</span>
+        <span class="position-static bg-primary-subtle text-primary-emphasis rounded px-2">2</span>
+      </div>
+    </figure>
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>position-sticky top-0</code></figcaption>
+      <div class="utilidades-alto overflow-auto border rounded p-2" tabindex="0" role="region" aria-label="@T["CajaConDesplazamiento", "position-sticky"]">
+        <p class="position-sticky top-0 bg-body-tertiary rounded px-2 mb-2"><strong>@T["CabeceraPegada"]</strong></p>
+        <p>@T["TextoLargo"]</p>
+        <p>@T["TextoLargo"]</p>
+        <p class="mb-0">@T["TextoLargo"]</p>
+      </div>
+    </figure>
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>position-relative</code> + <code>position-absolute top-0 start-100 translate-middle</code></figcaption>
+      <button type="button" class="btn btn-outline-primary position-relative">
+        @T["Notificaciones"]
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">9<span class="visually-hidden">@T["NuevasNotificaciones"]</span></span>
+      </button>
+    </figure>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Id="flotar" Titulo="@T["FlotarYOverflow"]" Codigo="@CodigoFlotar">
+  <Descripcion>@T.Html("FlotarDescripcion") @T.Html("PeNoneNota")</Descripcion>
+  <ChildContent>
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>clearfix</code> + <code>float-start</code></figcaption>
+      <div class="clearfix border rounded p-2">
+        <span class="float-start bg-primary-subtle text-primary-emphasis rounded px-3 me-2">1</span>
+        <p class="mb-0">@T["TextoLargo"]</p>
+      </div>
+    </figure>
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>clearfix</code> + <code>float-end</code></figcaption>
+      <div class="clearfix border rounded p-2">
+        <span class="float-end bg-primary-subtle text-primary-emphasis rounded px-3 ms-2">1</span>
+        <p class="mb-0">@T["TextoLargo"]</p>
+      </div>
+    </figure>
+    @foreach (var clase in Desbordamientos)
+    {
+      <figure class="utilidades-figura-ancha">
+        <figcaption><code>@clase</code></figcaption>
+        <div class="utilidades-alto border rounded p-2 @clase">
+          <p>@T["TextoLargo"]</p>
+          <p>@T["TextoLargo"]</p>
+        </div>
+      </figure>
+    }
+    @* With scrolling, the box can receive keyboard focus and is announced as a named region. *@
+    @foreach (var clase in DesbordamientosConScroll)
+    {
+      <figure class="utilidades-figura-ancha">
+        <figcaption><code>@clase</code></figcaption>
+        <div class="utilidades-alto border rounded p-2 @clase" tabindex="0" role="region" aria-label="@T["CajaConDesplazamiento", clase]">
+          <p>@T["TextoLargo"]</p>
+          <p>@T["TextoLargo"]</p>
+        </div>
+      </figure>
+    }
+    @foreach (var clase in AlineacionesEnLinea)
+    {
+      <figure class="utilidades-figura-ancha">
+        <figcaption><code>@clase</code></figcaption>
+        <p class="bg-body-tertiary rounded px-2 py-1 fs-4 mb-0"><span class="@clase fs-6 bg-primary-subtle text-primary-emphasis rounded px-1">1</span> @T["Muestra"]</p>
+      </figure>
+    }
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>user-select-all</code></figcaption>
+      <p class="user-select-all mb-0">@T["Muestra"]</p>
+    </figure>
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>user-select-none</code></figcaption>
+      <p class="user-select-none mb-0">@T["Muestra"]</p>
+    </figure>
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>pe-none</code></figcaption>
+      <div class="pe-none">
+        <button type="button" class="btn btn-outline-primary">@T["BotonSinRaton"]</button>
+      </div>
+    </figure>
+    <figure class="utilidades-figura-ancha">
+      <figcaption><code>pe-none</code> + <code>pe-auto</code></figcaption>
+      <div class="pe-none">
+        <button type="button" class="btn btn-primary pe-auto">@T["BotonConRaton"]</button>
+      </div>
+    </figure>
+  </ChildContent>
+</Ejemplo>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    // The classes of each array exist in both themes (Phoenix theme and Bootstrap theme with ph4blazor-compat.css), except the
+    // arrays with the TemaPhoenix suffix, which exist only in the Phoenix theme.
+
+    private static readonly string[] FondosDeColor =
+        ["bg-primary", "bg-secondary", "bg-success", "bg-info", "bg-warning", "bg-danger", "bg-light", "bg-dark"];
+
+    private static readonly string[] FondosSubtle =
+    [
+        "bg-primary-subtle", "bg-secondary-subtle", "bg-success-subtle", "bg-info-subtle",
+        "bg-warning-subtle", "bg-danger-subtle", "bg-light-subtle", "bg-dark-subtle",
+    ];
+
+    private static readonly string[] FondosDelCuerpo = ["bg-body", "bg-body-secondary", "bg-body-tertiary"];
+
+    private static readonly string[] FondosDeNivel = ["bg-body-highlight", "bg-body-emphasis", "bg-body-quaternary"];
+
+    private static readonly string[] GrisesTemaPhoenix =
+    [
+        "bg-gray-50", "bg-gray-100", "bg-gray-200", "bg-gray-300", "bg-gray-400", "bg-gray-500",
+        "bg-gray-600", "bg-gray-700", "bg-gray-800", "bg-gray-900", "bg-gray-1000", "bg-gray-1100",
+    ];
+
+    private static readonly string[] TextoDeColor =
+        ["text-primary", "text-secondary", "text-success", "text-danger", "text-dark"];
+
+    private static readonly string[] TextoConEnfasis =
+    [
+        "text-primary-emphasis", "text-secondary-emphasis", "text-success-emphasis", "text-info-emphasis",
+        "text-warning-emphasis", "text-danger-emphasis", "text-light-emphasis",
+    ];
+
+    private static readonly string[] TextoDelCuerpo =
+        ["text-body", "text-body-secondary", "text-body-tertiary", "text-body-emphasis"];
+
+    private static readonly string[] TextoDeNivel = ["text-body-highlight", "text-body-quaternary"];
+
+    private static readonly string[] TextoTemaPhoenix = ["text-primary-dark", "text-danger-dark", "text-success-dark"];
+
+    private static readonly string[] TextoTemaPhoenixClaro = ["text-primary-light", "text-success-light"];
+
+    private static readonly string[] OpacidadDelElemento = ["opacity-0", "opacity-25", "opacity-50", "opacity-75", "opacity-100"];
+
+    private static readonly string[] OpacidadDelFondo = ["bg-opacity-10", "bg-opacity-25", "bg-opacity-50", "bg-opacity-75"];
+
+    private static readonly string[] OpacidadDelTexto = ["text-opacity-25", "text-opacity-50", "text-opacity-75"];
+
+    private static readonly string[] BordesDeLado =
+        ["border", "border-top", "border-end", "border-bottom", "border-start", "border-0"];
+
+    private static readonly string[] BordesDeColor =
+        ["border-primary", "border-secondary", "border-success", "border-info", "border-warning", "border-danger", "border-dark"];
+
+    private static readonly string[] BordesDeGrosor = ["border-1", "border-2", "border-3", "border-4", "border-5"];
+
+    private static readonly string[] Radios =
+        ["rounded-0", "rounded-1", "rounded-2", "rounded-3", "rounded-4", "rounded-5", "rounded-circle"];
+
+    private static readonly string[] BordeTranslucido = ["border-translucent"];
+
+    private static readonly string[] BordesTemaPhoenix = ["border-dashed"];
+
+    private static readonly string[] BordesDeLadoTemaPhoenix = ["border-x", "border-y"];
+
+    private static readonly string[] Sombras = ["shadow-none", "shadow-sm", "shadow", "shadow-lg"];
+
+    private static readonly string[] TamanosDeFuente = ["fs-1", "fs-2", "fs-3", "fs-4", "fs-5", "fs-6"];
+
+    private static readonly string[] TamanosDeFuenteExtra = ["fs-7", "fs-8", "fs-9", "fs-10"];
+
+    private static readonly string[] TamanosDeFuenteTemaPhoenix = ["fs-11"];
+
+    private static readonly string[] PesosDeFuente = ["fw-light", "fw-normal", "fw-semibold", "fw-bold"];
+
+    private static readonly string[] PesosDeFuenteTemaPhoenix = ["fw-thin", "fw-black"];
+
+    private static readonly string[] AlturasDeLinea = ["lh-1", "lh-sm", "lh-base", "lh-lg"];
+
+    private static readonly string[] EspaciadosDeLetraTemaPhoenix = ["ls-2", "ls-3"];
+
+    private static readonly string[] AlineacionDeTexto = ["text-start", "text-center", "text-end"];
+
+    private static readonly string[] TiposDeDisplay =
+        ["d-inline", "d-inline-block", "d-block", "d-flex", "d-inline-flex", "d-grid"];
+
+    private static readonly string[] Justificados =
+    [
+        "justify-content-start", "justify-content-center", "justify-content-end",
+        "justify-content-between", "justify-content-around", "justify-content-evenly",
+    ];
+
+    private static readonly string[] Alineados =
+        ["align-items-start", "align-items-center", "align-items-end", "align-items-baseline", "align-items-stretch"];
+
+    private static readonly string[] Espacios = ["gap-1", "gap-3", "gap-5"];
+
+    private static readonly string[] Anchos = ["w-25", "w-50", "w-75", "w-100", "w-auto"];
+
+    private static readonly string[] AnchosTemaPhoenix = ["w-30", "w-60", "w-70"];
+
+    private static readonly string[] RellenoEscala = ["p-0", "p-1", "p-2", "p-3", "p-4", "p-5"];
+
+    private static readonly string[] MargenEscala = ["m-0", "m-1", "m-2", "m-3", "m-4", "m-5"];
+
+    private static readonly string[] LadosDelRelleno = ["pt-3", "pe-3", "pb-3", "ps-3", "px-3", "py-3"];
+
+    private static readonly string[] LadosDelMargen = ["mt-3", "me-3", "mb-3", "ms-3", "mx-3", "my-3"];
+
+    private static readonly string[] Desbordamientos = ["overflow-hidden"];
+
+    private static readonly string[] DesbordamientosConScroll = ["overflow-auto", "overflow-scroll"];
+
+    private static readonly string[] AlineacionesEnLinea =
+        ["align-baseline", "align-top", "align-middle", "align-bottom", "align-text-top", "align-text-bottom"];
+
+    private const string CodigoFondos = """
+        <div class="bg-primary text-white p-3">Primary</div>
+        <div class="bg-primary-subtle text-primary-emphasis p-3">Subtle</div>
+        <div class="bg-body-tertiary p-3">Body tertiary</div>
+        <div class="bg-primary bg-gradient text-white p-3">Gradient</div>
+        """;
+
+    private const string CodigoTextoColor = """
+        <p class="text-primary">Sample text</p>
+        <p class="text-danger-emphasis">Sample text</p>
+        <p class="text-body-secondary">Sample text</p>
+        """;
+
+    private const string CodigoOpacidad = """
+        <div class="bg-primary opacity-50">Half transparent</div>
+        <div class="bg-primary bg-opacity-25">Quarter-opaque background</div>
+        <p class="text-primary text-opacity-75">Sample text</p>
+        """;
+
+    private const string CodigoBordes = """
+        <div class="border border-2 border-primary rounded-3 p-3">Box with a border</div>
+        <div class="border-top p-3">Only the top border</div>
+        <span class="rounded-pill bg-primary text-white px-3 py-1">Pill</span>
+        """;
+
+    private const string CodigoSombras = """
+        <div class="shadow-sm p-3">Small shadow</div>
+        <div class="shadow-lg p-3">Large shadow</div>
+        """;
+
+    private const string CodigoTipografia = """
+        <p class="fs-3 fw-semibold">Sample text</p>
+        <p class="fw-light lh-lg text-center">Sample text, centred</p>
+        <p class="text-uppercase text-decoration-underline">Sample text</p>
+        <div class="border rounded p-1" style="width: 12rem">
+          <span class="text-break">Pneumonoultramicroscopicsilicovolcanoconiosis</span>
+        </div>
+        """;
+
+    private const string CodigoDisplay = """
+        <span class="d-inline-block bg-primary-subtle px-2">Inline block</span>
+        <div class="d-none d-md-block">Shown from 768 px wide</div>
+        <div class="d-print-none">Hidden when printing</div>
+        <span class="invisible">Keeps its space</span>
+        <button type="button"><span aria-hidden="true">&times;</span><span class="visually-hidden">Close</span></button>
+        """;
+
+    private const string CodigoFlex = """
+        <div class="d-flex justify-content-between align-items-center gap-2">
+          <span>Left</span>
+          <span>Right</span>
+        </div>
+        <div class="hstack gap-2">
+          <span>First</span>
+          <span class="ms-auto">Last</span>
+        </div>
+        <div class="d-flex flex-wrap gap-3">
+          <div class="flex-grow-1">Grows</div>
+          <div>Keeps its size</div>
+        </div>
+        <div class="d-flex flex-center border rounded" style="height: 8rem">
+          <span>Centred</span>
+        </div>
+        <div class="d-flex flex-between-center border rounded p-2">
+          <span>Left</span>
+          <span>Right</span>
+        </div>
+        """;
+
+    private const string CodigoRejilla = """
+        <div class="row g-2">
+          <div class="col">Column</div>
+          <div class="col">Column</div>
+        </div>
+        <div class="w-50 bg-primary-subtle p-2">Half the width</div>
+        <div class="mw-100 text-break">Long text that never overflows its container</div>
+        """;
+
+    private const string CodigoEspaciado = """
+        <div class="mt-3 mb-2 ms-4 px-3 py-2 bg-primary-subtle">Spaced box</div>
+        <div class="w-50 mx-auto p-2">Centred box</div>
+        <div class="w-25 ms-auto p-2 bg-primary-subtle">Pushed to the end</div>
+        """;
+
+    private const string CodigoPosicion = """
+        <button type="button" class="btn btn-primary position-relative">
+          Notifications
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">
+            9
+            <span class="visually-hidden">unread notifications</span>
+          </span>
+        </button>
+        <div class="overflow-auto border rounded p-2" style="max-height: 6rem">
+          <p class="position-sticky top-0 bg-body-tertiary rounded px-2 mb-2"><strong>Sticky heading</strong></p>
+          <p>Long text that scrolls under the heading.</p>
+          <p>Long text that scrolls under the heading.</p>
+          <p class="mb-0">Long text that scrolls under the heading.</p>
+        </div>
+        """;
+
+    private const string CodigoFlotar = """
+        <div class="clearfix">
+          <span class="float-start me-2">Floated to the start</span>
+          <p>Text that wraps around the floated element.</p>
+        </div>
+        <div class="overflow-auto border rounded p-2" style="max-height: 5rem">
+          <p>Long text that does not fit in the box.</p>
+          <p>Long text that does not fit in the box.</p>
+          <p>Long text that does not fit in the box.</p>
+        </div>
+        <div class="pe-none">
+          <button type="button" class="btn btn-primary pe-auto">Still clickable</button>
+        </div>
+        """;
+}

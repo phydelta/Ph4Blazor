@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Progress bars · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Progress bars</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;ProgressBar&lt;/code&gt; and &lt;code&gt;Progress&lt;/code&gt; components. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Basic example</value>
+  </data>
+  <data name="Etiqueta" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="ConEtiqueta" xml:space="preserve">
+    <value>With label</value>
+  </data>
+  <data name="Pasos" xml:space="preserve">
+    <value>Steps</value>
+  </data>
+  <data name="PasoDe" xml:space="preserve">
+    <value>Step {0} of {1}</value>
+  </data>
+  <data name="Altura" xml:space="preserve">
+    <value>Height</value>
+  </data>
+  <data name="AlturaPx" xml:space="preserve">
+    <value>Height {0}px</value>
+  </data>
+  <data name="Fondo" xml:space="preserve">
+    <value>Background</value>
+  </data>
+  <data name="RayasYAnimacion" xml:space="preserve">
+    <value>Stripes and animation</value>
+  </data>
+  <data name="ConRayas" xml:space="preserve">
+    <value>With stripes</value>
+  </data>
+  <data name="Animada" xml:space="preserve">
+    <value>Animated</value>
+  </data>
+  <data name="Apiladas" xml:space="preserve">
+    <value>Stacked</value>
+  </data>
+  <data name="SegmentoUno" xml:space="preserve">
+    <value>Segment one</value>
+  </data>
+  <data name="SegmentoDos" xml:space="preserve">
+    <value>Segment two</value>
+  </data>
+  <data name="SegmentoTres" xml:space="preserve">
+    <value>Segment three</value>
+  </data>
+  <data name="ColorExito" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="ColorInformacion" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="ColorAviso" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="ColorPeligro" xml:space="preserve">
+    <value>Danger</value>
+  </data>
+</root>

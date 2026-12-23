@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Primeros pasos · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Primeros pasos</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Cuatro pasos tras &lt;a href="guia/instalacion"&gt;instalar los paquetes&lt;/a&gt;: registrar los servicios, poner el tema en el &lt;code&gt;&amp;lt;head&amp;gt;&lt;/code&gt;, añadir los espacios de nombres y usar un componente. Los ejemplos usan el tema Bootstrap; con el tema Phoenix, cambia &lt;code&gt;AddBootstrapTheme&lt;/code&gt; por &lt;code&gt;AddPhoenixTheme&lt;/code&gt; y el espacio de nombres &lt;code&gt;Themes.Bootstrap&lt;/code&gt; por &lt;code&gt;Themes.Phoenix&lt;/code&gt;.</value>
+  </data>
+  <data name="Paso1" xml:space="preserve">
+    <value>1. Registrar los servicios</value>
+  </data>
+  <data name="Paso1Descripcion" xml:space="preserve">
+    <value>&lt;code&gt;AddPh4Blazor()&lt;/code&gt; registra el estado del tema, los textos internos y los servicios de los componentes; el tema sustituye el proveedor de clases (&lt;code&gt;IStyleProvider&lt;/code&gt;).</value>
+  </data>
+  <data name="Paso1Cliente" xml:space="preserve">
+    <value>Con WebAssembly o Auto, registra lo mismo en el cliente, para que los componentes interactivos usen el mismo proveedor:</value>
+  </data>
+  <data name="Paso2" xml:space="preserve">
+    <value>2. Poner el tema en la cabecera</value>
+  </data>
+  <data name="Paso2Descripcion" xml:space="preserve">
+    <value>&lt;code&gt;ThemeHead&lt;/code&gt; aplica el tema guardado antes del primer pintado (sin destello del esquema equivocado) y enlaza las hojas del tema, también la de RTL. Va &lt;strong&gt;antes&lt;/strong&gt; de tus hojas, para que puedan sobrescribirlo.</value>
+  </data>
+  <data name="Paso3" xml:space="preserve">
+    <value>3. Añadir los espacios de nombres</value>
+  </data>
+  <data name="Paso3Descripcion" xml:space="preserve">
+    <value>Los componentes están en &lt;code&gt;Phydelta.Ph4Blazor&lt;/code&gt;; los del tema (&lt;code&gt;ThemeToggle&lt;/code&gt;, &lt;code&gt;ThemeInitScript&lt;/code&gt;…), también; el &lt;code&gt;ThemeHead&lt;/code&gt; del tema, en el espacio de nombres de su paquete.</value>
+  </data>
+  <data name="Paso4" xml:space="preserve">
+    <value>4. Usar un componente</value>
+  </data>
+  <data name="PrimerComponente" xml:space="preserve">
+    <value>Primer componente</value>
+  </data>
+  <data name="PrimerComponenteDescripcion" xml:space="preserve">
+    <value>Parámetros con significado (&lt;code&gt;Color&lt;/code&gt;, &lt;code&gt;Variant&lt;/code&gt;, &lt;code&gt;Size&lt;/code&gt;) en lugar de clases CSS: las clases las decide el tema.</value>
+  </data>
+  <data name="Pulsame" xml:space="preserve">
+    <value>Púlsame</value>
+  </data>
+  <data name="ModosDeRender" xml:space="preserve">
+    <value>Modos de render</value>
+  </data>
+  <data name="ModosDeRenderDescripcion" xml:space="preserve">
+    <value>La librería no fija &lt;code&gt;@rendermode&lt;/code&gt;: lo elige la aplicación. Todos los componentes se pintan en Static SSR, Server, WebAssembly y Auto; sin interactividad, los controles que necesitan eventos salen deshabilitados o se sustituyen por enlaces y formularios. Pruébalo con el selector de modo de la barra superior y en la página &lt;a href="guia/modos-de-render"&gt;Modos de render&lt;/a&gt;, con la compatibilidad de cada componente.</value>
+  </data>
+  <data name="Siguiente" xml:space="preserve">
+    <value>Siguientes pasos</value>
+  </data>
+  <data name="SiguienteComponentes" xml:space="preserve">
+    <value>Los &lt;a href="componentes"&gt;componentes&lt;/a&gt;, cada uno con ejemplos, su código y sus parámetros.</value>
+  </data>
+  <data name="SiguienteLayout" xml:space="preserve">
+    <value>El &lt;a href="layout"&gt;shell y la navegación&lt;/a&gt; de la aplicación (&lt;code&gt;Ph4Layout&lt;/code&gt;).</value>
+  </data>
+  <data name="SiguienteEstilos" xml:space="preserve">
+    <value>&lt;a href="guia/personalizar-estilos"&gt;Personalizar los estilos&lt;/a&gt; o &lt;a href="guia/crear-un-tema"&gt;crear un tema&lt;/a&gt;.</value>
+  </data>
+</root>

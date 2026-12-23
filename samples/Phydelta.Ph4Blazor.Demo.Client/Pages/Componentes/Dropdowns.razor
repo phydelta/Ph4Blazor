@@ -1,0 +1,409 @@
+@page "/componentes/dropdowns"
+@inject IStringLocalizer<Dropdowns> Localizador
+
+@* Without @rendermode: the mode is chosen by the header selector (App.razor). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>
+  @T.Html("Introduccion")
+  @T["UltimoElemento"] <strong>@(_ultimo ?? T["Ninguno"])</strong>.
+</p>
+
+<Ejemplo Titulo="@T["EjemploBasico"]" Codigo="@CodigoEjemplo">
+  <Dropdown Class="d-inline-block">
+    <DropdownToggle Variant="ButtonVariant.Neutral" Color="Color.Secondary">@T["BotonDesplegable"]</DropdownToggle>
+    <DropdownMenu Alignment="Alignment.End" Class="py-0">@Contenido</DropdownMenu>
+  </Dropdown>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploEnlace"]" Codigo="@CodigoEnlace">
+  <Descripcion>@T.Html("EnlaceDescripcion")</Descripcion>
+  <ChildContent>
+    <Dropdown>
+      <DropdownToggle Href="componentes" Variant="ButtonVariant.Link">@T["EnlaceDesplegable"]</DropdownToggle>
+      <DropdownMenu Alignment="Alignment.End" Class="py-0">@Contenido</DropdownMenu>
+    </Dropdown>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploVariantes"]" Codigo="@CodigoVariantes">
+  @foreach (var color in Colores)
+  {
+    <Dropdown Group="true" Class="me-1">
+      <DropdownToggle Color="color" Class="mb-1">@color</DropdownToggle>
+      <DropdownMenu>@Contenido</DropdownMenu>
+    </Dropdown>
+  }
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploBotonPartido"]" Codigo="@CodigoPartido">
+  @foreach (var color in Colores)
+  {
+    <Dropdown Group="true" Class="mb-1 me-1">
+      <Button Color="color">@color</Button>
+      <DropdownToggle Color="color" Split="true" />
+      <DropdownMenu>@Contenido</DropdownMenu>
+    </Dropdown>
+  }
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploTamanos"]" Codigo="@CodigoTamanos">
+  @foreach (var (tamano, nombre) in Tamanos)
+  {
+    <Dropdown Group="true" Class="mb-1 mb-md-0 me-1">
+      <DropdownToggle Size="tamano">@T["BotonDeTamano", nombre]</DropdownToggle>
+      <DropdownMenu>@Contenido</DropdownMenu>
+    </Dropdown>
+  }
+  <hr />
+  @foreach (var (tamano, nombre) in Tamanos)
+  {
+    <Dropdown Group="true" Class="mb-1 me-1">
+      <Button Size="tamano">@T["BotonPartidoDeTamano", nombre]</Button>
+      <DropdownToggle Size="tamano" Split="true" />
+      <DropdownMenu>@Contenido</DropdownMenu>
+    </Dropdown>
+  }
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploDirecciones"]" Codigo="@CodigoDirecciones">
+  <Descripcion>@T.Html("DireccionesDescripcion")</Descripcion>
+  <ChildContent>
+    <div class="d-flex flex-column flex-sm-row justify-content-between">
+      <Dropdown Group="true" Placement="Placement.End" Class="mt-2">
+        <DropdownToggle>Dropend</DropdownToggle>
+        <DropdownMenu>@Contenido</DropdownMenu>
+      </Dropdown>
+      <Dropdown Group="true" Placement="Placement.Top" Class="mt-2">
+        <DropdownToggle>Dropup</DropdownToggle>
+        <DropdownMenu>@Contenido</DropdownMenu>
+      </Dropdown>
+      <Dropdown Group="true" Placement="Placement.Start" Class="mt-2">
+        <DropdownToggle>Dropstart</DropdownToggle>
+        <DropdownMenu>@Contenido</DropdownMenu>
+      </Dropdown>
+    </div>
+    <hr />
+    <div class="d-flex flex-column flex-md-row justify-content-between">
+      <Dropdown Group="true" Placement="Placement.End" Class="mt-2">
+        <Button>Split dropend</Button>
+        <DropdownToggle Split="true" />
+        <DropdownMenu>@Contenido</DropdownMenu>
+      </Dropdown>
+      <Dropdown Group="true" Placement="Placement.Top" Class="mt-2">
+        <Button>Split dropup</Button>
+        <DropdownToggle Split="true" />
+        <DropdownMenu>@Contenido</DropdownMenu>
+      </Dropdown>
+      <ButtonGroup Class="mt-2">
+        <Dropdown Group="true" Placement="Placement.Start" role="group">
+          <DropdownToggle Split="true" SplitLabel="@T["MostrarMenuDropstart"]" />
+          <DropdownMenu>@Contenido</DropdownMenu>
+        </Dropdown>
+        <Button>Split dropstart</Button>
+      </ButtonGroup>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploElementos"]" Codigo="@CodigoTexto">
+  <Dropdown>
+    <DropdownToggle Id="dropdownMenu2">@T["Desplegable"]</DropdownToggle>
+    <DropdownMenu>
+      <DropdownItem OnClick="@(() => Elegir(T["Accion"]))">@T["Accion"]</DropdownItem>
+      <DropdownItem OnClick="@(() => Elegir(T["OtraAccion"]))">@T["OtraAccion"]</DropdownItem>
+      <DropdownItem OnClick="@(() => Elegir(T["OtraCosa"]))">@T["OtraCosa"]</DropdownItem>
+    </DropdownMenu>
+  </Dropdown>
+  <p class="mt-3">
+    @T.Html("TextoNoInteractivo")
+  </p>
+  <Dropdown>
+    <DropdownToggle Id="dropdownMenu3">@T["DesplegableConTexto"]</DropdownToggle>
+    <DropdownMenu>
+      <DropdownText>@T["TextoDelElemento"]</DropdownText>
+      <DropdownItem OnClick="@(() => Elegir(T["Accion"]))">@T["Accion"]</DropdownItem>
+      <DropdownItem OnClick="@(() => Elegir(T["OtraAccion"]))">@T["OtraAccion"]</DropdownItem>
+      <DropdownItem OnClick="@(() => Elegir(T["OtraCosa"]))">@T["OtraCosa"]</DropdownItem>
+    </DropdownMenu>
+  </Dropdown>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploEnlaceActivo"]" Codigo="@CodigoEnlaceActivo">
+  <Dropdown>
+    <DropdownToggle>@T["Desplegable"]</DropdownToggle>
+    <DropdownMenu>
+      <DropdownItem OnClick="@(() => Elegir(T["EnlaceNormal"]))">@T["EnlaceNormal"]</DropdownItem>
+      <DropdownItem Active="true" OnClick="@(() => Elegir(T["EnlaceActivo"]))">@T["EnlaceActivo"]</DropdownItem>
+      <DropdownItem OnClick="@(() => Elegir(T["OtroEnlace"]))">@T["OtroEnlace"]</DropdownItem>
+    </DropdownMenu>
+  </Dropdown>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploEnlaceDeshabilitado"]" Codigo="@CodigoEnlaceDeshabilitado">
+  <Descripcion>@T.Html("EnlaceDeshabilitadoDescripcion")</Descripcion>
+  <ChildContent>
+    <Dropdown>
+      <DropdownToggle>@T["Desplegable"]</DropdownToggle>
+      <DropdownMenu>
+        <DropdownItem OnClick="@(() => Elegir(T["EnlaceNormal"]))">@T["EnlaceNormal"]</DropdownItem>
+        <DropdownItem Href="componentes" Disabled="true">@T["EnlaceDeshabilitado"]</DropdownItem>
+        <DropdownItem OnClick="@(() => Elegir(T["OtroEnlace"]))">@T["OtroEnlace"]</DropdownItem>
+      </DropdownMenu>
+    </Dropdown>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploAlineacion"]" Codigo="@CodigoAlineacion">
+  <Descripcion>@T.Html("AlineacionDescripcion")</Descripcion>
+  <ChildContent>
+    <Dropdown Group="true" Class="me-1 mb-1">
+      <DropdownToggle>@T["MenuAlineadoDerecha"]</DropdownToggle>
+      <DropdownMenu Alignment="Alignment.End">@Contenido</DropdownMenu>
+    </Dropdown>
+    <Dropdown Group="true" Class="me-1 mb-1">
+      <DropdownToggle Variant="ButtonVariant.Neutral" Color="Color.Secondary">@T["IzquierdaDerechaDesdeLg"]</DropdownToggle>
+      <DropdownMenu ResponsiveAlignment="Alignment.End">@Contenido</DropdownMenu>
+    </Dropdown>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploEncabezados"]" Codigo="@CodigoEncabezados">
+  <Dropdown>
+    <DropdownToggle>@T["Desplegable"]</DropdownToggle>
+    <DropdownMenu>
+      <DropdownHeader>@T["EncabezadoMenu"]</DropdownHeader>
+      <DropdownItem OnClick="@(() => Elegir(T["EnlaceNormal"]))">@T["EnlaceNormal"]</DropdownItem>
+      <DropdownItem OnClick="@(() => Elegir(T["OtraAccionEnlace"]))">@T["OtraAccionEnlace"]</DropdownItem>
+      <DropdownDivider />
+      <DropdownItem OnClick="@(() => Elegir(T["OtroEnlace"]))">@T["OtroEnlace"]</DropdownItem>
+    </DropdownMenu>
+  </Dropdown>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploSeparadores"]" Codigo="@CodigoSeparadores">
+  <Dropdown>
+    <DropdownToggle>@T["Desplegable"]</DropdownToggle>
+    <DropdownMenu>@Contenido</DropdownMenu>
+  </Dropdown>
+</Ejemplo>
+
+<h2 class="h3 mt-5 mb-4">@T["Comportamiento"]</h2>
+
+<Ejemplo Titulo="@T["EjemploCierre"]" Codigo="@CodigoCierre">
+  <Descripcion>@T.Html("CierreDescripcion")</Descripcion>
+  <ChildContent>
+    @foreach (var (modo, texto) in ModosDeCierre)
+    {
+      <Dropdown Group="true" AutoClose="modo" Class="me-1 mb-1">
+        <DropdownToggle Variant="ButtonVariant.Neutral" Color="Color.Secondary">@texto</DropdownToggle>
+        <DropdownMenu>@Contenido</DropdownMenu>
+      </Dropdown>
+    }
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploEstadoEnlazado"]" Codigo="@CodigoEstadoEnlazado">
+  <Descripcion>@T.Html("EstadoEnlazadoDescripcion", _abierto ? T["ValorSi"] : T["ValorNo"])</Descripcion>
+  <ChildContent>
+    <Button Variant="ButtonVariant.Subtle" Color="Color.Info" Class="me-2" OnClick="() => _abierto = !_abierto">
+      @(_abierto ? T["CerrarDesdeFuera"] : T["AbrirDesdeFuera"])
+    </Button>
+    <Dropdown Group="true" @bind-Open="_abierto" AutoClose="DropdownAutoClose.Outside">
+      <DropdownToggle Color="Color.Secondary">@T["MenuEnlazado"]</DropdownToggle>
+      <DropdownMenu>
+        <DropdownHeader>@T["FormularioDentro"]</DropdownHeader>
+        <div class="px-3 py-2">
+          <label class="form-label" for="demo-dropdown-correo">@T["Correo"]</label>
+          <input id="demo-dropdown-correo" class="form-control" type="email" placeholder="@T["CorreoEjemplo"]" />
+        </div>
+        <DropdownDivider />
+        <DropdownItem OnClick="@(() => Elegir(T["Formulario"]))">@T["Enviar"]</DropdownItem>
+      </DropdownMenu>
+    </Dropdown>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploAperturaAlPasar"]" Codigo="@CodigoAperturaAlPasar">
+  <Descripcion>@T.Html("AperturaDescripcion")</Descripcion>
+  <ChildContent>
+    <Dropdown Group="true" OpenOnHover="true">
+      <DropdownToggle Variant="ButtonVariant.Neutral" Color="Color.Primary">@T["PasaElPuntero"]</DropdownToggle>
+      <DropdownMenu>@Contenido</DropdownMenu>
+    </Dropdown>
+    <Dropdown Group="true" Class="ms-2">
+      <DropdownToggle Variant="ButtonVariant.Neutral" Color="Color.Secondary" Caret="false">@T["SinFlecha"]</DropdownToggle>
+      <DropdownMenu>@Contenido</DropdownMenu>
+    </Dropdown>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Dropdown)" />
+<TablaDeParametros Tipo="typeof(DropdownToggle)" />
+<TablaDeParametros Tipo="typeof(DropdownMenu)" />
+<TablaDeParametros Tipo="typeof(DropdownItem)" />
+<TablaDeParametros Tipo="typeof(DropdownHeader)" />
+<TablaDeParametros Tipo="typeof(DropdownDivider)" />
+<TablaDeParametros Tipo="typeof(DropdownText)" />
+
+@code {
+    private string? _ultimo;
+    private bool _abierto;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private static readonly Color[] Colores =
+        [Color.Primary, Color.Secondary, Color.Success, Color.Danger, Color.Warning, Color.Info];
+
+    private (Size Tamano, string Nombre)[] Tamanos =>
+        [(Size.Large, T["TamanoLarge"]), (Size.Medium, T["TamanoRegular"]), (Size.Small, T["TamanoSmall"])];
+
+    private (DropdownAutoClose Modo, string Texto)[] ModosDeCierre =>
+    [
+        (DropdownAutoClose.Any, T["ModoAny"]),
+        (DropdownAutoClose.Inside, T["ModoInside"]),
+        (DropdownAutoClose.Outside, T["ModoOutside"]),
+        (DropdownAutoClose.Manual, T["ModoManual"]),
+    ];
+
+    private void Elegir(string elemento) => _ultimo = elemento;
+
+    // Common content of the sample menus.
+    private RenderFragment Contenido => @<text>
+        <DropdownItem OnClick="@(() => Elegir(T["Accion"]))">@T["Accion"]</DropdownItem>
+        <DropdownItem OnClick="@(() => Elegir(T["OtraAccion"]))">@T["OtraAccion"]</DropdownItem>
+        <DropdownItem OnClick="@(() => Elegir(T["OtraCosa"]))">@T["OtraCosa"]</DropdownItem>
+        <DropdownDivider />
+        <DropdownItem OnClick="@(() => Elegir(T["EnlaceSeparado"]))">@T["EnlaceSeparado"]</DropdownItem>
+    </text>;
+
+    private const string CodigoEjemplo = """
+        <Dropdown Class="d-inline-block">
+          <DropdownToggle Variant="ButtonVariant.Neutral" Color="Color.Secondary">Dropdown button</DropdownToggle>
+          <DropdownMenu Alignment="Alignment.End" Class="py-0">
+            <DropdownItem OnClick="Action">Action</DropdownItem>
+            <DropdownItem Href="/other">Another action</DropdownItem>
+            <DropdownDivider />
+            <DropdownItem OnClick="Separated">Separated link</DropdownItem>
+          </DropdownMenu>
+        </Dropdown>
+
+        @code {
+            private void Action()
+            {
+                // Do something.
+            }
+
+            private void Separated()
+            {
+                // Do something else.
+            }
+        }
+        """;
+
+    private const string CodigoPartido = """
+        <Dropdown Group="true">
+          <Button Color="Color.Primary">Primary</Button>
+          <DropdownToggle Color="Color.Primary" Split="true" />
+          <DropdownMenu>…</DropdownMenu>
+        </Dropdown>
+        """;
+
+    private const string CodigoTexto = """
+        <DropdownMenu>
+          <DropdownText>Dropdown item text</DropdownText>
+          <DropdownItem OnClick="Action">Action</DropdownItem>
+        </DropdownMenu>
+
+        @code {
+            private void Action()
+            {
+                // Do something.
+            }
+        }
+        """;
+
+    private const string CodigoAlineacion = """
+        <DropdownMenu Alignment="Alignment.End">…</DropdownMenu>
+        <DropdownMenu ResponsiveAlignment="Alignment.End" ResponsiveBreakpoint="Breakpoint.Large">…</DropdownMenu>
+        """;
+
+    private const string CodigoEnlace = """
+        <DropdownToggle Href="/components" Variant="ButtonVariant.Link">Dropdown link</DropdownToggle>
+        """;
+
+    private const string CodigoVariantes = """
+        <Dropdown Group="true" Class="me-1">
+          <DropdownToggle Color="Color.Primary" Class="mb-1">Primary</DropdownToggle>
+          <DropdownMenu>…</DropdownMenu>
+        </Dropdown>
+        <Dropdown Group="true" Class="me-1">
+          <DropdownToggle Color="Color.Success" Class="mb-1">Success</DropdownToggle>
+          <DropdownMenu>…</DropdownMenu>
+        </Dropdown>
+        """;
+
+    private const string CodigoTamanos = """
+        <Dropdown Group="true" Class="me-1">
+          <DropdownToggle Size="Size.Large">Large button</DropdownToggle>
+          <DropdownMenu>…</DropdownMenu>
+        </Dropdown>
+        <Dropdown Group="true" Class="me-1">
+          <Button Size="Size.Small">Small split button</Button>
+          <DropdownToggle Size="Size.Small" Split="true" />
+          <DropdownMenu>…</DropdownMenu>
+        </Dropdown>
+        """;
+
+    private const string CodigoDirecciones = """
+        <Dropdown Group="true" Placement="Placement.Top">…</Dropdown>
+        """;
+
+    private const string CodigoEncabezados = """
+        <Dropdown>
+          <DropdownToggle>Dropdown</DropdownToggle>
+          <DropdownMenu>
+            <DropdownHeader>Dropdown header</DropdownHeader>
+            <DropdownItem OnClick="Action">Regular link</DropdownItem>
+            <DropdownItem OnClick="Other">Another action link</DropdownItem>
+            <DropdownDivider />
+            <DropdownItem OnClick="Link">Another link</DropdownItem>
+          </DropdownMenu>
+        </Dropdown>
+        """;
+
+    private const string CodigoSeparadores = """
+        <Dropdown>
+          <DropdownToggle>Dropdown</DropdownToggle>
+          <DropdownMenu>
+            <DropdownItem OnClick="Action">Action</DropdownItem>
+            <DropdownDivider />
+            <DropdownItem OnClick="Separated">Separated link</DropdownItem>
+          </DropdownMenu>
+        </Dropdown>
+        """;
+
+    private const string CodigoEnlaceActivo = """
+        <DropdownItem Href="…" Active="true">Active link</DropdownItem>
+        """;
+
+    private const string CodigoEnlaceDeshabilitado = """
+        <DropdownItem Href="…" Disabled="true">Disabled link</DropdownItem>
+        """;
+
+    private const string CodigoCierre = """
+        <Dropdown AutoClose="DropdownAutoClose.Inside">…</Dropdown>
+        """;
+
+    private const string CodigoEstadoEnlazado = """
+        <Dropdown @bind-Open="open">…</Dropdown>
+        """;
+
+    private const string CodigoAperturaAlPasar = """
+        <Dropdown OpenOnHover="true">…</Dropdown>
+        """;
+}

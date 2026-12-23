@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Scrollspy · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Scrollspy</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Scrollspy&lt;/code&gt; marks as active (&lt;code&gt;active&lt;/code&gt; and &lt;code&gt;aria-current="true"&lt;/code&gt;) the link of a &lt;code&gt;Nav&lt;/code&gt; or a &lt;code&gt;ListGroup&lt;/code&gt; whose section is being viewed, using &lt;code&gt;IntersectionObserver&lt;/code&gt;. Without interactivity (Static SSR) the links are normal anchors that lead to each section.</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Basic example</value>
+  </data>
+  <data name="VentanaDescripcion" xml:space="preserve">
+    <value>With the window: &lt;code&gt;Offset="100"&lt;/code&gt; (like &lt;code&gt;data-bs-offset&lt;/code&gt;) and smooth scrolling (&lt;code&gt;Smooth="true"&lt;/code&gt;).</value>
+  </data>
+  <data name="SeccionActiva" xml:space="preserve">
+    <value>Active section:</value>
+  </data>
+  <data name="Ninguna" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="Inicio" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Perfil" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Mensajes" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="Ajustes" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SeccionesDelEjemplo" xml:space="preserve">
+    <value>Example sections</value>
+  </data>
+  <data name="Elemento" xml:space="preserve">
+    <value>Item {0}</value>
+  </data>
+  <data name="EjemploContenedor" xml:space="preserve">
+    <value>Scrolling container and list</value>
+  </data>
+  <data name="ContenedorDescripcion" xml:space="preserve">
+    <value>With its own container (&lt;code&gt;ContainerId&lt;/code&gt;, with a height and &lt;code&gt;overflow-y: auto&lt;/code&gt;) and a &lt;code&gt;ListGroup&lt;/code&gt; as the index, like Bootstrap's “List group” example.</value>
+  </data>
+</root>

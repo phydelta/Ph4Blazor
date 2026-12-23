@@ -1,0 +1,24 @@
+@page "/errores/403"
+@page "/errores/404"
+@page "/errores/500"
+@layout PantallaCompletaLayout
+@inject NavigationManager Navigation
+@inject IStringLocalizer<PaginaDeError> Localizador
+
+@* Error pages 403, 404 and 500 (#30): full-screen ErrorPage with illustrations of the demo itself
+   (DemoImagenes) and the code as text. The page does not change the HTTP code of the response (it is a demo of the template). *@
+<PageTitle>@T["TituloDelDocumento", Codigo]</PageTitle>
+
+<ErrorPage StatusCode="Codigo"
+           ImageSrc="@Assets[DemoImagenes.Error(Codigo)]"
+           DarkImageSrc="@Assets[DemoImagenes.Error(Codigo, oscuro: true)]" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    // The code comes from the route (/errores/{código}); the three routes are literals so that the HTTP tests go through them.
+    private int Codigo => int.TryParse(Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0].Split('/')[^1],
+        System.Globalization.CultureInfo.InvariantCulture, out var codigo) ? codigo : 404;
+}

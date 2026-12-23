@@ -1,0 +1,71 @@
+@using Phydelta.Ph4Blazor.Tests.Tables
+@inherits Ph4BlazorTestContext
+
+@* Internal texts of DataTable (#31) in Spanish and English, and with Ph4Culture. *@
+
+@code {
+    private readonly List<PersonaDePrueba> _personas = PersonaDePrueba.Lista();
+
+    [Theory]
+    [InlineData("es-ES", "Buscar en la tabla", "Seleccionar todas las filas de la página", "Seleccionar la fila 1", "Filtrar por Nombre", "1 a 5 de 12 elementos", "Ver todo")]
+    [InlineData("en-US", "Search the table", "Select all rows on this page", "Select row 1", "Filter by Nombre", "1 to 5 of 12 items", "View all")]
+    public void DataTable_WithoutTexts_UsesCultureTexts(string cultura, string buscar, string todas, string fila, string filtro, string resumen, string verTodo)
+    {
+        using var _ = new CulturaDePrueba(cultura);
+
+        var cut = Render(@<DataTable Items="_personas" PageSize="5" ShowSearch="true" Selectable="true" ShowViewAll="true">
+                           <PropertyColumn Property="p => p.Nombre" Filterable="true" />
+                         </DataTable>);
+
+        cut.Find("form input[type=search]").ShouldHaveAria("label", buscar);
+        cut.Find("thead input[type=checkbox]").ShouldHaveAria("label", todas);
+        cut.Find("tbody input[type=checkbox]").ShouldHaveAria("label", fila);
+        cut.Find("thead input[type=search]").ShouldHaveAria("label", filtro);
+        Assert.StartsWith(resumen, cut.Find("p[role=status]").TextContent.Trim(), StringComparison.Ordinal);
+        Assert.Equal(verTodo, cut.Find("p[role=status] button").TextContent);
+    }
+
+    [Theory]
+    [InlineData("es-ES", "No hay elementos.", "No se han encontrado resultados.")]
+    [InlineData("en-US", "No items to show.", "No results found.")]
+    public void DataTable_Empty_CultureTexts(string cultura, string vacia, string sinCoincidencias)
+    {
+        using var _ = new CulturaDePrueba(cultura);
+
+        var sinFilas = Render(@<DataTable Items="new List<PersonaDePrueba>()"><PropertyColumn Property="p => p.Nombre" /></DataTable>);
+        var sinResultados = Render(@<DataTable Items="_personas" SearchText="zzz"><PropertyColumn Property="p => p.Nombre" /></DataTable>);
+
+        Assert.Equal(vacia, sinFilas.Find("tbody td").TextContent.Trim());
+        Assert.Equal(sinCoincidencias, sinResultados.Find("tbody td").TextContent.Trim());
+    }
+
+    [Fact]
+    public void DataTable_InsidePhoenixCulture_TextsAndFormatsOfThatCulture()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+
+        var cut = Render(@<Ph4Culture Culture="en-US">
+                           <DataTable Items="_personas" PageSize="1" Selectable="true">
+                             <PropertyColumn Property="p => p.Saldo" Format="N2" />
+                           </DataTable>
+                         </Ph4Culture>);
+
+        Assert.Equal("1,234.50", cut.Find("tbody td:last-child").TextContent);
+        Assert.Equal("1 to 1 of 12 items", cut.Find("p[role=status]").TextContent.Trim());
+        cut.Find("thead input[type=checkbox]").ShouldHaveAria("label", "Select all rows on this page");
+    }
+
+    [Fact]
+    public void DataTable_ConsumerTexts_OverrideLocalized()
+    {
+        var cut = Render(@<DataTable Items="_personas" ShowSearch="true" Selectable="true" SearchLabel="Buscar personas"
+                                     SearchPlaceholder="Nombre o correo" SelectAllLabel="Todas">
+                           <PropertyColumn Property="p => p.Nombre" />
+                         </DataTable>);
+
+        var campo = cut.Find("form input[type=search]");
+        campo.ShouldHaveAria("label", "Buscar personas");
+        Assert.Equal("Nombre o correo", campo.GetAttribute("placeholder"));
+        cut.Find("thead input[type=checkbox]").ShouldHaveAria("label", "Todas");
+    }
+}

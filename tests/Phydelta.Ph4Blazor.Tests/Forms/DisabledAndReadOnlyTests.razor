@@ -1,0 +1,111 @@
+@inherits Ph4BlazorTestContext
+
+@* #124 phase 1: Disabled and ReadOnly on the two form bases (FormControlBase and Ph4InputBase), equivalent to the
+   disabled and readonly attributes. *@
+
+@code {
+    private readonly ModeloDePrueba _modelo = new();
+
+    [Fact]
+    public void FormInput_DisabledAndReadOnly_ReachInput()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><FormInput @bind-Value="_modelo.Nombre" Disabled="true" ReadOnly="true" /></EditForm>);
+
+        var input = cut.Find("input");
+        Assert.True(input.HasAttribute("disabled"));
+        Assert.True(input.HasAttribute("readonly"));
+    }
+
+    [Fact]
+    public void FormInput_WithoutDisabledOrReadOnly_DoesNotRenderAttributes()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><FormInput @bind-Value="_modelo.Nombre" /></EditForm>);
+
+        var input = cut.Find("input");
+        Assert.False(input.HasAttribute("disabled"));
+        Assert.False(input.HasAttribute("readonly"));
+    }
+
+    [Fact]
+    public void FormInput_DisabledAndReadonlyAttributes_EquivalentToParameters()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><FormInput @bind-Value="_modelo.Nombre" disabled readonly /></EditForm>);
+
+        var input = cut.Find("input");
+        Assert.True(input.HasAttribute("disabled"));
+        Assert.True(input.HasAttribute("readonly"));
+    }
+
+    [Fact]
+    public void FormTextAreaAndFormNumber_Disabled_ReachesControl()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormTextArea @bind-Value="_modelo.Notas" Disabled="true" />
+                            <FormNumber @bind-Value="_modelo.Cantidad" ReadOnly="true" />
+                          </EditForm>);
+
+        Assert.True(cut.Find("textarea").HasAttribute("disabled"));
+        var numero = cut.Find("input[type=number]");
+        Assert.True(numero.HasAttribute("readonly"));
+        Assert.False(numero.HasAttribute("disabled"));
+    }
+
+    [Fact]
+    public void FormSelectAndFormCheck_Disabled_ReachesControl()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormSelect @bind-Value="_modelo.Ciudad" Disabled="true"><option value="a">A</option></FormSelect>
+                            <FormCheck @bind-Value="_modelo.Avisos" Label="Avisos" Disabled="true" />
+                          </EditForm>);
+
+        Assert.True(cut.Find("select").HasAttribute("disabled"));
+        Assert.True(cut.Find("input[type=checkbox]").HasAttribute("disabled"));
+    }
+
+    [Fact]
+    public void FormRadioGroup_Disabled_DisablesAllRadios()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormRadioGroup @bind-Value="_modelo.Plan" Disabled="true">
+                              <FormRadio Value="@("basico")" Label="Básico" />
+                              <FormRadio Value="@("pro")" Label="Pro" />
+                            </FormRadioGroup>
+                          </EditForm>);
+
+        var radios = cut.FindAll("input[type=radio]");
+        Assert.Equal(2, radios.Count);
+        Assert.All(radios, r => Assert.True(r.HasAttribute("disabled")));
+    }
+
+    [Fact]
+    public void FormRadio_OwnDisabled_DisablesOnlyThatRadio()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormRadioGroup @bind-Value="_modelo.Plan">
+                              <FormRadio Value="@("basico")" Label="Básico" />
+                              <FormRadio Value="@("pro")" Label="Pro" disabled />
+                            </FormRadioGroup>
+                          </EditForm>);
+
+        var radios = cut.FindAll("input[type=radio]");
+        Assert.False(radios[0].HasAttribute("disabled"));
+        Assert.True(radios[1].HasAttribute("disabled"));
+    }
+
+    [Fact]
+    public void InputPassword_Disabled_DisablesFieldAndShowButton()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><InputPassword @bind-Value="_modelo.Clave" Disabled="true" /></EditForm>);
+
+        Assert.True(cut.Find("input").HasAttribute("disabled"));
+        Assert.All(cut.FindAll("button"), b => Assert.True(b.HasAttribute("disabled")));
+    }
+
+    [Fact]
+    public void InputQuantity_ReadOnly_ReachesField()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><InputQuantity @bind-Value="_modelo.Cantidad" ReadOnly="true" /></EditForm>);
+
+        Assert.True(cut.Find("input").HasAttribute("readonly"));
+    }
+}

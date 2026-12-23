@@ -1,0 +1,419 @@
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.Extensions.DependencyInjection
+@using Phydelta.Ph4Blazor.Interop
+@using Phydelta.Ph4Blazor.Tests.Infrastructure
+@inherits Ph4BlazorTestContext
+
+@* TreeView (#32, replaces theme/treeview.js of the Phoenix theme). *@
+
+@code {
+    private const string Focus = "Blazor._internal.domWrapper.focus";
+
+    private sealed record Nodo(string Nombre, params Nodo[] Hijos)
+    {
+        public override string ToString() => Nombre;
+    }
+
+    private static readonly Nodo Read = new("Read.txt");
+    private static readonly Nodo Error = new("error.jpg");
+    private static readonly Nodo Ilustraciones = new("Illustrations", Read, Error);
+    private static readonly Nodo Pages = new("Pages.zip");
+    private static readonly Nodo Diseno = new("UI Design", Pages);
+    private static readonly Nodo Phoenix = new("Phoenix.html");
+    private static readonly Nodo Drive = new("My Drive", Ilustraciones, Diseno, Phoenix);
+    private static readonly Nodo Recent = new("Recent");
+    private static readonly Nodo[] Raices = [Drive, Recent];
+
+    private static IEnumerable<Nodo> Hijos(Nodo n) => n.Hijos;
+
+    private BunitJSModuleInterop _modulo = default!;
+    private BunitJSModuleInterop _teclas = default!;
+
+    // TreeView.razor.js module (tree + dispose) and the focus of ElementReference.FocusAsync.
+    private void ConfigurarJs()
+    {
+        var modulo = _modulo = JSInterop.SetupModule(TreeViewJsModule.ModulePath);
+        _teclas = modulo.SetupModule(TreeViewJsModule.TreeFunction, _ => true);
+        _teclas.SetupVoid(OverlayJsHandle.DisposeFunction).SetVoidResult();
+        JSInterop.SetupVoid(Focus, _ => true);
+    }
+
+    private IReadOnlyList<AngleSharp.Dom.IElement> Nodos(IRenderedComponent<IComponent> cut) => cut.FindAll("li[role=treeitem]");
+
+    private AngleSharp.Dom.IElement Nodo_(IRenderedComponent<IComponent> cut, string nombre) =>
+        Nodos(cut).First(li => li.QuerySelector(":scope > .p4b-treeview-row")!.TextContent.Trim() == nombre);
+
+    private static void Tecla(IRenderedComponent<IComponent> cut, string tecla) =>
+        cut.Find("ul[role=tree]").KeyDown(new KeyboardEventArgs { Key = tecla });
+
+    private static string? Enfocado(IRenderedComponent<IComponent> cut) =>
+        cut.FindAll("li[role=treeitem][tabindex='0']") is { Count: 1 } l
+            ? l[0].QuerySelector(":scope > .p4b-treeview-row")!.TextContent.Trim()
+            : null;
+
+    [Fact]
+    public void Render_Interactive_AriaTreeWithCollapsedNodesAndFocusOnFirst()
+    {
+        ConfigurarJs();
+
+        var cut = Render(@<TreeView Items="Raices" ItemChildren="Hijos" />);
+
+        var arbol = cut.Find("ul").ShouldHaveRole("tree").ShouldHaveAria("label", "Árbol");
+        arbol.ShouldHaveClasses("p4b-treeview").ShouldHaveNoDuplicateClasses();
+        Assert.False(arbol.HasAttribute("aria-multiselectable"));
+        var nodos = Nodos(cut);
+        Assert.Equal(2, nodos.Count);
+        nodos[0].ShouldHaveAria("level", "1").ShouldHaveAria("setsize", "2").ShouldHaveAria("posinset", "1").ShouldHaveAria("expanded", "false");
+        Assert.False(nodos[1].HasAttribute("aria-expanded"));
+        Assert.False(nodos[0].HasAttribute("aria-selected"));
+        Assert.Equal("0", nodos[0].GetAttribute("tabindex"));
+        Assert.Equal("-1", nodos[1].GetAttribute("tabindex"));
+        nodos[0].QuerySelector(".p4b-treeview-row")!.ShouldHaveClasses("p4b-treeview-toggle");
+        Assert.Equal("p4b-treeview-row", nodos[1].QuerySelector(".p4b-treeview-row")!.GetAttribute("class"));
+        Assert.Equal("My Drive", nodos[0].QuerySelector("span.p4b-treeview-text")!.TextContent);
+        Assert.Empty(cut.FindAll("ul[role=group]"));
+        Assert.Single(_modulo.Invocations[TreeViewJsModule.TreeFunction]);
+    }
+
+    [Fact]
+    public void Render_ExpandedItems_RendersChildrenInGroupWithLevel()
+    {
+        ConfigurarJs();
+
+        var cut = Render(@<TreeView Items="Raices" ItemChildren="Hijos" ExpandedItems="[Drive, Ilustraciones]" />);
+
+        var grupos = cut.FindAll("ul[role=group]");
+        Assert.Equal(2, grupos.Count);
+        grupos[0].ShouldHaveClasses("p4b-treeview-group");
+        Nodo_(cut, "My Drive").ShouldHaveAria("expanded", "true").QuerySelector(".p4b-treeview-row")!.ShouldHaveClasses("p4b-treeview-expanded");
+        Nodo_(cut, "Read.txt").ShouldHaveAria("level", "3").ShouldHaveAria("setsize", "2").ShouldHaveAria("posinset", "1");
+        Nodo_(cut, "Phoenix.html").ShouldHaveAria("level", "2").ShouldHaveAria("posinset", "3");
+        Assert.Equal(7, Nodos(cut).Count);
+    }
+
+    [Fact]
+    public void Click_OnNodeWithChildren_ExpandsAndNotifies()
+    {
+        ConfigurarJs();
+        IReadOnlyCollection<Nodo>? desplegados = null;
+        Nodo? activado = null;
+
+        var cut = Render(@<TreeView Items="Raices" ItemChildren="Hijos"
+                                    ExpandedItemsChanged="(IReadOnlyCollection<Nodo> d) => desplegados = d"
+                                    OnItemActivated="(Nodo n) => activado = n" />);
+        Nodo_(cut, "My Drive").QuerySelector(".p4b-treeview-row")!.Click();
+
+        Assert.Equal([Drive], desplegados);
+        Assert.Equal(Drive, activado);
+        Assert.Equal(5, Nodos(cut).Count);
+
+        Nodo_(cut, "My Drive").QuerySelector(".p4b-treeview-row")!.Click();
+
+        Assert.Empty(desplegados!);
+        Assert.Equal(2, Nodos(cut).Count);
+    }
+
+    [Fact]
+    public void Keyboard_ArrowsHomeAndEnd_MoveFocusAcrossVisibleNodes()
+    {
+        ConfigurarJs();
+        var cut = Render(@<TreeView Items="Raices" ItemChildren="Hijos" ExpandedItems="[Drive]" />);
+
+        Tecla(cut, "ArrowDown");
+        Assert.Equal("Illustrations", Enfocado(cut));
+        Tecla(cut, "End");
+        Assert.Equal("Recent", Enfocado(cut));
+        Tecla(cut, "ArrowDown");
+        Assert.Equal("Recent", Enfocado(cut));
+        Tecla(cut, "ArrowUp");
+        Assert.Equal("Phoenix.html", Enfocado(cut));
+        Tecla(cut, "Home");
+        Assert.Equal("My Drive", Enfocado(cut));
+        Assert.Contains(JSInterop.Invocations, i => i.Identifier == Focus);
+    }
+
+    [Fact]
+    public void Keyboard_RightAndLeft_ExpandEnterParentAndCollapse()
+    {
+        ConfigurarJs();
+        IReadOnlyCollection<Nodo>? desplegados = null;
+        var cut = Render(@<TreeView Items="Raices" ItemChildren="Hijos" ExpandedItemsChanged="(IReadOnlyCollection<Nodo> d) => desplegados = d" />);
+
+        Tecla(cut, "ArrowRight");
+        Assert.Equal([Drive], desplegados);
+        Assert.Equal("My Drive", Enfocado(cut));
+        Tecla(cut, "ArrowRight");
+        Assert.Equal("Illustrations", Enfocado(cut));
+        Tecla(cut, "ArrowRight");
+        Tecla(cut, "ArrowRight");
+        Assert.Equal("Read.txt", Enfocado(cut));
+        Tecla(cut, "ArrowRight");
+        Assert.Equal("Read.txt", Enfocado(cut));
+        Tecla(cut, "ArrowLeft");
+        Assert.Equal("Illustrations", Enfocado(cut));
+        Tecla(cut, "ArrowLeft");
+        Assert.Equal("Illustrations", Enfocado(cut));
+        Nodo_(cut, "Illustrations").ShouldHaveAria("expanded", "false");
+        Tecla(cut, "ArrowLeft");
+        Assert.Equal("My Drive", Enfocado(cut));
+    }
+
+    [Fact]
+    public void Keyboard_AsteriskAndLetter_ExpandSiblingsAndSearch()
+    {
+        ConfigurarJs();
+        var cut = Render(@<TreeView Items="Raices" ItemChildren="Hijos" ExpandedItems="[Drive]" />);
+        Tecla(cut, "ArrowDown");
+
+        Tecla(cut, "*");
+
+        Nodo_(cut, "Illustrations").ShouldHaveAria("expanded", "true");
+        Nodo_(cut, "UI Design").ShouldHaveAria("expanded", "true");
+        Tecla(cut, "p");
+        Assert.Equal("Pages.zip", Enfocado(cut));
+        Tecla(cut, "P");
+        Assert.Equal("Phoenix.html", Enfocado(cut));
+        Tecla(cut, "x");
+        Assert.Equal("Phoenix.html", Enfocado(cut));
+    }
+
+    [Fact]
+    public void Keyboard_WithModifiers_DoesNothing()
+    {
+        ConfigurarJs();
+        var cut = Render(@<TreeView Items="Raices" ItemChildren="Hijos" />);
+
+        cut.Find("ul[role=tree]").KeyDown(new KeyboardEventArgs { Key = "ArrowDown", CtrlKey = true });
+
+        Assert.Equal("My Drive", Enfocado(cut));
+    }
+
+    [Fact]
+    public void Focus_OnNode_BecomesTheTabStop()
+    {
+        ConfigurarJs();
+        var cut = Render(@<TreeView Items="Raices" ItemChildren="Hijos" />);
+
+        Nodo_(cut, "Recent").Focus();
+        Tecla(cut, "ArrowUp");
+
+        Assert.Equal("My Drive", Enfocado(cut));
+    }
+
+    [Fact]
+    public void SingleSelection_EnterSpaceAndClick_SelectAndNotify()
+    {
+        ConfigurarJs();
+        Nodo? elegido = Recent;
+
+        var cut = Render(@<TreeView TItem="Nodo" Items="Raices" ItemChildren="Hijos" SelectionMode="TreeViewSelectionMode.Single"
+                                    SelectedItem="elegido" SelectedItemChanged="(Nodo? n) => elegido = n" />);
+
+        // The chosen one is the tab stop.
+        Assert.Equal("Recent", Enfocado(cut));
+        Nodo_(cut, "Recent").ShouldHaveAria("selected", "true");
+        Nodo_(cut, "My Drive").ShouldHaveAria("selected", "false");
+        Nodo_(cut, "Recent").QuerySelector(".p4b-treeview-row")!.ShouldHaveClasses("p4b-treeview-selected");
+
+        Tecla(cut, "Home");
+        Tecla(cut, " ");
+        Assert.Equal(Drive, elegido);
+        Nodo_(cut, "My Drive").ShouldHaveAria("selected", "true");
+        Nodo_(cut, "Recent").ShouldHaveAria("selected", "false");
+
+        Tecla(cut, "End");
+        Tecla(cut, "Enter");
+        Assert.Equal(Recent, elegido);
+
+        Nodo_(cut, "My Drive").QuerySelector(".p4b-treeview-row")!.Click();
+        Assert.Equal(Drive, elegido);
+        Nodo_(cut, "My Drive").ShouldHaveAria("expanded", "true");
+    }
+
+    [Fact]
+    public void MultipleSelection_CheckBranch_ChecksChildrenAndLeavesParentIndeterminate()
+    {
+        ConfigurarJs();
+        IReadOnlyCollection<Nodo> marcados = [];
+
+        var cut = Render(@<TreeView Items="Raices" ItemChildren="Hijos" SelectionMode="TreeViewSelectionMode.Multiple"
+                                    ExpandedItems="[Drive, Ilustraciones]"
+                                    SelectedItems="marcados" SelectedItemsChanged="(IReadOnlyCollection<Nodo> m) => marcados = m" />);
+
+        cut.Find("ul[role=tree]").ShouldHaveAria("multiselectable", "true");
+        var casilla = Nodo_(cut, "Illustrations").QuerySelector("input[type=checkbox]")!;
+        casilla.ShouldHaveClasses("form-check-input", "p4b-treeview-check").ShouldHaveAria("hidden", "true");
+        Assert.Equal("-1", casilla.GetAttribute("tabindex"));
+
+        casilla.Click();
+
+        Assert.Equal(new HashSet<Nodo> { Ilustraciones, Read, Error }, marcados.ToHashSet());
+        Nodo_(cut, "Illustrations").ShouldHaveAria("checked", "true");
+        Nodo_(cut, "Read.txt").ShouldHaveAria("checked", "true");
+        Nodo_(cut, "My Drive").ShouldHaveAria("checked", "mixed");
+        Nodo_(cut, "Recent").ShouldHaveAria("checked", "false");
+        Assert.False(Nodo_(cut, "My Drive").QuerySelector("input")!.HasAttribute("checked"));
+
+        // Unchecking a leaf unchecks the parent; checking the rest of the branch checks the ancestors.
+        Tecla(cut, "ArrowDown");
+        Tecla(cut, " ");
+        Assert.DoesNotContain(Read, marcados);
+        Assert.DoesNotContain(Ilustraciones, marcados);
+        Nodo_(cut, "Illustrations").ShouldHaveAria("checked", "mixed");
+
+        Nodo_(cut, "Read.txt").QuerySelector(".p4b-treeview-row")!.Click();
+        Nodo_(cut, "UI Design").QuerySelector("input")!.Click();
+        Nodo_(cut, "Phoenix.html").QuerySelector("input")!.Click();
+        Assert.Contains(Drive, marcados);
+        Nodo_(cut, "My Drive").ShouldHaveAria("checked", "true");
+    }
+
+    [Fact]
+    public void Templates_IconTextAndEnd_RenderInNodeText()
+    {
+        ConfigurarJs();
+
+        var cut = Render(@<TreeView Items="Raices" ItemChildren="Hijos" ItemText="n => n.Nombre.ToUpperInvariant()">
+                            <IconTemplate><i class="@(context.Hijos.Length > 0 ? "carpeta" : "fichero")"></i></IconTemplate>
+                            <EndTemplate>@if (context == Drive) { <span class="contador">3</span> }</EndTemplate>
+                          </TreeView>);
+
+        var texto = Nodo_(cut, "MY DRIVE3").QuerySelector("span.p4b-treeview-text")!;
+        texto.MarkupMatches("""
+            <span class="p4b-treeview-text"><span class="p4b-treeview-icon" aria-hidden="true"><i class="carpeta"></i></span>MY DRIVE<span class="contador">3</span></span>
+            """);
+        Assert.NotNull(Nodo_(cut, "RECENT").QuerySelector("i.fichero"));
+    }
+
+    [Fact]
+    public void Templates_ItemTemplate_ReplacesText()
+    {
+        ConfigurarJs();
+
+        var cut = Render(@<TreeView Items="Raices"><ItemTemplate><em>@context.Nombre</em></ItemTemplate></TreeView>);
+
+        Assert.Equal(2, cut.FindAll("span.p4b-treeview-text > em").Count);
+    }
+
+    [Fact]
+    public void ItemHref_LinkWithoutTabAndEnterNavigates()
+    {
+        ConfigurarJs();
+        var navegacion = Services.GetRequiredService<NavigationManager>();
+
+        var cut = Render(@<TreeView Items="Raices" ItemChildren="Hijos" ItemHref='n => n.Hijos.Length == 0 ? $"ficheros/{n.Nombre}" : null' />);
+
+        var enlace = Nodo_(cut, "Recent").QuerySelector("a.p4b-treeview-text")!;
+        Assert.Equal("ficheros/Recent", enlace.GetAttribute("href"));
+        Assert.Equal("-1", enlace.GetAttribute("tabindex"));
+        Assert.Null(Nodo_(cut, "My Drive").QuerySelector("a"));
+
+        Tecla(cut, "End");
+        Tecla(cut, "Enter");
+
+        Assert.EndsWith("/ficheros/Recent", navegacion.Uri, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Render_StaticSsr_NestedDetailsWithoutRolesOrJs()
+    {
+        UsarStaticSsr();
+
+        var cut = Render(@<TreeView Items="Raices" ItemChildren="Hijos" ExpandedItems="[Drive]"
+                                    SelectionMode="TreeViewSelectionMode.Multiple" SelectedItems="[Read]" />);
+
+        var arbol = cut.Find("ul.p4b-treeview");
+        Assert.False(arbol.HasAttribute("role"));
+        arbol.ShouldHaveAria("label", "Árbol");
+        Assert.Empty(cut.FindAll("[role=treeitem], [tabindex]"));
+        var detalles = cut.FindAll("details");
+        Assert.Equal(3, detalles.Count);
+        Assert.True(detalles[0].HasAttribute("open"));
+        Assert.False(detalles[1].HasAttribute("open"));
+        detalles[0].QuerySelector(":scope > summary")!.ShouldHaveClasses("p4b-treeview-row", "p4b-treeview-toggle", "p4b-treeview-summary");
+        // The collapsed children are in their <details> (the browser opens them).
+        Assert.Equal(8, cut.FindAll("li.p4b-treeview-item").Count);
+        var casillas = cut.FindAll("input[type=checkbox]");
+        Assert.All(casillas, c => Assert.True(c.HasAttribute("disabled")));
+        Assert.Single(casillas, c => c.HasAttribute("checked"));
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void Render_Prerender_InteractiveMarkupWithoutJs()
+    {
+        UsarPrerender();
+
+        var cut = Render<TreeView<Nodo>>(p => p
+            .Add(x => x.Items, Raices)
+            .Add(x => x.ItemChildren, Hijos)
+            .SetAssignedRenderMode(RenderMode.InteractiveServer));
+
+        cut.Find("ul").ShouldHaveRole("tree");
+        Assert.Equal(2, cut.FindAll("li[role=treeitem]").Count);
+        Assert.Empty(cut.FindAll("details"));
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void Render_ClassStyleAndAttributes_MergeIntoRoot()
+    {
+        ConfigurarJs();
+
+        var cut = Render(@<TreeView Items="Raices" Id="carpetas" Class="mb-0 p4b-treeview" Style="max-height: 20rem" aria-labelledby="titulo" data-x="1" />);
+
+        var arbol = cut.Find("#carpetas");
+        arbol.ShouldHaveClasses("p4b-treeview", "mb-0").ShouldHaveNoDuplicateClasses();
+        Assert.Equal("max-height: 20rem", arbol.GetAttribute("style"));
+        Assert.Equal("1", arbol.GetAttribute("data-x"));
+        arbol.ShouldHaveAria("labelledby", "titulo");
+        Assert.False(arbol.HasAttribute("aria-label"));
+    }
+
+    [Fact]
+    public void Render_Label_IsTheAccessibleName()
+    {
+        ConfigurarJs();
+
+        var cut = Render(@<TreeView Items="Raices" AriaLabel="Carpetas" />);
+
+        cut.Find("ul").ShouldHaveAria("label", "Carpetas");
+    }
+
+    [Fact]
+    public void Render_LabelInEnglish_TextIsLocalized()
+    {
+        using var _ = new CulturaDePrueba("en-US");
+        ConfigurarJs();
+
+        var cut = Render(@<TreeView Items="Raices" />);
+
+        cut.Find("ul").ShouldHaveAria("label", "Tree");
+    }
+
+    [Fact]
+    public async Task ExpandAllAndCollapseAll_ExpandsAndCollapsesEverything()
+    {
+        ConfigurarJs();
+        var cut = Render<TreeView<Nodo>>(p => p.Add(x => x.Items, Raices).Add(x => x.ItemChildren, Hijos));
+
+        await cut.InvokeAsync(cut.Instance.ExpandAllAsync);
+        Assert.Equal(8, cut.FindAll("li[role=treeitem]").Count);
+        Assert.True(cut.Instance.IsExpanded(Diseno));
+
+        await cut.InvokeAsync(cut.Instance.CollapseAllAsync);
+        Assert.Equal(2, cut.FindAll("li[role=treeitem]").Count);
+    }
+
+    [Fact]
+    public async Task DisposeAsync_ReleasesKeyboardBehavior()
+    {
+        ConfigurarJs();
+        var cut = Render<TreeView<Nodo>>(p => p.Add(x => x.Items, Raices));
+        cut.WaitForAssertion(() => Assert.Single(_modulo.Invocations[TreeViewJsModule.TreeFunction]));
+
+        await cut.Instance.DisposeAsync();
+
+        Assert.Single(_teclas.Invocations[OverlayJsHandle.DisposeFunction]);
+    }
+}

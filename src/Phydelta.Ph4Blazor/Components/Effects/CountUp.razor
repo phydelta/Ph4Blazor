@@ -1,0 +1,12 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<span @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.CountUp())"
+      style="@CombineStyle((string?)null)">@if (IsAnimating)
+  {
+    <span aria-hidden="true">@FormatValue(_current)</span><span class="@StyleProvider.VisuallyHidden()">@FormatValue(End)</span>
+  }
+  else
+  {
+    @FormatValue(_current)
+  }</span>

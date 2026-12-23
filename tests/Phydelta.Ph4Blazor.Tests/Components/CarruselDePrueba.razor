@@ -1,0 +1,81 @@
+@* Carousel for CarouselTests with @bind-ActiveIndex against the test state and N slides. *@
+<Carousel @ref="Carousel" Id="carrusel" ActiveIndex="ActiveIndex" ActiveIndexChanged="CambiarAsync" OnSlid="i => Pasos.Add(i)"
+          Ride="Ride" Interval="Interval" Wrap="Wrap" Keyboard="Keyboard" Touch="Touch" PauseOnHover="PauseOnHover"
+          Animated="Animation" Fade="Fade" Dark="Dark" Variant="Variant" Controls="Controls" Indicators="Indicators"
+          PauseButton="PauseButton" PreviousIcon="PreviousIcon" NextIcon="NextIcon" InnerClass="@InnerClass"
+          AriaLabel="@AriaLabel" Class="@Class" data-prueba="carrusel">
+  @for (var i = 0; i < Diapositivas; i++)
+  {
+    var indice = i;
+    <CarouselItem @key="indice" Interval="@(Intervalos is not null && indice < Intervalos.Length ? Intervalos[indice] : null)"
+                  Caption="@(indice == 0 ? Caption : null)" CaptionClass="@CaptionClass">
+      <img class="d-block w-100" src="@($"{indice}.png")" alt="@($"Imagen {indice + 1}")" />
+    </CarouselItem>
+  }
+</Carousel>
+
+@code {
+    public Carousel Carousel { get; private set; } = default!;
+
+    public List<int> Cambios { get; } = [];
+
+    public List<int> Pasos { get; } = [];
+
+    [Parameter] public int Diapositivas { get; set; } = 3;
+
+    [Parameter] public int ActiveIndex { get; set; }
+
+    [Parameter] public bool BindActiveIndex { get; set; } = true;
+
+    [Parameter] public CarouselRide Ride { get; set; }
+
+    [Parameter] public TimeSpan Interval { get; set; } = TimeSpan.FromSeconds(5);
+
+    [Parameter] public TimeSpan?[]? Intervalos { get; set; }
+
+    [Parameter] public bool Wrap { get; set; } = true;
+
+    [Parameter] public bool Keyboard { get; set; } = true;
+
+    [Parameter] public bool Touch { get; set; } = true;
+
+    [Parameter] public bool PauseOnHover { get; set; } = true;
+
+    [Parameter] public bool Animation { get; set; } = true;
+
+    [Parameter] public bool Fade { get; set; }
+
+    [Parameter] public bool Dark { get; set; }
+
+    [Parameter] public CarouselVariant Variant { get; set; }
+
+    [Parameter] public bool Controls { get; set; } = true;
+
+    [Parameter] public bool Indicators { get; set; } = true;
+
+    [Parameter] public bool PauseButton { get; set; } = true;
+
+    [Parameter] public RenderFragment? PreviousIcon { get; set; }
+
+    [Parameter] public RenderFragment? NextIcon { get; set; }
+
+    [Parameter] public RenderFragment? Caption { get; set; }
+
+    [Parameter] public string? CaptionClass { get; set; }
+
+    [Parameter] public string? InnerClass { get; set; }
+
+    [Parameter] public string? AriaLabel { get; set; }
+
+    [Parameter] public string? Class { get; set; }
+
+    private Task CambiarAsync(int indice)
+    {
+        if (BindActiveIndex)
+        {
+            ActiveIndex = indice;
+        }
+        Cambios.Add(indice);
+        return Task.CompletedTask;
+    }
+}

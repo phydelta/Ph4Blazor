@@ -1,0 +1,93 @@
+@* Two string SortableLists for SortableListTests: they apply the moves to their collections as a consumer and
+   log each event in Eventos ("A.update b 1→2"). The second one can be removed (ConB) or taken out of the group (GrupoB). *@
+<SortableList @ref="ListaA" TItem="string" Items="A" Group="@Grupo" Data="@("A")" AriaLabel="@LabelA" Handle="Handle"
+              Orientation="Orientation" Disabled="DisabledA" ItemDisabled="i => Deshabilitados.Contains(i)"
+              ItemLabel="ItemLabel" ItemClass="@ItemClass" Class="@Clase" Style="@Estilo" data-prueba="a"
+              OnStart="e => Apuntar(e, A, nameof(SortableList<string>.OnStart))"
+              OnUpdate="e => Apuntar(e, A, nameof(SortableList<string>.OnUpdate))"
+              OnRemove="e => Apuntar(e, A, nameof(SortableList<string>.OnRemove))"
+              OnAdd="e => Apuntar(e, A, nameof(SortableList<string>.OnAdd))"
+              OnEnd="e => Apuntar(e, A, nameof(SortableList<string>.OnEnd))">
+  <ItemTemplate>
+    @if (ConAsa)
+    {
+      <SortableHandle />
+    }
+    <span class="texto">@context</span>
+  </ItemTemplate>
+</SortableList>
+@if (ConB)
+{
+  <SortableList @ref="ListaB" TItem="string" Items="B" Group="@GrupoB" Data="@("B")" AriaLabel="Dos" data-prueba="b"
+                OnUpdate="e => Apuntar(e, B, nameof(SortableList<string>.OnUpdate))"
+                OnRemove="e => Apuntar(e, B, nameof(SortableList<string>.OnRemove))"
+                OnAdd="e => Apuntar(e, B, nameof(SortableList<string>.OnAdd))"
+                OnEnd="e => Apuntar(e, B, nameof(SortableList<string>.OnEnd))">
+    <ItemTemplate><span class="texto">@context</span></ItemTemplate>
+  </SortableList>
+}
+
+@code {
+    public SortableList<string> ListaA { get; private set; } = default!;
+
+    public SortableList<string>? ListaB { get; private set; }
+
+    public List<string> A { get; } = ["a", "b", "c"];
+
+    public List<string> B { get; } = ["x", "y"];
+
+    public List<string> Eventos { get; } = [];
+
+    public List<SortableEventArgs<string>> Argumentos { get; } = [];
+
+    [Parameter] public string? Grupo { get; set; } = "g";
+
+    [Parameter] public string? GrupoB { get; set; } = "g";
+
+    [Parameter] public bool ConB { get; set; } = true;
+
+    [Parameter] public string? LabelA { get; set; } = "Uno";
+
+    [Parameter] public bool Handle { get; set; }
+
+    [Parameter] public bool ConAsa { get; set; }
+
+    [Parameter] public Orientation Orientation { get; set; } = Orientation.Vertical;
+
+    [Parameter] public bool DisabledA { get; set; }
+
+    [Parameter] public string[] Deshabilitados { get; set; } = [];
+
+    [Parameter] public Func<string, string>? ItemLabel { get; set; }
+
+    [Parameter] public string? ItemClass { get; set; }
+
+    [Parameter] public string? Clase { get; set; }
+
+    [Parameter] public string? Estilo { get; set; }
+
+    // Applies the move as a consumer would: within the list, between lists (remove from the source and add to the target).
+    private void Apuntar(SortableEventArgs<string> e, List<string> propia, string evento)
+    {
+        var lista = (string?)e.FromData == "A" ? "A" : "B";
+        if (evento == nameof(SortableList<string>.OnAdd))
+        {
+            lista = (string?)e.ToData == "A" ? "A" : "B";
+        }
+
+        Eventos.Add($"{lista}.{evento[2..].ToLowerInvariant()} {e.Item} {e.OldIndex}→{e.NewIndex}");
+        Argumentos.Add(e);
+        switch (evento)
+        {
+            case nameof(SortableList<string>.OnUpdate):
+                e.ApplyTo(propia);
+                break;
+            case nameof(SortableList<string>.OnRemove):
+                propia.RemoveAt(e.OldIndex);
+                break;
+            case nameof(SortableList<string>.OnAdd):
+                propia.Insert(e.NewIndex, e.Item);
+                break;
+        }
+    }
+}

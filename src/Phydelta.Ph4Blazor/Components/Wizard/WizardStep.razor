@@ -1,0 +1,10 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@implements IDisposable
+
+<div @attributes="AdditionalAttributes" @ref="_element" id="@PaneId" class="@PaneClasses" style="@CombineStyle((string?)null)"
+     role="group" aria-labelledby="@ButtonId" tabindex="-1">
+  <CascadingValue Value="this" IsFixed="true">
+    @ChildContent
+  </CascadingValue>
+</div>

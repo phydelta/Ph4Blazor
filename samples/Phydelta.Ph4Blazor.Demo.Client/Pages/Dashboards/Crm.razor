@@ -1,0 +1,181 @@
+@page "/dashboards/crm"
+@inject IStringLocalizer<Crm> Localizador
+
+@* CRM dashboard (#39): contacts, origin of the contacts, ad clicks, deal forecast, lead funnel and
+   revenue target. Only library components and fictitious data from DatosDeLosDashboards. Without @rendermode. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1 class="mb-2">@T["Titulo"]</h1>
+<p class="h5 text-body-tertiary fw-semibold mb-4">@T["Subtitulo"]</p>
+
+<div class="row g-3 mb-5">
+  <div class="col-md-4">
+    <StatCard Title="@T["ContactosNuevos"]" Value="@T["Numero", _contactosDeLaSemana]" Subtitle="@T["UltimosSieteDias"]" Trend="@T["Tendencia", 11.7]" Class="h-100">
+      <Icon><Icon Source='@FontAwesomeIcons.Solid("address-book")' /></Icon>
+    </StatCard>
+  </div>
+  <div class="col-md-4">
+    <StatCard Title="@T["AcuerdosNuevos"]" Value="@T["Numero", 86]" Subtitle="@T["UltimosSieteDias"]" Trend="@T["Tendencia", 4.2]" Class="h-100">
+      <Icon><Icon Source='@FontAwesomeIcons.Solid("handshake")' /></Icon>
+    </StatCard>
+  </div>
+  <div class="col-md-4">
+    <StatCard Title="@T["AcuerdosGanados"]" Value="@T["Euros", _ganados]" Subtitle="@T["UltimosSieteDias"]" Trend="@T["Tendencia", -2.1]" TrendColor="Color.Danger" Class="h-100">
+      <Icon><Icon Source='@FontAwesomeIcons.Solid("trophy")' /></Icon>
+    </StatCard>
+  </div>
+</div>
+
+<div class="row g-4 mb-5">
+  <div class="col-12 col-xl-5">
+    <Card Class="h-100">
+      <CardBody>
+        <h2 class="h4 mb-1">@T["ContactosCreados"]</h2>
+        <p class="text-body-tertiary">@T["ContactosCreadosSubtitulo"]</p>
+        <EChart Options="_contactos" Height="240px" AutoDescription="true" AriaLabel="@T["AriaContactos"]" />
+      </CardBody>
+    </Card>
+  </div>
+  <div class="col-12 col-xl-7">
+    <Card Class="h-100">
+      <CardBody>
+        <h2 class="h4 mb-1">@T["ContactosPorOrigen"]</h2>
+        <p class="text-body-tertiary">@T["ContactosPorOrigenSubtitulo"]</p>
+        <div class="row align-items-center g-3">
+          <div class="col-sm-6">
+            <EChart Options="_origenes" Height="220px" AutoDescription="true" AriaLabel="@T["AriaOrigenes"]" />
+          </div>
+          <div class="col-sm-6">
+            <ListGroup Flush="true">
+              @foreach (var (origen, contactos, tono) in Origenes)
+              {
+                <ListGroupItem Class="d-flex align-items-center px-0">
+                  <span class="d-inline-block rounded-circle me-2 bg-@tono" style="width: .625rem; height: .625rem" aria-hidden="true"></span>
+                  <span class="flex-grow-1">@origen</span>
+                  <span class="fw-bold">@T["Numero", contactos]</span>
+                </ListGroupItem>
+              }
+            </ListGroup>
+          </div>
+        </div>
+      </CardBody>
+    </Card>
+  </div>
+</div>
+
+<div class="row g-4 mb-5">
+  <div class="col-12">
+    <Card>
+      <CardBody>
+        <h2 class="h4 mb-1">@T["ContactosRecientes"]</h2>
+        <p class="text-body-tertiary">@T["ContactosRecientesSubtitulo"]</p>
+        <DataTable Items="DatosDeLosDashboards.Contactos" PageSize="5" Hover="true" SortMode="DataTableSortMode.Single"
+                   AriaLabel="@T["ContactosRecientes"]" QueryPrefix="contactos" UseQueryString="true">
+          <TemplateColumn Title="@T["ColumnaNombre"]" Key="nombre" SortBy="DataTableSort<ContactoNuevo>.By(c => c.Nombre)">
+            <div class="d-flex align-items-center gap-2" translate="no">
+              <Avatar Src="@context.Avatar" Name="@context.Nombre" Alt="" Size="AvatarSize.Small" />
+              <span class="fw-semibold">@context.Nombre</span>
+            </div>
+          </TemplateColumn>
+          <TemplateColumn Title="@T["ColumnaEmail"]" Key="email" SortBy="DataTableSort<ContactoNuevo>.By(c => c.Email)">
+            <a href="mailto:@context.Email">@context.Email</a>
+          </TemplateColumn>
+          <PropertyColumn Property="c => c.Telefono" Title="@T["ColumnaTelefono"]" CellClass="text-nowrap" />
+          <TemplateColumn Title="@T["ColumnaEmpresa"]" Key="empresa" SortBy="DataTableSort<ContactoNuevo>.By(c => c.Empresa)">
+            <span translate="no">@context.Empresa</span>
+          </TemplateColumn>
+          <TemplateColumn Title="@T["ColumnaAlta"]" Key="alta" Alignment="Alignment.End"
+                          SortBy="DataTableSort<ContactoNuevo>.By(c => c.HaceDias)" InitialSort="DataTableSortDirection.Ascending">
+            <span class="text-body-tertiary text-nowrap">@Fecha(context.HaceDias)</span>
+          </TemplateColumn>
+        </DataTable>
+      </CardBody>
+    </Card>
+  </div>
+</div>
+
+<div class="row g-4 mb-5">
+  <div class="col-12 col-xxl-6">
+    <Card Class="h-100">
+      <CardBody>
+        <h2 class="h4 mb-1">@T["ClicsEnAnuncios"]</h2>
+        <p class="text-body-tertiary">@T["ClicsEnAnunciosSubtitulo"]</p>
+        <div class="row g-3 mb-3">
+          <div class="col-sm-4">
+            <StatCard Layout="StatCardLayout.Centered" Value="@T["Numero", _clicsTotales]" Subtitle="@T["ClicsTotales"]" IconColor="Color.Primary">
+              <Icon><Icon Source='@FontAwesomeIcons.Solid("arrow-pointer")' /></Icon>
+            </StatCard>
+          </div>
+          <div class="col-sm-4">
+            <StatCard Layout="StatCardLayout.Centered" Value="@T["PorcentajeDecimal", 4.7]" Subtitle="@T["TasaDeClics"]" IconColor="Color.Info">
+              <Icon><Icon Source='@FontAwesomeIcons.Solid("percent")' /></Icon>
+            </StatCard>
+          </div>
+          <div class="col-sm-4">
+            <StatCard Layout="StatCardLayout.Centered" Value="@T["EurosDecimal", 0.38]" Subtitle="@T["CostePorClic"]" IconColor="Color.Success">
+              <Icon><Icon Source='@FontAwesomeIcons.Solid("coins")' /></Icon>
+            </StatCard>
+          </div>
+        </div>
+        <EChart Options="_clics" Height="260px" AutoDescription="true" AriaLabel="@T["AriaClics"]" />
+      </CardBody>
+    </Card>
+  </div>
+  <div class="col-12 col-xxl-6">
+    <Card Class="h-100">
+      <CardBody>
+        <h2 class="h4 mb-1">@T["PrevisionDeAcuerdos"]</h2>
+        <p class="text-body-tertiary">@T["PrevisionDeAcuerdosSubtitulo", _totalAcuerdos]</p>
+        <Progress Height="1.25rem" Class="mb-4">
+          @foreach (var etapa in DatosDeLosDashboards.Acuerdos)
+          {
+            <ProgressBar Value="Porcentaje(etapa.Importe)" Color="etapa.Tono" AriaLabel="@T[etapa.Etapa]" />
+          }
+        </Progress>
+        <div class="row g-3">
+          @foreach (var etapa in DatosDeLosDashboards.Acuerdos)
+          {
+            <div class="col-6 col-md-3">
+              <div class="d-flex align-items-center mb-1">
+                <span class="d-inline-block rounded-circle me-2 bg-@etapa.Tono.ToString().ToLowerInvariant()" style="width: .625rem; height: .625rem" aria-hidden="true"></span>
+                <span class="text-body-tertiary small">@T[etapa.Etapa]</span>
+              </div>
+              <div class="h5 mb-0">@T["Euros", etapa.Importe]</div>
+            </div>
+          }
+        </div>
+
+        <h2 class="h4 mt-5 mb-1">@T["ConversionDeLeads"]</h2>
+        <p class="text-body-tertiary">@T["ConversionDeLeadsSubtitulo"]</p>
+        <EChart Options="_embudo" Height="220px" AutoDescription="true" AriaLabel="@T["AriaEmbudo"]" />
+      </CardBody>
+    </Card>
+  </div>
+</div>
+
+<Card>
+  <CardBody>
+    <h2 class="h4 mb-1">@T["ObjetivoDeIngresos"]</h2>
+    <p class="text-body-tertiary">@T["ObjetivoDeIngresosSubtitulo"]</p>
+    <div class="row g-4">
+      <div class="col-12 col-xl-7">
+        <EChart Options="_objetivo" Height="300px" AutoDescription="true" AriaLabel="@T["AriaObjetivo"]" />
+      </div>
+      <div class="col-12 col-xl-5">
+        @foreach (var (pais, objetivo, real) in DatosDeLosDashboards.ObjetivoDeIngresos)
+        {
+          var cumplido = Math.Round(real / objetivo * 100);
+          <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1">
+              <span class="fw-semibold">@T[pais]</span>
+              <span class="text-body-tertiary">@T["RealDeObjetivo", real, objetivo]</span>
+            </div>
+            <ProgressBar Value="Math.Min(cumplido, 100)" Color="@(cumplido >= 100 ? Color.Success : Color.Primary)" Height=".5rem"
+                         AriaLabel="@T["CumplidoEn", T[pais], cumplido]" />
+          </div>
+        }
+      </div>
+    </div>
+  </CardBody>
+</Card>

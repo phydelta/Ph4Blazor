@@ -1,0 +1,22 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<CascadingValue Value="this" IsFixed="true">
+  <div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(Vertical ? StyleProvider.TabsVertical() : null)"
+       style="@CombineStyle((string?)null)">
+    <ul class="@NavClasses" role="tablist" aria-label="@AriaLabel" aria-orientation="@(Vertical ? "vertical" : null)">
+      @foreach (var panel in _panels)
+      {
+        var activo = panel == _active;
+        <li @key="panel" class="@StyleProvider.NavItem()" role="presentation">
+          <button @ref="panel.TabElement" id="@panel.TabId" type="button" role="tab"
+                  class="@StyleProvider.NavLink(activo, panel.Disabled)" aria-selected="@(activo ? "true" : "false")"
+                  aria-controls="@panel.PanelId" tabindex="@(activo ? "0" : "-1")" disabled="@(panel.Disabled || (IsStaticRendering && !activo))"
+                  @onclick="() => SelectAsync(panel, focus: false)"
+                  @onkeydown="e => OnKeyDownAsync(e, panel)">@panel.RenderTitle</button>
+        </li>
+      }
+    </ul>
+    <div class="@ContentClasses">@ChildContent</div>
+  </div>
+</CascadingValue>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Accordion · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Accordion</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Accordion&lt;/code&gt; and &lt;code&gt;AccordionItem&lt;/code&gt;: with interactivity, buttons with &lt;code&gt;aria-expanded&lt;/code&gt; and animated regions with &lt;code&gt;Collapse&lt;/code&gt;; in Static SSR (choose it in the mode selector), native &lt;code&gt;&amp;lt;details&amp;gt;&lt;/code&gt;/&lt;code&gt;&amp;lt;summary&amp;gt;&lt;/code&gt; elements that open without JavaScript (the buttons that open and close from C# are disabled). Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Accordion example</value>
+  </data>
+  <data name="EjemploBasicoDescripcion" xml:space="preserve">
+    <value>Opening one closes the rest. Open now (&lt;code&gt;ExpandedChanged&lt;/code&gt;, requires interactivity): &lt;strong&gt;{0}&lt;/strong&gt;. In Static SSR these are &lt;code&gt;&amp;lt;details&amp;gt;&lt;/code&gt; elements that share a &lt;code&gt;name&lt;/code&gt;, so the browser leaves only one open.</value>
+  </data>
+  <data name="AbiertoPrimero" xml:space="preserve">
+    <value>first</value>
+  </data>
+  <data name="AbiertoSegundo" xml:space="preserve">
+    <value>second</value>
+  </data>
+  <data name="AbiertoTercero" xml:space="preserve">
+    <value>third</value>
+  </data>
+  <data name="AbiertoNinguno" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="TituloDeItem" xml:space="preserve">
+    <value>How long does it take to ship my order?</value>
+  </data>
+  <data name="CuerpoPrimero" xml:space="preserve">
+    <value>&lt;strong&gt;This is the first item's accordion body.&lt;/strong&gt; It is shown by default, until the collapse component changes its state. You can modify any of this with custom CSS or overriding our default variables. It's also worth noting that just about any HTML can go within the &lt;code&gt;.accordion-body&lt;/code&gt;, though the transition does limit overflow.</value>
+  </data>
+  <data name="CuerpoSegundo" xml:space="preserve">
+    <value>&lt;strong&gt;This is the second item's accordion body.&lt;/strong&gt; It is hidden by default, until the collapse component changes its state.</value>
+  </data>
+  <data name="CuerpoTercero" xml:space="preserve">
+    <value>&lt;strong&gt;This is the third item's accordion body.&lt;/strong&gt; It is hidden by default, until the collapse component changes its state.</value>
+  </data>
+  <data name="EjemploSiempreAbierto" xml:space="preserve">
+    <value>Always open and arrow</value>
+  </data>
+  <data name="SiempreAbiertoDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;AlwaysOpen&lt;/code&gt;: opening one does not close the others. &lt;code&gt;IconStyle="AccordionIcon.Arrow"&lt;/code&gt; uses an arrow (&lt;code&gt;accordion-button-arrow-icon&lt;/code&gt;) instead of "+".</value>
+  </data>
+  <data name="Envio" xml:space="preserve">
+    <value>Shipping</value>
+  </data>
+  <data name="EnvioCuerpo" xml:space="preserve">
+    <value>Between 24 and 48 hours on the mainland.</value>
+  </data>
+  <data name="Devoluciones" xml:space="preserve">
+    <value>Returns</value>
+  </data>
+  <data name="DevolucionesCuerpo" xml:space="preserve">
+    <value>You have 30 days to return it.</value>
+  </data>
+  <data name="ConIconoEnElTitulo" xml:space="preserve">
+    <value>With an icon in the title</value>
+  </data>
+  <data name="TituloConContenido" xml:space="preserve">
+    <value>The title can be any content using &lt;code&gt;TitleContent&lt;/code&gt;.</value>
+  </data>
+  <data name="AbrirEnvioYDevoluciones" xml:space="preserve">
+    <value>Open shipping and returns</value>
+  </data>
+  <data name="CerrarAmbos" xml:space="preserve">
+    <value>Close them</value>
+  </data>
+  <data name="EjemploFlush" xml:space="preserve">
+    <value>Flush</value>
+  </data>
+  <data name="FlushDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Flush&lt;/code&gt; removes the outer borders and background (&lt;code&gt;accordion-flush&lt;/code&gt;).</value>
+  </data>
+  <data name="ElementoDelAcordeon" xml:space="preserve">
+    <value>Accordion item #{0}</value>
+  </data>
+  <data name="ContenidoDeEjemplo" xml:space="preserve">
+    <value>Placeholder content for this accordion.</value>
+  </data>
+</root>

@@ -1,0 +1,28 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@implements IDisposable
+
+@if (IsStaticRendering)
+{
+  @* Static SSR: native <details>. The open look ([open]) and the missing marker come from the theme CSS
+     from StyleProvider.AccordionSummary() (ADR-001: the core carries no CSS). *@
+  <details @attributes="AdditionalAttributes" id="@Id" class="@ItemClass" style="@ItemStyle" open="@_expanded"
+           name="@Parent?.DetailsGroupName">
+    <summary class="@StyleProvider.AccordionSummary()">
+      <span class="@StyleProvider.AccordionButton(collapsed: true)">@RenderTitle</span>
+    </summary>
+    <div class="@CollapseClass">
+      <div class="@BodyClasses">@ChildContent</div>
+    </div>
+  </details>
+}
+else
+{
+  <div @attributes="AdditionalAttributes" id="@Id" class="@ItemClass" style="@ItemStyle">
+    @RenderHeader
+    <Collapse Id="@_collapseId" Class="@StyleProvider.AccordionCollapse()" Expanded="_expanded"
+              Animated="@(Parent?.Animated ?? true)" role="region" aria-labelledby="@_buttonId">
+      <div class="@BodyClasses">@ChildContent</div>
+    </Collapse>
+  </div>
+}

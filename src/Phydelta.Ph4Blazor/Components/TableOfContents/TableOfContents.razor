@@ -1,0 +1,32 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@if (Visible)
+{
+  <nav @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.TableOfContents(Sticky))"
+       style="@CombineStyle((string?)null)" aria-label="@(AriaLabel ?? GetText(Ph4TextKeys.TableOfContentsLabel))">
+    @if (!string.IsNullOrEmpty(Title))
+    {
+      <div class="@StyleProvider.TableOfContentsTitle()">@Title</div>
+    }
+    <Scrollspy ActiveSection="@ActiveSection" ActiveSectionChanged="ActiveSectionChanged" Offset="Offset" Smooth="Smooth"
+               ContainerId="@ContainerId">
+      @RenderList(_tree, 0)
+    </Scrollspy>
+  </nav>
+}
+
+@code {
+    private RenderFragment RenderList(IReadOnlyList<TocNode> nodes, int depth) => @<ul class="@StyleProvider.TableOfContentsList(depth)">
+      @foreach (var node in nodes)
+      {
+        <li class="@StyleProvider.TableOfContentsItem()">
+          @RenderLink(node.Entry)
+          @if (node.Children.Count > 0)
+          {
+            @RenderList(node.Children, depth + 1)
+          }
+        </li>
+      }
+    </ul>;
+}

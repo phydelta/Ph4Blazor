@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Selector de fechas · Formularios · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Selector de fechas</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;DatePicker&lt;/code&gt;, &lt;code&gt;DateRangePicker&lt;/code&gt; y &lt;code&gt;DateCalendar&lt;/code&gt; sustituyen a flatpickr: calendario, hora, intervalos, límites y días deshabilitados, teclado del patrón ARIA &lt;em&gt;date picker dialog&lt;/em&gt; y la cultura actual (nombres, primer día de la semana, reloj de 12 o 24 horas). En Static SSR se degradan a los controles nativos del navegador. Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploFecha" xml:space="preserve">
+    <value>Selector de fecha</value>
+  </data>
+  <data name="FechaDeInicio" xml:space="preserve">
+    <value>Fecha de inicio</value>
+  </data>
+  <data name="FormatoFecha" xml:space="preserve">
+    <value>dd/mm/aaaa</value>
+  </data>
+  <data name="EjemploHora" xml:space="preserve">
+    <value>Selector de hora</value>
+  </data>
+  <data name="HoraDeInicio" xml:space="preserve">
+    <value>Hora de inicio</value>
+  </data>
+  <data name="FormatoHora" xml:space="preserve">
+    <value>hora : minuto</value>
+  </data>
+  <data name="EjemploFechaYHora" xml:space="preserve">
+    <value>Fecha y hora</value>
+  </data>
+  <data name="Inicio" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="FormatoFechaHora" xml:space="preserve">
+    <value>dd/mm/aa hora : minuto</value>
+  </data>
+  <data name="EjemploIntervalo" xml:space="preserve">
+    <value>Intervalo</value>
+  </data>
+  <data name="EligeElIntervalo" xml:space="preserve">
+    <value>Elige el intervalo</value>
+  </data>
+  <data name="FormatoIntervalo" xml:space="preserve">
+    <value>d/m/a a d/m/a</value>
+  </data>
+  <data name="EjemploLimites" xml:space="preserve">
+    <value>Límites y días deshabilitados</value>
+  </data>
+  <data name="EjemploLimitesDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Min&lt;/code&gt; y &lt;code&gt;Max&lt;/code&gt; (&lt;code&gt;minDate&lt;/code&gt;/&lt;code&gt;maxDate&lt;/code&gt; de flatpickr), días sueltos con &lt;code&gt;DisabledDates&lt;/code&gt; y una regla con &lt;code&gt;ItemDisabled&lt;/code&gt; (aquí, los fines de semana). Una fecha que no se puede elegir escrita a mano es un error de validación. En Static SSR, &lt;code&gt;min&lt;/code&gt; y &lt;code&gt;max&lt;/code&gt; del control nativo.</value>
+  </data>
+  <data name="Cita" xml:space="preserve">
+    <value>Cita (los próximos 60 días laborables)</value>
+  </data>
+  <data name="RangoDeFechas" xml:space="preserve">
+    <value>Del {0:d} al {1:d}.</value>
+  </data>
+  <data name="Pequeno" xml:space="preserve">
+    <value>Pequeño</value>
+  </data>
+  <data name="EjemploEnLinea" xml:space="preserve">
+    <value>En línea</value>
+  </data>
+  <data name="EjemploEnLineaDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Inline="true"&lt;/code&gt; (&lt;code&gt;inline&lt;/code&gt; de flatpickr): el calendario siempre visible, sin campo ni diálogo.</value>
+  </data>
+  <data name="FechaEnLinea" xml:space="preserve">
+    <value>Fecha en línea</value>
+  </data>
+  <data name="IntervaloEnLinea" xml:space="preserve">
+    <value>Intervalo en línea</value>
+  </data>
+  <data name="Elegida" xml:space="preserve">
+    <value>Elegida: {0} · intervalo: {1}</value>
+  </data>
+  <data name="Ninguna" xml:space="preserve">
+    <value>ninguna</value>
+  </data>
+  <data name="Ninguno" xml:space="preserve">
+    <value>ninguno</value>
+  </data>
+  <data name="EjemploOtraCultura" xml:space="preserve">
+    <value>Otra cultura</value>
+  </data>
+  <data name="EjemploOtraCulturaDescripcion" xml:space="preserve">
+    <value>Dentro de &lt;code&gt;Ph4Culture Culture="en-US"&lt;/code&gt;: nombres en inglés, semana que empieza en domingo, formato &lt;code&gt;M/d/yyyy h:mm tt&lt;/code&gt; y reloj de 12 horas con AM/PM. El valor es un &lt;code&gt;DateTimeOffset&lt;/code&gt; (el desplazamiento de uno nuevo sale de la zona del &lt;code&gt;TimeProvider&lt;/code&gt;).</value>
+  </data>
+  <data name="Reunion" xml:space="preserve">
+    <value>Reunión</value>
+  </data>
+  <data name="Enviar" xml:space="preserve">
+    <value>Enviar</value>
+  </data>
+  <data name="Enviado" xml:space="preserve">
+    <value>Enviado: inicio {0}, hora {1}, intervalo {2}.</value>
+  </data>
+  <data name="IntervaloFechas" xml:space="preserve">
+    <value>{0:d} – {1}</value>
+  </data>
+  <data name="Validacion" xml:space="preserve">
+    <value>Validación</value>
+  </data>
+  <data name="EjemploValidacionDescripcion" xml:space="preserve">
+    <value>Con &lt;code&gt;DataAnnotationsValidator&lt;/code&gt; (en el ejemplo original, &lt;code&gt;allowInput: true&lt;/code&gt; y &lt;code&gt;required&lt;/code&gt;): los mensajes van en el &lt;code&gt;FormField&lt;/code&gt; y el control se marca con &lt;code&gt;is-invalid&lt;/code&gt;.</value>
+  </data>
+  <data name="Fecha" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="FechaYHora" xml:space="preserve">
+    <value>Fecha y hora</value>
+  </data>
+  <data name="Estancia" xml:space="preserve">
+    <value>Estancia</value>
+  </data>
+  <data name="FormatoCorto" xml:space="preserve">
+    <value>d/m/a</value>
+  </data>
+  <data name="FormatoCortoHora" xml:space="preserve">
+    <value>d/m/a H:i</value>
+  </data>
+  <data name="EnviarElFormulario" xml:space="preserve">
+    <value>Enviar el formulario</value>
+  </data>
+  <data name="FormularioValidoNoGuarda" xml:space="preserve">
+    <value>Formulario válido (la demo no guarda nada).</value>
+  </data>
+  <data name="EjemploCalendario" xml:space="preserve">
+    <value>Calendario suelto</value>
+  </data>
+  <data name="EjemploCalendarioDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;DateCalendar&lt;/code&gt; es la pieza de los selectores y se puede usar sola con &lt;code&gt;@bind-Value&lt;/code&gt;. Prueba el teclado: flechas, Inicio/Fin, RePág/AvPág (Mayús: año), Intro. En Static SSR es de solo lectura.</value>
+  </data>
+  <data name="CalendarioDeEjemplo" xml:space="preserve">
+    <value>Calendario de ejemplo</value>
+  </data>
+  <data name="Dia" xml:space="preserve">
+    <value>Día: {0}</value>
+  </data>
+</root>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Placeholders · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Placeholders</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Componentes &lt;code&gt;Placeholder&lt;/code&gt; y &lt;code&gt;PlaceholderGroup&lt;/code&gt;. Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="Ejemplo" xml:space="preserve">
+    <value>Ejemplo</value>
+  </data>
+  <data name="EjemploDescripcion" xml:space="preserve">
+    <value>Una tarjeta y su versión «cargando», con los mismos tamaños y proporciones.</value>
+  </data>
+  <data name="TituloTarjeta" xml:space="preserve">
+    <value>Título de la tarjeta</value>
+  </data>
+  <data name="TextoTarjeta" xml:space="preserve">
+    <value>Un texto de ejemplo breve para acompañar al título de la tarjeta y formar la mayor parte de su contenido.</value>
+  </data>
+  <data name="IrAAlgunSitio" xml:space="preserve">
+    <value>Ir a algún sitio</value>
+  </data>
+  <data name="Ancho" xml:space="preserve">
+    <value>Ancho</value>
+  </data>
+  <data name="AnchoDescripcion" xml:space="preserve">
+    <value>Con columnas de la rejilla (&lt;code&gt;Columns&lt;/code&gt;), utilidades de ancho o estilo en línea.</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="ColorDescripcion" xml:space="preserve">
+    <value>Por defecto usa &lt;code&gt;currentColor&lt;/code&gt;; &lt;code&gt;Color&lt;/code&gt; aplica la utilidad de fondo.</value>
+  </data>
+  <data name="Tamano" xml:space="preserve">
+    <value>Tamaño</value>
+  </data>
+  <data name="Animacion" xml:space="preserve">
+    <value>Animación</value>
+  </data>
+</root>

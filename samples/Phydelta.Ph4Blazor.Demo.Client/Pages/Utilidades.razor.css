@@ -1,0 +1,69 @@
+/* Layout of the page's samples. The colors, borders and shadows come from the utility classes that are
+   shown (the theme, with its --p4b-theme-* variables and --bs-* fallback); here there are only sizes and layout. */
+
+.utilidades-fila {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.utilidades-fila-ancha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.utilidades-figura {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.utilidades-figura-ancha {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0 0 1.25rem;
+}
+
+.utilidades-muestra {
+  display: block;
+  height: 4rem;
+  width: 4rem;
+}
+
+.utilidades-caja {
+  display: block;
+  width: 4rem;
+}
+
+.utilidades-lista {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.utilidades-lista > li {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Fixed height and containment: the fixed and absolute elements are placed inside the sample, not in the window. */
+.utilidades-alto {
+  contain: layout;
+  height: 8rem;
+}
+
+.utilidades-estrecho {
+  max-width: 100%;
+  width: 12rem;
+}

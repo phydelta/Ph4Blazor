@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Verificación en dos pasos · Ph4Blazor</value>
+  </data>
+  <data name="Subtitulo" xml:space="preserve">
+    <value>Te hemos enviado un código de 6 dígitos a ej*****@ejemplo.com.</value>
+  </data>
+  <data name="SinAcceso" xml:space="preserve">
+    <value>¿No tienes acceso? &lt;a href="{0}"&gt;Usa otro método&lt;/a&gt;</value>
+  </data>
+  <data name="MensajeCodigo" xml:space="preserve">
+    <value>Código {0} recibido (recordar el dispositivo: {1}). La demo no lo comprueba.</value>
+  </data>
+  <data name="Si" xml:space="preserve">
+    <value>sí</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>no</value>
+  </data>
+</root>

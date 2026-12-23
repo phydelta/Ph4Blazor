@@ -1,0 +1,84 @@
+@inherits Ph4BlazorTestContext
+
+@code {
+    private readonly ModeloDePrueba _modelo = new();
+
+    [Fact]
+    public void Render_PrefixControlAndButton_InOrderWithTheirClasses()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <InputGroup>
+                              <InputGroupText Id="arroba">@@</InputGroupText>
+                              <FormInput @bind-Value="_modelo.Nombre" aria-describedby="arroba" />
+                              <Button Color="Color.Primary" Type="ButtonType.Submit">Ir</Button>
+                            </InputGroup>
+                          </EditForm>);
+
+        var grupo = cut.Find("div.input-group");
+        Assert.Equal("input-group", grupo.GetAttribute("class"));
+        var hijos = grupo.Children;
+        Assert.Equal(["span", "input", "button"], hijos.Select(h => h.LocalName));
+        hijos[0].ShouldHaveClasses("input-group-text");
+        Assert.Equal("@", hijos[0].TextContent);
+        hijos[1].ShouldHaveAria("describedby", "arroba");
+        hijos[2].ShouldHaveClasses("btn", "btn-primary");
+    }
+
+    [Theory]
+    [InlineData(Size.Small, false, false, "input-group input-group-sm flex-nowrap")]
+    [InlineData(Size.Large, true, true, "input-group input-group-lg has-validation")]
+    [InlineData(Size.Medium, true, false, "input-group")]
+    public void Render_SizeWrapAndValidation_Classes(Size tamano, bool partir, bool validacion, string esperado)
+    {
+        var cut = Render(@<InputGroup Size="tamano" Wrap="partir" HasValidation="validacion"><input /></InputGroup>);
+
+        Assert.Equal(esperado, cut.Find("div").GetAttribute("class"));
+    }
+
+    [Fact]
+    public void Render_ClassStyleAndAttributes_MergeTogether()
+    {
+        var cut = Render(@<InputGroup Class="mb-3 input-group" Style="max-width: 20rem" Id="grupo" role="group" aria-label="Importe">
+                            <InputGroupText Class="fw-bold" data-prueba="x">$</InputGroupText>
+                          </InputGroup>);
+
+        var grupo = cut.Find("div#grupo");
+        grupo.ShouldHaveClasses("input-group", "mb-3").ShouldHaveNoDuplicateClasses().ShouldHaveRole("group").ShouldHaveAria("label", "Importe");
+        Assert.Equal("max-width: 20rem", grupo.GetAttribute("style"));
+        var texto = cut.Find("span");
+        texto.ShouldHaveClasses("input-group-text", "fw-bold");
+        Assert.Equal("x", texto.GetAttribute("data-prueba"));
+    }
+
+    [Fact]
+    public void Render_InFormFieldWithSize_GroupTakesFieldSize()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="Usuario" Size="Size.Small" InputId="usuario">
+                              <InputGroup><InputGroupText>@@</InputGroupText><FormInput @bind-Value="_modelo.Nombre" /></InputGroup>
+                            </FormField>
+                          </EditForm>);
+
+        cut.Find("div.input-group").ShouldHaveClasses("input-group-sm");
+        Assert.NotNull(cut.Find("div.input-group > input#usuario"));
+    }
+
+    [Fact]
+    public void Render_WithValidationInside_MessageAsLastChild()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <InputGroup HasValidation="true">
+                              <InputGroupText>@@</InputGroupText>
+                              <FormInput @bind-Value="_modelo.Nombre" aria-describedby="usuario-error" />
+                              <FormValidationMessage Id="usuario-error" For="() => _modelo.Nombre" />
+                            </InputGroup>
+                          </EditForm>);
+
+        cut.Find("form").Submit();
+
+        var ultimo = cut.Find("div.input-group").LastElementChild!;
+        Assert.Equal("usuario-error", ultimo.Id);
+        ultimo.ShouldHaveClasses("invalid-feedback");
+    }
+}

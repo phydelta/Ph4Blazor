@@ -1,0 +1,181 @@
+@inherits Ph4BlazorTestContext
+
+@* DataTable<TItem> (#31): Static SSR (fallback and state in the URL with UseQueryString) and prerender. *@
+
+@code {
+    private readonly List<PersonaDePrueba> _personas = PersonaDePrueba.Lista();
+
+    private static string[] Nombres(IRenderedComponent<IComponent> cut) =>
+        cut.FindAll("tbody tr").Select(f => f.Children[f.Children.Length > 1 && f.Children[0].QuerySelector("input") is not null ? 1 : 0].TextContent.Trim()).ToArray();
+
+    private RenderFragment Tabla(bool url = false, string? prefijo = null, bool virtualizar = false) =>
+        @<DataTable Items="_personas" PageSize="5" ShowSearch="true" Selectable="true" ShowViewAll="true" Debounce="TimeSpan.Zero"
+                    UseQueryString="url" QueryPrefix="@prefijo" Virtualize="virtualizar">
+          <PropertyColumn Property="p => p.Nombre" />
+          <PropertyColumn Property="p => p.Email" Filterable="true" />
+          <PropertyColumn Property="p => p.Edad" />
+        </DataTable>;
+
+    private NavigationManager Navegacion => Services.GetRequiredService<NavigationManager>();
+
+    [Fact]
+    public void StaticSsr_WithoutUrl_FirstPageAndControlsDisabled()
+    {
+        UsarStaticSsr();
+
+        var cut = Render(Tabla());
+
+        Assert.Equal(new[] { "Anna", "Homer", "Oscar", "Emily", "Jara" }, Nombres(cut));
+        Assert.Empty(cut.FindAll("thead button"));
+        Assert.Empty(cut.FindAll("thead a"));
+        Assert.Equal("Nombre", cut.FindAll("thead tr")[0].Children[1].TextContent.Trim());
+        Assert.All(cut.FindAll("input"), i => Assert.True(i.HasAttribute("disabled"), i.OuterHtml));
+        Assert.All(cut.FindAll("nav button"), b => Assert.True(b.HasAttribute("disabled")));
+        Assert.True(cut.Find("p[role=status] button").HasAttribute("disabled"));
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void StaticSsr_Virtualize_PagesLikeWithoutVirtualize()
+    {
+        UsarStaticSsr();
+
+        var cut = Render(Tabla(virtualizar: true));
+
+        Assert.Equal(5, cut.FindAll("tbody tr").Count);
+        Assert.NotEmpty(cut.FindAll("nav"));
+        Assert.Equal("14", cut.Find("table").GetAttribute("aria-rowcount")); // 12 rows and 2 header rows (titles and filters)
+    }
+
+    [Fact]
+    public void StaticSsr_PaginationTemplate_NonInteractiveContextAndUrlLinks()
+    {
+        UsarStaticSsr();
+        Navegacion.NavigateTo("tabla?page=2");
+        var contextos = new List<DataTablePagerContext>();
+        RenderFragment<DataTablePagerContext> pie = c => { contextos.Add(c); return @<span>@c.InfoText</span>; };
+
+        Render(@<DataTable Items="_personas" PageSize="5" PagerContent="pie"><PropertyColumn Property="p => p.Nombre" /></DataTable>);
+        Render(@<DataTable Items="_personas" PageSize="5" PagerContent="pie" UseQueryString="true"><PropertyColumn Property="p => p.Nombre" /></DataTable>);
+
+        Assert.All(contextos, c => Assert.False(c.IsInteractive));
+        Assert.Null(contextos[0].PageHref(3));
+        Assert.Equal(2, contextos[^1].CurrentPage);
+        Assert.Equal("tabla?page=3", contextos[^1].PageHref(3));
+        Assert.Equal("tabla?page=all", contextos[^1].ShowAllHref);
+    }
+
+    [Fact]
+    public void Prerender_SameMarkupAsInteractiveWithoutJs()
+    {
+        UsarPrerender();
+
+        var cut = Render<DataTable<PersonaDePrueba>>(p => p
+            .SetAssignedRenderMode(RenderMode.InteractiveServer)
+            .Add(x => x.Items, _personas)
+            .Add(x => x.Selectable, true)
+            .Add(x => x.ShowSearch, true)
+            .Add(x => x.PageSize, 5)
+            .Add(x => x.ChildContent, (RenderFragment)(@<PropertyColumn Property="(PersonaDePrueba p) => p.Nombre" />)));
+
+        Assert.Single(cut.FindAll("thead button"));
+        Assert.All(cut.FindAll("input"), i => Assert.False(i.HasAttribute("disabled")));
+        Assert.All(cut.FindAll("nav button").Where(b => b.TextContent == "2"), b => Assert.False(b.HasAttribute("disabled")));
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void Url_InitialStateFromQuery()
+    {
+        UsarStaticSsr();
+        Navegacion.NavigateTo("tabla?sort=-Edad,Nombre&page=2&q=example&modo=ssr");
+
+        var cut = Render(Tabla(url: true));
+
+        // Age descending and, with the same age, Name ascending; second page.
+        Assert.Equal(new[] { "Michael", "Homer", "Emily", "Tony", "Jara" }, Nombres(cut));
+        cut.FindAll("thead tr")[0].Children[3].ShouldHaveAria("sort", "descending");
+        Assert.Equal("example", cut.Find("form input[type=search]").GetAttribute("value"));
+        Assert.Equal("6 a 10 de 12 elementos", cut.Find("p[role=status]").TextContent.Split('—')[0].Trim());
+
+        Navegacion.NavigateTo("tabla?f.Email=er");
+        var filtrada = Render(Tabla(url: true));
+        Assert.Equal(new[] { "Homer", "Jennifer" }, Nombres(filtrada));
+        Assert.Equal("er", filtrada.Find("thead input[type=search]").GetAttribute("value"));
+    }
+
+    [Fact]
+    public void Url_StaticSsr_LinksAndGetForm()
+    {
+        UsarStaticSsr();
+        Navegacion.NavigateTo("tabla?sort=Nombre&modo=ssr&otro=1&otro=2");
+
+        var cut = Render(Tabla(url: true));
+
+        var enlaces = cut.FindAll("thead a");
+        Assert.Equal(3, enlaces.Count);
+        enlaces[0].ShouldHaveClasses("p4b-data-table-sort", "p4b-data-table-sort-asc");
+        Assert.Equal("tabla?sort=-Nombre&modo=ssr&otro=1&otro=2", enlaces[0].GetAttribute("href"));
+        Assert.Equal("tabla?sort=Edad&modo=ssr&otro=1&otro=2", enlaces[2].GetAttribute("href"));
+
+        var formulario = cut.Find("form");
+        Assert.Equal("get", formulario.GetAttribute("method"));
+        Assert.Equal("tabla", formulario.GetAttribute("action"));
+        var ocultos = formulario.QuerySelectorAll("input[type=hidden]").Select(i => (i.GetAttribute("name"), i.GetAttribute("value"))).ToArray();
+        Assert.Equal(new (string?, string?)[] { ("sort", "Nombre"), ("modo", "ssr"), ("otro", "1"), ("otro", "2") }, ocultos);
+        var busqueda = formulario.QuerySelector("input[type=search]")!;
+        Assert.Equal("q", busqueda.GetAttribute("name"));
+        Assert.False(busqueda.HasAttribute("disabled"));
+        var filtro = cut.Find("thead input[type=search]");
+        Assert.Equal("f.Email", filtro.GetAttribute("name"));
+        Assert.Equal(formulario.Id, filtro.GetAttribute("form"));
+
+        var paginas = cut.FindAll("nav a[href]");
+        Assert.Contains(paginas, a => a.GetAttribute("href") == "tabla?sort=Nombre&modo=ssr&otro=1&otro=2&page=2");
+        Assert.Equal("tabla?sort=Nombre&modo=ssr&otro=1&otro=2&page=all", cut.Find("p[role=status] a").GetAttribute("href"));
+        // Selection has no alternative without interactivity.
+        Assert.True(cut.Find("thead input[type=checkbox]").HasAttribute("disabled"));
+    }
+
+    [Fact]
+    public void Url_WithPrefix_OwnParametersPerTable()
+    {
+        UsarStaticSsr();
+        Navegacion.NavigateTo("tabla?a-page=3&page=2");
+
+        var cut = Render(Tabla(url: true, prefijo: "a-"));
+
+        Assert.Equal(new[] { "Antony", "Ramón" }, Nombres(cut));
+        Assert.Equal("a-q", cut.Find("form input[type=search]").GetAttribute("name"));
+        // Sorting goes back to the first page (removes a-page) and does not touch the parameters of other tables.
+        Assert.Equal("tabla?page=2&a-sort=Nombre", cut.Find("thead a").GetAttribute("href"));
+    }
+
+    [Fact]
+    public void Url_PageAll_WithoutPaginationAndShowLess()
+    {
+        UsarStaticSsr();
+        Navegacion.NavigateTo("tabla?page=all");
+
+        var cut = Render(Tabla(url: true));
+
+        Assert.Equal(12, cut.FindAll("tbody tr").Count);
+        Assert.Equal("Ver menos", cut.Find("p[role=status] a").TextContent);
+        Assert.Equal("tabla", cut.Find("p[role=status] a").GetAttribute("href"));
+    }
+
+    [Fact]
+    public void Url_Interactive_OnNavigateReadsUrlAndSearchReplacesInput()
+    {
+        Navegacion.NavigateTo("tabla");
+        var cut = Render(Tabla(url: true));
+
+        Navegacion.NavigateTo(cut.FindAll("thead a")[2].GetAttribute("href")!);
+        cut.WaitForAssertion(() => cut.FindAll("thead tr")[0].Children[3].ShouldHaveAria("sort", "ascending"));
+        Assert.Equal("Anna", Nombres(cut)[0]);
+
+        cut.Find("form input[type=search]").Input("ram");
+        cut.WaitForAssertion(() => Assert.Equal(new[] { "Ramón" }, Nombres(cut)));
+        Assert.Equal("http://localhost/tabla?sort=Edad&q=ram", Navegacion.Uri);
+    }
+}

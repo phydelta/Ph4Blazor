@@ -1,0 +1,266 @@
+/*!
+ * Phydelta.Ph4Blazor.Integrations.Calendar · calendar.css
+ * Calendar's own look for FullCalendar 6 (EventCalendar, issue #36).
+ */
+
+/*
+ * Rules of this style sheet:
+ *  - It goes AFTER vendor/fullcalendar/fullcalendar.css (the component's module links both if the page does not have
+ *    them) and works with any theme: each color is var(--p4b-theme-…, var(--bs-…)), so it takes the variable declared
+ *    by the theme or, if there is none, the Bootstrap one, and follows light/dark mode ([data-bs-theme]) without JS.
+ *  - Customization: the whole look comes from --p4b-calendar-* variables declared in .p4b-calendar. A theme redefines
+ *    them with a more specific selector (for example :root .p4b-calendar) and wins that way without depending on the
+ *    order in which the style sheets load (this one can be linked later, from the JS module). This style sheet uses
+ *    neither @layer nor !important.
+ *  - Logical properties (inline-start/end): the same style sheet serves dir="ltr" and "rtl" (FullCalendar receives the
+ *    direction of the document).
+ *  - Event colors: IStyleProvider.CalendarEvent(color) → p4b-calendar-event-{color} sets
+ *    --p4b-calendar-event-color on the event itself (color of the marker and of the background tint).
+ */
+
+/* -------------------------------------------------------------------------- */
+/*  Variables                                                                 */
+/* -------------------------------------------------------------------------- */
+
+.p4b-calendar {
+  --p4b-calendar-bg: var(--p4b-theme-body-bg, var(--bs-body-bg));
+  --p4b-calendar-color: var(--p4b-theme-body-color, var(--bs-body-color));
+  --p4b-calendar-muted-color: var(--p4b-theme-secondary-color, var(--bs-secondary-color));
+  --p4b-calendar-border-color: var(--p4b-theme-border-color, var(--bs-border-color));
+  --p4b-calendar-header-bg: var(--p4b-theme-tertiary-bg, var(--bs-tertiary-bg));
+  --p4b-calendar-other-month-bg: var(--p4b-theme-tertiary-bg, var(--bs-tertiary-bg));
+  --p4b-calendar-other-month-opacity: 0.6;
+  --p4b-calendar-hover-bg: var(--p4b-theme-secondary-bg, var(--bs-secondary-bg));
+  --p4b-calendar-primary: var(--p4b-theme-primary, var(--bs-primary));
+  --p4b-calendar-primary-contrast: #fff;
+  --p4b-calendar-today-bg: rgba(var(--p4b-theme-primary-rgb, var(--bs-primary-rgb)), 0.08);
+  --p4b-calendar-popover-bg: var(--p4b-theme-body-bg, var(--bs-body-bg));
+  --p4b-calendar-radius: var(--p4b-theme-border-radius, var(--bs-border-radius, 0.375rem));
+  --p4b-calendar-shadow: var(--p4b-theme-box-shadow, var(--bs-box-shadow));
+  --p4b-calendar-event-color: var(--p4b-calendar-primary);
+  --p4b-calendar-event-tint: 14%;
+  --p4b-calendar-event-padding: 0.125rem 0.375rem;
+  --p4b-calendar-event-font-size: 0.8125rem;
+  --p4b-calendar-day-number-size: 1.75rem;
+  --p4b-calendar-slot-height: 2.25rem;
+
+  /* FullCalendar variables with the theme's colors. */
+  --fc-page-bg-color: var(--p4b-calendar-bg);
+  --fc-border-color: var(--p4b-calendar-border-color);
+  --fc-neutral-bg-color: var(--p4b-calendar-header-bg);
+  --fc-neutral-text-color: var(--p4b-calendar-muted-color);
+  --fc-event-text-color: var(--p4b-calendar-color);
+  --fc-event-bg-color: var(--p4b-calendar-primary);
+  --fc-event-border-color: var(--p4b-calendar-primary);
+  --fc-today-bg-color: var(--p4b-calendar-today-bg);
+  --fc-now-indicator-color: var(--p4b-theme-danger, var(--bs-danger));
+  --fc-highlight-color: rgba(var(--p4b-theme-primary-rgb, var(--bs-primary-rgb)), 0.14);
+  --fc-list-event-hover-bg-color: var(--p4b-calendar-hover-bg);
+}
+
+/* Event colors (IStyleProvider.CalendarEvent). */
+.p4b-calendar-event-primary { --p4b-calendar-event-color: var(--p4b-theme-primary, var(--bs-primary)); }
+.p4b-calendar-event-secondary { --p4b-calendar-event-color: var(--p4b-theme-secondary, var(--bs-secondary)); }
+.p4b-calendar-event-success { --p4b-calendar-event-color: var(--p4b-theme-success, var(--bs-success)); }
+.p4b-calendar-event-info { --p4b-calendar-event-color: var(--p4b-theme-info, var(--bs-info)); }
+.p4b-calendar-event-warning { --p4b-calendar-event-color: var(--p4b-theme-warning, var(--bs-warning)); }
+.p4b-calendar-event-danger { --p4b-calendar-event-color: var(--p4b-theme-danger, var(--bs-danger)); }
+.p4b-calendar-event-light { --p4b-calendar-event-color: var(--p4b-theme-light, var(--bs-light)); }
+.p4b-calendar-event-dark { --p4b-calendar-event-color: var(--p4b-theme-dark, var(--bs-dark)); }
+.p4b-calendar-event-body { --p4b-calendar-event-color: var(--p4b-theme-body-color, var(--bs-body-color)); }
+.p4b-calendar-event-body-secondary { --p4b-calendar-event-color: var(--p4b-theme-secondary-color, var(--bs-secondary-color)); }
+.p4b-calendar-event-body-tertiary { --p4b-calendar-event-color: var(--p4b-theme-tertiary-color, var(--bs-tertiary-color)); }
+.p4b-calendar-event-body-emphasis { --p4b-calendar-event-color: var(--p4b-theme-emphasis-color, var(--bs-emphasis-color)); }
+.p4b-calendar-event-body-highlight { --p4b-calendar-event-color: var(--p4b-theme-body-highlight-color, var(--bs-emphasis-color)); }
+.p4b-calendar-event-body-quaternary { --p4b-calendar-event-color: var(--p4b-theme-quaternary-color, var(--bs-secondary-color)); }
+.p4b-calendar-event-white { --p4b-calendar-event-color: #fff; }
+.p4b-calendar-event-black { --p4b-calendar-event-color: #000; }
+
+/* -------------------------------------------------------------------------- */
+/*  Toolbar                                                                   */
+/* -------------------------------------------------------------------------- */
+
+.p4b-calendar-title {
+  min-width: 220px;
+}
+
+.p4b-calendar-toolbar .p4b-calendar-icon {
+  display: block;
+}
+
+[dir="rtl"] .p4b-calendar-toolbar .p4b-calendar-icon {
+  transform: scaleX(-1);
+}
+
+@media (max-width: 575.98px) {
+  .p4b-calendar-title {
+    min-width: 0;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  FullCalendar                                                              */
+/* -------------------------------------------------------------------------- */
+
+.p4b-calendar .fc {
+  color: var(--p4b-calendar-color);
+}
+
+.p4b-calendar .fc.fc-theme-standard a:not([href]) {
+  color: inherit;
+}
+
+/* Column header. */
+.p4b-calendar .fc .fc-col-header-cell {
+  background-color: var(--p4b-calendar-header-bg);
+  font-weight: 600;
+  color: var(--p4b-calendar-muted-color);
+}
+
+.p4b-calendar .fc .fc-col-header-cell-cushion {
+  padding: 0.5rem 0.25rem;
+  text-decoration: none;
+}
+
+/* Days of the month. */
+.p4b-calendar .fc .fc-daygrid-day.fc-day-other {
+  background-color: var(--p4b-calendar-other-month-bg);
+}
+
+.p4b-calendar .fc .fc-daygrid-day.fc-day-other .fc-daygrid-day-top,
+.p4b-calendar .fc .fc-daygrid-day.fc-day-other .fc-daygrid-event {
+  opacity: var(--p4b-calendar-other-month-opacity);
+}
+
+.p4b-calendar .fc .fc-daygrid-day-top {
+  padding: 0.25rem;
+}
+
+.p4b-calendar .fc .fc-daygrid-day-number {
+  min-width: var(--p4b-calendar-day-number-size);
+  height: var(--p4b-calendar-day-number-size);
+  padding: 0 0.25rem;
+  line-height: var(--p4b-calendar-day-number-size);
+  text-align: center;
+  text-decoration: none;
+  border-radius: calc(var(--p4b-calendar-day-number-size) / 2);
+}
+
+.p4b-calendar .fc .fc-day-today:not(.fc-popover) .fc-daygrid-day-number {
+  background-color: var(--p4b-calendar-primary);
+  color: var(--p4b-calendar-primary-contrast);
+}
+
+/* Events: tint of the event color, 3px marker at the start and text in the body color. */
+.p4b-calendar .fc .fc-event {
+  font-size: var(--p4b-calendar-event-font-size);
+  background-color: color-mix(in srgb, var(--p4b-calendar-event-color) var(--p4b-calendar-event-tint), var(--p4b-calendar-bg));
+  border: 0;
+  border-inline-start: 3px solid var(--p4b-calendar-event-color);
+  border-radius: var(--p4b-calendar-radius);
+  color: var(--p4b-calendar-color);
+}
+
+.p4b-calendar .fc .fc-event .fc-event-main {
+  color: inherit;
+  padding: var(--p4b-calendar-event-padding);
+}
+
+.p4b-calendar .fc .fc-event-title,
+.p4b-calendar .fc .fc-event-time {
+  font-weight: 500;
+}
+
+.p4b-calendar .fc .fc-daygrid-event {
+  margin-block: 0 2px;
+}
+
+.p4b-calendar .fc .fc-event:focus-visible {
+  outline: 2px solid var(--p4b-calendar-primary);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+/* Events with a dot (not all-day, in the month view). */
+.p4b-calendar .fc .fc-daygrid-event-dot {
+  border-color: var(--p4b-calendar-event-color);
+}
+
+.p4b-calendar .fc .fc-daygrid-dot-event {
+  background-color: transparent;
+  border-inline-start: 0;
+}
+
+.p4b-calendar .fc .fc-daygrid-dot-event:hover,
+.p4b-calendar .fc .fc-daygrid-dot-event:focus {
+  background-color: var(--p4b-calendar-hover-bg);
+}
+
+/* "+N more" and its popover. */
+.p4b-calendar .fc .fc-daygrid-more-link {
+  color: var(--p4b-calendar-muted-color);
+  font-size: var(--p4b-calendar-event-font-size);
+}
+
+.p4b-calendar .fc .fc-daygrid-more-link:hover,
+.p4b-calendar .fc .fc-daygrid-more-link:focus {
+  color: var(--p4b-calendar-color);
+  text-decoration: none;
+}
+
+.p4b-calendar .fc .fc-popover {
+  background-color: var(--p4b-calendar-popover-bg);
+  border-color: var(--p4b-calendar-border-color);
+  border-radius: var(--p4b-calendar-radius);
+  box-shadow: var(--p4b-calendar-shadow);
+  z-index: 1000;
+}
+
+.p4b-calendar .fc .fc-popover-header {
+  background: var(--p4b-calendar-header-bg);
+  border-start-start-radius: var(--p4b-calendar-radius);
+  border-start-end-radius: var(--p4b-calendar-radius);
+  font-weight: 600;
+}
+
+/* Week and day. */
+.p4b-calendar .fc .fc-timegrid-slot {
+  height: var(--p4b-calendar-slot-height);
+}
+
+.p4b-calendar .fc .fc-timegrid-axis-frame,
+.p4b-calendar .fc .fc-timegrid-slot-label-cushion {
+  color: var(--p4b-calendar-muted-color);
+}
+
+.p4b-calendar .fc .fc-timegrid-slot-lane {
+  cursor: pointer;
+}
+
+.p4b-calendar .fc .fc-timegrid-event .fc-event-main {
+  padding: 0.25rem 0.375rem;
+}
+
+/* Agenda. */
+.p4b-calendar .fc .fc-list-day-cushion {
+  background-color: var(--p4b-calendar-header-bg);
+}
+
+.p4b-calendar .fc .fc-list-event-dot {
+  border-color: var(--p4b-calendar-event-color);
+}
+
+.p4b-calendar .fc .fc-list-event {
+  background-color: transparent;
+  border: 0;
+}
+
+.p4b-calendar .fc .fc-list-empty {
+  background-color: var(--p4b-calendar-header-bg);
+}
+
+@media (max-width: 767.98px) {
+  .p4b-calendar {
+    --p4b-calendar-event-font-size: 0.75rem;
+  }
+}

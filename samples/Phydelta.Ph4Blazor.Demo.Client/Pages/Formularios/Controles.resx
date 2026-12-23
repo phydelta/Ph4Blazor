@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Controls · Forms · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Controls</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Theme controls over Blazor's &lt;code&gt;Input*&lt;/code&gt;: same binding (&lt;code&gt;@bind-Value&lt;/code&gt;), same link with the &lt;code&gt;EditContext&lt;/code&gt; and the theme classes. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Basic example</value>
+  </data>
+  <data name="TextoLargo" xml:space="preserve">
+    <value>Long text</value>
+  </data>
+  <data name="HastaQuinientos" xml:space="preserve">
+    <value>Up to 500 characters.</value>
+  </data>
+  <data name="EjemploTamanos" xml:space="preserve">
+    <value>Sizes</value>
+  </data>
+  <data name="EjemploTamanosDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Size&lt;/code&gt; on the control or on its &lt;code&gt;FormField&lt;/code&gt; (it also changes the label in horizontal layouts).</value>
+  </data>
+  <data name="EjemploGrande" xml:space="preserve">
+    <value>Large example</value>
+  </data>
+  <data name="EjemploPorDefecto" xml:space="preserve">
+    <value>Default example</value>
+  </data>
+  <data name="PorDefecto" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="EjemploPequeno" xml:space="preserve">
+    <value>Small example</value>
+  </data>
+  <data name="EjemploDeshabilitadoYSoloLectura" xml:space="preserve">
+    <value>Disabled and read-only</value>
+  </data>
+  <data name="CampoDeshabilitado" xml:space="preserve">
+    <value>Disabled field</value>
+  </data>
+  <data name="CampoDeSoloLectura" xml:space="preserve">
+    <value>Read-only field</value>
+  </data>
+  <data name="EjemploTextoPlano" xml:space="preserve">
+    <value>Read-only plain text</value>
+  </data>
+  <data name="Contrasena" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="EjemploFicheros" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="EjemploFicherosDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;FormFile&lt;/code&gt; wraps &lt;code&gt;InputFile&lt;/code&gt;: the file is read with &lt;code&gt;OnChange&lt;/code&gt;, which only exists with interactivity (in Static SSR it goes in the POST like any &lt;code&gt;&amp;lt;input type="file"&amp;gt;&lt;/code&gt;).</value>
+  </data>
+  <data name="VariosFicheros" xml:space="preserve">
+    <value>Several files</value>
+  </data>
+  <data name="Deshabilitado" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Pequeno" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="Grande" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="Elegidos" xml:space="preserve">
+    <value>Chosen: {0}</value>
+  </data>
+  <data name="Tamano" xml:space="preserve">
+    <value>{0:N0} bytes</value>
+  </data>
+  <data name="EjemploNumerosYFechas" xml:space="preserve">
+    <value>Numbers and dates</value>
+  </data>
+  <data name="Edad" xml:space="preserve">
+    <value>Age</value>
+  </data>
+  <data name="Importe" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="ImporteAyuda" xml:space="preserve">
+    <value>With decimals: the separator is the dot.</value>
+  </data>
+  <data name="Fecha" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="EjemploCantidad" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="EjemploCantidadDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;InputQuantity&lt;/code&gt; replaces the quantity script: the buttons add or subtract the step without going past the limits. In Static SSR there are no buttons (they would do nothing) and the numeric field stays with its arrows.</value>
+  </data>
+  <data name="Unidades" xml:space="preserve">
+    <value>Units</value>
+  </data>
+  <data name="EjemploSelect" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="EjemploDeSelect" xml:space="preserve">
+    <value>Select example</value>
+  </data>
+  <data name="AbreEsteMenu" xml:space="preserve">
+    <value>Open this menu</value>
+  </data>
+  <data name="Espana" xml:space="preserve">
+    <value>Spain</value>
+  </data>
+  <data name="Portugal" xml:space="preserve">
+    <value>Portugal</value>
+  </data>
+  <data name="Francia" xml:space="preserve">
+    <value>France</value>
+  </data>
+  <data name="SelectGrande" xml:space="preserve">
+    <value>Large select</value>
+  </data>
+  <data name="SelectPequeno" xml:space="preserve">
+    <value>Small select</value>
+  </data>
+  <data name="SelectDeshabilitado" xml:space="preserve">
+    <value>Disabled select</value>
+  </data>
+  <data name="EjemploRango" xml:space="preserve">
+    <value>Range</value>
+  </data>
+  <data name="MinimoYMaximo" xml:space="preserve">
+    <value>Minimum and maximum (0–5)</value>
+  </data>
+  <data name="RangoEstado" xml:space="preserve">
+    <value>Percentage: {0} · volume: {1}</value>
+  </data>
+  <data name="Enviar" xml:space="preserve">
+    <value>Submit</value>
+  </data>
+  <data name="Enviado" xml:space="preserve">
+    <value>Submitted: {0}, {1} units.</value>
+  </data>
+  <data name="SinEmail" xml:space="preserve">
+    <value>(no email)</value>
+  </data>
+  <data name="SoloLectura" xml:space="preserve">
+    <value>Read only</value>
+  </data>
+</root>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Deslizador · Formularios · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Deslizador</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;RangeSlider&lt;/code&gt; sustituye a &lt;a href="https://refreshless.com/nouislider/"&gt;noUiSlider&lt;/a&gt;: simple (&lt;code&gt;@bind-Value&lt;/code&gt;) o doble (&lt;code&gt;@bind-Lower&lt;/code&gt; y &lt;code&gt;@bind-Upper&lt;/code&gt;), con tooltips, marcas y los estilos del tema. Cada tirador es un &lt;code&gt;&amp;lt;input type="range"&amp;gt;&lt;/code&gt; nativo (teclado, táctil y lectores de pantalla). Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploPorDefecto" xml:space="preserve">
+    <value>Por defecto</value>
+  </data>
+  <data name="EjemploPorDefectoDescripcion" xml:space="preserve">
+    <value>Como el noUiSlider de la plantilla de referencia: de 0 a 100, paso 1 y tooltip al pasar el puntero, arrastrar o con el foco.</value>
+  </data>
+  <data name="Volumen" xml:space="preserve">
+    <value>Volumen</value>
+  </data>
+  <data name="VolumenEstado" xml:space="preserve">
+    <value>Volumen: {0}</value>
+  </data>
+  <data name="EjemploIntervalo" xml:space="preserve">
+    <value>Intervalo</value>
+  </data>
+  <data name="EjemploIntervaloDescripcion" xml:space="preserve">
+    <value>Dos tiradores que no se cruzan; &lt;code&gt;Immediate&lt;/code&gt; actualiza los valores mientras se arrastra.</value>
+  </data>
+  <data name="IntervaloEstado" xml:space="preserve">
+    <value>Desde {0} hasta {1}</value>
+  </data>
+  <data name="EjemploColores" xml:space="preserve">
+    <value>Colores</value>
+  </data>
+  <data name="Primario" xml:space="preserve">
+    <value>Primario</value>
+  </data>
+  <data name="Exito" xml:space="preserve">
+    <value>Éxito</value>
+  </data>
+  <data name="Informacion" xml:space="preserve">
+    <value>Información</value>
+  </data>
+  <data name="Aviso" xml:space="preserve">
+    <value>Aviso</value>
+  </data>
+  <data name="Peligro" xml:space="preserve">
+    <value>Peligro</value>
+  </data>
+  <data name="EjemploEstilos" xml:space="preserve">
+    <value>Estilos</value>
+  </data>
+  <data name="EjemploEstilosDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Track&lt;/code&gt; (pista fina, media o gruesa), &lt;code&gt;Handle&lt;/code&gt; (círculo o cuadrado) y &lt;code&gt;SolidHandle&lt;/code&gt; (tirador del color del tramo). El último, con límites, formato y marcas.</value>
+  </data>
+  <data name="Fino" xml:space="preserve">
+    <value>Fino</value>
+  </data>
+  <data name="Medio" xml:space="preserve">
+    <value>Medio</value>
+  </data>
+  <data name="PrecioMinimo" xml:space="preserve">
+    <value>Precio mínimo</value>
+  </data>
+  <data name="PrecioMaximo" xml:space="preserve">
+    <value>Precio máximo</value>
+  </data>
+  <data name="PrecioEstado" xml:space="preserve">
+    <value>Precio: {0} – {1}</value>
+  </data>
+  <data name="EjemploEnUnFormulario" xml:space="preserve">
+    <value>En un formulario</value>
+  </data>
+  <data name="AyudaVolumen" xml:space="preserve">
+    <value>La etiqueta apunta al tirador; la ayuda y los errores, con aria-describedby.</value>
+  </data>
+  <data name="Deshabilitado" xml:space="preserve">
+    <value>Deshabilitado</value>
+  </data>
+  <data name="Enviar" xml:space="preserve">
+    <value>Enviar</value>
+  </data>
+  <data name="Enviado" xml:space="preserve">
+    <value>Enviado: volumen {0}, intervalo {1}–{2}.</value>
+  </data>
+</root>

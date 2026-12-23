@@ -1,0 +1,194 @@
+@page "/formularios/validacion"
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject IStringLocalizer<Validacion> Localizador
+
+@* Validation without Bootstrap's JS (needs-validation): validates Blazor's EditContext. Without @rendermode: the mode
+   is chosen by the header selector (App.razor). In Static SSR each form is sent with a POST
+   ([SupplyParameterFromForm] with its FormName), validated on the server and the response brings the messages; with
+   interactivity, moreover, each field is validated when changed. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<Ejemplo Titulo="@T["EjemploEstilosPropios"]" Codigo="@CodigoEstilos">
+  <Descripcion>@T.Html("EjemploEstilosPropiosDescripcion")</Descripcion>
+  <ChildContent>
+    <EditForm Model="Registro" FormName="registro" OnValidSubmit="() => _enviado = Registro!.Usuario" class="row g-3">
+      <DataAnnotationsValidator />
+      <ValidadorDelRegistro />
+      <FieldValidationClasses ShowValid="true" />
+      <FormField Label="@T["Nombre"]" ValidText="@T["Bien"]" Class="col-md-4" BottomMargin="false">
+        <FormInput @bind-Value="Registro!.Nombre" />
+      </FormField>
+      <FormField Label="@T["Apellidos"]" ValidText="@T["Bien"]" Class="col-md-4" BottomMargin="false">
+        <FormInput @bind-Value="Registro!.Apellidos" />
+      </FormField>
+      <FormField Label="@T["Usuario"]" Class="col-md-4" BottomMargin="false">
+        <InputGroup HasValidation="true">
+          <InputGroupText>@@</InputGroupText>
+          <FormInput @bind-Value="Registro!.Usuario" />
+        </InputGroup>
+      </FormField>
+      <FormField Label="@T["Ciudad"]" Class="col-md-6" BottomMargin="false">
+        <FormInput @bind-Value="Registro!.Ciudad" />
+      </FormField>
+      <FormField Label="@T["Provincia"]" Class="col-md-3" BottomMargin="false">
+        <FormSelect @bind-Value="Registro!.Provincia">
+          <option value="">@T["Elige"]</option>
+          <option value="madrid">@T["Madrid"]</option>
+          <option value="sevilla">@T["Sevilla"]</option>
+        </FormSelect>
+      </FormField>
+      <FormField Label="@T["CodigoPostal"]" Class="col-md-3" BottomMargin="false">
+        <FormInput @bind-Value="Registro!.CodigoPostal" inputmode="numeric" />
+      </FormField>
+      <div class="col-12">
+        <FormCheck @bind-Value="Registro!.Acepto" Label="@T["AceptoLasCondiciones"]" />
+      </div>
+      <div class="col-12">
+        <Button Type="ButtonType.Submit" Color="Color.Primary">@T["Enviar"]</Button>
+      </div>
+      @if (_enviado is not null)
+      {
+        <div class="col-12"><Alert Color="Color.Success">@T["RegistroValido", _enviado]</Alert></div>
+      }
+    </EditForm>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploTooltips"]" Codigo="@CodigoTooltips">
+  <Descripcion>@T.Html("EjemploTooltipsDescripcion")</Descripcion>
+  <ChildContent>
+    <EditForm Model="RegistroConTooltips" FormName="registro-tooltips" OnValidSubmit="() => _enviadoConTooltips = true" class="row g-3">
+      <DataAnnotationsValidator />
+      <FieldValidationClasses ShowValid="true" />
+      <FormField Label="@T["Nombre"]" ValidText="@T["Bien"]" FeedbackTooltip="true" Class="col-md-4" BottomMargin="false">
+        <FormInput @bind-Value="RegistroConTooltips!.Nombre" />
+      </FormField>
+      <FormField Label="@T["Apellidos"]" ValidText="@T["Bien"]" FeedbackTooltip="true" Class="col-md-4" BottomMargin="false">
+        <FormInput @bind-Value="RegistroConTooltips!.Apellidos" />
+      </FormField>
+      <FormField Label="@T["Usuario"]" FeedbackTooltip="true" Class="col-md-4" BottomMargin="false">
+        <InputGroup>
+          <InputGroupText>@@</InputGroupText>
+          <FormInput @bind-Value="RegistroConTooltips!.Usuario" />
+        </InputGroup>
+      </FormField>
+      <FormField Label="@T["Ciudad"]" FeedbackTooltip="true" Class="col-md-6" BottomMargin="false">
+        <FormInput @bind-Value="RegistroConTooltips!.Ciudad" />
+      </FormField>
+      <FormField Label="@T["Provincia"]" FeedbackTooltip="true" Class="col-md-3" BottomMargin="false">
+        <FormSelect @bind-Value="RegistroConTooltips!.Provincia">
+          <option value="">@T["Elige"]</option>
+          <option value="madrid">@T["Madrid"]</option>
+        </FormSelect>
+      </FormField>
+      <FormField Label="@T["CodigoPostal"]" FeedbackTooltip="true" Class="col-md-3" BottomMargin="false">
+        <FormInput @bind-Value="RegistroConTooltips!.CodigoPostal" />
+      </FormField>
+      <div class="col-12 mt-5">
+        <Button Type="ButtonType.Submit" Color="Color.Primary">@T["Enviar"]</Button>
+      </div>
+      @if (_enviadoConTooltips)
+      {
+        <div class="col-12"><Alert Color="Color.Success">@T["FormularioValido"]</Alert></div>
+      }
+    </EditForm>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploResumen"]" Codigo="@CodigoResumen">
+  <Descripcion>@T.Html("EjemploResumenDescripcion")</Descripcion>
+  <ChildContent>
+    <EditForm Model="RegistroConResumen" FormName="registro-resumen" OnValidSubmit="() => _enviadoConResumen = true">
+      <DataAnnotationsValidator />
+      <FieldValidationClasses />
+      <FormValidationSummary Title="@T["RevisaElFormulario"]" />
+      <div class="mb-3">
+        <label class="form-label" for="resumen-usuario">@T["Usuario"]</label>
+        <InputText id="resumen-usuario" class="form-control" @bind-Value="RegistroConResumen!.Usuario" aria-describedby="resumen-usuario-error" />
+        <FormValidationMessage Id="resumen-usuario-error" For="() => RegistroConResumen!.Usuario" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="resumen-email">@T["Email"]</label>
+        <InputText id="resumen-email" type="email" class="form-control" @bind-Value="RegistroConResumen!.Email" aria-describedby="resumen-email-error" />
+        <FormValidationMessage Id="resumen-email-error" For="() => RegistroConResumen!.Email" />
+      </div>
+      <Button Type="ButtonType.Submit" Color="Color.Primary">@T["Enviar"]</Button>
+      @if (_enviadoConResumen)
+      {
+        <Alert Color="Color.Success" Class="mt-3 mb-0">@T["FormularioValido"]</Alert>
+      }
+    </EditForm>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(FormValidationMessage<>)" />
+<TablaDeParametros Tipo="typeof(FormValidationSummary)" />
+<TablaDeParametros Tipo="typeof(FieldValidationClasses)" />
+
+@code {
+    private const string CodigoEstilos = """
+        <EditForm Model="Input" FormName="sign-up" OnValidSubmit="Save" class="row g-3">
+          <DataAnnotationsValidator />
+          <FieldValidationClasses ShowValid="true" />
+          <FormField Label="Name" ValidText="Looks good!" Class="col-md-4" BottomMargin="false">
+            <FormInput @bind-Value="Input.Name" />
+          </FormField>
+          …
+        </EditForm>
+
+        @code {
+            [SupplyParameterFromForm(FormName = "sign-up")]
+            private SignUpModel? Input { get; set; }
+
+            protected override void OnInitialized() => Input ??= new();
+
+            private Task Save(EditContext context)
+            {
+                // Save the sign-up.
+                return Task.CompletedTask;
+            }
+        }
+        """;
+
+    private const string CodigoTooltips = """
+        <FormField Label="City" FeedbackTooltip="true" Class="col-md-6" BottomMargin="false">
+          <FormInput @bind-Value="Input.City" />
+        </FormField>
+        """;
+
+    private const string CodigoResumen = """
+        <FieldValidationClasses />
+        <FormValidationSummary Title="Please review the form" />
+        <InputText id="user" class="form-control" @bind-Value="Input.User" />
+        <FormValidationMessage For="() => Input.User" />
+        """;
+
+    // One property per form: in Static SSR only the submitted form's is filled.
+    [SupplyParameterFromForm(FormName = "registro")]
+    private Registro? Registro { get; set; }
+
+    [SupplyParameterFromForm(FormName = "registro-tooltips")]
+    private Registro? RegistroConTooltips { get; set; }
+
+    [SupplyParameterFromForm(FormName = "registro-resumen")]
+    private Suscripcion? RegistroConResumen { get; set; }
+
+    private string? _enviado;
+    private bool _enviadoConTooltips;
+    private bool _enviadoConResumen;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    protected override void OnInitialized()
+    {
+        Registro ??= new();
+        RegistroConTooltips ??= new();
+        RegistroConResumen ??= new();
+    }
+}

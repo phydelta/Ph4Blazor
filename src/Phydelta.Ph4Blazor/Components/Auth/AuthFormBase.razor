@@ -1,0 +1,71 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@typeparam TModel where TModel : class, new()
+
+@code {
+    /// <summary>
+    /// Form header: <see cref="HeaderContent"/> if given or, otherwise, <see cref="Title"/> (an <c>&lt;h1&gt;</c>) and
+    /// <see cref="Subtitle"/>, plus <paramref name="extra"/> (form-specific content below the subtitle).
+    /// </summary>
+    protected RenderFragment RenderHeader(RenderFragment? extra = null) =>
+        @<div class="@StyleProvider.AuthHeader()">
+          @if (HeaderContent is not null)
+          {
+            @HeaderContent
+          }
+          else
+          {
+            @if (!string.IsNullOrEmpty(CurrentTitle))
+            {
+              <h1 class="@StyleProvider.AuthTitle()">@CurrentTitle</h1>
+            }
+            @if (!string.IsNullOrEmpty(CurrentSubtitle))
+            {
+              <p class="@StyleProvider.AuthSubtitle()">@CurrentSubtitle</p>
+            }
+          }
+          @extra
+        </div>;
+
+    /// <summary>External providers (<see cref="Providers"/>) and the divider, if there are providers.</summary>
+    protected RenderFragment? RenderProviders() => Providers is null
+        ? null
+        : @<text>
+            <div class="@StyleProvider.AuthProviders()">@Providers</div>
+            <div class="@StyleProvider.AuthDivider()">
+              <hr class="@StyleProvider.AuthDividerLine()" />
+              @if ((DividerText ?? GetText(Ph4TextKeys.AuthDivider)) is { Length: > 0 } separador)
+              {
+                <div class="@StyleProvider.AuthDividerText(OnCard)">@separador</div>
+              }
+            </div>
+          </text>;
+
+    /// <summary>General message (<see cref="Message"/>) in an <see cref="Alert"/>.</summary>
+    protected RenderFragment? RenderMessage() => string.IsNullOrEmpty(Message)
+        ? null
+        : @<Alert Color="MessageColor">@Message</Alert>;
+
+    /// <summary>Validation messages for a model property (with the id that <c>aria-describedby</c> links to).</summary>
+    protected RenderFragment RenderValidation(string property) => builder =>
+    {
+        var mensajes = ValidationMessages(property);
+        if (mensajes.Count == 0)
+        {
+            return;
+        }
+
+        builder.OpenElement(0, "div");
+        builder.AddAttribute(1, "id", ErrorId(property));
+        builder.AddAttribute(2, "class", StyleProvider.FormFeedback());
+        for (var i = 0; i < mensajes.Count; i++)
+        {
+            if (i > 0)
+            {
+                builder.AddMarkupContent(3, "<br />");
+            }
+            builder.AddContent(4, mensajes[i]);
+        }
+        builder.CloseElement();
+    };
+}

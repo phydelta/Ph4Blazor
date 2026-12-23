@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Insignias · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Insignias</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Componente &lt;code&gt;Badge&lt;/code&gt;. Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="ColorPrimario" xml:space="preserve">
+    <value>Primario</value>
+  </data>
+  <data name="ColorSecundario" xml:space="preserve">
+    <value>Secundario</value>
+  </data>
+  <data name="ColorExito" xml:space="preserve">
+    <value>Éxito</value>
+  </data>
+  <data name="ColorInformacion" xml:space="preserve">
+    <value>Información</value>
+  </data>
+  <data name="ColorAviso" xml:space="preserve">
+    <value>Aviso</value>
+  </data>
+  <data name="ColorPeligro" xml:space="preserve">
+    <value>Peligro</value>
+  </data>
+  <data name="InsigniasSuaves" xml:space="preserve">
+    <value>Insignias suaves</value>
+  </data>
+  <data name="InsigniasSuavesConIcono" xml:space="preserve">
+    <value>Insignias suaves con icono</value>
+  </data>
+  <data name="ColorDeFondo" xml:space="preserve">
+    <value>Color de fondo</value>
+  </data>
+  <data name="ColorDeFondoDescripcion" xml:space="preserve">
+    <value>Variante sólida (&lt;code&gt;text-bg-*&lt;/code&gt;): fondo del color y texto de contraste.</value>
+  </data>
+  <data name="SuavesYEnPildora" xml:space="preserve">
+    <value>Suaves y en píldora</value>
+  </data>
+  <data name="Botones" xml:space="preserve">
+    <value>Botones</value>
+  </data>
+  <data name="BotonesDescripcion" xml:space="preserve">
+    <value>Las insignias se escalan con el elemento que las contiene (tamaños relativos en &lt;code&gt;em&lt;/code&gt;).</value>
+  </data>
+  <data name="Notificaciones" xml:space="preserve">
+    <value>Notificaciones</value>
+  </data>
+  <data name="Posicionadas" xml:space="preserve">
+    <value>Posicionadas</value>
+  </data>
+  <data name="PosicionadasDescripcion" xml:space="preserve">
+    <value>Con utilidades de posición, en la esquina de un botón o enlace.</value>
+  </data>
+  <data name="Bandeja" xml:space="preserve">
+    <value>Bandeja de entrada</value>
+  </data>
+  <data name="MensajesSinLeer" xml:space="preserve">
+    <value>mensajes sin leer</value>
+  </data>
+  <data name="EjemplosEnTitulos" xml:space="preserve">
+    <value>Ejemplos en títulos</value>
+  </data>
+  <data name="EncabezadoEjemplo" xml:space="preserve">
+    <value>Encabezado de ejemplo</value>
+  </data>
+  <data name="Nuevo" xml:space="preserve">
+    <value>Nuevo</value>
+  </data>
+</root>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Carrusel · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Carrusel</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Carousel&lt;/code&gt; y &lt;code&gt;CarouselItem&lt;/code&gt;, sin &lt;code&gt;bootstrap.js&lt;/code&gt;: controles, indicadores, flechas del teclado, gesto táctil, fundido y paso automático con pausa (puntero, foco, &lt;code&gt;prefers-reduced-motion&lt;/code&gt; y botón de pausa). En Static SSR se ve la primera diapositiva, sin controles y con los indicadores deshabilitados.</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Ejemplo básico</value>
+  </data>
+  <data name="EjemploBasicoDescripcion" xml:space="preserve">
+    <value>Pasa solo (&lt;code&gt;Ride="CarouselRide.OnLoad"&lt;/code&gt;) con fundido; el botón de arriba a la derecha lo pausa.</value>
+  </data>
+  <data name="EjemploConEstilo" xml:space="preserve">
+    <value>Ejemplo con estilo</value>
+  </data>
+  <data name="EjemploConEstiloDescripcion" xml:space="preserve">
+    <value>Controles con estilo propio (&lt;code&gt;Variant="CarouselVariant.Styled"&lt;/code&gt;, &lt;code&gt;theme-slider&lt;/code&gt;): aparecen con el puntero o el foco.</value>
+  </data>
+  <data name="ConTextos" xml:space="preserve">
+    <value>Con textos</value>
+  </data>
+  <data name="EjemploConTextos" xml:space="preserve">
+    <value>Ejemplo con textos</value>
+  </data>
+  <data name="Fundido" xml:space="preserve">
+    <value>Fundido</value>
+  </data>
+  <data name="EjemploConFundido" xml:space="preserve">
+    <value>Ejemplo con fundido</value>
+  </data>
+  <data name="EnlazadoYDesplazamiento" xml:space="preserve">
+    <value>Binding y desplazamiento</value>
+  </data>
+  <data name="EnlazadoDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;@bind-ActiveIndex&lt;/code&gt;, desplazamiento lateral (sin &lt;code&gt;Fade&lt;/code&gt;), &lt;code&gt;Wrap="false"&lt;/code&gt; (no da la vuelta), &lt;code&gt;Dark&lt;/code&gt; y botones propios con &lt;code&gt;SlideToAsync&lt;/code&gt;. Con el foco dentro, las flechas izquierda y derecha pasan de diapositiva.</value>
+  </data>
+  <data name="CarruselEnlazado" xml:space="preserve">
+    <value>Carrusel enlazado</value>
+  </data>
+  <data name="PrimeraDiapositiva" xml:space="preserve">
+    <value>Primera diapositiva</value>
+  </data>
+  <data name="SegundaDiapositiva" xml:space="preserve">
+    <value>Segunda diapositiva</value>
+  </data>
+  <data name="TerceraDiapositiva" xml:space="preserve">
+    <value>Tercera diapositiva</value>
+  </data>
+  <data name="TituloDiapositiva1" xml:space="preserve">
+    <value>Título de la primera diapositiva</value>
+  </data>
+  <data name="TituloDiapositiva2" xml:space="preserve">
+    <value>Título de la segunda diapositiva</value>
+  </data>
+  <data name="TituloDiapositiva3" xml:space="preserve">
+    <value>Título de la tercera diapositiva</value>
+  </data>
+  <data name="Diapositiva" xml:space="preserve">
+    <value>Diapositiva {0}</value>
+  </data>
+  <data name="DiapositivaClara" xml:space="preserve">
+    <value>Diapositiva clara {0}</value>
+  </data>
+  <data name="IndiceDeDiapositiva" xml:space="preserve">
+    <value>Diapositiva {0} de 4 · pasos completados: {1}</value>
+  </data>
+</root>

@@ -1,0 +1,96 @@
+@page "/componentes/migas"
+@inject IStringLocalizer<Migas> Localizador
+
+@* Static SSR: they are normal links. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<Breadcrumb Items="Ruta" ListClass="mb-2" />
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Introduccion")
+</p>
+
+<section aria-labelledby="ejemplo" class="mb-5">
+  <h2 id="ejemplo">@T["Ejemplo"]</h2>
+  <Breadcrumb ListClass="mb-0">
+    <BreadcrumbItem Href="componentes/migas">@T["Elemento1"]</BreadcrumbItem>
+    <BreadcrumbItem Href="componentes/migas">@T["Elemento2"]</BreadcrumbItem>
+    <BreadcrumbItem Href="componentes/migas">@T["Elemento3"]</BreadcrumbItem>
+    <BreadcrumbItem Active="true">@T["Elemento4"]</BreadcrumbItem>
+  </Breadcrumb>
+  <BloqueDeCodigo Codigo="@CodigoEjemplo" />
+</section>
+
+<section aria-labelledby="modelo" class="mb-5">
+  <h2 id="modelo">@T["ConUnModelo"]</h2>
+  <Breadcrumb Items="Ruta" ListClass="mb-0" />
+  <BloqueDeCodigo Codigo="@CodigoModelo" />
+</section>
+
+<section aria-labelledby="divisores" class="mb-5">
+  <h2 id="divisores">@T["Divisores"]</h2>
+  <p>
+    @T.Html("DivisoresDescripcion")
+  </p>
+  <Breadcrumb Divider=">>" ListClass="mb-2" Items="Corta" />
+  <Breadcrumb Divider="/" ListClass="mb-2" Items="Corta" />
+  <Breadcrumb DividerCss="@DivisorSvg" ListClass="mb-2" Items="Corta" />
+  <Breadcrumb DividerCss="none" ListClass="mb-0" Items="Corta" />
+  <BloqueDeCodigo Codigo="@CodigoDivisores" />
+</section>
+
+<TablaDeParametros Tipo="typeof(Breadcrumb)" />
+<TablaDeParametros Tipo="typeof(BreadcrumbItem)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    // The breadcrumb texts are translated when the page is created: the Breadcrumb model is not a RenderFragment.
+    private BreadcrumbItemModel[] Ruta = [];
+    private BreadcrumbItemModel[] Corta = [];
+
+    protected override void OnInitialized()
+    {
+        Ruta = [new(T["Inicio"], "/"), new(T["Componentes"], "componentes/migas"), new(T["MigasDePan"])];
+        Corta = [new(T["Inicio"], "/"), new(T["Biblioteca"])];
+    }
+
+    private const string CodigoEjemplo = """
+        <Breadcrumb ListClass="mb-0">
+          <BreadcrumbItem Href="/">Item 1</BreadcrumbItem>
+          <BreadcrumbItem Active="true">Item 4</BreadcrumbItem>
+        </Breadcrumb>
+        """;
+
+    private const string CodigoModelo = """
+        <Breadcrumb Items="ruta" />
+
+        @code {
+            private BreadcrumbItemModel[] ruta =
+            [
+                new("Home", "/"),
+                new("Components", "/componentes"),
+                new("Breadcrumbs"),
+            ];
+        }
+        """;
+
+    private const string CodigoDivisores = """
+        <Breadcrumb Divider=">>" Items="ruta" />
+        <Breadcrumb DividerCss='url("data:image/svg+xml,…")' Items="ruta" />
+        <Breadcrumb DividerCss="none" Items="ruta" />
+
+        @code {
+            private BreadcrumbItemModel[] ruta = [new("Home", "/"), new("Library")];
+        }
+        """;
+
+    // SVG arrow (the one from the Bootstrap example) as the separator.
+    private const string DivisorSvg =
+        "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='%236c757d'/%3E%3C/svg%3E\")";
+}

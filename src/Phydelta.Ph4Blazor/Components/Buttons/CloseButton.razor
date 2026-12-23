@@ -1,0 +1,32 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<button @attributes="AdditionalAttributes" type="button" id="@Id" class="@CombineClass(StyleProvider.CloseButton())"
+        style="@CombineStyle((string?)null)" aria-label="@(AriaLabel ?? GetText(Ph4TextKeys.Close))" disabled="@IsDisabled"
+        data-bs-theme="@(White ? "dark" : GetAdditionalAttribute("data-bs-theme"))" @onclick="HandleClickAsync"></button>
+
+@code {
+    /// <summary>Accessible name of the button (<c>aria-label</c>). Without a value, the localized text (<see cref="Ph4TextKeys.Close"/>).</summary>
+    [Parameter] public string? AriaLabel { get; set; }
+
+    /// <summary>Disables the button.</summary>
+    [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>
+    /// White variant, for dark backgrounds: it emits <c>data-bs-theme="dark"</c> on the button, which in Bootstrap 5.3
+    /// inverts the X with <c>filter</c> (it replaces the old <c>btn-close-white</c>). It is also achieved by putting
+    /// <c>data-bs-theme="dark"</c> on a container.
+    /// </summary>
+    [Parameter] public bool White { get; set; }
+
+    /// <summary>
+    /// Fires on click if it is not disabled. Requires interactivity: in Static SSR, with a handler, the
+    /// button is rendered disabled.
+    /// </summary>
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+
+    // In Static SSR an OnClick would never fire: the button is disabled instead of being left "dead".
+    private bool IsDisabled => Disabled || (OnClick.HasDelegate && IsStaticRendering);
+
+    private Task HandleClickAsync(MouseEventArgs args) => IsDisabled ? Task.CompletedTask : OnClick.InvokeAsync(args);
+}

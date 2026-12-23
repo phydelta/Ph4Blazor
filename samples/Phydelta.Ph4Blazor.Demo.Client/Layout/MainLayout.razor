@@ -1,0 +1,136 @@
+@inherits LayoutComponentBase
+@using Phydelta.Ph4Blazor.Styling
+@inject IStyleProvider Styles
+@inject DemoThemeSelection TemaDemo
+@inject NavigationManager Navigation
+@inject IStringLocalizer<TextosDeLaBarraSuperior> TextosDeLaBarra
+@inject IStringLocalizer<TextosDelMenu> TextosDelMenu
+@inject IStringLocalizer<MainLayout> Localizador
+@using Phydelta.Ph4Blazor.Demo.Client.ModosDeRender
+
+@* Ph4Blazor shell (#25, #26, #27; top bar widgets #28 and the customization panel #29): the side menu comes from
+   DemoMenu.Menu (UseNavMenu in both Program.cs files) and the top bar menu (horizontal, combo and dual positions) from
+   DemoMenu.TopMenu. The theme (cookie) decides the position, shape and appearance: they are changed at /layout. The layout
+   is rendered in the chosen mode (App.razor applies @rendermode to <Routes>). The menus are translated to the current language (#81):
+   the side one with DemoMenuProvider and the top one here. *@
+<Ph4Layout TopMenu="DemoMenu.Traducir(DemoMenu.TopMenu, TextosDelMenu)">
+  <VerticalNav>
+    <NavbarVertical AriaLabel="@T["MenuPrincipal"]" />
+  </VerticalNav>
+  <TopNav>
+    <NavbarTop ScrollEffect="NavbarScrollEffect.Shadow" ScrollOffset="10">
+      <Brand>
+        <div class="d-flex align-items-center">
+          @* Provisional mark (Phydelta symbol): ink in light mode, paper in dark mode. *@
+          <img class="d-dark-none" src="@Assets["img/marca/simbolo-tinta.svg"]" alt="" width="18" height="27" />
+          <img class="d-light-none" src="@Assets["img/marca/simbolo-papel.svg"]" alt="" width="18" height="27" />
+          <span class="demo-marca ms-2 fw-bolder text-body-emphasis d-none d-sm-block">Ph4Blazor</span>
+        </div>
+      </Brand>
+      <Search>
+        @* Search (#28): looks through the menu pages; without interactivity, a GET form to /buscar. *@
+        <SearchBox TItem="NavMenuItem" Search="(texto, ct) => DemoBarraSuperior.BuscarPaginasAsync(texto, TextosDelMenu, ct)" ItemHref="i => i.Href" ItemText="i => i.Title"
+                   Action="buscar" Navbar="true" Size="Size.Small" Placeholder="@T["BuscarPaginas"]" style="width: 25rem" />
+      </Search>
+      <End>
+        @* Top bar widgets (#28): they wrap themselves in their <li> and use the narrow variant with the narrow bar. *@
+        <NavbarIcons Class="align-items-center">
+          <li class="nav-item d-none d-md-block me-2">
+            @* Demo language (#81): the browser's one until another is chosen here (cookie). *@
+            <SelectorDeIdioma Ruta="@RutaActual" />
+          </li>
+          <li class="nav-item d-none d-md-block me-2">
+            @* Demo theme switch: link to the /demo/tema/{tema} endpoint, which saves the cookie and returns here with
+               a full reload (the <head> stylesheets change). It works without interactivity. *@
+            <div class="@Styles.ButtonGroup(Size.Small)" role="group" aria-label="@T["TemaDeLaDemo"]">
+              @foreach (var tema in Enum.GetValues<DemoTheme>())
+              {
+                var activo = tema == TemaDemo.Current;
+                <a class="@Styles.Button(activo ? ButtonVariant.Solid : ButtonVariant.Outline, Color.Secondary, Size.Small)"
+                   href="@($"demo/tema/{tema}?volver={Uri.EscapeDataString(RutaActual)}")" data-enhance-nav="false"
+                   aria-current="@(activo ? "true" : null)">@tema</a>
+              }
+            </div>
+          </li>
+          @* In Static SSR (and in prerendering) the switch works thanks to the <ThemeInitScript /> script. *@
+          <ThemeToggle Class="px-2" />
+          <NotificationDropdown Items="_notificaciones" HistoryHref="layout/barra-superior#notificaciones"
+                                OnReadChanged="CambiarLeida" OnMarkAllAsRead="MarcarTodasLeidas" />
+          <AppLauncher Items="DemoBarraSuperior.Traducir(DemoBarraSuperior.Aplicaciones, TBarra)" Href="layout/barra-superior#aplicaciones" />
+          <UserDropdown Name="Marta Ruiz" AvatarSrc="@Assets[DemoBarraSuperior.Avatar]" Href="layout/barra-superior#perfil"
+                        Links="DemoBarraSuperior.Traducir(DemoBarraSuperior.EnlacesDelPerfil, TBarra)" FooterLinks="DemoBarraSuperior.Traducir(DemoBarraSuperior.EnlacesDelPie, TBarra)"
+                        SignOutHref="layout/barra-superior#salir">
+            <ChildContent>
+              <input class="form-control form-control-sm" type="text" placeholder="@T["ActualizaTuEstado"]" aria-label="@T["Estado"]" />
+            </ChildContent>
+            <FooterContent>
+              <a class="text-body-quaternary me-1" href="layout/barra-superior#privacidad">@T["Privacidad"]</a>&bull;<a
+                 class="text-body-quaternary mx-1" href="layout/barra-superior#condiciones">@T["Condiciones"]</a>&bull;<a
+                 class="text-body-quaternary ms-1" href="layout/barra-superior#cookies">@T["Cookies"]</a>
+            </FooterContent>
+          </UserDropdown>
+        </NavbarIcons>
+      </End>
+    </NavbarTop>
+  </TopNav>
+  <ChildContent>
+    @* Test bench for render modes (issue #60): selector and the actual rendering state of this page. *@
+    <div class="d-flex flex-wrap align-items-center gap-3 pb-3 mb-4 border-bottom">
+      <SelectorDeModo Ruta="@RutaActual" />
+      <EstadoDeRender />
+    </div>
+    @Body
+  </ChildContent>
+  <Footer>
+    <Ph4Footer>
+      <ChildContent>
+        Ph4Blazor<span class="d-none d-sm-inline-block mx-1">|</span><br class="d-sm-none" />@T["Lema"]
+      </ChildContent>
+      <End>v@(Version)</End>
+    </Ph4Footer>
+  </Footer>
+</Ph4Layout>
+
+@* Modal, Offcanvas and Toast (#17): hosts of ModalService and ToastService, in the layout so they sit in the same
+   interactive boundary as the pages. In Static SSR and in prerendering they are not registered (the service does nothing). *@
+@* Customization panel (#29) with its floating button. In Static SSR the button and the cross are links to this same
+   page with and without ?ajustes=true (the panel is painted open and its controls are handled by the theme script). *@
+<SettingsPanel ShowToggle="true" Visible="Ajustes == true"
+               ToggleHref="@Navigation.GetUriWithQueryParameter("ajustes", true)"
+               CloseHref="@Navigation.GetUriWithQueryParameter("ajustes", (bool?)null)" />
+
+<ModalHost />
+<ToastHost />
+
+<div id="blazor-error-ui" data-nosnippet>
+  @T["ErrorNoControlado"]
+  <a href="." class="reload">@T["Recargar"]</a>
+  <span class="dismiss">🗙</span>
+</div>
+
+@code {
+    private static readonly string Version =
+        typeof(Ph4Layout).Assembly.GetName().Version?.ToString(3) ?? "";
+
+    private IReadOnlyList<NotificationItem> _notificaciones = [];
+
+    /// <summary>?ajustes=true opens the customization panel (a non-interactive alternative to the floating button).</summary>
+    [SupplyParameterFromQuery(Name = "ajustes")] private bool? Ajustes { get; set; }
+
+    private TextosLocales T => new(Localizador);
+
+    private TextosLocales TBarra => new(TextosDeLaBarra);
+
+    // The culture does not change without a reload: the messages are translated once (ADR-018).
+    protected override void OnInitialized() =>
+        _notificaciones = DemoBarraSuperior.Traducir(DemoBarraSuperior.Notificaciones(Assets[DemoBarraSuperior.Avatar]), TBarra);
+
+    private void CambiarLeida(NotificationReadChangedEventArgs e) =>
+        _notificaciones = _notificaciones.Select(n => n.Id == e.Item.Id ? n with { IsRead = e.IsRead } : n).ToList();
+
+    private void MarcarTodasLeidas() =>
+        _notificaciones = _notificaciones.Select(n => n with { IsRead = true }).ToList();
+
+    // Path relative to the base, with the query, to return here after changing theme or language.
+    private string RutaActual => "/" + Navigation.ToBaseRelativePath(Navigation.Uri);
+}

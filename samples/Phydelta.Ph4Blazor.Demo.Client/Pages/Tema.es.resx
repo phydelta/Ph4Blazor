@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Tema · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Tema y layout</value>
+  </data>
+  <data name="Renderizador" xml:space="preserve">
+    <value>Renderizador: &lt;strong&gt;{0}&lt;/strong&gt; ({1}). La configuración se guarda en &lt;code&gt;localStorage&lt;/code&gt; y en la cookie &lt;code&gt;{2}&lt;/code&gt;; recarga la página para comprobar que no hay &lt;em&gt;flash&lt;/em&gt;.</value>
+  </data>
+  <data name="Interactivo" xml:space="preserve">
+    <value>interactivo</value>
+  </data>
+  <data name="Prerender" xml:space="preserve">
+    <value>prerender</value>
+  </data>
+  <data name="InterruptorClaroOscuro" xml:space="preserve">
+    <value>Interruptor claro/oscuro</value>
+  </data>
+  <data name="EsquemaDeColor" xml:space="preserve">
+    <value>Esquema de color</value>
+  </data>
+  <data name="OtrasPreferencias" xml:space="preserve">
+    <value>Otras preferencias</value>
+  </data>
+  <data name="SinInteractividad" xml:space="preserve">
+    <value>En Static SSR solo funcionan el interruptor y el esquema de color (los maneja el script de &lt;code&gt;ThemeInitScript&lt;/code&gt;); estas opciones necesitan un modo interactivo.</value>
+  </data>
+  <data name="DerechaAIzquierda" xml:space="preserve">
+    <value>Derecha a izquierda (RTL)</value>
+  </data>
+  <data name="MenuLateralColapsado" xml:space="preserve">
+    <value>Menú lateral colapsado</value>
+  </data>
+  <data name="Restablecer" xml:space="preserve">
+    <value>Restablecer</value>
+  </data>
+  <data name="Estado" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="ValorEnCascada" xml:space="preserve">
+    <value>Valor en cascada (&lt;code&gt;ThemeSettings&lt;/code&gt;): &lt;code&gt;{0}&lt;/code&gt;</value>
+  </data>
+  <data name="EsquemaEfectivo" xml:space="preserve">
+    <value>Esquema efectivo: &lt;strong&gt;{0}&lt;/strong&gt; (sistema oscuro: {1}).</value>
+  </data>
+  <data name="TemaDeLaDemo" xml:space="preserve">
+    <value>Tema de la demo</value>
+  </data>
+  <data name="TemaActivo" xml:space="preserve">
+    <value>Tema activo: &lt;strong id="tema-activo"&gt;{0}&lt;/strong&gt;. Por defecto sale de &lt;code&gt;"Demo:Theme"&lt;/code&gt; en &lt;code&gt;appsettings.json&lt;/code&gt; (o la variable de entorno &lt;code&gt;Demo__Theme&lt;/code&gt;); el selector de la cabecera lo cambia para este navegador (cookie &lt;code&gt;p4b-demo-theme&lt;/code&gt;) y recarga la página.</value>
+  </data>
+  <data name="UsarElDeLaConfiguracion" xml:space="preserve">
+    <value>Usar el de la configuración</value>
+  </data>
+  <data name="ProveedorDeClases" xml:space="preserve">
+    <value>Proveedor de clases</value>
+  </data>
+  <data name="ProveedorActivo" xml:space="preserve">
+    <value>&lt;code&gt;{0}&lt;/code&gt; (vía el conmutador de la demo, &lt;code&gt;DemoStyleProvider&lt;/code&gt;): las clases que piden los componentes al &lt;code&gt;IStyleProvider&lt;/code&gt;.</value>
+  </data>
+  <data name="Alerta" xml:space="preserve">
+    <value>Alerta: &lt;code&gt;{0}&lt;/code&gt;</value>
+  </data>
+  <data name="ExtensionesDePh4Blazor" xml:space="preserve">
+    <value>Extensiones de Ph4Blazor</value>
+  </data>
+  <data name="ExtensionesDescripcion" xml:space="preserve">
+    <value>Clases propias del contrato de la librería que usan los componentes. Con el tema Bootstrap las cubre &lt;code&gt;ph4blazor-compat.css&lt;/code&gt;.</value>
+  </data>
+  <data name="ParametrosThemeControl" xml:space="preserve">
+    <value>Parámetros &lt;code&gt;theme-control&lt;/code&gt;</value>
+  </data>
+  <data name="ParametrosDescripcion" xml:space="preserve">
+    <value>Restablecen la configuración por defecto y aplican los indicados (recarga completa):</value>
+  </data>
+  <data name="Oscuro" xml:space="preserve">
+    <value>Oscuro</value>
+  </data>
+  <data name="Automatico" xml:space="preserve">
+    <value>Automático</value>
+  </data>
+  <data name="MenuColapsado" xml:space="preserve">
+    <value>Menú colapsado</value>
+  </data>
+</root>

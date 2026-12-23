@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+<!-- Avatar para usuarios sin foto. Dibujo propio de la demo de Ph4Blazor (#120), licencia MIT. -->
+<rect width="200" height="200" fill="#e3e6ed"/>
+<circle cx="100" cy="80" r="36" fill="#a2a9b9"/>
+<path d="M30 200 C30 150 65 126 100 126 C135 126 170 150 170 200 Z" fill="#a2a9b9"/>
+</svg>

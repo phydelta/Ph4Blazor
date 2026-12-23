@@ -1,0 +1,147 @@
+@inherits Ph4BlazorTestContext
+@using AngleSharp.Dom
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.Extensions.DependencyInjection
+
+@* Select (#21): remote search with Search (wait, cancellation, late results, minimum characters). *@
+
+@code {
+    private readonly ModeloDeSelect _modelo = new();
+    private readonly TiempoDePrueba _tiempo = new();
+    private readonly List<string> _busquedas = [];
+    private readonly List<CancellationToken> _tokens = [];
+
+    public SelectSearchTests()
+    {
+        Services.AddSingleton<TimeProvider>(_tiempo);
+        SelectJs.Configurar(JSInterop);
+    }
+
+    private Task<IEnumerable<Organizador>> Buscar(string texto, CancellationToken token)
+    {
+        _busquedas.Add(texto);
+        _tokens.Add(token);
+        return Task.FromResult(ModeloDeSelect.Lista.Where(o => o.Nombre.Contains(texto, StringComparison.OrdinalIgnoreCase)));
+    }
+
+    private static IElement Campo<T>(IRenderedComponent<T> cut) where T : IComponent => cut.Find("input[role=combobox]");
+
+    private static IReadOnlyList<IElement> Opciones<T>(IRenderedComponent<T> cut) where T : IComponent => cut.FindAll("[role=option]");
+
+    [Fact]
+    public void SearchFunc_WithDelay_SearchesOnlyAfterLastKeyAndCancelsPrevious()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <Select TItem="Organizador" TValue="int?" ItemValue="o => o.Id" ItemText="o => o.Nombre" Search="Buscar" @bind-Value="_modelo.Organizador" />
+                          </EditForm>);
+
+        Campo(cut).Input("in");
+        Assert.Equal("Buscando…", cut.Find("[role=status]").TextContent);
+        _tiempo.Avanzar(TimeSpan.FromMilliseconds(200));
+        Campo(cut).Input("inst");
+        _tiempo.Avanzar(TimeSpan.FromMilliseconds(200));
+        Assert.Empty(_busquedas);
+
+        _tiempo.Avanzar(TimeSpan.FromMilliseconds(100));
+
+        cut.WaitForAssertion(() => Assert.Equal(["inst"], _busquedas));
+        cut.WaitForAssertion(() => Assert.Equal(2, Opciones(cut).Count));
+        Assert.Empty(cut.FindAll("[role=status]"));
+        Opciones(cut)[0].ShouldHaveClasses("p4b-select-option-active");
+
+        Campo(cut).KeyDown(Key.Enter);
+
+        Assert.Equal(1, _modelo.Organizador);
+        // The chosen one keeps its text even if it is not in Items.
+        Assert.Equal("Massachusetts Institute of Technology", Campo(cut).GetAttribute("value"));
+    }
+
+    [Fact]
+    public void SearchFunc_LateResults_AreDiscardedAndTheirTokenCancelled()
+    {
+        var primera = new TaskCompletionSource<IEnumerable<Organizador>>();
+        var llamadas = 0;
+        CancellationToken? tokenDeLaPrimera = null;
+        Func<string, CancellationToken, Task<IEnumerable<Organizador>>> buscar = (texto, token) =>
+        {
+            if (llamadas++ == 0)
+            {
+                tokenDeLaPrimera = token;
+                return primera.Task;
+            }
+            return Task.FromResult<IEnumerable<Organizador>>([ModeloDeSelect.Lista[1]]);
+        };
+        var cut = Render(@<EditForm Model="_modelo">
+                            <Select TItem="Organizador" TValue="int?" ItemValue="o => o.Id" ItemText="o => o.Nombre" Search="buscar" Debounce="TimeSpan.Zero" @bind-Value="_modelo.Organizador" />
+                          </EditForm>);
+
+        Campo(cut).Input("m");
+        Campo(cut).Input("chi");
+        Assert.True(tokenDeLaPrimera!.Value.IsCancellationRequested);
+        cut.WaitForAssertion(() => Assert.Single(Opciones(cut)));
+
+        cut.InvokeAsync(() => primera.SetResult(ModeloDeSelect.Lista));
+
+        Assert.Single(Opciones(cut));
+        Assert.Equal("University of Chicago", Opciones(cut)[0].TextContent.Trim());
+    }
+
+    [Fact]
+    public void SearchFunc_WithoutText_ShowsItemsOrNotifiesMinimum()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <Select TItem="Organizador" TValue="int?" ItemValue="o => o.Id" Search="Buscar" MinSearchLength="3" Debounce="TimeSpan.Zero" @bind-Value="_modelo.Organizador" />
+                          </EditForm>);
+
+        Campo(cut).KeyDown(Key.Down);
+        Assert.Equal("Escribe al menos 3 caracteres", cut.Find("[role=status]").TextContent);
+
+        Campo(cut).Input("in");
+        Assert.Empty(_busquedas);
+
+        Campo(cut).Input("ins");
+        cut.WaitForAssertion(() => Assert.Equal(["ins"], _busquedas));
+    }
+
+    [Fact]
+    public void SearchFunc_WithItems_ShowsThemBeforeSearching()
+    {
+        var iniciales = ModeloDeSelect.Lista.Take(2).ToArray();
+        var cut = Render(@<EditForm Model="_modelo">
+                            <Select Items="iniciales" ItemValue="o => (int?)o.Id" Search="Buscar" Debounce="TimeSpan.Zero" @bind-Value="_modelo.Organizador" />
+                          </EditForm>);
+
+        Campo(cut).KeyDown(Key.Down);
+
+        Assert.Equal(2, Opciones(cut).Count);
+        Assert.Empty(_busquedas);
+    }
+
+    [Fact]
+    public void SearchFunc_NoResults_NoResultsText()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <Select TItem="Organizador" TValue="int?" ItemValue="o => o.Id" Search="Buscar" Debounce="TimeSpan.Zero" @bind-Value="_modelo.Organizador" SearchingText="Un momento" />
+                          </EditForm>);
+
+        Campo(cut).Input("zzz");
+
+        cut.WaitForAssertion(() => Assert.Equal("Sin resultados", cut.Find("[role=status]").TextContent));
+    }
+
+    [Fact]
+    public void SearchFunc_OnClose_CancelsSearch()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <Select TItem="Organizador" TValue="int?" ItemValue="o => o.Id" Search="Buscar" @bind-Value="_modelo.Organizador" SearchingText="Un momento" />
+                          </EditForm>);
+
+        Campo(cut).Input("mit");
+        Assert.Equal("Un momento", cut.Find("[role=status]").TextContent);
+        Campo(cut).KeyDown(Key.Escape);
+        _tiempo.Avanzar(TimeSpan.FromSeconds(1));
+
+        Assert.Empty(_busquedas);
+        Campo(cut).ShouldHaveAria("expanded", "false");
+    }
+}

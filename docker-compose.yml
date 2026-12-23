@@ -1,0 +1,23 @@
+# DEV environment in Docker Desktop: the Ph4Blazor demo as it is on the current branch (normally main).
+#   docker compose up -d --build     → http://localhost:5080
+#   docker compose logs -f demo
+#   docker compose down
+# See docs/docker.md.
+name: ph4blazor-dev
+
+services:
+  demo:
+    build:
+      context: .
+      target: demo
+    image: ph4blazor-demo:dev
+    container_name: ph4blazor-dev-demo
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      # Default theme of the demo: Phoenix or Bootstrap (docs/theme.md). DEMO_THEME=Bootstrap docker compose up -d
+      Demo__Theme: ${DEMO_THEME:-Phoenix}
+      # Strict Content-Security-Policy with a per-request nonce (docs/csp.md). DEMO_STRICT_CSP=true docker compose up -d
+      Demo__StrictCsp: ${DEMO_STRICT_CSP:-false}
+    ports:
+      - "${DEMO_PORT:-5080}:8080"
+    restart: unless-stopped

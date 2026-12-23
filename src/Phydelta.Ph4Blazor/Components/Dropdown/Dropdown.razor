@@ -1,0 +1,7 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@* Not IsFixed: each render of the Dropdown (open, close) re-renders the button, the menu and its items. *@
+<CascadingValue Value="this">
+  <div @ref="_element" @attributes="AdditionalAttributes" id="@Id" class="@_class" style="@_style">@ChildContent</div>
+</CascadingValue>

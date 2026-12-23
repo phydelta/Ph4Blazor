@@ -1,0 +1,47 @@
+<Project>
+
+  <!-- Common configuration for all projects (src, tests and samples). See docs/workflow.md. -->
+
+  <!-- Single version for all packages (SemVer). The release tag vX.Y.Z[-pre] must match
+       (ci/validar-etiqueta.sh). -->
+  <PropertyGroup>
+    <Version>1.1.0</Version>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Deterministic>true</Deterministic>
+    <!-- Only the projects in src/ are packaged (src/Directory.Build.props). -->
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!-- Reproducible CI build: paths normalized in PDBs. GitHub Actions exports CI and GITHUB_ACTIONS (Gitea also
+       exports GITEA_ACTIONS). -->
+  <PropertyGroup Condition="'$(CI)' == 'true' Or '$(GITEA_ACTIONS)' == 'true' Or '$(GITHUB_ACTIONS)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <!-- Common NuGet metadata (ADR-015). The code is published on GitHub (#121): RepositoryUrl and PackageProjectUrl
+       point there; SourceLink is enabled in src/Directory.Build.props. All packages, including the
+       Phoenix theme (Themes.Phoenix) since #119, are MIT. -->
+  <PropertyGroup>
+    <Authors>Phydelta LTD</Authors>
+    <Company>Phydelta LTD</Company>
+    <Product>Ph4Blazor</Product>
+    <Copyright>Copyright © 2026 Phydelta LTD</Copyright>
+    <PackageTags>blazor;components;bootstrap;razor;ui;aspnetcore</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageProjectUrl>https://github.com/phydelta/Ph4Blazor</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/phydelta/Ph4Blazor</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+</Project>

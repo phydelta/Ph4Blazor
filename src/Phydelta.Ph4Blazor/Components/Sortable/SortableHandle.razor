@@ -1,0 +1,15 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@if (Context is { HandleMode: true, Enabled: true } contexto)
+{
+  <button @attributes="AdditionalAttributes" type="button" id="@Id" class="@CombineClass(StyleProvider.SortableHandle(interactive: true))"
+          style="@CombineStyle((string?)null)" data-p4b-sortable-handle="" data-p4b-sortable-focus=""
+          aria-label="@(AriaLabel ?? GetText(Ph4TextKeys.SortableHandleLabel))" aria-roledescription="@contexto.RoleDescription"
+          aria-describedby="@contexto.InstructionsId">@(ChildContent ?? SortableIcons.Grip)</button>
+}
+else
+{
+  <span @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.SortableHandle(interactive: false))"
+        style="@CombineStyle((string?)null)" aria-hidden="true">@(ChildContent ?? SortableIcons.Grip)</span>
+}

@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <!-- WebAssembly part of the demo: the interactive pages (Auto/WebAssembly) live here. -->
+  <PropertyGroup>
+    <NoDefaultLaunchSettingsFile>true</NoDefaultLaunchSettingsFile>
+    <StaticWebAssetProjectMode>Default</StaticWebAssetProjectMode>
+    <!-- Dates and numbers in other cultures (Ph4Culture in /localizacion, #74): all the globalization data. -->
+    <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
+    <!-- The demo's own resources (ADR-018): English goes in the assembly and Spanish in the es/ satellite. -->
+    <NeutralLanguage>en</NeutralLanguage>
+    <!-- Types with their nullability in the parameter tables (#38): NullabilityInfoContext, which trimming disables. -->
+    <NullabilityInfoContextSupport>true</NullabilityInfoContextSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
+    <!-- The demo's own texts: a .resx per page (neutral English + .es.resx) with IStringLocalizer (ADR-018). -->
+    <PackageReference Include="Microsoft.Extensions.Localization" />
+  </ItemGroup>
+
+  <!-- Projects (not packages) of the library and the theme: this way the demo tests the repository's code. -->
+  <ItemGroup>
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor/Phydelta.Ph4Blazor.csproj" />
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Icons/Phydelta.Ph4Blazor.Icons.csproj" />
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Themes.Phoenix/Phydelta.Ph4Blazor.Themes.Phoenix.csproj" />
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Themes.Bootstrap/Phydelta.Ph4Blazor.Themes.Bootstrap.csproj" />
+    <!-- Editor (#35). TinyMCE is not in the package: the demo hosts it in Phydelta.Ph4Blazor.Demo/wwwroot/lib/tinymce. -->
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.Editor/Phydelta.Ph4Blazor.Integrations.Editor.csproj" />
+    <!-- Integration with CodeMirror 6 (#68): page /integraciones/editor-de-codigo. -->
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.CodeEditor/Phydelta.Ph4Blazor.Integrations.CodeEditor.csproj" />
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.Diagrams/Phydelta.Ph4Blazor.Integrations.Diagrams.csproj" />
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.Gantt/Phydelta.Ph4Blazor.Integrations.Gantt.csproj" />
+
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.Maps/Phydelta.Ph4Blazor.Integrations.Maps.csproj" />
+
+    <!-- Integrations (M6). -->
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.Calendar/Phydelta.Ph4Blazor.Integrations.Calendar.csproj" />
+    <!-- Integration with QuickGrid (#88): /tablas/quickgrid. -->
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.QuickGrid/Phydelta.Ph4Blazor.Integrations.QuickGrid.csproj" />
+
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Charts/Phydelta.Ph4Blazor.Charts.csproj" />
+  </ItemGroup>
+
+  <!-- XML documentation of the library embedded (#38): the parameter tables read it (Documentacion/DocumentacionXml.cs)
+       in Server, WebAssembly and Auto. The .xml files of the referenced Phydelta.Ph4Blazor* projects, next to their .dll, as
+       ApiXml/{assembly}.xml resources. It goes after ResolveReferences and before PrepareResources. -->
+  <Target Name="IncrustarDocumentacionXml" AfterTargets="ResolveReferences">
+    <ItemGroup>
+      <_ReferenciaPh4Blazor Include="@(ReferencePath)" Condition="$([System.String]::Copy('%(Filename)').StartsWith('Phydelta.Ph4Blazor')) And !$([System.String]::Copy('%(Filename)').StartsWith('Phydelta.Ph4Blazor.Demo'))" />
+      <_XmlPh4Blazor Include="@(_ReferenciaPh4Blazor->'%(RootDir)%(Directory)%(Filename).xml')" />
+      <EmbeddedResource Include="@(_XmlPh4Blazor)" Condition="Exists('%(FullPath)')" LogicalName="ApiXml/%(Filename)%(Extension)" WithCulture="false" Type="Non-Resx" />
+    </ItemGroup>
+  </Target>
+
+</Project>

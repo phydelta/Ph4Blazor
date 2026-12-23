@@ -1,0 +1,233 @@
+@page "/componentes/tarjetas"
+@using Phydelta.Ph4Blazor.Styling
+@inject IStyleProvider Styles
+@inject IStringLocalizer<Tarjetas> Localizador
+
+@* Static SSR: cards have no behavior. The images are SVG generated here (they are not copied
+   from the Phoenix theme). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Introduccion")
+</p>
+
+<section aria-labelledby="basica" class="mb-5">
+  <h2 id="basica">@T["EjemploBasico"]</h2>
+  <div class="d-flex flex-wrap gap-4">
+    <Card Style="max-width: 20rem">
+      <CardImage Src="@Imagen(0, T["ImagenSuperior"])" Alt="@T["IlustracionDeEjemplo"]" />
+      <CardBody>
+        <CardTitle>@T["TituloAqui"]</CardTitle>
+        <CardText>@T["TextoEjemploBasico"]</CardText>
+        <a href="componentes/tarjetas" class="@Styles.Button(ButtonVariant.Solid, Color.Primary)">@T["IrAAlgunSitio"]</a>
+      </CardBody>
+    </Card>
+
+    <Card Style="max-width: 20rem">
+      <CardHeader>@T["Cabecera"]</CardHeader>
+      <CardBody>
+        <CardTitle Level="4">@T["ConCabeceraYPie"]</CardTitle>
+        <CardText>@T.Html("SeccionesAceptan")</CardText>
+      </CardBody>
+      <CardFooter Class="text-body-tertiary">@T["ActualizadaHace3"]</CardFooter>
+    </Card>
+
+    <Card Style="max-width: 20rem">
+      <CardBody>
+        <CardTitle>@T["ImagenAbajo"]</CardTitle>
+        <CardText>@T["ImagenRedondea"]</CardText>
+      </CardBody>
+      <CardImage Src="@Imagen(1, T["ImagenInferior"])" Alt="" Position="CardImagePosition.Bottom" />
+    </Card>
+  </div>
+  <BloqueDeCodigo Codigo="@CodigoBasica" />
+</section>
+
+<section aria-labelledby="lista" class="mb-5">
+  <h2 id="lista">@T["TarjetaConLista"]</h2>
+  <Card Style="max-width: 20rem">
+    <CardHeader>@T["Cuenta"]</CardHeader>
+    <ListGroup Flush="true" Actionable="true">
+      <ListGroupItem Href="componentes/tarjetas" Class="fw-bold text-warning">@T["PasateAPro"]</ListGroupItem>
+      <ListGroupItem Href="componentes/tarjetas">@T["Estado"]</ListGroupItem>
+      <ListGroupItem Href="componentes/tarjetas">@T["PerfilYCuenta"]</ListGroupItem>
+      <ListGroupItem Href="componentes/tarjetas">@T["Comentarios"]</ListGroupItem>
+      <ListGroupItem Href="componentes/tarjetas">@T["Ajustes"]</ListGroupItem>
+      <ListGroupItem Href="componentes/tarjetas">@T["CerrarSesion"]</ListGroupItem>
+    </ListGroup>
+  </Card>
+</section>
+
+<section aria-labelledby="superpuesta" class="mb-5">
+  <h2 id="superpuesta">@T["ImagenDeFondo"]</h2>
+  <Card Class="text-white overflow-hidden" Style="max-width: 30rem">
+    <CardImage Src="@Imagen(2, string.Empty, alto: 260)" Alt="" Position="CardImagePosition.Overlay" OverlayClass="d-flex align-items-end">
+      <div>
+        <CardTitle Level="4" Class="text-white">@T["TituloDeLaTarjeta"]</CardTitle>
+        <CardText>@T["TarjetaMasAncha"]</CardText>
+      </div>
+    </CardImage>
+  </Card>
+  <BloqueDeCodigo Codigo="@CodigoSuperpuesta" />
+</section>
+
+<section aria-labelledby="horizontal" class="mb-5">
+  <h2 id="horizontal">@T["Horizontal"]</h2>
+  <Card Style="max-width: 32rem">
+    <div class="row g-0">
+      <div class="col-md-4">
+        <img src="@Imagen(3, string.Empty, ancho: 200, alto: 260)" alt="" class="img-fluid h-100 rounded-start" style="object-fit: cover" />
+      </div>
+      <div class="col-md-8">
+        <CardBody>
+          <CardTitle Level="4">@T["TituloDeLaTarjeta"]</CardTitle>
+          <CardText>@T["TarjetaHorizontal"]</CardText>
+          <CardText><small class="text-body-tertiary">@T["ActualizadaHace3"]</small></CardText>
+        </CardBody>
+      </div>
+    </div>
+  </Card>
+</section>
+
+<section aria-labelledby="grupos" class="mb-5">
+  <h2 id="grupos">@T["GruposDeTarjetas"]</h2>
+  <CardGroup>
+    @for (var i = 0; i < 4; i++)
+    {
+      <Card @key="i">
+        <CardImage Src="@Imagen(4 + i, T["Tarjeta", i + 1])" Alt="" />
+        <CardBody>
+          <CardTitle Level="4">@T["Tarjeta", i + 1]</CardTitle>
+          <CardText>@T["MismaAltura"]</CardText>
+          <CardText><small class="text-body-tertiary">@T["ActualizadaHace45"]</small></CardText>
+        </CardBody>
+      </Card>
+    }
+  </CardGroup>
+</section>
+
+<section aria-labelledby="fondos" class="mb-5">
+  <h2 id="fondos">@T["FondosDeColor"]</h2>
+  <p>@T.Html("FondosDescripcion")</p>
+  <div class="row g-4">
+    @foreach (var color in ColoresDeTema)
+    {
+      <div class="col-sm-6 col-md-4 col-lg-3" @key="color">
+        <Card Background="color">
+          <CardBody>
+            <CardTitle Level="4">@NombreDelColor(color)</CardTitle>
+            <CardText>@T["TextoEjemploTarjeta"]</CardText>
+          </CardBody>
+        </Card>
+      </div>
+    }
+  </div>
+  <BloqueDeCodigo Codigo="@CodigoFondos" />
+</section>
+
+<section aria-labelledby="bordes" class="mb-5">
+  <h2 id="bordes">@T["BordesDeColor"]</h2>
+  <div class="row g-4">
+    @foreach (var color in ColoresDeTema)
+    {
+      <div class="col-sm-6 col-md-4 col-lg-3" @key="color">
+        <Card BorderColor="color">
+          <CardBody>
+            <CardTitle Level="4">@T["Borde", NombreDelColor(color)]</CardTitle>
+            <CardText>@T["TextoEjemploTarjeta"]</CardText>
+          </CardBody>
+        </Card>
+      </div>
+    }
+  </div>
+  <BloqueDeCodigo Codigo="@CodigoBordes" />
+</section>
+
+<TablaDeParametros Tipo="typeof(Card)" />
+<TablaDeParametros Tipo="typeof(CardHeader)" />
+<TablaDeParametros Tipo="typeof(CardBody)" />
+<TablaDeParametros Tipo="typeof(CardTitle)" />
+<TablaDeParametros Tipo="typeof(CardText)" />
+<TablaDeParametros Tipo="typeof(CardImage)" />
+<TablaDeParametros Tipo="typeof(CardFooter)" />
+<TablaDeParametros Tipo="typeof(CardGroup)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private static readonly Color[] ColoresDeTema =
+        [Color.Primary, Color.Secondary, Color.Success, Color.Danger, Color.Warning, Color.Info, Color.Light, Color.Dark];
+
+    private string NombreDelColor(Color color) => color switch
+    {
+        _ when color == Color.Primary => T["ColorPrimario"],
+        _ when color == Color.Secondary => T["ColorSecundario"],
+        _ when color == Color.Success => T["ColorExito"],
+        _ when color == Color.Danger => T["ColorPeligro"],
+        _ when color == Color.Warning => T["ColorAviso"],
+        _ when color == Color.Info => T["ColorInformacion"],
+        _ when color == Color.Light => T["ColorClaro"],
+        _ => T["ColorOscuro"],
+    };
+
+    private const string CodigoBasica = """
+        <Card Style="max-width: 20rem">
+          <CardImage Src="image.svg" Alt="Example illustration" />
+          <CardBody>
+            <CardTitle>Card title</CardTitle>
+            <CardText>A short example text to build on the card title and make up most of the card content.</CardText>
+            <Button Href="#">Go somewhere</Button>
+          </CardBody>
+        </Card>
+        """;
+
+    private const string CodigoSuperpuesta = """
+        <Card Class="text-white overflow-hidden" Style="max-width: 30rem">
+          <CardImage Src="image.svg" Alt="" Position="CardImagePosition.Overlay" OverlayClass="d-flex align-items-end">
+            <div>
+              <CardTitle Level="4" Class="text-white">Card title</CardTitle>
+              <CardText>A wider card with supporting text below as a natural lead-in to additional content.</CardText>
+            </div>
+          </CardImage>
+        </Card>
+        """;
+
+    private const string CodigoFondos = """
+        <Card Background="Color.Primary">
+          <CardBody>
+            <CardTitle Level="4">Primary</CardTitle>
+            <CardText>A short example text.</CardText>
+          </CardBody>
+        </Card>
+        """;
+
+    private const string CodigoBordes = """
+        <Card BorderColor="Color.Primary">
+          <CardBody>
+            <CardTitle Level="4">Border Primary</CardTitle>
+            <CardText>A short example text.</CardText>
+          </CardBody>
+        </Card>
+        """;
+
+    // Sample image: an SVG gradient as a data URI (there are no image files in the demo).
+    private static string Imagen(int indice, string texto, int ancho = 400, int alto = 200)
+    {
+        var tono = (indice * 47 + 210) % 360;
+        var svg = $"""
+            <svg xmlns="http://www.w3.org/2000/svg" width="{ancho}" height="{alto}" viewBox="0 0 {ancho} {alto}">
+            <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="hsl({tono},70%,55%)"/><stop offset="1" stop-color="hsl({(tono + 60) % 360},70%,35%)"/>
+            </linearGradient></defs>
+            <rect width="100%" height="100%" fill="url(#g)"/>
+            <text x="50%" y="50%" fill="#fff" font-family="sans-serif" font-size="22" text-anchor="middle" dominant-baseline="middle">{texto}</text>
+            </svg>
+            """;
+        return "data:image/svg+xml," + Uri.EscapeDataString(svg);
+    }
+}

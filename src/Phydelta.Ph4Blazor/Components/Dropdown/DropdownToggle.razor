@@ -1,0 +1,30 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@if (Href is not null)
+{
+  <a @ref="Element" @attributes="AdditionalAttributes" id="@Parent.ToggleId" class="@_class" style="@_style" role="button"
+     href="@(Disabled ? null : Href)" aria-disabled="@(Disabled ? "true" : null)"
+     tabindex="@(Disabled ? "-1" : GetAdditionalAttribute("tabindex"))" aria-haspopup="@HasPopup" aria-expanded="@Expanded"
+     @onclick="OnClickAsync" @onclick:preventDefault="true" @onkeydown="OnKeyDownAsync">@RenderContent()</a>
+}
+else
+{
+  <button @ref="Element" @attributes="AdditionalAttributes" type="button" id="@Parent.ToggleId" class="@_class"
+          style="@_style" disabled="@IsDisabled" aria-haspopup="@HasPopup" aria-expanded="@Expanded"
+          @onclick="OnClickAsync" @onkeydown="OnKeyDownAsync">@RenderContent()</button>
+}
+
+@code {
+    private RenderFragment RenderContent() => __builder =>
+    {
+        if (ChildContent is not null)
+        {
+            @ChildContent
+        }
+        else if (Split)
+        {
+            <span class="@StyleProvider.VisuallyHidden()">@(SplitLabel ?? GetText(Ph4TextKeys.DropdownSplitLabel))</span>
+        }
+    };
+}

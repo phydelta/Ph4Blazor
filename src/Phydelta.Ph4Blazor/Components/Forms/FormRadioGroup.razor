@@ -1,0 +1,15 @@
+@namespace Phydelta.Ph4Blazor
+@typeparam TValue
+@inherits FormControlBase<TValue>
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass((string?)null)" style="@CombineStyle((string?)null)"
+     role="radiogroup" aria-describedby="@GroupDescribedBy" aria-invalid="@(IsInvalid ? "true" : null)">
+  <InputRadioGroup TValue="TValue" Name="@Name" Value="@Value" ValueChanged="ValueChanged" ValueExpression="ValueExpression"
+                   DisplayName="@DisplayName">
+    <CascadingValue Value="this" IsFixed="true">@ChildContent</CascadingValue>
+  </InputRadioGroup>
+  @if (FormField is null)
+  {
+    @FormFeedbackMarkup.Messages(ErrorId, StyleProvider.ValidationFeedback(valid: false), ValidationMessages)
+  }
+</div>

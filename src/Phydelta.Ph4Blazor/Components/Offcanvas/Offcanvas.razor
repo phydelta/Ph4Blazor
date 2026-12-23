@@ -1,0 +1,14 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<CascadingValue Value="this" IsFixed="true">
+  <div @ref="_element" @attributes="AdditionalAttributes" id="@Id" class="@ElementClass" style="@CombineStyle((string?)null)"
+       tabindex="-1" role="@(_transition.IsRendered ? "dialog" : GetAdditionalAttribute("role"))"
+       aria-modal="@(_transition.IsRendered ? "true" : null)" aria-labelledby="@LabelledBy">
+    @ChildContent
+  </div>
+</CascadingValue>
+@if (RendersBackdrop)
+{
+  <div @ref="_backdrop" class="@BackdropClass"></div>
+}

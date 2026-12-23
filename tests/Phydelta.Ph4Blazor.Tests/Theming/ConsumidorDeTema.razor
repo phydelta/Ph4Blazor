@@ -1,0 +1,7 @@
+@* Test component that receives ThemeSettings as a cascading value registered in DI. *@
+
+<span class="esquema">@Settings?.ColorScheme</span>
+
+@code {
+    [CascadingParameter] public ThemeSettings? Settings { get; set; }
+}

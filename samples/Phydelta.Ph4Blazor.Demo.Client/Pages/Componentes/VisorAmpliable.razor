@@ -1,0 +1,191 @@
+@page "/componentes/visor-ampliable"
+@inject IStringLocalizer<VisorAmpliable> Localizador
+
+@* ZoomPanViewer (#108). Without @rendermode: the page receives the mode from the demo selector (docs/render-modes.md). In
+   Static SSR the content is seen at natural size with scroll bars and no buttons; with interactivity it is zoomed
+   (Ctrl + wheel, buttons, keyboard, double click, pinch), dragged and taken full screen. The diagrams are SVG
+   hand-made for the demo (no dependencies); the landscape is an image of the demo itself (DemoImagenes). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Intro") <strong>@RendererInfo.Name</strong>.
+</p>
+
+<Ejemplo Titulo="@T["TituloOrganigrama"]" Codigo="@CodigoOrganigrama">
+  <Descripcion>
+    @T.Html("DescOrganigrama") <strong>@_escalaOrganigrama.ToString("P0")</strong>.
+  </Descripcion>
+  <ChildContent>
+    <ZoomPanViewer AriaLabel="@T["OrganigramaEmpresa"]" Height="28rem" MaxScale="4" ScaleChanged="e => _escalaOrganigrama = e">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 860" width="1600" height="860" role="img"
+           aria-labelledby="organigrama-titulo" class="demo-diagrama">
+        <title id="organigrama-titulo">@T["OrganigramaTitulo"]</title>
+        @* General direction and line to the four areas. *@
+        <line class="demo-linea" x1="800" y1="124" x2="800" y2="180"></line>
+        <line class="demo-linea" x1="200" y1="180" x2="1400" y2="180"></line>
+        <rect class="demo-caja demo-caja-raiz" x="660" y="40" width="280" height="84" rx="12"></rect>
+        <text class="demo-texto demo-texto-raiz" x="800" y="78">@T["DireccionGeneral"]</text>
+        <text class="demo-texto demo-texto-sub" x="800" y="104">Ana Martín</text>
+        @for (var i = 0; i < _areas.Length; i++)
+        {
+          var area = _areas[i];
+          var cx = 200 + (i * 400);
+          @* Each block goes in a <g>: inside code, a loose <text> would be the special Razor tag. *@
+          <g>
+          <line class="demo-linea" x1="@cx" y1="180" x2="@cx" y2="220"></line>
+          <rect class="demo-caja demo-caja-area" x="@(cx - 130)" y="220" width="260" height="72" rx="10"></rect>
+          <text class="demo-texto" x="@cx" y="252">@area.Nombre</text>
+          <text class="demo-texto demo-texto-sub" x="@cx" y="276">@area.Responsable</text>
+          @* Teams in a column, hanging from a line on the left. *@
+          <line class="demo-linea" x1="@(cx - 100)" y1="292" x2="@(cx - 100)" y2="@(368 + ((area.Equipos.Length - 1) * 120))"></line>
+          @for (var j = 0; j < area.Equipos.Length; j++)
+          {
+            var y = 336 + (j * 120);
+            <g>
+              <line class="demo-linea" x1="@(cx - 100)" y1="@(y + 32)" x2="@(cx - 70)" y2="@(y + 32)"></line>
+              <rect class="demo-caja" x="@(cx - 70)" y="@y" width="220" height="64" rx="8"></rect>
+              <text class="demo-texto" x="@(cx + 40)" y="@(y + 28)">@area.Equipos[j]</text>
+              <text class="demo-texto demo-texto-sub" x="@(cx + 40)" y="@(y + 50)">@((j + 2) * 3) @T["Personas"]</text>
+            </g>
+          }
+          </g>
+        }
+      </svg>
+    </ZoomPanViewer>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloImagen"]" Codigo="@CodigoImagen">
+  <Descripcion>
+    @T.Html("DescImagen")
+  </Descripcion>
+  <ChildContent>
+    <ZoomPanViewer AriaLabel="@T["FotografiaFondo"]" InitialView="ZoomPanInitialView.ActualSize" AllowFullscreen="false"
+                   ZoomStep="1.5" MaxScale="3">
+      <img src="@Assets[DemoImagenes.FondoMontanas]" width="1920" height="1080" alt="@T["FondoAlt"]" />
+    </ZoomPanViewer>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloFlujo"]" Codigo="@CodigoFlujo">
+  <Descripcion>
+    @T.Html("DescFlujo") <strong>@(_completa ? T["Si"] : T["No"])</strong>.
+  </Descripcion>
+  <ChildContent>
+    <p>
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small"
+              OnClick="() => _flujo!.SetFullscreenAsync(true)">@T["VerPantallaCompleta"]</Button>
+    </p>
+    <ZoomPanViewer @ref="_flujo" AriaLabel="@T["FlujoAprobacion"]" FullscreenChanged="v => _completa = v">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 420" width="100%" role="img"
+           aria-labelledby="flujo-titulo" class="demo-diagrama">
+        <title id="flujo-titulo">@T["FlujoTitulo"]</title>
+        <defs>
+          <marker id="demo-flecha" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+            <path class="demo-punta" d="M 0 0 L 10 5 L 0 10 z"></path>
+          </marker>
+        </defs>
+        @for (var i = 0; i < _pasos.Length; i++)
+        {
+          var x = 40 + (i * 280);
+          <g>
+          @if (i > 0)
+          {
+            <line class="demo-linea" x1="@(x - 80)" y1="150" x2="@(x - 4)" y2="150" marker-end="url(#demo-flecha)"></line>
+          }
+          @if (i == 2)
+          {
+            <g>
+              <polygon class="demo-caja demo-caja-area" points="@($"{x + 100},70 {x + 200},150 {x + 100},230 {x},150")"></polygon>
+              <text class="demo-texto" x="@(x + 100)" y="156">@_pasos[i]</text>
+              <line class="demo-linea" x1="@(x + 100)" y1="230" x2="@(x + 100)" y2="306" marker-end="url(#demo-flecha)"></line>
+              <rect class="demo-caja demo-caja-error" x="@(x + 10)" y="310" width="180" height="64" rx="8"></rect>
+              <text class="demo-texto" x="@(x + 100)" y="348">@T["Rechazado"]</text>
+            </g>
+          }
+          else
+          {
+            var extremo = i == 0 || i == _pasos.Length - 1;
+            <g>
+              <rect class="@(extremo ? "demo-caja demo-caja-raiz" : "demo-caja")" x="@x" y="110" width="200" height="80" rx="@(extremo ? 40 : 8)"></rect>
+              <text class="demo-texto" x="@(x + 100)" y="156">@_pasos[i]</text>
+            </g>
+          }
+          </g>
+        }
+      </svg>
+    </ZoomPanViewer>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(ZoomPanViewer)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private (string Nombre, string Responsable, string[] Equipos)[] _areas = [];
+    private string[] _pasos = [];
+
+    private ZoomPanViewer? _flujo;
+    private double _escalaOrganigrama = 1;
+    private bool _completa;
+
+    protected override void OnInitialized()
+    {
+        _areas =
+        [
+            (T["AreaTecnologia"], "Luis Pérez", [T["EqPlataforma"], T["EqProductoWeb"], T["EqAppsMoviles"], T["EqDatos"]]),
+            (T["AreaOperaciones"], "Marta Gil", [T["EqLogistica"], T["EqCompras"], T["EqCalidad"]]),
+            (T["AreaComercial"], "Jorge Ruiz", [T["EqVentas"], T["EqMarketing"], T["EqAtencion"], T["EqAlianzas"]]),
+            (T["AreaPersonas"], "Elena Sanz", [T["EqSeleccion"], T["EqContabilidad"], T["EqLegal"]]),
+        ];
+        _pasos =
+        [
+            T["PasoPedido"], T["PasoRevision"], T["PasoAprobado"], T["PasoPreparacion"],
+            T["PasoEnvio"], T["PasoSeguimiento"], T["PasoEntregado"],
+        ];
+    }
+
+    private const string CodigoOrganigrama = """
+        <ZoomPanViewer AriaLabel="Company organization chart" Height="28rem" MaxScale="4"
+                       ScaleChanged="e => _scale = e">
+          <svg viewBox="0 0 1600 860" width="1600" height="860" role="img" aria-labelledby="chart-title">
+            <title id="chart-title">Organization chart</title>
+            <rect x="660" y="40" width="280" height="84" rx="12" />
+            <text x="800" y="78" text-anchor="middle">General management</text>
+          </svg>
+        </ZoomPanViewer>
+
+        @code {
+            private double _scale = 1;
+        }
+        """;
+
+    private const string CodigoImagen = """
+        <ZoomPanViewer AriaLabel="Landscape image" InitialView="ZoomPanInitialView.ActualSize"
+                       AllowFullscreen="false" ZoomStep="1.5" MaxScale="3">
+          <img src="img/landscape.jpg" width="1920" height="1080" alt="Mountains in the mist" />
+        </ZoomPanViewer>
+        """;
+
+    private const string CodigoFlujo = """
+        <Button OnClick="() => _flow!.SetFullscreenAsync(true)">View full screen</Button>
+        <ZoomPanViewer @ref="_flow" AriaLabel="Approval flow" FullscreenChanged="v => _fullscreen = v">
+          <svg viewBox="0 0 2000 420" width="100%" role="img" aria-labelledby="flow-title">
+            <title id="flow-title">Approval flow</title>
+            <rect x="40" y="110" width="200" height="80" rx="40" />
+            <text x="140" y="156" text-anchor="middle">Order</text>
+          </svg>
+        </ZoomPanViewer>
+
+        @code {
+            private ZoomPanViewer? _flow;
+            private bool _fullscreen;
+        }
+        """;
+}

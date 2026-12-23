@@ -1,0 +1,24 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@if (Responsive is { } responsive)
+{
+  <div class="@(new CssBuilder(StyleProvider.TableResponsive(responsive)).AddClass(WrapperClass).Build())">
+    @TableMarkup
+  </div>
+}
+else
+{
+  @TableMarkup
+}
+
+@code {
+    private RenderFragment TableMarkup =>
+        @<table @attributes="AdditionalAttributes" id="@Id" class="@Clases" style="@CombineStyle((string?)null)">
+          @if (Caption is not null)
+          {
+            <caption class="@(CaptionTop ? StyleProvider.TableCaptionTop() : null)">@Caption</caption>
+          }
+          @ChildContent
+        </table>;
+}

@@ -1,0 +1,242 @@
+@page "/componentes/diferencias"
+@using Phydelta.Ph4Blazor.Diffing
+@inject IStringLocalizer<Diferencias> Localizador
+
+@* DiffView and MergeView (#69). Without @rendermode: the page receives the mode from the demo selector. DiffView works in
+   Static SSR (folded hunks with <details>; the revision and the view are chosen with the ?rev= and ?vista= links); MergeView
+   shows the conflicts in Static SSR but needs interactivity to choose. The cases are those of S-Brain: version history
+   (UI-023), proposal review (UI-052), concurrent change on save (UI-040) and resolution of
+   conflicts with common, A and B (UI-053). The sample documents are plain text in the resources (ADR-018). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Intro") <strong>@RendererInfo.Name</strong>.
+</p>
+
+<Ejemplo Titulo="@T["TituloHistorial"]" Codigo="@CodigoHistorial">
+  <Descripcion>
+    @T.Html("DescHistorial")
+  </Descripcion>
+  <ChildContent>
+    <nav aria-label="@T["Revisiones"]" class="mb-3">
+      @for (var i = 1; i < _revisiones.Length; i++)
+      {
+        var n = i;
+        <a href="componentes/diferencias?rev=@n" class="@(RevisionActual == n ? "fw-bold" : null) me-3"
+           aria-current="@(RevisionActual == n ? "page" : null)">@_revisiones[n].Version.Title</a>
+      }
+    </nav>
+    <DiffView OldText="@_revisiones[RevisionActual - 1].Texto" NewText="@_revisiones[RevisionActual].Texto"
+              OldVersion="@_revisiones[RevisionActual - 1].Version" NewVersion="@_revisiones[RevisionActual].Version"
+              Mode="DiffViewMode.Unified" Context="2" />
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloPropuesta"]" Codigo="@CodigoPropuesta">
+  <Descripcion>
+    @T.Html("DescPropuesta1")
+    <a href="componentes/diferencias?vista=lado-a-lado">@T["LadoALado"]</a> ·
+    <a href="componentes/diferencias?vista=unificada">@T["Unificada"]</a>
+    @T.Html("DescPropuesta2") <strong>@(_vista == DiffViewMode.Unified ? T["Unificada"] : T["LadoALado"])</strong>. @_decision
+  </Descripcion>
+  <ChildContent>
+    <DiffView OldText="@Actual" NewText="@_propuesta" @bind-Mode="_vista" ShowModeSwitch="true"
+              OldVersion="@(new DiffVersion { Title = T["Publicada"], Author = T["EquipoDocumentacion"] })"
+              NewVersion="@(new DiffVersion { Title = T["Propuesta42"], Author = "Luis", Description = T["DescPropuesta42"] })">
+      <ToolbarContent>
+        <span class="ms-auto"></span>
+        <Button Variant="ButtonVariant.Neutral" Color="Color.Danger" Size="Size.Small" OnClick="@(() => _decision = T["PropuestaRechazada"])">@T["Rechazar"]</Button>
+        <Button Color="Color.Success" Size="Size.Small" OnClick="@(() => _decision = T["PropuestaAceptada"])">@T["Aceptar"]</Button>
+      </ToolbarContent>
+    </DiffView>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloConcurrente"]" Codigo="@CodigoConcurrente">
+  <Descripcion>
+    @T.Html("DescConcurrente")
+  </Descripcion>
+  <ChildContent>
+    <MergeView BaseText="@_revisiones[2].Texto" LeftText="@T["DocGuardadaPorOtro"]" RightText="@T["DocLaTuya"]"
+               @bind-Value="_combinado" @bind-AllResolved="_resuelto"
+               BaseVersion="@(new DiffVersion { Title = T["AlAbrir"], Date = _revisiones[2].Version.Date })"
+               LeftVersion="@(new DiffVersion { Title = T["Guardada"], Author = "Ana", Date = new DateTimeOffset(2026, 11, 10, 12, 5, 0, TimeSpan.Zero) })"
+               RightVersion="@(new DiffVersion { Title = T["LaTuya"] })">
+      <ToolbarContent>
+        <span class="ms-auto"></span>
+        <Button Color="Color.Primary" Size="Size.Small" Disabled="!_resuelto" OnClick="@(() => _guardado = _combinado)">@T["Guardar"]</Button>
+      </ToolbarContent>
+    </MergeView>
+    @if (_guardado is not null)
+    {
+      <p class="mt-2 mb-0" role="status">@T["GuardadoLineas", _guardado.Split('\n').Length]</p>
+    }
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloTresVias"]" Codigo="@CodigoTresVias">
+  <Descripcion>
+    @T.Html("DescTresVias1") <strong>@Elecciones</strong>.
+  </Descripcion>
+  <ChildContent>
+    <MergeView BaseText="@T["DocComun"]" LeftText="@T["DocPropuestaA"]" RightText="@T["DocPropuestaB"]" AllowBase="true" ShowResult="false"
+               @bind-Resolutions="_resoluciones" Context="1"
+               BaseVersion="@(new DiffVersion { Title = T["TituloComun"] })" LeftVersion="@(new DiffVersion { Title = "A" })"
+               RightVersion="@(new DiffVersion { Title = "B" })">
+      <HeaderTemplate>
+        <span class="fw-bold">@context.Title</span>
+        <span class="text-body-tertiary">(@(context.Column switch { DiffColumn.Base => T["VersionComun"], DiffColumn.Left => T["PropuestaDeAna"], _ => T["PropuestaDeLuis"] }))</span>
+      </HeaderTemplate>
+    </MergeView>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloGrande"]" Codigo="@CodigoGrande">
+  <Descripcion>
+    @T.Html("DescGrande1") @T["CalculoGrande", _diffGrande.Additions, _diffGrande.Deletions].
+    <a href="componentes/diferencias?entero=si">@T["VerEntero"]</a> ·
+    <a href="componentes/diferencias">@T["Plegado"]</a>.
+  </Descripcion>
+  <ChildContent>
+    <DiffView Diff="@_diffGrande" Context="@(Entero ? null : 3)" Virtualize="Entero" Mode="DiffViewMode.Unified"
+              OldVersion="@(new DiffVersion { Title = "registro-v1.log" })" NewVersion="@(new DiffVersion { Title = "registro-v2.log" })" />
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloParche"]" Codigo="@CodigoParche">
+  <Descripcion>
+    @T.Html("DescParche")
+  </Descripcion>
+  <ChildContent>
+    <pre class="border rounded p-2 small mb-0">@TextDiff.Compare(Actual, _propuesta).ToUnifiedDiff(2, "publicada.md", "propuesta-42.md")</pre>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(DiffView)" />
+<TablaDeParametros Tipo="typeof(MergeView)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    [SupplyParameterFromQuery(Name = "rev")] private int? Rev { get; set; }
+
+    [SupplyParameterFromQuery(Name = "vista")] private string? Vista { get; set; }
+
+    [SupplyParameterFromQuery(Name = "entero")] private string? EnteroQuery { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private DiffViewMode _vista;
+    private string? _vistaQuery;
+    private string? _decision;
+    private string _combinado = "";
+    private bool _resuelto;
+    private string? _guardado;
+    private IReadOnlyDictionary<int, MergeChoice>? _resoluciones;
+
+    private sealed record Revision(string Texto, DiffVersion Version);
+
+    private Revision[] _revisiones = [];
+    private TextDiff _diffGrande = null!;
+    private string _propuesta = "";
+
+    protected override void OnInitialized()
+    {
+        _revisiones =
+        [
+            new(T["DocRev1"], new DiffVersion { Title = T["Rev1Titulo"], Author = "Ana", Date = new DateTimeOffset(2026, 11, 2, 9, 0, 0, TimeSpan.Zero) }),
+            new(T["DocRev2"], new DiffVersion { Title = T["Rev2Titulo"], Author = "Luis", Date = new DateTimeOffset(2026, 11, 5, 16, 30, 0, TimeSpan.Zero), Description = T["Rev2Descripcion"] }),
+            new(T["DocRev3"], new DiffVersion { Title = T["Rev3Titulo"], Author = "Ana", Date = new DateTimeOffset(2026, 11, 9, 10, 15, 0, TimeSpan.Zero), Description = T["Rev3Descripcion"] }),
+        ];
+        _propuesta = T["DocPropuesta"];
+        _diffGrande = Grande();
+    }
+
+    private int RevisionActual => Rev is int r && r >= 1 && r < _revisiones.Length ? r : _revisiones.Length - 1;
+
+    private bool Entero => EnteroQuery == "si";
+
+    private string Actual => _revisiones[2].Texto;
+
+    private string Elecciones => _resoluciones is not { Count: > 0 } r ? T["Ninguna"]
+        : string.Join(", ", r.OrderBy(e => e.Key).Select(e => T["Conflicto", e.Key + 1, Elegido(e.Value)]));
+
+    private string Elegido(MergeChoice eleccion) => eleccion switch
+    {
+        MergeChoice.Left => T["ElegirIzquierda"],
+        MergeChoice.Right => T["ElegirDerecha"],
+        MergeChoice.Both => T["ElegirAmbas"],
+        _ => T["ElegirBase"],
+    };
+
+    protected override void OnParametersSet()
+    {
+        if (_vistaQuery != Vista)
+        {
+            _vistaQuery = Vista;
+            _vista = Vista == "unificada" ? DiffViewMode.Unified : DiffViewMode.SideBySide;
+        }
+    }
+
+    private TextDiff Grande()
+    {
+        var antes = Enumerable.Range(1, 5000).Select(i => T["LineaInfo", i, i % 97]).ToList();
+        var despues = antes.ToList();
+        for (var i = 120; i < despues.Count; i += 700)
+        {
+            despues[i] = despues[i].Replace("INFO", "WARN", StringComparison.Ordinal) + " " + T["Lenta"];
+        }
+        despues.InsertRange(2500, [T["LineaError", 2500], T["LineaReintento", 2500]]);
+        return TextDiff.Compare(antes, despues);
+    }
+
+    private const string CodigoHistorial = """
+        <DiffView OldText="@previous.Text" NewText="@revision.Text" Mode="DiffViewMode.Unified" Context="2"
+                  OldVersion="@(new DiffVersion { Title = "Revision 2", Author = "Luis", Date = date })"
+                  NewVersion="@(new DiffVersion { Title = "Revision 3", Author = "Ana", Description = "Rollback" })" />
+        """;
+
+    private const string CodigoPropuesta = """
+        <DiffView OldText="@published" NewText="@proposal" @bind-Mode="mode" ShowModeSwitch="true"
+                  OldVersion="@publishedInfo" NewVersion="@proposalInfo">
+          <ToolbarContent>
+            <span class="ms-auto"></span>
+            <Button Color="Color.Danger" Size="Size.Small" OnClick="Reject">Reject</Button>
+            <Button Color="Color.Success" Size="Size.Small" OnClick="Accept">Accept</Button>
+          </ToolbarContent>
+        </DiffView>
+        """;
+
+    private const string CodigoConcurrente = """
+        <MergeView BaseText="@onOpen" LeftText="@saved" RightText="@mine"
+                   @bind-Value="merged" @bind-AllResolved="resolved"
+                   LeftVersion="@(new DiffVersion { Title = "Saved", Author = "Ana", Date = date })"
+                   RightVersion="@(new DiffVersion { Title = "Yours" })">
+          <ToolbarContent>
+            <Button Disabled="!resolved" OnClick="() => Save(merged)">Save</Button>
+          </ToolbarContent>
+        </MergeView>
+        """;
+
+    private const string CodigoTresVias = """
+        <MergeView BaseText="@common" LeftText="@a" RightText="@b" AllowBase="true" ShowResult="false"
+                   @bind-Resolutions="choices" Context="1">
+          <HeaderTemplate>
+            <span class="fw-bold">@context.Title</span> (@context.Column)
+          </HeaderTemplate>
+        </MergeView>
+        """;
+
+    private const string CodigoGrande = """
+        var diff = TextDiff.Compare(linesV1, linesV2);   // 5000 lines: milliseconds
+        <DiffView Diff="@diff" Context="null" Virtualize="true" Mode="DiffViewMode.Unified" />
+        """;
+
+    private const string CodigoParche = """
+        var patch = TextDiff.Compare(published, proposal).ToUnifiedDiff(context: 2, "published.md", "proposal-42.md");
+        foreach (var hunk in TextDiff.Compare(a, b).GetHunks(3)) { /* hunk.Header, hunk.Lines */ }
+        """;
+}

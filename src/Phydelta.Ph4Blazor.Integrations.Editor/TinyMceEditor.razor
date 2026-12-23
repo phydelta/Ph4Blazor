@@ -1,0 +1,10 @@
+@namespace Phydelta.Ph4Blazor.Integrations.Editor
+@inherits Ph4InputBase<string?>
+
+<div @attributes="WrapperAttributes" class="@WrapperClass">
+  <textarea @ref="_textarea" id="@InputId" name="@NameAttributeValue" class="@TextAreaClass"
+            rows="@Rows.ToString(System.Globalization.CultureInfo.InvariantCulture)" placeholder="@Placeholder"
+            aria-label="@AriaLabel" aria-describedby="@DescribedBy" aria-invalid="@(IsInvalid ? "true" : null)"
+            readonly="@IsReadOnly" disabled="@IsDisabled"
+            value="@CurrentValueAsString" @onchange="OnTextAreaChange"></textarea>
+</div>

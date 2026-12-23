@@ -1,0 +1,316 @@
+@inherits Ph4BlazorTestContext
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.Extensions.DependencyInjection
+@using Phydelta.Ph4Blazor.Interop
+
+@* DateCalendar (#22): the calendar of DatePicker and DateRangePicker. "Today" is Wednesday 11/11/2026 (RelojDePrueba) and
+   the culture is set in each test: nothing depends on the date or the machine's culture. *@
+
+@code {
+    private readonly CalendarioJs _js;
+
+    public DateCalendarTests()
+    {
+        Services.AddSingleton<TimeProvider>(new RelojDePrueba());
+        _js = CalendarioJs.Configurar(JSInterop);
+    }
+
+    private static DateOnly D(int dia, int mes = 11, int anio = 2026) => new(anio, mes, dia);
+
+    private static string Iso(DateOnly fecha) => fecha.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+
+    private static AngleSharp.Dom.IElement Dia(IRenderedComponent<IComponent> cut, DateOnly fecha) =>
+        cut.Find($"button[data-p4b-day='{Iso(fecha)}']");
+
+    [Fact]
+    public void Render_Default_TodayMonthWithSixWeeksAndHeader()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+
+        var cut = Render(@<DateCalendar />);
+
+        var raiz = cut.Find("div");
+        raiz.ShouldHaveClasses("p4b-calendar", "p4b-calendar-inline").ShouldHaveNoDuplicateClasses();
+        cut.Find(".p4b-calendar-header").ShouldHaveClasses("p4b-calendar-header");
+        Assert.Equal("Noviembre", cut.Find(".p4b-calendar-title > span").TextContent);
+        var anio = cut.Find("input.p4b-calendar-year");
+        Assert.Equal("2026", anio.GetAttribute("value"));
+        anio.ShouldHaveAria("label", "Año");
+        var flechas = cut.FindAll("button.p4b-calendar-nav");
+        Assert.Equal(2, flechas.Count);
+        flechas[0].ShouldHaveAria("label", "Mes anterior");
+        flechas[1].ShouldHaveAria("label", "Mes siguiente");
+
+        var tabla = cut.Find("table");
+        tabla.ShouldHaveRole("grid").ShouldHaveAria("label", "noviembre de 2026").ShouldHaveClasses("p4b-calendar-grid");
+        var cabeceras = cut.FindAll("th");
+        Assert.Equal(7, cabeceras.Count);
+        // es-ES: the week starts on Monday.
+        Assert.Equal("lunes", cabeceras[0].GetAttribute("abbr"));
+        Assert.Equal("domingo", cabeceras[6].GetAttribute("abbr"));
+        Assert.All(cabeceras, c => c.ShouldHaveClasses("p4b-calendar-weekday"));
+
+        var dias = cut.FindAll("button[data-p4b-day]");
+        Assert.Equal(42, dias.Count);
+        Assert.Equal(Iso(D(26, 10)), dias[0].GetAttribute("data-p4b-day"));
+        Assert.Equal(Iso(D(6, 12)), dias[^1].GetAttribute("data-p4b-day"));
+    }
+
+    [Fact]
+    public void Render_Days_AccessibleStatesAndThemeClasses()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+
+        var cut = Render(@<DateCalendar />);
+
+        var hoy = Dia(cut, D(11));
+        hoy.ShouldHaveClasses("p4b-calendar-day", "p4b-calendar-day-today").ShouldHaveAria("current", "date")
+            .ShouldHaveAria("label", "miércoles, 11 de noviembre de 2026");
+        Assert.Equal("0", hoy.GetAttribute("tabindex"));
+        Assert.Equal("11", hoy.TextContent);
+        Assert.Single(cut.FindAll("button[data-p4b-day][tabindex='0']"));
+        Assert.Equal(41, cut.FindAll("button[data-p4b-day][tabindex='-1']").Count);
+
+        Dia(cut, D(1)).ShouldHaveClasses("p4b-calendar-day-weekend");
+        Dia(cut, D(26, 10)).ShouldHaveClasses("p4b-calendar-day-outside");
+        Assert.False(Dia(cut, D(12)).HasAttribute("aria-current"));
+        Assert.Empty(cut.FindAll("td[aria-selected]"));
+    }
+
+    [Fact]
+    public void Render_ClassStyleAndAttributes_AddToRoot()
+    {
+        var cut = Render(@<DateCalendar Class="mi-calendario p4b-calendar" Style="max-width: 20rem" id="cal" aria-label="Calendario" Inline="false" />);
+
+        var raiz = cut.Find("div#cal");
+        raiz.ShouldHaveClasses("p4b-calendar", "mi-calendario").ShouldHaveNoDuplicateClasses().ShouldNotHaveClasses("p4b-calendar-inline");
+        raiz.ShouldHaveAria("label", "Calendario");
+        Assert.Contains("max-width: 20rem", raiz.GetAttribute("style"));
+    }
+
+    [Fact]
+    public void Click_Day_RaisesValueChangedAndDateSelected()
+    {
+        DateOnly? valor = null;
+        DateOnly? elegido = null;
+        var cut = Render(@<DateCalendar Value="valor" ValueChanged="v => valor = v" OnDateSelected="d => elegido = d" />);
+
+        Dia(cut, D(20)).Click();
+
+        Assert.Equal(D(20), valor);
+        Assert.Equal(D(20), elegido);
+        Assert.Equal("0", Dia(cut, D(20)).GetAttribute("tabindex"));
+    }
+
+    [Fact]
+    public void Render_WithValue_MarksChosenDayAndStartsInItsMonth()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+
+        var cut = Render(@<DateCalendar Value="D(3, 2, 2027)" />);
+
+        Assert.Equal("Febrero", cut.Find(".p4b-calendar-title > span").TextContent);
+        var dia = Dia(cut, D(3, 2, 2027));
+        dia.ShouldHaveClasses("p4b-calendar-day-selected");
+        Assert.Equal("0", dia.GetAttribute("tabindex"));
+        Assert.Equal("true", dia.ParentElement!.GetAttribute("aria-selected"));
+    }
+
+    [Fact]
+    public void Render_Range_MarksStartEndAndInBetweenDays()
+    {
+        var cut = Render(@<DateCalendar RangeStart="D(9)" RangeEnd="D(13)" />);
+
+        Dia(cut, D(9)).ShouldHaveClasses("p4b-calendar-day-selected", "p4b-calendar-day-range-start");
+        Dia(cut, D(13)).ShouldHaveClasses("p4b-calendar-day-selected", "p4b-calendar-day-range-end");
+        Dia(cut, D(11)).ShouldHaveClasses("p4b-calendar-day-in-range");
+        Dia(cut, D(14)).ShouldNotHaveClasses("p4b-calendar-day-in-range");
+        Assert.Equal(5, cut.FindAll("td[aria-selected=true]").Count);
+    }
+
+    [Fact]
+    public void Click_UnavailableDay_DoesNotChooseIt()
+    {
+        DateOnly? valor = null;
+        var cut = Render(@<DateCalendar Value="valor" ValueChanged="v => valor = v" Min="D(5)" Max="D(25)" DisabledDates="[D(16)]"
+                                        ItemDisabled="d => d.DayOfWeek == DayOfWeek.Sunday" />);
+
+        foreach (var fecha in new[] { D(4), D(26), D(16), D(15) })
+        {
+            Dia(cut, fecha).ShouldHaveClasses("p4b-calendar-day-disabled").ShouldHaveAria("disabled", "true");
+            Dia(cut, fecha).Click();
+        }
+
+        Assert.Null(valor);
+        Assert.False(Dia(cut, D(17)).HasAttribute("aria-disabled"));
+        // Min's month and Max's month do not let go past them.
+        Assert.True(cut.FindAll("button.p4b-calendar-nav")[0].HasAttribute("disabled"));
+        Assert.True(cut.FindAll("button.p4b-calendar-nav")[1].HasAttribute("disabled"));
+    }
+
+    [Fact]
+    public void Click_Arrows_ChangeMonthAndNotify()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+        var meses = new List<DateOnly>();
+        var cut = Render(@<DateCalendar MonthChanged="m => meses.Add(m)" />);
+
+        cut.FindAll("button.p4b-calendar-nav")[1].Click();
+        Assert.Equal("Diciembre", cut.Find(".p4b-calendar-title > span").TextContent);
+        Assert.Equal("0", Dia(cut, D(11, 12)).GetAttribute("tabindex"));
+
+        cut.FindAll("button.p4b-calendar-nav")[0].Click();
+        cut.FindAll("button.p4b-calendar-nav")[0].Click();
+
+        Assert.Equal("Octubre", cut.Find(".p4b-calendar-title > span").TextContent);
+        Assert.Equal([D(1, 12), D(1, 11), D(1, 10)], meses);
+    }
+
+    [Fact]
+    public void Change_Year_ChangesYear()
+    {
+        var cut = Render(@<DateCalendar />);
+
+        cut.Find("input.p4b-calendar-year").Change("2030");
+
+        Assert.Equal("0", Dia(cut, D(11, 11, 2030)).GetAttribute("tabindex"));
+        cut.Find("input.p4b-calendar-year").Change("no");
+        Assert.Equal("2030", cut.Find("input.p4b-calendar-year").GetAttribute("value"));
+    }
+
+    [Theory]
+    [InlineData("ArrowRight", false, "2026-11-12")]
+    [InlineData("ArrowLeft", false, "2026-11-10")]
+    [InlineData("ArrowDown", false, "2026-11-18")]
+    [InlineData("ArrowUp", false, "2026-11-04")]
+    [InlineData("Home", false, "2026-11-09")]
+    [InlineData("End", false, "2026-11-15")]
+    [InlineData("PageDown", false, "2026-12-11")]
+    [InlineData("PageUp", false, "2026-10-11")]
+    [InlineData("PageDown", true, "2027-11-11")]
+    [InlineData("PageUp", true, "2025-11-11")]
+    public void KeyDown_NavigationKeys_MoveActiveDayAndFocus(string tecla, bool mayusculas, string esperado)
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+        var cut = Render(@<DateCalendar />);
+
+        cut.Find("table").KeyDown(new KeyboardEventArgs { Key = tecla, ShiftKey = mayusculas });
+
+        var activo = cut.Find("button[data-p4b-day][tabindex='0']");
+        Assert.Equal(esperado, activo.GetAttribute("data-p4b-day"));
+        var enfocado = Assert.IsType<ElementReference>(JSInterop.VerifyFocusAsyncInvoke().Arguments[0]);
+        Assert.False(string.IsNullOrEmpty(enfocado.Id));
+    }
+
+    [Fact]
+    public void KeyDown_OutOfBounds_StaysAtBoundary()
+    {
+        var cut = Render(@<DateCalendar Min="D(10)" Max="D(12)" />);
+        var tabla = cut.Find("table");
+
+        tabla.KeyDown(new KeyboardEventArgs { Key = "ArrowDown" });
+        Assert.Equal("2026-11-12", cut.Find("button[tabindex='0']").GetAttribute("data-p4b-day"));
+
+        cut.Find("table").KeyDown(new KeyboardEventArgs { Key = "PageUp" });
+        Assert.Equal("2026-11-10", cut.Find("button[tabindex='0']").GetAttribute("data-p4b-day"));
+
+        cut.Find("table").KeyDown(new KeyboardEventArgs { Key = "a" });
+        cut.Find("table").KeyDown(new KeyboardEventArgs { Key = "ArrowRight", CtrlKey = true });
+        Assert.Equal("2026-11-10", cut.Find("button[tabindex='0']").GetAttribute("data-p4b-day"));
+    }
+
+    [Fact]
+    public void Render_FirstDayAndEnglishCulture_WeekFromSunday()
+    {
+        var cut = Render(@<Ph4Culture Culture="en-US"><DateCalendar /></Ph4Culture>);
+
+        Assert.Equal("November", cut.Find(".p4b-calendar-title > span").TextContent);
+        Assert.Equal("Sunday", cut.Find("th").GetAttribute("abbr"));
+        Assert.Equal("2026-11-01", cut.Find("button[data-p4b-day]").GetAttribute("data-p4b-day"));
+        cut.Find("table").ShouldHaveAria("label", "November 2026");
+        Assert.Equal("Wednesday, November 11, 2026", cut.Find("button[aria-current]").GetAttribute("aria-label"));
+        cut.FindAll("button.p4b-calendar-nav")[0].ShouldHaveAria("label", "Previous month");
+
+        var conLunes = Render(@<Ph4Culture Culture="en-US"><DateCalendar FirstDayOfWeek="DayOfWeek.Monday" /></Ph4Culture>);
+        Assert.Equal("Monday", conLunes.Find("th").GetAttribute("abbr"));
+    }
+
+    [Fact]
+    public void Render_OwnTextsAndNoOutsideDays_UsesThem()
+    {
+        var cut = Render(@<DateCalendar PreviousMonthLabel="Antes" NextMonthLabel="Después" YearLabel="Ejercicio" ShowOutsideDays="false" />);
+
+        cut.FindAll("button.p4b-calendar-nav")[0].ShouldHaveAria("label", "Antes");
+        cut.FindAll("button.p4b-calendar-nav")[1].ShouldHaveAria("label", "Después");
+        cut.Find("input.p4b-calendar-year").ShouldHaveAria("label", "Ejercicio");
+        Assert.Equal(30, cut.FindAll("button[data-p4b-day]").Count);
+    }
+
+    [Fact]
+    public void Render_Month_ShowsRequestedMonthAndFollowsIt()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+        var mes = D(15, 3, 2027);
+        var cut = Render<ContenedorDePrueba>(p => p.Add(c => c.ChildContent, @<DateCalendar Month="mes" />));
+        Assert.Equal("Marzo", cut.Find(".p4b-calendar-title > span").TextContent);
+
+        mes = D(1, 5, 2027);
+        cut.Render();
+
+        Assert.Equal("Mayo", cut.Find(".p4b-calendar-title > span").TextContent);
+    }
+
+    [Fact]
+    public void Render_Disabled_AllDisabled()
+    {
+        var cut = Render(@<DateCalendar Disabled="true" />);
+
+        Assert.All(cut.FindAll("button"), b => Assert.True(b.HasAttribute("disabled")));
+        Assert.True(cut.Find("input").HasAttribute("disabled"));
+    }
+
+    [Fact]
+    public async Task OnAfterRender_Interactive_ConnectsGridAndReleasesOnRemove()
+    {
+        Render(@<DateCalendar />);
+
+        Assert.Single(_js.Calendario.Invocations[DatePickerJsModule.GridFunction]);
+
+        await DisposeComponentsAsync();
+        Assert.Equal(1, CalendarioJs.Liberaciones(_js.Rejilla));
+    }
+
+    [Fact]
+    public void Render_AutoFocus_FocusesActiveDay()
+    {
+        Render(@<DateCalendar AutoFocus="true" />);
+
+        JSInterop.VerifyFocusAsyncInvoke();
+    }
+
+    [Fact]
+    public void Render_StaticSsr_ReadOnlyTableWithoutArrowsOrJs()
+    {
+        UsarStaticSsr();
+
+        var cut = Render(@<DateCalendar />);
+
+        Assert.Empty(cut.FindAll("button.p4b-calendar-nav"));
+        Assert.All(cut.FindAll("button[data-p4b-day]"), b => Assert.True(b.HasAttribute("disabled")));
+        Assert.True(cut.Find("input.p4b-calendar-year").HasAttribute("disabled"));
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void Render_Prerender_InteractiveMarkupWithoutJs()
+    {
+        UsarPrerender();
+
+        var cut = Render<DateCalendar>(p => p.SetAssignedRenderMode(Microsoft.AspNetCore.Components.Web.RenderMode.InteractiveServer));
+
+        Assert.Equal(2, cut.FindAll("button.p4b-calendar-nav").Count);
+        Assert.All(cut.FindAll("button[data-p4b-day]"), b => Assert.False(b.HasAttribute("disabled")));
+        Assert.Empty(JSInterop.Invocations);
+    }
+}

@@ -1,0 +1,22 @@
+@inject NavigationManager Navigation
+@inject IStringLocalizer<ProveedoresDemo> Localizador
+
+@* Buttons for external providers of the demo. They are links (they work in Static SSR); in a real application they would go to the
+   external sign-in endpoints (with Identity, a POST form to Account/PerformExternalLogin). *@
+<Button Href="@DemoAuth.Ruta(Navigation, "verificacion")" Variant="ButtonVariant.Neutral" Color="Color.Secondary" Block="true">
+  <IconStart><Icon Source='@FontAwesomeIcons.Brands("google")' Class="text-danger" /></IconStart>
+  <ChildContent>@T["ConGoogle", T[Accion]]</ChildContent>
+</Button>
+<Button Href="@DemoAuth.Ruta(Navigation, "verificacion")" Variant="ButtonVariant.Neutral" Color="Color.Secondary" Block="true">
+  <IconStart><Icon Source='@FontAwesomeIcons.Brands("facebook")' Class="text-primary" /></IconStart>
+  <ChildContent>@T["ConFacebook", T[Accion]]</ChildContent>
+</Button>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    /// <summary>Verb of the buttons ("Entrar", "Registrarse"): key of this component's resources.</summary>
+    [Parameter] public string Accion { get; set; } = "Entrar";
+}

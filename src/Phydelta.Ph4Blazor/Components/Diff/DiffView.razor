@@ -1,0 +1,122 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.DiffView(_mode, ShowLineNumbers))"
+     style="@CombineStyle((string?)null)" role="region" aria-label="@RegionLabel">
+  @if (ShowStats || ShowSwitch || ToolbarContent is not null)
+  {
+    <div class="@StyleProvider.DiffToolbar()">
+      @if (ShowStats)
+      {
+        <span class="@StyleProvider.DiffStats()">
+          <span class="@StyleProvider.DiffStat(inserted: true)" aria-hidden="true">+@_diff.Additions</span>
+          <span class="@StyleProvider.DiffStat(inserted: false)" aria-hidden="true">−@_diff.Deletions</span>
+          <span class="@StyleProvider.VisuallyHidden()">@FormatText(Ph4TextKeys.DiffStatsSummary, _diff.Additions, _diff.Deletions)</span>
+        </span>
+      }
+      @if (ShowSwitch)
+      {
+        <div class="@StyleProvider.ButtonGroup(Size.Small)" role="group" aria-label="@GetText(Ph4TextKeys.DiffModeLabel)">
+          @ModeButton(DiffViewMode.SideBySide, Ph4TextKeys.DiffSideBySide)
+          @ModeButton(DiffViewMode.Unified, Ph4TextKeys.DiffUnified)
+        </div>
+      }
+      @ToolbarContent
+    </div>
+  }
+  @if (ShowHeader)
+  {
+    <div class="@StyleProvider.DiffHeader()">
+      @Header(HeaderContext(DiffColumn.Old))
+      @Header(HeaderContext(DiffColumn.New))
+    </div>
+  }
+  <div class="@StyleProvider.DiffBody(IsVirtualized)">
+    @if (!_diff.HasChanges)
+    {
+      <p class="@StyleProvider.DiffEmpty()">@if (NoChangesContent is not null) { @NoChangesContent } else { @GetText(Ph4TextKeys.DiffNoChanges) }</p>
+    }
+    @if (IsVirtualized)
+    {
+      <Virtualize TItem="Item" Items="_items" ItemSize="ItemSize" Context="item">
+        @if (item.Index < 0)
+        {
+          <div class="@StyleProvider.DiffGap()">@GapButton(item.Section, controls: false)</div>
+        }
+        else
+        {
+          @((RenderFragment)(b => RenderRow(b, item.Section, item.Index)))
+        }
+      </Virtualize>
+    }
+    else
+    {
+      @foreach (var section in _sections)
+      {
+        if (!section.Hidden)
+        {
+          @Rows(section)
+        }
+        else if (IsStaticRendering)
+        {
+          <details class="@StyleProvider.DiffGap()">
+            <summary class="@StyleProvider.DiffGapToggle()">@FormatText(Ph4TextKeys.DiffHiddenLines, section.Count)</summary>
+            @Rows(section)
+          </details>
+        }
+        else
+        {
+          <div class="@StyleProvider.DiffGap()">
+            @GapButton(section, controls: true)
+            <div id="@GapId(section)">
+              @if (_expanded.Contains(section.Id))
+              {
+                @Rows(section)
+              }
+            </div>
+          </div>
+        }
+      }
+    }
+  </div>
+</div>
+
+@code {
+    private RenderFragment Rows(Section section) => builder =>
+    {
+        var count = CountOf(section);
+        for (var i = 0; i < count; i++)
+        {
+            RenderRow(builder, section, i);
+        }
+    };
+
+    private RenderFragment GapButton(Section section, bool controls) =>
+        @<button type="button" class="@StyleProvider.DiffGapToggle()" aria-expanded="@(_expanded.Contains(section.Id) ? "true" : "false")"
+                 aria-controls="@(controls ? GapId(section) : null)" @onclick="() => ToggleGap(section.Id)">@FormatText(Ph4TextKeys.DiffHiddenLines, section.Count)</button>;
+
+    private RenderFragment ModeButton(DiffViewMode mode, string key) =>
+        @<button type="button" class="@(new CssBuilder(StyleProvider.Button(ButtonVariant.Neutral, Color.Secondary, Size.Small)).AddClass("active", _mode == mode).Build())"
+                 aria-pressed="@(_mode == mode ? "true" : "false")" @onclick="() => SetModeAsync(mode)">@GetText(key)</button>;
+
+    private RenderFragment Header(DiffHeaderContext context) =>
+        @<div class="@StyleProvider.DiffHeaderCell()">
+          @if (HeaderTemplate is not null)
+          {
+            @HeaderTemplate(context)
+          }
+          else
+          {
+            <div class="@StyleProvider.DiffHeaderTitle()">@context.Title</div>
+            @if (Meta(context.Version) is { } meta)
+            {
+              <div class="@StyleProvider.DiffHeaderMeta()">@meta</div>
+            }
+            @if (!string.IsNullOrEmpty(context.Version?.Description))
+            {
+              <div class="@StyleProvider.DiffHeaderMeta()">@context.Version.Description</div>
+            }
+          }
+        </div>;
+}

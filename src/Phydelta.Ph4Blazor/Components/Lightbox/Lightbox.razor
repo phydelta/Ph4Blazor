@@ -1,0 +1,48 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<CascadingValue Value="this" IsFixed="true">
+  <div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass((string?)null)" style="@CombineStyle((string?)null)">@ChildContent</div>
+</CascadingValue>
+@if (!IsStaticRendering)
+{
+  @* Static SSR: no modal; each thumbnail is a link to its image (or video). *@
+  <Modal Visible="_open" VisibleChanged="OnVisibleChanged" Fullscreen="ModalFullscreen.Always" Animated="Animated"
+         ContentClass="@StyleProvider.LightboxContent()" Id="@ModalId">
+    <ModalHeader Class="@StyleProvider.LightboxHeader()" CloseLabel="@CloseLabel" CloseWhite="true">
+      <ModalTitle><span class="@StyleProvider.VisuallyHidden()">@TitleOrDefault: </span>@Counter</ModalTitle>
+    </ModalHeader>
+    <ModalBody Class="@StyleProvider.LightboxBody()">
+      @* The carousel receives focus when opened (autofocus of the modal's focus trap): the arrows move between images. With
+         data-bs-theme="light" its controls are white in dark mode too (the background is always black). *@
+      <Carousel ActiveIndex="_index" ActiveIndexChanged="OnIndexChanged" Indicators="false" Wrap="Wrap" Animated="Animated"
+                AriaLabel="@TitleOrDefault" PreviousLabel="@PreviousLabel" NextLabel="@NextLabel" SlideLabelFormat="@SlideLabelFormat"
+                autofocus="@true" tabindex="-1" data-bs-theme="light">
+        @for (var i = 0; i < _items.Count; i++)
+        {
+          var item = _items[i];
+          var actual = i == _index;
+          <CarouselItem @key="item">
+            @if (item.Type == LightboxMediaType.Video)
+            {
+              @* Only the current slide has the video: when moving to another, it stops playing. *@
+              @if (actual)
+              {
+                <video class="@StyleProvider.LightboxMedia()" src="@item.Src" poster="@item.Thumbnail" controls
+                       aria-label="@item.Alt"></video>
+              }
+            }
+            else
+            {
+              <img class="@StyleProvider.LightboxMedia()" src="@item.Src" alt="@item.Alt" loading="lazy" />
+            }
+            @if (item.Caption is not null)
+            {
+              <p class="@StyleProvider.LightboxCaption()">@item.Caption</p>
+            }
+          </CarouselItem>
+        }
+      </Carousel>
+    </ModalBody>
+  </Modal>
+}

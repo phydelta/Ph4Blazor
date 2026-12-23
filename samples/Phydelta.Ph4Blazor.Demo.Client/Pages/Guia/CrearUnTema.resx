@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Creating a theme · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Creating a theme</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>The components do not contain CSS or write classes: they ask the theme for them. A theme is a &lt;strong&gt;class provider&lt;/strong&gt; (&lt;code&gt;IStyleProvider&lt;/code&gt;) plus its &lt;strong&gt;stylesheets&lt;/strong&gt;, and changing theme does not change any component.</value>
+  </data>
+  <data name="ComoFunciona" xml:space="preserve">
+    <value>How it works</value>
+  </data>
+  <data name="ComoFuncionaDescripcion" xml:space="preserve">
+    <value>Each component calls a method of &lt;code&gt;IStyleProvider&lt;/code&gt; with the meaning of its parameters (variant, colour, size) and gets the classes. These are the answers of the current theme (&lt;strong&gt;{0}&lt;/strong&gt;); change it in the top bar and compare:</value>
+  </data>
+  <data name="Llamada" xml:space="preserve">
+    <value>Call</value>
+  </data>
+  <data name="Clases" xml:space="preserve">
+    <value>Classes</value>
+  </data>
+  <data name="Paso1" xml:space="preserve">
+    <value>1. The class provider</value>
+  </data>
+  <data name="Paso1Descripcion" xml:space="preserve">
+    <value>Inherit from &lt;code&gt;Bootstrap5StyleProvider&lt;/code&gt; (or from the provider of the theme you start from): all its methods are virtual, so you override only those that change.</value>
+  </data>
+  <data name="Paso2" xml:space="preserve">
+    <value>2. Register it</value>
+  </data>
+  <data name="Paso2Descripcion" xml:space="preserve">
+    <value>&lt;code&gt;UseStyleProvider&lt;/code&gt; replaces the registered provider; call it after the theme, in the server and in the WebAssembly client. The provider is a singleton: it must not depend on the user or the request.</value>
+  </data>
+  <data name="Paso3" xml:space="preserve">
+    <value>3. The stylesheets</value>
+  </data>
+  <data name="Paso3Descripcion" xml:space="preserve">
+    <value>If the theme brings its own CSS, link it after &lt;code&gt;ThemeInitScript&lt;/code&gt;: the script applies the light/dark mode and the direction before the first paint, and with the &lt;code&gt;data-p4b-href-ltr&lt;/code&gt; and &lt;code&gt;data-p4b-href-rtl&lt;/code&gt; attributes it switches to the RTL stylesheet without a flash.</value>
+  </data>
+  <data name="Paso3Puente" xml:space="preserve">
+    <value>The charts, integrations and other CSS outside the theme read &lt;code&gt;var(--p4b-theme-x, var(--bs-x))&lt;/code&gt;. If your theme does not use the &lt;code&gt;--bs-*&lt;/code&gt; variables, declare the bridge from yours, also under each &lt;code&gt;[data-bs-theme]&lt;/code&gt; so that it follows the dark mode:</value>
+  </data>
+  <data name="Paso4" xml:space="preserve">
+    <value>4. Package it (optional)</value>
+  </data>
+  <data name="Paso4Descripcion" xml:space="preserve">
+    <value>To reuse it, put it in a Razor class library like the theme packages: the provider, the CSS in &lt;code&gt;wwwroot/css&lt;/code&gt;, an &lt;code&gt;AddMyTheme()&lt;/code&gt; extension and a &lt;code&gt;ThemeHead&lt;/code&gt; component that emits the head in the right order.</value>
+  </data>
+  <data name="Comprobar" xml:space="preserve">
+    <value>Checking it</value>
+  </data>
+  <data name="ComprobarDescripcion" xml:space="preserve">
+    <value>Go through the &lt;a href="componentes"&gt;component pages&lt;/a&gt; in light and dark mode and in RTL (&lt;a href="tema"&gt;Theme&lt;/a&gt; page): each one shows the result with the current theme.</value>
+  </data>
+</root>

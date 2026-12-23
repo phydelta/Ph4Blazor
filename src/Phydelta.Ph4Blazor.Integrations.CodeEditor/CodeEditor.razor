@@ -1,0 +1,21 @@
+@namespace Phydelta.Ph4Blazor.Integrations.CodeEditor
+@inherits FormControlBase<string?>
+
+@if (IsStaticRendering)
+{
+  @* Static SSR: without JavaScript there is no CodeMirror. A <textarea> with a name (the one of @bind-Value) that is sent with
+     the form, with Blazor validation. *@
+  <InputTextArea @attributes="AdditionalAttributes" id="@ControlId" class="@ControlClass(StyleProvider.CodeEditorFallback())"
+                 style="@CombineStyle((string?)null)" placeholder="@PlaceholderOrDefault" aria-label="@AccessibleLabel"
+                 aria-describedby="@DescribedBy" readonly="@IsReadOnly" disabled="@IsDisabled" spellcheck="false"
+                 rows="@Rows.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                 Value="@Value" ValueChanged="ValueChanged" ValueExpression="@(ValueExpression ?? _ownExpression)"
+                 DisplayName="@DisplayName" />
+}
+else
+{
+  @* With interactivity (and during prerendering, with the same markup): the container without children where the module mounts
+     CodeMirror. Blazor paints no content in it, so it does not touch the editor DOM. *@
+  <div @attributes="AdditionalAttributes" @ref="_host" id="@ControlId" class="@ContainerClass"
+       style="@CombineStyle((string?)null)"></div>
+}

@@ -1,0 +1,238 @@
+@page "/componentes/sortable"
+@inject IStringLocalizer<Ordenables> Localizador
+
+@* SortableList (#33). Without @rendermode: the page receives the mode from the demo selector (docs/render-modes.md). In
+   Static SSR the lists are drawn in their order and cannot be moved; with interactivity they are dragged (mouse, pen and
+   finger with a long press) and reordered with the keyboard. Examples of the lists and of the kanban of the
+   reference template. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Intro") <strong>@RendererInfo.Name</strong>.
+</p>
+
+<p class="text-body-tertiary">@T["UltimoEvento"] <strong>@(_ultimoEvento ?? T["Ninguno"])</strong></p>
+
+<Ejemplo Titulo="@T["TituloBasico"]" Codigo="@CodigoBasico">
+  <Descripcion>
+    @T.Html("DescBasico")
+  </Descripcion>
+  <ChildContent>
+    <div class="row">
+      <div class="col-6">
+        <SortableList TItem="string" Items="_basicaA" Group="basico" AriaLabel="@T["Lista1"]" ItemClass="mb-3" ItemLabel="i => i"
+                      OnUpdate="e => Aplicar(e, _basicaA)" OnRemove="e => _basicaA.RemoveAt(e.OldIndex)"
+                      OnAdd="e => _basicaA.Insert(e.NewIndex, e.Item)">
+          <ItemTemplate><p class="mb-0 bg-body-highlight p-3 rounded-3">@context</p></ItemTemplate>
+        </SortableList>
+      </div>
+      <div class="col-6">
+        <SortableList TItem="string" Items="_basicaB" Group="basico" AriaLabel="@T["Lista2"]" ItemClass="mb-3" ItemLabel="i => i"
+                      OnUpdate="e => Aplicar(e, _basicaB)" OnRemove="e => _basicaB.RemoveAt(e.OldIndex)"
+                      OnAdd="e => _basicaB.Insert(e.NewIndex, e.Item)">
+          <ItemTemplate><p class="mb-0 bg-body-highlight p-3 rounded-3">@context</p></ItemTemplate>
+        </SortableList>
+      </div>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloOpciones"]" Codigo="@CodigoOpciones">
+  <Descripcion>
+    @T.Html("DescOpciones")
+  </Descripcion>
+  <ChildContent>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <h3 class="h6">@T["TituloAsa"]</h3>
+        <SortableList TItem="Paso" Items="_pasos" Handle="true" ItemDisabled="p => p.Fijo" AriaLabel="@T["Pasos"]" ItemClass="mb-2"
+                      ItemLabel="p => p.Nombre" OnUpdate="e => Aplicar(e, _pasos)">
+          <ItemTemplate>
+            <div class="d-flex align-items-center gap-2 border rounded-3 p-2">
+              <SortableHandle />
+              <span class="flex-1">@context.Nombre</span>
+              @if (context.Fijo)
+              {
+                <Badge Variant="BadgeVariant.Soft" Color="Color.Secondary">@T["Fijo"]</Badge>
+              }
+            </div>
+          </ItemTemplate>
+        </SortableList>
+      </div>
+      <div class="col-md-6">
+        <h3 class="h6">@T["Horizontal"]</h3>
+        <SortableList TItem="string" Items="_etiquetas" Orientation="Orientation.Horizontal" AriaLabel="@T["Etiquetas"]" ItemClass="me-2 mb-2"
+                      ItemLabel="t => t" OnUpdate="e => Aplicar(e, _etiquetas)">
+          <ItemTemplate><Badge Variant="BadgeVariant.Soft" Color="Color.Primary" Class="fs-9 p-2">@context</Badge></ItemTemplate>
+        </SortableList>
+        <div class="form-check form-switch mt-3">
+          <input class="form-check-input" type="checkbox" id="sortable-deshabilitar" @bind="_etiquetasFijas" />
+          <label class="form-check-label" for="sortable-deshabilitar">@T["DeshabilitarEtiquetas"]</label>
+        </div>
+        <SortableList TItem="string" Items="_etiquetasCopia" Orientation="Orientation.Horizontal" Disabled="_etiquetasFijas"
+                      AriaLabel="@T["EtiquetasDeshabilitable"]" ItemClass="me-2 mb-2" ItemLabel="t => t" OnUpdate="e => Aplicar(e, _etiquetasCopia)">
+          <ItemTemplate><Badge Variant="BadgeVariant.Soft" Color="Color.Info" Class="fs-9 p-2">@context</Badge></ItemTemplate>
+        </SortableList>
+      </div>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloTablero"]" Codigo="@CodigoTablero">
+  <Descripcion>
+    @T.Html("DescTablero")
+  </Descripcion>
+  <ChildContent>
+    <div class="demo-kanban d-flex gap-3 pb-2">
+      @foreach (var columna in _columnas)
+      {
+        <div class="demo-kanban-column bg-body-highlight rounded-3 d-flex flex-column">
+          <div class="d-flex align-items-center border-bottom border-3 mx-3 py-3 @columna.Borde">
+            <h4 class="h5 mb-0">@columna.Titulo</h4>
+            <span class="ms-2 text-body-tertiary fs-9">@columna.Tareas.Count</span>
+          </div>
+          <SortableList TItem="Tarea" Items="columna.Tareas" Group="tablero" Data="columna" AriaLabel="@columna.Titulo"
+                        ItemClass="px-2 py-2" ItemKey="t => t.Id" ItemLabel="t => t.Detalle" Class="demo-kanban-items p-1"
+                        OnUpdate="e => Aplicar(e, columna.Tareas)" OnRemove="e => columna.Tareas.RemoveAt(e.OldIndex)"
+                        OnAdd="e => columna.Tareas.Insert(e.NewIndex, e.Item)" OnEnd="Terminado">
+            <ItemTemplate>
+              <div class="card border-0 shadow-sm">
+                <div class="card-body py-3 px-3">
+                  <Badge Variant="BadgeVariant.Soft" Color="@context.Color" Class="fs-10 mb-2">@context.Estado</Badge>
+                  <p class="mb-0 fs-9 fw-semibold">@context.Detalle</p>
+                </div>
+              </div>
+            </ItemTemplate>
+          </SortableList>
+        </div>
+      }
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(SortableList<>)" />
+<TablaDeParametros Tipo="typeof(SortableHandle)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private string? _ultimoEvento;
+    private bool _etiquetasFijas;
+
+    private readonly List<string> _basicaA = ["Item1", "Item2", "Item3"];
+    private readonly List<string> _basicaB = ["Item4", "Item5"];
+    private List<string> _etiquetas = [];
+    private List<string> _etiquetasCopia = [];
+    private List<Paso> _pasos = [];
+    private List<Columna> _columnas = [];
+
+    protected override void OnInitialized()
+    {
+        _etiquetas = [T["EtiquetaBlazor"], "C#", "Bootstrap", "Ph4Blazor", T["EtiquetaAccesible"], T["EtiquetaTactil"]];
+        _etiquetasCopia = [T["EtiquetaUno"], T["EtiquetaDos"], T["EtiquetaTres"], T["EtiquetaCuatro"]];
+        _pasos =
+        [
+            new(T["PasoEntorno"], true),
+            new(T["PasoComponente"], false),
+            new(T["PasoTests"], false),
+            new(T["PasoDemo"], false),
+            new(T["PasoDocumentacion"], false),
+        ];
+        _columnas =
+        [
+            new(T["ColSinAsignar"], "border-warning",
+            [
+                new(1, T["EstadoFeature"], T["Tarea1"], Color.Primary),
+                new(2, T["EstadoBug"], T["Tarea2"], Color.Danger),
+                new(3, T["EstadoIssue"], T["Tarea3"], Color.Warning),
+            ]),
+            new(T["ColPorHacer"], "border-secondary",
+            [
+                new(4, T["EstadoBug"], T["Tarea4"], Color.Danger),
+                new(5, T["EstadoIssue"], T["Tarea5"], Color.Warning),
+            ]),
+            new(T["ColEnCurso"], "border-primary",
+            [
+                new(6, T["EstadoBug"], T["Tarea6"], Color.Danger),
+                new(7, T["EstadoUndefined"], T["Tarea7"], Color.Secondary),
+                new(8, T["EstadoFeature"], T["Tarea8"], Color.Primary),
+            ]),
+            new(T["ColRevision"], "border-info",
+            [
+                new(9, T["EstadoIssue"], T["Tarea9"], Color.Warning),
+                new(10, T["EstadoFeature"], T["Tarea10"], Color.Primary),
+            ]),
+            new(T["ColPublicado"], "border-success",
+            [
+                new(11, T["EstadoFeature"], T["Tarea11"], Color.Primary),
+            ]),
+        ];
+    }
+
+    private void Aplicar<TElemento>(SortableEventArgs<TElemento> e, List<TElemento> lista)
+    {
+        e.ApplyTo(lista);
+        _ultimoEvento = T["EventoMover", e.Item!, e.OldIndex + 1, e.NewIndex + 1];
+    }
+
+    private void Terminado(SortableEventArgs<Tarea> e)
+    {
+        var origen = (Columna)e.FromData!;
+        var destino = (Columna)e.ToData!;
+        _ultimoEvento = T["EventoTarea", e.Item.Id, origen.Titulo, e.OldIndex + 1, destino.Titulo, e.NewIndex + 1];
+    }
+
+    private sealed record Paso(string Nombre, bool Fijo)
+    {
+        public override string ToString() => Nombre;
+    }
+
+    private sealed record Tarea(int Id, string Estado, string Detalle, Color Color)
+    {
+        public override string ToString() => Detalle;
+    }
+
+    private sealed record Columna(string Titulo, string Borde, List<Tarea> Tareas);
+
+    private const string CodigoBasico = """
+        <SortableList TItem="string" Items="listA" Group="basic" ItemClass="mb-3"
+                      OnUpdate="e => e.ApplyTo(listA)" OnRemove="e => listA.RemoveAt(e.OldIndex)"
+                      OnAdd="e => listA.Insert(e.NewIndex, e.Item)">
+          <ItemTemplate><p class="mb-0 bg-body-highlight p-3 rounded-3">@context</p></ItemTemplate>
+        </SortableList>
+        @* The second list is the same, with Group="basic" and its own collection. *@
+        """;
+
+    private const string CodigoOpciones = """
+        <SortableList TItem="Step" Items="steps" Handle="true" ItemDisabled="s => s.Fixed" ItemLabel="s => s.Name"
+                      OnUpdate="e => e.ApplyTo(steps)">
+          <ItemTemplate>
+            <div class="d-flex align-items-center gap-2"><SortableHandle /> @context.Name</div>
+          </ItemTemplate>
+        </SortableList>
+
+        <SortableList TItem="string" Items="tags" Orientation="Orientation.Horizontal" Disabled="locked"
+                      OnUpdate="e => e.ApplyTo(tags)">
+          <ItemTemplate><Badge Variant="BadgeVariant.Soft">@context</Badge></ItemTemplate>
+        </SortableList>
+        """;
+
+    private const string CodigoTablero = """
+        @foreach (var column in columns)
+        {
+          <SortableList TItem="Task" Items="column.Tasks" Group="board" Data="column" AriaLabel="@column.Title"
+                        ItemKey="t => t.Id" ItemLabel="t => t.Detail"
+                        OnUpdate="e => e.ApplyTo(column.Tasks)"
+                        OnRemove="e => column.Tasks.RemoveAt(e.OldIndex)"
+                        OnAdd="e => column.Tasks.Insert(e.NewIndex, e.Item)"
+                        OnEnd="e => Save((Column)e.FromData!, (Column)e.ToData!)">
+            <ItemTemplate><div class="card">…</div></ItemTemplate>
+          </SortableList>
+        }
+        """;
+}

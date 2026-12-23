@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Mapas · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Mapas</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;LeafletMap&lt;/code&gt;, del paquete opcional &lt;code&gt;Phydelta.Ph4Blazor.Integrations.Maps&lt;/code&gt;: mapas de &lt;a href="https://leafletjs.com"&gt;Leaflet&lt;/a&gt; con teselas de OpenStreetMap, marcadores agrupados, popups de Blazor y un filtro de color que sigue al modo claro/oscuro (cámbialo en la barra superior). Leaflet y sus plugins van en el paquete y se cargan desde el propio origen. Requiere interactividad; en Static SSR se muestra el contenido alternativo. Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="DashboardEcommerce" xml:space="preserve">
+    <value>Dashboard de e-commerce</value>
+  </data>
+  <data name="DashboardEcommerceDescripcion" xml:space="preserve">
+    <value>El mapa del dashboard de e-commerce: los 163 puntos de &lt;code&gt;leaftletPoints&lt;/code&gt; agrupados (&lt;code&gt;leaflet.markercluster&lt;/code&gt;), un alfiler propio y un popup con el nombre y la dirección. El filtro oscuro (&lt;code&gt;MapColorFilters.Dark&lt;/code&gt;) se aplica a las teselas en modo oscuro.</value>
+  </data>
+  <data name="AriaDashboard" xml:space="preserve">
+    <value>Clientes por región</value>
+  </data>
+  <data name="StaticDashboard" xml:space="preserve">
+    <value>El mapa de clientes necesita interactividad (163 puntos en Europa y América del Norte).</value>
+  </data>
+  <data name="CompararHoteles" xml:space="preserve">
+    <value>Comparar hoteles</value>
+  </data>
+  <data name="CompararHotelesDescripcion" xml:space="preserve">
+    <value>El de la página de comparar hoteles: más bajo (220 px) y dentro de un recuadro con borde y esquinas redondeadas. El alto se cambia con la variable &lt;code&gt;--p4b-leaflet-map-min-height&lt;/code&gt; o con una clase.</value>
+  </data>
+  <data name="AriaHoteles" xml:space="preserve">
+    <value>Hoteles</value>
+  </data>
+  <data name="AriaOficinas" xml:space="preserve">
+    <value>Oficinas</value>
+  </data>
+  <data name="PopupsBlazor" xml:space="preserve">
+    <value>Popups de Blazor</value>
+  </data>
+  <data name="PopupsBlazorDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;PopupTemplate&lt;/code&gt; es un &lt;code&gt;RenderFragment&amp;lt;MapMarker&amp;gt;&lt;/code&gt; que renderiza Blazor: puede tener componentes, estado y eventos. Aquí cada oficina cuenta sus visitas con un botón dentro del popup.</value>
+  </data>
+  <data name="Visitar" xml:space="preserve">
+    <value>Visitar ({0})</value>
+  </data>
+  <data name="EventosYVista" xml:space="preserve">
+    <value>Eventos y vista</value>
+  </data>
+  <data name="EventosYVistaDescripcion" xml:space="preserve">
+    <value>Un clic en el mapa añade un marcador (&lt;code&gt;OnClick&lt;/code&gt;); al moverlo o hacer zoom, &lt;code&gt;OnMoveEnd&lt;/code&gt; da el centro, el zoom y los límites. Los botones mueven el mapa con &lt;code&gt;Center&lt;/code&gt;/&lt;code&gt;Zoom&lt;/code&gt; y con &lt;code&gt;FitBoundsAsync&lt;/code&gt;.</value>
+  </data>
+  <data name="IrAMadrid" xml:space="preserve">
+    <value>Ir a Madrid</value>
+  </data>
+  <data name="VerTodosMarcadores" xml:space="preserve">
+    <value>Ver todos los marcadores</value>
+  </data>
+  <data name="QuitarMarcadores" xml:space="preserve">
+    <value>Quitar marcadores</value>
+  </data>
+  <data name="AriaEventos" xml:space="preserve">
+    <value>Mapa de eventos</value>
+  </data>
+  <data name="UltimoEvento" xml:space="preserve">
+    <value>Último evento</value>
+  </data>
+  <data name="CentroYZoom" xml:space="preserve">
+    <value>Centro y zoom</value>
+  </data>
+  <data name="Limites" xml:space="preserve">
+    <value>Límites</value>
+  </data>
+  <data name="ValorCentroZoom" xml:space="preserve">
+    <value>{0} · zoom {1}</value>
+  </data>
+  <data name="ClicEn" xml:space="preserve">
+    <value>clic en {0}</value>
+  </data>
+  <data name="ClicEnMarcador" xml:space="preserve">
+    <value>clic en «{0}»</value>
+  </data>
+  <data name="MarcadoresQuitados" xml:space="preserve">
+    <value>marcadores quitados</value>
+  </data>
+  <data name="Punto" xml:space="preserve">
+    <value>Punto {0}</value>
+  </data>
+  <data name="CapasDeTeselas" xml:space="preserve">
+    <value>Capas de teselas</value>
+  </data>
+  <data name="CapasDeTeselasDescripcion" xml:space="preserve">
+    <value>Con varias &lt;code&gt;TileLayers&lt;/code&gt; aparece el control de capas. La segunda es CARTO &lt;em&gt;light&lt;/em&gt; con el filtro claro (&lt;code&gt;MapColorFilters.Light&lt;/code&gt;). Cada servidor de teselas tiene que estar en la &lt;code&gt;img-src&lt;/code&gt; de la CSP y su atribución se muestra siempre (ver &lt;code&gt;docs/csp.md&lt;/code&gt;).</value>
+  </data>
+  <data name="AriaParis" xml:space="preserve">
+    <value>París</value>
+  </data>
+  <data name="FiltroClaro" xml:space="preserve">
+    <value>Filtro claro en modo claro</value>
+  </data>
+  <data name="CartoClaro" xml:space="preserve">
+    <value>CARTO (claro)</value>
+  </data>
+  <data name="Sevilla" xml:space="preserve">
+    <value>Sevilla</value>
+  </data>
+</root>

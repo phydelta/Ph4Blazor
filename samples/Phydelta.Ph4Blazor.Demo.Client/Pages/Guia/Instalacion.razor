@@ -1,0 +1,91 @@
+@page "/guia/instalacion"
+@inject IStringLocalizer<Instalacion> Localizador
+
+@* Guide (#38): packages and where they are installed from. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion")</p>
+
+<h2 class="h4 mt-5">@T["Requisitos"]</h2>
+<ul>
+  <li>@T.Html("RequisitoNet")</li>
+  <li>@T.Html("RequisitoProyecto")</li>
+</ul>
+
+<h2 class="h4 mt-5">@T["DesdeNuGet"]</h2>
+<p>@T.Html("DesdeNuGetDescripcion")</p>
+<BloqueDeCodigo Codigo="@CodigoInstalar" />
+<p class="mt-3">@T.Html("SoloLosQueUses")</p>
+
+<h2 class="h4 mt-5">@T["Paquetes"]</h2>
+<Table Small="true" Responsive="Breakpoint.ExtraSmall">
+  <thead>
+    <tr>
+      <th scope="col">@T["Paquete"]</th>
+      <th scope="col">@T["Contenido"]</th>
+    </tr>
+  </thead>
+  <tbody>
+    @foreach (var (paquete, clave) in Paquetes)
+    {
+      <tr>
+        <th scope="row"><code>@paquete</code></th>
+        <td>@T.Html(clave)</td>
+      </tr>
+    }
+  </tbody>
+</Table>
+
+<h2 class="h4 mt-5">@T["TemaPhoenix"]</h2>
+<p>@T.Html("TemaPhoenixDescripcion")</p>
+<BloqueDeCodigo Codigo="@CodigoNuGetConfig" />
+
+<h2 class="h4 mt-5">@T["Siguiente"]</h2>
+<p>@T.Html("SiguienteDescripcion")</p>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    // Package → key of its description.
+    private static readonly (string Paquete, string Clave)[] Paquetes =
+    [
+        ("Phydelta.Ph4Blazor", "PaqueteNucleo"),
+        ("Phydelta.Ph4Blazor.Themes.Bootstrap", "PaqueteBootstrap"),
+        ("Phydelta.Ph4Blazor.Themes.Phoenix", "PaqueteTemaPhoenix"),
+        ("Phydelta.Ph4Blazor.Icons", "PaqueteIconos"),
+        ("Phydelta.Ph4Blazor.Charts", "PaqueteGraficos"),
+        ("Phydelta.Ph4Blazor.Integrations.QuickGrid", "PaqueteQuickGrid"),
+        ("Phydelta.Ph4Blazor.Integrations.CodeEditor", "PaqueteEditorDeCodigo"),
+        ("Phydelta.Ph4Blazor.Integrations.Diagrams", "PaqueteDiagramas"),
+        ("Phydelta.Ph4Blazor.Integrations.Calendar", "PaqueteCalendario"),
+        ("Phydelta.Ph4Blazor.Integrations.Editor", "PaqueteEditor"),
+        ("Phydelta.Ph4Blazor.Integrations.Maps", "PaqueteMapas"),
+    ];
+
+    private const string CodigoInstalar = """
+        dotnet add package Phydelta.Ph4Blazor
+        dotnet add package Phydelta.Ph4Blazor.Themes.Bootstrap
+        """;
+
+    private const string CodigoNuGetConfig = """
+        <?xml version="1.0" encoding="utf-8"?>
+        <configuration>
+          <packageSources>
+            <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+            <add key="phydelta" value="https://<private-registry>/api/packages/phydelta/nuget/index.json" />
+          </packageSources>
+          <packageSourceMapping>
+            <packageSource key="phydelta">
+              <package pattern="Phydelta.Ph4Blazor.Themes.Phoenix" />
+            </packageSource>
+            <packageSource key="nuget.org">
+              <package pattern="*" />
+            </packageSource>
+          </packageSourceMapping>
+        </configuration>
+        """;
+}

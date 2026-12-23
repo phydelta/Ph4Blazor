@@ -1,0 +1,68 @@
+@inherits LayoutComponentBase
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Autenticacion
+@inject NavigationManager Navigation
+@inject IStringLocalizer<AuthDemoLayout> Localizador
+
+@* Layout of the demo's authentication pages (#30): the recommended pattern to use AuthLayout from @layout
+   (its own layout that sets the variant, the logo and the images). Here the variant comes from the URL
+   (autenticacion/{simple|tarjeta|dividido}/…) to show the three with the same pages. The images are the
+   demo's own (DemoImagenes, #120). *@
+<AuthLayout Variant="Variante" LogoHref="" LogoLabel="@T["LogoLabel"]" Wide="Ancha"
+            BackgroundImage="@Assets[Variante == AuthLayoutVariant.Card ? DemoImagenes.FondoMontanas : DemoImagenes.FondoMar]"
+            AsideBackgroundImage="@Assets[DemoImagenes.FondoCurvas]"
+            Aside="@(Variante == AuthLayoutVariant.Card ? Lateral(T) : null)"
+            AsideFooter="@(Variante == AuthLayoutVariant.Card ? Ilustracion : null)"
+            Logo="@(ConLogo ? Logo : null)" Style="padding-bottom: 3.5rem">
+  @Body
+</AuthLayout>
+
+@* Demo bar (not part of AuthLayout): back, render mode and theme. *@
+<div class="position-fixed bottom-0 start-0 end-0 z-3 bg-body-emphasis border-top border-translucent px-3 py-2 small">
+  <div class="d-flex flex-wrap align-items-center gap-3">
+    <a href="autenticacion">← @T["Volver"]</a>
+    <SelectorDeModo Ruta="@RutaActual" />
+    <SelectorDeIdioma Ruta="@RutaActual" />
+    <ThemeToggle />
+    <EstadoDeRender />
+  </div>
+</div>
+
+@code {
+    private AuthLayoutVariant Variante => DemoAuth.Variante(Navigation);
+
+    private string Pantalla => DemoAuth.Pantalla(Navigation);
+
+    // As in the reference template: a wide column in the simple variant for the verification and the
+    // passwords; no logo on the lock screen and on the signed-out page.
+    private bool Ancha => Pantalla is "verificacion" or "olvido" or "restablecer";
+
+    private bool ConLogo => Pantalla is not ("bloqueo" or "cerrar-sesion");
+
+    private string RutaActual => "/" + Navigation.ToBaseRelativePath(Navigation.Uri);
+
+    // Provisional mark (Phydelta symbol): ink in light mode, paper in dark mode.
+    private RenderFragment Logo => @<text><img class="d-dark-none" src="@Assets["img/marca/simbolo-tinta.svg"]" alt="" width="38" height="58" /><img class="d-light-none" src="@Assets["img/marca/simbolo-papel.svg"]" alt="" width="38" height="58" /></text>;
+
+    private TextosLocales T => new(Localizador);
+
+    private static RenderFragment Lateral(TextosLocales TL) =>
+        @<text>
+          <p class="mb-3 text-body-emphasis fs-7 fw-bold">Ph4Blazor</p>
+          <p class="text-body-tertiary">@TL["Lateral"]</p>
+          <ul class="list-unstyled mb-0 w-max-content w-md-auto">
+            @foreach (var ventaja in new[] { "Static SSR", TL["Interactivo"], TL["Accesible"] })
+            {
+              <li class="d-flex align-items-center">
+                <Icon Source="FeatherIcons.CheckCircle" Class="text-success me-2" />
+                <span class="text-body-tertiary fw-semibold">@ventaja</span>
+              </li>
+            }
+          </ul>
+        </text>;
+
+    private RenderFragment Ilustracion =>
+        @<text>
+          <img class="auth-title-box-img d-dark-none" src="@Assets[DemoImagenes.Acceso]" alt="" />
+          <img class="auth-title-box-img d-light-none" src="@Assets[DemoImagenes.AccesoOscuro]" alt="" />
+        </text>;
+}

@@ -1,0 +1,231 @@
+/*
+ * Phydelta.Ph4Blazor.Integrations.Editor (#35): look of the TinyMCE interface (Oxide / Oxide Dark skin), own design.
+ *
+ * Restrained and consistent with Bootstrap 5.3: it follows the active theme and dark mode without rebuilding, with the
+ * --p4b-theme-* variables (declared by the theme, if it has them) and, if they do not exist, the Bootstrap ones (--bs-*).
+ *
+ * CUSTOMIZATION. Each value comes from an own --p4b-editor-* variable with a fallback value inside the var() itself:
+ *   --p4b-editor-bg, --p4b-editor-ui-color, --p4b-editor-border-color, --p4b-editor-radius,
+ *   --p4b-editor-focus-shadow, --p4b-editor-toolbar-bg, --p4b-editor-toolbar-icon-color,
+ *   --p4b-editor-toolbar-icon-active-color, --p4b-editor-button-hover-bg, --p4b-editor-button-active-bg,
+ *   --p4b-editor-button-size, --p4b-editor-select-width, --p4b-editor-select-label-width,
+ *   --p4b-editor-menu-hover-bg, --p4b-editor-field-bg, --p4b-editor-label-color, --p4b-editor-overflow-bg,
+ *   --p4b-editor-backdrop-bg.
+ * These variables are NOT declared here (nor in .p4b-editor): whoever wants to change them declares them on :root or on an
+ * ancestor, and since this sheet gives them no value, they win regardless of the order in which the sheets load. TinyMCE's
+ * dialogs and menus hang from the <body> (outside .p4b-editor), which is why :root is the natural place.
+ *
+ * Oxide is added by TinyMCE after this sheet; to beat it without depending on the order, !important is used on what Oxide
+ * sets with high specificity. The TinyMceEditor.razor.js module loads it the first time an editor is created (a <link>
+ * from the same origin: compatible with style-src 'self'). The content of the editor (inside the iframe) uses
+ * tinymce-content.css.
+ */
+
+/* ------------------------------------------------------------------------------------------------------------------ */
+/* Container (IStyleProvider.RichTextEditor) and editor frame                                                           */
+/* ------------------------------------------------------------------------------------------------------------------ */
+
+.p4b-editor {
+  position: relative;
+}
+
+.p4b-editor .tox.tox-tinymce {
+  border: var(--p4b-theme-border-width, var(--bs-border-width, 1px)) solid var(--p4b-editor-border-color, var(--p4b-theme-border-color, var(--bs-border-color)));
+  border-radius: var(--p4b-editor-radius, var(--p4b-theme-border-radius, var(--bs-border-radius)));
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+/* Focus and validation on the frame (with :focus-within: the iframe is the element with focus while typing). */
+.p4b-editor .tox.tox-tinymce:focus-within {
+  border-color: var(--p4b-theme-primary, var(--bs-primary));
+  box-shadow: var(--p4b-editor-focus-shadow, 0 0 0 0.25rem rgba(var(--p4b-theme-primary-rgb, var(--bs-primary-rgb)), 0.25));
+}
+
+.p4b-editor.is-invalid .tox.tox-tinymce {
+  border-color: var(--p4b-theme-form-invalid-border-color, var(--bs-form-invalid-border-color));
+}
+
+.p4b-editor.is-invalid .tox.tox-tinymce:focus-within {
+  box-shadow: 0 0 0 0.25rem rgba(var(--p4b-theme-danger-rgb, var(--bs-danger-rgb)), 0.25);
+}
+
+.p4b-editor.is-valid .tox.tox-tinymce {
+  border-color: var(--p4b-theme-form-valid-border-color, var(--bs-form-valid-border-color));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p4b-editor .tox.tox-tinymce {
+    transition: none;
+  }
+}
+
+.tox .tox-edit-area {
+  font-family: var(--p4b-theme-font-sans-serif, var(--bs-font-sans-serif));
+}
+
+.tox .tox-edit-area__iframe {
+  background-color: var(--p4b-editor-bg, var(--p4b-theme-body-bg, var(--bs-body-bg))) !important;
+}
+
+/* Read-only and disabled: the background of the disabled controls. */
+.tox.tox-tinymce--disabled .tox-edit-area__iframe {
+  background-color: var(--p4b-theme-secondary-bg, var(--bs-secondary-bg)) !important;
+}
+
+/* ------------------------------------------------------------------------------------------------------------------ */
+/* Toolbar                                                                                                              */
+/* ------------------------------------------------------------------------------------------------------------------ */
+
+.tox .tox-editor-header,
+.tox .tox-editor-header .tox-menubar,
+.tox .tox-editor-header .tox-toolbar-overlord,
+.tox .tox-editor-header .tox-toolbar-overlord .tox-toolbar__primary,
+.tox .tox-toolbar--scrolling {
+  background-color: var(--p4b-editor-toolbar-bg, var(--p4b-theme-tertiary-bg, var(--bs-tertiary-bg))) !important;
+  background-image: none !important;
+}
+
+.tox .tox-tbtn {
+  height: var(--p4b-editor-button-size, 2rem) !important;
+  min-width: var(--p4b-editor-button-size, 2rem);
+  border-radius: calc(var(--p4b-editor-radius, var(--p4b-theme-border-radius, var(--bs-border-radius))) * 0.75);
+  background: transparent !important;
+}
+
+.tox .tox-tbtn:not(.tox-tbtn--select) {
+  width: var(--p4b-editor-button-size, 2rem) !important;
+}
+
+.tox .tox-tbtn.tox-tbtn--select {
+  width: var(--p4b-editor-select-width, auto) !important;
+}
+
+.tox .tox-tbtn.tox-tbtn--select .tox-tbtn__select-label {
+  width: var(--p4b-editor-select-label-width, 7em);
+  color: var(--p4b-editor-ui-color, var(--p4b-theme-body-color, var(--bs-body-color)));
+}
+
+.tox .tox-tbtn svg {
+  fill: var(--p4b-editor-toolbar-icon-color, var(--p4b-theme-secondary-color, var(--bs-secondary-color))) !important;
+}
+
+.tox .tox-tbtn:hover,
+.tox .tox-tbtn:focus {
+  background: var(--p4b-editor-button-hover-bg, var(--p4b-theme-secondary-bg, var(--bs-secondary-bg))) !important;
+}
+
+.tox .tox-tbtn--enabled,
+.tox .tox-tbtn--enabled:hover,
+.tox .tox-tbtn--enabled:focus {
+  background: var(--p4b-editor-button-active-bg, var(--p4b-theme-secondary-bg, var(--bs-secondary-bg))) !important;
+}
+
+.tox .tox-tbtn--enabled svg {
+  fill: var(--p4b-editor-toolbar-icon-active-color, var(--p4b-theme-emphasis-color, var(--bs-emphasis-color))) !important;
+}
+
+.tox .tox-tbtn:focus-visible {
+  outline: 2px solid var(--p4b-theme-primary, var(--bs-primary));
+  outline-offset: 1px;
+}
+
+.tox .tox-toolbar__overflow {
+  background-color: var(--p4b-editor-overflow-bg, var(--p4b-theme-tertiary-bg, var(--bs-tertiary-bg))) !important;
+  background-image: none !important;
+}
+
+/* ------------------------------------------------------------------------------------------------------------------ */
+/* Menus and dialogs (hang from the <body>: .tox-tinymce-aux)                                                           */
+/* ------------------------------------------------------------------------------------------------------------------ */
+
+.tox .tox-menu,
+.tox .tox-dialog {
+  border-radius: var(--p4b-editor-radius, var(--p4b-theme-border-radius, var(--bs-border-radius))) !important;
+  border-color: var(--p4b-theme-border-color-translucent, var(--bs-border-color-translucent)) !important;
+  background-color: var(--p4b-editor-bg, var(--p4b-theme-body-bg, var(--bs-body-bg))) !important;
+}
+
+.tox .tox-dialog__header,
+.tox .tox-dialog__footer {
+  background-color: var(--p4b-editor-bg, var(--p4b-theme-body-bg, var(--bs-body-bg))) !important;
+  border-color: var(--p4b-theme-border-color-translucent, var(--bs-border-color-translucent)) !important;
+}
+
+.tox .tox-dialog__title,
+.tox .tox-dialog__body,
+.tox .tox-dialog__body-nav-item,
+.tox .tox-checkbox__label,
+.tox .tox-icon,
+.tox .tox-button--naked {
+  color: var(--p4b-editor-ui-color, var(--p4b-theme-body-color, var(--bs-body-color))) !important;
+}
+
+.tox .tox-dialog__body-nav-item--active {
+  color: var(--p4b-theme-primary, var(--bs-primary)) !important;
+  border-color: var(--p4b-theme-primary, var(--bs-primary)) !important;
+}
+
+.tox .tox-collection--list .tox-collection__item {
+  background-color: transparent !important;
+  color: var(--p4b-editor-ui-color, var(--p4b-theme-body-color, var(--bs-body-color))) !important;
+}
+
+.tox .tox-collection__item--active,
+.tox .tox-collection--list .tox-collection__item--active {
+  background-color: var(--p4b-editor-menu-hover-bg, var(--p4b-theme-secondary-bg, var(--bs-secondary-bg))) !important;
+}
+
+.tox .tox-label {
+  color: var(--p4b-editor-label-color, var(--p4b-theme-body-color, var(--bs-body-color))) !important;
+}
+
+.tox .tox-textfield,
+.tox .tox-textarea,
+.tox .tox-listbox {
+  background-color: var(--p4b-editor-field-bg, var(--p4b-theme-body-bg, var(--bs-body-bg))) !important;
+  color: var(--p4b-editor-ui-color, var(--p4b-theme-body-color, var(--bs-body-color))) !important;
+  border-color: var(--p4b-editor-border-color, var(--p4b-theme-border-color, var(--bs-border-color))) !important;
+}
+
+.tox .tox-textfield:focus,
+.tox .tox-textarea:focus {
+  border-color: var(--p4b-theme-primary, var(--bs-primary)) !important;
+  box-shadow: var(--p4b-editor-focus-shadow, 0 0 0 0.25rem rgba(var(--p4b-theme-primary-rgb, var(--bs-primary-rgb)), 0.25)) !important;
+}
+
+.tox .tox-listbox.tox-listbox--select:focus {
+  box-shadow: none !important;
+}
+
+.tox .tox-button--naked:hover:not(:disabled) {
+  background-color: var(--p4b-editor-button-hover-bg, var(--p4b-theme-secondary-bg, var(--bs-secondary-bg))) !important;
+  border-color: var(--p4b-theme-border-color-translucent, var(--bs-border-color-translucent)) !important;
+}
+
+/* Dialog buttons: the primary and the secondary one. */
+.tox .tox-button:not(.tox-button--naked):not(.tox-button--secondary) {
+  background-color: var(--p4b-theme-primary, var(--bs-primary)) !important;
+  border-color: var(--p4b-theme-primary, var(--bs-primary)) !important;
+  color: #fff !important;
+  border-radius: var(--p4b-editor-radius, var(--p4b-theme-border-radius, var(--bs-border-radius))) !important;
+}
+
+.tox .tox-button:not(.tox-button--naked):not(.tox-button--secondary):hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.tox .tox-button--secondary {
+  background-color: var(--p4b-theme-secondary-bg, var(--bs-secondary-bg)) !important;
+  border-color: var(--p4b-theme-border-color, var(--bs-border-color)) !important;
+  color: var(--p4b-editor-ui-color, var(--p4b-theme-body-color, var(--bs-body-color))) !important;
+  border-radius: var(--p4b-editor-radius, var(--p4b-theme-border-radius, var(--bs-border-radius))) !important;
+}
+
+.tox .tox-button--secondary:hover:not(:disabled) {
+  background-color: var(--p4b-theme-tertiary-bg, var(--bs-tertiary-bg)) !important;
+}
+
+.tox .tox-dialog-wrap__backdrop {
+  background-color: var(--p4b-editor-backdrop-bg, #000) !important;
+  opacity: 0.5;
+}

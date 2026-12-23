@@ -1,0 +1,21 @@
+@namespace Phydelta.Ph4Blazor
+@typeparam TValue
+@inherits Ph4ComponentBase
+
+<div class="@CombineClass(StyleProvider.FormCheck(Inline ?? Group?.Inline ?? false))" style="@CombineStyle((string?)null)">
+  <InputRadio TValue="TValue" @attributes="AdditionalAttributes" id="@RadioId" class="@InputClassValue" Value="@Value"
+              aria-describedby="@DescribedBy" disabled="@(Group?.IsGroupDisabled == true ? true : GetAdditionalAttribute("disabled"))" />
+  @if (ChildContent is not null || !string.IsNullOrEmpty(Label))
+  {
+    <label class="@StyleProvider.FormCheckLabel()" for="@RadioId">
+      @if (ChildContent is not null)
+      {
+        @ChildContent
+      }
+      else
+      {
+        @Label
+      }
+    </label>
+  }
+</div>

@@ -1,0 +1,41 @@
+@namespace Phydelta.Ph4Blazor
+@typeparam TItem
+@inherits Ph4ComponentBase
+@implements IAsyncDisposable
+
+@{
+  var vista = BuildView();
+  var interactivo = Interactive;
+}
+<div @ref="_element" @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.SortableList(Orientation, vista.Count == 0))"
+     style="@CombineStyle((string?)null)" role="list" aria-label="@(AriaLabel ?? GetAdditionalAttribute("aria-label"))"
+     data-p4b-sortable="@ListId" data-p4b-sortable-group="@Group"
+     data-p4b-sortable-horizontal="@(Orientation == Orientation.Horizontal ? "" : null)"
+     data-p4b-sortable-handles="@(Handle ? "" : null)"
+     data-p4b-sortable-disabled="@(Disabled || !interactivo ? "" : null)">
+  @foreach (var entrada in vista)
+  {
+    var item = entrada.Item;
+    var deshabilitado = IsItemDisabled(item);
+    var habilitado = interactivo && !Disabled && !deshabilitado;
+    var foco = habilitado && !Handle;
+    <div @key="KeyOf(item)" role="listitem" class="@ItemClassValue(entrada.State, foco)"
+         data-p4b-sortable-item=""
+         data-p4b-sortable-moving="@(entrada.State is SortableItemState.Normal ? null : "")"
+         data-p4b-sortable-grabbed="@(entrada.State is SortableItemState.Grabbed ? "" : null)"
+         data-p4b-sortable-disabled="@(deshabilitado ? "" : null)"
+         data-p4b-sortable-focus="@(foco ? "" : null)"
+         tabindex="@(foco ? "0" : null)"
+         aria-roledescription="@(foco ? RoleDescription : null)"
+         aria-describedby="@(foco ? InstructionsId : null)"
+         aria-disabled="@(interactivo && deshabilitado ? "true" : null)"
+         aria-hidden="@(entrada.State is SortableItemState.Hidden ? "true" : null)">
+      <CascadingValue Value="ContextFor(habilitado)">@ItemTemplate?.Invoke(item)</CascadingValue>
+    </div>
+  }
+</div>
+@if (interactivo)
+{
+  <div id="@InstructionsId" class="@StyleProvider.VisuallyHidden()">@(Instructions ?? GetText(Ph4TextKeys.SortableInstructions))</div>
+  <div class="@StyleProvider.VisuallyHidden()" aria-live="assertive" aria-atomic="true">@_announcement</div>
+}

@@ -1,0 +1,48 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@implements IDisposable
+
+@if (!string.IsNullOrWhiteSpace(Keys))
+{
+  <Hotkey Keys="@Keys" Description="@(HotkeyDescription ?? GetText(Ph4TextKeys.HotkeysHelpHotkeyDescription))" Group="@HotkeyGroup" Global="true" OnPressed="ShowAsync" />
+}
+<Modal @attributes="AdditionalAttributes" Id="@Id" Class="@Class" Style="@Style" Visible="_visible"
+       VisibleChanged="OnVisibleChangedAsync" Size="Size" Scrollable="true">
+  <ModalHeader CloseLabel="@CloseLabel">
+    <ModalTitle>@(Title ?? GetText(Ph4TextKeys.HotkeysHelpTitle))</ModalTitle>
+  </ModalHeader>
+  <ModalBody>
+    @{ var grupos = Groups; }
+    @if (grupos.Count == 0)
+    {
+      <p>@(EmptyText ?? GetText(Ph4TextKeys.HotkeysHelpEmpty))</p>
+    }
+    else
+    {
+      foreach (var grupo in grupos)
+      {
+        if (grupo.Key is not null)
+        {
+          <h3 class="@StyleProvider.HotkeysHelpGroup()">@grupo.Key</h3>
+        }
+        <table class="@StyleProvider.HotkeysHelpTable()">
+          <thead class="@StyleProvider.VisuallyHidden()">
+            <tr>
+              <th scope="col">@(DescriptionHeader ?? GetText(Ph4TextKeys.HotkeysHelpDescriptionHeader))</th>
+              <th scope="col">@(KeysHeader ?? GetText(Ph4TextKeys.HotkeysHelpKeysHeader))</th>
+            </tr>
+          </thead>
+          <tbody>
+            @foreach (var atajo in grupo)
+            {
+              <tr>
+                <td>@(atajo.Description ?? atajo.Combination.ToString())</td>
+                <td class="@StyleProvider.HotkeysHelpKeys()"><KeyboardShortcut Combination="atajo.Combination" /></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    }
+  </ModalBody>
+</Modal>

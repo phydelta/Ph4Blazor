@@ -1,0 +1,67 @@
+@using Phydelta.Ph4Blazor.Tests.Infrastructure
+@inherits Ph4BlazorTestContext
+
+@* SectionTitle (#32, WidgetSectionTitle of the Phoenix theme). *@
+
+@code {
+    [Fact]
+    public void Render_Full_IconHeadingWithLineAndSubtitle()
+    {
+        var cut = Render(@<SectionTitle Title="Number Stats &amp; Charts" Subtitle="You can easily show your stats.">
+                            <Icon><i class="porcentaje"></i></Icon>
+                          </SectionTitle>);
+
+        cut.MarkupMatches("""
+            <div class="d-flex">
+              <span class="me-2" aria-hidden="true"><i class="porcentaje"></i></span>
+              <div class="col">
+                <h3 class="mb-0 text-primary position-relative fw-bold">
+                  <span class="bg-body pe-2">Number Stats &amp; Charts</span>
+                  <span class="border border-primary position-absolute top-50 translate-middle-y w-100 start-0 z-n1" aria-hidden="true"></span>
+                </h3>
+                <p class="mb-0">You can easily show your stats.</p>
+              </div>
+            </div>
+            """);
+    }
+
+    [Fact]
+    public void Render_ColorLevelAndTextClass_AreApplied()
+    {
+        var cut = Render(@<SectionTitle Title="Otros" Color="Color.Success" HeadingLevel="2" TextClass="bg-body-emphasis" />);
+
+        var encabezado = cut.Find("h2");
+        encabezado.ShouldHaveClasses("text-success");
+        cut.Find("h2 > span").ShouldHaveClasses("bg-body", "pe-2", "bg-body-emphasis");
+        cut.Find("h2 > span[aria-hidden]").ShouldHaveClasses("border-success");
+        Assert.Empty(cut.FindAll("p"));
+    }
+
+    [Fact]
+    public void Render_ColorNotFromTheme_Throws()
+    {
+        Assert.Throws<InvalidOperationException>(() => Render(@<SectionTitle Title="T" Color="Color.Body" />));
+    }
+
+    [Fact]
+    public void Render_ClassStyleAndAttributes_CombineInRoot()
+    {
+        var cut = Render(@<SectionTitle Id="stats" Class="mb-5 d-flex" Style="padding-top: 2rem" data-seccion="1" Title="T" />);
+
+        var raiz = cut.Find("#stats");
+        raiz.ShouldHaveClasses("d-flex", "mb-5").ShouldHaveNoDuplicateClasses();
+        Assert.Equal("padding-top: 2rem", raiz.GetAttribute("style"));
+        Assert.Equal("1", raiz.GetAttribute("data-seccion"));
+    }
+
+    [Fact]
+    public void Render_StaticSsr_SameMarkupWithoutJs()
+    {
+        UsarStaticSsr();
+
+        var cut = Render(@<SectionTitle Title="T"><TitleContent>Con <em>marcado</em></TitleContent></SectionTitle>);
+
+        cut.Find("h3 > span > em").MarkupMatches("<em>marcado</em>");
+        Assert.Empty(JSInterop.Invocations);
+    }
+}

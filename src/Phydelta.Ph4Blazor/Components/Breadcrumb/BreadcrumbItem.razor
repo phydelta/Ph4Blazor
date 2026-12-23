@@ -1,0 +1,14 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<li @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.BreadcrumbItem(Active))"
+    style="@CombineStyle((string?)null)" aria-current="@(Active ? "page" : null)">
+  @if (Active || Href is null)
+  {
+    @ChildContent
+  }
+  else
+  {
+    <a href="@Href">@ChildContent</a>
+  }
+</li>

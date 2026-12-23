@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- Server of the demo (Blazor Web App): Static SSR by default and Auto interactivity per page. -->
+
+  <PropertyGroup>
+    <!-- The demo's own resources (ADR-018): English goes in the assembly and Spanish in the es/ satellite. -->
+    <NeutralLanguage>en</NeutralLanguage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Phydelta.Ph4Blazor.Demo.Client/Phydelta.Ph4Blazor.Demo.Client.csproj" />
+  </ItemGroup>
+
+</Project>

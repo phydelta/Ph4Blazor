@@ -1,0 +1,130 @@
+@inject IStringLocalizer<PasosDelAlta> Localizador
+
+@* The four steps of the demo wizard: Account, Personal data, Billing and the final step. A component of its own can contain the
+   WizardStep: the Wizard receives them in cascade. *@
+
+<WizardStep Title="@T["PasoCuenta"]" Icon="@Icono(0)">
+  <FormField Label="@T["Nombre"]" InputId="@($"{Prefijo}-nombre")" Class="mb-2" BottomMargin="false">
+    <FormInput @bind-Value="Modelo.Nombre" placeholder="Pablo Romero" autocomplete="username" />
+  </FormField>
+  <FormField Label="@T["EmailObligatorio"]" InputId="@($"{Prefijo}-email")" Class="mb-2" BottomMargin="false">
+    <FormInput Type="email" @bind-Value="Modelo.Email" placeholder="@T["DireccionDeEmail"]" autocomplete="email" />
+  </FormField>
+  <div class="row g-3 mb-3">
+    <FormField Label="@T["ContrasenaObligatoria"]" InputId="@($"{Prefijo}-clave")" Class="col-sm-6" BottomMargin="false">
+      <FormInput Type="password" @bind-Value="Modelo.Clave" placeholder="@T["Contrasena"]" autocomplete="new-password" />
+    </FormField>
+    <FormField Label="@T["ConfirmarContrasenaObligatoria"]" InputId="@($"{Prefijo}-confirmar")" Class="col-sm-6" BottomMargin="false">
+      <FormInput Type="password" @bind-Value="Modelo.ConfirmarClave" placeholder="@T["ConfirmarContrasena"]" autocomplete="new-password" />
+    </FormField>
+  </div>
+  <FormCheck @bind-Value="Modelo.Acepto" id="@($"{Prefijo}-acepto")">
+    @T.Html("AceptoLosTerminos")
+  </FormCheck>
+</WizardStep>
+
+<WizardStep Title="@T["PasoPersonal"]" Icon="@Icono(1)">
+  <div class="row g-4 mb-4">
+    <div class="col-md-auto">
+      <Avatar Size="AvatarSize.ExtraLarge4" Src="@Assets[DemoImagenes.Avatar1]" Alt="@T["FotoDePerfil"]" />
+    </div>
+    <div class="col-md">
+      <FormField Label="@T["SubeFoto"]" InputId="@($"{Prefijo}-foto")" BottomMargin="false"
+                 Help="@T["AyudaFoto"]">
+        <FormFile accept="image/jpeg" />
+      </FormField>
+    </div>
+  </div>
+  <FormField Label="@T["Genero"]" InputId="@($"{Prefijo}-genero")" Class="mb-2" BottomMargin="false">
+    <FormSelect @bind-Value="Modelo.Genero">
+      <option value="">@T["EligeGenero"]</option>
+      <option value="hombre">@T["Hombre"]</option>
+      <option value="mujer">@T["Mujer"]</option>
+      <option value="otro">@T["Otro"]</option>
+    </FormSelect>
+  </FormField>
+  <FormField Label="@T["Telefono"]" InputId="@($"{Prefijo}-telefono")" Class="mb-2" BottomMargin="false">
+    <FormInput Type="tel" @bind-Value="Modelo.Telefono" placeholder="@T["Telefono"]" autocomplete="tel" />
+  </FormField>
+  <FormField Label="@T["FechaDeNacimiento"]" InputId="@($"{Prefijo}-nacimiento")" Class="mb-2" BottomMargin="false">
+    <FormDate @bind-Value="Modelo.FechaDeNacimiento" />
+  </FormField>
+  <FormField Label="@T["Direccion"]" InputId="@($"{Prefijo}-direccion")" Class="mb-2" BottomMargin="false">
+    <FormTextArea @bind-Value="Modelo.Direccion" rows="4" />
+  </FormField>
+</WizardStep>
+
+<WizardStep Title="@T["PasoFacturacion"]" Icon="@Icono(2)">
+  <div class="row gx-3 gy-2 mb-2">
+    <FormField Label="@T["NumeroDeTarjeta"]" InputId="@($"{Prefijo}-tarjeta")" Class="col-6" BottomMargin="false">
+      <FormInput @bind-Value="Modelo.NumeroDeTarjeta" placeholder="XXXX XXXX XXXX XXXX" inputmode="numeric" autocomplete="cc-number" />
+    </FormField>
+    <FormField Label="@T["Titular"]" InputId="@($"{Prefijo}-titular")" Class="col-6" BottomMargin="false">
+      <FormInput @bind-Value="Modelo.Titular" placeholder="John Doe" autocomplete="cc-name" />
+    </FormField>
+    <FormField Label="@T["Pais"]" InputId="@($"{Prefijo}-pais")" Class="col-6" BottomMargin="false">
+      <FormSelect @bind-Value="Modelo.Pais">
+        <option value="">@T["EligePais"]</option>
+        @foreach (var (valor, nombre) in PaisesOrdenados)
+        {
+          <option value="@valor" translate="@(AltaEnPasos.EsNombrePropio(valor) ? "no" : null)">@nombre</option>
+        }
+      </FormSelect>
+    </FormField>
+    <FormField Label="@T["CodigoPostal"]" InputId="@($"{Prefijo}-cp")" Class="col-6" BottomMargin="false">
+      <FormInput @bind-Value="Modelo.CodigoPostal" placeholder="1234" autocomplete="postal-code" />
+    </FormField>
+    <FormField Label="@T["Caducidad"]" InputId="@($"{Prefijo}-caducidad")" Class="col-6" BottomMargin="false">
+      <FormInput @bind-Value="Modelo.Caducidad" placeholder="15/2024" autocomplete="cc-exp" />
+    </FormField>
+    <FormField Label="@T["Cvv"]" InputId="@($"{Prefijo}-cvv")" Class="col-6" BottomMargin="false">
+      <FormInput @bind-Value="Modelo.Cvv" placeholder="123" maxlength="3" inputmode="numeric" autocomplete="cc-csc" />
+    </FormField>
+  </div>
+</WizardStep>
+
+<WizardStep Title="@T["PasoHecho"]" Icon="@Icono(3)" Final="true">
+  <div class="row flex-center pb-8 pt-4 gx-3 gy-4">
+    <div class="col-12 col-sm-auto">
+      <div class="text-center text-sm-start">
+        <img class="d-dark-none" src="@Assets[DemoImagenes.Hecho]" alt="" width="220" />
+        <img class="d-light-none" src="@Assets[DemoImagenes.HechoOscuro]" alt="" width="220" />
+      </div>
+    </div>
+    <div class="col-12 col-sm-auto">
+      <div class="text-center text-sm-start">
+        <h5 class="mb-3">@T["HechoTitulo"]</h5>
+        <p class="text-body-emphasis fs-9">@T["YaPuedesAcceder"]<br />@T["CuandoYDondeQuieras"]</p>
+        <WizardResetButton Class="px-6" />
+      </div>
+    </div>
+  </div>
+</WizardStep>
+
+@code {
+    // The value of each country is its name in AltaEnPasos.Paises and the text, the key NombrePais{position}; the list is
+    // sorted by the name translated in the language of the page.
+    private IEnumerable<(string Valor, string Nombre)> PaisesOrdenados =>
+        AltaEnPasos.Paises.Select((pais, i) => (pais, T[$"NombrePais{i}"]))
+            .OrderBy(p => p.Item2, StringComparer.Create(T.CulturaDeLosTextos, ignoreCase: true));
+
+    // Icons of the horizontal and the vertical header of the wizard.
+    private static readonly string[] IconosHorizontales = ["lock", "user", "file-lines", "check"];
+    private static readonly string[] IconosVerticales = ["file", "location-dot", "mug-saucer", "images"];
+
+    /// <summary>Wizard data.</summary>
+    [Parameter, EditorRequired] public AltaEnPasos Modelo { get; set; } = default!;
+
+    /// <summary>Prefix of the <c>id</c>s of the fields (there are three wizards on the page).</summary>
+    [Parameter, EditorRequired] public string Prefijo { get; set; } = "";
+
+    /// <summary>Icons of the vertical wizard.</summary>
+    [Parameter] public bool Vertical { get; set; }
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private RenderFragment Icono(int paso) =>
+        @<Icon Source="@FontAwesomeIcons.Solid((Vertical ? IconosVerticales : IconosHorizontales)[paso])" />;
+}

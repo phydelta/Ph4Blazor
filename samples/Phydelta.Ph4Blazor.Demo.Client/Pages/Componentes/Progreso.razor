@@ -1,0 +1,97 @@
+@page "/componentes/progreso"
+@inject IStringLocalizer<Progreso> Localizador
+
+@* Static SSR, with the Bootstrap 5.3 markup (role="progressbar" on the .progress; stacked with .progress-stacked). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<Ejemplo Titulo="@T["EjemploBasico"]" Codigo="@CodigoBasico">
+  <ProgressBar Value="70" Height="15px" AriaLabel="@T["EjemploBasico"]" />
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Etiqueta"]" Codigo="@CodigoEtiqueta">
+  <ProgressBar Value="50" Height="15px" ShowValue="true" BarClass="rounded-3" AriaLabel="@T["ConEtiqueta"]" />
+  <ProgressBar Value="3" Max="4" Height="15px" Class="mt-3" AriaLabel="@T["Pasos"]">@T["PasoDe", 3, 4]</ProgressBar>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Altura"]" Codigo="@CodigoAltura">
+  <ProgressBar Value="70" Height="1px" Class="mb-3" AriaLabel="@T["AlturaPx", 1]" />
+  <ProgressBar Value="70" Height="10px" Class="mb-3" AriaLabel="@T["AlturaPx", 10]" />
+  <ProgressBar Value="70" Height="20px" AriaLabel="@T["AlturaPx", 20]" />
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Fondo"]" Codigo="@CodigoFondo">
+  @foreach (var (color, valor) in Fondos)
+  {
+    <ProgressBar Value="valor" Color="color" Height="15px" Class="mb-3" AriaLabel="@NombreDelColor(color)" />
+  }
+</Ejemplo>
+
+<Ejemplo Titulo="@T["RayasYAnimacion"]" Codigo="@CodigoRayas">
+  <ProgressBar Value="40" Striped="true" Class="mb-3" AriaLabel="@T["ConRayas"]" />
+  <ProgressBar Value="60" Color="Color.Success" Animated="true" AriaLabel="@T["Animada"]" />
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Apiladas"]" Codigo="@CodigoApiladas">
+  <Progress Height="15px">
+    <ProgressBar Value="15" AriaLabel="@T["SegmentoUno"]" />
+    <ProgressBar Value="30" Color="Color.Success" AriaLabel="@T["SegmentoDos"]" />
+    <ProgressBar Value="20" Color="Color.Info" AriaLabel="@T["SegmentoTres"]" />
+  </Progress>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(ProgressBar)" />
+<TablaDeParametros Tipo="typeof(Progress)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private static readonly (Color, double)[] Fondos =
+        [(Color.Success, 30), (Color.Info, 40), (Color.Warning, 50), (Color.Danger, 60)];
+
+    private const string CodigoBasico = """
+        <ProgressBar Value="70" Height="15px" AriaLabel="Basic example" />
+        """;
+
+    private const string CodigoEtiqueta = """
+        <ProgressBar Value="50" ShowValue="true" />
+        <ProgressBar Value="3" Max="4" Class="mt-3">Step 3 of 4</ProgressBar>
+        """;
+
+    private const string CodigoAltura = """
+        <ProgressBar Value="70" Height="1px" Class="mb-3" />
+        <ProgressBar Value="70" Height="10px" Class="mb-3" />
+        <ProgressBar Value="70" Height="20px" />
+        """;
+
+    private const string CodigoFondo = """
+        <ProgressBar Value="30" Color="Color.Success" Class="mb-3" />
+        <ProgressBar Value="60" Color="Color.Danger" Class="mb-3" />
+        """;
+
+    private const string CodigoRayas = """
+        <ProgressBar Value="40" Striped="true" />
+        <ProgressBar Value="60" Color="Color.Success" Animated="true" />
+        """;
+
+    private const string CodigoApiladas = """
+        <Progress Height="15px">
+          <ProgressBar Value="15" AriaLabel="Segment one" />
+          <ProgressBar Value="30" Color="Color.Success" AriaLabel="Segment two" />
+          <ProgressBar Value="20" Color="Color.Info" AriaLabel="Segment three" />
+        </Progress>
+        """;
+
+    private string NombreDelColor(Color color) => color switch
+    {
+        _ when color == Color.Success => T["ColorExito"],
+        _ when color == Color.Info => T["ColorInformacion"],
+        _ when color == Color.Warning => T["ColorAviso"],
+        _ => T["ColorPeligro"],
+    };
+}

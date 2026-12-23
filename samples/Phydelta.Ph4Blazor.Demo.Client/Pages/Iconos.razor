@@ -1,0 +1,140 @@
+@page "/iconos"
+@inject IStringLocalizer<Iconos> Localizador
+
+@* Icons from Feather, Font Awesome and Unicons. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Introduccion", FeatherIconCatalog.All.Count, FeatherIcons.Version, RendererInfo.Name)
+</p>
+
+<section aria-labelledby="ejemplo">
+  <h2 id="ejemplo">@T["Ejemplo"]</h2>
+  <p>@T.Html("DescripcionEjemplo")</p>
+  <div class="iconos-ejemplo">
+    <Icon Source="FeatherIcons.Bell" Color="Color.Danger" Style="height: 70px; width: 70px" Title="@T["Notificaciones"]" />
+    <span>
+      <Icon Source="FeatherIcons.Star" Size="IconSize.Small" />
+      <Icon Source="FeatherIcons.Star" />
+      <Icon Source="FeatherIcons.Star" Size="IconSize.Large" />
+      <Icon Source="FeatherIcons.Star" Size="IconSize.Double" />
+      <Icon Source="FeatherIcons.Star" Size="IconSize.Triple" Color="Color.Warning" />
+    </span>
+  </div>
+  <BloqueDeCodigo Codigo="@CodigoFeather" />
+</section>
+
+<section aria-labelledby="fontawesome">
+  <h2 id="fontawesome">FontAwesome Free</h2>
+  <p>@T.Html("RequiereHoja")</p>
+  <div class="iconos-ejemplo">
+    <Icon Source='@FontAwesomeIcons.Solid("bell")' Color="Color.Danger" Size="IconSize.Double" />
+    <Icon Source='@FontAwesomeIcons.Solid("house")' Size="IconSize.Double" Title="@T["Inicio"]" />
+    <Icon Source='@FontAwesomeIcons.Regular("envelope")' Size="IconSize.Double" />
+    <Icon Source='@FontAwesomeIcons.Brands("github")' Size="IconSize.Double" />
+    @* Version 5 classes (those of the reference template): they keep working with 7. *@
+    <Icon Source='@IconSource.Css("fas fa-home")' Size="IconSize.Double" Color="Color.Primary" />
+  </div>
+  <BloqueDeCodigo Codigo="@CodigoFontAwesome" />
+</section>
+
+<section aria-labelledby="unicons">
+  <h2 id="unicons">Unicons</h2>
+  <p>@T.Html("Unicons")</p>
+  <BloqueDeCodigo Codigo="@CodigoUnicons" />
+</section>
+
+<section aria-labelledby="feather">
+  <div class="iconos-cabecera">
+    <h2 id="feather">Feather</h2>
+    @if (AssignedRenderMode is null && !RendererInfo.IsInteractive)
+    {
+      @* Static SSR: degradation with a GET form (?q=), as in the .NET documentation. *@
+      <form method="get" action="iconos" class="d-flex gap-2" role="search">
+        <label>
+          <span class="visually-hidden">@T["BuscarIconos"]</span>
+          <input type="search" name="q" class="form-control" placeholder="@T["BuscarPlaceholder"]"
+                 aria-controls="lista-iconos" value="@busqueda" />
+        </label>
+        <Button Type="ButtonType.Submit" Variant="ButtonVariant.Neutral" Color="Color.Secondary">@T["Buscar"]</Button>
+      </form>
+    }
+    else
+    {
+      <label>
+        <span class="visually-hidden">@T["BuscarIconos"]</span>
+        <input type="search" class="form-control" placeholder="@T["BuscarPlaceholder"]" aria-controls="lista-iconos"
+               @bind="busqueda" @bind:event="oninput" @bind:after="Filtrar" />
+      </label>
+    }
+  </div>
+
+  <p role="status">@ResultadoTexto</p>
+
+  @if (resultados.Count == 0)
+  {
+    <p class="iconos-vacio">@T["NoEncontrado"]</p>
+  }
+  else
+  {
+    <ul id="lista-iconos" class="iconos-lista">
+      @foreach (var icono in resultados)
+      {
+        <li @key="icono.Name">
+          <Icon Source="icono.Source" Size="IconSize.Double" />
+          <span class="iconos-nombre" translate="no">@icono.Name</span>
+          <input type="text" class="form-control form-control-sm font-monospace text-center" readonly value="FeatherIcons.@icono.MemberName"
+                 aria-label="@T["CodigoDelIcono", icono.Name]" translate="no" />
+        </li>
+      }
+    </ul>
+  }
+</section>
+
+<TablaDeParametros Tipo="typeof(Icon)" />
+
+@code {
+    private const string CodigoFeather = """
+        <Icon Source="FeatherIcons.Bell" Color="Color.Danger" Style="height: 70px; width: 70px" Title="Notifications" />
+        <Icon Source="FeatherIcons.Star" Size="IconSize.Large" />
+        """;
+
+    private const string CodigoFontAwesome = """
+        <Icon Source='@FontAwesomeIcons.Solid("house")' Title="Home" />
+        <Icon Source='@FontAwesomeIcons.Brands("github")' />
+        """;
+
+    private const string CodigoUnicons = """
+        <link rel="stylesheet" href="@UniconsIcons.CdnStylesheet" />
+        <Icon Source='@UniconsIcons.Line("bell")' />
+        """;
+
+    private string busqueda = string.Empty;
+    private IReadOnlyList<IconCatalogEntry> resultados = FeatherIconCatalog.All;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    /// <summary>Initial search (<c>?q=</c>): used by the Static SSR form.</summary>
+    [SupplyParameterFromQuery(Name = "q")]
+    public string? Consulta { get; set; }
+
+    protected override void OnInitialized()
+    {
+        if (!string.IsNullOrWhiteSpace(Consulta))
+        {
+            busqueda = Consulta;
+            Filtrar();
+        }
+    }
+
+    private string ResultadoTexto => resultados.Count == FeatherIconCatalog.All.Count
+        ? T["ResultadosIconos", resultados.Count]
+        : T["ResultadosDe", resultados.Count, FeatherIconCatalog.All.Count];
+
+    private void Filtrar() => resultados = FeatherIconCatalog.Search(busqueda).ToList();
+}

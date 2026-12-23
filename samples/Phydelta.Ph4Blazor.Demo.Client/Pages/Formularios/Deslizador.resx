@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Slider · Forms · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Slider</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;RangeSlider&lt;/code&gt; replaces &lt;a href="https://refreshless.com/nouislider/"&gt;noUiSlider&lt;/a&gt;: single (&lt;code&gt;@bind-Value&lt;/code&gt;) or double (&lt;code&gt;@bind-Lower&lt;/code&gt; and &lt;code&gt;@bind-Upper&lt;/code&gt;), with tooltips, marks and the theme styles. Each handle is a native &lt;code&gt;&amp;lt;input type="range"&amp;gt;&lt;/code&gt; (keyboard, touch and screen readers). Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploPorDefecto" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="EjemploPorDefectoDescripcion" xml:space="preserve">
+    <value>Like the noUiSlider of the reference template: from 0 to 100, step 1 and a tooltip when hovering, dragging or focusing.</value>
+  </data>
+  <data name="Volumen" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="VolumenEstado" xml:space="preserve">
+    <value>Volume: {0}</value>
+  </data>
+  <data name="EjemploIntervalo" xml:space="preserve">
+    <value>Range</value>
+  </data>
+  <data name="EjemploIntervaloDescripcion" xml:space="preserve">
+    <value>Two handles that do not cross; &lt;code&gt;Immediate&lt;/code&gt; updates the values while dragging.</value>
+  </data>
+  <data name="IntervaloEstado" xml:space="preserve">
+    <value>From {0} to {1}</value>
+  </data>
+  <data name="EjemploColores" xml:space="preserve">
+    <value>Colors</value>
+  </data>
+  <data name="Primario" xml:space="preserve">
+    <value>Primary</value>
+  </data>
+  <data name="Exito" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="Informacion" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="Aviso" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="Peligro" xml:space="preserve">
+    <value>Danger</value>
+  </data>
+  <data name="EjemploEstilos" xml:space="preserve">
+    <value>Styles</value>
+  </data>
+  <data name="EjemploEstilosDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Track&lt;/code&gt; (thin, medium or thick track), &lt;code&gt;Handle&lt;/code&gt; (circle or square) and &lt;code&gt;SolidHandle&lt;/code&gt; (handle in the color of the segment). The last one has limits, format and marks.</value>
+  </data>
+  <data name="Fino" xml:space="preserve">
+    <value>Thin</value>
+  </data>
+  <data name="Medio" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="PrecioMinimo" xml:space="preserve">
+    <value>Minimum price</value>
+  </data>
+  <data name="PrecioMaximo" xml:space="preserve">
+    <value>Maximum price</value>
+  </data>
+  <data name="PrecioEstado" xml:space="preserve">
+    <value>Price: {0} – {1}</value>
+  </data>
+  <data name="EjemploEnUnFormulario" xml:space="preserve">
+    <value>In a form</value>
+  </data>
+  <data name="AyudaVolumen" xml:space="preserve">
+    <value>The label points to the handle; the help and the errors, with aria-describedby.</value>
+  </data>
+  <data name="Deshabilitado" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Enviar" xml:space="preserve">
+    <value>Submit</value>
+  </data>
+  <data name="Enviado" xml:space="preserve">
+    <value>Submitted: volume {0}, range {1}–{2}.</value>
+  </data>
+</root>

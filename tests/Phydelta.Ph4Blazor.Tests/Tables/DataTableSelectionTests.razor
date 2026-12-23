@@ -1,0 +1,159 @@
+@inherits Ph4BlazorTestContext
+
+@* DataTable<TItem> (#31): bulk selection with actions (bulk-select.js of the Phoenix theme). *@
+
+@code {
+    private readonly List<PersonaDePrueba> _personas = PersonaDePrueba.Lista();
+    private IReadOnlyList<PersonaDePrueba> _seleccion = [];
+
+    private BunitJSModuleInterop ModuloJs()
+    {
+        var modulo = JSInterop.SetupModule(DataTable<PersonaDePrueba>.ModulePath);
+        modulo.SetupVoid(DataTable<PersonaDePrueba>.CheckStateFunction, _ => true).SetVoidResult();
+        return modulo;
+    }
+
+    private RenderFragment Tabla(Func<PersonaDePrueba, object>? clave = null) =>
+        @<DataTable Items="_personas" PageSize="5" Selectable="true" @bind-SelectedItems="_seleccion" ItemKey="clave"
+                    ItemLabel="p => p.Nombre">
+          <ToolbarContent><button type="button" class="nuevo">Nuevo</button></ToolbarContent>
+          <BulkActions><span class="acciones">@context.Count: @string.Join(", ", context.Select(p => p.Nombre))</span></BulkActions>
+          <ChildContent>
+            <PropertyColumn Property="p => p.Nombre" />
+            <PropertyColumn Property="p => p.Edad" />
+          </ChildContent>
+        </DataTable>;
+
+    private static IReadOnlyList<AngleSharp.Dom.IElement> Casillas(IRenderedComponent<IComponent> cut) => cut.FindAll("tbody input[type=checkbox]");
+
+    [Fact]
+    public void Render_Selectable_CheckboxesWithAccessibleNameAndBar()
+    {
+        var cut = Render(Tabla());
+
+        var cabecera = cut.Find("thead th");
+        cabecera.ShouldHaveClasses("p4b-data-table-check", "align-middle");
+        Assert.Equal("col", cabecera.GetAttribute("scope"));
+        cut.Find("thead .form-check").ShouldHaveClasses("form-check", "mb-0");
+        var todas = cut.Find("thead input[type=checkbox]");
+        todas.ShouldHaveClasses("form-check-input").ShouldHaveAria("label", "Seleccionar todas las filas de la página");
+        Assert.False(todas.HasAttribute("disabled"));
+        Assert.Equal(5, Casillas(cut).Count);
+        Casillas(cut)[0].ShouldHaveAria("label", "Seleccionar la fila Anna");
+        cut.Find("button.nuevo");
+        Assert.Empty(cut.FindAll(".acciones"));
+        cut.Find(".p4b-data-table > div").ShouldHaveClasses("d-flex", "flex-wrap", "align-items-center", "gap-2", "mb-3");
+    }
+
+    [Fact]
+    public void Select_OneRow_AnnouncesShowsActionsAndMarksIndeterminate()
+    {
+        var modulo = ModuloJs();
+        var cut = Render(Tabla());
+
+        Casillas(cut)[1].Change(true);
+
+        Assert.Equal(new[] { "Homer" }, _seleccion.Select(p => p.Nombre));
+        Assert.True(Casillas(cut)[1].HasAttribute("checked"));
+        Assert.Empty(cut.FindAll("button.nuevo"));
+        Assert.Equal("1: Homer", cut.Find(".acciones").TextContent);
+        cut.Find(".acciones").ParentElement!.ShouldHaveRole("group").ShouldHaveAria("label", "1 seleccionadas");
+        var llamada = Assert.Single(modulo.Invocations[DataTable<PersonaDePrueba>.CheckStateFunction]);
+        Assert.Equal(true, llamada.Arguments[1]);
+
+        Casillas(cut)[1].Change(false);
+
+        Assert.Empty(_seleccion);
+        cut.Find("button.nuevo");
+        Assert.Equal(false, modulo.Invocations[DataTable<PersonaDePrueba>.CheckStateFunction][1].Arguments[1]);
+    }
+
+    [Fact]
+    public void SelectAll_MarksPageAndUnmarksWithIndeterminate()
+    {
+        var modulo = ModuloJs();
+        var cut = Render(Tabla());
+
+        cut.Find("thead input[type=checkbox]").Change(true);
+
+        Assert.Equal(new[] { "Anna", "Homer", "Oscar", "Emily", "Jara" }, _seleccion.Select(p => p.Nombre));
+        Assert.True(cut.Find("thead input[type=checkbox]").HasAttribute("checked"));
+        Assert.Empty(modulo.Invocations); // neither indeterminate nor module loaded
+
+        Casillas(cut)[0].Change(false);
+        Assert.Equal(4, _seleccion.Count);
+        Assert.False(cut.Find("thead input[type=checkbox]").HasAttribute("checked"));
+
+        // Indeterminate: one click deselects all those on the page (as bulk-select.js does).
+        cut.Find("thead input[type=checkbox]").Change(true);
+        Assert.Empty(_seleccion);
+        var ultima = modulo.Invocations[DataTable<PersonaDePrueba>.CheckStateFunction][^1];
+        Assert.Equal(new object?[] { false, false }, ultima.Arguments.Skip(1).ToArray());
+    }
+
+    [Fact]
+    public void Selection_KeptWhenChangingPageAndSearching()
+    {
+        ModuloJs();
+        var cut = Render(Tabla());
+        cut.Find("thead input[type=checkbox]").Change(true);
+
+        cut.FindAll("nav button").Single(b => b.TextContent == "2").Click();
+        Assert.False(cut.Find("thead input[type=checkbox]").HasAttribute("checked"));
+        Casillas(cut)[0].Change(true);
+
+        Assert.Equal(6, _seleccion.Count);
+        Assert.Equal("6: Anna, Homer, Oscar, Emily, Jara, Clark", cut.Find(".acciones").TextContent);
+    }
+
+    [Fact]
+    public void Selection_BoundFromOutside_MarksRowsByKey()
+    {
+        // Different objects with the same key (as those a remote source returns on each request).
+        ModuloJs();
+        _seleccion = [_personas[2] with { }, new PersonaDePrueba(4, "Otra", "x", 0)];
+        var cut = Render(Tabla(p => p.Id));
+
+        Assert.True(Casillas(cut)[2].HasAttribute("checked"));
+        Assert.True(Casillas(cut)[3].HasAttribute("checked"));
+        Assert.False(Casillas(cut)[0].HasAttribute("checked"));
+    }
+
+    [Fact]
+    public async Task ClearSelectionAsync_DeselectsAndAnnounces()
+    {
+        ModuloJs();
+        var cut = Render(Tabla());
+        Casillas(cut)[0].Change(true);
+        var tabla = cut.FindComponent<DataTable<PersonaDePrueba>>();
+
+        await tabla.InvokeAsync(tabla.Instance.ClearSelectionAsync);
+
+        Assert.Empty(_seleccion);
+        Assert.False(Casillas(cut)[0].HasAttribute("checked"));
+    }
+
+    [Fact]
+    public void Selection_WithoutItemLabel_RowNumberOnPage()
+    {
+        var cut = Render(@<DataTable Items="_personas" PageSize="5" CurrentPage="2" Selectable="true">
+                           <PropertyColumn Property="p => p.Nombre" />
+                         </DataTable>);
+
+        Casillas(cut)[0].ShouldHaveAria("label", "Seleccionar la fila 6");
+    }
+
+    [Fact]
+    public async Task DisposeAsync_WithLoadedModule_CanBeCalledTwice()
+    {
+        ModuloJs();
+        var cut = Render(Tabla());
+        Casillas(cut)[0].Change(true);
+        var tabla = cut.FindComponent<DataTable<PersonaDePrueba>>().Instance;
+
+        await tabla.DisposeAsync();
+        var segunda = await Record.ExceptionAsync(() => tabla.DisposeAsync().AsTask()); // twice, without error
+
+        Assert.Null(segunda);
+    }
+}

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <Description>Optional Ph4Blazor integration with DHTMLX Gantt Community Edition (MIT): Gantt chart with task hierarchy, dependencies, zoomable time scales, drag events to .NET that can be cancelled, read-only mode, light/dark theme, RTL and the language of the culture.</Description>
+    <PackageTags>$(PackageTags);gantt;gantt-chart;dhtmlx;project;timeline</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Phydelta.Ph4Blazor/Phydelta.Ph4Blazor.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Phydelta.Ph4Blazor.Tests" />
+  </ItemGroup>
+
+  <!-- Third-party license notices (DHTMLX Gantt Community Edition: MIT). Its LICENSE.md ships with the static files in
+       wwwroot/vendor/dhtmlx-gantt/ (copied with scripts/actualizar-dhtmlx-gantt.mjs). -->
+  <ItemGroup>
+    <None Include="THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,55 @@
+@using Phydelta.Ph4Blazor.Styling
+@inject IStyleProvider Styles
+@inject IStringLocalizer<SelectorDeModo> Localizador
+
+@* Render mode selector of the demo and actual render state (issue #60). The links go to the endpoint
+   /demo/modo/{modo}, which saves the cookie and returns here with a full reload: the root mode (App.razor) only
+   changes on a new request. In the interactive modes the router does not know that route, so it reloads too. *@
+<div class="d-flex flex-wrap align-items-center gap-2">
+  <div class="@Styles.ButtonGroup(Size.Small)" role="group" aria-label="@T["ModoDeRender"]">
+    @foreach (var modo in Enum.GetValues<ModoDemo>())
+    {
+      var activo = modo == Solicitado.Modo;
+      var destino = new ModoDeRenderDemo(modo, Solicitado.Prerender);
+      <a class="@Styles.Button(activo ? ButtonVariant.Solid : ButtonVariant.Outline, Color.Primary, Size.Small)"
+         href="@Enlace(destino)" data-enhance-nav="false" aria-current="@(activo ? "true" : null)"
+         data-p4b-demo-modo="@destino.Token">@(new ModoDeRenderDemo(modo).Nombre)</a>
+    }
+  </div>
+  @if (Solicitado.EsInteractivo)
+  {
+    var otro = Solicitado with { Prerender = !Solicitado.Prerender };
+    <a class="@Styles.Button(ButtonVariant.Outline, Color.Secondary, Size.Small)" href="@Enlace(otro)"
+       data-enhance-nav="false" role="switch" aria-checked="@(Solicitado.Prerender ? "true" : "false")"
+       data-p4b-demo-prerender="@(Solicitado.Prerender ? "true" : "false")">@T[Solicitado.Prerender ? "PrerenderSi" : "PrerenderNo"]</a>
+  }
+</div>
+
+@code {
+    /// <summary>
+    /// Current path relative to the base, with the query (the layout passes it as a parameter so that the selector
+    /// re-renders when navigating).
+    /// </summary>
+    [Parameter, EditorRequired] public string Ruta { get; set; } = "/";
+
+    [CascadingParameter] private ModoDeRenderDemo Solicitado { get; set; } = ModoDeRenderDemo.PorDefecto;
+
+    private TextosLocales T => new(Localizador);
+
+    // Goes back to the current path without ?modo/&prerender (after the change, the cookie takes over).
+    private string Enlace(ModoDeRenderDemo destino)
+    {
+        var interrogacion = Ruta.IndexOf('?', StringComparison.Ordinal);
+        var volver = Ruta;
+        if (interrogacion >= 0)
+        {
+            var query = string.Join('&', Ruta[(interrogacion + 1)..].Split('&', StringSplitOptions.RemoveEmptyEntries)
+                .Where(p => !p.StartsWith(ModoDeRenderDemo.ModoParameter + "=", StringComparison.OrdinalIgnoreCase)
+                            && !p.StartsWith(ModoDeRenderDemo.PrerenderParameter + "=", StringComparison.OrdinalIgnoreCase)));
+            volver = Ruta[..interrogacion] + (query.Length > 0 ? "?" + query : "");
+        }
+
+        var prerender = destino.EsInteractivo && !destino.Prerender ? "prerender=false&" : "";
+        return $"demo/modo/{destino.Token}?{prerender}volver={Uri.EscapeDataString(volver)}";
+    }
+}

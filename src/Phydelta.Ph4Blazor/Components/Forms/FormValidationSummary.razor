@@ -1,0 +1,23 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@implements IDisposable
+
+@if (Messages.Count > 0)
+{
+  <Alert @attributes="AdditionalAttributes" Id="@Id" Class="@Class" Style="@Style" Variant="Variant" Color="Color"
+         HeadingContent="@(string.IsNullOrEmpty(Title) ? null : RenderTitle)" HeadingLevel="HeadingLevel">
+    <ul class="@StyleProvider.ValidationSummaryList()">
+      @foreach (var mensaje in Messages)
+      {
+        <li>@mensaje</li>
+      }
+    </ul>
+  </Alert>
+}
+
+@code {
+    private RenderFragment RenderTitle => __builder =>
+    {
+        @Title
+    };
+}

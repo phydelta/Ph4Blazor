@@ -1,0 +1,31 @@
+@page "/autenticacion/simple/login"
+@page "/autenticacion/tarjeta/login"
+@page "/autenticacion/dividido/login"
+@layout AuthDemoLayout
+@inject NavigationManager Navigation
+@inject IStringLocalizer<IniciarSesion> Localizador
+
+@* sign-in.pug (#30). En Static SSR es un formulario HTML normal: [SupplyParameterFromForm] rellena Input al enviarlo
+   y SignInForm llama a OnValidSubmit en la misma petición POST. La demo no tiene lógica de autenticación. *@
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<SignInForm Model="Input" OnValidSubmit="Enviar" Message="@Mensaje" MessageColor="Color.Success"
+            ForgotPasswordHref="@DemoAuth.Ruta(Navigation, "olvido")" SignUpHref="@DemoAuth.Ruta(Navigation, "registro")">
+  <Providers><ProveedoresDemo Accion="Entrar" /></Providers>
+</SignInForm>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    protected override void OnInitialized() => Input ??= new();
+
+    [SupplyParameterFromForm(FormName = "signin")]
+    private SignInModel? Input { get; set; }
+
+    private string? Mensaje { get; set; }
+
+    private void Enviar(SignInModel datos) =>
+        Mensaje = T["MensajeDatos", datos.Email, T[datos.RememberMe ? "Si" : "No"]];
+}

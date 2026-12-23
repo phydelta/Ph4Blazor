@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Mapas · Gráficos · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Mapas</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Series &lt;code&gt;map&lt;/code&gt; con contornos GeoJSON. Desde ECharts 5 los mapas no vienen con la librería: la aplicación aporta el GeoJSON y lo registra con un nombre. Aquí son los países y los estados de EE. UU. de &lt;a href="https://www.naturalearthdata.com/"&gt;Natural Earth&lt;/a&gt; (dominio público), reducidos y servidos desde &lt;code&gt;wwwroot/datos&lt;/code&gt;. Rueda o pellizco para el zoom, arrastrar para desplazar; el botón lo restablece.</value>
+  </data>
+  <data name="Registrar" xml:space="preserve">
+    <value>&lt;strong&gt;Registrar mapas desde C#.&lt;/strong&gt; El parámetro &lt;code&gt;Maps&lt;/code&gt; de &lt;code&gt;EChart&lt;/code&gt; recibe una lista de &lt;code&gt;EChartMap&lt;/code&gt; que se registran antes de aplicar las opciones: &lt;code&gt;EChartMap.FromUrl("mundo", "datos/mundo.json")&lt;/code&gt; descarga el GeoJSON con &lt;code&gt;fetch&lt;/code&gt; (mismo origen, vale con &lt;code&gt;connect-src 'self'&lt;/code&gt;) y &lt;code&gt;EChartMap.FromGeoJson("zonas", texto)&lt;/code&gt; manda el texto por el interop (útil si lo generas o lo lees en .NET). El nombre es el que usan &lt;code&gt;series.map&lt;/code&gt; o &lt;code&gt;geo.map&lt;/code&gt;, y los &lt;code&gt;name&lt;/code&gt; de los datos tienen que casar con la propiedad &lt;code&gt;name&lt;/code&gt; de cada región. El registro es global en la página: basta con hacerlo una vez. Para registrar un mapa después de crear el gráfico, &lt;code&gt;await grafico.RegisterMapAsync(mapa)&lt;/code&gt; (devuelve &lt;code&gt;false&lt;/code&gt; si no se pudo) y luego &lt;code&gt;SetOptionAsync&lt;/code&gt; con la serie que lo usa.</value>
+  </data>
+  <data name="MapaDelMundo" xml:space="preserve">
+    <value>Mapa del mundo</value>
+  </data>
+  <data name="MapaEeuu" xml:space="preserve">
+    <value>Mapa de EE. UU.</value>
+  </data>
+  <data name="RestablecerMundo" xml:space="preserve">
+    <value>Restablecer el zoom del mapa del mundo</value>
+  </data>
+  <data name="RestablecerEeuu" xml:space="preserve">
+    <value>Restablecer el zoom del mapa de EE. UU.</value>
+  </data>
+  <data name="RestablecerZoom" xml:space="preserve">
+    <value>Restablecer el zoom</value>
+  </data>
+  <data name="AriaMundo" xml:space="preserve">
+    <value>Sesiones por país en el mapa del mundo</value>
+  </data>
+  <data name="AriaEeuu" xml:space="preserve">
+    <value>Población estimada por estado de EE. UU.</value>
+  </data>
+  <data name="Sesiones" xml:space="preserve">
+    <value>Sesiones</value>
+  </data>
+  <data name="PoblacionEstimada" xml:space="preserve">
+    <value>Población estimada</value>
+  </data>
+  <data name="Alta" xml:space="preserve">
+    <value>Alta</value>
+  </data>
+  <data name="Baja" xml:space="preserve">
+    <value>Baja</value>
+  </data>
+</root>

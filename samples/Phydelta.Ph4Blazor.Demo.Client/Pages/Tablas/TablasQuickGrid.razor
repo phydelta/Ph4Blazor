@@ -1,0 +1,261 @@
+@page "/tablas/quickgrid"
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using Phydelta.Ph4Blazor.Integrations.QuickGrid
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@using Phydelta.Ph4Blazor.Styling
+@implements IDisposable
+@inject IStyleProvider Styles
+@inject IStringLocalizer<TablasQuickGrid> Localizador
+
+@* The official QuickGrid demo examples (https://aspnet.github.io/quickgridsamples/) with the theme applied
+   (package Phydelta.Ph4Blazor.Integrations.QuickGrid, #88). Without @rendermode. QuickGrid 11 keeps the sort and the page in
+   the URL, so sorting and paging also work in Static SSR; the column options, the row click, the
+   virtualization and the page's own controls need interactivity. Each grid has its own prefix in
+   QueryParameterNameOptions so that they do not share the page or the sort. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion", RendererInfo.Name, EsEstatico ? T["AvisoEstatico"] : "")</p>
+
+<Ejemplo Titulo="@T["UsoTipico"]" Codigo="@CodigoTipico">
+  <Descripcion>@T.Html("DescripcionUsoTipico")</Descripcion>
+  <ChildContent>
+    <ThemedQuickGrid QueryParameterNameOptions="@(new("tipico-"))" Items="MedallerosFiltrados" Pagination="paginacionTipica" Hover="true" Responsive="Breakpoint.ExtraSmall">
+      <ThemedTemplateColumn Title="@T["Puesto"]" Align="Align.End">@Puesto(context)</ThemedTemplateColumn>
+      <ThemedPropertyColumn Property="m => m.Pais" Title="@T["Pais"]" Sortable="true">
+        <ColumnOptions>
+          <input type="search" class="form-control form-control-sm" @bind="filtroPais" @bind:event="oninput"
+                 placeholder="@T["BuscarPais"]" aria-label="@T["BuscarPaisAria"]" autofocus />
+        </ColumnOptions>
+      </ThemedPropertyColumn>
+      <ThemedPropertyColumn Property="m => m.Oros" Title="@T["Oros"]" Sortable="true" Align="Align.End" />
+      <ThemedPropertyColumn Property="m => m.Platas" Title="@T["Platas"]" Sortable="true" Align="Align.End" />
+      <ThemedPropertyColumn Property="m => m.Bronces" Title="@T["Bronces"]" Sortable="true" Align="Align.End" />
+      <ThemedPropertyColumn Property="m => m.Total" Title="@T["Total"]" Sortable="true" Align="Align.End"
+                            InitialSortDirection="SortDirection.Descending" IsDefaultSortColumn="true" />
+    </ThemedQuickGrid>
+    <ThemedPaginator State="paginacionTipica" />
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Columnas"]" Codigo="@CodigoColumnas">
+  <Descripcion>@T.Html("DescripcionColumnas")</Descripcion>
+  <ChildContent>
+    <ThemedQuickGrid QueryParameterNameOptions="@(new("columnas-"))" Items="Empleados" Striped="true">
+      <ThemedPropertyColumn Property="e => e.Id" Title="@T["Id"]" Sortable="true" />
+      <ThemedTemplateColumn Title="@T["Nombre"]" SortBy="porNombre"><span translate="no">@context.Nombre</span></ThemedTemplateColumn>
+      <ThemedPropertyColumn Property="e => e.Apellido" Sortable="true" />
+      <ThemedPropertyColumn Property="e => e.Nacimiento" Title="@T["Nacimiento"]" Format="yyyy-MM-dd" Sortable="true" />
+      <ThemedPropertyColumn Property="e => Edad(e.Nacimiento)" Title="@T["EdadAnios"]" Sortable="true" Align="Align.End" />
+    </ThemedQuickGrid>
+
+    <h3 class="h5 mt-4">@T["ColumnasDePlantilla"]</h3>
+    <ThemedQuickGrid QueryParameterNameOptions="@(new("plantilla-"))" Items="Empleados" Small="true">
+      <ThemedTemplateColumn Title="@T["Persona"]" SortBy="porApellido">
+        <span translate="no"><span class="fw-semibold">@context.Apellido</span>, @context.Nombre</span>
+      </ThemedTemplateColumn>
+      <ThemedTemplateColumn Title="@T["Acciones"]" Align="Align.End">
+        <Button Size="Size.Small" Variant="ButtonVariant.Subtle" Color="Phydelta.Ph4Blazor.Color.Success" OnClick="() => Anotar(context, true)">@T["Contratar"]</Button>
+        <Button Size="Size.Small" Variant="ButtonVariant.Subtle" Color="Phydelta.Ph4Blazor.Color.Danger" Class="ms-1" OnClick="() => Anotar(context, false)">@T["Despedir"]</Button>
+      </ThemedTemplateColumn>
+    </ThemedQuickGrid>
+    <p class="mb-0" role="status">@ultimaAccion</p>
+
+    <h3 class="h5 mt-4">@T["ColumnasDinamicas"]</h3>
+    <div class="d-flex gap-3 mb-2">
+      <div class="form-check">
+        <input id="qg-ver-nombre" type="checkbox" class="form-check-input" @bind="verNombre" disabled="@EsEstatico" />
+        <label class="form-check-label" for="qg-ver-nombre">@T["Nombre"]</label>
+      </div>
+      <div class="form-check">
+        <input id="qg-ver-nacimiento" type="checkbox" class="form-check-input" @bind="verNacimiento" disabled="@EsEstatico" />
+        <label class="form-check-label" for="qg-ver-nacimiento">@T["Nacimiento"]</label>
+      </div>
+    </div>
+    <ThemedQuickGrid QueryParameterNameOptions="@(new("dinamicas-"))" Items="Empleados" Small="true">
+      <ThemedPropertyColumn Property="e => e.Id" Title="@T["Id"]" />
+      @if (verNombre)
+      {
+        <ThemedTemplateColumn Title="@T["Nombre"]"><span translate="no">@context.Apellido, @context.Nombre</span></ThemedTemplateColumn>
+      }
+      @if (verNacimiento)
+      {
+        <ThemedPropertyColumn Property="e => e.Nacimiento" Title="@T["Nacimiento"]" Format="d" />
+      }
+    </ThemedQuickGrid>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["FiltradoDeIQueryable"]" Codigo="@CodigoFiltrado">
+  <Descripcion>@T.Html("DescripcionFiltrado")</Descripcion>
+  <ChildContent>
+    <ThemedQuickGrid QueryParameterNameOptions="@(new("filtro-"))" Items="MedallerosPorTotal" Pagination="paginacionFiltro" Striped="true" Small="true">
+      <ThemedPropertyColumn Property="m => m.Pais" Title="@T["Pais"]" Sortable="true" />
+      <ThemedPropertyColumn Property="m => m.Oros" Title="@T["Oros"]" Sortable="true" Align="Align.End" />
+      <ThemedPropertyColumn Property="m => m.Platas" Title="@T["Platas"]" Sortable="true" Align="Align.End" />
+      <ThemedPropertyColumn Property="m => m.Bronces" Title="@T["Bronces"]" Sortable="true" Align="Align.End" />
+      <ThemedPropertyColumn Property="m => m.Total" Title="@T["Total"]" Sortable="true" Align="Align.End">
+        <ColumnOptions>
+          <label class="form-label" for="qg-total-min">@T["Minimo", minTotal]</label>
+          <input id="qg-total-min" type="range" class="form-range" min="0" max="120" @bind="minTotal" @bind:event="oninput" />
+          <label class="form-label" for="qg-total-max">@T["Maximo", maxTotal]</label>
+          <input id="qg-total-max" type="range" class="form-range" min="0" max="120" @bind="maxTotal" @bind:event="oninput" />
+        </ColumnOptions>
+      </ThemedPropertyColumn>
+    </ThemedQuickGrid>
+    <ThemedPaginator State="paginacionFiltro" />
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["FiltradoDeDatosRemotos"]" Codigo="@CodigoRemoto">
+  <Descripcion>@T.Html("DescripcionRemoto")</Descripcion>
+  <ChildContent>
+    <ThemedQuickGrid QueryParameterNameOptions="@(new("remoto-"))" @ref="gridRemoto" TGridItem="Retirada" ItemsProvider="proveedorRetiradas" Pagination="paginacionRemota"
+                     Hover="true" Small="true" Responsive="Breakpoint.ExtraSmall">
+      <ThemedPropertyColumn Property="r => r.Id" Title="@T["Id"]" Sortable="true" />
+      <ThemedTemplateColumn Title="@T["Provincia"]" SortBy="porProvincia">
+        <ChildContent><span translate="no">@context.Provincia</span></ChildContent>
+        <ColumnOptions>
+          <input type="search" class="form-control form-control-sm" @bind="filtroProvincia" @bind:after="RefrescarRemotoAsync"
+                 placeholder="@T["FiltrarProvinciaPlaceholder"]" aria-label="@T["FiltrarPorProvincia"]" autofocus />
+        </ColumnOptions>
+      </ThemedTemplateColumn>
+      <ThemedTemplateColumn Title="@T["Ciudad"]" SortBy="porCiudad"><span translate="no">@context.Ciudad</span></ThemedTemplateColumn>
+      <ThemedTemplateColumn Title="@T["Empresa"]" SortBy="porEmpresa">
+        <ChildContent><span translate="no">@context.Empresa</span></ChildContent>
+        <ColumnOptions>
+          <input type="search" class="form-control form-control-sm" @bind="filtroEmpresa" @bind:after="RefrescarRemotoAsync"
+                 placeholder="@T["FiltrarEmpresaPlaceholder"]" aria-label="@T["FiltrarPorEmpresa"]" autofocus />
+        </ColumnOptions>
+      </ThemedTemplateColumn>
+      <ThemedTemplateColumn Title="@T["Estado"]">
+        <Badge Variant="BadgeVariant.Soft" Color="@ColorDelEstado(context.Estado)">@T[context.Estado]</Badge>
+      </ThemedTemplateColumn>
+    </ThemedQuickGrid>
+    <ThemedPaginator State="paginacionRemota">
+      <SummaryTemplate><strong>@context.TotalItemCount?.ToString("N0")</strong> @T["Resultados"]</SummaryTemplate>
+    </ThemedPaginator>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Paginacion"]" Codigo="@CodigoPaginacion">
+  <Descripcion>@T.Html("DescripcionPaginacion")</Descripcion>
+  <ChildContent>
+    <div class="d-flex align-items-center gap-2 mb-2">
+      <label class="form-label mb-0" for="qg-por-pagina">@T["ElementosPorPagina"]</label>
+      <select id="qg-por-pagina" class="form-select form-select-sm w-auto" @bind="paginacionTamano.ItemsPerPage" disabled="@EsEstatico">
+        <option>5</option>
+        <option>10</option>
+        <option>20</option>
+        <option>50</option>
+      </select>
+    </div>
+    <ThemedQuickGrid QueryParameterNameOptions="@(new("tamano-"))" Items="Medalleros" Pagination="paginacionTamano" Small="true">
+      <ThemedPropertyColumn Property="m => m.Pais" Title="@T["Pais"]" Sortable="true" />
+      <ThemedPropertyColumn Property="m => m.Oros" Title="@T["Oros"]" Sortable="true" Align="Align.End" />
+      <ThemedPropertyColumn Property="m => m.Platas" Title="@T["Platas"]" Sortable="true" Align="Align.End" />
+      <ThemedPropertyColumn Property="m => m.Bronces" Title="@T["Bronces"]" Sortable="true" Align="Align.End" />
+    </ThemedQuickGrid>
+    <ThemedPaginator State="paginacionTamano" ShowFirstLast="false" Size="Size.Small" />
+
+    <h3 class="h5 mt-4">@T["PaginacionPropia"]</h3>
+    <ThemedQuickGrid QueryParameterNameOptions="@(new("propia-"))" Items="Medalleros" Pagination="paginacionPropia" Small="true">
+      <ThemedPropertyColumn Property="m => m.Pais" Title="@T["Pais"]" />
+      <ThemedPropertyColumn Property="m => m.Total" Title="@T["Total"]" Align="Align.End" />
+    </ThemedQuickGrid>
+    @if (paginacionPropia.TotalItemCount.HasValue)
+    {
+      <div class="d-flex flex-wrap align-items-center gap-1 pt-3">
+        <span class="me-1">@T["Pagina"]</span>
+        @for (var i = 0; i <= paginacionPropia.LastPageIndex; i++)
+        {
+          var indice = i;
+          <Button Size="Size.Small" Variant="@(indice == paginacionPropia.CurrentPageIndex ? ButtonVariant.Solid : ButtonVariant.Neutral)"
+                  Color="Phydelta.Ph4Blazor.Color.Primary" aria-current="@(indice == paginacionPropia.CurrentPageIndex ? "page" : null)"
+                  OnClick="() => paginacionPropia.SetCurrentPageIndexAsync(indice)">@(indice + 1)</Button>
+        }
+      </div>
+    }
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Virtualizacion"]" Codigo="@CodigoVirtualizar">
+  <Descripcion>@T.Html("DescripcionVirtualizacion")</Descripcion>
+  <ChildContent>
+    <div class="qg-virtual">
+      <ThemedQuickGrid QueryParameterNameOptions="@(new("virtual-"))" TGridItem="Producto" ItemsProvider="proveedorProductos" Virtualize="true" ItemSize="40"
+                       Small="true" Class="qg-filas-fijas">
+        <ThemedPropertyColumn Property="p => p.Nombre" Title="@T["Producto"]" Sortable="true" />
+        <ThemedPropertyColumn Property="p => p.Tipo" Title="@T["Tipo"]" Sortable="true" />
+        <ThemedPropertyColumn Property="p => p.Inicio" Title="@T["Inicio"]" Format="d" Sortable="true" />
+        <ThemedPropertyColumn Property="p => p.Fin" Title="@T["Fin"]" Format="d" />
+        <ThemedPropertyColumn Property="p => p.Registro" Title="@T["Registro"]" />
+      </ThemedQuickGrid>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Estilos"]" Codigo="@CodigoEstilos">
+  <Descripcion>@T.Html("DescripcionEstilos")</Descripcion>
+  <ChildContent>
+    <ThemedQuickGrid QueryParameterNameOptions="@(new("estilos-"))" Items="Top10" Bordered="true" Hover="true" ResizableColumns="true" Responsive="Breakpoint.ExtraSmall"
+                     RowClass="@(m => m.Oros >= 20 ? Styles.TableVariant(Phydelta.Ph4Blazor.Color.Success) : null)">
+      <ThemedTemplateColumn Title="@T["Codigo"]"><span translate="no">@context.Codigo</span></ThemedTemplateColumn>
+      <ThemedPropertyColumn Property="m => m.Pais" Title="@T["Pais"]" Sortable="true" />
+      <ThemedPropertyColumn Property="m => m.Oros" Title="@T["Oros"]" Sortable="true" Align="Align.End" />
+      <ThemedPropertyColumn Property="m => m.Total" Title="@T["Total"]" Sortable="true" Align="Align.Center" />
+    </ThemedQuickGrid>
+
+    <h3 class="h5 mt-4">@T["OscuraYCompacta"]</h3>
+    <ThemedQuickGrid QueryParameterNameOptions="@(new("oscura-"))" Items="Top10" Color="Phydelta.Ph4Blazor.Color.Dark" Small="true" Striped="true">
+      <ThemedPropertyColumn Property="m => m.Pais" Title="@T["Pais"]" />
+      <ThemedPropertyColumn Property="m => m.Total" Title="@T["Total"]" Align="Align.End" />
+    </ThemedQuickGrid>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EstadoVacio"]" Codigo="@CodigoVacio">
+  <Descripcion>@T.Html("DescripcionVacio")</Descripcion>
+  <ChildContent>
+    <ThemedQuickGrid QueryParameterNameOptions="@(new("vacia-"))" Items="SinMedallas" Pagination="paginacionVacia">
+      <ChildContent>
+        <ThemedPropertyColumn Property="m => m.Pais" Title="@T["Pais"]" />
+        <ThemedPropertyColumn Property="m => m.Total" Title="@T["Total"]" Align="Align.End" />
+      </ChildContent>
+      <EmptyContent>
+        <EmptyState Title="@T["SinMedallas"]" Description="@T["NingunPaisCumple"]" />
+      </EmptyContent>
+    </ThemedQuickGrid>
+    <ThemedPaginator State="paginacionVacia" />
+    <ThemedQuickGrid QueryParameterNameOptions="@(new("vacia2-"))" Items="SinMedallas" Class="mt-4">
+      <ThemedPropertyColumn Property="m => m.Pais" Title="@T["Pais"]" />
+    </ThemedQuickGrid>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["QuickGridOriginal"]" Codigo="@CodigoOriginal">
+  <Descripcion>@T.Html("DescripcionOriginal")</Descripcion>
+  <ChildContent>
+    <QuickGrid Items="Medalleros" Pagination="paginacionOriginal" Class="@Styles.QuickGrid(hover: true, small: true)" Theme="@null"
+               QueryParameterNameOptions="@(new("original-"))">
+      <Microsoft.AspNetCore.Components.QuickGrid.PropertyColumn Property="m => m.Pais" Title="@T["Pais"]" Sortable="true" />
+      <Microsoft.AspNetCore.Components.QuickGrid.PropertyColumn Property="m => m.Oros" Title="@T["Oros"]" Sortable="true" Align="Align.End" />
+      <Microsoft.AspNetCore.Components.QuickGrid.PropertyColumn Property="m => m.Total" Title="@T["Total"]" Sortable="true" Align="Align.End" />
+    </QuickGrid>
+    @* QuickGrid's Paginator (Microsoft): its texts are fixed in English, not localized. *@
+    <div class="@Styles.QuickGridNativePaginator()" lang="en"><Paginator State="paginacionOriginal" /></div>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(ThemedQuickGrid<>)" />
+<TablaDeParametros Tipo="typeof(ThemedPropertyColumn<,>)" />
+<TablaDeParametros Tipo="typeof(ThemedTemplateColumn<>)" />
+<TablaDeParametros Tipo="typeof(ThemedPaginator)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+}

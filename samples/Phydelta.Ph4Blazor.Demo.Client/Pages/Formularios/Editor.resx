@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Editor · Forms · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;TinyMceEditor&lt;/code&gt; (package &lt;code&gt;Phydelta.Ph4Blazor.Integrations.Editor&lt;/code&gt;) wraps &lt;a href="https://www.tiny.cloud/docs/tinymce/latest/"&gt;TinyMCE&lt;/a&gt; 8 with the theme's look, in light and dark: &lt;code&gt;@bind-Value&lt;/code&gt; with the HTML, &lt;code&gt;EditForm&lt;/code&gt; validation, configurable toolbar and read-only mode. The package does not include TinyMCE: the demo hosts it on its own origin (&lt;code&gt;lib/tinymce&lt;/code&gt;, GPL license, no CDN) and registers it with &lt;code&gt;AddTinyMceEditor&lt;/code&gt;. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploSencillo" xml:space="preserve">
+    <value>Example</value>
+  </data>
+  <data name="EjemploSencilloDescripcion" xml:space="preserve">
+    <value>As in the reference template: no menu or status bar, with the undo, format, alignment, lists and link toolbar, and 50vh high.</value>
+  </data>
+  <data name="AriaContenido" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="EjemploEnUnFormulario" xml:space="preserve">
+    <value>In a form</value>
+  </data>
+  <data name="EjemploEnUnFormularioDescripcion" xml:space="preserve">
+    <value>Inside a &lt;code&gt;FormField&lt;/code&gt;: the label leads to the editor, the help and the error are linked with &lt;code&gt;aria-describedby&lt;/code&gt;, and the border turns red on errors (the theme's &lt;code&gt;is-invalid&lt;/code&gt;). &lt;code&gt;Immediate&lt;/code&gt; updates the value while typing.</value>
+  </data>
+  <data name="Resumen" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="AyudaResumen" xml:space="preserve">
+    <value>Required. Validated on change and on submit.</value>
+  </data>
+  <data name="EscribeResumen" xml:space="preserve">
+    <value>Write a summary…</value>
+  </data>
+  <data name="Vacio" xml:space="preserve">
+    <value>(empty)</value>
+  </data>
+  <data name="EjemploBarraConfigurable" xml:space="preserve">
+    <value>Configurable toolbar</value>
+  </data>
+  <data name="EjemploBarraConfigurableDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Toolbar&lt;/code&gt; and &lt;code&gt;Plugins&lt;/code&gt; with the TinyMCE syntax, and &lt;code&gt;ShowMenuBar&lt;/code&gt;/&lt;code&gt;ShowStatusBar&lt;/code&gt;.</value>
+  </data>
+  <data name="AriaNotas" xml:space="preserve">
+    <value>Release notes</value>
+  </data>
+  <data name="EjemploSoloLectura" xml:space="preserve">
+    <value>Read only</value>
+  </data>
+  <data name="EjemploSoloLecturaDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;ReadOnly&lt;/code&gt; can be changed without recreating the editor.</value>
+  </data>
+  <data name="AriaCondiciones" xml:space="preserve">
+    <value>Terms</value>
+  </data>
+  <data name="PermitirEditar" xml:space="preserve">
+    <value>Allow editing</value>
+  </data>
+  <data name="SoloLectura" xml:space="preserve">
+    <value>Read only</value>
+  </data>
+  <data name="Enviar" xml:space="preserve">
+    <value>Submit</value>
+  </data>
+  <data name="Enviado" xml:space="preserve">
+    <value>Submitted: {0} characters of summary and {1} of content.</value>
+  </data>
+  <data name="ContenidoInicial" xml:space="preserve">
+    <value>Write the text of your product, email or article here.</value>
+  </data>
+  <data name="NotasTitulo" xml:space="preserve">
+    <value>Release notes</value>
+  </data>
+  <data name="NotasTexto" xml:space="preserve">
+    <value>Toolbar with &lt;strong&gt;blocks&lt;/strong&gt;, tables, code and a word counter.</value>
+  </data>
+  <data name="NotasMenus" xml:space="preserve">
+    <value>TinyMCE menus</value>
+  </data>
+  <data name="NotasBarra" xml:space="preserve">
+    <value>Status bar</value>
+  </data>
+  <data name="CondicionesInicial" xml:space="preserve">
+    <value>Text in &lt;em&gt;read only&lt;/em&gt;: you can select and copy it, but not change it.</value>
+  </data>
+</root>

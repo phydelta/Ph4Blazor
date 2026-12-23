@@ -1,0 +1,372 @@
+@page "/graficos/tartas"
+@inject IStringLocalizer<Tartas> Localizador
+
+@* Pie charts (#34): the pie examples of the reference template, in the same order and with their options.
+   Responsive sizes (responsiveOptions depending on the window width) are fixed at the desktop ones. Without
+   @rendermode: the mode is chosen by the header selector. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<div class="row g-4">
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["Tarta"]" Codigo="@CodigoTarta">
+      <EChart Options="_tarta" Height="20rem" AriaLabel="@T["AriaTarta"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["Anillo"]" Codigo="@CodigoAnillo">
+      <EChart Options="_anillo" Height="20rem" AriaLabel="@T["AriaAnillo"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["AnilloRedondeado"]" Codigo="@CodigoAnilloRedondeado">
+      <EChart Options="_anilloRedondeado" Height="20rem" AriaLabel="@T["AriaAnilloRedondeado"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["VariasTartas"]" Codigo="@CodigoVarias">
+      <EChart Options="_varias" Height="20rem" AriaLabel="@T["AriaVarias"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["EtiquetasAlineadasLinea"]" Codigo="@CodigoAlineadas">
+      <EChart Options="_alineadas" Height="20rem" AriaLabel="@T["AriaAlineadasLinea"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["EtiquetasAlineadasBorde"]" Codigo="@CodigoBorde">
+      <EChart Options="_borde" Height="20rem" AriaLabel="@T["AriaAlineadasBorde"]" />
+    </Ejemplo>
+  </div>
+</div>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private EChartOptions _tarta = default!;
+    private EChartOptions _anillo = default!;
+    private EChartOptions _anilloRedondeado = default!;
+    private EChartOptions _varias = default!;
+    private EChartOptions _alineadas = default!;
+    private EChartOptions _borde = default!;
+
+    protected override void OnInitialized()
+    {
+        _tarta = new()
+        {
+            Legend = new() { Left = "left", Top = "0" },
+            Tooltip = new() { Trigger = "item" },
+            Series =
+            [
+                new()
+                {
+                    Type = EChartSeriesType.Pie,
+                    Name = T["Visitas"],
+                    Radius = "60%",
+                    Center = new JsonArray("50%", "55%"),
+                    Label = new() { ["color"] = ChartColors.TertiaryColor },
+                    Data = RedesSociales(1200, 1000, 800, 600, 400),
+                    Emphasis = new()
+                    {
+                        ["itemStyle"] = new JsonObject
+                        {
+                            ["shadowBlur"] = 10,
+                            ["shadowOffsetX"] = 0,
+                            ["shadowColor"] = ChartColors.WithAlpha("tertiary-color", 0.5),
+                        },
+                    },
+                },
+            ],
+        };
+
+        _anillo = new()
+        {
+            Legend = new() { Left = "left", Top = "0" },
+            Tooltip = new() { Trigger = "item" },
+            Series =
+            [
+                new()
+                {
+                    Type = EChartSeriesType.Pie,
+                    Name = T["Visitas"],
+                    Radius = new JsonArray("40%", "70%"),
+                    Center = new JsonArray("50%", "55%"),
+                    Label = new() { ["show"] = false, ["position"] = "center" },
+                    Data = RedesSociales(1200, 1000, 800, 600, 400),
+                    Extra = new() { ["avoidLabelOverlap"] = false, ["labelLine"] = new JsonObject { ["show"] = false } },
+                },
+            ],
+        };
+
+        _anilloRedondeado = new()
+        {
+            Legend = new() { Orient = "vertical", Left = "left", Top = "0" },
+            Tooltip = new() { Trigger = "item" },
+            Series =
+            [
+                new()
+                {
+                    Type = EChartSeriesType.Pie,
+                    Name = T["Clientes"],
+                    Radius = new JsonArray("40%", "70%"),
+                    Center = new JsonArray("50%", "55%"),
+                    ItemStyle = new() { ["borderRadius"] = 10, ["borderColor"] = ChartColors.BodyHighlightBg, ["borderWidth"] = 2 },
+                    Label = new() { ["show"] = false, ["position"] = "center" },
+                    Data = EChartData.From(
+                    [
+                        Porcion(T["PlanInicial"], 1200, ChartColors.Primary),
+                        Porcion(T["PlanBasico"], 1000, ChartColors.Danger),
+                        Porcion(T["PlanOptimo"], 800, ChartColors.Info),
+                        Porcion(T["PlanEmpresa"], 600, ChartColors.Success),
+                        Porcion(T["PlanPremium"], 400, ChartColors.Warning),
+                    ]),
+                    Extra = new() { ["avoidLabelOverlap"] = false, ["labelLine"] = new JsonObject { ["show"] = false } },
+                },
+            ],
+        };
+
+        _varias = new()
+        {
+            Title = new()
+            {
+                Text = T["VariasTartas"],
+                Left = "center",
+                Extra = new() { ["textStyle"] = new JsonObject { ["color"] = ChartColors.TertiaryColor } },
+            },
+            Tooltip = new() { Trigger = "item" },
+            Series =
+            [
+                new()
+                {
+                    Type = EChartSeriesType.Pie,
+                    Name = T["Clientes"],
+                    Radius = "55%",
+                    Center = new JsonArray("25%", "50%"),
+                    Label = new() { ["show"] = false },
+                    Data = EChartData.From(
+                    [
+                        Porcion(T["PlanInicial"], 1048, ChartColors.Danger),
+                        Porcion(T["PlanBasico"], 735, ChartColors.Primary),
+                        Porcion(T["PlanOptimo"], 580, ChartColors.Secondary),
+                        Porcion(T["PlanEmpresa"], 484, ChartColors.Warning),
+                        Porcion(T["PlanPremium"], 300, ChartColors.Success),
+                        Porcion(T["PlanPlatino"], 300, ChartColors.Info),
+                    ]),
+                },
+                new()
+                {
+                    Type = EChartSeriesType.Pie,
+                    Name = T["Visitas"],
+                    Radius = "55%",
+                    Center = new JsonArray("75%", "50%"),
+                    Label = new() { ["show"] = false },
+                    Data = RedesSociales(1048, 735, 580, 484, 300),
+                    Extra = new() { ["avoidLabelOverlap"] = false },
+                },
+            ],
+        };
+
+        _alineadas = Alineadas(T["EtiquetasAlineadas"], "labelLine", "bleedMargin", 5);
+        _borde = Alineadas(T["EtiquetasEnElBorde"], "edge", "margin", 20);
+    }
+
+    /// <summary>The two pies with aligned labels: only the title, <c>label.alignTo</c> and its margin change.</summary>
+    private EChartOptions Alineadas(string titulo, string alinear, string margen, int valor)
+    {
+        var opciones = EChartOptions.FromJson($$"""
+            {
+              "title": [
+                { "text": "{{titulo}}", "left": "center", "textStyle": { "color": "var(--p4b-theme-tertiary-color, var(--bs-tertiary-color))" } },
+                {
+                  "subtext": "alignTo: \"{{alinear}}\"", "left": "50%", "top": "85%", "textAlign": "center",
+                  "subtextStyle": { "color": "var(--p4b-theme-tertiary-color, var(--bs-tertiary-color))" }
+                }
+              ],
+              "tooltip": { "trigger": "item", "position": "p4b:tooltip-position" },
+              "series": [
+                {
+                  "type": "pie",
+                  "name": "Clientes",
+                  "radius": "60%",
+                  "center": ["50%", "50%"],
+                  "label": { "position": "outer", "alignTo": "{{alinear}}", "color": "var(--p4b-theme-tertiary-color, var(--bs-tertiary-color))" },
+                  "left": "5%", "right": "5%", "top": 0, "bottom": 0
+                }
+              ]
+            }
+            """);
+        var serie = opciones.Extra!["series"]![0]!.AsObject();
+        serie["name"] = T["Clientes"];
+        serie["label"]![margen] = valor;
+        serie["data"] = EChartData.From(
+        [
+            Porcion(T["PlanInicial"], 850, ChartColors.WithAlpha("primary", 0.5)),
+            Porcion(T["PlanInicialPro"], 750, ChartColors.Danger),
+            Porcion(T["PlanBasico"], 457, ChartColors.Primary),
+            Porcion(T["PlanOptimo"], 654, ChartColors.Secondary),
+            Porcion(T["PlanEmpresa"], 447, ChartColors.Warning),
+            Porcion(T["PlanClasicoAmpliado"], 682, ChartColors.WithAlpha("warning", 0.8)),
+            Porcion(T["PlanPremium"], 471, ChartColors.Success),
+            Porcion(T["PlanPlatino"], 524, ChartColors.Info),
+            Porcion(T["PlanPlatinoPro"], 200, ChartColors.WithAlpha("primary", 0.5)),
+        ]);
+        return opciones;
+    }
+
+    private static EChartDataItem Porcion(string nombre, double valor, string color) =>
+        new(nombre, valor) { ItemStyle = new() { ["color"] = color } };
+
+    private JsonNode RedesSociales(double facebook, double youtube, double twitter, double linkedin, double github) =>
+        EChartData.From(
+        [
+            Porcion("Facebook", facebook, ChartColors.Primary),
+            Porcion("YouTube", youtube, ChartColors.Danger),
+            Porcion("Twitter", twitter, ChartColors.Info),
+            Porcion("LinkedIn", linkedin, ChartColors.Success),
+            Porcion("GitHub", github, ChartColors.Warning),
+        ]);
+
+    private const string CodigoTarta = """
+        <EChart Options="_pie" Height="20rem" AriaLabel="Pie chart: browser share" />
+
+        @code {
+            private readonly EChartOptions _pie = new()
+            {
+                Tooltip = new() { Trigger = "item", Formatter = ChartFunctions.TooltipItem },
+                Series = [new()
+                {
+                    Type = EChartSeriesType.Pie,
+                    Radius = "70%",
+                    Data = EChartData.From([
+                        new EChartDataItem("Chrome", 58),
+                        new EChartDataItem("Safari", 22),
+                        new EChartDataItem("Firefox", 12),
+                        new EChartDataItem("Other", 8),
+                    ]),
+                }],
+            };
+        }
+        """;
+
+    private const string CodigoAnillo = """
+        <EChart Options="_donut" Height="20rem" AriaLabel="Donut chart" />
+
+        @code {
+            private readonly EChartOptions _donut = new()
+            {
+                Tooltip = new() { Trigger = "item", Formatter = ChartFunctions.TooltipItem },
+                Series = [new()
+                {
+                    Type = EChartSeriesType.Pie,
+                    // An inner and an outer radius make a ring.
+                    Extra = new() { ["radius"] = new JsonArray("40%", "70%") },
+                    Data = EChartData.From([
+                        new EChartDataItem("Chrome", 58),
+                        new EChartDataItem("Safari", 22),
+                        new EChartDataItem("Other", 20),
+                    ]),
+                }],
+            };
+        }
+        """;
+
+    private const string CodigoAnilloRedondeado = """
+        <EChart Options="_roundedDonut" Height="20rem" AriaLabel="Rounded donut chart" />
+
+        @code {
+            private readonly EChartOptions _roundedDonut = new()
+            {
+                Tooltip = new() { Trigger = "item" },
+                Series = [new()
+                {
+                    Type = EChartSeriesType.Pie,
+                    Extra = new()
+                    {
+                        ["radius"] = new JsonArray("40%", "70%"),
+                        ["itemStyle"] = new JsonObject { ["borderRadius"] = 8, ["borderColor"] = ChartColors.BodyHighlightBg, ["borderWidth"] = 2 },
+                    },
+                    Data = EChartData.From([
+                        new EChartDataItem("Chrome", 58),
+                        new EChartDataItem("Safari", 22),
+                        new EChartDataItem("Other", 20),
+                    ]),
+                }],
+            };
+        }
+        """;
+
+    private const string CodigoVarias = """
+        <EChart Options="_pies" Height="20rem" AriaLabel="Several pie charts" />
+
+        @code {
+            // Each series is placed with its own center, so the pies share one chart.
+            private readonly EChartOptions _pies = new()
+            {
+                Tooltip = new() { Trigger = "item" },
+                Series =
+                [
+                    new() { Type = EChartSeriesType.Pie, Radius = "45%", Name = "2011",
+                            Extra = new() { ["center"] = new JsonArray("25%", "50%") },
+                            Data = EChartData.From([new EChartDataItem("Brazil", 131744), new EChartDataItem("India", 235481)]) },
+                    new() { Type = EChartSeriesType.Pie, Radius = "45%", Name = "2012",
+                            Extra = new() { ["center"] = new JsonArray("75%", "50%") },
+                            Data = EChartData.From([new EChartDataItem("Brazil", 134141), new EChartDataItem("India", 141201)]) },
+                ],
+            };
+        }
+        """;
+
+    private const string CodigoAlineadas = """
+        <EChart Options="_aligned" Height="20rem" AriaLabel="Pie chart with labels aligned to the line" />
+
+        @code {
+            private readonly EChartOptions _aligned = new()
+            {
+                Tooltip = new() { Trigger = "item" },
+                Series = [new()
+                {
+                    Type = EChartSeriesType.Pie,
+                    Radius = "60%",
+                    Extra = new()
+                    {
+                        ["label"] = new JsonObject { ["alignTo"] = "labelLine" },
+                        ["labelLine"] = new JsonObject { ["length"] = 12 },
+                    },
+                    Data = EChartData.From([
+                        new EChartDataItem("Chrome", 58),
+                        new EChartDataItem("Safari", 22),
+                        new EChartDataItem("Other", 20),
+                    ]),
+                }],
+            };
+        }
+        """;
+
+    private const string CodigoBorde = """
+        <EChart Options="_edge" Height="20rem" AriaLabel="Pie chart with labels aligned to the edge" />
+
+        @code {
+            private readonly EChartOptions _edge = new()
+            {
+                Tooltip = new() { Trigger = "item" },
+                Series = [new()
+                {
+                    Type = EChartSeriesType.Pie,
+                    Radius = "60%",
+                    Extra = new() { ["label"] = new JsonObject { ["alignTo"] = "edge", ["edgeDistance"] = "10%" } },
+                    Data = EChartData.From([
+                        new EChartDataItem("Chrome", 58),
+                        new EChartDataItem("Safari", 22),
+                        new EChartDataItem("Other", 20),
+                    ]),
+                }],
+            };
+        }
+        """;
+}

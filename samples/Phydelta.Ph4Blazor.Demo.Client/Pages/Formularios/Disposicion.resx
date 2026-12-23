@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Layout · Forms · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;FormField&lt;/code&gt; adapts to the Bootstrap grid: stacked (by default, with &lt;code&gt;mb-3&lt;/code&gt;), in columns (&lt;code&gt;Class="col-md-6"&lt;/code&gt; and &lt;code&gt;BottomMargin="false"&lt;/code&gt; inside a &lt;code&gt;row g-3&lt;/code&gt;) or horizontal (&lt;code&gt;Horizontal&lt;/code&gt;: label &lt;code&gt;col-form-label&lt;/code&gt; and control in columns). Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="FormularioEnviado" xml:space="preserve">
+    <value>Form submitted (the demo does not save anything).</value>
+  </data>
+  <data name="EjemploFormularioBasico" xml:space="preserve">
+    <value>Basic form</value>
+  </data>
+  <data name="Nombre" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Contrasena" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="FechaDeNacimiento" xml:space="preserve">
+    <value>Date of birth</value>
+  </data>
+  <data name="Talla" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="EligeTuTalla" xml:space="preserve">
+    <value>Choose your size</value>
+  </data>
+  <data name="Cuenta" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="CuentaPersonal" xml:space="preserve">
+    <value>Personal account</value>
+  </data>
+  <data name="CuentaDeEmpresa" xml:space="preserve">
+    <value>Business account</value>
+  </data>
+  <data name="Imagen" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="Descripcion" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Recordarme" xml:space="preserve">
+    <value>Remember me</value>
+  </data>
+  <data name="Enviar" xml:space="preserve">
+    <value>Submit</value>
+  </data>
+  <data name="EjemploFormularioHorizontal" xml:space="preserve">
+    <value>Horizontal form</value>
+  </data>
+  <data name="Radios" xml:space="preserve">
+    <value>Radios</value>
+  </data>
+  <data name="PrimerRadio" xml:space="preserve">
+    <value>First radio</value>
+  </data>
+  <data name="SegundoRadio" xml:space="preserve">
+    <value>Second radio</value>
+  </data>
+  <data name="TercerRadioDeshabilitado" xml:space="preserve">
+    <value>Third radio, disabled</value>
+  </data>
+  <data name="CasillaDeEjemplo" xml:space="preserve">
+    <value>Example checkbox</value>
+  </data>
+  <data name="Entrar" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="EjemploTamanoEtiqueta" xml:space="preserve">
+    <value>Label size in horizontal layout</value>
+  </data>
+  <data name="EjemploTamanoEtiquetaDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Size&lt;/code&gt; on the field changes the label (&lt;code&gt;col-form-label-sm&lt;/code&gt;/&lt;code&gt;-lg&lt;/code&gt;) and the control.</value>
+  </data>
+  <data name="EjemploRejilla" xml:space="preserve">
+    <value>Grid</value>
+  </data>
+  <data name="Direccion" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="CalleEjemplo" xml:space="preserve">
+    <value>1 Main Street</value>
+  </data>
+  <data name="Ciudad" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="Provincia" xml:space="preserve">
+    <value>Province</value>
+  </data>
+  <data name="Elige" xml:space="preserve">
+    <value>Choose…</value>
+  </data>
+  <data name="CodigoPostalAbreviado" xml:space="preserve">
+    <value>ZIP</value>
+  </data>
+  <data name="Comprobar" xml:space="preserve">
+    <value>Check</value>
+  </data>
+  <data name="EjemploEnLinea" xml:space="preserve">
+    <value>Inline form</value>
+  </data>
+  <data name="EjemploEnLineaDescripcion" xml:space="preserve">
+    <value>No visible label: the accessible name goes in &lt;code&gt;aria-label&lt;/code&gt;.</value>
+  </data>
+  <data name="Usuario" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Preferencia" xml:space="preserve">
+    <value>Preference</value>
+  </data>
+  <data name="Uno" xml:space="preserve">
+    <value>One</value>
+  </data>
+  <data name="Dos" xml:space="preserve">
+    <value>Two</value>
+  </data>
+</root>

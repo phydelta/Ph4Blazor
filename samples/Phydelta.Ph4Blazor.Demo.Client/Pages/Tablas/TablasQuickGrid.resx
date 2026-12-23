@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>QuickGrid · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>QuickGrid</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;ThemedQuickGrid&lt;/code&gt;, &lt;code&gt;ThemedPropertyColumn&lt;/code&gt;, &lt;code&gt;ThemedTemplateColumn&lt;/code&gt; and &lt;code&gt;ThemedPaginator&lt;/code&gt; (package &lt;code&gt;Phydelta.Ph4Blazor.Integrations.QuickGrid&lt;/code&gt;) give &lt;code&gt;QuickGrid&lt;/code&gt; the look of &lt;code&gt;Table&lt;/code&gt; and &lt;code&gt;DataTable&lt;/code&gt; in both themes. They are the examples of the &lt;a href="https://aspnet.github.io/quickgridsamples/"&gt;official QuickGrid demo&lt;/a&gt;. Guide in &lt;code&gt;docs/tables.md&lt;/code&gt;. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;{1}.</value>
+  </data>
+  <data name="AvisoEstatico" xml:space="preserve">
+    <value> (sorting and paging work with links; column options need interactivity)</value>
+  </data>
+  <data name="UsoTipico" xml:space="preserve">
+    <value>Typical usage</value>
+  </data>
+  <data name="DescripcionUsoTipico" xml:space="preserve">
+    <value>In-memory data with paging, sorting and column options: the button next to «Country» opens a filter (Escape or a click outside closes it). The sorting and the page go in the URL (&lt;code&gt;?tipico-sort=Total&amp;amp;tipico-direction=asc&lt;/code&gt;), so they also work in Static SSR and can be linked. With several grids on the same page, each one needs its prefix in &lt;code&gt;QueryParameterNameOptions&lt;/code&gt;.</value>
+  </data>
+  <data name="Puesto" xml:space="preserve">
+    <value>Rank</value>
+  </data>
+  <data name="Pais" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="BuscarPais" xml:space="preserve">
+    <value>Search country...</value>
+  </data>
+  <data name="BuscarPaisAria" xml:space="preserve">
+    <value>Search country</value>
+  </data>
+  <data name="Oros" xml:space="preserve">
+    <value>Gold</value>
+  </data>
+  <data name="Platas" xml:space="preserve">
+    <value>Silver</value>
+  </data>
+  <data name="Bronces" xml:space="preserve">
+    <value>Bronze</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Columnas" xml:space="preserve">
+    <value>Columns</value>
+  </data>
+  <data name="DescripcionColumnas" xml:space="preserve">
+    <value>&lt;code&gt;ThemedPropertyColumn&lt;/code&gt; shows a property (automatic title and sorting; &lt;code&gt;Format&lt;/code&gt; for the format) or a computed expression with &lt;code&gt;Title&lt;/code&gt;. &lt;code&gt;ThemedTemplateColumn&lt;/code&gt; renders any content.</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>Id</value>
+  </data>
+  <data name="Nacimiento" xml:space="preserve">
+    <value>Birth date</value>
+  </data>
+  <data name="EdadAnios" xml:space="preserve">
+    <value>Age (years)</value>
+  </data>
+  <data name="ColumnasDePlantilla" xml:space="preserve">
+    <value>Template columns</value>
+  </data>
+  <data name="Persona" xml:space="preserve">
+    <value>Person</value>
+  </data>
+  <data name="Acciones" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Contratar" xml:space="preserve">
+    <value>Hire</value>
+  </data>
+  <data name="Despedir" xml:space="preserve">
+    <value>Dismiss</value>
+  </data>
+  <data name="Anotar" xml:space="preserve">
+    <value>{0}: {1} {2}.</value>
+  </data>
+  <data name="Contratado" xml:space="preserve">
+    <value>Hired</value>
+  </data>
+  <data name="Despedido" xml:space="preserve">
+    <value>Dismissed</value>
+  </data>
+  <data name="ColumnasDinamicas" xml:space="preserve">
+    <value>Dynamic columns</value>
+  </data>
+  <data name="Nombre" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="FiltradoDeIQueryable" xml:space="preserve">
+    <value>IQueryable filtering</value>
+  </data>
+  <data name="DescripcionFiltrado" xml:space="preserve">
+    <value>QuickGrid doesn't filter by itself: the &lt;code&gt;IQueryable&lt;/code&gt; (in memory or from EF Core) is filtered before it is given to it. The «Total» sliders, in its options, combine the criteria in the query.</value>
+  </data>
+  <data name="Minimo" xml:space="preserve">
+    <value>Minimum: {0}</value>
+  </data>
+  <data name="Maximo" xml:space="preserve">
+    <value>Maximum: {0}</value>
+  </data>
+  <data name="FiltradoDeDatosRemotos" xml:space="preserve">
+    <value>Filtering remote data</value>
+  </data>
+  <data name="DescripcionRemoto" xml:space="preserve">
+    <value>With &lt;code&gt;ItemsProvider&lt;/code&gt; the grid requests each page (sorting included) from a service, here simulated with a wait over 25,333 rows. The filters go in the options of «Province» and «Company»; when they change, &lt;code&gt;RefreshDataAsync()&lt;/code&gt; requests the data again. While loading, the rows are dimmed.</value>
+  </data>
+  <data name="Provincia" xml:space="preserve">
+    <value>Province</value>
+  </data>
+  <data name="Ciudad" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="Empresa" xml:space="preserve">
+    <value>Company</value>
+  </data>
+  <data name="Estado" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="FiltrarProvinciaPlaceholder" xml:space="preserve">
+    <value>Province...</value>
+  </data>
+  <data name="FiltrarPorProvincia" xml:space="preserve">
+    <value>Filter by province</value>
+  </data>
+  <data name="FiltrarEmpresaPlaceholder" xml:space="preserve">
+    <value>Company...</value>
+  </data>
+  <data name="FiltrarPorEmpresa" xml:space="preserve">
+    <value>Filter by company</value>
+  </data>
+  <data name="Resultados" xml:space="preserve">
+    <value>results</value>
+  </data>
+  <data name="EstadoEnCurso" xml:space="preserve">
+    <value>In progress</value>
+  </data>
+  <data name="EstadoTerminada" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="EstadoPendiente" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="TipoMedicamentoConReceta" xml:space="preserve">
+    <value>Prescription drug</value>
+  </data>
+  <data name="TipoSinReceta" xml:space="preserve">
+    <value>Over the counter</value>
+  </data>
+  <data name="TipoVacuna" xml:space="preserve">
+    <value>Vaccine</value>
+  </data>
+  <data name="TipoProductoSanitario" xml:space="preserve">
+    <value>Medical device</value>
+  </data>
+  <data name="Paginacion" xml:space="preserve">
+    <value>Pagination</value>
+  </data>
+  <data name="DescripcionPaginacion" xml:space="preserve">
+    <value>Changing &lt;code&gt;ItemsPerPage&lt;/code&gt; of the &lt;code&gt;PaginationState&lt;/code&gt; is enough to change the page size. Below, a custom pagination that reads and changes the same state.</value>
+  </data>
+  <data name="ElementosPorPagina" xml:space="preserve">
+    <value>Items per page:</value>
+  </data>
+  <data name="PaginacionPropia" xml:space="preserve">
+    <value>Custom pagination</value>
+  </data>
+  <data name="Pagina" xml:space="preserve">
+    <value>Page:</value>
+  </data>
+  <data name="Virtualizacion" xml:space="preserve">
+    <value>Virtualization</value>
+  </data>
+  <data name="DescripcionVirtualizacion" xml:space="preserve">
+    <value>&lt;code&gt;Virtualize&lt;/code&gt; requests and renders only the visible rows (22,490 in total) when scrolling; all of them must measure the same (&lt;code&gt;ItemSize&lt;/code&gt;). Only with interactivity: in Static SSR the table shows no rows.</value>
+  </data>
+  <data name="Producto" xml:space="preserve">
+    <value>Product</value>
+  </data>
+  <data name="Tipo" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Inicio" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Fin" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Registro" xml:space="preserve">
+    <value>Registration</value>
+  </data>
+  <data name="Estilos" xml:space="preserve">
+    <value>Styles</value>
+  </data>
+  <data name="DescripcionEstilos" xml:space="preserve">
+    <value>The &lt;code&gt;Table&lt;/code&gt; variants (&lt;code&gt;Striped&lt;/code&gt;, &lt;code&gt;Hover&lt;/code&gt;, &lt;code&gt;Bordered&lt;/code&gt;, &lt;code&gt;Borderless&lt;/code&gt;, &lt;code&gt;Small&lt;/code&gt;, &lt;code&gt;Color&lt;/code&gt;, &lt;code&gt;Responsive&lt;/code&gt;), &lt;code&gt;RowClass&lt;/code&gt; to color rows with &lt;code&gt;Styles.TableVariant(...)&lt;/code&gt; and &lt;code&gt;ResizableColumns&lt;/code&gt; (drag the corner of a header to widen the column, without JS).</value>
+  </data>
+  <data name="Codigo" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="OscuraYCompacta" xml:space="preserve">
+    <value>Dark and compact</value>
+  </data>
+  <data name="EstadoVacio" xml:space="preserve">
+    <value>Empty state</value>
+  </data>
+  <data name="DescripcionVacio" xml:space="preserve">
+    <value>With no rows, the grid hides the filler rows of the last page and shows &lt;code&gt;EmptyContent&lt;/code&gt; (or the localized text «No items.»).</value>
+  </data>
+  <data name="SinMedallas" xml:space="preserve">
+    <value>No medals</value>
+  </data>
+  <data name="NingunPaisCumple" xml:space="preserve">
+    <value>No country meets the criteria.</value>
+  </data>
+  <data name="QuickGridOriginal" xml:space="preserve">
+    <value>The original QuickGrid with the theme classes</value>
+  </data>
+  <data name="DescripcionOriginal" xml:space="preserve">
+    <value>Without the &lt;code&gt;Themed*&lt;/code&gt; components: &lt;code&gt;Class="@Styles.QuickGrid(...)"&lt;/code&gt; and &lt;code&gt;Theme="@null"&lt;/code&gt; on the &lt;code&gt;QuickGrid&lt;/code&gt;, and the &lt;code&gt;Paginator&lt;/code&gt; inside &lt;code&gt;Styles.QuickGridNativePaginator()&lt;/code&gt;. As in QuickGrid 11 its headers and its paginator are links, it also works in Static SSR (the texts of the original paginator are in English and cannot be translated).</value>
+  </data>
+  <data name="PaisUS" xml:space="preserve">
+    <value>United States</value>
+  </data>
+  <data name="PaisCN" xml:space="preserve">
+    <value>China</value>
+  </data>
+  <data name="PaisJP" xml:space="preserve">
+    <value>Japan</value>
+  </data>
+  <data name="PaisGB" xml:space="preserve">
+    <value>Great Britain</value>
+  </data>
+  <data name="PaisRU" xml:space="preserve">
+    <value>ROC</value>
+  </data>
+  <data name="PaisAU" xml:space="preserve">
+    <value>Australia</value>
+  </data>
+  <data name="PaisNL" xml:space="preserve">
+    <value>Netherlands</value>
+  </data>
+  <data name="PaisFR" xml:space="preserve">
+    <value>France</value>
+  </data>
+  <data name="PaisDE" xml:space="preserve">
+    <value>Germany</value>
+  </data>
+  <data name="PaisIT" xml:space="preserve">
+    <value>Italy</value>
+  </data>
+  <data name="PaisCA" xml:space="preserve">
+    <value>Canada</value>
+  </data>
+  <data name="PaisBR" xml:space="preserve">
+    <value>Brazil</value>
+  </data>
+  <data name="PaisNZ" xml:space="preserve">
+    <value>New Zealand</value>
+  </data>
+  <data name="PaisCU" xml:space="preserve">
+    <value>Cuba</value>
+  </data>
+  <data name="PaisHU" xml:space="preserve">
+    <value>Hungary</value>
+  </data>
+  <data name="PaisKR" xml:space="preserve">
+    <value>South Korea</value>
+  </data>
+  <data name="PaisPL" xml:space="preserve">
+    <value>Poland</value>
+  </data>
+  <data name="PaisCZ" xml:space="preserve">
+    <value>Czechia</value>
+  </data>
+  <data name="PaisKE" xml:space="preserve">
+    <value>Kenya</value>
+  </data>
+  <data name="PaisNO" xml:space="preserve">
+    <value>Norway</value>
+  </data>
+  <data name="PaisJM" xml:space="preserve">
+    <value>Jamaica</value>
+  </data>
+  <data name="PaisES" xml:space="preserve">
+    <value>Spain</value>
+  </data>
+  <data name="PaisSE" xml:space="preserve">
+    <value>Sweden</value>
+  </data>
+  <data name="PaisCH" xml:space="preserve">
+    <value>Switzerland</value>
+  </data>
+  <data name="PaisDK" xml:space="preserve">
+    <value>Denmark</value>
+  </data>
+  <data name="PaisHR" xml:space="preserve">
+    <value>Croatia</value>
+  </data>
+  <data name="PaisIR" xml:space="preserve">
+    <value>Iran</value>
+  </data>
+  <data name="PaisRS" xml:space="preserve">
+    <value>Serbia</value>
+  </data>
+  <data name="PaisBE" xml:space="preserve">
+    <value>Belgium</value>
+  </data>
+  <data name="PaisBG" xml:space="preserve">
+    <value>Bulgaria</value>
+  </data>
+  <data name="PaisSI" xml:space="preserve">
+    <value>Slovenia</value>
+  </data>
+  <data name="PaisUZ" xml:space="preserve">
+    <value>Uzbekistan</value>
+  </data>
+  <data name="PaisGE" xml:space="preserve">
+    <value>Georgia</value>
+  </data>
+  <data name="PaisTW" xml:space="preserve">
+    <value>Chinese Taipei</value>
+  </data>
+  <data name="PaisTR" xml:space="preserve">
+    <value>Turkey</value>
+  </data>
+  <data name="PaisGR" xml:space="preserve">
+    <value>Greece</value>
+  </data>
+  <data name="PaisUG" xml:space="preserve">
+    <value>Uganda</value>
+  </data>
+  <data name="PaisEC" xml:space="preserve">
+    <value>Ecuador</value>
+  </data>
+  <data name="PaisIE" xml:space="preserve">
+    <value>Ireland</value>
+  </data>
+  <data name="PaisIL" xml:space="preserve">
+    <value>Israel</value>
+  </data>
+  <data name="PaisQA" xml:space="preserve">
+    <value>Qatar</value>
+  </data>
+  <data name="PaisBS" xml:space="preserve">
+    <value>Bahamas</value>
+  </data>
+  <data name="PaisXK" xml:space="preserve">
+    <value>Kosovo</value>
+  </data>
+  <data name="PaisUA" xml:space="preserve">
+    <value>Ukraine</value>
+  </data>
+  <data name="PaisBY" xml:space="preserve">
+    <value>Belarus</value>
+  </data>
+  <data name="PaisRO" xml:space="preserve">
+    <value>Romania</value>
+  </data>
+  <data name="PaisVE" xml:space="preserve">
+    <value>Venezuela</value>
+  </data>
+  <data name="PaisIN" xml:space="preserve">
+    <value>India</value>
+  </data>
+  <data name="PaisHK" xml:space="preserve">
+    <value>Hong Kong</value>
+  </data>
+  <data name="PaisPH" xml:space="preserve">
+    <value>Philippines</value>
+  </data>
+  <data name="PaisSK" xml:space="preserve">
+    <value>Slovakia</value>
+  </data>
+  <data name="PaisZA" xml:space="preserve">
+    <value>South Africa</value>
+  </data>
+  <data name="PaisAT" xml:space="preserve">
+    <value>Austria</value>
+  </data>
+  <data name="PaisEG" xml:space="preserve">
+    <value>Egypt</value>
+  </data>
+  <data name="PaisID" xml:space="preserve">
+    <value>Indonesia</value>
+  </data>
+  <data name="PaisET" xml:space="preserve">
+    <value>Ethiopia</value>
+  </data>
+  <data name="PaisPT" xml:space="preserve">
+    <value>Portugal</value>
+  </data>
+  <data name="PaisTN" xml:space="preserve">
+    <value>Tunisia</value>
+  </data>
+  <data name="PaisEE" xml:space="preserve">
+    <value>Estonia</value>
+  </data>
+  <data name="PaisFJ" xml:space="preserve">
+    <value>Fiji</value>
+  </data>
+  <data name="PaisLV" xml:space="preserve">
+    <value>Latvia</value>
+  </data>
+  <data name="PaisTH" xml:space="preserve">
+    <value>Thailand</value>
+  </data>
+  <data name="PaisBM" xml:space="preserve">
+    <value>Bermuda</value>
+  </data>
+  <data name="PaisMA" xml:space="preserve">
+    <value>Morocco</value>
+  </data>
+  <data name="PaisPR" xml:space="preserve">
+    <value>Puerto Rico</value>
+  </data>
+  <data name="PaisCO" xml:space="preserve">
+    <value>Colombia</value>
+  </data>
+  <data name="PaisAZ" xml:space="preserve">
+    <value>Azerbaijan</value>
+  </data>
+  <data name="PaisDO" xml:space="preserve">
+    <value>Dominican Republic</value>
+  </data>
+  <data name="PaisAM" xml:space="preserve">
+    <value>Armenia</value>
+  </data>
+  <data name="PaisKG" xml:space="preserve">
+    <value>Kyrgyzstan</value>
+  </data>
+  <data name="PaisMN" xml:space="preserve">
+    <value>Mongolia</value>
+  </data>
+  <data name="PaisAR" xml:space="preserve">
+    <value>Argentina</value>
+  </data>
+  <data name="PaisSM" xml:space="preserve">
+    <value>San Marino</value>
+  </data>
+  <data name="PaisJO" xml:space="preserve">
+    <value>Jordan</value>
+  </data>
+  <data name="PaisMY" xml:space="preserve">
+    <value>Malaysia</value>
+  </data>
+  <data name="PaisNG" xml:space="preserve">
+    <value>Nigeria</value>
+  </data>
+  <data name="PaisBH" xml:space="preserve">
+    <value>Bahrain</value>
+  </data>
+  <data name="PaisSA" xml:space="preserve">
+    <value>Saudi Arabia</value>
+  </data>
+  <data name="PaisLT" xml:space="preserve">
+    <value>Lithuania</value>
+  </data>
+  <data name="PaisMK" xml:space="preserve">
+    <value>North Macedonia</value>
+  </data>
+  <data name="PaisNA" xml:space="preserve">
+    <value>Namibia</value>
+  </data>
+  <data name="PaisTM" xml:space="preserve">
+    <value>Turkmenistan</value>
+  </data>
+  <data name="PaisKZ" xml:space="preserve">
+    <value>Kazakhstan</value>
+  </data>
+  <data name="PaisMX" xml:space="preserve">
+    <value>Mexico</value>
+  </data>
+  <data name="PaisFI" xml:space="preserve">
+    <value>Finland</value>
+  </data>
+  <data name="PaisBW" xml:space="preserve">
+    <value>Botswana</value>
+  </data>
+  <data name="PaisBF" xml:space="preserve">
+    <value>Burkina Faso</value>
+  </data>
+  <data name="PaisCI" xml:space="preserve">
+    <value>Ivory Coast</value>
+  </data>
+  <data name="PaisGH" xml:space="preserve">
+    <value>Ghana</value>
+  </data>
+  <data name="PaisGD" xml:space="preserve">
+    <value>Grenada</value>
+  </data>
+  <data name="PaisKW" xml:space="preserve">
+    <value>Kuwait</value>
+  </data>
+  <data name="PaisMD" xml:space="preserve">
+    <value>Moldova</value>
+  </data>
+  <data name="PaisSY" xml:space="preserve">
+    <value>Syria</value>
+  </data>
+</root>

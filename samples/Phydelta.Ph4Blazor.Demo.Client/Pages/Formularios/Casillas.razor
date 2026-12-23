@@ -1,0 +1,129 @@
+@page "/formularios/casillas"
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject IStringLocalizer<Casillas> Localizador
+
+@* Without @rendermode: the mode is chosen by the header selector (App.razor). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<EditForm Model="_datos" FormName="casillas" OnSubmit="Enviar">
+  <Ejemplo Titulo="@T["EjemploCasillas"]" Codigo="@CodigoCasilla">
+    <FormCheck @bind-Value="_datos.PorDefecto" Label="@T["CasillaPorDefecto"]" />
+    <FormCheck @bind-Value="_datos.Marcada" Label="@T["CasillaMarcada"]" />
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploDeshabilitadas"]" Codigo="@CodigoDeshabilitadas">
+    <FormCheck @bind-Value="_datos.Deshabilitada" Label="@T["CasillaDeshabilitada"]" disabled />
+    <FormCheck @bind-Value="_datos.MarcadaDeshabilitada" Label="@T["CasillaMarcadaDeshabilitada"]" disabled />
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploRadios"]" Codigo="@CodigoRadios">
+    <FormRadioGroup @bind-Value="_datos.Plan" aria-label="@T["Plan"]">
+      <FormRadio Value="@("personal")" Label="@T["Personal"]" />
+      <FormRadio Value="@("empresa")" Label="@T["Empresa"]" />
+      <FormRadio Value="@("otro")" Label="@T["RadioDeshabilitado"]" disabled />
+    </FormRadioGroup>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploInterruptores"]" Codigo="@CodigoInterruptor">
+    <FormSwitch @bind-Value="_datos.Avisos" Label="@T["RecibirAvisos"]" />
+    <FormSwitch @bind-Value="_datos.InterruptorDeshabilitado" Label="@T["InterruptorDeshabilitado"]" disabled />
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploEnLinea"]" Codigo="@CodigoEnLinea">
+    <FormCheck @bind-Value="_datos.Uno" Inline="true" Label="1" />
+    <FormCheck @bind-Value="_datos.Dos" Inline="true" Label="2" />
+    <FormCheck @bind-Value="_datos.Tres" Inline="true" Label="@T["TresDeshabilitada"]" disabled />
+    <FormRadioGroup @bind-Value="_datos.Talla" Inline="true" aria-label="@T["Talla"]" Class="mt-2">
+      <FormRadio Value="@("s")" Label="S" />
+      <FormRadio Value="@("m")" Label="M" />
+      <FormRadio Value="@("l")" Label="L" />
+    </FormRadioGroup>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploSinEtiqueta"]" Codigo="@CodigoSinEtiqueta">
+    <Descripcion>@T.Html("EjemploSinEtiquetaDescripcion")</Descripcion>
+    <ChildContent>
+      <FormCheck @bind-Value="_datos.Suelta" Standalone="true" aria-label="@T["CasillaSinEtiqueta"]" />
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploEnCampoConLeyenda"]" Codigo="@CodigoGrupo">
+    <Descripcion>@T.Html("EjemploEnCampoConLeyendaDescripcion")</Descripcion>
+    <ChildContent>
+      <FormField Label="@T["Plan"]" Group="true" Help="@T["PlanAyuda"]" BottomMargin="false">
+        <FormRadioGroup @bind-Value="_datos.PlanDelCampo">
+          <FormRadio Value="@("personal")" Label="@T["Personal"]" />
+          <FormRadio Value="@("empresa")" Label="@T["Empresa"]" />
+        </FormRadioGroup>
+      </FormField>
+    </ChildContent>
+  </Ejemplo>
+
+  <Button Type="ButtonType.Submit" Color="Color.Primary">@T["Enviar"]</Button>
+  @if (_enviado)
+  {
+    <p class="mt-3" role="status">@T["Enviado", T[_datos.Avisos ? "Si" : "No"], T[_datos.Plan == "empresa" ? "PlanEmpresa" : "PlanPersonal"], _datos.Talla ?? T["SinTalla"]]</p>
+  }
+</EditForm>
+
+<TablaDeParametros Tipo="typeof(FormCheck)" />
+<TablaDeParametros Tipo="typeof(FormSwitch)" />
+<TablaDeParametros Tipo="typeof(FormRadioGroup<>)" />
+<TablaDeParametros Tipo="typeof(FormRadio<>)" />
+
+@code {
+    private const string CodigoSinEtiqueta = """<FormCheck @bind-Value="model.Loose" Standalone="true" aria-label="Checkbox without label" />""";
+
+    private const string CodigoEnLinea = """
+        <FormCheck @bind-Value="model.One" Inline="true" Label="1" />
+        <FormCheck @bind-Value="model.Two" Inline="true" Label="2" />
+        <FormRadioGroup @bind-Value="model.Size" Inline="true" aria-label="Size" Class="mt-2">
+          <FormRadio Value="@("s")" Label="S" />
+          <FormRadio Value="@("m")" Label="M" />
+          <FormRadio Value="@("l")" Label="L" />
+        </FormRadioGroup>
+        """;
+
+    private const string CodigoDeshabilitadas = """
+        <FormCheck @bind-Value="model.Disabled" Label="Disabled checkbox" disabled />
+        <FormCheck @bind-Value="model.CheckedAndDisabled" Label="Checked and disabled" disabled />
+        """;
+
+    private const string CodigoCasilla = """<FormCheck @bind-Value="model.Default" Label="Default checkbox" />""";
+
+    private const string CodigoRadios = """
+        <FormRadioGroup @bind-Value="model.Plan" aria-label="Plan">
+          <FormRadio Value="@("personal")" Label="Personal" />
+          <FormRadio Value="@("business")" Label="Business" />
+        </FormRadioGroup>
+        """;
+
+    private const string CodigoInterruptor = """<FormSwitch @bind-Value="model.Notifications" Label="Receive notifications" />""";
+
+    private const string CodigoGrupo = """
+        <FormField Label="Plan" Group="true" Help="You can change it at any time.">
+          <FormRadioGroup @bind-Value="model.Plan">
+            <FormRadio Value="@("personal")" Label="Personal" />
+            <FormRadio Value="@("business")" Label="Business" />
+          </FormRadioGroup>
+        </FormField>
+        """;
+
+    [SupplyParameterFromForm(FormName = "casillas")]
+    private OpcionesDeEjemplo? Input { get; set; }
+
+    private OpcionesDeEjemplo _datos = new();
+    private bool _enviado;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    protected override void OnInitialized() => _datos = Input ??= new();
+
+    private void Enviar() => _enviado = true;
+}

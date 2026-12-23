@@ -1,0 +1,120 @@
+// ----------------------------------------------------------------------------
+// Look adjustments that the Bootstrap variables do not cover. It goes after the compatibility layer.
+// ----------------------------------------------------------------------------
+
+$_v: "--#{$prefix}";
+
+// Body text with the theme's line height and smoothing.
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Main titles slightly heavier than the section ones.
+h1,
+.h1,
+h2,
+.h2 {
+  font-weight: $font-weight-extrabold;
+}
+
+// Form labels: small caps, aligned with the control's text.
+.form-label {
+  padding-inline-start: 1rem;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+
+.form-check-label {
+  font-size: .8rem;
+  line-height: 1.6;
+}
+
+.col-form-label {
+  font-size: .8rem;
+  font-weight: $font-weight-bold;
+  color: var(#{$_v}body-highlight-color);
+}
+
+// Solid buttons: the hover uses the dark shade of the color and a barely visible border; no border at rest.
+@each $color in map-keys($tonos) {
+  .btn-#{$color} {
+    #{$_v}btn-border-color: transparent;
+    #{$_v}btn-hover-bg: var(#{$_v}#{$color}-dark);
+    #{$_v}btn-hover-border-color: #{rgba($black, .2)};
+    #{$_v}btn-active-bg: var(#{$_v}#{$color}-darker);
+    #{$_v}btn-active-border-color: #{rgba($black, .25)};
+    #{$_v}btn-disabled-border-color: transparent;
+  }
+}
+
+// The solid button colors do not change in dark mode (Bootstrap compiles them with the light mode ones).
+@include color-mode(dark) {
+  @each $color in map-keys($tonos) {
+    .btn-#{$color} {
+      #{$_v}btn-hover-bg: #{map-get(map-get($tonos, $color), dark)};
+      #{$_v}btn-active-bg: #{map-get(map-get($tonos, $color), darker)};
+    }
+  }
+}
+
+// Dark borders (secondary, dark) invisible on a dark background: they switch to the light grays of the scale.
+@include color-mode(dark) {
+  .btn-outline-secondary,
+  .btn-outline-dark {
+    #{$_v}btn-color: var(#{$_v}secondary-text-emphasis);
+    #{$_v}btn-border-color: var(#{$_v}tertiary-bg);
+    #{$_v}btn-hover-color: var(#{$_v}emphasis-color);
+    #{$_v}btn-hover-bg: var(#{$_v}secondary-bg);
+    #{$_v}btn-hover-border-color: var(#{$_v}tertiary-bg);
+    #{$_v}btn-active-color: var(#{$_v}emphasis-color);
+    #{$_v}btn-active-bg: var(#{$_v}tertiary-bg);
+    #{$_v}btn-active-border-color: var(#{$_v}tertiary-bg);
+    #{$_v}btn-disabled-color: var(#{$_v}quaternary-color);
+    #{$_v}btn-disabled-border-color: var(#{$_v}tertiary-bg);
+  }
+}
+
+.btn-link {
+  #{$_v}btn-font-weight: #{$font-weight-bold};
+}
+
+// alert-* alerts: solid, white text on the color (alert-subtle-* are the subtle ones).
+@each $color in map-keys($theme-colors) {
+  .alert-#{$color} {
+    #{$_v}alert-color: #{if($color == "light", var(#{$_v}light-text-emphasis), $white)};
+    #{$_v}alert-bg: var(#{$_v}#{$color});
+    #{$_v}alert-border-color: var(#{$_v}#{$color});
+    #{$_v}alert-link-color: #{if($color == "light", var(#{$_v}light-text-emphasis), $white)};
+  }
+}
+
+// In dark mode the theme colors are light: the text switches to dark to be readable.
+@include color-mode(dark) {
+  @each $color in map-keys(map-remove($theme-colors-dark, "secondary")) {
+    .alert-#{$color} {
+      #{$_v}alert-color: #{$gray-1100};
+      #{$_v}alert-link-color: #{$gray-1100};
+    }
+  }
+}
+
+// Badges: bold text, slightly more compact.
+.badge {
+  line-height: 1.2;
+}
+
+// Tables: header with the emphasis color and shorter than the rows.
+.table > thead {
+  color: var(#{$_v}emphasis-color);
+
+  > tr > * {
+    padding-top: .5rem;
+    padding-bottom: .5rem;
+  }
+}
+
+// Cards: title with the theme's weight.
+.card-title {
+  font-weight: $font-weight-bold;
+}

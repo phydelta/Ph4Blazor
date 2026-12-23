@@ -1,0 +1,43 @@
+@* Toast for ToastTests with @bind-Visible against the test state. *@
+<Toast @ref="Toast" Id="toast" Visible="Visible" VisibleChanged="CambiarAsync" OnShown="() => Mostrados++"
+       OnHidden="() => Ocultados++" Title="@Title" Subtitle="@Subtitle" HeaderContent="Header" Color="Color" AutoHide="AutoHide"
+       Delay="Delay" Animated="Animation" Assertive="Assertive" Dismissible="Dismissible" data-prueba="toast">
+  Mensaje
+</Toast>
+
+@code {
+    public Toast Toast { get; private set; } = default!;
+
+    public List<bool> Cambios { get; } = [];
+
+    public int Mostrados { get; private set; }
+
+    public int Ocultados { get; private set; }
+
+    [Parameter] public bool Visible { get; set; }
+
+    [Parameter] public string? Title { get; set; }
+
+    [Parameter] public string? Subtitle { get; set; }
+
+    [Parameter] public RenderFragment? Header { get; set; }
+
+    [Parameter] public Color? Color { get; set; }
+
+    [Parameter] public bool AutoHide { get; set; } = true;
+
+    [Parameter] public TimeSpan Delay { get; set; } = TimeSpan.FromSeconds(5);
+
+    [Parameter] public bool Animation { get; set; } = true;
+
+    [Parameter] public bool Assertive { get; set; }
+
+    [Parameter] public bool Dismissible { get; set; } = true;
+
+    private Task CambiarAsync(bool visible)
+    {
+        Visible = visible;
+        Cambios.Add(visible);
+        return Task.CompletedTask;
+    }
+}

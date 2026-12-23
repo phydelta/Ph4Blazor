@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Dropdown menus · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Dropdown menus</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Dropdown&lt;/code&gt;, &lt;code&gt;DropdownToggle&lt;/code&gt;, &lt;code&gt;DropdownMenu&lt;/code&gt;, &lt;code&gt;DropdownItem&lt;/code&gt;, &lt;code&gt;DropdownHeader&lt;/code&gt;, &lt;code&gt;DropdownDivider&lt;/code&gt; and &lt;code&gt;DropdownText&lt;/code&gt;, without &lt;code&gt;bootstrap.js&lt;/code&gt;: the menu is positioned by Floating UI. They require interactivity: in Static SSR the menu does not open, the buttons are disabled and the one in the “Link” example navigates (its &lt;code&gt;Href&lt;/code&gt; is the alternative without events).</value>
+  </data>
+  <data name="UltimoElemento" xml:space="preserve">
+    <value>Last item chosen:</value>
+  </data>
+  <data name="Ninguno" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="ValorSi" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="ValorNo" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Example</value>
+  </data>
+  <data name="BotonDesplegable" xml:space="preserve">
+    <value>Dropdown button</value>
+  </data>
+  <data name="Accion" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="OtraAccion" xml:space="preserve">
+    <value>Another action</value>
+  </data>
+  <data name="OtraCosa" xml:space="preserve">
+    <value>Something else here</value>
+  </data>
+  <data name="EnlaceSeparado" xml:space="preserve">
+    <value>Separated link</value>
+  </data>
+  <data name="EnlaceNormal" xml:space="preserve">
+    <value>Regular link</value>
+  </data>
+  <data name="EnlaceActivo" xml:space="preserve">
+    <value>Active link</value>
+  </data>
+  <data name="EnlaceDeshabilitado" xml:space="preserve">
+    <value>Disabled link</value>
+  </data>
+  <data name="OtroEnlace" xml:space="preserve">
+    <value>Another link</value>
+  </data>
+  <data name="OtraAccionEnlace" xml:space="preserve">
+    <value>Another action link</value>
+  </data>
+  <data name="Formulario" xml:space="preserve">
+    <value>Form</value>
+  </data>
+  <data name="EjemploEnlace" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="EnlaceDesplegable" xml:space="preserve">
+    <value>Dropdown link</value>
+  </data>
+  <data name="EnlaceDescripcion" xml:space="preserve">
+    <value>With &lt;code&gt;Href&lt;/code&gt; the button is a link (&lt;code&gt;&amp;lt;a role="button"&amp;gt;&lt;/code&gt;): with interactivity it opens the menu and without it navigates to that address.</value>
+  </data>
+  <data name="EjemploVariantes" xml:space="preserve">
+    <value>Button variants</value>
+  </data>
+  <data name="EjemploBotonPartido" xml:space="preserve">
+    <value>Split button</value>
+  </data>
+  <data name="EjemploTamanos" xml:space="preserve">
+    <value>Sizes</value>
+  </data>
+  <data name="TamanoLarge" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="TamanoRegular" xml:space="preserve">
+    <value>Regular</value>
+  </data>
+  <data name="TamanoSmall" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="BotonDeTamano" xml:space="preserve">
+    <value>{0} button</value>
+  </data>
+  <data name="BotonPartidoDeTamano" xml:space="preserve">
+    <value>{0} split button</value>
+  </data>
+  <data name="EjemploDirecciones" xml:space="preserve">
+    <value>Directions</value>
+  </data>
+  <data name="DireccionesDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Placement&lt;/code&gt;: &lt;code&gt;Top&lt;/code&gt; (&lt;code&gt;dropup&lt;/code&gt;), &lt;code&gt;Start&lt;/code&gt; (&lt;code&gt;dropstart&lt;/code&gt;) and &lt;code&gt;End&lt;/code&gt; (&lt;code&gt;dropend&lt;/code&gt;), which respect RTL. If it does not fit, the menu opens on the opposite side.</value>
+  </data>
+  <data name="EjemploElementos" xml:space="preserve">
+    <value>Menu items</value>
+  </data>
+  <data name="TextoNoInteractivo" xml:space="preserve">
+    <value>There is also non-interactive text with &lt;code&gt;DropdownText&lt;/code&gt; (&lt;code&gt;dropdown-item-text&lt;/code&gt;).</value>
+  </data>
+  <data name="TextoDelElemento" xml:space="preserve">
+    <value>Dropdown item text</value>
+  </data>
+  <data name="DesplegableConTexto" xml:space="preserve">
+    <value>Dropdown with text</value>
+  </data>
+  <data name="Desplegable" xml:space="preserve">
+    <value>Dropdown</value>
+  </data>
+  <data name="EjemploEnlaceActivo" xml:space="preserve">
+    <value>Active link</value>
+  </data>
+  <data name="EjemploEnlaceDeshabilitado" xml:space="preserve">
+    <value>Disabled link</value>
+  </data>
+  <data name="EnlaceDeshabilitadoDescripcion" xml:space="preserve">
+    <value>A disabled link loses the &lt;code&gt;href&lt;/code&gt; and the arrow keys skip it.</value>
+  </data>
+  <data name="EjemploAlineacion" xml:space="preserve">
+    <value>Alignment</value>
+  </data>
+  <data name="AlineacionDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Alignment="Alignment.End"&lt;/code&gt; (&lt;code&gt;dropdown-menu-end&lt;/code&gt;) and responsive alignment with &lt;code&gt;ResponsiveAlignment&lt;/code&gt;/&lt;code&gt;ResponsiveBreakpoint&lt;/code&gt; (&lt;code&gt;dropdown-menu-lg-end&lt;/code&gt;).</value>
+  </data>
+  <data name="MenuAlineadoDerecha" xml:space="preserve">
+    <value>Right-aligned menu</value>
+  </data>
+  <data name="IzquierdaDerechaDesdeLg" xml:space="preserve">
+    <value>Left, right from lg</value>
+  </data>
+  <data name="EjemploEncabezados" xml:space="preserve">
+    <value>Headers</value>
+  </data>
+  <data name="EncabezadoMenu" xml:space="preserve">
+    <value>Dropdown header</value>
+  </data>
+  <data name="EjemploSeparadores" xml:space="preserve">
+    <value>Dividers</value>
+  </data>
+  <data name="Comportamiento" xml:space="preserve">
+    <value>Behavior</value>
+  </data>
+  <data name="EjemploCierre" xml:space="preserve">
+    <value>Automatic closing</value>
+  </data>
+  <data name="CierreDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;AutoClose&lt;/code&gt;, like Bootstrap's &lt;code&gt;autoClose&lt;/code&gt; option. Escape always closes it and returns focus to the button.</value>
+  </data>
+  <data name="ModoAny" xml:space="preserve">
+    <value>Default (Any)</value>
+  </data>
+  <data name="ModoInside" xml:space="preserve">
+    <value>Inside click (Inside)</value>
+  </data>
+  <data name="ModoOutside" xml:space="preserve">
+    <value>Outside click (Outside)</value>
+  </data>
+  <data name="ModoManual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="EjemploEstadoEnlazado" xml:space="preserve">
+    <value>Bound state</value>
+  </data>
+  <data name="EstadoEnlazadoDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;@bind-Open&lt;/code&gt;: the state can be read and changed from outside. Open: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="CerrarDesdeFuera" xml:space="preserve">
+    <value>Close from outside</value>
+  </data>
+  <data name="AbrirDesdeFuera" xml:space="preserve">
+    <value>Open from outside</value>
+  </data>
+  <data name="MenuEnlazado" xml:space="preserve">
+    <value>Bound menu</value>
+  </data>
+  <data name="FormularioDentro" xml:space="preserve">
+    <value>Form inside the menu</value>
+  </data>
+  <data name="Correo" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="CorreoEjemplo" xml:space="preserve">
+    <value>email@example.com</value>
+  </data>
+  <data name="Enviar" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="EjemploAperturaAlPasar" xml:space="preserve">
+    <value>Open on hover</value>
+  </data>
+  <data name="AperturaDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;OpenOnHover&lt;/code&gt;: from &lt;code&gt;lg&lt;/code&gt; on, the menu opens when the pointer hovers over it and closes when it leaves. Clicking still works.</value>
+  </data>
+  <data name="PasaElPuntero" xml:space="preserve">
+    <value>Hover over me</value>
+  </data>
+  <data name="SinFlecha" xml:space="preserve">
+    <value>No caret</value>
+  </data>
+  <data name="MostrarMenuDropstart" xml:space="preserve">
+    <value>Show dropstart menu</value>
+  </data>
+</root>

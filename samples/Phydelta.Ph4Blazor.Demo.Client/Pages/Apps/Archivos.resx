@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Files · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;FileManager&lt;/code&gt; shows the contents of a folder. It does not navigate by itself: the page keeps the path, changes the items when a folder is opened and shows the way back with a &lt;code&gt;Breadcrumb&lt;/code&gt; in the toolbar.</value>
+  </data>
+  <data name="TituloExplorador" xml:space="preserve">
+    <value>Explorer</value>
+  </data>
+  <data name="DescripcionExplorador" xml:space="preserve">
+    <value>Open a folder to enter it and use the breadcrumb to go back. A file opens as text here. The icons come from the extension. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="CarpetaVaciaTexto" xml:space="preserve">
+    <value>This folder is empty.</value>
+  </data>
+  <data name="Seleccionados.One" xml:space="preserve">
+    <value>{0} item selected</value>
+  </data>
+  <data name="Seleccionados.Other" xml:space="preserve">
+    <value>{0} items selected</value>
+  </data>
+  <data name="AbiertoFichero" xml:space="preserve">
+    <value>You opened «{0}».</value>
+  </data>
+  <data name="CarpetaRaiz" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="CarpetaDocumentos" xml:space="preserve">
+    <value>Documents</value>
+  </data>
+  <data name="CarpetaPlantillas" xml:space="preserve">
+    <value>Templates</value>
+  </data>
+  <data name="CarpetaImagenes" xml:space="preserve">
+    <value>Pictures</value>
+  </data>
+  <data name="CarpetaMultimedia" xml:space="preserve">
+    <value>Media</value>
+  </data>
+  <data name="CarpetaCodigo" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="CarpetaVacia" xml:space="preserve">
+    <value>Pending review</value>
+  </data>
+  <data name="FicheroInforme" xml:space="preserve">
+    <value>Report.docx</value>
+  </data>
+  <data name="FicheroContrato" xml:space="preserve">
+    <value>Contract.pdf</value>
+  </data>
+  <data name="FicheroNotas" xml:space="preserve">
+    <value>Notes.txt</value>
+  </data>
+  <data name="FicheroPortada" xml:space="preserve">
+    <value>Cover.png</value>
+  </data>
+  <data name="FicheroEquipo" xml:space="preserve">
+    <value>Team.jpg</value>
+  </data>
+  <data name="FicheroPresentacion" xml:space="preserve">
+    <value>Presentation.mp4</value>
+  </data>
+  <data name="FicheroPodcast" xml:space="preserve">
+    <value>Podcast.mp3</value>
+  </data>
+  <data name="FicheroPrograma" xml:space="preserve">
+    <value>Program.cs</value>
+  </data>
+  <data name="FicheroArchivo" xml:space="preserve">
+    <value>Backup.zip</value>
+  </data>
+</root>

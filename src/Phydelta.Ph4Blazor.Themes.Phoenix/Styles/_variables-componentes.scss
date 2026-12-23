@@ -1,0 +1,285 @@
+// ----------------------------------------------------------------------------
+// Bootstrap component variables: density, sizes and theme colors.
+// Sass variables only (emits no CSS). The colors use var(--phoenix-*) to follow dark mode.
+// ----------------------------------------------------------------------------
+
+$_v: "--#{$prefix}";
+
+// --- Foco ---------------------------------------------------------------------
+$input-btn-focus-width: .25rem !default;
+$input-btn-focus-color-opacity: .25 !default;
+
+// --- Botones --------------------------------------------------------------------
+$btn-padding-y: .625rem !default;
+$btn-padding-x: 1.5rem !default;
+$btn-font-size: .8rem !default;
+$btn-font-weight: $font-weight-bold !default;
+$btn-line-height: 1.2 !default;
+$btn-border-radius: $border-radius !default;
+$btn-padding-y-lg: .875rem !default;
+$btn-padding-x-lg: 1.5rem !default;
+$btn-font-size-lg: 1rem !default;
+$btn-border-radius-lg: $border-radius !default;
+$btn-padding-y-sm: .5rem !default;
+$btn-padding-x-sm: 1rem !default;
+$btn-font-size-sm: .8rem !default;
+$btn-border-radius-sm: $border-radius !default;
+$btn-box-shadow: none !default;
+// Focus ring visible when navigating with the keyboard (Bootstrap removes the outline in .btn:focus-visible).
+$btn-focus-width: $input-btn-focus-width !default;
+$btn-disabled-opacity: .3 !default;
+$btn-link-disabled-color: $gray-400 !default;
+
+// --- Formularios ------------------------------------------------------------------
+$input-padding-y: .5rem !default;
+$input-padding-x: 1rem !default;
+$input-font-size: .8rem !default;
+$input-line-height: $line-height-base !default;
+$input-padding-y-sm: .375rem !default;
+$input-padding-x-sm: 1rem !default;
+$input-font-size-sm: .75rem !default;
+$input-padding-y-lg: .75rem !default;
+$input-padding-x-lg: 1rem !default;
+$input-font-size-lg: 1rem !default;
+$input-bg: var(#{$_v}emphasis-bg) !default;
+$input-color: var(#{$_v}body-highlight-color) !default;
+$input-disabled-bg: var(#{$_v}body-highlight-bg) !default;
+$input-placeholder-color: var(#{$_v}quaternary-color) !default;
+$input-focus-border-color: var(#{$_v}input-focus-border-color) !default;
+$input-box-shadow: none !default;
+$input-group-addon-bg: var(#{$_v}input-group-addon-bg-global) !default;
+$input-group-addon-color: var(#{$_v}tertiary-color) !default;
+
+$form-label-font-size: .64rem !default;
+$form-label-font-weight: $font-weight-bold !default;
+$form-label-color: var(#{$_v}body-highlight-color) !default;
+$form-label-margin-bottom: .25rem !default;
+$form-text-font-size: .75rem !default;
+$form-text-color: var(#{$_v}tertiary-color) !default;
+$form-check-input-bg: var(#{$_v}emphasis-bg) !default;
+$form-check-input-border: var(#{$_v}border-width) solid var(#{$_v}border-color) !default;
+$form-check-label-color: var(#{$_v}body-highlight-color) !default;
+$form-select-indicator-padding: 2.25rem !default;
+
+// --- Tablas --------------------------------------------------------------------
+$table-cell-padding-y: 1rem !default;
+$table-cell-padding-x: .5rem !default;
+$table-cell-padding-y-sm: .5rem !default;
+$table-cell-padding-x-sm: .25rem !default;
+$table-color: var(#{$_v}body-color) !default;
+$table-border-color: var(#{$_v}border-color-translucent) !default;
+$table-striped-color: var(#{$_v}body-highlight-color) !default;
+$table-striped-bg: rgba(var(#{$_v}quaternary-bg-rgb), .2) !default;
+$table-active-color: var(#{$_v}body-color) !default;
+$table-active-bg: rgba(var(#{$_v}quaternary-bg-rgb), .4) !default;
+$table-hover-color: var(#{$_v}emphasis-color) !default;
+$table-hover-bg: rgba(var(#{$_v}primary-dark-rgb), .07) !default;
+$table-group-separator-color: var(#{$_v}border-color-translucent) !default;
+$table-th-font-weight: $font-weight-bold !default;
+$table-striped-order: even !default;
+
+// --- Desplegables ---------------------------------------------------------------
+$dropdown-min-width: 10rem !default;
+$dropdown-padding-x: 0 !default;
+$dropdown-padding-y: 1rem !default;
+$dropdown-spacer: .125rem !default;
+$dropdown-font-size: .8rem !default;
+$dropdown-color: var(#{$_v}body-color) !default;
+$dropdown-bg: var(#{$_v}emphasis-bg) !default;
+$dropdown-border-color: var(#{$_v}border-color) !default;
+$dropdown-divider-margin-y: .5rem !default;
+$dropdown-box-shadow: var(#{$_v}box-shadow) !default;
+$dropdown-link-color: var(#{$_v}dropdown-link-color-global) !default;
+$dropdown-link-hover-color: var(#{$_v}dropdown-link-hover-color-global) !default;
+$dropdown-link-hover-bg: var(#{$_v}secondary-bg) !default;
+$dropdown-link-disabled-color: var(#{$_v}quaternary-color) !default;
+$dropdown-item-padding-y: .5rem !default;
+$dropdown-item-padding-x: 1rem !default;
+$dropdown-header-color: $gray-600 !default;
+$dropdown-header-padding-x: 1rem !default;
+$dropdown-header-padding-y: 1rem !default;
+$dropdown-dark-color: $gray-300 !default;
+$dropdown-dark-bg: $gray-800 !default;
+$dropdown-dark-link-color: $gray-300 !default;
+$dropdown-dark-link-disabled-color: $gray-500 !default;
+$dropdown-dark-header-color: $gray-500 !default;
+
+// --- Navigation -----------------------------------------------------------------
+$nav-link-padding-y: .5rem !default;
+$nav-link-padding-x: 1rem !default;
+$nav-tabs-border-width: 2px !default;
+$nav-tabs-link-active-color: var(#{$_v}emphasis-color) !default;
+$nav-pills-border-radius: $border-radius-pill !default;
+$nav-pills-link-active-color: var(#{$_v}primary) !default;
+$nav-pills-link-active-bg: transparent !default;
+$nav-underline-gap: 1rem !default;
+$nav-underline-border-width: .125rem !default;
+$nav-underline-link-active-color: var(#{$_v}primary) !default;
+
+// --- Tarjetas --------------------------------------------------------------------
+$card-spacer-y: 1.5rem !default;
+$card-spacer-x: 1.5rem !default;
+$card-title-spacer-y: 1rem !default;
+$card-title-color: var(#{$_v}emphasis-color) !default;
+$card-border-color: var(#{$_v}border-color-translucent) !default;
+$card-border-radius: $border-radius-lg !default;
+$card-cap-padding-y: 1.5rem !default;
+$card-cap-padding-x: 1.5rem !default;
+$card-cap-bg: transparent !default;
+$card-bg: var(#{$_v}emphasis-bg) !default;
+$card-img-overlay-padding: 1rem !default;
+$card-group-margin: 1rem !default;
+
+// --- Accordion (own icons: plus and minus) --------------------------------------
+$accordion-color: var(#{$_v}body-highlight-color) !default;
+$accordion-bg: transparent !default;
+$accordion-border-width: 0 !default;
+$accordion-border-radius: 0 !default;
+$accordion-inner-border-radius: 0 !default;
+$accordion-body-padding-x: 0 !default;
+$accordion-body-padding-y: .5rem !default;
+$accordion-button-padding-x: 0 !default;
+$accordion-button-padding-y: .5rem !default;
+$accordion-button-color: var(#{$_v}primary) !default;
+$accordion-button-bg: transparent !default;
+$accordion-button-active-bg: transparent !default;
+$accordion-button-active-color: var(#{$_v}emphasis-color) !default;
+$accordion-icon-width: 1.25rem !default;
+$accordion-icon-transform: rotate(-180deg) !default;
+$accordion-button-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='7' y='3' width='2' height='10' rx='1' fill='#{$primary}'/><rect x='3' y='7' width='10' height='2' rx='1' fill='#{$primary}'/></svg>") !default;
+$accordion-button-active-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='3' y='7' width='10' height='2' rx='1' fill='#{$primary}'/></svg>") !default;
+$accordion-button-icon-dark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='7' y='3' width='2' height='10' rx='1' fill='#85a9ff'/><rect x='3' y='7' width='10' height='2' rx='1' fill='#85a9ff'/></svg>") !default;
+$accordion-button-active-icon-dark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='3' y='7' width='10' height='2' rx='1' fill='#85a9ff'/></svg>") !default;
+
+// --- Migas -----------------------------------------------------------------------
+$breadcrumb-font-size: .8rem !default;
+$breadcrumb-padding-y: 0 !default;
+$breadcrumb-padding-x: 0 !default;
+$breadcrumb-item-padding-x: .5rem !default;
+$breadcrumb-margin-bottom: 1rem !default;
+$breadcrumb-active-color: var(#{$_v}body-color) !default;
+$breadcrumb-divider: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'><path d='M2.5 1 5.5 4 2.5 7' fill='none' stroke='#{$gray-500}' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/></svg>") !default;
+$breadcrumb-divider-flipped: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'><path d='M5.5 1 2.5 4 5.5 7' fill='none' stroke='#{$gray-500}' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/></svg>") !default;
+
+// --- Pagination --------------------------------------------------------------------
+$pagination-padding-y: .5rem !default;
+$pagination-padding-x: .75rem !default;
+$pagination-padding-y-sm: .25rem !default;
+$pagination-padding-x-sm: .5rem !default;
+$pagination-padding-y-lg: .75rem !default;
+$pagination-padding-x-lg: 1.5rem !default;
+$pagination-font-size: .8rem !default;
+$pagination-color: var(#{$_v}secondary-color) !default;
+$pagination-bg: transparent !default;
+$pagination-border-width: 0 !default;
+$pagination-hover-color: var(#{$_v}primary) !default;
+$pagination-hover-bg: var(#{$_v}secondary-bg) !default;
+$pagination-focus-bg: var(#{$_v}secondary-bg) !default;
+$pagination-disabled-color: var(#{$_v}secondary-color) !default;
+$pagination-disabled-bg: var(#{$_v}secondary-bg) !default;
+
+// --- Insignias ----------------------------------------------------------------------
+$badge-font-size: .75em !default;
+$badge-font-weight: $font-weight-bold !default;
+$badge-padding-y: .355555em !default;
+$badge-padding-x: .711111em !default;
+$badge-border-radius: $border-radius-sm !default;
+
+// --- Alerts (the alert-* ones are solid: see _ajustes.scss) --------------------------
+$alert-padding-y: 1.5rem !default;
+$alert-padding-x: 1.5rem !default;
+$alert-margin-bottom: 1rem !default;
+$alert-border-radius: $border-radius-lg !default;
+
+// --- Progreso -----------------------------------------------------------------------
+$progress-height: .313rem !default;
+$progress-font-size: .75rem !default;
+$progress-bg: var(#{$_v}secondary-bg) !default;
+$progress-border-radius: $border-radius-lg !default;
+$progress-box-shadow: none !default;
+
+// --- Listas -------------------------------------------------------------------------
+$list-group-color: var(#{$_v}secondary-color) !default;
+$list-group-bg: var(#{$_v}emphasis-bg) !default;
+$list-group-border-color: var(#{$_v}border-color-translucent) !default;
+$list-group-item-padding-y: .5rem !default;
+$list-group-item-padding-x: 1rem !default;
+$list-group-hover-bg: var(#{$_v}body-highlight-bg) !default;
+$list-group-disabled-color: var(#{$_v}quaternary-color) !default;
+$list-group-disabled-bg: var(#{$_v}emphasis-bg) !default;
+$list-group-action-color: var(#{$_v}secondary-color) !default;
+$list-group-action-hover-color: var(#{$_v}emphasis-color) !default;
+$list-group-action-active-color: var(#{$_v}body-color) !default;
+$list-group-action-active-bg: var(#{$_v}secondary-bg) !default;
+
+// --- Avisos emergentes (toasts) --------------------------------------------------
+$toast-padding-x: 0 !default;
+$toast-padding-y: 1rem !default;
+$toast-spacing: 2rem !default;
+$toast-font-size: 1rem !default;
+$toast-background-color: rgba(var(#{$_v}emphasis-bg-rgb), .85) !default;
+$toast-border-color: var(#{$_v}border-color) !default;
+$toast-box-shadow: 0 4px 8px -6px rgba(36, 40, 46, .03), 0 16px 8px -4px rgba(36, 40, 46, .03) !default;
+$toast-header-color: var(#{$_v}secondary-color) !default;
+$toast-header-background-color: transparent !default;
+$toast-header-border-color: var(#{$_v}border-color-translucent) !default;
+
+// --- Modales --------------------------------------------------------------------
+$modal-inner-padding: 1rem !default;
+$modal-content-color: var(#{$_v}body-color) !default;
+$modal-content-bg: var(#{$_v}emphasis-bg) !default;
+$modal-content-border-color: transparent !default;
+$modal-content-border-radius: $border-radius !default;
+$modal-content-box-shadow-xs: var(#{$_v}box-shadow-sm) !default;
+$modal-content-box-shadow-sm-up: var(#{$_v}box-shadow) !default;
+$modal-header-border-color: var(#{$_v}border-color) !default;
+$modal-header-padding-y: 1rem !default;
+$modal-header-padding-x: 1rem !default;
+$modal-title-line-height: $line-height-base !default;
+$modal-footer-margin-between: .5rem !default;
+
+// --- Tooltips and popovers -------------------------------------------------------------
+$tooltip-font-size: .8rem !default;
+$tooltip-max-width: 200px !default;
+$tooltip-color: $white !default;
+$tooltip-bg: $gray-1000 !default;
+$tooltip-border-radius: $border-radius-sm !default;
+$tooltip-opacity: .9 !default;
+$tooltip-padding-y: .5rem !default;
+$tooltip-padding-x: .5rem !default;
+$tooltip-arrow-width: .8rem !default;
+$tooltip-arrow-height: .4rem !default;
+
+$popover-font-size: .875rem !default;
+$popover-bg: var(#{$_v}emphasis-bg) !default;
+$popover-border-color: var(#{$_v}border-color) !default;
+$popover-border-radius: $border-radius-lg !default;
+$popover-box-shadow: var(#{$_v}box-shadow) !default;
+$popover-header-font-size: 1rem !default;
+$popover-header-bg: var(#{$_v}secondary-bg) !default;
+$popover-header-color: var(#{$_v}emphasis-color) !default;
+$popover-header-padding-y: .5rem !default;
+$popover-header-padding-x: 1rem !default;
+$popover-body-color: var(#{$_v}body-color) !default;
+$popover-body-padding-y: 1rem !default;
+$popover-body-padding-x: 1rem !default;
+$popover-arrow-width: 1rem !default;
+$popover-arrow-height: .5rem !default;
+
+// --- Spinners ------------------------------------------------------------------------
+$spinner-width-sm: 1.35rem !default;
+$spinner-height-sm: 1.35rem !default;
+$spinner-border-width-sm: .2em !default;
+
+// --- Offcanvas ---------------------------------------------------------------------
+$offcanvas-horizontal-width: 458px !default;
+$offcanvas-vertical-height: 30vh !default;
+$offcanvas-padding-y: 1rem !default;
+$offcanvas-padding-x: 1rem !default;
+$offcanvas-color: var(#{$_v}body-color) !default;
+$offcanvas-bg-color: var(#{$_v}emphasis-bg) !default;
+$offcanvas-border-color: transparent !default;
+$offcanvas-box-shadow: var(#{$_v}box-shadow-sm) !default;
+
+// --- Carrusel ----------------------------------------------------------------------
+$carousel-dark-indicator-active-bg: $primary !default;

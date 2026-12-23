@@ -1,0 +1,16 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<span @attributes="AdditionalAttributes" id="@Id" class="@CombineClass((string?)null)" style="@CombineStyle((string?)null)">
+  @foreach (var (texto, coincide) in Split(Text, Query ?? CascadedQuery, Culture))
+  {
+    if (coincide)
+    {
+      <mark class="@StyleProvider.CommandPaletteMark()">@texto</mark>
+    }
+    else
+    {
+      @texto
+    }
+  }
+</span>

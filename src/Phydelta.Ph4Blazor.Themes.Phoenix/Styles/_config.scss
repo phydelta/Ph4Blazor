@@ -1,0 +1,17 @@
+// Common configuration (emits no CSS): Bootstrap functions, theme tokens and Bootstrap variables.
+@import 'bootstrap/scss/functions';
+
+$prefix: 'phoenix-';
+
+// Theme values before the Bootstrap ones (the Bootstrap ones are !default).
+@import 'tokens';
+@import 'variables-componentes';
+
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/utilities';
+
+// Theme's own utilities (they extend $utilities).
+@import 'utilidades';

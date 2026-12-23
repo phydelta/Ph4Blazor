@@ -1,0 +1,39 @@
+@* Components with their default values (and the ones that open, opened) for CspTests (#75): none may generate its own
+   style attribute. Left out, documented in docs/csp.md, are ProgressBar (percentage width), Progress.Height,
+   Breadcrumb.Divider and the AuthLayout background images, which only appear when requested. *@
+<Alert>Aviso</Alert>
+<Alert Dismissible="true">Aviso que se cierra</Alert>
+<Badge>Insignia</Badge>
+<Button>Botón</Button>
+<Button Href="/destino">Enlace</Button>
+<CloseButton />
+<ButtonGroup><Button>A</Button><Button>B</Button></ButtonGroup>
+<Spinner />
+<Placeholder Columns="6" />
+<Card><CardBody><CardTitle>Título</CardTitle>Cuerpo</CardBody></Card>
+<ListGroup><ListGroupItem>Uno</ListGroupItem><ListGroupItem Href="/dos">Dos</ListGroupItem></ListGroup>
+<Breadcrumb Items="_migas" />
+<Pagination TotalPages="5" CurrentPage="2" PageHref="@(n => $"?pagina={n}")" />
+<Collapse Id="plegable" Expanded="true"><p>Plegable</p></Collapse>
+<Accordion>
+  <AccordionItem Title="Uno" Expanded="true">Contenido uno</AccordionItem>
+  <AccordionItem Title="Dos">Contenido dos</AccordionItem>
+</Accordion>
+<Tabs ActiveTab="a">
+  <TabPanel Name="a" Title="A">Panel A</TabPanel>
+  <TabPanel Name="b" Title="B">Panel B</TabPanel>
+</Tabs>
+<Dropdown Open="true">
+  <DropdownToggle>Acciones</DropdownToggle>
+  <DropdownMenu><DropdownItem Href="/editar">Editar</DropdownItem></DropdownMenu>
+</Dropdown>
+<Tooltip Text="Ayuda" Open="true"><button type="button">Con tooltip</button></Tooltip>
+<Popover Title="Título" Text="Texto" Open="true"><button type="button">Con popover</button></Popover>
+<Modal Visible="true"><ModalHeader><ModalTitle>Modal</ModalTitle></ModalHeader><ModalBody>Cuerpo</ModalBody></Modal>
+<Modal Visible="true"><ModalBody>Encima</ModalBody></Modal>
+<Offcanvas Visible="true"><OffcanvasHeader><OffcanvasTitle>Panel</OffcanvasTitle></OffcanvasHeader></Offcanvas>
+<Toast Visible="true" Title="Notificación">Texto</Toast>
+
+@code {
+    private readonly BreadcrumbItemModel[] _migas = [new("Inicio", "/"), new("Actual")];
+}

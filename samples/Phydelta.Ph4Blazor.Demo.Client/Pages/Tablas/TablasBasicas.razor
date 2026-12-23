@@ -1,0 +1,274 @@
+@page "/tablas/basicas"
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@using Phydelta.Ph4Blazor.Styling
+@inject IStyleProvider Styles
+@inject IStringLocalizer<TablasBasicas> Localizador
+
+@* Basic tables. Without @rendermode: Table only draws markup, so the page is the same in Static SSR and with
+   interactivity. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Introduccion", RendererInfo.Name)
+</p>
+
+<Ejemplo Titulo="@T["Resumen"]" Codigo="@CodigoResumen">
+  <Descripcion>@T.Html("ResumenDescripcion")</Descripcion>
+  <ChildContent>
+    <Table>
+      <thead>
+        <tr><th scope="col">#</th><th scope="col">@T["Nombre"]</th><th scope="col">@T["Apellido"]</th><th scope="col">@T["Usuario"]</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">1</th><td><ProgressBar Value="70" Height="15px" AriaLabel="@T["ProgresoDeMark"]" /></td><td>Otto</td><td>@@mdo</td></tr>
+        <tr><th scope="row">2</th><td>Jacob</td><td>Thornton</td><td>@@fat</td></tr>
+        <tr><th scope="row">3</th><td colspan="2" translate="no">Larry the Bird</td><td>@@twitter</td></tr>
+      </tbody>
+    </Table>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Variantes"]" Codigo="@CodigoVariantes">
+  <Descripcion>@T.Html("VariantesDescripcion")</Descripcion>
+  <ChildContent>
+    <Table>
+      <thead>
+        <tr><th scope="col">@T["Clase"]</th><th scope="col">@T["Cabecera"]</th><th scope="col">@T["Cabecera"]</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">@T["PorDefecto"]</th><td>@T["Celda"]</td><td>@T["Celda"]</td></tr>
+        @foreach (var color in Colores)
+        {
+          <tr class="@Styles.TableVariant(color)"><th scope="row">@NombreDelColor(color)</th><td>@T["Celda"]</td><td>@T["Celda"]</td></tr>
+        }
+      </tbody>
+    </Table>
+  </ChildContent>
+</Ejemplo>
+
+<h2 class="mt-6">@T["TablasAcentuadas"]</h2>
+
+<Ejemplo Titulo="@T["FilasAlternas"]" Codigo="@CodigoFilasAlternas">
+  <Table Striped="true">@Filas</Table>
+  <h3 class="h4 mt-4 mb-3 text-body-secondary">@T["Oscura"]</h3>
+  <Table Striped="true" Color="Color.Dark">@Filas</Table>
+  <h3 class="h4 mt-4 mb-3 text-body-secondary">@T["ColorExito"]</h3>
+  <Table Striped="true" Color="Color.Success">@Filas</Table>
+  <h3 class="h4 mt-4 mb-3 text-body-secondary">@T["ColumnasAlternas"]</h3>
+  <Table StripedColumns="true">@Filas</Table>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["FilasConHover"]" Codigo="@CodigoFilasConHover">
+  <Table Hover="true">@Filas</Table>
+  <h3 class="h4 mt-4 mb-3 text-body-secondary">@T["Oscura"]</h3>
+  <Table Hover="true" Color="Color.Dark">@Filas</Table>
+  <h3 class="h4 mt-4 mb-3 text-body-secondary">@T["ConFilasAlternas"]</h3>
+  <Table Hover="true" Striped="true">@Filas</Table>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["FilasYCeldasActivas"]" Codigo="@CodigoFilasActivas">
+  <Table>
+    <thead>
+      <tr><th scope="col">#</th><th scope="col">@T["Nombre"]</th><th scope="col">@T["Apellido"]</th><th scope="col">@T["Usuario"]</th></tr>
+    </thead>
+    <tbody>
+      <tr class="@Styles.TableActive()"><th scope="row">1</th><td>Mark</td><td>Otto</td><td>@@mdo</td></tr>
+      <tr><th scope="row">2</th><td>Jacob</td><td>Thornton</td><td>@@fat</td></tr>
+      <tr><th scope="row">3</th><td colspan="2" class="@Styles.TableActive()" translate="no">Larry the Bird</td><td>@@twitter</td></tr>
+    </tbody>
+  </Table>
+</Ejemplo>
+
+<h2 class="mt-6">@T["Bordes"]</h2>
+
+<Ejemplo Titulo="@T["ConBordes"]" Codigo="@CodigoConBordes">
+  <Table Bordered="true">@Filas</Table>
+  <h3 class="h4 mt-4 mb-3 text-body-secondary">@T["ColorDelBorde"]</h3>
+  <Table Bordered="true" Class="border-primary">@Filas</Table>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["SinBordes"]" Codigo="@CodigoSinBordes">
+  <Table Borderless="true">@Filas</Table>
+  <h3 class="h4 mt-4 mb-3 text-body-secondary">@T["Oscura"]</h3>
+  <Table Borderless="true" Color="Color.Dark">@Filas</Table>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Compactas"]" Codigo="@CodigoCompactas">
+  <Table Small="true">@Filas</Table>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["ConTitulo"]" Codigo="@CodigoConTitulo">
+  <Table CaptionTop="true">
+    <Caption>@T["ListaDeUsuarios"]</Caption>
+    <ChildContent>@Filas</ChildContent>
+  </Table>
+</Ejemplo>
+
+<h2 class="mt-6">@T["TablasResponsive"]</h2>
+<p>
+  @T.Html("ResponsiveDescripcion")
+</p>
+
+<Ejemplo Titulo="@T["SiempreResponsive"]" Codigo="@CodigoResponsive">
+  <Table Responsive="Breakpoint.ExtraSmall">@FilasAnchas</Table>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["PorPuntoDeRuptura"]" Codigo="@CodigoPorPuntoDeRuptura">
+  <Table Responsive="Breakpoint.Small">@FilasAnchas</Table>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Table)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private static readonly Color[] Colores =
+        [Color.Primary, Color.Secondary, Color.Success, Color.Danger, Color.Warning, Color.Info, Color.Light, Color.Dark];
+
+    // The fragments use the page's texts: they are created when the component starts, with the culture already set.
+    private RenderFragment Filas = null!;
+    private RenderFragment FilasAnchas = null!;
+
+    protected override void OnInitialized()
+    {
+        Filas =
+        @<text>
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">@T["Nombre"]</th><th scope="col">@T["Apellido"]</th><th scope="col">@T["Usuario"]</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>Mark</td><td>Otto</td><td>@@mdo</td></tr>
+            <tr><th scope="row">2</th><td>Jacob</td><td>Thornton</td><td>@@fat</td></tr>
+            <tr><th scope="row">3</th><td colspan="2" translate="no">Larry the Bird</td><td>@@twitter</td></tr>
+          </tbody>
+        </text>;
+
+        FilasAnchas =
+        @<text>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              @for (var i = 1; i <= 9; i++)
+              {
+                <th scope="col">@T["Cabecera"]</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (var fila = 1; fila <= 3; fila++)
+            {
+              <tr>
+                <th scope="row">@fila</th>
+                @for (var i = 1; i <= 9; i++)
+                {
+                  <td>@T["Celda"]</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </text>;
+    }
+
+    private string NombreDelColor(Color color) => color switch
+    {
+        _ when color == Color.Primary => T["ColorPrimario"],
+        _ when color == Color.Secondary => T["ColorSecundario"],
+        _ when color == Color.Success => T["ColorExito"],
+        _ when color == Color.Danger => T["ColorPeligro"],
+        _ when color == Color.Warning => T["ColorAviso"],
+        _ when color == Color.Info => T["ColorInformacion"],
+        _ when color == Color.Light => T["ColorClaro"],
+        _ => T["ColorOscuro"],
+    };
+
+    private const string CodigoResumen = """
+        <Table>
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">First name</th><th scope="col">Last name</th><th scope="col">Username</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1</th><td><ProgressBar Value="70" Height="15px" AriaLabel="Mark's progress" /></td><td>Otto</td><td>@@mdo</td></tr>
+            <tr><th scope="row">2</th><td>Jacob</td><td>Thornton</td><td>@@fat</td></tr>
+            <tr><th scope="row">3</th><td colspan="2" translate="no">Larry the Bird</td><td>@@twitter</td></tr>
+          </tbody>
+        </Table>
+        """;
+
+    private const string CodigoVariantes = """
+        @inject IStyleProvider Styles
+
+        <Table>
+          <thead>
+            <tr><th scope="col">Class</th><th scope="col">Header</th><th scope="col">Header</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Default</th><td>Cell</td><td>Cell</td></tr>
+            <tr class="@Styles.TableVariant(Color.Primary)"><th scope="row">Primary</th><td>Cell</td><td>Cell</td></tr>
+            <tr class="@Styles.TableVariant(Color.Warning)"><th scope="row">Warning</th><td>Cell</td><td>Cell</td></tr>
+            <tr><th scope="row">Warning</th><td class="@Styles.TableVariant(Color.Warning)">Cell</td><td>Cell</td></tr>
+          </tbody>
+        </Table>
+        """;
+
+    private const string CodigoFilasAlternas = """
+        <Table Striped="true">…</Table>
+        <Table Striped="true" Color="Color.Dark">…</Table>
+        <Table Striped="true" Color="Color.Success">…</Table>
+        <Table StripedColumns="true">…</Table>
+        """;
+
+    private const string CodigoFilasConHover = """
+        <Table Hover="true">…</Table>
+        <Table Hover="true" Color="Color.Dark">…</Table>
+        <Table Hover="true" Striped="true">…</Table>
+        """;
+
+    private const string CodigoFilasActivas = """
+        @inject IStyleProvider Styles
+
+        <Table>
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">First name</th><th scope="col">Last name</th><th scope="col">Username</th></tr>
+          </thead>
+          <tbody>
+            <tr class="@Styles.TableActive()"><th scope="row">1</th><td>Mark</td><td>Otto</td><td>@@mdo</td></tr>
+            <tr><th scope="row">2</th><td>Jacob</td><td>Thornton</td><td>@@fat</td></tr>
+            <tr><th scope="row">3</th><td colspan="2" class="@Styles.TableActive()" translate="no">Larry the Bird</td><td>@@twitter</td></tr>
+          </tbody>
+        </Table>
+        """;
+
+    private const string CodigoConBordes = """
+        <Table Bordered="true">…</Table>
+        <Table Bordered="true" Class="border-primary">…</Table>
+        """;
+
+    private const string CodigoSinBordes = """
+        <Table Borderless="true">…</Table>
+        <Table Borderless="true" Color="Color.Dark">…</Table>
+        """;
+
+    private const string CodigoCompactas = """
+        <Table Small="true">…</Table>
+        """;
+
+    private const string CodigoConTitulo = """
+        <Table CaptionTop="true">
+          <Caption>User list</Caption>
+          <ChildContent>…</ChildContent>
+        </Table>
+        """;
+
+    private const string CodigoResponsive = """
+        <Table Responsive="Breakpoint.ExtraSmall">…</Table>
+        """;
+
+    private const string CodigoPorPuntoDeRuptura = """
+        <Table Responsive="Breakpoint.Small">…</Table>
+        """;
+}

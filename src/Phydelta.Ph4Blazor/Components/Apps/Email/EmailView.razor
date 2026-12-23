@@ -1,0 +1,47 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<article @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.EmailView())" style="@CombineStyle((string?)null)"
+         aria-labelledby="@_tituloId">
+  @if (ToolbarContent is not null)
+  {
+    <div class="@StyleProvider.EmailViewToolbar()">@ToolbarContent</div>
+  }
+  <h2 id="@_tituloId" class="@StyleProvider.EmailViewSubject()">@(SubjectContent ?? (RenderFragment)(b => b.AddContent(0, Subject)))</h2>
+  <div class="@StyleProvider.EmailViewHeader()">
+    <Avatar Size="AvatarSize.Large" Src="@AvatarSrc" Name="@Sender" Alt="@(AvatarSrc is null ? null : string.Empty)" aria-hidden="true" />
+    <div class="@StyleProvider.EmailViewHeaderText()">
+      <p class="@StyleProvider.EmailViewSender()">
+        <span>@Sender</span>
+        @if (!string.IsNullOrEmpty(SenderAddress))
+        {
+          <span class="@StyleProvider.EmailViewAddress()">&lt;@SenderAddress&gt;</span>
+        }
+      </p>
+      @if (!string.IsNullOrEmpty(Recipients))
+      {
+        <p class="@StyleProvider.EmailViewRecipients()">@(ToText ?? GetText(Ph4TextKeys.EmailTo)) @Recipients</p>
+      }
+    </div>
+    @if (Timestamp is { } momento)
+    {
+      <time class="@StyleProvider.EmailViewDate()" datetime="@momento.ToString("O", System.Globalization.CultureInfo.InvariantCulture)">@(Date ?? momento.ToString("g", Culture))</time>
+    }
+    else if (!string.IsNullOrEmpty(Date))
+    {
+      <span class="@StyleProvider.EmailViewDate()">@Date</span>
+    }
+  </div>
+  <div class="@StyleProvider.EmailViewBody()">@ChildContent</div>
+  @if (Attachments is not null)
+  {
+    <section class="@StyleProvider.EmailViewAttachments()" aria-labelledby="@($"{_tituloId}-adjuntos")">
+      <h3 id="@($"{_tituloId}-adjuntos")" class="@StyleProvider.EmailViewAttachmentsTitle()">@(AttachmentsText ?? GetText(Ph4TextKeys.EmailAttachments))</h3>
+      <ul class="@StyleProvider.EmailViewAttachmentList()">@Attachments</ul>
+    </section>
+  }
+  @if (FooterContent is not null)
+  {
+    <div class="@StyleProvider.EmailViewFooter()">@FooterContent</div>
+  }
+</article>

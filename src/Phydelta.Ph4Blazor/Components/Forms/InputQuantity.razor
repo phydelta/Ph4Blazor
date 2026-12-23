@@ -1,0 +1,20 @@
+@namespace Phydelta.Ph4Blazor
+@typeparam TValue
+@inherits Ph4InputBase<TValue>
+
+<div class="@StyleProvider.QuantityGroup(CurrentSize)">
+  @if (HasButtons)
+  {
+    <button type="button" class="@StyleProvider.QuantityButton(CurrentSize)" aria-label="@(DecreaseLabel ?? GetText(Ph4TextKeys.QuantityDecrease))"
+            aria-controls="@InputId" disabled="@(IsDisabled || !CanDecrease)" @onclick="DecreaseAsync">@(DecreaseContent ?? DefaultMinus)</button>
+  }
+  <input @attributes="AdditionalAttributes" type="number" id="@InputId" name="@NameAttributeValue"
+         class="@ControlClass(new CssBuilder(StyleProvider.QuantityInput()).AddClass(StyleProvider.InputSpinNone(), HasButtons).Build())"
+         min="@Invariant(Min)" max="@Invariant(Max)" step="@Invariant(Step)"
+         aria-describedby="@DescribedBy" disabled="@IsDisabled" readonly="@IsReadOnly" @bind="CurrentValueAsString" @ref="Element" />
+  @if (HasButtons)
+  {
+    <button type="button" class="@StyleProvider.QuantityButton(CurrentSize)" aria-label="@(IncreaseLabel ?? GetText(Ph4TextKeys.QuantityIncrease))"
+            aria-controls="@InputId" disabled="@(IsDisabled || !CanIncrease)" @onclick="IncreaseAsync">@(IncreaseContent ?? DefaultPlus)</button>
+  }
+</div>

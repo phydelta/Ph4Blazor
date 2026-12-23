@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Sortable · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Sortable</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>Lists that are reordered by dragging and dropping, without SortableJS: &lt;code&gt;SortableList&lt;/code&gt; with its own JS module for &lt;em&gt;pointer events&lt;/em&gt; (mouse, pen and touch; with a finger, press and hold for a moment) and keyboard: with the focus on an item, Space picks it up, the arrow keys move it (the ones on the other axis pass it to the neighbouring list), Space drops it and Escape cancels. The list does not change your collection: it applies the move in the events. It requires interactivity; in Static SSR it is drawn in its order. Renderer:</value>
+  </data>
+  <data name="UltimoEvento" xml:space="preserve">
+    <value>Last event:</value>
+  </data>
+  <data name="Ninguno" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="TituloBasico" xml:space="preserve">
+    <value>Basic example</value>
+  </data>
+  <data name="DescBasico" xml:space="preserve">
+    <value>Two lists of the same group: the items are reordered within each one and moved from one to the other (like a &lt;code&gt;data-sortable&lt;/code&gt; that shares the group &lt;code&gt;shared&lt;/code&gt;).</value>
+  </data>
+  <data name="Lista1" xml:space="preserve">
+    <value>List 1</value>
+  </data>
+  <data name="Lista2" xml:space="preserve">
+    <value>List 2</value>
+  </data>
+  <data name="TituloOpciones" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="DescOpciones" xml:space="preserve">
+    <value>The SortableJS options (&lt;code&gt;data-sortable='{{"group":"example"}}'&lt;/code&gt;) are parameters: &lt;code&gt;Group&lt;/code&gt;, &lt;code&gt;Orientation&lt;/code&gt;, &lt;code&gt;Handle&lt;/code&gt;, &lt;code&gt;ItemDisabled&lt;/code&gt;, &lt;code&gt;Disabled&lt;/code&gt; and &lt;code&gt;TouchDelay&lt;/code&gt;. Here, a list without a group (it is only reordered), with a handle and a fixed item, and a horizontal one.</value>
+  </data>
+  <data name="TituloAsa" xml:space="preserve">
+    <value>With a handle and a fixed item</value>
+  </data>
+  <data name="Horizontal" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="DeshabilitarEtiquetas" xml:space="preserve">
+    <value>Disable the tags list</value>
+  </data>
+  <data name="Pasos" xml:space="preserve">
+    <value>Steps</value>
+  </data>
+  <data name="Fijo" xml:space="preserve">
+    <value>fixed</value>
+  </data>
+  <data name="Etiquetas" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="EtiquetasDeshabilitable" xml:space="preserve">
+    <value>Tags (can be disabled)</value>
+  </data>
+  <data name="EtiquetaBlazor" xml:space="preserve">
+    <value>Blazor</value>
+  </data>
+  <data name="EtiquetaAccesible" xml:space="preserve">
+    <value>Accessible</value>
+  </data>
+  <data name="EtiquetaTactil" xml:space="preserve">
+    <value>Touch</value>
+  </data>
+  <data name="EtiquetaUno" xml:space="preserve">
+    <value>One</value>
+  </data>
+  <data name="EtiquetaDos" xml:space="preserve">
+    <value>Two</value>
+  </data>
+  <data name="EtiquetaTres" xml:space="preserve">
+    <value>Three</value>
+  </data>
+  <data name="EtiquetaCuatro" xml:space="preserve">
+    <value>Four</value>
+  </data>
+  <data name="PasoEntorno" xml:space="preserve">
+    <value>Prepare the environment</value>
+  </data>
+  <data name="PasoComponente" xml:space="preserve">
+    <value>Write the component</value>
+  </data>
+  <data name="PasoTests" xml:space="preserve">
+    <value>Write the tests</value>
+  </data>
+  <data name="PasoDemo" xml:space="preserve">
+    <value>Demo page</value>
+  </data>
+  <data name="PasoDocumentacion" xml:space="preserve">
+    <value>Documentation</value>
+  </data>
+  <data name="TituloTablero" xml:space="preserve">
+    <value>Board (kanban)</value>
+  </data>
+  <data name="DescTablero" xml:space="preserve">
+    <value>Several lists of the group &lt;code&gt;tablero&lt;/code&gt;, like a kanban: the cards move between columns (also with the keyboard: left and right arrows) and &lt;code&gt;Data&lt;/code&gt; identifies each column in the events. The board and the columns scroll on their own when the card gets close to the edge.</value>
+  </data>
+  <data name="ColSinAsignar" xml:space="preserve">
+    <value>Unassigned</value>
+  </data>
+  <data name="ColPorHacer" xml:space="preserve">
+    <value>To do</value>
+  </data>
+  <data name="ColEnCurso" xml:space="preserve">
+    <value>In progress</value>
+  </data>
+  <data name="ColRevision" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="ColPublicado" xml:space="preserve">
+    <value>Published</value>
+  </data>
+  <data name="EstadoFeature" xml:space="preserve">
+    <value>Feature</value>
+  </data>
+  <data name="EstadoBug" xml:space="preserve">
+    <value>Bug</value>
+  </data>
+  <data name="EstadoIssue" xml:space="preserve">
+    <value>Issue</value>
+  </data>
+  <data name="EstadoUndefined" xml:space="preserve">
+    <value>Undefined</value>
+  </data>
+  <data name="Tarea1" xml:space="preserve">
+    <value>Develop a new feature for the mobile app</value>
+  </data>
+  <data name="Tarea2" xml:space="preserve">
+    <value>Conduct user research to gather feedback on the latest product iteration</value>
+  </data>
+  <data name="Tarea3" xml:space="preserve">
+    <value>Review and approve marketing materials for the upcoming product launch</value>
+  </data>
+  <data name="Tarea4" xml:space="preserve">
+    <value>Test and debug code for the e-commerce website checkout process</value>
+  </data>
+  <data name="Tarea5" xml:space="preserve">
+    <value>Write a blog post on industry trends and best practices</value>
+  </data>
+  <data name="Tarea6" xml:space="preserve">
+    <value>Create wireframes for a new landing page design</value>
+  </data>
+  <data name="Tarea7" xml:space="preserve">
+    <value>Set up and configure a new software tool for the marketing team</value>
+  </data>
+  <data name="Tarea8" xml:space="preserve">
+    <value>Draft and send a press release to announce a new partnership</value>
+  </data>
+  <data name="Tarea9" xml:space="preserve">
+    <value>Design and develop a new logo for the product</value>
+  </data>
+  <data name="Tarea10" xml:space="preserve">
+    <value>Write and edit copy for a new email marketing campaign</value>
+  </data>
+  <data name="Tarea11" xml:space="preserve">
+    <value>Improve website usability through user testing</value>
+  </data>
+  <data name="EventoMover" xml:space="preserve">
+    <value>“{0}” from position {1} to {2}</value>
+  </data>
+  <data name="EventoTarea" xml:space="preserve">
+    <value>task {0}: {1} ({2}) → {3} ({4})</value>
+  </data>
+</root>

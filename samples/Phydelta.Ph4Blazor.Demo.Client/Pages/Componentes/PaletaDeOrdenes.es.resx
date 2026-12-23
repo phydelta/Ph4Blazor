@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Paleta de órdenes · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Paleta de órdenes</value>
+  </data>
+  <data name="IntroPaleta1" xml:space="preserve">
+    <value>&lt;code&gt;CommandPalette&lt;/code&gt; es un modal para saltar a cualquier página o lanzar una orden solo con el teclado: se abre con</value>
+  </data>
+  <data name="IntroPaleta2" xml:space="preserve">
+    <value>(registrado en &lt;code&gt;HotkeyService&lt;/code&gt;) o con &lt;code&gt;OpenAsync()&lt;/code&gt;, busca con un proveedor asíncrono y cancelable, agrupa los resultados y resalta la coincidencia. Flechas, Inicio, Fin, Intro y Escape; el foco vuelve al cerrar a donde estaba. Requiere interactividad: en Static SSR no se pinta. Renderizador:</value>
+  </data>
+  <data name="TituloPaginas" xml:space="preserve">
+    <value>Páginas, acciones y recientes</value>
+  </data>
+  <data name="DescPaginas1" xml:space="preserve">
+    <value>Pulsa</value>
+  </data>
+  <data name="DescPaginas2" xml:space="preserve">
+    <value>en esta página (o el botón). Con la consulta vacía muestra las páginas recientes; al escribir busca en las páginas de la demo y en las acciones. Las páginas navegan (&lt;code&gt;ItemHref&lt;/code&gt;); las acciones se ejecutan (&lt;code&gt;OnItemSelected&lt;/code&gt;).</value>
+  </data>
+  <data name="UltimaOrden" xml:space="preserve">
+    <value>Última orden:</value>
+  </data>
+  <data name="Ninguna" xml:space="preserve">
+    <value>ninguna</value>
+  </data>
+  <data name="AbrirPaleta" xml:space="preserve">
+    <value>Abrir la paleta</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="TituloPlantilla" xml:space="preserve">
+    <value>Plantilla y búsqueda lenta</value>
+  </data>
+  <data name="DescPlantilla" xml:space="preserve">
+    <value>Sin atajo (&lt;code&gt;Keys="@null"&lt;/code&gt;), abierta con &lt;code&gt;@bind-Visible&lt;/code&gt;. La búsqueda tarda medio segundo («Buscando…»): si sigues escribiendo, la anterior se cancela. &lt;code&gt;ItemTemplate&lt;/code&gt; usa &lt;code&gt;CommandHighlight&lt;/code&gt; para resaltar la consulta.</value>
+  </data>
+  <data name="AbrirLenta" xml:space="preserve">
+    <value>Abrir la paleta lenta</value>
+  </data>
+  <data name="BuscaComponente" xml:space="preserve">
+    <value>Busca un componente…</value>
+  </data>
+  <data name="RecienteBotones" xml:space="preserve">
+    <value>Botones</value>
+  </data>
+  <data name="RecienteModales" xml:space="preserve">
+    <value>Modales</value>
+  </data>
+  <data name="DetalleBasicos" xml:space="preserve">
+    <value>Básicos</value>
+  </data>
+  <data name="DetalleInteractivos" xml:space="preserve">
+    <value>Interactivos</value>
+  </data>
+  <data name="AccionNueva" xml:space="preserve">
+    <value>Nueva página</value>
+  </data>
+  <data name="AccionSincronizar" xml:space="preserve">
+    <value>Sincronizar</value>
+  </data>
+  <data name="AccionBuscarContenido" xml:space="preserve">
+    <value>Buscar en el contenido</value>
+  </data>
+  <data name="GrupoPaginas" xml:space="preserve">
+    <value>Páginas</value>
+  </data>
+  <data name="GrupoAcciones" xml:space="preserve">
+    <value>Acciones</value>
+  </data>
+  <data name="GrupoComponentes" xml:space="preserve">
+    <value>Componentes</value>
+  </data>
+</root>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Carousel · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Carousel</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Carousel&lt;/code&gt; and &lt;code&gt;CarouselItem&lt;/code&gt;, without &lt;code&gt;bootstrap.js&lt;/code&gt;: controls, indicators, keyboard arrows, touch gesture, crossfade and automatic sliding with pause (pointer, focus, &lt;code&gt;prefers-reduced-motion&lt;/code&gt; and a pause button). In Static SSR the first slide is shown, without controls and with the indicators disabled.</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Basic example</value>
+  </data>
+  <data name="EjemploBasicoDescripcion" xml:space="preserve">
+    <value>Slides on its own (&lt;code&gt;Ride="CarouselRide.OnLoad"&lt;/code&gt;) with crossfade; the button at the top right pauses it.</value>
+  </data>
+  <data name="EjemploConEstilo" xml:space="preserve">
+    <value>Styled example</value>
+  </data>
+  <data name="EjemploConEstiloDescripcion" xml:space="preserve">
+    <value>Controls with custom style (&lt;code&gt;Variant="CarouselVariant.Styled"&lt;/code&gt;, &lt;code&gt;theme-slider&lt;/code&gt;): they appear with the pointer or focus.</value>
+  </data>
+  <data name="ConTextos" xml:space="preserve">
+    <value>With captions</value>
+  </data>
+  <data name="EjemploConTextos" xml:space="preserve">
+    <value>Captions example</value>
+  </data>
+  <data name="Fundido" xml:space="preserve">
+    <value>Crossfade</value>
+  </data>
+  <data name="EjemploConFundido" xml:space="preserve">
+    <value>Crossfade example</value>
+  </data>
+  <data name="EnlazadoYDesplazamiento" xml:space="preserve">
+    <value>Binding and sliding</value>
+  </data>
+  <data name="EnlazadoDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;@bind-ActiveIndex&lt;/code&gt;, lateral sliding (without &lt;code&gt;Fade&lt;/code&gt;), &lt;code&gt;Wrap="false"&lt;/code&gt; (does not loop), &lt;code&gt;Dark&lt;/code&gt; and custom buttons with &lt;code&gt;SlideToAsync&lt;/code&gt;. With focus inside, the left and right arrows change slide.</value>
+  </data>
+  <data name="CarruselEnlazado" xml:space="preserve">
+    <value>Linked carousel</value>
+  </data>
+  <data name="PrimeraDiapositiva" xml:space="preserve">
+    <value>First slide</value>
+  </data>
+  <data name="SegundaDiapositiva" xml:space="preserve">
+    <value>Second slide</value>
+  </data>
+  <data name="TerceraDiapositiva" xml:space="preserve">
+    <value>Third slide</value>
+  </data>
+  <data name="TituloDiapositiva1" xml:space="preserve">
+    <value>First Slide Heading</value>
+  </data>
+  <data name="TituloDiapositiva2" xml:space="preserve">
+    <value>Second Slide Heading</value>
+  </data>
+  <data name="TituloDiapositiva3" xml:space="preserve">
+    <value>Third Slide Heading</value>
+  </data>
+  <data name="Diapositiva" xml:space="preserve">
+    <value>Slide {0}</value>
+  </data>
+  <data name="DiapositivaClara" xml:space="preserve">
+    <value>Light slide {0}</value>
+  </data>
+  <data name="IndiceDeDiapositiva" xml:space="preserve">
+    <value>Slide {0} of 4 · steps completed: {1}</value>
+  </data>
+</root>

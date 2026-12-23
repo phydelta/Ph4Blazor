@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>File upload · Forms · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>File upload</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;FileDropZone&lt;/code&gt; replaces &lt;a href="https://www.dropzonejs.com/"&gt;DropzoneJS&lt;/a&gt; over Blazor's &lt;code&gt;InputFile&lt;/code&gt;: drag and drop or click to choose, image thumbnails, limits on type, size and number, and upload with progress and per-file cancellation (&lt;code&gt;OnUpload&lt;/code&gt;). Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="SinInteractividad" xml:space="preserve">
+    <value>Without interactivity (Static SSR or prerender) each zone works as a plain &lt;code&gt;&amp;lt;input type="file"&amp;gt;&lt;/code&gt; sent with a &lt;code&gt;multipart/form-data&lt;/code&gt; form: there is no drag and drop, thumbnails, progress or events. Choose another mode in the selector to try the upload.</value>
+  </data>
+  <data name="EjemploUnFichero" xml:space="preserve">
+    <value>One file</value>
+  </data>
+  <data name="EjemploUnFicheroDescripcion" xml:space="preserve">
+    <value>With a single file (&lt;code&gt;MaxFiles="1"&lt;/code&gt; or without &lt;code&gt;Multiple&lt;/code&gt;), the new one replaces the previous one.</value>
+  </data>
+  <data name="EjemploUnaImagen" xml:space="preserve">
+    <value>An image</value>
+  </data>
+  <data name="EjemploUnaImagenDescripcion" xml:space="preserve">
+    <value>The chosen image fills the zone, with buttons to change or remove it (like &lt;code&gt;dropzone-single&lt;/code&gt;). Images up to 5 MB only.</value>
+  </data>
+  <data name="EjemploVariosFicheros" xml:space="preserve">
+    <value>Several files</value>
+  </data>
+  <data name="EjemploVariosFicherosDescripcion" xml:space="preserve">
+    <value>Up to five files of 2 MB at most (PDF, images or text). Those that do not meet the limits stay in the list with the reason; while a file is uploading, its button cancels it. &lt;code&gt;fallo.txt&lt;/code&gt; simulates a server error.</value>
+  </data>
+  <data name="EjemploSinSubidaAutomatica" xml:space="preserve">
+    <value>Without automatic upload, in a form</value>
+  </data>
+  <data name="EjemploSinSubidaAutomaticaDescripcion" xml:space="preserve">
+    <value>With &lt;code&gt;AutoUpload="false"&lt;/code&gt; the files wait for &lt;code&gt;UploadAsync()&lt;/code&gt;. With &lt;code&gt;@bind-Value&lt;/code&gt; the model receives the accepted files and they are validated with the form.</value>
+  </data>
+  <data name="Adjuntos" xml:space="preserve">
+    <value>Attachments</value>
+  </data>
+  <data name="AlMenosUnFichero" xml:space="preserve">
+    <value>At least one file.</value>
+  </data>
+  <data name="Subir" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="FalloSimulado" xml:space="preserve">
+    <value>The server rejected the file (simulated).</value>
+  </data>
+  <data name="Rechazado" xml:space="preserve">
+    <value>Rejected {0}: {1}</value>
+  </data>
+  <data name="Anadido" xml:space="preserve">
+    <value>Added {0}</value>
+  </data>
+  <data name="Quitado" xml:space="preserve">
+    <value>Removed {0}</value>
+  </data>
+</root>

@@ -1,0 +1,357 @@
+// ----------------------------------------------------------------------------
+// Own components of the theme: accordion with arrow, navigation (pills, segmented pills, underline and
+// tabs), tree (treeview*), timeline (timeline*), icon boxes (icon-item*, icon-container), content
+// side panel (phoenix-offcanvas*) and wizard pager (pager).
+// ----------------------------------------------------------------------------
+
+$_v: "--#{$prefix}";
+
+// --- Accordion -------------------------------------------------------------------------
+// Bold buttons with some room and a thin line under each item.
+.accordion {
+  #{$_v}accordion-btn-padding-x: .5rem;
+  #{$_v}accordion-btn-padding-y: 1rem;
+  #{$_v}accordion-body-padding-x: .5rem;
+  #{$_v}accordion-btn-icon-width: .875rem;
+}
+
+.accordion-button {
+  font-weight: $font-weight-bold;
+}
+
+.accordion-item {
+  border-block-end: var(#{$_v}border-width) solid var(#{$_v}border-color-translucent);
+}
+
+.accordion-flush .accordion-item:last-child {
+  border-block-end: 0;
+}
+
+// Arrow variant (AccordionIcon.Arrow): a chevron that rotates when opened, instead of "+"/"-".
+@function chevron($color) {
+  @return escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2.5 5.5 8 11l5.5-5.5' fill='none' stroke='#{$color}' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>"));
+}
+
+.accordion-button-arrow-icon {
+  #{$_v}accordion-btn-icon-width: 1rem;
+
+  .accordion-button::after {
+    #{$_v}accordion-btn-icon: #{chevron($primary)};
+    #{$_v}accordion-btn-active-icon: #{chevron($primary)};
+  }
+}
+
+@include color-mode(dark) {
+  .accordion-button-arrow-icon .accordion-button::after {
+    #{$_v}accordion-btn-icon: #{chevron(map-get($theme-colors-dark, "primary"))};
+    #{$_v}accordion-btn-active-icon: #{chevron(map-get($theme-colors-dark, "primary"))};
+  }
+}
+
+// --- Navigation ----------------------------------------------------------------------
+// Pills: bold, dark gray text; the active one, with a thin border in the primary color.
+.nav-pills {
+  #{$_v}nav-link-color: var(#{$_v}body-highlight-color);
+  #{$_v}nav-link-hover-color: var(#{$_v}primary);
+  #{$_v}nav-link-font-weight: #{$font-weight-bold};
+
+  .nav-link {
+    border: var(#{$_v}border-width) solid transparent;
+  }
+
+  .nav-link.active,
+  .show > .nav-link {
+    border-color: var(#{$_v}primary);
+  }
+}
+
+// Tabs and underline: more compact, in bold.
+.nav-tabs,
+.nav-underline {
+  #{$_v}nav-link-font-size: .8rem;
+  #{$_v}nav-link-font-weight: #{$font-weight-bold};
+}
+
+.nav-underline {
+  #{$_v}nav-link-color: var(#{$_v}body-highlight-color);
+  #{$_v}nav-link-hover-color: var(#{$_v}primary);
+}
+
+// Segmented pills (NavVariant.Segmented): gray bar with a border; the active one is a light pill.
+.nav-phoenix-pills {
+  #{$_v}nav-link-color: var(#{$_v}body-color);
+  #{$_v}nav-link-hover-color: var(#{$_v}emphasis-color);
+  #{$_v}nav-link-padding-y: .25rem;
+  flex-wrap: nowrap;
+  background-color: var(#{$_v}body-highlight-bg);
+  border: var(#{$_v}border-width) solid var(#{$_v}border-color);
+  border-radius: $border-radius-lg;
+
+  .nav-item {
+    flex: 1 1 0;
+  }
+
+  .nav-link {
+    inline-size: 100%;
+    line-height: 1.2;
+    text-align: center;
+    background: none;
+    border: 0;
+    border-radius: $border-radius-lg;
+  }
+
+  .nav-link.active {
+    color: var(#{$_v}primary);
+    background-color: var(#{$_v}emphasis-bg);
+    border-inline: var(#{$_v}border-width) solid var(#{$_v}border-color);
+  }
+
+  .nav-item:first-child .nav-link.active {
+    border-inline-start: 0;
+  }
+
+  .nav-item:last-child .nav-link.active {
+    border-inline-end: 0;
+  }
+
+  .nav-link.disabled,
+  .nav-link:disabled {
+    color: var(#{$_v}quaternary-color);
+  }
+}
+
+// --- Tree (treeview) ------------------------------------------------------------------
+// The lists, clickable rows, arrow and focus are those of the compatibility layer (p4b-treeview,
+// p4b-treeview-group, p4b-treeview-row…, which the provider also sets). The text, icon, counter and dot
+// only carry the theme classes, so they are fully defined here.
+// Nested tree lists (TreeViewGroup): no bullets even if the compatibility layer class is missing.
+.treeview-list {
+  list-style: none;
+}
+
+.treeview-border {
+  border-inline-start-color: var(#{$_v}border-color);
+}
+
+.treeview-list-item {
+  position: relative;
+}
+
+// Leaves: no arrow; the text is aligned with that of the branches.
+.treeview-item {
+  cursor: pointer;
+}
+
+.treeview-text {
+  display: flex;
+  align-items: center;
+  block-size: 1.75rem;
+  padding-inline-start: .5rem;
+  margin-block-end: 0;
+  margin-inline-start: .5rem;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: var(#{$_v}secondary-color);
+  text-decoration: none;
+}
+
+.p4b-treeview-row:hover > .treeview-text {
+  color: var(#{$_v}emphasis-color);
+}
+
+.treeview .p4b-treeview-selected > .treeview-text {
+  color: var(#{$_v}primary);
+}
+
+.p4b-treeview-check + .treeview-text {
+  padding-inline-start: 0;
+}
+
+.treeview-icon {
+  margin-inline-end: .5rem;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(#{$_v}gray-600);
+}
+
+.treeview-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin-inline-start: .5rem;
+  font-size: .75rem;
+  font-weight: $font-weight-bold;
+  line-height: 1;
+  color: var(#{$_v}primary-text-emphasis);
+  background-color: var(#{$_v}primary-bg-subtle);
+  border-radius: 50%;
+}
+
+.treeview-dot {
+  flex-shrink: 0;
+  inline-size: .5rem;
+  block-size: .5rem;
+  margin-inline-start: .25rem;
+  border-radius: 50%;
+}
+
+// --- Icon boxes --------------------------------------------------------------------
+// Circle with the icon centered; three sizes (sm 2rem, md 2.5rem, lg 3rem).
+.icon-item {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  line-height: 1;
+  color: var(#{$_v}body-color);
+  background-color: var(#{$_v}emphasis-bg);
+  border-radius: 50%;
+  @include transition(background-color .15s ease-in-out, border-color .15s ease-in-out);
+}
+
+.icon-item-sm {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+
+.icon-item-md {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+}
+
+.icon-item-lg {
+  inline-size: 3rem;
+  block-size: 3rem;
+}
+
+// Round container of a standalone icon (.icon), with a soft background.
+.icon-container {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  background-color: var(#{$_v}body-highlight-bg);
+  border-radius: 50%;
+
+  .icon {
+    display: inline-flex;
+    line-height: 1;
+    color: var(#{$_v}tertiary-color);
+  }
+}
+
+// --- Timeline (timeline-basic) -------------------------------------------------------
+// Icon in a circle with a border, dashed bar up to the next item (hidden on the last one) and highlight
+// of the icon, the title and the time on hover.
+.timeline-item-bar {
+  block-size: 100%;
+}
+
+.timeline-bar {
+  position: absolute;
+  inset-block-start: 2.5rem;
+  inset-inline-start: 1.25rem;
+  block-size: calc(100% - 2.5rem);
+}
+
+.timeline-basic > :last-child .timeline-bar {
+  display: none;
+}
+
+.timeline-item-title {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+}
+
+.timeline-time {
+  white-space: nowrap;
+}
+
+.timeline-item:hover {
+  .icon-item {
+    background-color: var(#{$_v}body-highlight-bg);
+    border-color: var(#{$_v}border-color) !important; // wins over the border-translucent utility
+  }
+
+  .timeline-item-title,
+  .timeline-time {
+    color: var(#{$_v}emphasis-color) !important; // ganan a text-body-secondary / text-body-quaternary
+  }
+}
+
+// --- Panel lateral contenido (phoenix-offcanvas) -------------------------------------------
+// Absolute panel inside its container that slides in when .show is added (OffcanvasVariant.Contained).
+.phoenix-offcanvas-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.phoenix-offcanvas {
+  position: absolute;
+  inset-block: 0;
+  z-index: 10;
+  overflow: auto;
+  @include transition(transform .3s ease-in-out);
+}
+
+.phoenix-offcanvas-start,
+.phoenix-offcanvas-fixed {
+  inset-inline-start: 0;
+  transform: translateX(-100%);
+}
+
+.phoenix-offcanvas-end {
+  inset-inline-end: 0;
+  transform: translateX(100%);
+}
+
+.phoenix-offcanvas-top {
+  inset-inline: 0;
+  inset-block-end: auto;
+  transform: translateY(-100%);
+}
+
+.phoenix-offcanvas-bottom {
+  inset-inline: 0;
+  inset-block-start: auto;
+  transform: translateY(100%);
+}
+
+.phoenix-offcanvas-fixed {
+  position: fixed;
+}
+
+.phoenix-offcanvas.show {
+  transform: none;
+}
+
+// Own background: soft veil under the top bar while the panel is open.
+.phoenix-offcanvas-backdrop {
+  display: none;
+}
+
+.phoenix-offcanvas.show ~ .phoenix-offcanvas-backdrop {
+  position: fixed;
+  inset-block-start: var(--p4b-navbar-top-height);
+  inset-inline-start: 0;
+  z-index: 8;
+  display: block;
+  inline-size: 100vw;
+  block-size: 100vh;
+  background-color: rgba(var(#{$_v}black-rgb), .1);
+}
+
+// With d-*-none the background disappears from a breakpoint on (the utility has !important).
+
+// --- Wizard pager (pager) ------------------------------------------------------
+.pager {
+  align-items: center;
+  padding-inline-start: 0;
+  list-style: none;
+}

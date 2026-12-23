@@ -1,0 +1,25 @@
+{
+  "name": "ph4blazor-themes-phoenix",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pipeline SCSS del tema Phoenix (Phydelta.Ph4Blazor.Themes.Phoenix). Lo ejecuta la build de MSBuild; ver docs/styles.md.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/compilar-scss.mjs"
+  },
+  "devDependencies": {
+    "autoprefixer": "~10.6.2",
+    "bootstrap": "~5.3.8",
+    "postcss": "~8.5.32",
+    "rtlcss": "~4.3.0",
+    "sass": "~1.107.1",
+    "source-map-js": "~1.2.2"
+  },
+  "browserslist": [
+    "last 5 version"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

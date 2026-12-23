@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Acordeón · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Acordeón</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Accordion&lt;/code&gt; y &lt;code&gt;AccordionItem&lt;/code&gt;: con interactividad, botones con &lt;code&gt;aria-expanded&lt;/code&gt; y regiones animadas con &lt;code&gt;Collapse&lt;/code&gt;; en Static SSR (elígelo en el selector de modo), &lt;code&gt;&amp;lt;details&amp;gt;&lt;/code&gt;/&lt;code&gt;&amp;lt;summary&amp;gt;&lt;/code&gt; nativos que se abren sin JavaScript (los botones que abren y cierran desde C# se deshabilitan). Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Ejemplo de acordeón</value>
+  </data>
+  <data name="EjemploBasicoDescripcion" xml:space="preserve">
+    <value>Abrir uno cierra el resto. Abierto ahora (&lt;code&gt;ExpandedChanged&lt;/code&gt;, requiere interactividad): &lt;strong&gt;{0}&lt;/strong&gt;. En Static SSR son &lt;code&gt;&amp;lt;details&amp;gt;&lt;/code&gt; que comparten &lt;code&gt;name&lt;/code&gt;: el navegador deja uno solo abierto.</value>
+  </data>
+  <data name="AbiertoPrimero" xml:space="preserve">
+    <value>primero</value>
+  </data>
+  <data name="AbiertoSegundo" xml:space="preserve">
+    <value>segundo</value>
+  </data>
+  <data name="AbiertoTercero" xml:space="preserve">
+    <value>tercero</value>
+  </data>
+  <data name="AbiertoNinguno" xml:space="preserve">
+    <value>ninguno</value>
+  </data>
+  <data name="TituloDeItem" xml:space="preserve">
+    <value>¿Cuánto tarda en enviarse mi pedido?</value>
+  </data>
+  <data name="CuerpoPrimero" xml:space="preserve">
+    <value>&lt;strong&gt;Este es el cuerpo del primer elemento del acordeón.&lt;/strong&gt; Se muestra por defecto, hasta que el componente collapse cambie su estado. Puedes modificar todo esto con CSS propio o sobrescribiendo nuestras variables por defecto. Conviene saber también que casi cualquier HTML puede ir dentro de &lt;code&gt;.accordion-body&lt;/code&gt;, aunque la transición sí limita el desbordamiento.</value>
+  </data>
+  <data name="CuerpoSegundo" xml:space="preserve">
+    <value>&lt;strong&gt;Este es el cuerpo del segundo elemento del acordeón.&lt;/strong&gt; Está oculto por defecto, hasta que el componente collapse cambie su estado.</value>
+  </data>
+  <data name="CuerpoTercero" xml:space="preserve">
+    <value>&lt;strong&gt;Este es el cuerpo del tercer elemento del acordeón.&lt;/strong&gt; Está oculto por defecto, hasta que el componente collapse cambie su estado.</value>
+  </data>
+  <data name="EjemploSiempreAbierto" xml:space="preserve">
+    <value>Siempre abiertos y flecha</value>
+  </data>
+  <data name="SiempreAbiertoDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;AlwaysOpen&lt;/code&gt;: abrir uno no cierra los demás. &lt;code&gt;IconStyle="AccordionIcon.Arrow"&lt;/code&gt; usa una flecha (&lt;code&gt;accordion-button-arrow-icon&lt;/code&gt;) en lugar de «+».</value>
+  </data>
+  <data name="Envio" xml:space="preserve">
+    <value>Envío</value>
+  </data>
+  <data name="EnvioCuerpo" xml:space="preserve">
+    <value>Entre 24 y 48 horas en península.</value>
+  </data>
+  <data name="Devoluciones" xml:space="preserve">
+    <value>Devoluciones</value>
+  </data>
+  <data name="DevolucionesCuerpo" xml:space="preserve">
+    <value>Tienes 30 días para devolverlo.</value>
+  </data>
+  <data name="ConIconoEnElTitulo" xml:space="preserve">
+    <value>Con icono en el título</value>
+  </data>
+  <data name="TituloConContenido" xml:space="preserve">
+    <value>El título puede ser cualquier contenido con &lt;code&gt;TitleContent&lt;/code&gt;.</value>
+  </data>
+  <data name="AbrirEnvioYDevoluciones" xml:space="preserve">
+    <value>Abrir envío y devoluciones</value>
+  </data>
+  <data name="CerrarAmbos" xml:space="preserve">
+    <value>Cerrarlos</value>
+  </data>
+  <data name="EjemploFlush" xml:space="preserve">
+    <value>Flush</value>
+  </data>
+  <data name="FlushDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Flush&lt;/code&gt; quita los bordes exteriores y el fondo (&lt;code&gt;accordion-flush&lt;/code&gt;).</value>
+  </data>
+  <data name="ElementoDelAcordeon" xml:space="preserve">
+    <value>Elemento del acordeón n.º {0}</value>
+  </data>
+  <data name="ContenidoDeEjemplo" xml:space="preserve">
+    <value>Contenido de ejemplo para este acordeón.</value>
+  </data>
+</root>

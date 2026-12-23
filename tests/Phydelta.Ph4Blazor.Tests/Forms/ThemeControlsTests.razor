@@ -1,0 +1,304 @@
+@inherits Ph4BlazorTestContext
+
+@* FormInput, FormTextArea, FormNumber, FormDate, FormSelect and FormFile: they wrap the Blazor Input* components. *@
+
+@code {
+    private readonly ModeloDePrueba _modelo = new();
+
+    // FormInput -------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void FormInput_Default_TextInputWithFormControlAndName()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><FormInput @bind-Value="_modelo.Nombre" placeholder="Nombre" /></EditForm>);
+
+        var campo = cut.Find("input");
+        Assert.Equal("text", campo.GetAttribute("type"));
+        Assert.Equal("Nombre", campo.GetAttribute("placeholder"));
+        Assert.Equal("_modelo.Nombre", campo.GetAttribute("name"));
+        Assert.Equal("form-control", campo.GetAttribute("class"));
+        Assert.Null(campo.GetAttribute("id"));
+    }
+
+    [Theory]
+    [InlineData(Size.Small, "form-control-sm")]
+    [InlineData(Size.Large, "form-control-lg")]
+    public void FormInput_WithSize_AddsSizeClass(Size tamano, string clase)
+    {
+        var cut = Render(@<EditForm Model="_modelo"><FormInput @bind-Value="_modelo.Nombre" Size="tamano" /></EditForm>);
+
+        cut.Find("input").ShouldHaveClasses("form-control", clase);
+    }
+
+    [Fact]
+    public void FormInput_Plaintext_ReadOnlyWithoutFieldLook()
+    {
+        _modelo.Email = "email@example.com";
+        var cut = Render(@<EditForm Model="_modelo"><FormInput @bind-Value="_modelo.Email" Plaintext="true" /></EditForm>);
+
+        var campo = cut.Find("input");
+        campo.ShouldHaveClasses("form-control-plaintext").ShouldNotHaveClasses("form-control");
+        Assert.True(campo.HasAttribute("readonly"));
+        Assert.Equal("email@example.com", campo.GetAttribute("value"));
+    }
+
+    [Fact]
+    public void FormInput_ClassStyleIdAndAttributes_MergeIntoInput()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormInput @bind-Value="_modelo.Nombre" Id="nombre" Class="mi-campo form-control" Style="width: 10rem"
+                                       autocomplete="off" aria-describedby="otra" />
+                          </EditForm>);
+
+        var campo = cut.Find("input#nombre");
+        campo.ShouldHaveClasses("form-control", "mi-campo").ShouldHaveNoDuplicateClasses();
+        Assert.Equal("width: 10rem", campo.GetAttribute("style"));
+        Assert.Equal("off", campo.GetAttribute("autocomplete"));
+        campo.ShouldHaveAria("describedby", "otra");
+    }
+
+    [Fact]
+    public void FormInput_Change_UpdatesModelAndNotifies()
+    {
+        string? recibido = null;
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormInput Value="@_modelo.Nombre" ValueChanged="v => { recibido = v; _modelo.Nombre = v; }"
+                                       ValueExpression="() => _modelo.Nombre" />
+                          </EditForm>);
+
+        cut.Find("input").Change("Otto");
+
+        Assert.Equal("Otto", recibido);
+        Assert.Equal("Otto", _modelo.Nombre);
+    }
+
+    [Fact]
+    public void FormInput_WithErrors_IsInvalidOnceAndAriaInvalid()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><DataAnnotationsValidator /><FormInput @bind-Value="_modelo.Nombre" /></EditForm>);
+
+        cut.Find("form").Submit();
+
+        cut.Find("input").ShouldHaveClasses("form-control", "is-invalid").ShouldHaveNoDuplicateClasses()
+            .ShouldHaveAria("invalid", "true");
+    }
+
+    [Fact]
+    public void FormInput_WithOwnFormProvider_RespectsItAndAddsIsInvalid()
+    {
+        var contexto = new EditContext(_modelo);
+        contexto.SetFieldCssClassProvider(new ProveedorVacio());
+        var cut = Render(@<EditForm EditContext="contexto"><DataAnnotationsValidator /><FormInput @bind-Value="_modelo.Nombre" /></EditForm>);
+
+        cut.Find("form").Submit();
+
+        Assert.Null(ThemeFieldCssClassProvider.GetInstalled(contexto));
+        cut.Find("input").ShouldHaveClasses("form-control", "is-invalid").ShouldHaveNoDuplicateClasses();
+    }
+
+    [Fact]
+    public void FormInput_InFloatingLabel_PlaceholderWithLabelAndLabelBehind()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><FloatingLabel Label="Email"><FormInput @bind-Value="_modelo.Email" /></FloatingLabel></EditForm>);
+
+        var flotante = cut.Find("div.form-floating");
+        var campo = flotante.QuerySelector("input")!;
+        Assert.Equal("Email", campo.GetAttribute("placeholder"));
+        Assert.Equal("label", campo.NextElementSibling!.LocalName);
+        Assert.Equal(campo.Id, campo.NextElementSibling.GetAttribute("for"));
+        Assert.Empty(cut.FindAll("label.form-label"));
+    }
+
+    [Fact]
+    public void FormInput_InFloatingLabelWithPlaceholder_UsesItsOwn()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FloatingLabel Label="Email"><FormInput @bind-Value="_modelo.Email" placeholder="nombre@ejemplo.com" /></FloatingLabel>
+                          </EditForm>);
+
+        Assert.Equal("nombre@ejemplo.com", cut.Find("input").GetAttribute("placeholder"));
+    }
+
+    [Fact]
+    public void FormInput_InFloatingLabelWithIcon_LabelAndFieldWithIconClasses()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FloatingLabel Label="Email"><Icon><i>@@</i></Icon><ChildContent><FormInput @bind-Value="_modelo.Email" /></ChildContent></FloatingLabel>
+                          </EditForm>);
+
+        Assert.NotNull(cut.Find(".form-icon-container > .form-floating > input.form-icon-input"));
+        Assert.NotNull(cut.Find(".form-floating > label.form-icon-label"));
+        Assert.NotNull(cut.Find(".form-icon-container > .form-floating + span.form-icon"));
+    }
+
+    [Fact]
+    public void FormInput_InInputGroupWithSize_GroupGivesSize()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Size="Size.Large"><InputGroup><InputGroupText>@@</InputGroupText><FormInput @bind-Value="_modelo.Nombre" /></InputGroup></FormField>
+                          </EditForm>);
+
+        cut.Find("div.input-group").ShouldHaveClasses("input-group-lg");
+        cut.Find("input").ShouldNotHaveClasses("form-control-lg");
+    }
+
+    // FormTextArea ----------------------------------------------------------------------------------------
+
+    [Fact]
+    public void FormTextArea_WithRows_TextareaWithFormControl()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><FormTextArea @bind-Value="_modelo.Notas" Rows="3" Size="Size.Small" /></EditForm>);
+
+        var area = cut.Find("textarea");
+        area.ShouldHaveClasses("form-control", "form-control-sm");
+        Assert.Equal("3", area.GetAttribute("rows"));
+
+        area.Change("Hola");
+
+        Assert.Equal("Hola", _modelo.Notas);
+    }
+
+    // FormNumber ------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void FormNumber_NonNumericText_LocalizedMessageWithName()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="Cantidad" InputId="cantidad">
+                              <FormNumber @bind-Value="_modelo.Cantidad" DisplayName="Cantidad" min="1" />
+                            </FormField>
+                          </EditForm>);
+
+        var campo = cut.Find("input#cantidad");
+        Assert.Equal("number", campo.GetAttribute("type"));
+        Assert.Equal("1", campo.GetAttribute("min"));
+        campo.ShouldHaveClasses("form-control").ShouldNotHaveClasses("input-spin-none");
+
+        campo.Change("abc");
+
+        Assert.Equal("El campo Cantidad tiene que ser un número.", cut.Find("#cantidad-error").TextContent);
+    }
+
+    [Fact]
+    public void FormNumber_WithoutArrows_InputSpinNone()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><FormNumber @bind-Value="_modelo.Precio" SpinButtons="false" /></EditForm>);
+
+        cut.Find("input").ShouldHaveClasses("form-control", "input-spin-none");
+        cut.Find("input").Change("12.5");
+
+        Assert.Equal(12.5m, _modelo.Precio);
+    }
+
+    // FormDate --------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void FormDate_Default_InputDateWithFormControl()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><FormDate @bind-Value="_modelo.Fecha" /></EditForm>);
+
+        var campo = cut.Find("input");
+        Assert.Equal("date", campo.GetAttribute("type"));
+        campo.ShouldHaveClasses("form-control");
+
+        campo.Change("2026-11-11");
+
+        Assert.Equal(new DateOnly(2026, 11, 11), _modelo.Fecha);
+    }
+
+    [Fact]
+    public void FormDate_MonthType_InputMonth()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><FormDate @bind-Value="_modelo.Fecha" Type="InputDateType.Month" /></EditForm>);
+
+        Assert.Equal("month", cut.Find("input").GetAttribute("type"));
+    }
+
+    // FormSelect ------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void FormSelect_WithOptions_SelectWithFormSelectAndSize()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormSelect @bind-Value="_modelo.Ciudad" Size="Size.Large" aria-label="Ciudad">
+                              <option value="">Elige…</option>
+                              <option value="madrid">Madrid</option>
+                            </FormSelect>
+                          </EditForm>);
+
+        var lista = cut.Find("select");
+        lista.ShouldHaveClasses("form-select", "form-select-lg").ShouldHaveAria("label", "Ciudad");
+        Assert.Equal(2, lista.QuerySelectorAll("option").Length);
+
+        lista.Change("madrid");
+
+        Assert.Equal("madrid", _modelo.Ciudad);
+    }
+
+    [Fact]
+    public void FormSelect_WithErrorsInFormField_IsInvalidAndMessage()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormField Label="Ciudad" InputId="ciudad">
+                              <FormSelect @bind-Value="_modelo.Ciudad"><option value="">Elige…</option></FormSelect>
+                            </FormField>
+                          </EditForm>);
+
+        cut.Find("form").Submit();
+
+        cut.Find("select#ciudad").ShouldHaveClasses("form-select", "is-invalid").ShouldHaveAria("describedby", "ciudad-error");
+        Assert.Equal("Elige una ciudad.", cut.Find("#ciudad-error").TextContent);
+    }
+
+    // FormFile --------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void FormFile_InFormField_InputFileWithFormControlIdAndMultiple()
+    {
+        JSInterop.SetupVoid("Blazor._internal.InputFile.init", _ => true);
+        var cut = Render(@<FormField Label="Ficheros" InputId="ficheros" Size="Size.Small" Help="PDF">
+                            <FormFile Multiple="true" accept=".pdf" />
+                          </FormField>);
+
+        var campo = cut.Find("input#ficheros");
+        Assert.Equal("file", campo.GetAttribute("type"));
+        campo.ShouldHaveClasses("form-control", "form-control-sm").ShouldHaveAria("describedby", "ficheros-help");
+        Assert.True(campo.HasAttribute("multiple"));
+        Assert.Equal(".pdf", campo.GetAttribute("accept"));
+    }
+
+    [Fact]
+    public void FormFile_Disabled_PassesAttribute()
+    {
+        JSInterop.SetupVoid("Blazor._internal.InputFile.init", _ => true);
+        var cut = Render(@<FormFile disabled Class="mi-fichero" />);
+
+        var campo = cut.Find("input[type=file]");
+        Assert.True(campo.HasAttribute("disabled"));
+        campo.ShouldHaveClasses("form-control", "mi-fichero");
+        Assert.False(campo.HasAttribute("multiple"));
+    }
+
+    [Fact]
+    public void Controls_StaticSsr_SameMarkupWithName()
+    {
+        UsarStaticSsr();
+
+        var cut = Render(@<EditForm Model="_modelo" FormName="prueba">
+                            <FormInput @bind-Value="_modelo.Nombre" />
+                            <FormSelect @bind-Value="_modelo.Ciudad"><option value="">-</option></FormSelect>
+                            <FormNumber @bind-Value="_modelo.Cantidad" />
+                          </EditForm>);
+
+        Assert.Equal("_modelo.Nombre", cut.Find("input[type=text]").GetAttribute("name"));
+        Assert.Equal("_modelo.Ciudad", cut.Find("select").GetAttribute("name"));
+        Assert.Equal("_modelo.Cantidad", cut.Find("input[type=number]").GetAttribute("name"));
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    private sealed class ProveedorVacio : FieldCssClassProvider
+    {
+        public override string GetFieldCssClass(EditContext editContext, in FieldIdentifier fieldIdentifier) => "";
+    }
+}

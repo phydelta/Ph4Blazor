@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Árbol · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Árbol</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;TreeView&amp;lt;TItem&amp;gt;&lt;/code&gt; pinta datos jerárquicos con el patrón ARIA &lt;em&gt;tree&lt;/em&gt;: flechas, Inicio/Fin, Intro, Espacio, &lt;kbd&gt;*&lt;/kbd&gt; y búsqueda por la primera letra. Selección simple o múltiple con casillas (la rama entera, con estado mixto). En Static SSR se degrada a &lt;code&gt;&amp;lt;details&amp;gt;&lt;/code&gt; que abre el navegador. Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="GestorDeFicheros" xml:space="preserve">
+    <value>Gestor de ficheros</value>
+  </data>
+  <data name="AriaMisFicheros" xml:space="preserve">
+    <value>Mis ficheros</value>
+  </data>
+  <data name="SeleccionSimple" xml:space="preserve">
+    <value>Selección simple</value>
+  </data>
+  <data name="AriaElegirCarpeta" xml:space="preserve">
+    <value>Elegir carpeta</value>
+  </data>
+  <data name="Elegido" xml:space="preserve">
+    <value>Elegido: &lt;strong&gt;{0}&lt;/strong&gt;</value>
+  </data>
+  <data name="Ninguno" xml:space="preserve">
+    <value>ninguno</value>
+  </data>
+  <data name="Casillas" xml:space="preserve">
+    <value>Casillas</value>
+  </data>
+  <data name="AriaMarcarFicheros" xml:space="preserve">
+    <value>Marcar ficheros</value>
+  </data>
+  <data name="Marcados" xml:space="preserve">
+    <value>Marcados: &lt;strong&gt;{0}&lt;/strong&gt;</value>
+  </data>
+  <data name="CopiaDeSeguridad" xml:space="preserve">
+    <value>Copia de seguridad</value>
+  </data>
+  <data name="Ficheros" xml:space="preserve">
+    <value>Ficheros</value>
+  </data>
+  <data name="Imagenes" xml:space="preserve">
+    <value>Imágenes</value>
+  </data>
+  <data name="Viajes" xml:space="preserve">
+    <value>Viajes</value>
+  </data>
+  <data name="MiUnidad" xml:space="preserve">
+    <value>Mi unidad</value>
+  </data>
+  <data name="DisenoUI" xml:space="preserve">
+    <value>Diseño UI</value>
+  </data>
+  <data name="Ilustraciones" xml:space="preserve">
+    <value>Ilustraciones</value>
+  </data>
+  <data name="IdentidadDeMarca" xml:space="preserve">
+    <value>Identidad de marca</value>
+  </data>
+  <data name="CodigoFuente" xml:space="preserve">
+    <value>Código fuente</value>
+  </data>
+  <data name="CompartidoConmigo" xml:space="preserve">
+    <value>Compartido conmigo</value>
+  </data>
+  <data name="Recientes" xml:space="preserve">
+    <value>Recientes</value>
+  </data>
+  <data name="Favoritos" xml:space="preserve">
+    <value>Favoritos</value>
+  </data>
+  <data name="Papelera" xml:space="preserve">
+    <value>Papelera</value>
+  </data>
+</root>

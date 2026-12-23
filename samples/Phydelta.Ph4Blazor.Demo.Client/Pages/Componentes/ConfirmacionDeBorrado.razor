@@ -1,0 +1,20 @@
+@* Component that the modals page opens with ModalService (it is not a page). *@
+@inject IStringLocalizer<ConfirmacionDeBorrado> Localizador
+
+<ModalBody>
+  <p class="mb-0">@T.Html("Pregunta", Nombre)</p>
+</ModalBody>
+<ModalFooter>
+  <Button Id="confirmar-borrado" Color="Color.Danger" OnClick="() => Modal!.Close(ModalResult.Ok(Nombre))">@T["BotonBorrar"]</Button>
+  <Button Variant="ButtonVariant.Outline" OnClick="() => Modal!.Cancel()">@T["BotonCancelar"]</Button>
+</ModalFooter>
+
+@code {
+    /// <summary>The modal it is shown in (set by the ModalHost).</summary>
+    [CascadingParameter] public ModalReference? Modal { get; set; }
+
+    /// <summary>File to be deleted.</summary>
+    [Parameter] public string Nombre { get; set; } = "";
+
+    private TextosLocales T => new(Localizador);
+}

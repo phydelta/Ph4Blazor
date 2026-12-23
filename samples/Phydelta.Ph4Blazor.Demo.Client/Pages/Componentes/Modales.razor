@@ -1,0 +1,322 @@
+@page "/componentes/modales"
+@inject ModalService Servicio
+@inject IStringLocalizer<Modales> Localizador
+
+@* Without @rendermode: the mode is chosen by the header selector (App.razor). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>
+  @T.Html("Introduccion")
+  @T["UltimoResultado"] <strong id="resultado-modal">@(_resultado ?? T["Ninguno"])</strong>.
+</p>
+
+<Ejemplo Titulo="@T["EjemploBasico"]" Codigo="@CodigoBasico">
+  <Button Id="abrir-basico" OnClick="() => _basico = true">@T["AbrirBasico"]</Button>
+  <Modal Id="modal-basico" @bind-Visible="_basico">
+    <ModalHeader><ModalTitle>@T["TituloModal"]</ModalTitle></ModalHeader>
+    <ModalBody><p class="text-body-tertiary lh-lg mb-0">@TextoCorto</p></ModalBody>
+    <ModalFooter>
+      <Button OnClick='() => Cerrar(ref _basico, T["BotonOkay"])'>@T["BotonOkay"]</Button>
+      <Button Variant="ButtonVariant.Outline" OnClick="() => _basico = false">@T["BotonCancelar"]</Button>
+    </ModalFooter>
+  </Modal>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["FondoEstatico"]" Codigo="@CodigoEstatico">
+  <Descripcion>@T.Html("FondoEstaticoDescripcion")</Descripcion>
+  <ChildContent>
+    <Button Id="abrir-estatico" OnClick="() => _estatico = true">@T["AbrirFondoEstatico"]</Button>
+    <Modal Id="modal-estatico" @bind-Visible="_estatico" Backdrop="OverlayBackdrop.Static">
+      <ModalHeader Class="justify-content-between bg-primary" CloseWhite="true">
+        <ModalTitle Class="text-white dark__text-gray-1100">@T["TituloModal"]</ModalTitle>
+      </ModalHeader>
+      <ModalBody><p class="text-body-tertiary lh-lg mb-0">@TextoCorto</p></ModalBody>
+      <ModalFooter>
+        <Button OnClick='() => Cerrar(ref _estatico, T["BotonOkay"])'>@T["BotonOkay"]</Button>
+        <Button Variant="ButtonVariant.Outline" OnClick="() => _estatico = false">@T["BotonCancelar"]</Button>
+      </ModalFooter>
+    </Modal>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["ContenidoLargo"]" Codigo="@CodigoLargo">
+  <Button OnClick="() => _largo = true">@T["AbrirContenidoLargo"]</Button>
+  <Modal @bind-Visible="_largo">
+    <ModalHeader><ModalTitle>@T["TituloModal"]</ModalTitle></ModalHeader>
+    <ModalBody><p class="text-body-tertiary lh-lg mb-0">@TextoLargo</p></ModalBody>
+    <ModalFooter>
+      <Button OnClick='() => Cerrar(ref _largo, T["BotonOkay"])'>@T["BotonOkay"]</Button>
+      <Button Variant="ButtonVariant.Outline" OnClick="() => _largo = false">@T["BotonCancelar"]</Button>
+    </ModalFooter>
+  </Modal>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["ContenidoLargoModal"]" Codigo="@CodigoScrollable">
+  <Button OnClick="() => _largoScroll = true">@T["AbrirContenidoLargo"]</Button>
+  <Modal @bind-Visible="_largoScroll" Scrollable="true">
+    <ModalHeader><ModalTitle>@T["TituloModal"]</ModalTitle></ModalHeader>
+    <ModalBody><p class="text-body-tertiary lh-lg mb-0">@TextoLargo</p></ModalBody>
+    <ModalFooter>
+      <Button OnClick='() => Cerrar(ref _largoScroll, T["BotonOkay"])'>@T["BotonOkay"]</Button>
+      <Button Variant="ButtonVariant.Outline" OnClick="() => _largoScroll = false">@T["BotonCancelar"]</Button>
+    </ModalFooter>
+  </Modal>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Centrado"]" Codigo="@CodigoCentrado">
+  <Button OnClick="() => _centrado = true">@T["AbrirCentrado"]</Button>
+  <Modal @bind-Visible="_centrado" Centered="true">
+    <ModalHeader><ModalTitle>@T["TituloModal"]</ModalTitle></ModalHeader>
+    <ModalBody><p class="text-body-tertiary lh-lg mb-0">@TextoCorto</p></ModalBody>
+    <ModalFooter>
+      <Button OnClick='() => Cerrar(ref _centrado, T["BotonOkay"])'>@T["BotonOkay"]</Button>
+      <Button Variant="ButtonVariant.Outline" OnClick="() => _centrado = false">@T["BotonCancelar"]</Button>
+    </ModalFooter>
+  </Modal>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TooltipsYPopovers"]" Codigo="@CodigoTooltips">
+  <Descripcion>@T.Html("TooltipsYPopoversDescripcion")</Descripcion>
+  <ChildContent>
+    <Button OnClick="() => _contenido = true">@T["AbrirCentrado"]</Button>
+    <Modal @bind-Visible="_contenido" Centered="true">
+      <ModalHeader><ModalTitle>@T["TituloModal"]</ModalTitle></ModalHeader>
+      <ModalBody>
+        <h5>@T["DropdownEnModal"]</h5>
+        <Dropdown Class="d-inline-block">
+          <DropdownToggle Color="Color.Secondary">@T["BotonDesplegable"]</DropdownToggle>
+          <DropdownMenu>
+            <DropdownItem OnClick="@(() => _resultado = T["Accion"])">@T["Accion"]</DropdownItem>
+            <DropdownItem OnClick="@(() => _resultado = T["OtraAccion"])">@T["OtraAccion"]</DropdownItem>
+          </DropdownMenu>
+        </Dropdown>
+      </ModalBody>
+      <ModalFooter>
+        <Button OnClick='() => Cerrar(ref _contenido, T["BotonOkay"])'>@T["BotonOkay"]</Button>
+        <Button Variant="ButtonVariant.Outline" OnClick="() => _contenido = false">@T["BotonCancelar"]</Button>
+      </ModalFooter>
+    </Modal>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TamanosYPantallaCompleta"]" Codigo="@CodigoTamanos">
+  @foreach (var (tamano, nombre) in Tamanos)
+  {
+    <Button Class="me-1 mb-1" Variant="ButtonVariant.Neutral" OnClick="() => AbrirTamano(tamano, ModalFullscreen.None)">@nombre</Button>
+  }
+  <Button Class="me-1 mb-1" Variant="ButtonVariant.Neutral" OnClick="() => AbrirTamano(ModalSize.Medium, ModalFullscreen.Always)">@T["PantallaCompleta"]</Button>
+  <Button Class="me-1 mb-1" Variant="ButtonVariant.Neutral" OnClick="() => AbrirTamano(ModalSize.Medium, ModalFullscreen.MediumDown)">@T["PantallaCompletaBajoMd"]</Button>
+  <Modal @bind-Visible="_tamanoVisible" Size="_tamano" Fullscreen="_pantallaCompleta">
+    <ModalHeader><ModalTitle>@_tamano · @_pantallaCompleta</ModalTitle></ModalHeader>
+    <ModalBody><p class="text-body-tertiary lh-lg mb-0">@TextoCorto</p></ModalBody>
+  </Modal>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["ModalesApilados"]" Codigo="@CodigoApilados">
+  <Descripcion>@T.Html("ApiladosDescripcion")</Descripcion>
+  <ChildContent>
+    <Button Id="abrir-primero" OnClick="() => _primero = true">@T["AbrirElPrimero"]</Button>
+    <Modal Id="modal-primero" @bind-Visible="_primero" Centered="true">
+      <ModalHeader><ModalTitle>@T["TituloPrimerModal"]</ModalTitle></ModalHeader>
+      <ModalBody>
+        <p>@T["DesdeAquiOtro"]</p>
+        <Button Id="abrir-segundo" OnClick="() => _segundo = true">@T["AbrirElSegundo"]</Button>
+      </ModalBody>
+    </Modal>
+    <Modal Id="modal-segundo" @bind-Visible="_segundo" Size="ModalSize.Small" Centered="true">
+      <ModalHeader><ModalTitle>@T["TituloSegundoModal"]</ModalTitle></ModalHeader>
+      <ModalBody>@T["EncimaDelPrimero"]</ModalBody>
+      <ModalFooter><Button OnClick="() => _segundo = false">@T["BotonCerrar"]</Button></ModalFooter>
+    </Modal>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploServicio"]" Codigo="@CodigoServicio">
+  <Descripcion>@T.Html("ServicioDescripcion")</Descripcion>
+  <ChildContent>
+    <Button Id="abrir-servicio" OnClick="AbrirServicioAsync">@T["BotonBorrarArchivo", "informe.pdf"]</Button>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploStaticSsr"]" Codigo="@CodigoSsr">
+  <Descripcion>@T.Html("StaticSsrDescripcion")</Descripcion>
+  <ChildContent>
+    <a class="btn btn-outline-primary" href="componentes/modales?modal=abierto&modo=ssr">@T["AbrirDesdeElServidor"]</a>
+    <Modal Id="modal-ssr" Visible="@(ModalSsr == "abierto" && !_ssrCerrado)" VisibleChanged="v => _ssrCerrado = !v" Centered="true">
+      <ModalHeader CloseHref="componentes/modales?modo=ssr"><ModalTitle>@T["TituloModalServidor"]</ModalTitle></ModalHeader>
+      <ModalBody>@T["ModalServidorCuerpo"]</ModalBody>
+      <ModalFooter><a class="btn btn-primary" href="componentes/modales?modo=ssr">@T["BotonVolver"]</a></ModalFooter>
+    </Modal>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Modal)" />
+<TablaDeParametros Tipo="typeof(ModalHeader)" />
+<TablaDeParametros Tipo="typeof(ModalTitle)" />
+<TablaDeParametros Tipo="typeof(ModalBody)" />
+<TablaDeParametros Tipo="typeof(ModalFooter)" />
+
+@code {
+    private bool _basico;
+    private bool _estatico;
+    private bool _largo;
+    private bool _largoScroll;
+    private bool _centrado;
+    private bool _contenido;
+    private bool _tamanoVisible;
+    private ModalSize _tamano;
+    private ModalFullscreen _pantallaCompleta;
+    private bool _primero;
+    private bool _segundo;
+    private string? _resultado;
+    private bool _ssrCerrado;
+
+    [SupplyParameterFromQuery(Name = "modal")] private string? ModalSsr { get; set; }
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private (ModalSize Tamano, string Nombre)[] Tamanos =>
+        [(ModalSize.Small, T["TamanoSmall"]), (ModalSize.Medium, T["TamanoDefault"]), (ModalSize.Large, T["TamanoLarge"]), (ModalSize.ExtraLarge, T["TamanoExtraLarge"])];
+
+    private void Cerrar(ref bool visible, string resultado)
+    {
+        visible = false;
+        _resultado = resultado;
+    }
+
+    private void AbrirTamano(ModalSize tamano, ModalFullscreen pantallaCompleta)
+    {
+        _tamano = tamano;
+        _pantallaCompleta = pantallaCompleta;
+        _tamanoVisible = true;
+    }
+
+    private async Task AbrirServicioAsync()
+    {
+        var resultado = await Servicio.ShowAsync<ConfirmacionDeBorrado>(
+            new Dictionary<string, object?> { [nameof(ConfirmacionDeBorrado.Nombre)] = "informe.pdf" },
+            new ModalOptions { Title = T["TituloBorrarFichero"], Centered = true });
+        _resultado = resultado.Cancelled ? T["ResultadoCancelado"] : T["ResultadoBorrado", resultado.GetData<string>()];
+    }
+
+    private string TextoCorto => T["TextoCorto"];
+
+    private static readonly string TextoLargo = string.Concat(Enumerable.Repeat(
+        "Cras mattis consectetur purus sit amet fermentum. Cras justo odio, dapibus ac facilisis in, egestas eget quam. " +
+        "Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Praesent commodo cursus magna, vel scelerisque nisl " +
+        "consectetur et. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Aenean lacinia bibendum " +
+        "nulla sed consectetur. Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Donec sed odio dui. " +
+        "Donec ullamcorper nulla non metus auctor fringilla. ", 8));
+
+    private const string CodigoLargo = """
+        <Button OnClick="() => visible = true">Launch long scrolling content modal</Button>
+        <Modal @bind-Visible="visible">
+          <ModalHeader><ModalTitle>Modal title</ModalTitle></ModalHeader>
+          <ModalBody>…long content…</ModalBody>
+          <ModalFooter>
+            <Button OnClick="() => visible = false">Okay</Button>
+          </ModalFooter>
+        </Modal>
+        """;
+
+    private const string CodigoScrollable = """
+        <Modal @bind-Visible="visible" Scrollable="true">
+          <ModalHeader><ModalTitle>Modal title</ModalTitle></ModalHeader>
+          <ModalBody>…long content…</ModalBody>
+        </Modal>
+        """;
+
+    private const string CodigoCentrado = """
+        <Modal @bind-Visible="visible" Centered="true">
+          <ModalHeader><ModalTitle>Modal title</ModalTitle></ModalHeader>
+          <ModalBody>…</ModalBody>
+        </Modal>
+        """;
+
+    private const string CodigoTooltips = """
+        <Modal @bind-Visible="visible" Centered="true">
+          <ModalHeader><ModalTitle>Modal title</ModalTitle></ModalHeader>
+          <ModalBody>
+            <h5>Dropdown in a modal</h5>
+            <Dropdown Class="d-inline-block">
+              <DropdownToggle Color="Color.Secondary">Dropdown button</DropdownToggle>
+              <DropdownMenu>
+                <DropdownItem>Action</DropdownItem>
+                <DropdownItem>Another action</DropdownItem>
+              </DropdownMenu>
+            </Dropdown>
+          </ModalBody>
+        </Modal>
+        """;
+
+    private const string CodigoBasico = """
+        <Button OnClick="() => visible = true">Launch basic modal</Button>
+        <Modal @bind-Visible="visible">
+          <ModalHeader><ModalTitle>Modal title</ModalTitle></ModalHeader>
+          <ModalBody>…</ModalBody>
+          <ModalFooter>
+            <Button OnClick="Accept">Okay</Button>
+            <Button Variant="ButtonVariant.Outline" OnClick="() => visible = false">Cancel</Button>
+          </ModalFooter>
+        </Modal>
+
+        @code {
+            private bool visible;
+
+            private void Accept()
+            {
+                visible = false;
+            }
+        }
+        """;
+
+    private const string CodigoEstatico = """
+        <Modal @bind-Visible="visible" Backdrop="OverlayBackdrop.Static">
+          <ModalHeader Class="bg-primary" CloseWhite="true">
+            <ModalTitle Class="text-white">Modal title</ModalTitle>
+          </ModalHeader>
+          …
+        </Modal>
+        """;
+
+    private const string CodigoTamanos = """
+        <Modal Size="ModalSize.Large">…</Modal>
+        <Modal Fullscreen="ModalFullscreen.MediumDown">…</Modal>
+        """;
+
+    private const string CodigoApilados = """
+        <Modal @bind-Visible="first">… <Button OnClick="() => second = true">Open the second</Button> …</Modal>
+        <Modal @bind-Visible="second" Size="ModalSize.Small">…</Modal>
+        """;
+
+    private const string CodigoServicio = """
+        @inject ModalService Modals
+
+        var result = await Modals.ShowAsync<ConfirmDelete>(
+            new Dictionary<string, object?> { ["Name"] = "report.pdf" },
+            new ModalOptions { Title = "Delete file", Centered = true });
+
+        // ConfirmDelete.razor
+        <ModalBody>Delete <strong>@Name</strong>?</ModalBody>
+        <ModalFooter>
+          <Button Color="Color.Danger" OnClick="() => Modal!.Close(ModalResult.Ok(Name))">Delete</Button>
+          <Button Variant="ButtonVariant.Outline" OnClick="() => Modal!.Cancel()">Cancel</Button>
+        </ModalFooter>
+        @code {
+            [CascadingParameter] public ModalReference? Modal { get; set; }
+            [Parameter] public string Name { get; set; } = "";
+        }
+        """;
+
+    private const string CodigoSsr = """
+        <Modal Visible="@(ModalSsr == "abierto")">
+          <ModalHeader CloseHref="componentes/modales"><ModalTitle>Modal del servidor</ModalTitle></ModalHeader>
+          …
+        </Modal>
+        @code { [SupplyParameterFromQuery(Name = "modal")] private string? ModalSsr { get; set; } }
+        """;
+}

@@ -1,0 +1,225 @@
+@namespace Phydelta.Ph4Blazor
+@typeparam TItem
+@typeparam TValue
+@typeparam TBound
+@inherits Ph4InputBase<TBound>
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+
+@if (IsStaticRendering)
+{
+  @* Static SSR: native <select> with the field name, submitted with the form. *@
+  <select @attributes="AdditionalAttributes" id="@InputId" name="@NameAttributeValue" multiple="@Multiple"
+          class="@(new CssBuilder(ControlClass(StyleProvider.FormSelect(CurrentSize))).AddClass(Class).Build())" style="@Style"
+          aria-describedby="@DescribedBy" disabled="@IsDisabled">
+    @if (!Multiple && Placeholder is not null)
+    {
+      <option value="">@Placeholder</option>
+    }
+    @foreach (var grupo in StaticGroups())
+    {
+      if (grupo.Title is null)
+      {
+        @RenderNativeOptions(grupo.Items)
+      }
+      else
+      {
+        <optgroup label="@grupo.Title">@RenderNativeOptions(grupo.Items)</optgroup>
+      }
+    }
+  </select>
+}
+else
+{
+  var mostrados = DisplayedValues().ToList();
+  <div class="@StyleProvider.Select(Multiple, _open, IsDisabled)">
+    <div @ref="_control" class="@(new CssBuilder(ControlClass(StyleProvider.SelectControl(CurrentSize))).AddClass(Class).Build())" style="@Style"
+         @onclick="OnControlClickAsync">
+      @RenderBeforeSearch()
+      <input @attributes="_inputAttributes" @ref="_input" type="text" id="@ComboboxId" class="@StyleProvider.SelectSearch()"
+             role="combobox" aria-expanded="@(_open ? "true" : "false")" aria-controls="@ListId" aria-haspopup="listbox"
+             aria-autocomplete="@(Searchable ? "list" : "none")" aria-activedescendant="@(_open && _active >= 0 ? OptionId(_active) : null)"
+             aria-describedby="@DescribedBy" autocomplete="off" spellcheck="false" readonly="@(!Searchable)" disabled="@IsDisabled"
+             placeholder="@(mostrados.Count == 0 ? Placeholder : null)" data-p4b-select-text="@IdleSearchText"
+             value="@(_query ?? IdleSearchText)"
+             @oninput="OnInputAsync" @onkeydown="OnKeyDownAsync" />
+      @RenderAfterSearch()
+    </div>
+    <div @ref="_menu" class="@StyleProvider.SelectMenu()" @onmousedown:preventDefault="true">
+      @if (_open)
+      {
+        @RenderStatus
+      }
+      <div @ref="_list" class="@StyleProvider.SelectList()" id="@ListId" role="listbox" aria-label="@ListLabel"
+           aria-multiselectable="@(Multiple ? "true" : null)">
+        @if (_open)
+        {
+          @if (CanCreate)
+          {
+            @RenderCreate
+          }
+          @if (Virtualize)
+          {
+            <Virtualize TItem="SelectRow" Items="_rows" ItemSize="ItemSize" Context="fila">
+              @if (fila.Option < 0)
+              {
+                <div class="@StyleProvider.SelectGroupHeader()" role="presentation">@fila.Group</div>
+              }
+              else
+              {
+                @RenderOption(fila.Option)
+              }
+            </Virtualize>
+          }
+          else if (ItemGroup is null)
+          {
+            for (var i = 0; i < _options.Count; i++)
+            {
+              @RenderOption(i)
+            }
+          }
+          else
+          {
+            var g = 0;
+            var fila = 0;
+            while (fila < _rows.Count)
+            {
+              var titulo = _rows[fila].Option < 0 ? _rows[fila].Group : null;
+              if (titulo is not null)
+              {
+                fila++;
+              }
+              var desde = fila;
+              while (fila < _rows.Count && _rows[fila].Option >= 0)
+              {
+                fila++;
+              }
+              var hasta = fila;
+              var tituloId = $"{ListId}-group-{g++}";
+              <div class="@StyleProvider.SelectGroup()" role="group" aria-labelledby="@(titulo is null ? null : tituloId)">
+                @if (titulo is not null)
+                {
+                  <div class="@StyleProvider.SelectGroupHeader()" id="@tituloId" role="presentation">@titulo</div>
+                }
+                @for (var r = desde; r < hasta; r++)
+                {
+                  @RenderOption(_rows[r].Option)
+                }
+              </div>
+            }
+          }
+        }
+      </div>
+    </div>
+    @if (!string.IsNullOrEmpty(NameAttributeValue))
+    {
+      @* Hidden fields: a normal form submission (before interactivity) carries the values. *@
+      @if (mostrados.Count == 0 && !Multiple)
+      {
+        <input type="hidden" name="@NameAttributeValue" value="" />
+      }
+      @foreach (var valor in mostrados)
+      {
+        <input type="hidden" name="@NameAttributeValue" value="@FormatValue(valor.Value)" />
+      }
+    }
+  </div>
+}
+
+@code {
+    private RenderFragment RenderOption(int option) => __builder =>
+    {
+        var item = _options[option];
+        var indice = option + CreateOffset;
+        var activa = indice == _active;
+        var elegida = IsSelected(ValueOf(item));
+        var deshabilitada = IsOptionDisabled(item);
+        <div class="@StyleProvider.SelectOption(activa, elegida, deshabilitada)" id="@OptionId(indice)" role="option"
+             aria-selected="@(elegida ? "true" : "false")" aria-disabled="@(deshabilitada ? "true" : null)"
+             @onclick="() => ChooseAsync(indice)" @onmousemove="() => OnOptionHover(indice)">
+          @if (ItemTemplate is not null)
+          {
+            @ItemTemplate(item)
+          }
+          else
+          {
+            @TextOf(item)
+          }
+        </div>
+    };
+
+    private RenderFragment RenderCreate => __builder =>
+    {
+        <div class="@StyleProvider.SelectOption(_active == 0)" id="@OptionId(0)" role="option" aria-selected="false"
+             @onclick="() => ChooseAsync(0)" @onmousemove="() => OnOptionHover(0)">
+          @Text(Ph4TextKeys.SelectCreate, _query!.Trim())
+        </div>
+    };
+
+    // Dropdown state (outside the listbox): searching, minimum characters, no results or no more options.
+    private RenderFragment RenderStatus => __builder =>
+    {
+        string? estado = null;
+        if (IsMaxReached)
+        {
+            estado = Text(Ph4TextKeys.SelectMaxItems, MaxSelected);
+        }
+        else if (_searching && _options.Count == 0)
+        {
+            estado = SearchingText ?? Text(Ph4TextKeys.SelectSearching);
+        }
+        else if (OptionCount == 0 && Search is not null && !IsRemote && (Items is null || !Items.Any()))
+        {
+            estado = Text(Ph4TextKeys.SelectMinLength, Math.Max(1, MinSearchLength));
+        }
+        else if (OptionCount == 0 && !string.IsNullOrWhiteSpace(_query))
+        {
+            estado = NoResultsText ?? Text(Ph4TextKeys.SelectNoResults);
+        }
+        else if (OptionCount == 0)
+        {
+            estado = NoChoicesText ?? Text(Ph4TextKeys.SelectNoChoices);
+        }
+
+        if (estado is not null)
+        {
+            <div class="@StyleProvider.SelectStatus()" id="@StatusId" role="status">@estado</div>
+        }
+    };
+
+    private RenderFragment RenderNativeOptions(IReadOnlyList<(TValue Value, string Text, bool Disabled)> opciones) => __builder =>
+    {
+        foreach (var opcion in opciones)
+        {
+            <option value="@FormatValue(opcion.Value)" selected="@IsSelected(opcion.Value)" disabled="@opcion.Disabled">@opcion.Text</option>
+        }
+    };
+
+    // Options of the native <select> by groups: those of Items and, at the end, the chosen values that are not in Items.
+    private List<(string? Title, IReadOnlyList<(TValue Value, string Text, bool Disabled)> Items)> StaticGroups()
+    {
+        var grupos = new List<(string? Title, List<(TValue Value, string Text, bool Disabled)> Items)>();
+        var vistos = new List<TValue>();
+        foreach (var item in AllItems)
+        {
+            var valor = ValueOf(item);
+            vistos.Add(valor);
+            var titulo = ItemGroup?.Invoke(item);
+            var grupo = grupos.FindIndex(g => string.Equals(g.Title, titulo, StringComparison.Ordinal));
+            if (grupo < 0)
+            {
+                grupos.Add((titulo, []));
+                grupo = grupos.Count - 1;
+            }
+            grupos[grupo].Items.Add((valor, TextOf(item), IsOptionDisabled(item)));
+        }
+
+        var sueltos = DisplayedValues().Where(v => !vistos.Any(x => AreEqual(x, v.Value)))
+            .Select(v => (v.Value, DisplayText(v), false)).ToList();
+        if (sueltos.Count > 0)
+        {
+            grupos.Add((null, sueltos));
+        }
+
+        return grupos.Select(g => (g.Title, (IReadOnlyList<(TValue, string, bool)>)g.Items)).ToList();
+    }
+}

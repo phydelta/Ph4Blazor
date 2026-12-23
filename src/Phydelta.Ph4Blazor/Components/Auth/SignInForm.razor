@@ -1,0 +1,61 @@
+@namespace Phydelta.Ph4Blazor
+@inherits AuthFormBase<SignInModel>
+
+@RenderHeader()
+@RenderProviders()
+<EditForm @attributes="AdditionalAttributes" id="@Id" class="@CombineClass((string?)null)" style="@CombineStyle((string?)null)"
+          EditContext="EditContext" FormName="@FormName" Enhance="Enhance" OnValidSubmit="HandleValidSubmitAsync">
+  @Validator
+  @RenderMessage()
+  <div class="@StyleProvider.AuthField()">
+    <label class="@StyleProvider.FormLabel()" for="@FieldId(nameof(SignInModel.Email))">@(EmailLabel ?? GetText(Ph4TextKeys.AuthEmail))</label>
+    <div class="@StyleProvider.FormIconContainer()">
+      <InputText @bind-Value="CurrentModel.Email" id="@FieldId(nameof(SignInModel.Email))" name="@FieldName(nameof(SignInModel.Email))"
+                 type="email" autocomplete="username" placeholder="@NullIfEmpty(EmailPlaceholder ?? GetText(Ph4TextKeys.AuthEmailPlaceholder))"
+                 class="@(new CssBuilder(StyleProvider.FormControl(IsInvalid(nameof(SignInModel.Email)))).AddClass(StyleProvider.FormIconInput()).Build())"
+                 aria-invalid="@AriaInvalid(nameof(SignInModel.Email))" aria-describedby="@DescribedBy(nameof(SignInModel.Email))" />
+      <span class="@StyleProvider.FormIcon()" aria-hidden="true">@AuthIcons.User</span>
+    </div>
+    @RenderValidation(nameof(SignInModel.Email))
+  </div>
+  <div class="@StyleProvider.AuthField()">
+    <label class="@StyleProvider.FormLabel()" for="@FieldId(nameof(SignInModel.Password))">@(PasswordLabel ?? GetText(Ph4TextKeys.AuthPassword))</label>
+    <InputPassword @bind-Value="CurrentModel.Password" id="@FieldId(nameof(SignInModel.Password))"
+                   name="@FieldName(nameof(SignInModel.Password))" autocomplete="current-password" placeholder="@NullIfEmpty(PasswordPlaceholder ?? GetText(Ph4TextKeys.AuthPassword))"
+                   Icon="AuthIcons.Key" aria-describedby="@DescribedBy(nameof(SignInModel.Password))" />
+    @RenderValidation(nameof(SignInModel.Password))
+  </div>
+  @if (ShowRememberMe || ForgotPasswordHref is not null)
+  {
+    <div class="@StyleProvider.AuthOptions()">
+      @if (ShowRememberMe)
+      {
+        <div class="@StyleProvider.AuthOptionsItem()">
+          <div class="@StyleProvider.FormCheck()">
+            <InputCheckbox @bind-Value="CurrentModel.RememberMe" id="@FieldId(nameof(SignInModel.RememberMe))"
+                           name="@FieldName(nameof(SignInModel.RememberMe))" class="@StyleProvider.FormCheckInput()" />
+            <label class="@StyleProvider.FormCheckLabel()" for="@FieldId(nameof(SignInModel.RememberMe))">@(RememberMeLabel ?? GetText(Ph4TextKeys.SignInRememberMe))</label>
+          </div>
+        </div>
+      }
+      @if (ForgotPasswordHref is not null)
+      {
+        <div class="@StyleProvider.AuthOptionsItem()">
+          <a class="@StyleProvider.AuthLink()" href="@ForgotPasswordHref">@(ForgotPasswordText ?? GetText(Ph4TextKeys.SignInForgotPassword))</a>
+        </div>
+      }
+    </div>
+  }
+  @ChildContent
+  <button type="submit" class="@StyleProvider.AuthSubmit()">@CurrentSubmitText</button>
+  @if (FooterContent is not null)
+  {
+    @FooterContent
+  }
+  else if (SignUpHref is not null)
+  {
+    <div class="@StyleProvider.AuthFooter()">
+      <a class="@StyleProvider.AuthLink(bold: true)" href="@SignUpHref">@(SignUpText ?? GetText(Ph4TextKeys.SignInSignUp))</a>
+    </div>
+  }
+</EditForm>

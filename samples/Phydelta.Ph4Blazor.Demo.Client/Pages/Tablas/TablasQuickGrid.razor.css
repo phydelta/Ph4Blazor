@@ -1,0 +1,10 @@
+/* Virtualization: container with fixed height and rows of constant height (ItemSize="40"). */
+.qg-virtual {
+  height: 25rem;
+  overflow-y: auto;
+}
+
+.qg-virtual ::deep .qg-filas-fijas > tbody > tr > td {
+  height: 40px;
+  white-space: nowrap;
+}

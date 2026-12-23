@@ -1,0 +1,174 @@
+@page "/formularios/grupos-de-entrada"
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject IStringLocalizer<GruposDeEntrada> Localizador
+
+@* Without @rendermode: the mode is chosen by the header selector (App.razor). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<EditForm Model="_datos">
+  <Ejemplo Titulo="@T["EjemploBasico"]" Codigo="@CodigoBasico">
+    <InputGroup Class="mb-3">
+      <InputGroupText Id="basico-arroba">@@</InputGroupText>
+      <FormInput @bind-Value="_datos.Usuario" placeholder="@T["Usuario"]" aria-label="@T["Usuario"]" aria-describedby="basico-arroba" />
+    </InputGroup>
+    <InputGroup Class="mb-3">
+      <FormInput @bind-Value="_datos.Email" placeholder="@T["UsuarioDelDestinatario"]" aria-label="@T["UsuarioDelDestinatario"]" aria-describedby="basico-dominio" />
+      <InputGroupText Id="basico-dominio">@@example.com</InputGroupText>
+    </InputGroup>
+    <FormField Label="@T["TuUrlPersonal"]" Help="@T["AyudaFueraDelGrupo"]">
+      <InputGroup>
+        <InputGroupText>https://example.com/users/</InputGroupText>
+        <FormInput @bind-Value="_datos.Texto" />
+      </InputGroup>
+    </FormField>
+    <InputGroup Class="mb-3">
+      <InputGroupText>$</InputGroupText>
+      <FormNumber @bind-Value="_datos.Importe" aria-label="@T["ImporteRedondeado"]" />
+      <InputGroupText>.00</InputGroupText>
+    </InputGroup>
+    <InputGroup>
+      <InputGroupText>@T["ConAreaDeTexto"]</InputGroupText>
+      <FormTextArea @bind-Value="_datos.Notas" aria-label="@T["ConAreaDeTexto"]" />
+    </InputGroup>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploSinPartirLaLinea"]" Codigo="@CodigoSinPartir">
+    <InputGroup Wrap="false">
+      <InputGroupText Id="sin-partir">@@</InputGroupText>
+      <FormInput @bind-Value="_datos.Usuario" placeholder="@T["Usuario"]" aria-label="@T["Usuario"]" aria-describedby="sin-partir" />
+    </InputGroup>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploTamanos"]" Codigo="@CodigoTamanos">
+    <InputGroup Size="Size.Small" Class="mb-3">
+      <InputGroupText Id="tamano-sm">@T["Pequeno"]</InputGroupText>
+      <FormInput @bind-Value="_datos.TextoPequeno" aria-label="@T["EjemploDeTamano"]" aria-describedby="tamano-sm" />
+    </InputGroup>
+    <InputGroup Class="mb-3">
+      <InputGroupText Id="tamano-md">@T["PorDefecto"]</InputGroupText>
+      <FormInput @bind-Value="_datos.Texto" aria-label="@T["EjemploDeTamano"]" aria-describedby="tamano-md" />
+    </InputGroup>
+    <InputGroup Size="Size.Large">
+      <InputGroupText Id="tamano-lg">@T["Grande"]</InputGroupText>
+      <FormInput @bind-Value="_datos.TextoGrande" aria-label="@T["EjemploDeTamano"]" aria-describedby="tamano-lg" />
+    </InputGroup>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploConCasilla"]" Codigo="@CodigoConCasilla">
+    <InputGroup>
+      <InputGroupText><FormCheck @bind-Value="_datos.Avisos" Standalone="true" aria-label="@T["CasillaDelCampoSiguiente"]" /></InputGroupText>
+      <FormInput @bind-Value="_datos.Texto" aria-label="@T["CampoConCasilla"]" />
+    </InputGroup>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploVariosCampos"]" Codigo="@CodigoVariosCampos">
+    <InputGroup>
+      <InputGroupText>@T["NombreYApellidos"]</InputGroupText>
+      <FormInput @bind-Value="_datos.Texto" aria-label="@T["NombreCampo"]" />
+      <FormInput @bind-Value="_datos.Ciudad" aria-label="@T["Apellidos"]" />
+    </InputGroup>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploVariosTextos"]" Codigo="@CodigoVariosTextos">
+    <InputGroup Class="mb-3">
+      <InputGroupText>$</InputGroupText>
+      <InputGroupText>0.00</InputGroupText>
+      <FormInput @bind-Value="_datos.Texto" aria-label="@T["ImporteEurosDosDecimales"]" />
+    </InputGroup>
+    <InputGroup>
+      <FormInput @bind-Value="_datos.Texto" aria-label="@T["ImporteEurosDosDecimales"]" />
+      <InputGroupText>$</InputGroupText>
+      <InputGroupText>0.00</InputGroupText>
+    </InputGroup>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploConBotones"]" Codigo="@CodigoConBotones">
+    <InputGroup Class="mb-3">
+      <Button Variant="ButtonVariant.Outline" Color="Color.Secondary" Href="formularios/grupos-de-entrada">@T["Boton"]</Button>
+      <FormInput @bind-Value="_datos.Texto" aria-label="@T["CampoConBotonDelante"]" />
+    </InputGroup>
+    <InputGroup>
+      <FormInput @bind-Value="_datos.Email" placeholder="@T["UsuarioDelDestinatario"]" aria-label="@T["UsuarioDelDestinatario"]" />
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Primary" Href="formularios/grupos-de-entrada">@T["Buscar"]</Button>
+    </InputGroup>
+  </Ejemplo>
+</EditForm>
+
+<TablaDeParametros Tipo="typeof(InputGroup)" />
+<TablaDeParametros Tipo="typeof(InputGroupText)" />
+
+@code {
+    private const string CodigoConBotones = """
+        <InputGroup>
+          <Button Variant="ButtonVariant.Outline" Color="Color.Secondary" Href="#">Button</Button>
+          <FormInput @bind-Value="model.Text" aria-label="Field with a button in front" />
+        </InputGroup>
+        <InputGroup>
+          <FormInput @bind-Value="model.Email" placeholder="Recipient username" aria-label="Recipient username" />
+          <Button Variant="ButtonVariant.Neutral" Color="Color.Primary" Href="#">Search</Button>
+        </InputGroup>
+        """;
+
+    private const string CodigoVariosTextos = """
+        <InputGroup>
+          <InputGroupText>$</InputGroupText>
+          <InputGroupText>0.00</InputGroupText>
+          <FormInput @bind-Value="model.Text" aria-label="Amount with two decimals" />
+        </InputGroup>
+        <InputGroup>
+          <FormInput @bind-Value="model.Text" aria-label="Amount with two decimals" />
+          <InputGroupText>$</InputGroupText>
+          <InputGroupText>0.00</InputGroupText>
+        </InputGroup>
+        """;
+
+    private const string CodigoVariosCampos = """
+        <InputGroup>
+          <InputGroupText>Name and surname</InputGroupText>
+          <FormInput @bind-Value="model.Name" aria-label="Name" />
+          <FormInput @bind-Value="model.Surname" aria-label="Surname" />
+        </InputGroup>
+        """;
+
+    private const string CodigoConCasilla = """
+        <InputGroup>
+          <InputGroupText><FormCheck @bind-Value="model.Notify" Standalone="true" aria-label="Checkbox for the next field" /></InputGroupText>
+          <FormInput @bind-Value="model.Text" aria-label="Field with checkbox" />
+        </InputGroup>
+        """;
+
+    private const string CodigoTamanos = """
+        <InputGroup Size="Size.Small">
+          <InputGroupText Id="size-sm">Small</InputGroupText>
+          <FormInput @bind-Value="model.SmallText" aria-describedby="size-sm" />
+        </InputGroup>
+        <InputGroup Size="Size.Large">
+          <InputGroupText Id="size-lg">Large</InputGroupText>
+          <FormInput @bind-Value="model.LargeText" aria-describedby="size-lg" />
+        </InputGroup>
+        """;
+
+    private const string CodigoSinPartir = """
+        <InputGroup Wrap="false">
+          <InputGroupText Id="no-wrap">@@</InputGroupText>
+          <FormInput @bind-Value="model.User" placeholder="User" aria-label="User" aria-describedby="no-wrap" />
+        </InputGroup>
+        """;
+
+    private const string CodigoBasico = """
+        <InputGroup>
+          <InputGroupText Id="at">@@</InputGroupText>
+          <FormInput @bind-Value="model.User" placeholder="User" aria-describedby="at" />
+        </InputGroup>
+        """;
+
+    private readonly DatosDeEjemplo _datos = new();
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+}

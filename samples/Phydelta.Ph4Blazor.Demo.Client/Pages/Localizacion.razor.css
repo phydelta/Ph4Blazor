@@ -1,0 +1,4 @@
+/* Own layout of the page (without style attributes: CSP, docs/csp.md). The SplitPane needs a height. */
+.localizacion-split {
+  height: 10rem;
+}

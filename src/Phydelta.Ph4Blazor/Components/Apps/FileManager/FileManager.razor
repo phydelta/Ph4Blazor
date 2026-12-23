@@ -1,0 +1,145 @@
+@namespace Phydelta.Ph4Blazor
+@typeparam TItem
+@inherits Ph4ComponentBase
+
+@{
+    var estatico = IsStaticRendering;
+    var items = Sorted();
+    var todos = items.Count > 0 && items.All(IsSelected);
+}
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.FileManager())" style="@CombineStyle((string?)null)"
+     role="region" aria-label="@(AriaLabel ?? GetAdditionalAttribute("aria-label") ?? GetText(Ph4TextKeys.FileManagerLabel))">
+  @if (ToolbarContent is not null || ShowViewToggle)
+  {
+    <div class="@StyleProvider.FileManagerToolbar()">
+      <div class="@StyleProvider.FileManagerToolbarContent()">@ToolbarContent</div>
+      @if (ShowViewToggle)
+      {
+        var grid = GridViewLabel ?? GetText(Ph4TextKeys.FileManagerGridView);
+        var lista = ListViewLabel ?? GetText(Ph4TextKeys.FileManagerListView);
+        <div class="@StyleProvider.FileManagerViewToggle()" role="group" aria-label="@(ViewLabel ?? GetText(Ph4TextKeys.FileManagerViewLabel))">
+          <button type="button" class="@StyleProvider.FileManagerViewButton(View == FileManagerView.Grid)" aria-pressed="@(View == FileManagerView.Grid ? "true" : "false")"
+                  aria-label="@grid" title="@grid" disabled="@estatico" @onclick="() => SetViewAsync(FileManagerView.Grid)">@AppIcons.Grid</button>
+          <button type="button" class="@StyleProvider.FileManagerViewButton(View == FileManagerView.List)" aria-pressed="@(View == FileManagerView.List ? "true" : "false")"
+                  aria-label="@lista" title="@lista" disabled="@estatico" @onclick="() => SetViewAsync(FileManagerView.List)">@AppIcons.List</button>
+        </div>
+      }
+    </div>
+  }
+  @if (items.Count == 0)
+  {
+    <div class="@StyleProvider.FileManagerEmpty()">@(EmptyContent ?? (RenderFragment)(b => b.AddContent(0, EmptyText ?? GetText(Ph4TextKeys.FileManagerEmpty))))</div>
+  }
+  else if (View == FileManagerView.Grid)
+  {
+    <ul class="@StyleProvider.FileManagerGrid()">
+      @foreach (var item in items)
+      {
+        var seleccionado = IsSelected(item);
+        var nombre = ItemName(item);
+        <li @key="KeyOf(item)" class="@StyleProvider.FileManagerTile(seleccionado)">
+          @if (Selectable)
+          {
+            <input type="checkbox" class="@StyleProvider.FileManagerTileCheck()" checked="@seleccionado" disabled="@estatico"
+                   aria-label="@FormatText(Ph4TextKeys.FileManagerSelect, nombre)" @onchange="e => ToggleAsync(item, e)" />
+          }
+          <span class="@StyleProvider.FileManagerTileIcon(IsFolder(item))">@IconOf(item)</span>
+          @Abrir(item, nombre, StyleProvider.FileManagerTileName(), estatico)
+          <span class="@StyleProvider.FileManagerTileDetail()">@DetailOf(item)</span>
+        </li>
+      }
+    </ul>
+  }
+  else
+  {
+    <div class="@StyleProvider.TableResponsive()">
+      <table class="@StyleProvider.FileManagerTable()">
+        <thead>
+          <tr>
+            @if (Selectable)
+            {
+              <th scope="col" class="@StyleProvider.FileManagerCheckCell()">
+                <input type="checkbox" class="@StyleProvider.FormCheckInputStandalone()" checked="@todos" disabled="@estatico"
+                       aria-label="@(SelectAllLabel ?? GetText(Ph4TextKeys.FileManagerSelectAll))" @onchange="e => ToggleAllAsync(items, e)" />
+              </th>
+            }
+            @Cabecera(FileManagerSortColumn.Name, NameText ?? GetText(Ph4TextKeys.FileManagerName), estatico)
+            @Cabecera(FileManagerSortColumn.Size, SizeText ?? GetText(Ph4TextKeys.FileManagerSize), estatico)
+            @Cabecera(FileManagerSortColumn.Modified, ModifiedText ?? GetText(Ph4TextKeys.FileManagerModified), estatico)
+          </tr>
+        </thead>
+        <tbody>
+          @foreach (var item in items)
+          {
+            var seleccionado = IsSelected(item);
+            var nombre = ItemName(item);
+            var modificado = ItemModified?.Invoke(item);
+            <tr @key="KeyOf(item)" class="@StyleProvider.FileManagerRow(seleccionado)">
+              @if (Selectable)
+              {
+                <td class="@StyleProvider.FileManagerCheckCell()">
+                  <input type="checkbox" class="@StyleProvider.FormCheckInputStandalone()" checked="@seleccionado" disabled="@estatico"
+                         aria-label="@FormatText(Ph4TextKeys.FileManagerSelect, nombre)" @onchange="e => ToggleAsync(item, e)" />
+                </td>
+              }
+              <td>
+                <span class="@StyleProvider.FileManagerNameCell()">
+                  <span class="@StyleProvider.FileManagerRowIcon(IsFolder(item))">@IconOf(item)</span>
+                  @Abrir(item, nombre, StyleProvider.FileManagerRowName(), estatico)
+                </span>
+              </td>
+              <td class="@StyleProvider.FileManagerMetaCell()">@(IsFolder(item) ? null : SizeOf(item))</td>
+              <td class="@StyleProvider.FileManagerMetaCell()">
+                @if (modificado is { } m)
+                {
+                  <time datetime="@m.ToString("O", System.Globalization.CultureInfo.InvariantCulture)">@FormatModified(m)</time>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+@code {
+    private RenderFragment Abrir(TItem item, string nombre, string clase, bool estatico) => __builder =>
+    {
+        var href = ItemHref?.Invoke(item);
+        if (href is not null)
+        {
+          <a class="@clase" href="@href" @onclick="() => OnItemOpen.InvokeAsync(item)">@nombre</a>
+        }
+        else if (OnItemOpen.HasDelegate)
+        {
+          <button type="button" class="@clase" disabled="@estatico" @onclick="() => OnItemOpen.InvokeAsync(item)">@nombre</button>
+        }
+        else
+        {
+          <span class="@clase">@nombre</span>
+        }
+    };
+
+    private RenderFragment Cabecera(FileManagerSortColumn columna, string texto, bool estatico) => __builder =>
+    {
+        var activa = Sortable && _sortBy == columna;
+        <th scope="col" class="@(columna == FileManagerSortColumn.Name ? null : StyleProvider.FileManagerMetaCell())"
+            aria-sort="@(activa ? (_descending ? "descending" : "ascending") : null)">
+          @if (Sortable)
+          {
+            <button type="button" class="@StyleProvider.FileManagerSortButton(activa)" disabled="@estatico" @onclick="() => SortBy(columna)">
+              @texto
+              @if (activa)
+              {
+                <span aria-hidden="true">@(_descending ? "↓" : "↑")</span>
+              }
+            </button>
+          }
+          else
+          {
+            @texto
+          }
+        </th>
+    };
+}

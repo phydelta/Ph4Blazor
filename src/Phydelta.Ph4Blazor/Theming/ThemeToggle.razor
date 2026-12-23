@@ -1,0 +1,91 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@implements IDisposable
+@inject ThemeState Theme
+
+@if (Icons is not null)
+{
+  @* Inside NavbarIcons (top bar, #28): its own <li class="nav-item">. *@
+  <li class="@StyleProvider.NavbarIconsItem()">@RenderToggle()</li>
+}
+else
+{
+  @RenderToggle()
+}
+
+@code {
+    /// <summary>
+    /// Accessible name of the switch (<c>aria-label</c> and <c>title</c>). It describes the "on" state:
+    /// the switch is checked (<c>aria-checked="true"</c>) in dark mode.
+    /// If no value, the localized text (<see cref="Ph4TextKeys.ThemeToggleLabel"/>).</summary>
+    [Parameter] public string? AriaLabel { get; set; }
+
+    /// <summary>Content in light mode (by default, a moon: "switch to dark").</summary>
+    [Parameter] public RenderFragment? LightContent { get; set; }
+
+    /// <summary>Content in dark mode (by default, a sun: "switch to light").</summary>
+    [Parameter] public RenderFragment? DarkContent { get; set; }
+
+    /// <summary>
+    /// Narrow variant (small icon and text). If not set, that of the
+    /// <see cref="NavbarIcons"/> that contains it (narrow with the narrow bar) or the normal one outside it.
+    /// </summary>
+    [Parameter] public bool? Slim { get; set; }
+
+    /// <summary>Text of the narrow variant in light mode (the action: "Dark" (es: "Oscuro")). If no value, the localized text (<see cref="Ph4TextKeys.ColorSchemeDark"/>).</summary>
+    [Parameter] public string? SlimLightText { get; set; }
+
+    /// <summary>Text of the narrow variant in dark mode (the action: "Light" (es: "Claro")). If no value, the localized text (<see cref="Ph4TextKeys.ColorSchemeLight"/>).</summary>
+    [Parameter] public string? SlimDarkText { get; set; }
+
+    [CascadingParameter] private NavbarIcons? Icons { get; set; }
+
+    private bool IsSlim => Slim ?? Icons?.IsSlim ?? false;
+
+    private string LabelOrDefault => AriaLabel ?? GetText(Ph4TextKeys.ThemeToggleLabel);
+
+    /// <inheritdoc />
+    protected override void OnInitialized() => Theme.Changed += OnThemeChanged;
+
+    /// <inheritdoc />
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && RendererInfo.IsInteractive)
+        {
+            await Theme.InitializeAsync();
+        }
+    }
+
+    private Task ToggleAsync() => Theme.ToggleColorSchemeAsync();
+
+    private void OnThemeChanged() => _ = InvokeAsync(StateHasChanged);
+
+    /// <inheritdoc />
+    public void Dispose() => Theme.Changed -= OnThemeChanged;
+
+    private RenderFragment RenderToggle() => __builder =>
+    {
+        <span class="@(new CssBuilder(StyleProvider.ThemeToggle()).AddClass(StyleProvider.ThemeToggleSlim(), IsSlim).Build())">
+          <button @attributes="AdditionalAttributes" type="button" id="@Id" role="switch"
+                  class="@CombineClass(StyleProvider.ThemeToggleButton())" style="@CombineStyle((string?)null)"
+                  aria-checked="@(Theme.IsDark ? "true" : "false")" aria-label="@LabelOrDefault" title="@LabelOrDefault"
+                  data-p4b-theme-toggle="@(RendererInfo.IsInteractive ? null : string.Empty)"
+                  @onclick="ToggleAsync">
+            <span data-p4b-theme-icon="light" hidden="@Theme.IsDark" aria-hidden="true">@(LightContent ?? (IsSlim ? RenderSlim(MoonIcon, SlimLightText ?? GetText(Ph4TextKeys.ColorSchemeDark)) : MoonIcon))</span>
+            <span data-p4b-theme-icon="dark" hidden="@(!Theme.IsDark)" aria-hidden="true">@(DarkContent ?? (IsSlim ? RenderSlim(SunIcon, SlimDarkText ?? GetText(Ph4TextKeys.ColorSchemeLight)) : SunIcon))</span>
+          </button>
+        </span>
+    };
+
+    private RenderFragment RenderSlim(RenderFragment icon, string text) => __builder =>
+    {
+        <span class="@StyleProvider.ThemeToggleSlimIcon()">@icon</span><span class="@StyleProvider.ThemeToggleSlimText()">@text</span>
+    };
+
+    // Feather icons (MIT, moon/sun), as inline SVG so as not to depend on Icons.
+    private static readonly RenderFragment MoonIcon =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>;
+
+    private static readonly RenderFragment SunIcon =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>;
+}

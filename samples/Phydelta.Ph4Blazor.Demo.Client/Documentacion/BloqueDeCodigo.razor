@@ -1,0 +1,11 @@
+@* Copyable code block (#38): the one in Ejemplo and the ones in the guides. The code is LTR in RTL too; tabindex to
+   scroll it with the keyboard when it overflows. *@
+<div class="bloque-de-codigo">
+  <BotonCopiar Texto="@Codigo" Class="bloque-de-codigo-copiar" />
+  <pre dir="ltr" tabindex="0"><code>@Codigo</code></pre>
+</div>
+
+@code {
+    /// <summary>Code that is shown and copied.</summary>
+    [Parameter, EditorRequired] public string Codigo { get; set; } = "";
+}

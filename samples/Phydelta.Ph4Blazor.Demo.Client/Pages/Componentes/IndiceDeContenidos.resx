@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Table of contents · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Table of contents</value>
+  </data>
+  <data name="IntroIndice" xml:space="preserve">
+    <value>&lt;code&gt;TableOfContents&lt;/code&gt; renders the headings of a document as a list nested by levels and marks, with an internal &lt;code&gt;Scrollspy&lt;/code&gt; for the section being viewed. Entries are written by hand (&lt;code&gt;TocEntry&lt;/code&gt;) or taken from HTML generated with &lt;code&gt;TocEntries.FromHtml&lt;/code&gt;. Without interactivity (Static SSR) it is a list of normal anchors. Renderer:</value>
+  </data>
+  <data name="TituloLateral" xml:space="preserve">
+    <value>Document with side index</value>
+  </data>
+  <data name="DescLateral" xml:space="preserve">
+    <value>A long document in &lt;code&gt;Prose&lt;/code&gt; with the index fixed at its side (&lt;code&gt;Sticky="true"&lt;/code&gt;), levels &lt;code&gt;h2&lt;/code&gt;–&lt;code&gt;h3&lt;/code&gt; (the defaults), &lt;code&gt;Offset="96"&lt;/code&gt; for the top bar and smooth scrolling.</value>
+  </data>
+  <data name="SeccionActiva" xml:space="preserve">
+    <value>Active section:</value>
+  </data>
+  <data name="Ninguna" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="EnEstaPagina" xml:space="preserve">
+    <value>On this page</value>
+  </data>
+  <data name="TituloHtml" xml:space="preserve">
+    <value>From generated HTML</value>
+  </data>
+  <data name="DescHtml" xml:space="preserve">
+    <value>&lt;code&gt;TocEntries.FromHtml&lt;/code&gt; reads the headings with &lt;code&gt;id&lt;/code&gt; from the HTML of a markdown (without running it): it removes the inner tags and the anchor links (&lt;code&gt;.header-anchor&lt;/code&gt;) and decodes the entities. Here the document scrolls in its own container (&lt;code&gt;ContainerId&lt;/code&gt;) and the index shows up to &lt;code&gt;h4&lt;/code&gt; (&lt;code&gt;MaxLevel="4"&lt;/code&gt;).</value>
+  </data>
+  <data name="IndiceMarkdown" xml:space="preserve">
+    <value>Markdown document index</value>
+  </data>
+  <data name="CaptionEntradas" xml:space="preserve">
+    <value>Entries returned by &lt;code&gt;TocEntries.FromHtml&lt;/code&gt;</value>
+  </data>
+  <data name="Nivel" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="Id" xml:space="preserve">
+    <value>Id</value>
+  </data>
+  <data name="Texto" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="SecIntroduccion" xml:space="preserve">
+    <value>Introduction</value>
+  </data>
+  <data name="SecInstalacion" xml:space="preserve">
+    <value>Installation</value>
+  </data>
+  <data name="SecRequisitos" xml:space="preserve">
+    <value>Requirements</value>
+  </data>
+  <data name="SecPaquetes" xml:space="preserve">
+    <value>Packages</value>
+  </data>
+  <data name="SecConfiguracion" xml:space="preserve">
+    <value>Configuration</value>
+  </data>
+  <data name="SecTemas" xml:space="preserve">
+    <value>Themes</value>
+  </data>
+  <data name="SecTextos" xml:space="preserve">
+    <value>Texts and localization</value>
+  </data>
+  <data name="SecUso" xml:space="preserve">
+    <value>Usage</value>
+  </data>
+  <data name="SecPreguntas" xml:space="preserve">
+    <value>Frequently asked questions</value>
+  </data>
+</root>

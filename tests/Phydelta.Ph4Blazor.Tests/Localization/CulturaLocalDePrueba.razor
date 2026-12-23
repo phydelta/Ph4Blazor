@@ -1,0 +1,15 @@
+@* Ph4Culture (#74): a Spinner outside, others inside Cultura and inside a nested Ph4Culture. *@
+
+<div id="fuera"><Spinner /></div>
+<Ph4Culture Culture="@Cultura">
+  <div id="dentro"><Spinner /><Pagination TotalPages="3" CurrentPage="2" /><AvatarGroup MoreCount="2" /></div>
+  <Ph4Culture Culture="@Anidada">
+    <div id="anidada"><Spinner /></div>
+  </Ph4Culture>
+</Ph4Culture>
+
+@code {
+    [Parameter] public string? Cultura { get; set; }
+
+    [Parameter] public string? Anidada { get; set; }
+}

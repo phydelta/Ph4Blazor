@@ -1,0 +1,28 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<ToastContainer @attributes="AdditionalAttributes" Id="@Id" Class="@Class" Style="@Style" Position="Position" Fixed="Fixed">
+  @foreach (var toast in Service.Toasts)
+  {
+    var opciones = toast.Options;
+    <Toast @key="toast" Visible="toast.Visible" VisibleChanged="visible => OnVisibleChanged(toast, visible)"
+           OnHidden="() => Service.Remove(toast)" Title="@opciones.Title" Subtitle="@opciones.Subtitle" Color="opciones.Color"
+           AutoHide="opciones.AutoHide" Delay="opciones.Delay" Animated="opciones.Animated" Assertive="opciones.Assertive"
+           Dismissible="opciones.Dismissible" Class="@opciones.Class">
+      <CascadingValue Value="toast" IsFixed="true">
+        @if (toast.Content is not null)
+        {
+          @toast.Content
+        }
+        else if (toast.ComponentType is not null)
+        {
+          @RenderComponent(toast)
+        }
+        else
+        {
+          @toast.Message
+        }
+      </CascadingValue>
+    </Toast>
+  }
+</ToastContainer>

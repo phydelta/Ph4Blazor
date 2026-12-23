@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Titulo" xml:space="preserve">
+    <value>Localización</value>
+  </data>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Localización · Ph4Blazor</value>
+  </data>
+  <data name="Subtitulo" xml:space="preserve">
+    <value>Los textos internos de los componentes en castellano e inglés, con Ph4Culture.</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Los componentes traen sus propios textos (nombres accesibles, textos ocultos para lectores de pantalla, títulos y botones por defecto, formatos como «1 de 3», fechas y mensajes de validación) en &lt;strong&gt;castellano&lt;/strong&gt; e &lt;strong&gt;inglés&lt;/strong&gt;. En una aplicación los decide su cultura (&lt;code&gt;CultureInfo.CurrentUICulture&lt;/code&gt;; ver &lt;code&gt;docs/localization.md&lt;/code&gt;). Toda la demo sigue el idioma elegido en la barra superior; en esta página el interruptor cambia además el contenido sin recargar, y &lt;code&gt;Ph4Culture&lt;/code&gt; fija la cultura de los componentes que tiene dentro. Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="TextosPropios" xml:space="preserve">
+    <value>Los textos propios de esta página salen de sus recursos (&lt;code&gt;Localizacion.resx&lt;/code&gt; en inglés y &lt;code&gt;Localizacion.es.resx&lt;/code&gt;) con &lt;code&gt;IStringLocalizer&lt;/code&gt;, en la cultura del interruptor (ADR-018).</value>
+  </data>
+  <data name="IdiomaDeLaPagina" xml:space="preserve">
+    <value>Idioma de la página:</value>
+  </data>
+  <data name="EnlacesConIdioma" xml:space="preserve">
+    <value>Enlaces con &lt;code&gt;{0}&lt;/code&gt;: funcionan también en Static SSR.</value>
+  </data>
+  <data name="AlertaTitulo" xml:space="preserve">
+    <value>Alert con cerrar</value>
+  </data>
+  <data name="AlertaDescripcion" xml:space="preserve">
+    <value>El aspa tiene el nombre accesible «Cerrar» (en Static SSR no hay aspa).</value>
+  </data>
+  <data name="AlertaTexto" xml:space="preserve">
+    <value>Aviso de la demo que se puede cerrar.</value>
+  </data>
+  <data name="VolverAMostrar" xml:space="preserve">
+    <value>Volver a mostrar</value>
+  </data>
+  <data name="BreadcrumbTitulo" xml:space="preserve">
+    <value>Breadcrumb y Spinner</value>
+  </data>
+  <data name="BreadcrumbDescripcion" xml:space="preserve">
+    <value>La ruta de navegación se llama «Ruta de navegación» y el spinner dice «Cargando...» a los lectores de pantalla.</value>
+  </data>
+  <data name="Inicio" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="TextoDelSpinner" xml:space="preserve">
+    <value>Texto del spinner: «{0}»</value>
+  </data>
+  <data name="PaginationDescripcion" xml:space="preserve">
+    <value>«Página anterior», «Página 3», «Primera página»… (los botones necesitan interactividad).</value>
+  </data>
+  <data name="AvatarGroupDescripcion" xml:space="preserve">
+    <value>El contador de los que no se ven («3 más») y el estado («En línea»).</value>
+  </data>
+  <data name="Equipo" xml:space="preserve">
+    <value>Equipo</value>
+  </data>
+  <data name="SinFoto" xml:space="preserve">
+    <value>Sin foto</value>
+  </data>
+  <data name="NotificacionesDescripcion" xml:space="preserve">
+    <value>Título, «sin leer», «Marcar todas como leídas» y la hora y la fecha de cada notificación con el formato de la cultura («sábado, 7 de agosto de 2021»). Ábrelo (con interactividad). Los mensajes son datos de ejemplo guardados con la clave de su recurso y traducidos al pintar.</value>
+  </data>
+  <data name="SinLeer.One" xml:space="preserve">
+    <value>{0} notificación sin leer</value>
+  </data>
+  <data name="SinLeer.Other" xml:space="preserve">
+    <value>{0} notificaciones sin leer</value>
+  </data>
+  <data name="CarruselDescripcion" xml:space="preserve">
+    <value>«Carrusel», «1 de 3», «Anterior», «Pausar»…</value>
+  </data>
+  <data name="Imagen" xml:space="preserve">
+    <value>Imagen {0}</value>
+  </data>
+  <data name="SplitPaneDescripcion" xml:space="preserve">
+    <value>El separador se llama «Cambiar el tamaño de los paneles» (arrastre y teclado con interactividad).</value>
+  </data>
+  <data name="PanelIzquierdo" xml:space="preserve">
+    <value>Panel izquierdo</value>
+  </data>
+  <data name="PanelDerecho" xml:space="preserve">
+    <value>Panel derecho</value>
+  </data>
+  <data name="SignInDescripcion" xml:space="preserve">
+    <value>Título, etiquetas, botón, el botón de mostrar la contraseña y los mensajes de validación (envíalo vacío). En Static SSR es un POST normal a esta misma URL, con el idioma incluido.</value>
+  </data>
+  <data name="DatosValidos" xml:space="preserve">
+    <value>Datos válidos para {0}. La demo no inicia sesión.</value>
+  </data>
+  <data name="LadoALado" xml:space="preserve">
+    <value>Lado a lado</value>
+  </data>
+  <data name="LadoALadoDescripcion" xml:space="preserve">
+    <value>Cada columna en su &lt;code&gt;Ph4Culture&lt;/code&gt;, sin depender del interruptor: el marcado es el mismo y solo cambian los textos, los internos y los propios de la página (el aviso). Fuera de un &lt;code&gt;Ph4Culture&lt;/code&gt; (el resto de la demo, como la barra superior) los componentes siguen el idioma de la demo.</value>
+  </data>
+  <data name="AvisoDeLaDemo" xml:space="preserve">
+    <value>Aviso de la demo.</value>
+  </data>
+</root>

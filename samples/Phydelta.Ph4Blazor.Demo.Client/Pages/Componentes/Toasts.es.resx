@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Toasts · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Toasts</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Toast&lt;/code&gt;, &lt;code&gt;ToastContainer&lt;/code&gt; y &lt;code&gt;ToastService&lt;/code&gt; (con el &lt;code&gt;&amp;lt;ToastHost /&amp;gt;&lt;/code&gt; del layout), sin &lt;code&gt;bootstrap.js&lt;/code&gt;. Los ejemplos estáticos (&lt;code&gt;Visible="true" AutoHide="false"&lt;/code&gt;) se ven en todos los modos; mostrarlos, cerrarlos y el autocierre requieren interactividad (en Static SSR no hay aspas ni botones activos).</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Ejemplo básico</value>
+  </data>
+  <data name="Mensaje" xml:space="preserve">
+    <value>¡Hola, mundo! Este es un mensaje de notificación.</value>
+  </data>
+  <data name="HaceOnce" xml:space="preserve">
+    <value>Hace 11 min</value>
+  </data>
+  <data name="EjemploPosicion" xml:space="preserve">
+    <value>Posición</value>
+  </data>
+  <data name="PosicionDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;ToastContainer Position&lt;/code&gt; coloca las notificaciones en una esquina, un borde o el centro de la ventana o, con &lt;code&gt;Fixed="false"&lt;/code&gt;, de su contenedor posicionado.</value>
+  </data>
+  <data name="EjemploVivo" xml:space="preserve">
+    <value>Toast en vivo</value>
+  </data>
+  <data name="VivoDescripcion" xml:space="preserve">
+    <value>Se oculta sola pasado &lt;code&gt;Delay&lt;/code&gt; (5 s por defecto); el temporizador se para con el puntero o el foco encima.</value>
+  </data>
+  <data name="MostrarToastVivo" xml:space="preserve">
+    <value>Mostrar toast en vivo</value>
+  </data>
+  <data name="EjemploTranslucido" xml:space="preserve">
+    <value>Translúcido</value>
+  </data>
+  <data name="TranslucidoDescripcion" xml:space="preserve">
+    <value>Las notificaciones son algo translúcidas y se funden con lo que tienen debajo.</value>
+  </data>
+  <data name="EjemploEsquemas" xml:space="preserve">
+    <value>Esquemas de color</value>
+  </data>
+  <data name="EjemploContenido" xml:space="preserve">
+    <value>Contenido personalizado</value>
+  </data>
+  <data name="ContenidoDescripcion" xml:space="preserve">
+    <value>Se pueden añadir controles y componentes a las notificaciones.</value>
+  </data>
+  <data name="TomarAccion" xml:space="preserve">
+    <value>Realizar una acción</value>
+  </data>
+  <data name="CerrarToast" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Acciones" xml:space="preserve">
+    <value>Acciones: {0}</value>
+  </data>
+  <data name="EjemploServicio" xml:space="preserve">
+    <value>ToastService</value>
+  </data>
+  <data name="ServicioDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;ToastService.Show(...)&lt;/code&gt; lanza notificaciones que pinta el &lt;code&gt;&amp;lt;ToastHost /&amp;gt;&lt;/code&gt; del layout (abajo a la derecha), apiladas y con autocierre. Sin interactividad no lanza nada.</value>
+  </data>
+  <data name="LanzarNotificacion" xml:space="preserve">
+    <value>Lanzar una notificación</value>
+  </data>
+  <data name="LanzarEnColor" xml:space="preserve">
+    <value>Lanzar en color</value>
+  </data>
+  <data name="LanzarSinAutocierre" xml:space="preserve">
+    <value>Lanzar sin autocierre</value>
+  </data>
+  <data name="CerrarTodas" xml:space="preserve">
+    <value>Cerrar todas</value>
+  </data>
+  <data name="NotificacionNumero" xml:space="preserve">
+    <value>Notificación número {0}.</value>
+  </data>
+  <data name="Ahora" xml:space="preserve">
+    <value>ahora</value>
+  </data>
+  <data name="Guardado" xml:space="preserve">
+    <value>Guardado ({0}).</value>
+  </data>
+  <data name="LanzadaFija" xml:space="preserve">
+    <value>Esta &lt;strong&gt;no&lt;/strong&gt; se cierra sola ({0}).</value>
+  </data>
+  <data name="Aviso" xml:space="preserve">
+    <value>Aviso</value>
+  </data>
+</root>

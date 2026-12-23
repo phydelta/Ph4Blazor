@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Bars · Charts · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Bars</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>ECharts &lt;code&gt;bar&lt;/code&gt; series: basic, horizontal, with negative values, several series, stacked, bar race with real-time sorting, gradient with zoom on click, mixed with a line, waterfall and timeline. Simple options are typed (&lt;code&gt;EChartOptions&lt;/code&gt;) and complex ones are JSON. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="BarrasBasicas" xml:space="preserve">
+    <value>Basic bars</value>
+  </data>
+  <data name="AriaBasicas" xml:space="preserve">
+    <value>Basic bars: values by month</value>
+  </data>
+  <data name="BarrasHorizontales" xml:space="preserve">
+    <value>Horizontal bars</value>
+  </data>
+  <data name="AriaHorizontales" xml:space="preserve">
+    <value>Horizontal bars: values by month</value>
+  </data>
+  <data name="BarrasNegativos" xml:space="preserve">
+    <value>Bars with negative values</value>
+  </data>
+  <data name="AriaNegativos" xml:space="preserve">
+    <value>Horizontal bars with positive and negative values</value>
+  </data>
+  <data name="VariasSeries" xml:space="preserve">
+    <value>Several series</value>
+  </data>
+  <data name="AriaVariasSeries" xml:space="preserve">
+    <value>Population of five countries in 2011 and 2012</value>
+  </data>
+  <data name="BarrasApiladas" xml:space="preserve">
+    <value>Stacked bars</value>
+  </data>
+  <data name="AriaApiladas" xml:space="preserve">
+    <value>Four bar series in two stacks per class</value>
+  </data>
+  <data name="BarrasHorizontalesApiladas" xml:space="preserve">
+    <value>Stacked horizontal bars</value>
+  </data>
+  <data name="AriaHorizontalesApiladas" xml:space="preserve">
+    <value>Visits by channel and day of the week in stacked horizontal bars</value>
+  </data>
+  <data name="Carrera" xml:space="preserve">
+    <value>Bar race</value>
+  </data>
+  <data name="AriaCarrera" xml:space="preserve">
+    <value>Bar race: the top five reorder every three seconds</value>
+  </data>
+  <data name="CarreraNota" xml:space="preserve">
+    <value>Bar race that reorders every three seconds. Needs interactivity.</value>
+  </data>
+  <data name="Degradado" xml:space="preserve">
+    <value>Gradient bars</value>
+  </data>
+  <data name="DegradadoDescripcion" xml:space="preserve">
+    <value>Click a bar to zoom in on it; the mouse wheel also zooms.</value>
+  </data>
+  <data name="AriaDegradado" xml:space="preserve">
+    <value>Gradient bars from A to T</value>
+  </data>
+  <data name="TituloDegradado" xml:space="preserve">
+    <value>Gradient bars: click to zoom in</value>
+  </data>
+  <data name="BarrasYLinea" xml:space="preserve">
+    <value>Bars and line</value>
+  </data>
+  <data name="AriaMixto" xml:space="preserve">
+    <value>Evaporation and precipitation in bars and average temperature in a line, by month</value>
+  </data>
+  <data name="Cascada" xml:space="preserve">
+    <value>Waterfall</value>
+  </data>
+  <data name="AriaCascada" xml:space="preserve">
+    <value>Waterfall chart of daily income and expenses</value>
+  </data>
+  <data name="LineaDeTiempo" xml:space="preserve">
+    <value>Bars with timeline</value>
+  </data>
+  <data name="AriaLineaDeTiempo" xml:space="preserve">
+    <value>Output by sector and month, from 2016 to 2022, with timeline</value>
+  </data>
+  <data name="Mes1" xml:space="preserve">
+    <value>January</value>
+  </data>
+  <data name="Mes2" xml:space="preserve">
+    <value>February</value>
+  </data>
+  <data name="Mes3" xml:space="preserve">
+    <value>March</value>
+  </data>
+  <data name="Mes4" xml:space="preserve">
+    <value>April</value>
+  </data>
+  <data name="Mes5" xml:space="preserve">
+    <value>May</value>
+  </data>
+  <data name="Mes6" xml:space="preserve">
+    <value>June</value>
+  </data>
+  <data name="Mes7" xml:space="preserve">
+    <value>July</value>
+  </data>
+  <data name="Mes8" xml:space="preserve">
+    <value>August</value>
+  </data>
+  <data name="Mes9" xml:space="preserve">
+    <value>September</value>
+  </data>
+  <data name="Mes10" xml:space="preserve">
+    <value>October</value>
+  </data>
+  <data name="Mes11" xml:space="preserve">
+    <value>November</value>
+  </data>
+  <data name="Mes12" xml:space="preserve">
+    <value>December</value>
+  </data>
+  <data name="Dia1" xml:space="preserve">
+    <value>Monday</value>
+  </data>
+  <data name="Dia2" xml:space="preserve">
+    <value>Tuesday</value>
+  </data>
+  <data name="Dia3" xml:space="preserve">
+    <value>Wednesday</value>
+  </data>
+  <data name="Dia4" xml:space="preserve">
+    <value>Thursday</value>
+  </data>
+  <data name="Dia5" xml:space="preserve">
+    <value>Friday</value>
+  </data>
+  <data name="Dia6" xml:space="preserve">
+    <value>Saturday</value>
+  </data>
+  <data name="Dia7" xml:space="preserve">
+    <value>Sunday</value>
+  </data>
+  <data name="Numero1" xml:space="preserve">
+    <value>One</value>
+  </data>
+  <data name="Numero2" xml:space="preserve">
+    <value>Two</value>
+  </data>
+  <data name="Numero3" xml:space="preserve">
+    <value>Three</value>
+  </data>
+  <data name="Numero4" xml:space="preserve">
+    <value>Four</value>
+  </data>
+  <data name="Numero5" xml:space="preserve">
+    <value>Five</value>
+  </data>
+  <data name="Numero6" xml:space="preserve">
+    <value>Six</value>
+  </data>
+  <data name="Numero7" xml:space="preserve">
+    <value>Seven</value>
+  </data>
+  <data name="Numero8" xml:space="preserve">
+    <value>Eight</value>
+  </data>
+  <data name="Numero9" xml:space="preserve">
+    <value>Nine</value>
+  </data>
+  <data name="Numero10" xml:space="preserve">
+    <value>Ten</value>
+  </data>
+  <data name="PaisBrasil" xml:space="preserve">
+    <value>Brazil</value>
+  </data>
+  <data name="PaisIndonesia" xml:space="preserve">
+    <value>Indonesia</value>
+  </data>
+  <data name="PaisEEUU" xml:space="preserve">
+    <value>USA</value>
+  </data>
+  <data name="PaisIndia" xml:space="preserve">
+    <value>India</value>
+  </data>
+  <data name="PaisChina" xml:space="preserve">
+    <value>China</value>
+  </data>
+  <data name="Clase" xml:space="preserve">
+    <value>Class {0}</value>
+  </data>
+  <data name="Barra" xml:space="preserve">
+    <value>Bar {0}</value>
+  </data>
+  <data name="CanalDirecto" xml:space="preserve">
+    <value>Direct</value>
+  </data>
+  <data name="CanalCorreo" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="CanalAfiliados" xml:space="preserve">
+    <value>Affiliates</value>
+  </data>
+  <data name="CanalVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="CanalBuscadores" xml:space="preserve">
+    <value>Search engines</value>
+  </data>
+  <data name="Coste" xml:space="preserve">
+    <value>Cost</value>
+  </data>
+  <data name="Evaporacion" xml:space="preserve">
+    <value>Evaporation</value>
+  </data>
+  <data name="Precipitacion" xml:space="preserve">
+    <value>Precipitation</value>
+  </data>
+  <data name="TemperaturaMedia" xml:space="preserve">
+    <value>Average temperature</value>
+  </data>
+  <data name="FechaDeJunio" xml:space="preserve">
+    <value>Jun {0}</value>
+  </data>
+  <data name="Gastos" xml:space="preserve">
+    <value>Expenses</value>
+  </data>
+  <data name="Ingresos" xml:space="preserve">
+    <value>Income</value>
+  </data>
+  <data name="SectorPrimario" xml:space="preserve">
+    <value>Primary sector</value>
+  </data>
+  <data name="SectorSecundario" xml:space="preserve">
+    <value>Secondary sector</value>
+  </data>
+  <data name="SectorTerciario" xml:space="preserve">
+    <value>Tertiary sector</value>
+  </data>
+</root>

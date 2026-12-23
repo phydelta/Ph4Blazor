@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Widgets · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Widgets</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Piezas de los dashboards: &lt;code&gt;SectionTitle&lt;/code&gt; (título con icono, línea de color y subtítulo), &lt;code&gt;StatCard&lt;/code&gt; (indicador con valor, tendencia e icono en tres disposiciones) y &lt;code&gt;EmptyState&lt;/code&gt; (mensaje de lista vacía con icono o imagen y acciones). Solo marcado: se ven igual en Static SSR.</value>
+  </data>
+  <data name="TituloDeSeccion" xml:space="preserve">
+    <value>Título de sección</value>
+  </data>
+  <data name="Proyectos" xml:space="preserve">
+    <value>Proyectos</value>
+  </data>
+  <data name="SubtituloProyectos" xml:space="preserve">
+    <value>Tus proyectos de un vistazo</value>
+  </data>
+  <data name="Equipo" xml:space="preserve">
+    <value>Equipo</value>
+  </data>
+  <data name="SubtituloEquipo" xml:space="preserve">
+    <value>Quién trabaja en qué</value>
+  </data>
+  <data name="TarjetasCard" xml:space="preserve">
+    <value>Tarjetas (Card)</value>
+  </data>
+  <data name="TotalPedidos" xml:space="preserve">
+    <value>Pedidos totales</value>
+  </data>
+  <data name="ValorPedidos" xml:space="preserve">
+    <value>16.247</value>
+  </data>
+  <data name="UltimosSieteDias" xml:space="preserve">
+    <value>Últimos 7 días</value>
+  </data>
+  <data name="NuevosClientes" xml:space="preserve">
+    <value>Clientes nuevos</value>
+  </data>
+  <data name="EnLineaInline" xml:space="preserve">
+    <value>En línea (Inline)</value>
+  </data>
+  <data name="PedidosNuevos" xml:space="preserve">
+    <value>57 pedidos nuevos</value>
+  </data>
+  <data name="PendientesDeTramitar" xml:space="preserve">
+    <value>Pendientes de tramitar</value>
+  </data>
+  <data name="CincoPedidos" xml:space="preserve">
+    <value>5 pedidos</value>
+  </data>
+  <data name="EnEspera" xml:space="preserve">
+    <value>En espera</value>
+  </data>
+  <data name="QuinceProductos" xml:space="preserve">
+    <value>15 productos</value>
+  </data>
+  <data name="Agotados" xml:space="preserve">
+    <value>Agotados</value>
+  </data>
+  <data name="CentradasCentered" xml:space="preserve">
+    <value>Centradas (Centered)</value>
+  </data>
+  <data name="VisitantesQueVuelven" xml:space="preserve">
+    <value>Visitantes que vuelven</value>
+  </data>
+  <data name="ValorVistas" xml:space="preserve">
+    <value>1.234</value>
+  </data>
+  <data name="VisualizacionesDePagina" xml:space="preserve">
+    <value>Visualizaciones de página</value>
+  </data>
+  <data name="Visitantes" xml:space="preserve">
+    <value>Visitantes</value>
+  </data>
+  <data name="ValorTiempo" xml:space="preserve">
+    <value>2 min 32 s</value>
+  </data>
+  <data name="TiempoMedio" xml:space="preserve">
+    <value>Tiempo medio</value>
+  </data>
+  <data name="EstadoVacio" xml:space="preserve">
+    <value>Estado vacío</value>
+  </data>
+  <data name="NoHayProyectos" xml:space="preserve">
+    <value>Todavía no hay proyectos</value>
+  </data>
+  <data name="CreaTuPrimerProyecto" xml:space="preserve">
+    <value>Crea tu primer proyecto para empezar a seguir tareas.</value>
+  </data>
+  <data name="NuevoProyecto" xml:space="preserve">
+    <value>Nuevo proyecto</value>
+  </data>
+  <data name="SinTituloExplicito" xml:space="preserve">
+    <value>Sin título explícito, el texto localizado.</value>
+  </data>
+</root>

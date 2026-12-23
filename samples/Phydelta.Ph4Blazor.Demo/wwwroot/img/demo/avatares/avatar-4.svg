@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+<!-- Avatar de ejemplo 4. Dibujo propio de la demo de Ph4Blazor (#120), licencia MIT. -->
+<rect width="200" height="200" fill="#f5b8c4"/>
+<path d="M30 200 C30 150 65 128 100 128 C135 128 170 150 170 200 Z" fill="#c2185b"/>
+<rect x="88" y="105" width="24" height="30" rx="10" fill="#e8b48c"/>
+<circle cx="100" cy="85" r="36" fill="#e8b48c"/>
+<path d="M64 84 C62 52 86 42 102 44 C126 44 140 60 136 84 C128 68 116 62 100 62 C84 62 72 70 64 84 Z" fill="#6b4b36"/>
+<circle cx="87" cy="88" r="4" fill="#2a2a2a"/><circle cx="113" cy="88" r="4" fill="#2a2a2a"/>
+<path d="M90 104 q10 8 20 0" fill="none" stroke="#2a2a2a" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Components · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Components</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Each page reproduces the examples from the documentation of the reference template with the components of &lt;code&gt;Ph4Blazor&lt;/code&gt;. All of them can be seen in any render mode (Static SSR, Server, WebAssembly or Auto, with or without prerender) with the selector below the header; in parentheses, the mode in which each one is best learned (Static SSR: without events; Auto: with events). Compatibility per component in &lt;code&gt;docs/render-modes.md&lt;/code&gt;.</value>
+  </data>
+  <data name="Botones" xml:space="preserve">
+    <value>&lt;a href="componentes/botones"&gt;Buttons&lt;/a&gt;: &lt;code&gt;Button&lt;/code&gt;, &lt;code&gt;ButtonGroup&lt;/code&gt;, &lt;code&gt;ButtonToolbar&lt;/code&gt;, &lt;code&gt;CloseButton&lt;/code&gt; (Auto).</value>
+  </data>
+  <data name="Insignias" xml:space="preserve">
+    <value>&lt;a href="componentes/insignias"&gt;Badges&lt;/a&gt;: &lt;code&gt;Badge&lt;/code&gt; (Static SSR).</value>
+  </data>
+  <data name="Alertas" xml:space="preserve">
+    <value>&lt;a href="componentes/alertas"&gt;Alerts&lt;/a&gt;: &lt;code&gt;Alert&lt;/code&gt; (Auto).</value>
+  </data>
+  <data name="Spinners" xml:space="preserve">
+    <value>&lt;a href="componentes/spinners"&gt;Spinners&lt;/a&gt;: &lt;code&gt;Spinner&lt;/code&gt; (Static SSR).</value>
+  </data>
+  <data name="Progreso" xml:space="preserve">
+    <value>&lt;a href="componentes/progreso"&gt;Progress bars&lt;/a&gt;: &lt;code&gt;ProgressBar&lt;/code&gt;, &lt;code&gt;Progress&lt;/code&gt; (Static SSR).</value>
+  </data>
+  <data name="Placeholders" xml:space="preserve">
+    <value>&lt;a href="componentes/placeholders"&gt;Placeholders&lt;/a&gt;: &lt;code&gt;Placeholder&lt;/code&gt;, &lt;code&gt;PlaceholderGroup&lt;/code&gt; (Static SSR).</value>
+  </data>
+  <data name="Tarjetas" xml:space="preserve">
+    <value>&lt;a href="componentes/tarjetas"&gt;Cards&lt;/a&gt;: &lt;code&gt;Card&lt;/code&gt; and its parts (Static SSR).</value>
+  </data>
+  <data name="Listas" xml:space="preserve">
+    <value>&lt;a href="componentes/listas"&gt;Lists&lt;/a&gt;: &lt;code&gt;ListGroup&lt;/code&gt;, &lt;code&gt;ListGroupItem&lt;/code&gt; (Auto).</value>
+  </data>
+  <data name="Migas" xml:space="preserve">
+    <value>&lt;a href="componentes/migas"&gt;Breadcrumbs&lt;/a&gt;: &lt;code&gt;Breadcrumb&lt;/code&gt; (Static SSR).</value>
+  </data>
+  <data name="Paginacion" xml:space="preserve">
+    <value>&lt;a href="componentes/paginacion"&gt;Pagination&lt;/a&gt;: &lt;code&gt;Pagination&lt;/code&gt; (Auto, and link mode for Static SSR).</value>
+  </data>
+  <data name="Avatares" xml:space="preserve">
+    <value>&lt;a href="componentes/avatares"&gt;Avatars&lt;/a&gt;: &lt;code&gt;Avatar&lt;/code&gt;, &lt;code&gt;AvatarGroup&lt;/code&gt;, &lt;code&gt;Indicator&lt;/code&gt; (Static SSR).</value>
+  </data>
+  <data name="Collapse" xml:space="preserve">
+    <value>&lt;a href="componentes/collapse"&gt;Collapse&lt;/a&gt;: &lt;code&gt;Collapse&lt;/code&gt; (Auto).</value>
+  </data>
+  <data name="Acordeon" xml:space="preserve">
+    <value>&lt;a href="componentes/acordeon"&gt;Accordion&lt;/a&gt;: &lt;code&gt;Accordion&lt;/code&gt;, &lt;code&gt;AccordionItem&lt;/code&gt; (Static SSR with &lt;code&gt;&amp;lt;details&amp;gt;&lt;/code&gt; and an Auto island).</value>
+  </data>
+  <data name="NavsYTabs" xml:space="preserve">
+    <value>&lt;a href="componentes/navs-y-tabs"&gt;Navs and tabs&lt;/a&gt;: &lt;code&gt;Nav&lt;/code&gt;, &lt;code&gt;NavItem&lt;/code&gt;, &lt;code&gt;Tabs&lt;/code&gt;, &lt;code&gt;TabPanel&lt;/code&gt; (Auto).</value>
+  </data>
+  <data name="Dropdowns" xml:space="preserve">
+    <value>&lt;a href="componentes/dropdowns"&gt;Dropdown menus&lt;/a&gt;: &lt;code&gt;Dropdown&lt;/code&gt; and its parts (Auto).</value>
+  </data>
+  <data name="Tooltips" xml:space="preserve">
+    <value>&lt;a href="componentes/tooltips"&gt;Tooltips&lt;/a&gt;: &lt;code&gt;Tooltip&lt;/code&gt; (Auto).</value>
+  </data>
+  <data name="Popovers" xml:space="preserve">
+    <value>&lt;a href="componentes/popovers"&gt;Popovers&lt;/a&gt;: &lt;code&gt;Popover&lt;/code&gt; (Auto).</value>
+  </data>
+  <data name="Modales" xml:space="preserve">
+    <value>&lt;a href="componentes/modales"&gt;Modals&lt;/a&gt;: &lt;code&gt;Modal&lt;/code&gt; and its parts, &lt;code&gt;ModalService&lt;/code&gt; (Auto, and Static SSR with a modal opened from the server).</value>
+  </data>
+  <data name="Confirmacion" xml:space="preserve">
+    <value>&lt;a href="componentes/confirmacion"&gt;Confirmation dialog&lt;/a&gt;: &lt;code&gt;ConfirmService&lt;/code&gt;, &lt;code&gt;ConfirmOptions&lt;/code&gt;, typed confirmation (Auto).</value>
+  </data>
+  <data name="Offcanvas" xml:space="preserve">
+    <value>&lt;a href="componentes/offcanvas"&gt;Offcanvas&lt;/a&gt;: &lt;code&gt;Offcanvas&lt;/code&gt; and its parts, also the &lt;code&gt;OffcanvasVariant.Contained&lt;/code&gt; variant (Auto).</value>
+  </data>
+  <data name="Toasts" xml:space="preserve">
+    <value>&lt;a href="componentes/toasts"&gt;Toasts&lt;/a&gt;: &lt;code&gt;Toast&lt;/code&gt;, &lt;code&gt;ToastContainer&lt;/code&gt;, &lt;code&gt;ToastService&lt;/code&gt; (Auto).</value>
+  </data>
+  <data name="Carrusel" xml:space="preserve">
+    <value>&lt;a href="componentes/carrusel"&gt;Carousel&lt;/a&gt;: &lt;code&gt;Carousel&lt;/code&gt;, &lt;code&gt;CarouselItem&lt;/code&gt; (Auto).</value>
+  </data>
+  <data name="Scrollspy" xml:space="preserve">
+    <value>&lt;a href="componentes/scrollspy"&gt;Scrollspy&lt;/a&gt;: &lt;code&gt;Scrollspy&lt;/code&gt; with &lt;code&gt;Nav&lt;/code&gt; and &lt;code&gt;ListGroup&lt;/code&gt; (Auto, and Static SSR with anchors).</value>
+  </data>
+  <data name="Lightbox" xml:space="preserve">
+    <value>&lt;a href="componentes/lightbox"&gt;Lightbox&lt;/a&gt;: &lt;code&gt;Lightbox&lt;/code&gt;, &lt;code&gt;LightboxItem&lt;/code&gt; (Auto, and Static SSR with links to the images).</value>
+  </data>
+  <data name="SplitPane" xml:space="preserve">
+    <value>&lt;a href="componentes/split-pane"&gt;SplitPane&lt;/a&gt;: &lt;code&gt;SplitPane&lt;/code&gt;, &lt;code&gt;SplitPanel&lt;/code&gt; (Auto).</value>
+  </data>
+  <data name="AtajosDeTeclado" xml:space="preserve">
+    <value>&lt;a href="componentes/atajos-de-teclado"&gt;Keyboard shortcuts&lt;/a&gt;: &lt;code&gt;Hotkey&lt;/code&gt;, &lt;code&gt;HotkeyScope&lt;/code&gt;, &lt;code&gt;HotkeysHelp&lt;/code&gt;, &lt;code&gt;KeyboardShortcut&lt;/code&gt;, &lt;code&gt;HotkeyService&lt;/code&gt; (Auto).</value>
+  </data>
+  <data name="Prosa" xml:space="preserve">
+    <value>&lt;a href="componentes/prosa"&gt;Prose&lt;/a&gt;: &lt;code&gt;Prose&lt;/code&gt; (Static SSR).</value>
+  </data>
+  <data name="Diferencias" xml:space="preserve">
+    <value>&lt;a href="componentes/diferencias"&gt;Differences&lt;/a&gt;: &lt;code&gt;DiffView&lt;/code&gt;, &lt;code&gt;MergeView&lt;/code&gt;, &lt;code&gt;TextDiff&lt;/code&gt;, &lt;code&gt;TextMerge&lt;/code&gt; (Static SSR to compare; Auto to resolve conflicts).</value>
+  </data>
+  <data name="LineaDeTiempo" xml:space="preserve">
+    <value>&lt;a href="componentes/linea-de-tiempo"&gt;Timeline&lt;/a&gt;: &lt;code&gt;Timeline&lt;/code&gt;, &lt;code&gt;TimelineItem&lt;/code&gt; (Static SSR).</value>
+  </data>
+  <data name="Arbol" xml:space="preserve">
+    <value>&lt;a href="componentes/arbol"&gt;Tree&lt;/a&gt;: &lt;code&gt;TreeView&lt;/code&gt; (Auto, and Static SSR with &lt;code&gt;&amp;lt;details&amp;gt;&lt;/code&gt;).</value>
+  </data>
+  <data name="Widgets" xml:space="preserve">
+    <value>&lt;a href="componentes/widgets"&gt;Widgets&lt;/a&gt;: &lt;code&gt;SectionTitle&lt;/code&gt;, &lt;code&gt;StatCard&lt;/code&gt;, &lt;code&gt;EmptyState&lt;/code&gt; (Static SSR).</value>
+  </data>
+  <data name="Efectos" xml:space="preserve">
+    <value>&lt;a href="componentes/efectos"&gt;Effects&lt;/a&gt;: &lt;code&gt;CountUp&lt;/code&gt;, &lt;code&gt;TypedText&lt;/code&gt; (Auto).</value>
+  </data>
+  <data name="Sortable" xml:space="preserve">
+    <value>&lt;a href="componentes/sortable"&gt;Sortable&lt;/a&gt;: &lt;code&gt;SortableList&lt;/code&gt;, &lt;code&gt;SortableHandle&lt;/code&gt; (Auto).</value>
+  </data>
+  <data name="IndiceDeContenidos" xml:space="preserve">
+    <value>&lt;a href="componentes/indice-de-contenidos"&gt;Table of contents&lt;/a&gt;: &lt;code&gt;TableOfContents&lt;/code&gt;, &lt;code&gt;TocEntries.FromHtml&lt;/code&gt; (Auto, and Static SSR with anchors).</value>
+  </data>
+  <data name="PaletaDeOrdenes" xml:space="preserve">
+    <value>&lt;a href="componentes/paleta-de-ordenes"&gt;Command palette&lt;/a&gt;: &lt;code&gt;CommandPalette&lt;/code&gt;, &lt;code&gt;CommandHighlight&lt;/code&gt; (Auto; it is not rendered in Static SSR).</value>
+  </data>
+  <data name="VistaPreviaDeEnlaces" xml:space="preserve">
+    <value>&lt;a href="componentes/vista-previa-de-enlaces"&gt;Link preview&lt;/a&gt;: &lt;code&gt;LinkPreview&lt;/code&gt; (Auto; in Static SSR, links without preview).</value>
+  </data>
+  <data name="VisorAmpliable" xml:space="preserve">
+    <value>&lt;a href="componentes/visor-ampliable"&gt;Zoomable viewer&lt;/a&gt;: &lt;code&gt;ZoomPanViewer&lt;/code&gt; (Auto, and Static SSR with scroll bars).</value>
+  </data>
+</root>

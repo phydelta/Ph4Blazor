@@ -1,0 +1,50 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@if (_transition.IsRendered)
+{
+  <div @ref="_element" @attributes="AdditionalAttributes" id="@Id" class="@ToastClass" style="@CombineStyle((string?)null)"
+       role="@(Assertive ? "alert" : "status")" aria-live="@(Assertive ? "assertive" : "polite")" aria-atomic="true"
+       @onmouseenter="_mouseEnter" @onmouseleave="_mouseLeave" @onfocusin="_focusIn" @onfocusout="_focusOut">
+    @if (HasHeader)
+    {
+      <div class="@StyleProvider.ToastHeader()">
+        @if (HeaderContent is not null)
+        {
+          @HeaderContent
+        }
+        else
+        {
+          <strong class="@StyleProvider.ToastTitle()">@Title</strong>
+          @if (Subtitle is not null)
+          {
+            <small class="@StyleProvider.ToastSubtitle()">@Subtitle</small>
+          }
+        }
+        @RenderCloseButton(header: true)
+      </div>
+      <div class="@StyleProvider.ToastBody()">@ChildContent</div>
+    }
+    else if (IsClosable)
+    {
+      <div class="@StyleProvider.ToastBodyRow()">
+        <div class="@StyleProvider.ToastBody()">@ChildContent</div>
+        @RenderCloseButton(header: false)
+      </div>
+    }
+    else
+    {
+      <div class="@StyleProvider.ToastBody()">@ChildContent</div>
+    }
+  </div>
+}
+
+@code {
+    private RenderFragment RenderCloseButton(bool header) => __builder =>
+    {
+        if (IsClosable)
+        {
+            <CloseButton Class="@StyleProvider.ToastCloseButton(header, Color)" AriaLabel="@CloseLabel" OnClick="HideAsync" />
+        }
+    };
+}

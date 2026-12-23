@@ -1,0 +1,22 @@
+/* Colors and borders from the theme (--p4b-theme-*, with fallback --bs-*). */
+.bloque-de-codigo {
+  margin-top: 0.75rem;
+  position: relative;
+}
+
+pre {
+  background: var(--p4b-theme-body-highlight-bg, var(--bs-tertiary-bg));
+  border-radius: var(--p4b-theme-border-radius, var(--bs-border-radius));
+  margin: 0;
+  overflow-x: auto;
+  /* Space on the right for the copy button. */
+  padding: 0.75rem 3rem 0.75rem 1rem;
+  text-align: left;
+}
+
+/* Top right of the block (also in RTL: the block is LTR). */
+.bloque-de-codigo ::deep .bloque-de-codigo-copiar {
+  position: absolute;
+  right: 0.5rem;
+  top: 0.5rem;
+}

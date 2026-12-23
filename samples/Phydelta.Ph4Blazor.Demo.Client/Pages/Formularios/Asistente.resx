@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Wizard · Forms · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Wizard (multi-step form)</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>A form to complete a task in several steps. &lt;code&gt;Wizard&lt;/code&gt; is an &lt;code&gt;EditForm&lt;/code&gt; with the theme's progress indicator and navigation buttons; each &lt;code&gt;WizardStep&lt;/code&gt; validates only its own fields when you press “Next”. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploProgreso" xml:space="preserve">
+    <value>Progress indicator</value>
+  </data>
+  <data name="EjemploProgresoDescripcion" xml:space="preserve">
+    <value>Without a validator in the form, no step blocks you. Visited steps can be clicked in the indicator; “Finish” goes to the final step (&lt;code&gt;Final&lt;/code&gt;), with no footer and no going back.</value>
+  </data>
+  <data name="EjemploValidacion" xml:space="preserve">
+    <value>With validation</value>
+  </data>
+  <data name="EjemploValidacionDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;DataAnnotationsValidator&lt;/code&gt; and a custom validator (matching passwords and accepted terms): each step validates only its own fields, and the messages of the following steps do not show too early. &lt;code&gt;OnStepChanging&lt;/code&gt; (cancelable) and &lt;code&gt;OnFinish&lt;/code&gt; report each change.</value>
+  </data>
+  <data name="EjemploVertical" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="EjemploVerticalDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Vertical="true"&lt;/code&gt;: the indicator goes in a column from &lt;code&gt;md&lt;/code&gt; (&lt;code&gt;Breakpoint&lt;/code&gt;) up, and completed steps show a check mark (&lt;code&gt;ShowCheck&lt;/code&gt;).</value>
+  </data>
+  <data name="EventoCambioDePaso" xml:space="preserve">
+    <value>OnStepChanging: from step {0} to {1} ({2}).</value>
+  </data>
+  <data name="EventoFinal" xml:space="preserve">
+    <value>OnFinish: registration of “{0}” completed (the demo does not save anything).</value>
+  </data>
+</root>

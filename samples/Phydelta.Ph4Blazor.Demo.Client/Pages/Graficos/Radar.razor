@@ -1,0 +1,278 @@
+@page "/graficos/radar"
+@inject IStringLocalizer<Radar> Localizador
+
+@* Radar charts (#34): the radar examples of the reference template, in the same order and with their options.
+   The custom radar's own HTML tooltip is replaced by the ECharts one (indicator: value) and the positions
+   responsive ones are fixed at the desktop ones. Without @rendermode: the mode is chosen by the header selector. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<div class="row g-4">
+  <div class="col-12">
+    <Ejemplo Titulo="@T["Radar"]" Codigo="@CodigoRadar">
+      <EChart Options="_radar" Height="19rem" AriaLabel="@T["AriaRadar"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-12">
+    <Ejemplo Titulo="@T["RadarPersonalizado"]" Codigo="@CodigoPersonalizado">
+      <EChart Options="_personalizado" Height="22rem" AriaLabel="@T["AriaPersonalizado"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-12">
+    <Ejemplo Titulo="@T["RadarVarios"]" Codigo="@CodigoVarios">
+      <EChart Options="_varios" Height="22rem" AriaLabel="@T["AriaVarios"]" />
+    </Ejemplo>
+  </div>
+</div>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private EChartOptions _radar = default!;
+    private EChartOptions _personalizado = default!;
+    private EChartOptions _varios = default!;
+
+    protected override void OnInitialized()
+    {
+        _radar = Basico();
+        _personalizado = Personalizado();
+        _varios = Varios();
+    }
+
+    // Text of a JSON string (with quotes and escapes), to embed it in the JSON of the examples.
+    private string N(string clave) => System.Text.Json.JsonSerializer.Serialize(T[clave]);
+
+    private EChartOptions Basico() => new()
+    {
+        Legend = new() { Orient = "vertical", Left = "left", Top = "0" },
+        Tooltip = new() { Trigger = "item", Position = ChartFunctions.TooltipPosition },
+        Series =
+        [
+            new()
+            {
+                Type = EChartSeriesType.Radar,
+                Data = JsonNode.Parse($$"""
+                    [
+                      { "name": {{N("Presupuesto")}}, "value": [4200, 3000, 20000, 35000, 50000, 18000], "itemStyle": { "color": "var(--p4b-theme-primary, var(--bs-primary))" } },
+                      { "name": {{N("Gasto")}}, "value": [5000, 14000, 28000, 26000, 42000, 21000], "itemStyle": { "color": "var(--p4b-theme-warning, var(--bs-warning))" } }
+                    ]
+                    """),
+            },
+        ],
+        Extra = new()
+        {
+            ["radar"] = JsonNode.Parse($$"""
+                {
+                  "indicator": [
+                    { "name": {{N("Marketing")}}, "max": 6500 },
+                    { "name": {{N("Administracion")}}, "max": 16000 },
+                    { "name": {{N("Tecnologia")}}, "max": 30000 },
+                    { "name": {{N("Soporte")}}, "max": 38000 },
+                    { "name": {{N("Desarrollo")}}, "max": 52000 },
+                    { "name": {{N("Ventas")}}, "max": 25000 }
+                  ],
+                  "radius": 120
+                }
+                """),
+        },
+    };
+
+    private EChartOptions Personalizado() => EChartOptions.FromJson($$"""
+        {
+          "legend": { "orient": "vertical", "left": "left", "top": 0 },
+          "tooltip": { "trigger": "item" },
+          "radar": [
+            {
+              "startAngle": 90,
+              "splitNumber": 4,
+              "shape": "circle",
+              "radius": 120,
+              "center": ["25%", "50%"],
+              "indicator": [
+                { "name": {{N("Administracion")}}, "max": 6500 },
+                { "name": {{N("Tecnologia")}}, "max": 16000 },
+                { "name": {{N("Soporte")}}, "max": 30000 },
+                { "name": {{N("Desarrollo")}}, "max": 38000 },
+                { "name": {{N("Ventas")}}, "max": 52000 },
+                { "name": {{N("Marketing")}}, "max": 25000 }
+              ],
+              "splitLine": { "lineStyle": { "color": "rgba(var(--p4b-theme-tertiary-color-rgb, var(--bs-tertiary-color-rgb)), 0.5)" } }
+            },
+            {
+              "radius": 120,
+              "center": ["75%", "50%"],
+              "indicator": [
+                { "name": {{N("Lengua")}}, "max": 150 },
+                { "name": {{N("Matematicas")}}, "max": 150 },
+                { "name": {{N("Ingles")}}, "max": 150 },
+                { "name": {{N("Fisica")}}, "max": 120 },
+                { "name": {{N("Quimica")}}, "max": 108 },
+                { "name": {{N("Biologia")}}, "max": 72 }
+              ],
+              "splitLine": { "lineStyle": { "color": "var(--p4b-theme-tertiary-color, var(--bs-tertiary-color))" } },
+              "axisName": {
+                "backgroundColor": "rgba(var(--p4b-theme-body-highlight-bg-rgb, var(--bs-body-bg-rgb)), 0.5)",
+                "borderRadius": 3,
+                "padding": [3, 5]
+              }
+            }
+          ],
+          "series": [
+            {
+              "type": "radar",
+              "data": [
+                {
+                  "name": {{N("EquipoA")}}, "value": [5200, 4000, 20000, 30000, 20000, 18000],
+                  "itemStyle": { "color": "var(--p4b-theme-info, var(--bs-info))" },
+                  "areaStyle": { "color": "rgba(var(--p4b-theme-info-rgb, var(--bs-info-rgb)), 0.3)" }
+                },
+                {
+                  "name": {{N("EquipoB")}}, "value": [5000, 12000, 28000, 26000, 32000, 21000],
+                  "itemStyle": { "color": "var(--p4b-theme-success, var(--bs-success))" },
+                  "areaStyle": { "color": "rgba(var(--p4b-theme-success-rgb, var(--bs-success-rgb)), 0.3)" }
+                }
+              ]
+            },
+            {
+              "type": "radar",
+              "radarIndex": 1,
+              "data": [
+                {
+                  "name": {{N("ClaseC")}}, "value": [130, 110, 130, 100, 99, 70],
+                  "symbol": "rect", "symbolSize": 12,
+                  "lineStyle": { "type": "dashed" },
+                  "itemStyle": { "color": "var(--p4b-theme-warning, var(--bs-warning))" },
+                  "areaStyle": { "color": "rgba(var(--p4b-theme-warning-rgb, var(--bs-warning-rgb)), 0.3)" },
+                  "label": { "show": true, "color": "var(--p4b-theme-tertiary-color, var(--bs-tertiary-color))" }
+                },
+                {
+                  "name": {{N("ClaseD")}}, "value": [100, 93, 50, 90, 70, 60],
+                  "itemStyle": { "color": "var(--p4b-theme-danger, var(--bs-danger))" },
+                  "areaStyle": { "color": "rgba(var(--p4b-theme-danger-rgb, var(--bs-danger-rgb)), 0.3)" }
+                }
+              ]
+            }
+          ]
+        }
+        """);
+
+    private EChartOptions Varios()
+    {
+        var linea = new JsonObject { ["lineStyle"] = new JsonObject { ["color"] = ChartColors.WithAlpha("tertiary-color", 0.5) } };
+        JsonObject Radar(string[] indicadores, string x) => new()
+        {
+            ["indicator"] = new JsonArray([.. indicadores.Select(i => (JsonNode)new JsonObject { ["name"] = i, ["max"] = 100 })]),
+            ["center"] = new JsonArray(x, "55%"),
+            ["radius"] = 85,
+            ["splitLine"] = linea.DeepClone(),
+        };
+
+        static JsonObject Elemento(string nombre, double[] valores, string color, string area) => new()
+        {
+            ["name"] = nombre,
+            ["value"] = EChartData.From(valores),
+            ["itemStyle"] = new JsonObject { ["color"] = color },
+            ["areaStyle"] = new JsonObject { ["color"] = area },
+        };
+
+        return new EChartOptions
+        {
+            Legend = new() { Left = "left", Top = "0" },
+            Tooltip = new() { Trigger = "item", Position = ChartFunctions.TooltipPosition },
+            Series =
+            [
+                new()
+                {
+                    Type = EChartSeriesType.Radar,
+                    AreaStyle = new() { ["color"] = ChartColors.WithAlpha("info", 0.5) },
+                    Data = new JsonArray(Elemento(T["UnPrograma"], [60, 73, 85, 40], ChartColors.Info, ChartColors.WithAlpha("info", 0.5))),
+                },
+                new()
+                {
+                    Type = EChartSeriesType.Radar,
+                    Data = new JsonArray(
+                        Elemento(T["UnMovilBasico"], [85, 90, 90, 95, 95], ChartColors.WithAlpha("primary", 0.8), ChartColors.WithAlpha("primary", 0.3)),
+                        Elemento(T["UnMovilFrutal"], [95, 80, 75, 90, 93], ChartColors.Success, ChartColors.WithAlpha("success", 0.3))),
+                    Extra = new() { ["radarIndex"] = 1 },
+                },
+                new()
+                {
+                    Type = EChartSeriesType.Radar,
+                    Data = new JsonArray(
+                        Elemento(T["Precipitacion"], [2.6, 5.9, 9.0, 26.4, 28.7, 70.7, 75.6, 82.2, 48.7, 18.8, 6.0, 2.3], ChartColors.Primary, ChartColors.WithAlpha("primary", 0.5)),
+                        Elemento(T["Evaporacion"], [2.0, 4.9, 7.0, 23.2, 25.6, 76.7, 35.6, 62.2, 32.6, 20.0, 6.4, 3.3], ChartColors.Warning, ChartColors.WithAlpha("warning", 0.5))),
+                    Extra = new() { ["radarIndex"] = 2, ["tooltip"] = new JsonObject { ["show"] = false } },
+                },
+            ],
+            Extra = new()
+            {
+                ["radar"] = new JsonArray(
+                    Radar([T["Marca"], T["Contenido"], T["Usabilidad"], T["Funciones"]], "17%"),
+                    Radar([T["Exterior"], T["Fotografia"], T["Sistema"], T["Rendimiento"], T["Pantalla"]], "50%"),
+                    Radar([.. Enumerable.Range(1, 12).Select(m => T[$"Mes{m}"])], "83%")),
+            },
+        };
+    }
+
+    private const string CodigoRadar = """"
+        <EChart Options="_radar" Height="19rem" AriaLabel="Radar chart: budget against spending" />
+
+        @code {
+            private readonly EChartOptions _radar = new()
+            {
+                Legend = new() { Orient = "vertical", Left = "left", Top = "0" },
+                Tooltip = new() { Trigger = "item" },
+                Series = [new() { Type = EChartSeriesType.Radar, Data = JsonNode.Parse("""[{ "name": "Budget", "value": [4200, 3000, 20000] }]""") }],
+                // The radar component is not typed: its indicators go in Extra.
+                Extra = new() { ["radar"] = JsonNode.Parse("""{ "indicator": [{ "name": "Marketing", "max": 6500 }, { "name": "Sales", "max": 16000 }, { "name": "Development", "max": 30000 }], "radius": 120 }""") },
+            };
+        }
+        """";
+
+    private const string CodigoPersonalizado = """"
+        <EChart Options="_custom" Height="22rem" AriaLabel="Two radars in one chart" />
+
+        @code {
+            private readonly EChartOptions _custom = EChartOptions.FromJson("""
+                {
+                  "radar": [
+                    { "shape": "circle", "splitNumber": 4, "center": ["25%", "50%"],
+                      "indicator": [{ "name": "Sales", "max": 100 }, { "name": "Support", "max": 100 }, { "name": "Quality", "max": 100 }] },
+                    { "shape": "circle", "splitNumber": 4, "center": ["75%", "50%"],
+                      "indicator": [{ "name": "Speed", "max": 100 }, { "name": "Cost", "max": 100 }, { "name": "Risk", "max": 100 }] }
+                  ],
+                  "series": [
+                    { "type": "radar", "data": [{ "name": "Class A", "value": [80, 60, 70] }] },
+                    { "type": "radar", "radarIndex": 1, "data": [{ "name": "Class C", "symbol": "rect", "value": [50, 40, 60] }] }
+                  ]
+                }
+                """);
+        }
+        """";
+
+    private const string CodigoVarios = """"
+        <EChart Options="_several" Height="22rem" AriaLabel="Several radar series" />
+
+        @code {
+            private readonly EChartOptions _several = EChartOptions.FromJson("""
+                {
+                  "legend": { "bottom": 0 },
+                  "radar": { "indicator": [{ "name": "Sales", "max": 100 }, { "name": "Support", "max": 100 }, { "name": "Quality", "max": 100 }] },
+                  "series": [{
+                    "type": "radar",
+                    "data": [
+                      { "name": "Team A", "value": [90, 70, 80] },
+                      { "name": "Team B", "value": [60, 85, 75] }
+                    ]
+                  }]
+                }
+                """);
+        }
+        """";
+}

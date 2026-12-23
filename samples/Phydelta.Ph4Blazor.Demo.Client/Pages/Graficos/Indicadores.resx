@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Gauges · Charts · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Gauges</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;gauge&lt;/code&gt; series: classic gauge with a needle, semicircle progress bar, ring, concentric rings, several values with their title on one dial and a scale split into color segments. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="IndicadorBasico" xml:space="preserve">
+    <value>Basic gauge</value>
+  </data>
+  <data name="AriaBasico" xml:space="preserve">
+    <value>Pressure gauge: 50</value>
+  </data>
+  <data name="IndicadorProgreso" xml:space="preserve">
+    <value>Progress gauge</value>
+  </data>
+  <data name="AriaProgreso" xml:space="preserve">
+    <value>Progress gauge: 70</value>
+  </data>
+  <data name="Anillo" xml:space="preserve">
+    <value>Ring</value>
+  </data>
+  <data name="AriaAnillo" xml:space="preserve">
+    <value>Progress ring: 80 %</value>
+  </data>
+  <data name="VariosAnillos" xml:space="preserve">
+    <value>Several rings</value>
+  </data>
+  <data name="AriaVariosAnillos" xml:space="preserve">
+    <value>Three concentric rings: 79, 85 and 70</value>
+  </data>
+  <data name="VariosTitulos" xml:space="preserve">
+    <value>Several titles</value>
+  </data>
+  <data name="AriaVariosTitulos" xml:space="preserve">
+    <value>Gauge with three values: perfect 20 %, good 40 %, normal 60 %</value>
+  </data>
+  <data name="IndicadorPorTramos" xml:space="preserve">
+    <value>Segmented gauge</value>
+  </data>
+  <data name="AriaTramos" xml:space="preserve">
+    <value>Segmented gauge: grade 70 out of 100</value>
+  </data>
+  <data name="Presion" xml:space="preserve">
+    <value>Pressure</value>
+  </data>
+  <data name="Puntos" xml:space="preserve">
+    <value>POINTS</value>
+  </data>
+  <data name="Progreso" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="Completado" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Valoracion" xml:space="preserve">
+    <value>Rating</value>
+  </data>
+  <data name="Perfecto" xml:space="preserve">
+    <value>Perfect</value>
+  </data>
+  <data name="Bueno" xml:space="preserve">
+    <value>Good</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Nota" xml:space="preserve">
+    <value>Grade</value>
+  </data>
+  <data name="Malo" xml:space="preserve">
+    <value>Poor</value>
+  </data>
+  <data name="Regular" xml:space="preserve">
+    <value>Fair</value>
+  </data>
+  <data name="Excelente" xml:space="preserve">
+    <value>Excellent</value>
+  </data>
+</root>

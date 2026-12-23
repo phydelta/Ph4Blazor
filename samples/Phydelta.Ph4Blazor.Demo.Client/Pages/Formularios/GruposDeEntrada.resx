@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Input groups · Forms · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Input groups</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;InputGroup&lt;/code&gt; and &lt;code&gt;InputGroupText&lt;/code&gt; join controls, texts and buttons. Inside the group, the theme's controls take its size (&lt;code&gt;input-group-sm&lt;/code&gt;/&lt;code&gt;-lg&lt;/code&gt;). Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Basic example</value>
+  </data>
+  <data name="Usuario" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="UsuarioDelDestinatario" xml:space="preserve">
+    <value>Recipient's user</value>
+  </data>
+  <data name="TuUrlPersonal" xml:space="preserve">
+    <value>Your personal URL</value>
+  </data>
+  <data name="AyudaFueraDelGrupo" xml:space="preserve">
+    <value>Example help text outside the group.</value>
+  </data>
+  <data name="ImporteRedondeado" xml:space="preserve">
+    <value>Amount (in rounded euros)</value>
+  </data>
+  <data name="ConAreaDeTexto" xml:space="preserve">
+    <value>With text area</value>
+  </data>
+  <data name="EjemploSinPartirLaLinea" xml:space="preserve">
+    <value>No wrapping</value>
+  </data>
+  <data name="EjemploTamanos" xml:space="preserve">
+    <value>Sizes</value>
+  </data>
+  <data name="Pequeno" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="PorDefecto" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Grande" xml:space="preserve">
+    <value>Large</value>
+  </data>
+  <data name="EjemploDeTamano" xml:space="preserve">
+    <value>Size example</value>
+  </data>
+  <data name="EjemploConCasilla" xml:space="preserve">
+    <value>With checkbox</value>
+  </data>
+  <data name="CasillaDelCampoSiguiente" xml:space="preserve">
+    <value>Checkbox for the next field</value>
+  </data>
+  <data name="CampoConCasilla" xml:space="preserve">
+    <value>Field with checkbox</value>
+  </data>
+  <data name="EjemploVariosCampos" xml:space="preserve">
+    <value>Several fields</value>
+  </data>
+  <data name="NombreYApellidos" xml:space="preserve">
+    <value>First and last name</value>
+  </data>
+  <data name="NombreCampo" xml:space="preserve">
+    <value>First name</value>
+  </data>
+  <data name="Apellidos" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+  <data name="EjemploVariosTextos" xml:space="preserve">
+    <value>Several texts</value>
+  </data>
+  <data name="ImporteEurosDosDecimales" xml:space="preserve">
+    <value>Amount in euros with two decimals</value>
+  </data>
+  <data name="EjemploConBotones" xml:space="preserve">
+    <value>With buttons</value>
+  </data>
+  <data name="Boton" xml:space="preserve">
+    <value>Button</value>
+  </data>
+  <data name="CampoConBotonDelante" xml:space="preserve">
+    <value>Field with a button in front</value>
+  </data>
+  <data name="Buscar" xml:space="preserve">
+    <value>Search</value>
+  </data>
+</root>

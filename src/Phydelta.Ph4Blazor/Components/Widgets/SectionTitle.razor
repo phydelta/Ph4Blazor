@@ -1,0 +1,17 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.SectionTitle())"
+     style="@CombineStyle((string?)null)">
+  @if (Icon is not null)
+  {
+    <span class="@StyleProvider.SectionTitleIcon()" aria-hidden="true">@Icon</span>
+  }
+  <div class="@StyleProvider.SectionTitleBody()">
+    @RenderHeading
+    @if (Subtitle is not null || SubtitleContent is not null)
+    {
+      <p class="@StyleProvider.SectionTitleSubtitle()">@Subtitle@SubtitleContent</p>
+    }
+  </div>
+</div>

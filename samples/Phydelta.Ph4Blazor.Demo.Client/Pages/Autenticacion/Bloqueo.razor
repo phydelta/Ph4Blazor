@@ -1,0 +1,26 @@
+@page "/autenticacion/simple/bloqueo"
+@page "/autenticacion/tarjeta/bloqueo"
+@page "/autenticacion/dividido/bloqueo"
+@layout AuthDemoLayout
+@inject IStringLocalizer<Bloqueo> Localizador
+
+@* Locked session screen (#30). *@
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<LockScreenForm Model="Input" OnValidSubmit="Enviar" Message="@Mensaje" MessageColor="Color.Success"
+                UserName="Juan Pérez" AvatarSrc="@Assets[DemoImagenes.Avatar2]" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    protected override void OnInitialized() => Input ??= new();
+
+    [SupplyParameterFromForm(FormName = "lock-screen")]
+    private LockScreenModel? Input { get; set; }
+
+    private string? Mensaje { get; set; }
+
+    private void Enviar(LockScreenModel datos) => Mensaje = T["MensajeRecibido"];
+}

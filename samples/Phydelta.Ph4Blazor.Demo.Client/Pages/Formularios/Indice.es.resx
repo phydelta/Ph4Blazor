@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Formularios · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Formularios</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Controles del tema sobre los &lt;code&gt;Input*&lt;/code&gt; de Blazor y validación con las clases del tema. Cada página reproduce los ejemplos de formularios de la plantilla de referencia. Todos los formularios funcionan en Static SSR (se envían con un POST y los errores vienen en la respuesta) y con interactividad (se validan al cambiar cada campo). Guía en &lt;code&gt;docs/forms.md&lt;/code&gt;.</value>
+  </data>
+  <data name="Controles" xml:space="preserve">
+    <value>Controles</value>
+  </data>
+  <data name="ControlesDescripcion" xml:space="preserve">
+    <value>: &lt;code&gt;FormField&lt;/code&gt;, &lt;code&gt;FormInput&lt;/code&gt;, &lt;code&gt;FormTextArea&lt;/code&gt;, &lt;code&gt;FormNumber&lt;/code&gt;, &lt;code&gt;FormDate&lt;/code&gt;, &lt;code&gt;FormFile&lt;/code&gt;, &lt;code&gt;FormSelect&lt;/code&gt;, &lt;code&gt;FormRange&lt;/code&gt;, &lt;code&gt;InputQuantity&lt;/code&gt;, &lt;code&gt;InputPassword&lt;/code&gt; (Auto).</value>
+  </data>
+  <data name="Casillas" xml:space="preserve">
+    <value>Casillas y radios</value>
+  </data>
+  <data name="CasillasDescripcion" xml:space="preserve">
+    <value>: &lt;code&gt;FormCheck&lt;/code&gt;, &lt;code&gt;FormSwitch&lt;/code&gt;, &lt;code&gt;FormRadioGroup&lt;/code&gt;, &lt;code&gt;FormRadio&lt;/code&gt; (Static SSR).</value>
+  </data>
+  <data name="EtiquetasFlotantes" xml:space="preserve">
+    <value>Etiquetas flotantes</value>
+  </data>
+  <data name="EtiquetasFlotantesDescripcion" xml:space="preserve">
+    <value>: &lt;code&gt;FloatingLabel&lt;/code&gt; (Static SSR).</value>
+  </data>
+  <data name="GruposDeEntrada" xml:space="preserve">
+    <value>Grupos de entrada</value>
+  </data>
+  <data name="GruposDeEntradaDescripcion" xml:space="preserve">
+    <value>: &lt;code&gt;InputGroup&lt;/code&gt;, &lt;code&gt;InputGroupText&lt;/code&gt; (Static SSR).</value>
+  </data>
+  <data name="Disposicion" xml:space="preserve">
+    <value>Disposición</value>
+  </data>
+  <data name="DisposicionDescripcion" xml:space="preserve">
+    <value>: rejilla, formularios horizontales y en línea (Static SSR).</value>
+  </data>
+  <data name="Validacion" xml:space="preserve">
+    <value>Validación</value>
+  </data>
+  <data name="ValidacionDescripcion" xml:space="preserve">
+    <value>: &lt;code&gt;FieldValidationClasses&lt;/code&gt;, &lt;code&gt;FormValidationMessage&lt;/code&gt;, &lt;code&gt;FormValidationSummary&lt;/code&gt;, mensajes como tooltip y un validador propio (los dos: Static SSR y Auto).</value>
+  </data>
+  <data name="Asistente" xml:space="preserve">
+    <value>Asistente</value>
+  </data>
+  <data name="AsistenteDescripcion" xml:space="preserve">
+    <value>: &lt;code&gt;Wizard&lt;/code&gt;, &lt;code&gt;WizardStep&lt;/code&gt;, &lt;code&gt;WizardResetButton&lt;/code&gt;: formulario por pasos con validación por paso (Static SSR, un POST por paso, y Auto).</value>
+  </data>
+  <data name="SelectorDeFechas" xml:space="preserve">
+    <value>Selector de fechas</value>
+  </data>
+  <data name="SelectorDeFechasDescripcion" xml:space="preserve">
+    <value>: &lt;code&gt;DatePicker&lt;/code&gt;, &lt;code&gt;DateRangePicker&lt;/code&gt;, &lt;code&gt;DateCalendar&lt;/code&gt; (sustituyen a flatpickr; Auto, con controles nativos en Static SSR).</value>
+  </data>
+  <data name="SubidaDeFicheros" xml:space="preserve">
+    <value>Subida de ficheros</value>
+  </data>
+  <data name="SubidaDeFicherosDescripcion" xml:space="preserve">
+    <value>: &lt;code&gt;FileDropZone&lt;/code&gt;, sustituye a DropzoneJS (necesita interactividad; en Static SSR, &lt;code&gt;&amp;lt;input type="file"&amp;gt;&lt;/code&gt;).</value>
+  </data>
+  <data name="Valoracion" xml:space="preserve">
+    <value>Valoración</value>
+  </data>
+  <data name="ValoracionDescripcion" xml:space="preserve">
+    <value>: &lt;code&gt;Rating&lt;/code&gt;, sustituye a rater-js (Static SSR con radios nativos).</value>
+  </data>
+  <data name="Deslizador" xml:space="preserve">
+    <value>Deslizador</value>
+  </data>
+  <data name="DeslizadorDescripcion" xml:space="preserve">
+    <value>: &lt;code&gt;RangeSlider&lt;/code&gt; simple y doble, sustituye a noUiSlider (Static SSR con &lt;code&gt;form-range&lt;/code&gt; nativos).</value>
+  </data>
+  <data name="SelectAvanzado" xml:space="preserve">
+    <value>Select avanzado</value>
+  </data>
+  <data name="SelectAvanzadoDescripcion" xml:space="preserve">
+    <value>: &lt;code&gt;Select&lt;/code&gt; y &lt;code&gt;MultiSelect&lt;/code&gt; con búsqueda local y remota, grupos, etiquetas y virtualización (en Static SSR, &lt;code&gt;&amp;lt;select&amp;gt;&lt;/code&gt; nativo).</value>
+  </data>
+  <data name="Editor" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="EditorDescripcion" xml:space="preserve">
+    <value>: &lt;code&gt;TinyMceEditor&lt;/code&gt; (paquete &lt;code&gt;Phydelta.Ph4Blazor.Integrations.Editor&lt;/code&gt;), TinyMCE 8 con el aspecto del tema (en Static SSR, &lt;code&gt;&amp;lt;textarea&amp;gt;&lt;/code&gt; que se envía con el formulario).</value>
+  </data>
+</root>

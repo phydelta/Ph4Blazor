@@ -1,0 +1,4821 @@
+/*!
+ * Ph4Blazor · ph4blazor-compat.css
+ * Compatibility layer of the Bootstrap theme (Phydelta.Ph4Blazor.Themes.Bootstrap) for the Ph4Blazor extensions
+ * emitted by the components and by the core's IStyleProvider (Bootstrap5StyleProvider).
+ * MIT license (Ph4Blazor's).
+ */
+
+/*
+ * Rules of this stylesheet (see the package README):
+ *  - It goes AFTER bootstrap.min.css and only uses its variables (--bs-*): it adapts itself to light/dark
+ *    ([data-bs-theme], also in a container) and to whatever the user changes in them.
+ *  - Logical properties (inline-start/end, margin-inline…): the same stylesheet serves dir="ltr" and "rtl". Only the
+ *    transforms (translateX) need [dir="rtl"], because they have no logical version.
+ *  - It does not copy third-party SCSS: it reproduces the behavior by hand, with its own values (see THIRD-PARTY-NOTICES.md).
+ *  - Own variables with the --p4b- prefix, so that they do not clash with Bootstrap's or other themes' variables.
+ *  - Uses color-mix() (all current browsers since 2023).
+ */
+
+/* -------------------------------------------------------------------------- */
+/*  Variables generales                                                       */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  /* Height of the top navbar and width of the vertical one: 4rem and 15.875rem. */
+  --p4b-navbar-top-height: 4rem;
+  --p4b-navbar-vertical-width: 15.875rem;
+  --p4b-navbar-vertical-collapsed-width: 4rem;
+  /* Horizontal padding of the content next to the vertical navbar. */
+  --p4b-content-padding-x: 2.5rem;
+  /* Height of the footer of the content area (Ph4Footer): 4rem. */
+  --p4b-footer-height: 4rem;
+  /* Text and icons of the side menu (NavbarVertical). */
+  --p4b-navbar-vertical-font-size: 0.9375rem;
+  --p4b-navbar-vertical-label-font-size: 0.75rem;
+  --p4b-navbar-vertical-icon-size: 1.125rem;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Shades per theme color                                                   */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * Each theme color defines five variables (text, soft background, soft border, RGB and full color) that share
+ * the btn-subtle-* buttons, the p4b-badge-soft-* badges and the alert-subtle-*, alert-outline-* and
+ * p4b-alert-neutral-* alerts. The --bs-*-subtle and
+ * --bs-*-text-emphasis already change with dark mode, so nothing needs to be repeated for [data-bs-theme=dark].
+ */
+.btn-subtle-primary, .p4b-badge-soft-primary, .alert-subtle-primary, .alert-outline-primary, .p4b-alert-neutral-primary {
+  --p4b-tono-texto: var(--bs-primary-text-emphasis);
+  --p4b-tono-fondo: var(--bs-primary-bg-subtle);
+  --p4b-tono-borde: var(--bs-primary-border-subtle);
+  --p4b-tono-rgb: var(--bs-primary-rgb);
+  --p4b-tono-color: var(--bs-primary);
+}
+.btn-subtle-secondary, .p4b-badge-soft-secondary, .alert-subtle-secondary, .alert-outline-secondary, .p4b-alert-neutral-secondary {
+  --p4b-tono-texto: var(--bs-secondary-text-emphasis);
+  --p4b-tono-fondo: var(--bs-secondary-bg-subtle);
+  --p4b-tono-borde: var(--bs-secondary-border-subtle);
+  --p4b-tono-rgb: var(--bs-secondary-rgb);
+  --p4b-tono-color: var(--bs-secondary);
+}
+.btn-subtle-success, .p4b-badge-soft-success, .alert-subtle-success, .alert-outline-success, .p4b-alert-neutral-success {
+  --p4b-tono-texto: var(--bs-success-text-emphasis);
+  --p4b-tono-fondo: var(--bs-success-bg-subtle);
+  --p4b-tono-borde: var(--bs-success-border-subtle);
+  --p4b-tono-rgb: var(--bs-success-rgb);
+  --p4b-tono-color: var(--bs-success);
+}
+.btn-subtle-info, .p4b-badge-soft-info, .alert-subtle-info, .alert-outline-info, .p4b-alert-neutral-info {
+  --p4b-tono-texto: var(--bs-info-text-emphasis);
+  --p4b-tono-fondo: var(--bs-info-bg-subtle);
+  --p4b-tono-borde: var(--bs-info-border-subtle);
+  --p4b-tono-rgb: var(--bs-info-rgb);
+  --p4b-tono-color: var(--bs-info);
+}
+.btn-subtle-warning, .p4b-badge-soft-warning, .alert-subtle-warning, .alert-outline-warning, .p4b-alert-neutral-warning {
+  --p4b-tono-texto: var(--bs-warning-text-emphasis);
+  --p4b-tono-fondo: var(--bs-warning-bg-subtle);
+  --p4b-tono-borde: var(--bs-warning-border-subtle);
+  --p4b-tono-rgb: var(--bs-warning-rgb);
+  --p4b-tono-color: var(--bs-warning);
+}
+.btn-subtle-danger, .p4b-badge-soft-danger, .alert-subtle-danger, .alert-outline-danger, .p4b-alert-neutral-danger {
+  --p4b-tono-texto: var(--bs-danger-text-emphasis);
+  --p4b-tono-fondo: var(--bs-danger-bg-subtle);
+  --p4b-tono-borde: var(--bs-danger-border-subtle);
+  --p4b-tono-rgb: var(--bs-danger-rgb);
+  --p4b-tono-color: var(--bs-danger);
+}
+.btn-subtle-light, .p4b-badge-soft-light, .alert-subtle-light, .alert-outline-light, .p4b-alert-neutral-light {
+  --p4b-tono-texto: var(--bs-light-text-emphasis);
+  --p4b-tono-fondo: var(--bs-light-bg-subtle);
+  --p4b-tono-borde: var(--bs-light-border-subtle);
+  --p4b-tono-rgb: var(--bs-light-rgb);
+  --p4b-tono-color: var(--bs-light);
+}
+.btn-subtle-dark, .p4b-badge-soft-dark, .alert-subtle-dark, .alert-outline-dark, .p4b-alert-neutral-dark {
+  --p4b-tono-texto: var(--bs-dark-text-emphasis);
+  --p4b-tono-fondo: var(--bs-dark-bg-subtle);
+  --p4b-tono-borde: var(--bs-dark-border-subtle);
+  --p4b-tono-rgb: var(--bs-dark-rgb);
+  --p4b-tono-color: var(--bs-dark);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Botones btn-subtle-* (ButtonVariant.Subtle)                               */
+/* -------------------------------------------------------------------------- */
+
+/* Soft background and intense text of the color; on hover, the background moves to the soft border (more saturated). */
+[class*="btn-subtle-"] {
+  --bs-btn-color: var(--p4b-tono-texto);
+  --bs-btn-bg: var(--p4b-tono-fondo);
+  --bs-btn-border-color: var(--p4b-tono-fondo);
+  --bs-btn-hover-color: var(--p4b-tono-texto);
+  --bs-btn-hover-bg: var(--p4b-tono-borde);
+  --bs-btn-hover-border-color: var(--p4b-tono-borde);
+  --bs-btn-focus-shadow-rgb: var(--p4b-tono-rgb);
+  --bs-btn-active-color: var(--p4b-tono-texto);
+  --bs-btn-active-bg: var(--p4b-tono-borde);
+  --bs-btn-active-border-color: var(--p4b-tono-borde);
+  --bs-btn-disabled-color: var(--p4b-tono-texto);
+  --bs-btn-disabled-bg: var(--p4b-tono-fondo);
+  --bs-btn-disabled-border-color: var(--p4b-tono-fondo);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Insignias p4b-badge-soft + p4b-badge-soft-* (BadgeVariant.Soft)          */
+/* -------------------------------------------------------------------------- */
+
+/* Small caps, soft background, intense text and border of the color. Without a color: neutral shades. */
+.p4b-badge-soft {
+  text-transform: uppercase;
+  padding: 2px 8px;
+  color: var(--p4b-tono-texto, var(--bs-body-color));
+  background-color: var(--p4b-tono-fondo, var(--bs-secondary-bg));
+  border: var(--bs-border-width) solid var(--p4b-tono-borde, var(--bs-border-color));
+}
+
+.p4b-badge-soft .badge-label {
+  display: inline-block;
+  transform: translateY(0.0875rem);
+}
+
+.p4b-badge-soft[href]:hover,
+.p4b-badge-soft[href]:focus {
+  text-decoration: none;
+  color: var(--bs-emphasis-color);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Alertas alert-subtle-* (marcado escrito a mano u otros proveedores)       */
+/* -------------------------------------------------------------------------- */
+
+/* Bootstrap5StyleProvider uses alert-* (which in Bootstrap is already soft); this covers the markup with alert-subtle-*. */
+[class*="alert-subtle-"] {
+  --bs-alert-color: var(--p4b-tono-texto);
+  --bs-alert-bg: var(--p4b-tono-fondo);
+  --bs-alert-border-color: var(--p4b-tono-borde);
+  --bs-alert-link-color: var(--p4b-tono-texto);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  alert-outline-* and p4b-alert-neutral-* alerts (AlertVariant.Outline/Neutral)  */
+/* -------------------------------------------------------------------------- */
+
+/* Outline: transparent background, text and border in the full color. */
+[class*="alert-outline-"] {
+  --bs-alert-color: var(--p4b-tono-color);
+  --bs-alert-bg: transparent;
+  --bs-alert-border-color: var(--p4b-tono-color);
+  --bs-alert-link-color: var(--p4b-tono-texto);
+}
+
+/* Neutral: like outline, but with the theme's neutral border. */
+[class*="p4b-alert-neutral-"] {
+  --bs-alert-color: var(--p4b-tono-color);
+  --bs-alert-bg: transparent;
+  --bs-alert-border-color: var(--bs-border-color);
+  --bs-alert-link-color: var(--p4b-tono-texto);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Solid alerts (AlertVariant.Solid: alert-* + text-bg-*)                 */
+/* -------------------------------------------------------------------------- */
+
+/* text-bg-* sets the full background and the contrast text; the soft border of alert-* and the color of its links
+   would clash on that background, so they are matched to the background and the text. */
+.alert[class*="text-bg-"] {
+  --bs-alert-border-color: transparent;
+  --bs-alert-link-color: inherit;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Ph4Blazor color utilities (Color values of the core)            */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * Bootstrap has body, body-secondary, body-tertiary and text-body-emphasis; Ph4Blazor adds body-highlight
+ * (between normal and emphasis text), body-quaternary (lighter than tertiary) and bg-body-emphasis. They
+ * are computed on the element itself, so they respect a local [data-bs-theme].
+ */
+.text-body-highlight {
+  --bs-text-opacity: 1;
+  color: color-mix(in srgb, var(--bs-body-color) 50%, var(--bs-emphasis-color)) !important;
+}
+
+.text-body-quaternary {
+  --bs-text-opacity: 1;
+  color: rgba(var(--bs-body-color-rgb), 0.35) !important;
+}
+
+.bg-body-emphasis {
+  --bs-bg-opacity: 1;
+  background-color: rgba(var(--bs-body-bg-rgb), var(--bs-bg-opacity)) !important;
+}
+
+.bg-body-highlight {
+  --bs-bg-opacity: 1;
+  background-color: color-mix(in srgb, var(--bs-secondary-bg) 50%, var(--bs-body-bg)) !important;
+}
+
+.bg-body-quaternary {
+  --bs-bg-opacity: 1;
+  background-color: color-mix(in srgb, var(--bs-secondary-bg) 90%, var(--bs-emphasis-color)) !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Theme switch (ThemeToggle: theme-control-toggle / -label)          */
+/* -------------------------------------------------------------------------- */
+
+/* Round 2rem button: amber in light mode (moon) and the primary color in dark mode (sun). */
+.theme-control-toggle {
+  --p4b-theme-toggle-bg: rgba(var(--bs-warning-rgb), 0.24);
+  --p4b-theme-toggle-color: var(--bs-warning-text-emphasis);
+  --p4b-theme-toggle-hover-bg: var(--bs-warning);
+  --p4b-theme-toggle-hover-color: var(--bs-dark);
+  display: inline-block;
+}
+
+[data-bs-theme="dark"] .theme-control-toggle,
+.theme-control-toggle[data-bs-theme="dark"] {
+  --p4b-theme-toggle-bg: rgba(var(--bs-primary-rgb), 0.24);
+  --p4b-theme-toggle-color: var(--bs-primary-text-emphasis);
+  --p4b-theme-toggle-hover-bg: var(--bs-primary);
+  --p4b-theme-toggle-hover-color: var(--bs-white);
+}
+
+.theme-control-toggle .theme-control-toggle-label {
+  height: 2rem;
+  width: 2rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--p4b-theme-toggle-bg);
+  color: var(--p4b-theme-toggle-color);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.theme-control-toggle .theme-control-toggle-label:hover {
+  background-color: var(--p4b-theme-toggle-hover-bg);
+  color: var(--p4b-theme-toggle-hover-color);
+}
+
+.theme-control-toggle .theme-control-toggle-label:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+/* Narrow variant (pill 1rem high). */
+.theme-control-toggle.theme-control-toggle-slim .theme-control-toggle-label {
+  padding: 0 0.5rem;
+  height: 1rem;
+  width: auto;
+  border-radius: 50rem;
+}
+
+/* Markup with <input type="checkbox"> + <label>. */
+.theme-control-toggle .theme-control-toggle-input {
+  display: none;
+}
+.theme-control-toggle .theme-control-toggle-input:checked ~ .theme-control-toggle-dark,
+.theme-control-toggle .theme-control-toggle-input:not(:checked) ~ .theme-control-toggle-light {
+  display: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Avatares (avatar, avatar-s … avatar-5xl, avatar-name, estados, grupos)    */
+/* -------------------------------------------------------------------------- */
+
+.avatar {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  /* Default size (avatar-m) when none is given. */
+  height: var(--p4b-avatar-size, 2rem);
+  width: var(--p4b-avatar-size, 2rem);
+}
+
+.avatar img,
+.avatar .avatar-name {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.avatar img {
+  object-fit: cover;
+}
+
+/* Initials: centered with flex (valid in LTR and RTL), letter at ~1/1.9 of the size. */
+.avatar .avatar-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--bs-primary-text-emphasis);
+  background-color: var(--bs-primary-bg-subtle);
+  font-size: calc(var(--p4b-avatar-size, 2rem) / 1.9);
+  font-weight: 900;
+  line-height: 1.2;
+  text-transform: uppercase;
+  overflow: hidden;
+}
+
+.avatar .avatar-placeholder {
+  background: var(--bs-secondary-bg);
+}
+
+.avatar .avatar-emoji {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--p4b-avatar-size, 2rem);
+}
+
+.avatar .avatar-button {
+  background-color: var(--bs-secondary-bg) !important;
+  border: var(--bs-border-width) solid var(--bs-secondary-bg);
+  font-size: 12px;
+  transition: background-color 0.15s ease-in-out;
+}
+.avatar .avatar-button:hover,
+.avatar .avatar-button:focus {
+  background-color: var(--bs-tertiary-bg) !important;
+}
+
+.avatar:hover .overlay-icon {
+  opacity: 1;
+}
+
+/* Sizes: 24, 32, 40, 48, 56, 72, 96 and 150 px. */
+.avatar-s { --p4b-avatar-size: 1.5rem; --p4b-avatar-status: 6px; --p4b-avatar-status-border: 1px; --p4b-avatar-status-offset: 1px; }
+.avatar-m { --p4b-avatar-size: 2rem; --p4b-avatar-status: 8px; --p4b-avatar-status-border: 1px; --p4b-avatar-status-offset: 1px; }
+.avatar-l { --p4b-avatar-size: 2.5rem; --p4b-avatar-status: 9px; --p4b-avatar-status-border: 1px; --p4b-avatar-status-offset: 2px; }
+.avatar-xl { --p4b-avatar-size: 3rem; --p4b-avatar-status: 12px; --p4b-avatar-status-border: 2px; --p4b-avatar-status-offset: 1px; }
+.avatar-2xl { --p4b-avatar-size: 3.5rem; --p4b-avatar-status: 16px; --p4b-avatar-status-border: 2px; --p4b-avatar-status-offset: -3px; }
+.avatar-3xl { --p4b-avatar-size: 4.5rem; --p4b-avatar-status: 18px; --p4b-avatar-status-border: 3px; --p4b-avatar-status-offset: 0px; }
+.avatar-4xl { --p4b-avatar-size: 6rem; --p4b-avatar-status: 24px; --p4b-avatar-status-border: 3px; --p4b-avatar-status-offset: 3px; }
+.avatar-5xl { --p4b-avatar-size: 9.375rem; --p4b-avatar-status: 32px; --p4b-avatar-status-border: 4px; --p4b-avatar-status-offset: 8px; }
+
+/* Soft corners inside the avatar (rounded-soft) and no rounding (rounded-none). */
+.avatar .rounded-soft {
+  border-radius: calc(var(--p4b-avatar-size, 2rem) / 6) !important;
+}
+.avatar .rounded-none {
+  border-radius: 0 !important;
+}
+
+/* Border (avatar-bordered): thin in s/m, thicker in l/xl, with the background color to separate it. */
+.avatar-bordered img,
+.avatar-bordered .avatar-name {
+  border: 1px solid var(--bs-border-color-translucent);
+}
+.avatar-bordered.avatar-l img,
+.avatar-bordered.avatar-l .avatar-name {
+  border: 2px solid var(--bs-body-bg);
+}
+.avatar-bordered.avatar-xl img,
+.avatar-bordered.avatar-xl .avatar-name {
+  border: 3px solid var(--bs-body-bg);
+}
+
+/* Status dot (status-online/offline/away/do-not-disturb), in the bottom corner of the end side. */
+.avatar[class*="status-"]::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  border-radius: 100%;
+  height: var(--p4b-avatar-status, 8px);
+  width: var(--p4b-avatar-status, 8px);
+  border: var(--p4b-avatar-status-border, 1px) solid var(--bs-body-bg);
+  inset-inline-end: var(--p4b-avatar-status-offset, 1px);
+  bottom: var(--p4b-avatar-status-offset, 1px);
+}
+.avatar.status-online::before { background-color: var(--bs-success); }
+.avatar.status-offline::before { background-color: var(--bs-secondary); }
+.avatar.status-away::before { background-color: var(--bs-warning); }
+.avatar.status-do-not-disturb::before { background-color: var(--bs-danger); }
+
+/* Grupos solapados (avatar-group, avatar-group-dense). */
+.avatar-group {
+  display: flex;
+  flex-wrap: nowrap;
+}
+.avatar-group > :not(:first-child) {
+  margin-inline-start: -0.5rem;
+}
+.avatar-group > .avatar-3xl:not(:first-child) { margin-inline-start: -1rem; }
+.avatar-group > .avatar-4xl:not(:first-child) { margin-inline-start: -1.5rem; }
+.avatar-group > .avatar-5xl:not(:first-child) { margin-inline-start: -2rem; }
+
+.avatar-group-dense > .avatar-s:not(:first-child) { margin-inline-start: -0.6rem; }
+.avatar-group-dense > .avatar-m:not(:first-child) { margin-inline-start: -0.8rem; }
+.avatar-group-dense > .avatar-l:not(:first-child),
+.avatar-group-dense > .avatar-xl:not(:first-child),
+.avatar-group-dense > .avatar-2xl:not(:first-child) { margin-inline-start: -1rem; }
+.avatar-group-dense > .avatar-3xl:not(:first-child) { margin-inline-start: -1.5rem; }
+.avatar-group-dense > .avatar-4xl:not(:first-child) { margin-inline-start: -2.75rem; }
+.avatar-group-dense > .avatar-5xl:not(:first-child) { margin-inline-start: -4rem; }
+
+/* -------------------------------------------------------------------------- */
+/*  Shell (Ph4Layout: main > navbars + .content > .footer)                */
+/* -------------------------------------------------------------------------- */
+
+/* Content area without navbars; with them, the rules of each navbar shift it. It leaves room for the absolute footer. */
+.content {
+  position: relative;
+  min-height: 100vh;
+  padding: 2rem 1.5rem calc(var(--p4b-footer-height) + 2rem);
+}
+
+/* Footer (Ph4Footer): stuck to the bottom of .content (position-absolute is set by the provider). */
+.footer {
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 100%;
+  min-height: var(--p4b-footer-height);
+  padding: 0.5rem 1.5rem;
+  font-size: 0.875rem;
+  border-top: var(--bs-border-width) solid var(--bs-border-color);
+}
+@media (min-width: 992px) {
+  .footer {
+    padding-inline: var(--p4b-content-padding-x);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Navbar superior (navbar-top)                                              */
+/* -------------------------------------------------------------------------- */
+
+/* The basics for a usable layout; the full shell (combo, dual, slim…) will come with M3. */
+.navbar-top {
+  min-height: var(--p4b-navbar-top-height);
+  padding: 0 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--bs-body-color);
+  background: var(--bs-body-bg);
+  border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+}
+
+/* Logo and hamburger button (NavbarToggler) on the left, centered in the height of the bar. */
+.navbar-top .navbar-logo {
+  display: flex;
+  align-items: center;
+  min-height: var(--p4b-navbar-top-height);
+}
+
+.navbar-top .dropdown-menu {
+  margin-top: 0.5rem;
+}
+
+.navbar-top .navbar-toggler {
+  margin-inline-start: -0.5rem;
+}
+
+.navbar-top .navbar-nav-icons .nav-item {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-top .navbar-nav-icons .nav-link {
+  padding: 0.75rem 0.5rem;
+}
+
+.navbar-top .navbar-nav-icons .dropdown-menu {
+  position: absolute;
+}
+
+/* Page content under a fixed navbar-top (markup: nav.navbar-top ~ div.content). */
+.navbar-top ~ .content {
+  position: relative;
+  min-height: 100vh;
+  padding: calc(var(--p4b-navbar-top-height) + 2rem) 1.5rem calc(var(--p4b-footer-height) + 2rem);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Navbar vertical (navbar-vertical + navbar-expand-lg / -xl)                */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * On small screens the menu takes the full width under the top navbar (it expands with .collapse). From
+ * the navbar-expand-lg or -xl breakpoint on, it stays fixed on the start side and the content shifts. Only
+ * those two breakpoints are covered, the ones used by the library's layouts.
+ */
+.navbar-vertical {
+  position: fixed;
+  display: inline-block;
+  z-index: 1020;
+  top: var(--p4b-navbar-top-height);
+  padding: 0;
+  width: 100vw;
+  background: var(--bs-body-bg);
+}
+
+.navbar-vertical .navbar-vertical-line {
+  display: none;
+}
+
+.navbar-vertical .navbar-vertical-content {
+  padding: 1rem 0;
+  overflow-y: auto;
+  max-height: calc(100vh - var(--p4b-navbar-top-height));
+}
+
+.navbar-vertical .navbar-vertical-label {
+  margin: 1.5rem 0 0.5rem;
+  padding-inline-start: 1.5rem;
+  font-size: var(--p4b-navbar-vertical-label-font-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--bs-tertiary-color);
+}
+
+.navbar-vertical .navbar-nav {
+  flex-direction: column;
+  font-size: var(--p4b-navbar-vertical-font-size);
+  font-weight: 600;
+}
+
+.navbar-vertical .navbar-nav .nav-link {
+  display: flex;
+  align-items: center;
+  padding-block: 0.5rem;
+  padding-inline-start: 1.5rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--bs-secondary-color);
+}
+
+.navbar-vertical .navbar-nav .nav-link:hover {
+  color: var(--bs-emphasis-color);
+}
+
+.navbar-vertical .navbar-nav .nav-link.active {
+  color: var(--bs-primary);
+}
+
+.navbar-vertical .navbar-nav .nav-link.nav-link-disable {
+  color: var(--bs-tertiary-color);
+}
+
+/* Submenus: more indentation per level. */
+.navbar-vertical .navbar-nav .nav {
+  flex-flow: column nowrap;
+}
+.navbar-vertical .navbar-nav .nav .nav-link { padding-inline-start: 3.125rem; }
+.navbar-vertical .navbar-nav .nav .nav .nav-link { padding-inline-start: 3.875rem; }
+.navbar-vertical .navbar-nav .nav .nav .nav .nav-link { padding-inline-start: 4.625rem; }
+
+.navbar-vertical .nav-link-icon {
+  margin-inline-end: 0.625rem;
+  min-width: 16px;
+  text-align: center;
+  font-size: var(--p4b-navbar-vertical-icon-size);
+  line-height: 1;
+}
+
+/* Arrow of the dropdown groups (dropdown-indicator): rotates when opened; in RTL it points the other way. */
+.navbar-vertical .dropdown-indicator-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  min-width: 1rem;
+  margin-inline-start: -0.25rem;
+  color: var(--bs-tertiary-color);
+}
+.navbar-vertical .dropdown-indicator-icon {
+  transform: scale(0.8);
+  transition: transform 0.2s ease;
+}
+[dir="rtl"] .navbar-vertical .dropdown-indicator-icon {
+  transform: scale(0.8) rotate(180deg);
+}
+.navbar-vertical .dropdown-indicator[aria-expanded="true"] .dropdown-indicator-icon {
+  transform: rotate(90deg) scale(0.8);
+}
+[dir="rtl"] .navbar-vertical .dropdown-indicator[aria-expanded="true"] .dropdown-indicator-icon {
+  transform: rotate(-90deg) scale(0.8);
+}
+
+.navbar-vertical .navbar-vertical-footer {
+  display: none;
+}
+
+/* Expanded: fixed side bar. Same rules for -lg (≥ 992px) and -xl (≥ 1200px). */
+@media (min-width: 992px) {
+  .navbar-vertical.navbar-expand-lg {
+    width: var(--p4b-navbar-vertical-width);
+    height: calc(100vh - var(--p4b-navbar-top-height));
+    border-inline-end: var(--bs-border-width) solid var(--bs-border-color);
+    transition: width 0.2s ease;
+  }
+  .navbar-vertical.navbar-expand-lg .navbar-collapse {
+    width: 100%;
+    flex-direction: column;
+  }
+  .navbar-vertical.navbar-expand-lg .navbar-vertical-content {
+    width: 100%;
+  }
+  .navbar-vertical.navbar-expand-lg .navbar-nav .nav-link {
+    margin-inline: 0.75rem;
+    padding-inline-start: 1rem;
+    border-radius: var(--bs-border-radius-lg);
+  }
+  .navbar-vertical.navbar-expand-lg .navbar-nav .nav .nav-link { padding-inline-start: 2.5rem; }
+  .navbar-vertical.navbar-expand-lg .navbar-nav .nav .nav .nav-link { padding-inline-start: 3.25rem; }
+  .navbar-vertical.navbar-expand-lg .navbar-nav .nav .nav .nav .nav-link { padding-inline-start: 4rem; }
+  .navbar-vertical.navbar-expand-lg .navbar-nav .nav-link:hover {
+    background-color: var(--bs-tertiary-bg);
+  }
+  .navbar-vertical.navbar-expand-lg ~ .navbar-top .navbar-toggler {
+    display: none;
+  }
+  .navbar-vertical.navbar-expand-lg ~ .navbar-top ~ .content,
+  .navbar-vertical.navbar-expand-lg ~ .content {
+    margin-inline-start: var(--p4b-navbar-vertical-width);
+    padding-inline: var(--p4b-content-padding-x);
+  }
+
+  /* Collapsed menu (html.navbar-vertical-collapsed, set by ThemeInitScript): icons only. */
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg {
+    width: var(--p4b-navbar-vertical-collapsed-width);
+  }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .navbar-vertical-label,
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .nav-link-text,
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .dropdown-indicator-icon-wrapper {
+    display: none;
+  }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .navbar-vertical-line {
+    display: block;
+    margin-inline: 1rem;
+  }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg ~ .navbar-top ~ .content,
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg ~ .content {
+    margin-inline-start: var(--p4b-navbar-vertical-collapsed-width);
+  }
+}
+
+@media (min-width: 1200px) {
+  .navbar-vertical.navbar-expand-xl {
+    width: var(--p4b-navbar-vertical-width);
+    height: calc(100vh - var(--p4b-navbar-top-height));
+    border-inline-end: var(--bs-border-width) solid var(--bs-border-color);
+    transition: width 0.2s ease;
+  }
+  .navbar-vertical.navbar-expand-xl .navbar-collapse {
+    width: 100%;
+    flex-direction: column;
+  }
+  .navbar-vertical.navbar-expand-xl .navbar-vertical-content {
+    width: 100%;
+  }
+  .navbar-vertical.navbar-expand-xl .navbar-nav .nav-link {
+    margin-inline: 0.75rem;
+    padding-inline-start: 1rem;
+    border-radius: var(--bs-border-radius-lg);
+  }
+  .navbar-vertical.navbar-expand-xl .navbar-nav .nav .nav-link { padding-inline-start: 2.5rem; }
+  .navbar-vertical.navbar-expand-xl .navbar-nav .nav .nav .nav-link { padding-inline-start: 3.25rem; }
+  .navbar-vertical.navbar-expand-xl .navbar-nav .nav .nav .nav .nav-link { padding-inline-start: 4rem; }
+  .navbar-vertical.navbar-expand-xl .navbar-nav .nav-link:hover {
+    background-color: var(--bs-tertiary-bg);
+  }
+  .navbar-vertical.navbar-expand-xl ~ .navbar-top .navbar-toggler {
+    display: none;
+  }
+  .navbar-vertical.navbar-expand-xl ~ .navbar-top ~ .content,
+  .navbar-vertical.navbar-expand-xl ~ .content {
+    margin-inline-start: var(--p4b-navbar-vertical-width);
+    padding-inline: var(--p4b-content-padding-x);
+  }
+
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl {
+    width: var(--p4b-navbar-vertical-collapsed-width);
+  }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .navbar-vertical-label,
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .nav-link-text,
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .dropdown-indicator-icon-wrapper {
+    display: none;
+  }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .navbar-vertical-line {
+    display: block;
+    margin-inline: 1rem;
+  }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl ~ .navbar-top ~ .content,
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl ~ .content {
+    margin-inline-start: var(--p4b-navbar-vertical-collapsed-width);
+  }
+}
+
+/* NavbarVertical (#26): the groups are buttons; their child list folds with Bootstrap's .collapse/.show. */
+.navbar-vertical .navbar-vertical-content {
+  overflow-x: hidden;
+}
+.navbar-vertical .nav-link.dropdown-indicator {
+  cursor: pointer;
+}
+/* The groups are buttons: they take the available width minus their margins (with width: 100% they overflowed the menu and
+   a horizontal scrollbar appeared). */
+.navbar-vertical .nav-link.dropdown-indicator {
+  width: -webkit-fill-available;
+  width: -moz-available;
+  width: stretch;
+}
+.navbar-vertical .nav-link > .d-flex {
+  width: 100%;
+  min-width: 0;
+}
+.navbar-vertical .nav-link-badge {
+  margin-inline-start: auto !important;
+}
+.navbar-vertical .navbar-vertical-toggle {
+  height: 3rem;
+  padding-inline: 1.5rem;
+  font-size: var(--p4b-navbar-vertical-font-size);
+  color: var(--bs-secondary-color);
+}
+.navbar-vertical .navbar-vertical-toggle:hover {
+  color: var(--bs-emphasis-color);
+}
+
+/*
+ * With the fixed bar (navbar-expand-lg / -xl): footer with the collapse button. Collapsed (html.navbar-vertical-collapsed) only the icons remain and
+ * on hover over an item, a floating panel with its title and children appears beside it.
+ */
+@media (min-width: 992px) {
+  .navbar-vertical.navbar-expand-lg .navbar-vertical-footer {
+    position: absolute;
+    display: flex;
+    inset-inline: 0;
+    bottom: 0;
+    background: inherit;
+    border-top: var(--bs-border-width) solid var(--bs-border-color);
+  }
+  .navbar-vertical.navbar-expand-lg .navbar-vertical-content {
+    max-height: calc(100vh - var(--p4b-navbar-top-height) - 3rem);
+  }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .navbar-vertical-content { overflow: visible; }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .navbar-vertical-footer-text,
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .nav-link-badge,
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .parent-wrapper.label-1 { display: none; }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .navbar-vertical-toggle { padding-inline: 1.5rem 0; }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .nav-item-wrapper { position: relative; }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .nav-link.label-1 { width: auto; }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .dropdown-indicator.label-1 { pointer-events: none; }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .nav-item-wrapper:hover > .nav-link.label-1 { background-color: var(--bs-tertiary-bg); }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .nav-item-wrapper:hover > .parent-wrapper.label-1,
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .nav-item-wrapper:hover .nav-link-text-wrapper {
+    position: absolute;
+    z-index: 1030;
+    display: block;
+    top: 0;
+    inset-inline-start: calc(100% - 0.25rem);
+    padding-inline-start: 0.75rem;
+  }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .nav-item-wrapper:hover > .parent-wrapper.label-1 > .parent,
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .nav-item-wrapper:hover .nav-link-text-wrapper > .nav-link-text {
+    display: block;
+    width: 14rem;
+    padding-block: 0 0.5rem;
+    background-color: var(--bs-body-bg);
+    border: var(--bs-border-width) solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius-lg);
+    box-shadow: var(--bs-box-shadow);
+  }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .nav-item-wrapper:hover .nav-link-text-wrapper > .nav-link-text {
+    padding: 0.75rem 1rem;
+    color: var(--bs-emphasis-color);
+  }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .nav-item-wrapper:hover .collapsed-nav-item-title {
+    display: block !important;
+    margin-bottom: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+    color: var(--bs-emphasis-color);
+  }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .nav-item-wrapper:hover .parent-wrapper .nav-link-text { display: block; }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .nav-item-wrapper:hover .parent-wrapper .dropdown-indicator-icon-wrapper { display: flex; }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .nav-item-wrapper:hover .parent-wrapper .nav-link {
+    margin-inline: 0.5rem;
+    padding-inline-start: 1rem;
+  }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .nav-item-wrapper:hover .parent-wrapper .nav .nav .nav-link { padding-inline-start: 2rem; }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg .nav-item-wrapper:hover .parent-wrapper .nav .nav .nav .nav-link { padding-inline-start: 3rem; }
+}
+@media (min-width: 1200px) {
+  .navbar-vertical.navbar-expand-xl .navbar-vertical-footer {
+    position: absolute;
+    display: flex;
+    inset-inline: 0;
+    bottom: 0;
+    background: inherit;
+    border-top: var(--bs-border-width) solid var(--bs-border-color);
+  }
+  .navbar-vertical.navbar-expand-xl .navbar-vertical-content {
+    max-height: calc(100vh - var(--p4b-navbar-top-height) - 3rem);
+  }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .navbar-vertical-content { overflow: visible; }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .navbar-vertical-footer-text,
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .nav-link-badge,
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .parent-wrapper.label-1 { display: none; }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .navbar-vertical-toggle { padding-inline: 1.5rem 0; }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .nav-item-wrapper { position: relative; }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .nav-link.label-1 { width: auto; }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .dropdown-indicator.label-1 { pointer-events: none; }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .nav-item-wrapper:hover > .nav-link.label-1 { background-color: var(--bs-tertiary-bg); }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .nav-item-wrapper:hover > .parent-wrapper.label-1,
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .nav-item-wrapper:hover .nav-link-text-wrapper {
+    position: absolute;
+    z-index: 1030;
+    display: block;
+    top: 0;
+    inset-inline-start: calc(100% - 0.25rem);
+    padding-inline-start: 0.75rem;
+  }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .nav-item-wrapper:hover > .parent-wrapper.label-1 > .parent,
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .nav-item-wrapper:hover .nav-link-text-wrapper > .nav-link-text {
+    display: block;
+    width: 14rem;
+    padding-block: 0 0.5rem;
+    background-color: var(--bs-body-bg);
+    border: var(--bs-border-width) solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius-lg);
+    box-shadow: var(--bs-box-shadow);
+  }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .nav-item-wrapper:hover .nav-link-text-wrapper > .nav-link-text {
+    padding: 0.75rem 1rem;
+    color: var(--bs-emphasis-color);
+  }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .nav-item-wrapper:hover .collapsed-nav-item-title {
+    display: block !important;
+    margin-bottom: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+    color: var(--bs-emphasis-color);
+  }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .nav-item-wrapper:hover .parent-wrapper .nav-link-text { display: block; }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .nav-item-wrapper:hover .parent-wrapper .dropdown-indicator-icon-wrapper { display: flex; }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .nav-item-wrapper:hover .parent-wrapper .nav-link {
+    margin-inline: 0.5rem;
+    padding-inline-start: 1rem;
+  }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .nav-item-wrapper:hover .parent-wrapper .nav .nav .nav-link { padding-inline-start: 2rem; }
+  .navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl .nav-item-wrapper:hover .parent-wrapper .nav .nav .nav .nav-link { padding-inline-start: 3rem; }
+}
+
+/* Dark appearance (data-navbar-appearance="darker"): the bar uses the dark mode palette also in light mode. */
+.navbar-vertical[data-navbar-appearance="darker"] {
+  background-color: var(--bs-gray-900);
+  border-color: var(--bs-gray-800) !important;
+  --bs-border-color: var(--bs-gray-800);
+}
+.navbar-vertical[data-navbar-appearance="darker"] .navbar-nav .nav-link,
+.navbar-vertical[data-navbar-appearance="darker"] .navbar-vertical-toggle {
+  color: var(--bs-gray-400);
+}
+.navbar-vertical[data-navbar-appearance="darker"] .navbar-nav .nav-link:hover,
+.navbar-vertical[data-navbar-appearance="darker"] .navbar-vertical-toggle:hover {
+  color: var(--bs-white);
+  background-color: var(--bs-gray-800);
+}
+.navbar-vertical[data-navbar-appearance="darker"] .navbar-nav .nav-link.active {
+  color: var(--bs-white);
+}
+.navbar-vertical[data-navbar-appearance="darker"] .navbar-vertical-label {
+  color: var(--bs-gray-500);
+}
+
+/* Hamburger button (NavbarToggler): three lines with a single element. */
+/* Bootstrap hides .navbar-toggler inside .navbar-expand; the top bar's one is visible up to the breakpoint
+   of the side menu (from there on it is hidden by the navbar-vertical.navbar-expand-lg / -xl rules). */
+.navbar-top .navbar-toggler.navbar-toggler-humburger-icon,
+.navbar-toggler-humburger-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+}
+.navbar-toggler-humburger-icon:focus {
+  box-shadow: none;
+}
+.navbar-toggle-icon {
+  position: relative;
+  display: block;
+  width: 1.125rem;
+  height: 2px;
+}
+.navbar-toggle-icon .toggle-line,
+.navbar-toggle-icon::before,
+.navbar-toggle-icon::after {
+  position: absolute;
+  inset-inline-start: 0;
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 1px;
+  background-color: currentColor;
+  content: "";
+}
+.navbar-toggle-icon::before { top: -6px; }
+.navbar-toggle-icon .toggle-line { top: 0; }
+.navbar-toggle-icon::after { top: 6px; }
+
+/* -------------------------------------------------------------------------- */
+/*  Contained offcanvas (p4b-offcanvas, without Bootstrap's JS)               */
+/* -------------------------------------------------------------------------- */
+
+/* Absolute panel inside .p4b-offcanvas-container that slides in when .show is added. */
+.p4b-offcanvas-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.p4b-offcanvas {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 10;
+  overflow: auto;
+  transition: transform 0.3s ease-in-out;
+}
+
+.p4b-offcanvas.p4b-offcanvas-fixed {
+  position: fixed;
+  inset-inline-start: 0;
+  transform: translateX(-100%);
+}
+
+.p4b-offcanvas.p4b-offcanvas-start {
+  inset-inline-start: 0;
+  transform: translateX(-100%);
+}
+
+.p4b-offcanvas.p4b-offcanvas-end {
+  inset-inline-end: 0;
+  transform: translateX(100%);
+}
+
+/* translateX is not logical: in RTL the start side is on the right. */
+[dir="rtl"] .p4b-offcanvas.p4b-offcanvas-fixed,
+[dir="rtl"] .p4b-offcanvas.p4b-offcanvas-start {
+  transform: translateX(100%);
+}
+[dir="rtl"] .p4b-offcanvas.p4b-offcanvas-end {
+  transform: translateX(-100%);
+}
+
+.p4b-offcanvas.p4b-offcanvas-top {
+  transform: translateY(-100%);
+}
+
+.p4b-offcanvas.p4b-offcanvas-bottom {
+  transform: translateY(100%);
+}
+
+.p4b-offcanvas.show,
+[dir="rtl"] .p4b-offcanvas.show {
+  transform: none;
+}
+
+.p4b-offcanvas.show ~ .p4b-offcanvas-backdrop {
+  position: fixed;
+  top: var(--p4b-navbar-top-height);
+  inset-inline-start: 0;
+  z-index: 8;
+  height: 100vh;
+  width: 100vw;
+  background: rgba(var(--bs-black-rgb), 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p4b-offcanvas,
+  .navbar-vertical,
+  .navbar-vertical .dropdown-indicator-icon,
+  .theme-control-toggle .theme-control-toggle-label {
+    transition: none;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Indicadores (icon-indicator, -sm, -number, -<color>: componente Indicator) */
+/* -------------------------------------------------------------------------- */
+
+/* Color dot in the top corner of the element's end side (e.g. a nav-link with its icon). */
+.icon-indicator {
+  position: relative;
+}
+.icon-indicator::before {
+  content: "";
+  position: absolute;
+  top: 0.0625rem;
+  inset-inline-end: -0.1875rem;
+  height: 1.1875rem;
+  width: 1.1875rem;
+  border-radius: 50%;
+  background-color: var(--p4b-indicator-color, var(--bs-primary));
+}
+/* Small dot, no number: further in, over the corner of the icon of a nav-link with px-2. */
+.icon-indicator-sm::before {
+  top: 0.5rem;
+  inset-inline-end: 0.5625rem;
+  height: 0.5rem;
+  width: 0.5rem;
+}
+/* Number centered over the dot. */
+.icon-indicator-number {
+  position: absolute;
+  top: 0.15625rem;
+  inset-inline-end: -0.09375rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1rem;
+  width: 1rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--bs-white);
+}
+.icon-indicator-primary { --p4b-indicator-color: var(--bs-primary); }
+.icon-indicator-secondary { --p4b-indicator-color: var(--bs-secondary); }
+.icon-indicator-success { --p4b-indicator-color: var(--bs-success); }
+.icon-indicator-info { --p4b-indicator-color: var(--bs-info); }
+.icon-indicator-warning { --p4b-indicator-color: var(--bs-warning); }
+.icon-indicator-danger { --p4b-indicator-color: var(--bs-danger); }
+.icon-indicator-light { --p4b-indicator-color: var(--bs-light); }
+.icon-indicator-dark { --p4b-indicator-color: var(--bs-dark); }
+
+/* -------------------------------------------------------------------------- */
+/*  Collapse, Accordion and Nav/Tabs (#14)                                      */
+/* -------------------------------------------------------------------------- */
+
+/* p4b-nav-segmented: bar with background and border; the active item is a light pill with the primary color.
+   Items share the width. */
+.p4b-nav-segmented {
+  background: var(--bs-tertiary-bg);
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: 0.5rem;
+}
+.p4b-nav-segmented .nav-item {
+  flex: 1;
+}
+.p4b-nav-segmented .nav-link {
+  width: 100%;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--bs-tertiary-color);
+  background: none;
+  border: 0;
+  border-radius: 0.5rem;
+}
+.p4b-nav-segmented .nav-link:hover,
+.p4b-nav-segmented .nav-link:focus {
+  color: var(--bs-emphasis-color);
+}
+.p4b-nav-segmented .nav-link.active {
+  color: var(--bs-primary);
+  background: var(--bs-body-bg);
+  border-inline: var(--bs-border-width) solid var(--bs-border-color);
+}
+.p4b-nav-segmented .nav-item:first-child .nav-link.active {
+  border-inline-start: 0;
+}
+.p4b-nav-segmented .nav-item:last-child .nav-link.active {
+  border-inline-end: 0;
+}
+.p4b-nav-segmented .nav-link.disabled,
+.p4b-nav-segmented .nav-link:disabled {
+  color: var(--bs-secondary-color);
+  opacity: 0.65;
+}
+
+/* AccordionItem in Static SSR: native <details>/<summary> (IStyleProvider.AccordionSummary). The button is rendered
+   always closed (collapsed); with [open] it takes the open look of .accordion-button:not(.collapsed). */
+.p4b-accordion-summary {
+  display: block;
+  list-style: none;
+}
+.p4b-accordion-summary::-webkit-details-marker {
+  display: none;
+}
+[open] > .p4b-accordion-summary > .accordion-button.collapsed {
+  color: var(--bs-accordion-active-color);
+  background-color: var(--bs-accordion-active-bg);
+  box-shadow: inset 0 calc(-1 * var(--bs-accordion-border-width)) 0 var(--bs-accordion-border-color);
+}
+[open] > .p4b-accordion-summary > .accordion-button.collapsed::after {
+  background-image: var(--bs-accordion-btn-active-icon);
+  transform: var(--bs-accordion-btn-icon-transform);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Dropdown (#15): menu button without arrow (dropdown-caret-none)            */
+/* -------------------------------------------------------------------------- */
+
+.dropdown-caret-none::after,
+.dropdown-caret-none::before {
+  display: none !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Tooltip and Popover (#16): light-background tooltip (tooltip-light)           */
+/* -------------------------------------------------------------------------- */
+
+/* The content background is changed, and also the arrow and the text so that it is readable. */
+.tooltip-light {
+  --bs-tooltip-bg: var(--bs-body-bg);
+  --bs-tooltip-color: var(--bs-body-color);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Modal, Offcanvas and Toast (#17): contained side panel                   */
+/*  (p4b-offcanvas, OffcanvasVariant.Contained)                             */
+/* -------------------------------------------------------------------------- */
+
+.p4b-offcanvas-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.p4b-offcanvas {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 10;
+  overflow: auto;
+  transition: transform 0.3s ease-in-out;
+}
+.p4b-offcanvas.p4b-offcanvas-fixed {
+  position: fixed;
+}
+.p4b-offcanvas.p4b-offcanvas-start,
+.p4b-offcanvas.p4b-offcanvas-fixed {
+  inset-inline-start: 0;
+  transform: translateX(-100%);
+}
+.p4b-offcanvas.p4b-offcanvas-end {
+  inset-inline-end: 0;
+  transform: translateX(100%);
+}
+[dir="rtl"] .p4b-offcanvas.p4b-offcanvas-start,
+[dir="rtl"] .p4b-offcanvas.p4b-offcanvas-fixed {
+  transform: translateX(100%);
+}
+[dir="rtl"] .p4b-offcanvas.p4b-offcanvas-end {
+  transform: translateX(-100%);
+}
+.p4b-offcanvas.p4b-offcanvas-top {
+  transform: translateY(-100%);
+}
+.p4b-offcanvas.p4b-offcanvas-bottom {
+  transform: translateY(100%);
+}
+.p4b-offcanvas.show {
+  transform: none;
+}
+.p4b-offcanvas.show ~ .p4b-offcanvas-backdrop {
+  position: fixed;
+  top: var(--p4b-navbar-top-height);
+  inset-inline-start: 0;
+  z-index: 8;
+  width: 100vw;
+  height: 100vh;
+  background-color: color-mix(in srgb, var(--bs-black) 10%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .p4b-offcanvas {
+    transition: none;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Carousel, Scrollspy and Lightbox (#18): styled carousel (theme-slider), */
+/*  pause button (p4b-carousel-pause) and enlarged image (p4b-lightbox-media) */
+/* -------------------------------------------------------------------------- */
+
+/* Round controls that appear with the pointer or focus. */
+.theme-slider .carousel-control-prev,
+.theme-slider .carousel-control-next {
+  top: 50%;
+  bottom: auto;
+  width: 3rem;
+  height: 3rem;
+  color: var(--bs-tertiary-color);
+  background: var(--bs-body-bg);
+  border-radius: 50%;
+  box-shadow: 0 4px 80px 84px rgba(83, 83, 83, 0.02);
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 0.4s ease-in-out;
+}
+.theme-slider:hover .carousel-control-prev,
+.theme-slider:hover .carousel-control-next,
+.theme-slider:focus-within .carousel-control-prev,
+.theme-slider:focus-within .carousel-control-next {
+  color: var(--bs-tertiary-color);
+  opacity: 0.5;
+}
+.theme-slider .carousel-control-prev:hover,
+.theme-slider .carousel-control-prev:focus,
+.theme-slider .carousel-control-next:hover,
+.theme-slider .carousel-control-next:focus {
+  color: var(--bs-tertiary-color);
+  opacity: 1;
+}
+.theme-slider .carousel-control-prev {
+  inset-inline-start: 0.5rem;
+}
+.theme-slider .carousel-control-next {
+  inset-inline-end: 0.5rem;
+}
+
+/* Pauses or resumes a carousel that advances on its own (WCAG 2.2.2); the first control of the carousel. */
+.p4b-carousel-pause {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.45);
+  border: 0;
+  border-radius: 50%;
+  opacity: 0.6;
+  transition: opacity 0.15s ease;
+}
+.p4b-carousel-pause:hover,
+.p4b-carousel-pause:focus-visible {
+  opacity: 1;
+}
+
+/* Lightbox: the enlarged image or video fits in the window (the modal goes full screen). */
+.p4b-lightbox-media {
+  max-height: calc(100vh - 8rem);
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-slider .carousel-control-prev,
+  .theme-slider .carousel-control-next,
+  .p4b-carousel-pause {
+    transition: none;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Top navbar: narrow, horizontal, combo and dual (NavbarTop, #27)      */
+/* -------------------------------------------------------------------------- */
+
+/* Ph4Blazor utilities used by the top menu markup. */
+.flex-between-center { display: flex; justify-content: space-between; align-items: center; }
+.fs-8 { font-size: 1rem; }
+.scrollbar { overflow: auto; }
+
+/* Height according to the shape: ThemeInitScript sets data-navbar-horizontal-shape on <html>. */
+:root[data-navbar-horizontal-shape="slim"] {
+  --p4b-navbar-top-height: 1.7rem;
+}
+
+/* Forma estrecha (navbar-slim). */
+.navbar-top.navbar-slim {
+  font-size: 0.75rem;
+}
+.navbar-top.navbar-slim .navbar-logo {
+  height: var(--p4b-navbar-top-height);
+}
+.navbar-top.navbar-slim .navbar-toggler.navbar-toggler-humburger-icon {
+  height: 1rem;
+}
+.navbar-top.navbar-slim .navbar-brand {
+  margin-bottom: 0;
+  padding: 0;
+  font-size: larger;
+}
+.navbar-top.navbar-slim .nav-link,
+.navbar-top.navbar-slim .navbar-nav-icons > .nav-item > .nav-link {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+/* Dark appearance of the top bar. */
+.navbar-top[data-navbar-appearance="darker"] {
+  background-color: var(--bs-gray-900);
+  border-bottom-color: var(--bs-gray-800);
+  color: var(--bs-gray-400);
+  --bs-nav-link-color: var(--bs-gray-400);
+  --bs-nav-link-hover-color: var(--bs-white);
+}
+.navbar-top[data-navbar-appearance="darker"] .navbar-brand,
+.navbar-top[data-navbar-appearance="darker"] .navbar-brand * {
+  color: var(--bs-gray-100) !important;
+}
+.navbar-top[data-navbar-appearance="darker"] .navbar-nav-top > .nav-item > .nav-link:hover,
+.navbar-top[data-navbar-appearance="darker"] .navbar-nav-top > .nav-item > .nav-link.show {
+  background-color: var(--bs-gray-800);
+}
+
+/* Top menu (NavbarTopMenu). */
+.navbar-nav-top .nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--bs-border-radius);
+}
+.navbar-nav-top .nav-link:hover,
+.navbar-nav-top .nav-link.show {
+  background-color: var(--bs-tertiary-bg);
+}
+.navbar-nav-top .nav-link.dropdown-toggle::after {
+  margin-inline-start: 0.375rem;
+}
+.navbar-nav-top .dropdown-menu .dropdown-toggle::after {
+  display: none;
+}
+.navbar-nav-top .dropdown-item {
+  font-weight: 600;
+}
+.navbar-nav-top .dropdown-item-wrapper {
+  display: flex;
+  align-items: center;
+}
+.navbar-nav-top .dropdown-item:not(.dropdown-toggle) .dropdown-item-wrapper {
+  padding-inline-start: 1rem;
+}
+.navbar-nav-top .dropdown-indicator-icon {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-end: 0.25rem;
+  transition: transform 0.2s ease;
+}
+[dir="rtl"] .navbar-nav-top .dropdown-indicator-icon svg {
+  transform: scaleX(-1);
+}
+.navbar-nav-top .dropdown-menu [aria-expanded="true"] .dropdown-indicator-icon {
+  transform: rotate(90deg);
+}
+[dir="rtl"] .navbar-nav-top .dropdown-menu [aria-expanded="true"] .dropdown-indicator-icon {
+  transform: rotate(-90deg);
+}
+.navbar-nav-top .nav-link > .fs-8,
+.navbar-nav-top .dropdown-item-wrapper .me-2,
+.navbar-nav-top .dropdown-item-group > .me-2 {
+  display: inline-flex;
+  line-height: 1;
+}
+/* Submenus on small screens: inside the panel, indented. */
+.navbar-nav-top .dropdown-menu .dropdown-menu {
+  border: 0;
+  box-shadow: none;
+  padding-block: 0;
+  padding-inline-start: 1rem;
+}
+
+/* Menu panel on small screens (below navbar-expand-lg/-xl). */
+.navbar-top .navbar-top-collapse.show {
+  max-height: calc(100vh - var(--p4b-navbar-top-height));
+  overflow: auto;
+  padding-bottom: 1rem;
+}
+
+/* Mega menu. */
+.dropdown-menu-card .dropdown-item-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.dropdown-menu-card .dropdown-item-title {
+  margin-bottom: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dropdown-menu-card .dropdown-link {
+  display: block;
+  padding: 0.25rem 1.5rem;
+  color: var(--bs-body-color);
+  text-decoration: none;
+  border-radius: var(--bs-border-radius);
+}
+.dropdown-menu-card .dropdown-link:hover {
+  background-color: var(--bs-tertiary-bg);
+}
+.dropdown-menu-card .dropdown-link.active {
+  color: var(--bs-primary);
+}
+
+/* Combo: copy of the top menu inside the side panel on small screens. */
+.move-container .navbar-vertical-divider {
+  padding: 0.5rem 1.5rem;
+}
+.move-container .navbar-vertical-hr {
+  margin: 0;
+}
+.move-container .navbar-nav-top {
+  padding-inline: 1.5rem;
+}
+
+/* Dual: dos filas. */
+.dual-nav-first-layer {
+  min-height: 4rem;
+}
+
+/* Expanded bar (horizontal, combo and dual). Same rules for -lg (>= 992px) and -xl (>= 1200px). Those of
+   .navbar-nav-top apply to any expanded navbar, not only .navbar-top: NavbarTopMenu can be used standalone. */
+@media (min-width: 992px) {
+  .navbar-top.navbar-expand-lg {
+    padding-inline: var(--p4b-content-padding-x);
+  }
+  .navbar-top.navbar-expand-lg .navbar-toggler.navbar-toggler-humburger-icon {
+    display: none;
+  }
+  .navbar-top.navbar-expand-lg ~ .content {
+    padding-inline: var(--p4b-content-padding-x);
+  }
+  .navbar-expand-lg .navbar-nav-top .dropdown-menu {
+    min-width: 13rem;
+  }
+  .navbar-expand-lg .navbar-nav-top .dropdown-menu .dropdown {
+    position: relative;
+  }
+  .navbar-expand-lg .navbar-nav-top .dropdown-menu .dropdown > .dropdown-menu {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 100%;
+    margin-top: calc(-1 * var(--bs-dropdown-padding-y, 0.5rem));
+    padding: var(--bs-dropdown-padding-y, 0.5rem) 0;
+    border: var(--bs-border-width) solid var(--bs-border-color);
+    box-shadow: var(--bs-box-shadow-sm);
+  }
+  .navbar-expand-lg .navbar-nav-top .dropdown-menu .dropdown-inside > .dropdown-menu {
+    position: static;
+    margin: 0;
+    padding-block: 0;
+    padding-inline-start: 1rem;
+    border: 0;
+    box-shadow: none;
+  }
+  .navbar-expand-lg .navbar-nav-top .dropdown-toggle > .dropdown-item-wrapper {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+  .navbar-expand-lg .navbar-nav-top .dropdown-menu [aria-expanded="true"] .dropdown-indicator-icon {
+    transform: none;
+  }
+  .navbar-expand-lg .navbar-nav-top .dropdown-inside > .dropdown-item .dropdown-indicator-icon {
+    transform: rotate(90deg);
+  }
+  .navbar-expand-lg .navbar-nav-top .dropdown-inside > [aria-expanded="true"] .dropdown-indicator-icon {
+    transform: rotate(-90deg);
+  }
+  .navbar-expand-lg .navbar-nav-top .dropdown-menu-card {
+    min-width: 550px;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+  }
+  [dir="rtl"] .navbar-expand-lg .navbar-nav-top .dropdown-menu-card {
+    transform: translateX(50%);
+  }
+  [data-navigation-type="dual"] .navbar-top.navbar-expand-lg {
+    padding-inline: 0;
+  }
+  [data-navigation-type="dual"] .navbar-top.navbar-expand-lg .dual-nav-first-layer {
+    padding-inline: 2rem;
+  }
+  [data-navigation-type="dual"] .navbar-top.navbar-expand-lg .navbar-top-collapse {
+    padding: 0.5rem 2rem;
+    border-top: var(--bs-border-width) solid var(--bs-border-color);
+  }
+  [data-navigation-type="dual"] .navbar-top.navbar-expand-lg ~ .content {
+    padding-top: calc(7.3rem + 2rem);
+  }
+}
+@media (min-width: 1200px) {
+  .navbar-top.navbar-expand-xl {
+    padding-inline: var(--p4b-content-padding-x);
+  }
+  .navbar-top.navbar-expand-xl .navbar-toggler.navbar-toggler-humburger-icon {
+    display: none;
+  }
+  .navbar-top.navbar-expand-xl ~ .content {
+    padding-inline: var(--p4b-content-padding-x);
+  }
+  .navbar-expand-xl .navbar-nav-top .dropdown-menu {
+    min-width: 13rem;
+  }
+  .navbar-expand-xl .navbar-nav-top .dropdown-menu .dropdown {
+    position: relative;
+  }
+  .navbar-expand-xl .navbar-nav-top .dropdown-menu .dropdown > .dropdown-menu {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 100%;
+    margin-top: calc(-1 * var(--bs-dropdown-padding-y, 0.5rem));
+    padding: var(--bs-dropdown-padding-y, 0.5rem) 0;
+    border: var(--bs-border-width) solid var(--bs-border-color);
+    box-shadow: var(--bs-box-shadow-sm);
+  }
+  .navbar-expand-xl .navbar-nav-top .dropdown-menu .dropdown-inside > .dropdown-menu {
+    position: static;
+    margin: 0;
+    padding-block: 0;
+    padding-inline-start: 1rem;
+    border: 0;
+    box-shadow: none;
+  }
+  .navbar-expand-xl .navbar-nav-top .dropdown-toggle > .dropdown-item-wrapper {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+  .navbar-expand-xl .navbar-nav-top .dropdown-menu-card {
+    min-width: 550px;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+  }
+  [dir="rtl"] .navbar-expand-xl .navbar-nav-top .dropdown-menu-card {
+    transform: translateX(50%);
+  }
+  [data-navigation-type="dual"] .navbar-top.navbar-expand-xl ~ .content {
+    padding-top: calc(7.3rem + 2rem);
+  }
+}
+
+/* On scroll (NavbarScrollEffect): shadow and background that appears (the script sets --p4b-scroll-progress from 0 to 1). */
+.navbar-shadow {
+  box-shadow: 0 8px 24px -4px rgba(36, 40, 46, 0.08);
+}
+[data-bs-theme="dark"] .navbar-shadow {
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.6);
+}
+.navbar.navbar-soft {
+  background-color: rgba(var(--bs-body-bg-rgb), var(--p4b-scroll-progress, 0));
+}
+
+/* ========================================================================================================== */
+/*  SplitPane (#70), keyboard shortcuts (#71) and prose (#73)                                                      */
+/*  p4b-* classes of IStyleProvider.SplitPane*, HotkeyScope, KeyboardShortcut*, HotkeysHelp* and Prose.            */
+/* ========================================================================================================== */
+
+/* SplitPane: flex container; each panel grows in proportion to its size (style.flexGrow, set by the JS module via
+   CSSOM: no style attributes, compatible with a strict CSP). Without JS (Static SSR, prerender) they are shared equally. */
+.p4b-split-pane {
+  display: flex;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+}
+.p4b-split-pane-horizontal {
+  flex-direction: row;
+}
+.p4b-split-pane-vertical {
+  flex-direction: column;
+}
+.p4b-split-pane-panel {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+}
+.p4b-split-pane-panel-collapsed {
+  display: none;
+}
+.p4b-split-pane-separator {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bs-secondary-bg);
+  touch-action: none;
+  user-select: none;
+  transition: background-color 0.15s ease-in-out;
+}
+.p4b-split-pane-horizontal > .p4b-split-pane-separator {
+  inline-size: 0.5rem;
+  cursor: col-resize;
+  border-inline: 1px solid var(--bs-border-color);
+}
+.p4b-split-pane-vertical > .p4b-split-pane-separator {
+  block-size: 0.5rem;
+  cursor: row-resize;
+  border-block: 1px solid var(--bs-border-color);
+}
+/* Asa central. */
+.p4b-split-pane-separator::after {
+  content: "";
+  border-radius: 1rem;
+  background-color: var(--bs-tertiary-color);
+  opacity: 0.6;
+}
+.p4b-split-pane-horizontal > .p4b-split-pane-separator::after {
+  inline-size: 2px;
+  block-size: 1.5rem;
+}
+.p4b-split-pane-vertical > .p4b-split-pane-separator::after {
+  inline-size: 1.5rem;
+  block-size: 2px;
+}
+.p4b-split-pane-separator:hover,
+.p4b-split-pane[data-p4b-dragging] > .p4b-split-pane-separator:focus {
+  background-color: color-mix(in srgb, var(--bs-primary) 20%, var(--bs-secondary-bg));
+}
+.p4b-split-pane-separator:focus {
+  outline: 0;
+}
+.p4b-split-pane-separator:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: -2px;
+}
+/* Static SSR: decorative, cannot be moved. */
+.p4b-split-pane > .p4b-split-pane-separator-static {
+  cursor: default;
+}
+.p4b-split-pane > .p4b-split-pane-separator-static:hover {
+  background-color: var(--bs-secondary-bg);
+}
+/* During the drag: no text selection, and the panels (iframes, editors) do not keep the pointer. */
+.p4b-split-pane[data-p4b-dragging] {
+  user-select: none;
+}
+.p4b-split-pane-horizontal[data-p4b-dragging] {
+  cursor: col-resize;
+}
+.p4b-split-pane-vertical[data-p4b-dragging] {
+  cursor: row-resize;
+}
+.p4b-split-pane[data-p4b-dragging] > .p4b-split-pane-panel {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .p4b-split-pane-separator {
+    transition: none;
+  }
+}
+/* StackBelow = ExtraSmall: stacked at all widths. */
+.p4b-split-pane-stack-xs {
+  flex-direction: column;
+  overflow: visible;
+}
+.p4b-split-pane-stack-xs > .p4b-split-pane-panel {
+  flex: 0 0 auto !important;
+  overflow: visible;
+}
+.p4b-split-pane-stack-xs > .p4b-split-pane-separator {
+  display: none;
+}
+/* Stacked below a breakpoint (SplitPane.StackBelow): natural height, no separators. The !important
+   wins over the flex-grow that the JS module sets on the element itself. */
+@media (max-width: 575.98px) {
+  .p4b-split-pane-stack-sm {
+    flex-direction: column;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-sm > .p4b-split-pane-panel {
+    flex: 0 0 auto !important;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-sm > .p4b-split-pane-separator {
+    display: none;
+  }
+}
+@media (max-width: 767.98px) {
+  .p4b-split-pane-stack-md {
+    flex-direction: column;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-md > .p4b-split-pane-panel {
+    flex: 0 0 auto !important;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-md > .p4b-split-pane-separator {
+    display: none;
+  }
+}
+@media (max-width: 991.98px) {
+  .p4b-split-pane-stack-lg {
+    flex-direction: column;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-lg > .p4b-split-pane-panel {
+    flex: 0 0 auto !important;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-lg > .p4b-split-pane-separator {
+    display: none;
+  }
+}
+@media (max-width: 1199.98px) {
+  .p4b-split-pane-stack-xl {
+    flex-direction: column;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-xl > .p4b-split-pane-panel {
+    flex: 0 0 auto !important;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-xl > .p4b-split-pane-separator {
+    display: none;
+  }
+}
+@media (max-width: 1399.98px) {
+  .p4b-split-pane-stack-xxl {
+    flex-direction: column;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-xxl > .p4b-split-pane-panel {
+    flex: 0 0 auto !important;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-xxl > .p4b-split-pane-separator {
+    display: none;
+  }
+}
+
+/* Keyboard shortcuts: scope (no look of its own) and key combinations as separate keys (not Bootstrap's dark kbd
+   ), readable in light and dark. */
+.p4b-hotkey-scope {
+  min-inline-size: 0;
+}
+.p4b-kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.8em;
+  color: inherit;
+  white-space: nowrap;
+  vertical-align: baseline;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.p4b-kbd-key,
+.p4b-prose :where(kbd:not(.p4b-kbd, :has(kbd))) {
+  display: inline-block;
+  min-inline-size: 1.75em;
+  padding: 0.125em 0.4em;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--bs-emphasis-color);
+  text-align: center;
+  background-color: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-block-end-width: 2px;
+  border-radius: 0.3em;
+  box-shadow: none;
+}
+.p4b-prose :where(kbd:not(.p4b-kbd, :has(kbd))) {
+  font-size: 0.85em;
+}
+/* <kbd><kbd>Ctrl</kbd>+<kbd>C</kbd></kbd>: the outer one only groups. */
+.p4b-prose :where(kbd:not(.p4b-kbd):has(kbd)) {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.p4b-kbd-separator {
+  color: var(--bs-secondary-color);
+}
+
+/* Prose (Prose): generated HTML (markdown) with reading formatting, in the style of Tailwind Typography. All with :where()
+   so that the specificity is that of .p4b-prose: any class of the content (Prism, highlight.js, utilities)
+   takes precedence over these rules. Colors from the theme variables: light and dark without separate rules. */
+.p4b-prose {
+  max-inline-size: 70ch;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--bs-body-color);
+  overflow-wrap: break-word;
+}
+.p4b-prose-sm {
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+.p4b-prose-lg {
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+.p4b-prose-full {
+  max-inline-size: none;
+}
+.p4b-prose > :first-child {
+  margin-block-start: 0;
+}
+.p4b-prose > :last-child {
+  margin-block-end: 0;
+}
+.p4b-prose :where(p) {
+  margin-block: 1.25em;
+}
+.p4b-prose :where(a) {
+  font-weight: 500;
+  color: var(--bs-link-color);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.p4b-prose :where(a):hover {
+  color: var(--bs-link-hover-color);
+}
+.p4b-prose :where(strong, b) {
+  font-weight: 700;
+  color: var(--bs-emphasis-color);
+}
+.p4b-prose :where(h1, h2, h3, h4, h5, h6) {
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--bs-heading-color);
+  margin-block: 2em 0.75em;
+}
+.p4b-prose :where(h1) {
+  font-size: 2.25em;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-block: 0 0.9em;
+}
+.p4b-prose :where(h2) {
+  font-size: 1.5em;
+  line-height: 1.35;
+}
+.p4b-prose :where(h3) {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin-block: 1.6em 0.6em;
+}
+.p4b-prose :where(h4) {
+  font-size: 1.125em;
+  font-weight: 600;
+  margin-block: 1.5em 0.5em;
+}
+.p4b-prose :where(h5) {
+  font-size: 1em;
+  font-weight: 600;
+  margin-block: 1.5em 0.5em;
+}
+.p4b-prose :where(h6) {
+  font-size: 0.875em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bs-secondary-color);
+  margin-block: 1.5em 0.5em;
+}
+.p4b-prose :where(h1, h2, h3, h4, h5, h6)[id] {
+  scroll-margin-block-start: 5rem;
+}
+.p4b-prose :where(h2 + *, h3 + *, h4 + *, h5 + *, h6 + *) {
+  margin-block-start: 0;
+}
+/* Heading anchors (markdown-it-anchor: .header-anchor; GitHub: .anchor; rehype-autolink-headings:
+   .heading-anchor): they appear when hovering over the heading or when focused. A fully linked heading is not underlined. */
+.p4b-prose :where(h1, h2, h3, h4, h5, h6) :where(a.anchor, a.header-anchor, a.heading-anchor) {
+  margin-inline: 0.25em;
+  font-weight: 400;
+  color: var(--bs-tertiary-color);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s ease-in-out;
+}
+.p4b-prose :where(h1, h2, h3, h4, h5, h6):hover :where(a.anchor, a.header-anchor, a.heading-anchor),
+.p4b-prose :where(h1, h2, h3, h4, h5, h6) :where(a.anchor, a.header-anchor, a.heading-anchor):focus-visible {
+  opacity: 1;
+}
+.p4b-prose :where(h1, h2, h3, h4, h5, h6) > :where(a:only-child) {
+  font-weight: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+.p4b-prose :where(ul, ol) {
+  padding-inline-start: 1.625em;
+  margin-block: 1.25em;
+}
+.p4b-prose :where(ul) {
+  list-style-type: disc;
+}
+.p4b-prose :where(ol) {
+  list-style-type: decimal;
+}
+.p4b-prose :where(ul ul, ol ul) {
+  list-style-type: circle;
+}
+.p4b-prose :where(li) {
+  padding-inline-start: 0.375em;
+  margin-block: 0.5em;
+}
+.p4b-prose :where(li)::marker {
+  color: var(--bs-tertiary-color);
+}
+.p4b-prose :where(ol > li)::marker {
+  font-weight: 400;
+  color: var(--bs-secondary-color);
+}
+.p4b-prose :where(li > ul, li > ol) {
+  margin-block: 0.75em;
+}
+.p4b-prose :where(li > p) {
+  margin-block: 0.75em;
+}
+/* Task lists (Markdig and GitHub: .contains-task-list/.task-list-item; also the checkbox at the start). */
+.p4b-prose :where(ul.contains-task-list, ul:has(> li > input[type="checkbox"]:first-child)) {
+  padding-inline-start: 0.25em;
+  list-style-type: none;
+}
+.p4b-prose :where(li.task-list-item, li:has(> input[type="checkbox"]:first-child)) {
+  padding-inline-start: 0;
+}
+.p4b-prose :where(li.task-list-item, li) > :where(input[type="checkbox"]) {
+  margin-inline: 0 0.5em;
+  vertical-align: -0.125em;
+  accent-color: var(--bs-primary);
+}
+.p4b-prose :where(dl) {
+  margin-block: 1.25em;
+}
+.p4b-prose :where(dt) {
+  margin-block-start: 1.25em;
+  font-weight: 600;
+  color: var(--bs-emphasis-color);
+}
+.p4b-prose :where(dd) {
+  padding-inline-start: 1.625em;
+  margin-block-start: 0.5em;
+  margin-inline-start: 0;
+}
+.p4b-prose :where(blockquote) {
+  padding-inline-start: 1em;
+  margin-block: 1.6em;
+  margin-inline: 0;
+  font-style: italic;
+  color: var(--bs-secondary-color);
+  border-inline-start: 0.25rem solid var(--bs-border-color);
+}
+.p4b-prose :where(blockquote p) {
+  margin-block: 0.75em;
+}
+.p4b-prose :where(hr) {
+  margin-block: 3em;
+  border: 0;
+  border-block-start: 1px solid var(--bs-border-color);
+  opacity: 1;
+}
+.p4b-prose :where(hr + *) {
+  margin-block-start: 0;
+}
+/* Inline code and blocks. Without highlighter classes, neutral theme colors; with them (Prism: language-*,
+   highlight.js: .hljs) the highlighter's classes take precedence. */
+.p4b-prose :where(code) {
+  padding: 0.15em 0.35em;
+  font-family: var(--bs-font-monospace);
+  font-size: 0.875em;
+  font-weight: 500;
+  color: var(--bs-code-color);
+  background-color: var(--bs-tertiary-bg);
+  border-radius: 0.3em;
+}
+.p4b-prose :where(a code, h1 code, h2 code, h3 code, h4 code) {
+  color: inherit;
+}
+.p4b-prose :where(pre) {
+  padding: 0.85em 1.15em;
+  margin-block: 1.7em;
+  overflow-x: auto;
+  font-family: var(--bs-font-monospace);
+  font-size: 0.875em;
+  line-height: 1.7;
+  color: var(--bs-body-color);
+  background-color: var(--bs-tertiary-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.5rem;
+}
+.p4b-prose :where(pre code) {
+  padding: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  white-space: pre;
+  background-color: transparent;
+  border-radius: 0;
+}
+/* Tables: full width; on narrow screens they scroll horizontally (no wrapper in the HTML). */
+.p4b-prose :where(table) {
+  inline-size: 100%;
+  margin-block: 2em;
+  font-size: 0.875em;
+  line-height: 1.6;
+  border-collapse: collapse;
+}
+.p4b-prose :where(thead th) {
+  font-weight: 600;
+  color: var(--bs-emphasis-color);
+  vertical-align: bottom;
+  border-block-end: 1px solid var(--bs-border-color);
+}
+.p4b-prose :where(th, td) {
+  padding: 0.55em 0.75em;
+  text-align: start;
+  vertical-align: top;
+}
+.p4b-prose :where(tbody tr) {
+  border-block-end: 1px solid var(--bs-border-color-translucent);
+}
+.p4b-prose :where(tbody tr:last-child) {
+  border-block-end: 0;
+}
+.p4b-prose :where(.table-responsive) {
+  margin-block: 2em;
+}
+.p4b-prose :where(.table-responsive > table) {
+  margin-block: 0;
+}
+@media (max-width: 767.98px) {
+  .p4b-prose :where(table) {
+    display: block;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+/* Images, video and figures. */
+.p4b-prose :where(img, video, picture) {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+.p4b-prose :where(img, video) {
+  margin-block: 2em;
+  border-radius: 0.5rem;
+}
+.p4b-prose :where(figure) {
+  margin-block: 2em;
+  margin-inline: 0;
+}
+.p4b-prose :where(figure > img, figure > video, figure > picture img) {
+  margin-block: 0;
+}
+.p4b-prose :where(figcaption) {
+  margin-block-start: 0.75em;
+  font-size: 0.875em;
+  line-height: 1.5;
+  color: var(--bs-secondary-color);
+  text-align: center;
+}
+/* Footnotes (Markdig: .footnotes, .footnote-ref, .footnote-back-ref; GitHub: [data-footnotes]). */
+.p4b-prose :where(sup) {
+  font-size: 0.75em;
+}
+.p4b-prose :where(a.footnote-ref, a[data-footnote-ref], a.footnote-back-ref, a[data-footnote-backref]) {
+  font-weight: 600;
+  text-decoration: none;
+}
+.p4b-prose :where(.footnotes, section[data-footnotes]) {
+  margin-block-start: 3em;
+  font-size: 0.875em;
+  color: var(--bs-secondary-color);
+}
+.p4b-prose :where(.footnotes hr) {
+  margin-block: 0 1.5em;
+}
+.p4b-prose :where(.footnotes li, section[data-footnotes] li) {
+  margin-block: 0.25em;
+}
+.p4b-prose :where(.footnotes p, section[data-footnotes] p) {
+  margin-block: 0.25em;
+}
+.p4b-prose :where(details) {
+  margin-block: 1.25em;
+}
+.p4b-prose :where(summary) {
+  font-weight: 600;
+  color: var(--bs-emphasis-color);
+  cursor: pointer;
+}
+.p4b-prose :where(mark) {
+  padding: 0.1em 0.2em;
+  color: inherit;
+  background-color: var(--bs-highlight-bg);
+  border-radius: 0.2em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .p4b-prose :where(h1, h2, h3, h4, h5, h6) :where(a.anchor, a.header-anchor, a.heading-anchor) {
+    transition: none;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Authentication and error pages (#30)                                    */
+/*  AuthLayout (simple, card and split), authentication forms,    */
+/*  InputPassword and ErrorPage: Ph4Blazor classes and utilities that Bootstrap */
+/*  does not have, with their own values.                                            */
+/* -------------------------------------------------------------------------- */
+
+/* Ph4Blazor utilities emitted by Bootstrap5StyleProvider (its own spacing and text scales). */
+.flex-center { align-items: center; justify-content: center; }
+.flex-1 { flex: 1; }
+.fs-7 { font-size: 1.25rem; }
+.fs-9 { font-size: 0.8rem; }
+.mb-6 { margin-bottom: 2.5rem !important; }
+.mb-7 { margin-bottom: 3rem !important; }
+.pt-7 { padding-top: 3rem !important; }
+.pb-7 { padding-bottom: 3rem !important; }
+.pe-6 { padding-inline-end: 2.5rem !important; }
+.gy-7 { --bs-gutter-y: 3rem; }
+.border-translucent { border-color: var(--bs-border-color-translucent) !important; }
+@media (min-width: 768px) {
+  .mt-md-15 { margin-top: 7.5rem !important; }
+  .w-md-50 { width: 50% !important; }
+}
+@media (min-width: 992px) {
+  .px-lg-7 { padding-inline: 3rem !important; }
+  .pb-lg-7 { padding-bottom: 3rem !important; }
+  .w-lg-75 { width: 75% !important; }
+  .w-lg-100 { width: 100% !important; }
+}
+
+/* Images per color scheme (ColorSchemeImage). */
+[data-bs-theme="dark"] .d-dark-none { display: none !important; }
+:root:not([data-bs-theme="dark"]) .d-light-none { display: none !important; }
+
+/* Layer with a background image (AuthBackground). */
+.bg-holder {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  z-index: 0;
+}
+.bg-auth-card-overlay { mix-blend-mode: overlay; }
+
+/* Authentication card (AuthLayoutVariant.Card). */
+.auth-card { background-color: var(--bs-body-bg); }
+.auth-card .auth-title-box { width: 100%; }
+.auth-card .auth-title-box img { max-width: 100%; height: auto; }
+.auth-card .auth-form-box { margin: auto; width: 100%; }
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .auth-card { width: 27rem; margin: 0 auto; }
+}
+@media (min-width: 768px) {
+  .auth-card .auth-title-box { width: 16.875rem; }
+  .auth-card .auth-form-box { max-width: 16.625rem; }
+}
+@media (min-width: 992px) {
+  .auth-card .auth-title-box { width: 23.4375rem; }
+  .auth-card .auth-form-box { max-width: 18.75rem; }
+}
+@media (min-width: 1400px) {
+  .auth-card .auth-form-box { max-width: 25rem; }
+}
+
+/* Separator "or use your email" (AuthDividerText). */
+.divider-content-center {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  padding-inline: 0.5rem;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-secondary-color);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+[dir="rtl"] .divider-content-center { transform: translate(50%, -50%); }
+
+/* Field with an icon at the start (FormIconContainer). */
+.form-icon-container { position: relative; }
+.form-icon-container .form-icon-input { padding-inline-start: 2.25rem; }
+.form-icon-container .form-icon {
+  position: absolute;
+  inset-block-start: 0.6rem;
+  inset-inline-start: 0.75rem;
+  line-height: 1;
+}
+
+/* Two-step verification (TwoFactorForm). */
+.verification-form { max-width: 17.6875rem; margin: 0 auto; }
+
+/* -------------------------------------------------------------------------- */
+/*  Formularios (#19, #20)                                                    */
+/* -------------------------------------------------------------------------- */
+
+/* Floating label of a field with an icon at the start (FloatingLabel + Icon, FormIconLabel). */
+.form-icon-container .form-icon-label { padding-inline-start: 2.25rem; }
+.form-icon-container .form-floating .form-icon-input { padding-inline-start: 2.1875rem; }
+.form-icon-container .form-floating + .form-icon { inset-block-start: 1.0625rem; }
+
+/* Numeric field without the browser arrows (InputQuantity, FormNumber SpinButtons="false"). */
+.input-spin-none::-webkit-outer-spin-button,
+.input-spin-none::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.input-spin-none[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+
+/* -------------------------------------------------------------------------- */
+/*  Top bar widgets and customization panel (#28, #29)        */
+/* -------------------------------------------------------------------------- */
+
+/* Ph4Blazor utilities used by its markup (the fs-* scale is the library's, not Bootstrap's). */
+.fs-7 { font-size: 1.25rem; }
+.fs-9 { font-size: 0.8rem; }
+.fs-10 { font-size: 0.64rem; }
+.flex-1 { flex: 1; }
+.lh-1 { line-height: 1; }
+.px-card { padding-inline: 1.5rem; }
+.transition-none { transition: none; }
+.border-translucent { border-color: var(--bs-border-color-translucent) !important; }
+.bg-body-secondary-hover:hover { background-color: var(--bs-secondary-bg); }
+
+/* Bar dropdowns (notifications, applications): maximum height and their own scrolling. */
+.p4b-dropdown-scroll {
+  max-height: min(27rem, 60vh);
+  overflow-y: auto;
+}
+
+/* Icon buttons of the bar (notifications, applications, theme switch). */
+.btn-navbar-style {
+  color: var(--bs-secondary-color);
+}
+.btn-navbar-style:hover,
+.btn-navbar-style.show {
+  color: var(--bs-emphasis-color);
+}
+
+/* Dropdown cards: notifications, profile and application launcher. */
+.navbar-top .notification-dropdown-menu,
+.notification-dropdown-menu {
+  min-width: 20rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0;
+}
+.dropdown-profile {
+  min-width: 18rem;
+  padding: 0;
+}
+.dropdown-nine-dots {
+  min-width: 18rem;
+  padding: 0;
+}
+.dropdown-nine-dots .img-prototype {
+  display: block;
+  margin-inline: auto;
+}
+.notification-card.unread {
+  background-color: var(--bs-tertiary-bg);
+}
+.notification-card .notification-dropdown .dropdown-toggle::after {
+  display: none;
+}
+
+/* Search (search-box). */
+.search-box {
+  position: relative;
+  max-width: 100%;
+}
+.search-box .search-input {
+  padding-inline-start: 2rem;
+  padding-inline-end: 2rem;
+}
+/* The clear button is the component's: without the native one of the search fields. */
+.search-box .search-input::-webkit-search-cancel-button,
+.search-box .search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search-box .search-box-icon {
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--bs-secondary-color);
+  pointer-events: none;
+}
+.search-box .btn-close {
+  position: absolute;
+  inset-inline-end: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.5rem;
+}
+.search-box .dropdown-menu {
+  width: 100%;
+  min-width: 18rem;
+  margin-top: 0.25rem;
+}
+.search-box .dropdown-item.active,
+.search-box .dropdown-item:active {
+  color: var(--bs-emphasis-color);
+  background-color: var(--bs-secondary-bg);
+}
+.navbar-top-search-box {
+  width: 25rem;
+}
+.navbar-top .navbar-top-search-box .dropdown-menu {
+  position: absolute;
+}
+
+/* Customization panel (settings-panel). */
+.settings-panel {
+  --bs-offcanvas-width: 22rem;
+}
+.settings-panel .setting-panel-item {
+  padding: 1rem;
+  border: 1px solid var(--bs-border-color-translucent);
+  border-radius: var(--bs-border-radius-lg);
+}
+.settings-panel .setting-panel-item-title {
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+/* Options: label without button look and a drawn radio circle. */
+.settings-panel .btn-check + .btn-navbar-style {
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin-bottom: 1rem;
+  text-align: start;
+  color: var(--bs-body-color);
+}
+.settings-panel .label-text {
+  position: relative;
+  display: inline-block;
+  padding-inline-start: 1.5rem;
+  font-size: 0.8rem;
+}
+.settings-panel .label-text::after {
+  position: absolute;
+  content: '';
+  inset-inline-start: 0;
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  transition: border 0.2s ease;
+}
+.settings-panel .btn-check:checked:not([disabled]) + .btn-navbar-style .label-text::after {
+  border: 5px solid var(--bs-primary);
+}
+.settings-panel .btn-check:focus-visible + .btn-navbar-style .label-text::after {
+  box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+.settings-panel .btn-check + label img {
+  border: 2px solid transparent;
+  border-radius: var(--bs-border-radius);
+}
+.settings-panel .btn-check:checked + label img,
+.settings-panel .btn-check:focus-visible + label img {
+  border-color: var(--bs-primary);
+}
+.settings-panel .btn-check:disabled + label {
+  opacity: 0.5;
+}
+
+/* Floating button that opens the panel (setting-toggle): vertical tab stuck to the edge, with the text from bottom to top
+   (writing-mode vertical-rl and a half turn) and the icon below. With vertical-rl the block axis is horizontal and its
+   start is the right: in LTR it sticks with inset-block-start, in RTL with inset-block-end. Due to the half turn, the
+   corners that remain stuck to the edge are those of the opposite side (the block-end ones in LTR). */
+.setting-toggle {
+  position: fixed;
+  inset-block-start: 0;
+  top: 50%;
+  z-index: 1030;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+  border-radius: var(--bs-border-radius);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  box-shadow: var(--bs-box-shadow-sm);
+}
+[dir="rtl"] .setting-toggle {
+  inset-block-start: auto;
+  inset-block-end: 0;
+  border-radius: var(--bs-border-radius);
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+.setting-toggle .card-body {
+  padding: 0.5rem 0.25rem !important;
+  gap: 0.375rem;
+}
+/* In RTL the text reads top to bottom (mirror of LTR): the icon is flipped so that it stays at the bottom. */
+[dir="rtl"] .setting-toggle .card-body {
+  flex-direction: row-reverse;
+}
+.setting-toggle .card-body > small {
+  padding: 0 !important;
+  letter-spacing: 0.05em;
+}
+@media (max-width: 575.98px) {
+  .setting-toggle .card-body > small {
+    display: none;
+  }
+}
+.setting-toggle .btn {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Content Security Policy (#75): rules that replace the style attributes the components generated, so that
+   they work with style-src without 'unsafe-inline' (see docs/csp.md). */
+
+/* Scrolling area of the NavbarTopMenu mega menu (maximum height 60vh). */
+.p4b-navbar-mega-menu-scroll {
+  max-height: 60vh;
+}
+
+/* Tooltip and Popover floating element before overlay.js places it (it sets position and inset via CSSOM). */
+.p4b-floating {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+/* Stacked modals (ModalStack): each level raises Bootstrap's z-index by 10 ($zindex-modal-backdrop: 1050,
+   $zindex-modal: 1055) so that the backdrop of a modal stays above the previous modal. */
+.modal-backdrop.p4b-modal-level-1 {
+  z-index: 1060;
+}
+.modal.p4b-modal-level-1 {
+  z-index: 1065;
+}
+.modal-backdrop.p4b-modal-level-2 {
+  z-index: 1070;
+}
+.modal.p4b-modal-level-2 {
+  z-index: 1075;
+}
+.modal-backdrop.p4b-modal-level-3 {
+  z-index: 1080;
+}
+.modal.p4b-modal-level-3 {
+  z-index: 1085;
+}
+.modal-backdrop.p4b-modal-level-4 {
+  z-index: 1090;
+}
+.modal.p4b-modal-level-4 {
+  z-index: 1095;
+}
+.modal-backdrop.p4b-modal-level-5 {
+  z-index: 1100;
+}
+.modal.p4b-modal-level-5 {
+  z-index: 1105;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Wizard (#24): progress indicator                                       */
+/*  (theme-wizard, nav-wizard, nav-item-circle, done/complete, vertical)      */
+/* -------------------------------------------------------------------------- */
+
+.theme-wizard {
+  --p4b-wizard-active-color: var(--bs-primary);
+  --p4b-wizard-complete-color: var(--bs-primary);
+  --p4b-wizard-circle-bg: var(--bs-body-bg);
+  --p4b-wizard-line-color: var(--bs-secondary-bg);
+  --p4b-wizard-circle-size: 2.5rem;
+}
+.theme-wizard .nav-wizard-success { --p4b-wizard-complete-color: var(--bs-success); }
+
+.theme-wizard .nav-wizard .nav-item { position: relative; }
+.theme-wizard .nav-wizard .nav-item:not(:last-child) { flex: 1; }
+.theme-wizard .nav-wizard .nav-link {
+  display: block;
+  inline-size: 100%;
+  padding-inline: 0;
+  color: var(--bs-tertiary-color);
+}
+.theme-wizard .nav-item-circle-parent { position: relative; display: block; }
+.theme-wizard .nav-item-circle {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--p4b-wizard-circle-size);
+  block-size: var(--p4b-wizard-circle-size);
+  margin: 0 auto;
+  color: var(--bs-tertiary-color);
+  background-color: var(--p4b-wizard-circle-bg);
+  border: 2px solid var(--bs-border-color);
+  border-radius: 50%;
+}
+.theme-wizard .nav-item-circle .check-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+}
+.theme-wizard .nav-item-circle .check-icon,
+.theme-wizard .nav-item-circle .nav-item-icon { transition: opacity 0.15s ease-in-out; }
+.theme-wizard .nav-item-title { font-weight: 600; }
+
+/* Paso actual. */
+.theme-wizard .nav-wizard .nav-link.active { color: var(--p4b-wizard-active-color); }
+.theme-wizard .nav-wizard .nav-link.active .nav-item-circle {
+  color: var(--p4b-wizard-active-color);
+  border-color: var(--p4b-wizard-active-color);
+}
+.theme-wizard .nav-wizard .nav-link.active .nav-item-title { font-weight: 700; }
+
+/* Completed steps (done) and the line up to the next completed one (complete). */
+.theme-wizard .nav-wizard .nav-link.done { color: var(--p4b-wizard-complete-color); }
+.theme-wizard .nav-wizard .nav-link.done .nav-item-circle {
+  color: #fff;
+  background-color: var(--p4b-wizard-complete-color);
+  border-color: var(--p4b-wizard-complete-color);
+}
+.theme-wizard .nav-wizard .nav-link.done .nav-item-icon { opacity: 0; }
+.theme-wizard .nav-wizard .nav-link.done .check-icon { opacity: 1; }
+.theme-wizard .nav-wizard .nav-link.done .nav-item-title { color: var(--bs-tertiary-color); }
+
+/* Line between the circles (horizontal). */
+.theme-wizard .nav-wizard .nav-item:not(:last-child) .nav-link::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 48%;
+  inset-inline-start: var(--p4b-wizard-circle-size);
+  inline-size: 100%;
+  block-size: 2px;
+  background: var(--p4b-wizard-line-color);
+}
+@media (min-width: 768px) {
+  .theme-wizard .nav-wizard .nav-item:not(:last-child) .nav-link::before { inset-block-start: 35%; }
+}
+.theme-wizard .nav-wizard .nav-item:not(:last-child) .nav-item-circle-parent::after { background: var(--p4b-wizard-line-color); }
+.theme-wizard .nav-wizard .nav-item:not(:last-child) .nav-link.done::before,
+.theme-wizard .nav-wizard .nav-item:not(:last-child) .nav-link.done .nav-item-circle-parent::after {
+  background: var(--p4b-wizard-active-color);
+}
+.theme-wizard .nav-wizard .nav-item:not(:last-child) .nav-link.complete::before,
+.theme-wizard .nav-wizard .nav-item:not(:last-child) .nav-link.complete .nav-item-circle-parent::after {
+  background: var(--p4b-wizard-complete-color);
+}
+
+/* Vertical indicator (nav-wizard-vertical-{xs…xxl}): in a column from the breakpoint on; below it, horizontal. */
+.theme-wizard [class*="nav-wizard-vertical-"] .nav-item:not(:last-child) .nav-link::before {
+  inset-block-start: 30%;
+  inset-inline-start: 28%;
+}
+.theme-wizard [class*="nav-wizard-vertical-"] .nav-link > span { min-inline-size: 80px; }
+.theme-wizard .nav-wizard-vertical-xs { flex-direction: column; }
+.theme-wizard .nav-wizard-vertical-xs .nav-item:not(:last-child) .nav-link::before { display: none; }
+.theme-wizard .nav-wizard-vertical-xs .nav-item:not(:last-child) .nav-item-circle-parent::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: calc(50% - 1px);
+  inline-size: 2px;
+  block-size: 100%;
+}
+@media (min-width: 576px) {
+  .theme-wizard .nav-wizard-vertical-sm { flex-direction: column; }
+  .theme-wizard .nav-wizard-vertical-sm .nav-item:not(:last-child) .nav-link::before { display: none; }
+  .theme-wizard .nav-wizard-vertical-sm .nav-item:not(:last-child) .nav-item-circle-parent::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: calc(50% - 1px);
+    inline-size: 2px;
+    block-size: 100%;
+  }
+}
+@media (min-width: 768px) {
+  .theme-wizard .nav-wizard-vertical-md { flex-direction: column; }
+  .theme-wizard .nav-wizard-vertical-md .nav-item:not(:last-child) .nav-link::before { display: none; }
+  .theme-wizard .nav-wizard-vertical-md .nav-item:not(:last-child) .nav-item-circle-parent::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: calc(50% - 1px);
+    inline-size: 2px;
+    block-size: 100%;
+  }
+}
+@media (min-width: 992px) {
+  .theme-wizard .nav-wizard-vertical-lg { flex-direction: column; }
+  .theme-wizard .nav-wizard-vertical-lg .nav-item:not(:last-child) .nav-link::before { display: none; }
+  .theme-wizard .nav-wizard-vertical-lg .nav-item:not(:last-child) .nav-item-circle-parent::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: calc(50% - 1px);
+    inline-size: 2px;
+    block-size: 100%;
+  }
+}
+@media (min-width: 1200px) {
+  .theme-wizard .nav-wizard-vertical-xl { flex-direction: column; }
+  .theme-wizard .nav-wizard-vertical-xl .nav-item:not(:last-child) .nav-link::before { display: none; }
+  .theme-wizard .nav-wizard-vertical-xl .nav-item:not(:last-child) .nav-item-circle-parent::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: calc(50% - 1px);
+    inline-size: 2px;
+    block-size: 100%;
+  }
+}
+@media (min-width: 1400px) {
+  .theme-wizard .nav-wizard-vertical-xxl { flex-direction: column; }
+  .theme-wizard .nav-wizard-vertical-xxl .nav-item:not(:last-child) .nav-link::before { display: none; }
+  .theme-wizard .nav-wizard-vertical-xxl .nav-item:not(:last-child) .nav-item-circle-parent::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: calc(50% - 1px);
+    inline-size: 2px;
+    block-size: 100%;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  DatePicker (#22): DatePicker, DateRangePicker and DateCalendar              */
+/*  flatpickr calendar look with Bootstrap variables.           */
+/* -------------------------------------------------------------------------- */
+
+/* Container (field, button and dialog) and calendar. */
+.p4b-datepicker { min-width: 0; }
+.p4b-calendar { color: var(--bs-body-color); }
+
+/* Field with the calendar button inside, at the end. */
+.p4b-datepicker-input { padding-inline-end: 2.75rem; }
+.p4b-datepicker-toggle { display: flex; align-items: center; border: 0; z-index: 5; }
+.p4b-datepicker-toggle:hover,
+.p4b-datepicker-toggle:focus-visible { color: var(--bs-secondary-color) !important; }
+
+/* Pop-up dialog (.flatpickr-calendar): 322 px, no shadow. */
+.p4b-datepicker-popup {
+  width: 322px;
+  max-width: calc(100vw - 1rem);
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color-translucent);
+  box-shadow: none;
+  z-index: 1100;
+}
+
+/* Inline: the same look, in the page flow. */
+.p4b-datepicker-inline,
+.p4b-calendar-inline {
+  display: inline-block;
+  width: 322px;
+  max-width: 100%;
+  background-color: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color-translucent);
+  border-radius: var(--bs-border-radius);
+}
+.p4b-datepicker-inline.is-invalid,
+.p4b-calendar-inline.is-invalid { border-color: var(--bs-form-invalid-border-color); }
+.p4b-datepicker-inline.is-valid { border-color: var(--bs-form-valid-border-color); }
+.p4b-datepicker-inline .p4b-calendar-inline { border: 0; }
+
+/* Header: arrows on the sides, month and year in the center. */
+.p4b-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 50px;
+  padding: 1rem 1.25rem 0;
+}
+.p4b-calendar-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--bs-tertiary-color);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0.25rem;
+}
+.p4b-calendar-nav:hover,
+.p4b-calendar-nav:focus-visible { color: var(--bs-secondary-color); }
+.p4b-calendar-nav:disabled { opacity: 0.35; }
+[dir="rtl"] .p4b-calendar-nav svg { transform: scaleX(-1); }
+.p4b-calendar-title {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0 0.5rem;
+  color: var(--bs-body-color);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.p4b-calendar-year {
+  width: 4.25em;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0.25rem;
+}
+.p4b-calendar-year:hover,
+.p4b-calendar-year:focus { background-color: var(--bs-tertiary-bg); outline: 0; }
+
+/* Days: 32 px with 4 px around (seven columns in 280 px). */
+.p4b-calendar-grid {
+  width: 280px;
+  margin: 1rem 1.25rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+.p4b-calendar-grid td { padding: 4px; text-align: center; }
+.p4b-calendar-weekday {
+  padding-block-end: 0.25rem;
+  color: var(--bs-body-color);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+.p4b-calendar-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--bs-body-color);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0.25rem;
+}
+.p4b-calendar-day-weekend { color: var(--bs-orange); }
+.p4b-calendar-day-outside { color: var(--bs-tertiary-color); }
+.p4b-calendar-day:hover,
+.p4b-calendar-day:focus { background-color: var(--bs-tertiary-bg); outline: 0; }
+.p4b-calendar-day:focus-visible { box-shadow: 0 0 0 0.125rem rgba(var(--bs-primary-rgb), 0.5); }
+.p4b-calendar-day-in-range { background-color: rgba(var(--bs-primary-rgb), 0.15); }
+.p4b-calendar-day-selected { color: var(--bs-body-color); background-color: rgba(var(--bs-primary-rgb), 0.25); }
+.p4b-calendar-day-range-start { border-start-end-radius: 0; border-end-end-radius: 0; }
+.p4b-calendar-day-range-end { border-start-start-radius: 0; border-end-start-radius: 0; }
+.p4b-calendar-day-range-start.p4b-calendar-day-range-end { border-radius: 0.25rem; }
+.p4b-calendar-day-selected:hover,
+.p4b-calendar-day-selected:focus { background-color: rgba(var(--bs-primary-rgb), 0.35); }
+.p4b-calendar-day-today { color: var(--bs-white); background-color: var(--bs-primary) !important; border-radius: 50%; }
+.p4b-calendar-day-today:hover,
+.p4b-calendar-day-today:focus { color: var(--bs-white); background-color: var(--bs-primary-text-emphasis) !important; }
+.p4b-calendar-day-disabled,
+.p4b-calendar-day-disabled:hover { color: var(--bs-tertiary-color); background-color: transparent; opacity: 0.5; cursor: not-allowed; }
+.p4b-calendar-day:disabled { cursor: default; }
+
+/* Time: hours and minutes (and AM/PM) below the calendar. */
+.p4b-datepicker-time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.5rem 1.25rem;
+  border-block-start: 1px solid var(--bs-border-color-translucent);
+}
+.p4b-datepicker-time:first-child { border-block-start: 0; }
+.p4b-datepicker-time-input,
+.p4b-datepicker-meridiem {
+  width: 3.5rem;
+  height: 2.5rem;
+  padding: 0;
+  color: var(--bs-body-color);
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0.25rem;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.p4b-datepicker-time-input::-webkit-outer-spin-button,
+.p4b-datepicker-time-input::-webkit-inner-spin-button { margin: 0; -webkit-appearance: none; }
+.p4b-datepicker-time-input:hover,
+.p4b-datepicker-time-input:focus,
+.p4b-datepicker-meridiem:hover,
+.p4b-datepicker-meridiem:focus { background-color: var(--bs-tertiary-bg); outline: 0; }
+.p4b-datepicker-time-separator { font-weight: 700; }
+
+/* Footer: "Today" at the start and "Clear" at the end. */
+.p4b-datepicker-footer { display: flex; justify-content: space-between; padding: 0 1rem 0.75rem; }
+.p4b-datepicker-time + .p4b-datepicker-footer { padding-block-start: 0.25rem; }
+
+/* -------------------------------------------------------------------------- */
+/*  FileDropZone, Rating and RangeSlider (#23)                                  */
+/*  They replace dropzone, rater-js and nouislider: p4b-* classes of             */
+/*  IStyleProvider.FileDropZone*, Rating* and RangeSlider*, with their own measures */
+/*  and the Bootstrap variables.                                             */
+/* -------------------------------------------------------------------------- */
+
+/* FileDropZone (dropzone) */
+.p4b-dropzone {
+  position: relative;
+  border-radius: var(--bs-border-radius-lg);
+}
+
+.p4b-dropzone .p4b-dropzone-message {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  margin: 0;
+  text-align: center;
+  background-color: var(--bs-body-bg);
+  border: 1px dashed var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.p4b-dropzone-image .p4b-dropzone-message { padding: 4rem 1.5rem; }
+
+.p4b-dropzone-drag-over .p4b-dropzone-message { border-color: var(--bs-primary); }
+
+.p4b-dropzone-message:has(.p4b-dropzone-input:focus-visible),
+.p4b-dropzone-image-frame:has(.p4b-dropzone-input:focus-visible) {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+.p4b-dropzone-input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.p4b-dropzone-disabled .p4b-dropzone-message,
+.p4b-dropzone-disabled .p4b-dropzone-image-frame { opacity: 0.65; }
+.p4b-dropzone-disabled .p4b-dropzone-input { cursor: not-allowed; }
+
+.p4b-dropzone-icon {
+  display: inline-flex;
+  color: var(--bs-tertiary-color);
+}
+
+.p4b-dropzone-thumbnail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  object-fit: cover;
+  font-size: 1.25rem;
+  color: var(--bs-secondary-color);
+}
+
+.p4b-dropzone-file-error .p4b-dropzone-thumbnail { color: var(--bs-danger); }
+
+.p4b-dropzone-progress {
+  width: 6.25rem;
+  height: 0.5rem;
+  overflow: hidden;
+  vertical-align: middle;
+  appearance: none;
+  background-color: var(--bs-secondary-bg);
+  border: 0;
+  border-radius: var(--bs-border-radius-pill);
+}
+.p4b-dropzone-progress::-webkit-progress-bar { background-color: var(--bs-secondary-bg); }
+.p4b-dropzone-progress::-webkit-progress-value { background-color: var(--bs-primary); }
+.p4b-dropzone-progress::-moz-progress-bar { background-color: var(--bs-primary); }
+
+.p4b-dropzone-image-frame {
+  height: 9rem;
+  overflow: hidden;
+}
+
+/* "Change image" is decorative: the click reaches the <input type="file"> below it. */
+.p4b-dropzone-image-frame > span { pointer-events: none; }
+
+.p4b-dropzone-image-frame .p4b-dropzone-progress {
+  position: absolute;
+  inset-block-end: 1.5rem;
+  inset-inline: 0;
+  z-index: 2;
+  width: 9.375rem;
+  margin: 0 auto;
+}
+
+/* Rating (rater-js) */
+.p4b-rating {
+  display: inline-flex;
+  gap: 0.125rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--bs-warning);
+  vertical-align: middle;
+}
+.p4b-rating-sm { font-size: 1rem; }
+.p4b-rating-lg { font-size: 2rem; }
+
+.p4b-rating-star {
+  position: relative;
+  display: inline-flex;
+}
+
+.p4b-rating-icon { display: inline-flex; }
+.p4b-rating-icon > * { flex-shrink: 0; }
+.p4b-rating-icon-empty { color: var(--bs-warning-border-subtle); }
+
+.p4b-rating-icon-filled {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 0;
+  overflow: hidden;
+}
+.p4b-rating-star-half .p4b-rating-icon-filled { width: 50%; }
+.p4b-rating-star-full .p4b-rating-icon-filled { width: 100%; }
+
+.p4b-rating-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+}
+
+.p4b-rating-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  margin: 0;
+  cursor: pointer;
+}
+.p4b-rating-hit-start { inset-inline-end: 50%; }
+.p4b-rating-hit-end { inset-inline-start: 50%; }
+
+.p4b-rating-star:has(.p4b-rating-input:focus-visible) {
+  border-radius: var(--bs-border-radius-sm);
+  outline: 2px solid rgba(var(--bs-primary-rgb), 0.5);
+  outline-offset: 2px;
+}
+.p4b-rating:has(.p4b-rating-input:disabled) { opacity: 0.65; }
+.p4b-rating-input:disabled + .p4b-rating-hit { cursor: default; }
+
+.p4b-rating-native {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 0.25rem;
+}
+
+/* RangeSlider (nouislider) */
+.p4b-range-slider {
+  --p4b-range-color: var(--bs-primary);
+  --p4b-range-track-height: 0.75rem;
+  --p4b-range-track-radius: var(--bs-border-radius-sm);
+  --p4b-range-track-bg: var(--bs-tertiary-bg);
+  --p4b-range-connect-inset: 0px;
+  --p4b-range-thumb-width: 1rem;
+  --p4b-range-thumb-height: 1.5rem;
+  --p4b-range-thumb-radius: var(--bs-border-radius-sm);
+  --p4b-range-thumb-bg: #fff;
+  --p4b-range-thumb-border: 1px solid var(--bs-border-color);
+  --p4b-range-grip: linear-gradient(var(--bs-secondary-color), var(--bs-secondary-color)),
+    linear-gradient(var(--bs-secondary-color), var(--bs-secondary-color));
+  position: relative;
+  padding-block: calc((var(--p4b-range-thumb-height) - var(--p4b-range-track-height)) / 2);
+}
+
+.p4b-range-slider-primary { --p4b-range-color: var(--bs-primary); }
+.p4b-range-slider-secondary { --p4b-range-color: var(--bs-secondary); }
+.p4b-range-slider-success { --p4b-range-color: var(--bs-success); }
+.p4b-range-slider-info { --p4b-range-color: var(--bs-info); }
+.p4b-range-slider-warning { --p4b-range-color: var(--bs-warning); }
+.p4b-range-slider-danger { --p4b-range-color: var(--bs-danger); }
+.p4b-range-slider-light { --p4b-range-color: var(--bs-light); }
+.p4b-range-slider-dark { --p4b-range-color: var(--bs-dark); }
+
+.p4b-range-slider-rail {
+  position: relative;
+  height: var(--p4b-range-track-height);
+  background: var(--p4b-range-track-bg);
+  border-radius: var(--p4b-range-track-radius);
+  box-shadow: var(--bs-box-shadow-inset);
+}
+
+.p4b-range-slider-connect {
+  position: absolute;
+  inset-block: var(--p4b-range-connect-inset);
+  inset-inline-start: calc(var(--p4b-range-thumb-width) / 2 + (100% - var(--p4b-range-thumb-width)) * var(--p4b-range-start, 0));
+  width: calc((100% - var(--p4b-range-thumb-width)) * (var(--p4b-range-end, 0) - var(--p4b-range-start, 0)));
+  background: var(--p4b-range-color);
+  border-radius: var(--p4b-range-track-radius);
+}
+
+.p4b-range-slider:not(.p4b-range-slider-double) .p4b-range-slider-connect {
+  inset-inline-start: 0;
+  width: calc(var(--p4b-range-thumb-width) / 2 + (100% - var(--p4b-range-thumb-width)) * var(--p4b-range-end, 0));
+}
+
+.p4b-range-slider-input {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  z-index: 2;
+  width: 100%;
+  height: var(--p4b-range-thumb-height);
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  outline: 0;
+  transform: translateY(-50%);
+}
+.p4b-range-slider-double .p4b-range-slider-input { pointer-events: none; }
+
+.p4b-range-slider-input::-webkit-slider-runnable-track { height: 100%; background: transparent; border: 0; }
+.p4b-range-slider-input::-moz-range-track { height: 100%; background: transparent; border: 0; }
+
+.p4b-range-slider-input::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: var(--p4b-range-thumb-width);
+  height: var(--p4b-range-thumb-height);
+  pointer-events: auto;
+  cursor: grab;
+  appearance: none;
+  background-color: var(--p4b-range-thumb-bg);
+  background-image: var(--p4b-range-grip);
+  background-repeat: no-repeat;
+  background-position: 3px 5px, 8px 5px;
+  background-size: 1px 10px;
+  border: var(--p4b-range-thumb-border);
+  border-radius: var(--p4b-range-thumb-radius);
+}
+
+.p4b-range-slider-input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--p4b-range-thumb-width);
+  height: var(--p4b-range-thumb-height);
+  pointer-events: auto;
+  cursor: grab;
+  background-color: var(--p4b-range-thumb-bg);
+  background-image: var(--p4b-range-grip);
+  background-repeat: no-repeat;
+  background-position: 3px 5px, 8px 5px;
+  background-size: 1px 10px;
+  border: var(--p4b-range-thumb-border);
+  border-radius: var(--p4b-range-thumb-radius);
+}
+
+.p4b-range-slider-input:active::-webkit-slider-thumb { cursor: grabbing; }
+.p4b-range-slider-input:active::-moz-range-thumb { cursor: grabbing; }
+.p4b-range-slider-input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25); }
+.p4b-range-slider-input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25); }
+.p4b-range-slider-input:disabled::-webkit-slider-thumb { cursor: not-allowed; }
+.p4b-range-slider-input:disabled::-moz-range-thumb { cursor: not-allowed; }
+.p4b-range-slider:has(.p4b-range-slider-input:disabled) { opacity: 0.65; }
+
+/* Handles: circle, square and in the color of the segment. */
+.p4b-range-slider-handle-circle {
+  --p4b-range-thumb-width: 18px;
+  --p4b-range-thumb-height: 18px;
+  --p4b-range-thumb-radius: 50%;
+  --p4b-range-grip: none;
+}
+.p4b-range-slider-handle-square {
+  --p4b-range-thumb-width: 16px;
+  --p4b-range-thumb-height: 16px;
+  --p4b-range-grip: none;
+}
+.p4b-range-slider-handle-solid {
+  --p4b-range-thumb-bg: var(--p4b-range-color);
+  --p4b-range-thumb-border: 0;
+  --p4b-range-grip: none;
+}
+
+/* Tracks: after the handles, which change size in the last two. */
+.p4b-range-slider-slim { --p4b-range-track-height: 4px; }
+.p4b-range-slider-medium {
+  --p4b-range-track-height: 14px;
+  --p4b-range-track-radius: 1.25rem;
+  --p4b-range-connect-inset: 4px;
+  --p4b-range-thumb-width: 1.5rem;
+  --p4b-range-thumb-height: 1.5rem;
+}
+.p4b-range-slider-large {
+  --p4b-range-track-height: 2.5rem;
+  --p4b-range-track-radius: 1.25rem;
+  --p4b-range-connect-inset: 0.5rem;
+  --p4b-range-thumb-width: 2rem;
+  --p4b-range-thumb-height: 2rem;
+  --p4b-range-thumb-border: 0;
+}
+
+.p4b-range-slider-tooltip {
+  position: absolute;
+  inset-block-end: calc(50% + var(--p4b-range-thumb-height) / 2 + 0.375rem);
+  inset-inline-start: calc(var(--p4b-range-thumb-width) / 2 + (100% - var(--p4b-range-thumb-width)) * var(--p4b-range-lower, 0));
+  z-index: 4;
+  display: none;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--bs-body-color);
+  white-space: nowrap;
+  pointer-events: none;
+  background: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  transform: translateX(-50%);
+}
+[dir="rtl"] .p4b-range-slider-tooltip { transform: translateX(50%); }
+
+.p4b-range-slider-tooltip-upper {
+  inset-inline-start: calc(var(--p4b-range-thumb-width) / 2 + (100% - var(--p4b-range-thumb-width)) * var(--p4b-range-end, 0));
+}
+
+.p4b-range-slider-input:hover + .p4b-range-slider-tooltip,
+.p4b-range-slider-input:active + .p4b-range-slider-tooltip,
+.p4b-range-slider-input:focus-visible + .p4b-range-slider-tooltip { display: block; }
+
+.p4b-range-slider-marks {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: calc(var(--p4b-range-thumb-width) / 2);
+  margin-block-start: calc((var(--p4b-range-thumb-height) - var(--p4b-range-track-height)) / -2 + 0.5rem);
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
+}
+
+.p4b-range-slider-mark {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 0;
+  padding-block-start: 0.625rem;
+  white-space: nowrap;
+}
+
+.p4b-range-slider-mark::before {
+  position: absolute;
+  inset-block-start: 0;
+  width: 1px;
+  height: 0.375rem;
+  content: "";
+  background: currentcolor;
+}
+
+.p4b-range-slider-native {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* State or variant classes without their own rules in the original: they are declared so that the theme recognizes them. */
+.p4b-dropzone-list { min-height: auto; }
+.p4b-dropzone-file { list-style: none; }
+.p4b-rating-readonly { pointer-events: none; }
+.p4b-range-slider-input-upper { z-index: 2; }
+.p4b-range-slider-tooltip-lower { z-index: 4; }
+
+/* -------------------------------------------------------------------------- */
+/*  Select (#21): Select and MultiSelect, with the look of Choices.js          */
+/* -------------------------------------------------------------------------- */
+
+/* Control box: the look of .form-select (border, arrow, validation) with the content inline. */
+.p4b-select { position: relative; }
+.p4b-select-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: calc(1.5em + 0.75rem + var(--bs-border-width) * 2);
+  cursor: text;
+}
+.p4b-select-control:focus-within {
+  border-color: #86b7fe;
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
+}
+.p4b-select-control.is-invalid:focus-within {
+  border-color: var(--bs-form-invalid-border-color);
+  box-shadow: 0 0 0 0.25rem rgba(var(--bs-danger-rgb), 0.25);
+}
+.p4b-select-control.is-valid:focus-within {
+  border-color: var(--bs-form-valid-border-color);
+  box-shadow: 0 0 0 0.25rem rgba(var(--bs-success-rgb), 0.25);
+}
+.p4b-select-control.form-select-sm { min-height: calc(1.5em + 0.5rem + var(--bs-border-width) * 2); }
+.p4b-select-control.form-select-lg { min-height: calc(1.5em + 1rem + var(--bs-border-width) * 2); }
+.p4b-select-disabled .p4b-select-control {
+  cursor: default;
+  background-color: var(--bs-secondary-bg);
+}
+.p4b-select-multiple .p4b-select-control { padding-block: 0.25rem; }
+
+/* Search field (role="combobox"): no look of its own, takes up what is left of the box. */
+.p4b-select-search {
+  flex: 1 1 4rem;
+  min-width: 4rem;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  background-color: transparent;
+  border: 0;
+  outline: 0;
+  text-overflow: ellipsis;
+}
+.p4b-select-search::placeholder { color: var(--bs-secondary-color); opacity: 1; }
+.p4b-select-search[readonly] { cursor: pointer; caret-color: transparent; }
+.p4b-select-search:disabled { cursor: default; }
+
+/* Tags of the multiple select. */
+.p4b-select-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--bs-primary-text-emphasis);
+  text-transform: uppercase;
+  background-color: var(--bs-primary-bg-subtle);
+  border-radius: var(--bs-border-radius-sm);
+}
+
+/* Cross of each tag and of the single one (the Feather X). */
+.p4b-select-tag-remove,
+.p4b-select-clear {
+  flex-shrink: 0;
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  margin: 0;
+  margin-inline-start: 6px;
+  cursor: pointer;
+  background: transparent url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZTc4OTEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBjbGFzcz0iZmVhdGhlciBmZWF0aGVyLXgiPjxsaW5lIHgxPSIxOCIgeTE9IjYiIHgyPSI2IiB5Mj0iMTgiPjwvbGluZT48bGluZSB4MT0iNiIgeTE9IjYiIHgyPSIxOCIgeTI9IjE4Ij48L2xpbmU+PC9zdmc+) center / 11px no-repeat;
+  border: 0;
+  opacity: 0.75;
+}
+.p4b-select-tag-remove:hover,
+.p4b-select-tag-remove:focus-visible,
+.p4b-select-clear:hover,
+.p4b-select-clear:focus-visible { opacity: 1; }
+.p4b-select-tag-remove:focus-visible,
+.p4b-select-clear:focus-visible { outline: 0; box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color); }
+.p4b-select-clear { width: 0.75rem; height: 0.75rem; background-size: 0.75rem; }
+
+/* Desplegable. */
+.p4b-select-menu {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  z-index: 1000;
+  display: none;
+  overflow: hidden;
+  background-color: var(--bs-body-bg);
+  border: var(--bs-border-width) solid var(--bs-border-color-translucent);
+  border-end-start-radius: var(--bs-border-radius);
+  border-end-end-radius: var(--bs-border-radius);
+  box-shadow: var(--bs-box-shadow-sm);
+}
+.p4b-select-open .p4b-select-menu { display: block; }
+.p4b-select-list { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; }
+.p4b-select-option {
+  padding: 2px 0.75rem;
+  padding-inline-end: 20px;
+  line-height: 1.5rem;
+  color: var(--bs-body-color);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.p4b-select-option-selected { font-weight: 600; }
+.p4b-select-option-active { color: #fff; background-color: var(--bs-primary); }
+.p4b-select-option-disabled { cursor: not-allowed; opacity: 0.5; }
+.p4b-select-group + .p4b-select-group { border-top: var(--bs-border-width) solid var(--bs-border-color-translucent); }
+.p4b-select-group-header {
+  padding: 0.5rem 0.75rem 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--bs-secondary-color);
+  text-transform: uppercase;
+  border-bottom: var(--bs-border-width) solid var(--bs-border-color-translucent);
+}
+.p4b-select-status { padding: 0.5rem 0.75rem; color: var(--bs-secondary-color); }
+
+/* Floating label: the label always on top. */
+.form-floating > .p4b-select > .p4b-select-control {
+  min-height: calc(3.5rem + var(--bs-border-width) * 2);
+  padding-top: 1.625rem;
+  padding-bottom: 0.625rem;
+}
+.form-floating > .p4b-select ~ label {
+  z-index: 2;
+  color: rgba(var(--bs-body-color-rgb), 0.65);
+  transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Diff (#69): DiffView and MergeView                                   */
+/* -------------------------------------------------------------------------- */
+
+/* p4b-diff-* and p4b-merge-* classes of IStyleProvider.Diff* and Merge*. Own layer (no reference) with the
+   theme variables (light and dark). Each row is a grid (number, mark and code per column) so that the
+   long lines wrap without misaligning the columns. Customizable with the --p4b-diff-* variables. */
+.p4b-diff {
+  --p4b-diff-font-family: var(--bs-font-monospace);
+  --p4b-diff-font-size: 0.8125rem;
+  --p4b-diff-line-height: 1.5;
+  --p4b-diff-num-width: 5ch;
+  --p4b-diff-marker-width: 2ch;
+  --p4b-diff-max-height: 70vh;
+  --p4b-diff-border-color: var(--bs-border-color);
+  --p4b-diff-header-bg: var(--bs-tertiary-bg);
+  --p4b-diff-num-color: var(--bs-secondary-color);
+  --p4b-diff-inserted-bg: var(--bs-success-bg-subtle);
+  --p4b-diff-inserted-num-bg: rgba(var(--bs-success-rgb), 0.2);
+  --p4b-diff-inserted-word-bg: rgba(var(--bs-success-rgb), 0.35);
+  --p4b-diff-inserted-color: var(--bs-success-text-emphasis);
+  --p4b-diff-deleted-bg: var(--bs-danger-bg-subtle);
+  --p4b-diff-deleted-num-bg: rgba(var(--bs-danger-rgb), 0.2);
+  --p4b-diff-deleted-word-bg: rgba(var(--bs-danger-rgb), 0.35);
+  --p4b-diff-deleted-color: var(--bs-danger-text-emphasis);
+  --p4b-diff-conflict-bg: var(--bs-warning-bg-subtle);
+  --p4b-diff-conflict-border-color: var(--bs-warning-border-subtle);
+  --p4b-diff-conflict-color: var(--bs-warning-text-emphasis);
+  --p4b-diff-empty-bg: var(--bs-secondary-bg);
+  overflow: hidden;
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+  border: var(--bs-border-width) solid var(--p4b-diff-border-color);
+  border-radius: var(--bs-border-radius);
+}
+.p4b-diff-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--p4b-diff-header-bg);
+  border-bottom: var(--bs-border-width) solid var(--p4b-diff-border-color);
+}
+.p4b-diff-stats {
+  display: inline-flex;
+  gap: 0.5rem;
+  font-family: var(--p4b-diff-font-family);
+  font-size: var(--p4b-diff-font-size);
+  font-weight: 600;
+}
+.p4b-diff-stat { white-space: nowrap; }
+.p4b-diff-stat-inserted { color: var(--p4b-diff-inserted-color); }
+.p4b-diff-stat-deleted { color: var(--p4b-diff-deleted-color); }
+.p4b-diff-header {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background-color: var(--p4b-diff-header-bg);
+  border-bottom: var(--bs-border-width) solid var(--p4b-diff-border-color);
+}
+.p4b-merge .p4b-diff-header { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.p4b-diff-header-cell {
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+}
+.p4b-diff-header-title,
+.p4b-diff-header-meta { overflow-wrap: anywhere; }
+.p4b-diff-header-title { color: var(--bs-emphasis-color); }
+.p4b-diff-header-cell + .p4b-diff-header-cell { border-inline-start: var(--bs-border-width) solid var(--p4b-diff-border-color); }
+.p4b-diff-body {
+  font-family: var(--p4b-diff-font-family);
+  font-size: var(--p4b-diff-font-size);
+  line-height: var(--p4b-diff-line-height);
+}
+.p4b-diff-body-scroll {
+  max-height: var(--p4b-diff-max-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.p4b-diff-row {
+  display: grid;
+  min-height: calc(var(--p4b-diff-line-height) * 1em);
+}
+.p4b-diff-split .p4b-diff-row {
+  grid-template-columns: var(--p4b-diff-num-width) var(--p4b-diff-marker-width) minmax(0, 1fr) var(--p4b-diff-num-width) var(--p4b-diff-marker-width) minmax(0, 1fr);
+}
+.p4b-diff-unified .p4b-diff-row {
+  grid-template-columns: var(--p4b-diff-num-width) var(--p4b-diff-num-width) var(--p4b-diff-marker-width) minmax(0, 1fr);
+}
+.p4b-merge .p4b-diff-row {
+  grid-template-columns: repeat(3, var(--p4b-diff-num-width) var(--p4b-diff-marker-width) minmax(0, 1fr));
+}
+.p4b-diff-no-numbers.p4b-diff-split .p4b-diff-row {
+  grid-template-columns: var(--p4b-diff-marker-width) minmax(0, 1fr) var(--p4b-diff-marker-width) minmax(0, 1fr);
+}
+.p4b-diff-no-numbers.p4b-diff-unified .p4b-diff-row { grid-template-columns: var(--p4b-diff-marker-width) minmax(0, 1fr); }
+.p4b-diff-no-numbers.p4b-merge .p4b-diff-row { grid-template-columns: repeat(3, var(--p4b-diff-marker-width) minmax(0, 1fr)); }
+.p4b-diff-num {
+  padding-inline: 0.25rem 0.5rem;
+  color: var(--p4b-diff-num-color);
+  text-align: end;
+  user-select: none;
+}
+.p4b-diff-marker {
+  color: var(--p4b-diff-num-color);
+  text-align: center;
+  user-select: none;
+}
+.p4b-diff-code {
+  min-width: 0;
+  padding-inline-end: 0.5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.p4b-diff-code:not(:last-child) { border-inline-end: var(--bs-border-width) solid var(--p4b-diff-border-color); }
+.p4b-diff-num-inserted { background-color: var(--p4b-diff-inserted-num-bg); }
+.p4b-diff-marker-inserted,
+.p4b-diff-code-inserted { background-color: var(--p4b-diff-inserted-bg); }
+.p4b-diff-marker-inserted { color: var(--p4b-diff-inserted-color); }
+.p4b-diff-num-deleted { background-color: var(--p4b-diff-deleted-num-bg); }
+.p4b-diff-marker-deleted,
+.p4b-diff-code-deleted { background-color: var(--p4b-diff-deleted-bg); }
+.p4b-diff-marker-deleted { color: var(--p4b-diff-deleted-color); }
+.p4b-diff-num-conflict,
+.p4b-diff-marker-conflict,
+.p4b-diff-code-conflict { background-color: var(--p4b-diff-conflict-bg); }
+.p4b-diff-marker-conflict { font-weight: 700; color: var(--p4b-diff-conflict-color); }
+.p4b-diff-num-empty,
+.p4b-diff-marker-empty,
+.p4b-diff-code-empty { background-color: var(--p4b-diff-empty-bg); }
+.p4b-diff-num-discarded,
+.p4b-diff-marker-discarded,
+.p4b-diff-code-discarded { color: var(--p4b-diff-num-color); }
+.p4b-diff-code-discarded { text-decoration: line-through; }
+.p4b-diff-word {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 0.2em;
+}
+.p4b-diff-word-inserted { background-color: var(--p4b-diff-inserted-word-bg); }
+.p4b-diff-word-deleted { background-color: var(--p4b-diff-deleted-word-bg); }
+.p4b-diff-gap {
+  display: block;
+  background-color: var(--p4b-diff-header-bg);
+  border-block: var(--bs-border-width) solid var(--p4b-diff-border-color);
+}
+.p4b-diff-gap-toggle {
+  display: block;
+  width: 100%;
+  padding: 0.125rem 0.75rem;
+  font-family: var(--bs-body-font-family);
+  font-size: 0.75rem;
+  color: var(--bs-secondary-color);
+  text-align: start;
+  list-style: none;
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+}
+.p4b-diff-gap-toggle::-webkit-details-marker { display: none; }
+/* Triangle with the character: ▸ (◂ in RTL) folded and ▾ unfolded. */
+.p4b-diff-gap-toggle::before {
+  display: inline-block;
+  margin-inline-end: 0.5rem;
+  content: "\25B8";
+}
+[dir="rtl"] .p4b-diff-gap-toggle::before { content: "\25C2"; }
+.p4b-diff-gap-toggle[aria-expanded="true"]::before,
+details[open] > .p4b-diff-gap-toggle::before { content: "\25BE"; }
+.p4b-diff-gap-toggle:hover { color: var(--bs-emphasis-color); background-color: var(--bs-secondary-bg); }
+.p4b-diff-gap-toggle:focus-visible {
+  outline: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+  outline-offset: calc(-1 * var(--bs-focus-ring-width));
+}
+.p4b-diff-empty {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--bs-body-font-family);
+}
+.p4b-merge-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0.25rem 0.75rem;
+  font-family: var(--bs-body-font-family);
+  font-size: 0.8125rem;
+  color: var(--p4b-diff-conflict-color);
+  background-color: var(--p4b-diff-conflict-bg);
+  border-block: var(--bs-border-width) solid var(--p4b-diff-conflict-border-color);
+}
+.p4b-merge-toolbar-resolved {
+  color: var(--bs-body-color);
+  background-color: var(--p4b-diff-header-bg);
+  border-color: var(--p4b-diff-border-color);
+}
+.p4b-merge-toolbar-label { font-weight: 600; }
+.p4b-merge-status { font-size: 0.875rem; font-weight: 600; }
+.p4b-merge-result { border-top: var(--bs-border-width) solid var(--p4b-diff-border-color); }
+.p4b-merge-result-title {
+  padding: 0.5rem 0.75rem;
+  background-color: var(--p4b-diff-header-bg);
+  border-bottom: var(--bs-border-width) solid var(--p4b-diff-border-color);
+}
+.p4b-merge-result-code {
+  max-height: var(--p4b-diff-max-height);
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  overflow: auto;
+  font-family: var(--p4b-diff-font-family);
+  font-size: var(--p4b-diff-font-size);
+  line-height: var(--p4b-diff-line-height);
+  color: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* High contrast (no background colors): the changed words are underlined or struck through. */
+@media (forced-colors: active) {
+  .p4b-diff-word-inserted { text-decoration: underline; }
+  .p4b-diff-word-deleted { text-decoration: line-through; }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Visualization (#32): Timeline, TreeView, EmptyState, CountUp and TypedText   */
+/* -------------------------------------------------------------------------- */
+
+/* Timeline (timeline-basic): round icon box, dashed bar up to the next item (hidden
+   on the last one) and highlight on hover. */
+.p4b-timeline-marker {
+  block-size: 100%;
+}
+.p4b-timeline-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  background-color: var(--bs-body-bg);
+  border: var(--bs-border-width) solid var(--bs-border-color-translucent);
+  border-radius: 50%;
+  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+.p4b-timeline-bar {
+  position: absolute;
+  inset-block-start: 2.5rem;
+  inset-inline-start: 1.25rem;
+  block-size: calc(100% - 2.5rem);
+  border-inline-end: var(--bs-border-width) dashed var(--bs-border-color);
+}
+.p4b-timeline > :last-child .p4b-timeline-bar {
+  display: none;
+}
+.p4b-timeline > :last-child .p4b-timeline-content {
+  margin-block-end: 0 !important;
+}
+.p4b-timeline-item:hover .p4b-timeline-icon {
+  background-color: var(--bs-tertiary-bg);
+  border-color: var(--bs-border-color);
+}
+.p4b-timeline-item:hover .p4b-timeline-title,
+.p4b-timeline-item:hover .p4b-timeline-time {
+  color: var(--bs-emphasis-color) !important;
+}
+@media (min-width: 576px) {
+  .p4b-timeline-content {
+    max-inline-size: 60%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p4b-timeline-icon {
+    transition: none;
+  }
+}
+
+/* TreeView (treeview): lists with the dashed line, clickable rows with arrow, text, icon, counter and
+   dot; the fallback to <details> in Static SSR, the selected node, focus and checkboxes. */
+.p4b-treeview,
+.p4b-treeview-group {
+  position: relative;
+  padding-inline-start: 0;
+  margin-block-end: 0;
+  list-style: none;
+}
+.p4b-treeview-group {
+  padding-inline-start: 1.25rem;
+  margin-inline-start: 3px;
+  border-inline-start: var(--bs-border-width) dashed var(--bs-border-color);
+}
+.p4b-treeview-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.p4b-treeview-text {
+  display: flex;
+  align-items: center;
+  block-size: 28px;
+  padding-inline-start: 0.5rem;
+  margin-block-end: 0;
+  margin-inline-start: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--bs-tertiary-color);
+  text-decoration: none;
+  white-space: nowrap;
+}
+[data-bs-theme="dark"] .p4b-treeview-text {
+  color: var(--bs-body-color);
+}
+.p4b-treeview-icon {
+  margin-inline-end: 0.5rem;
+  font-size: 1rem;
+  color: var(--bs-secondary-color);
+}
+.p4b-treeview-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin-inline-start: 0.5rem;
+  color: var(--bs-primary-text-emphasis);
+  background-color: var(--bs-primary-bg-subtle);
+  border-radius: 50%;
+}
+.p4b-treeview-dot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  margin-inline-start: 0.25rem;
+  border-radius: 50%;
+}
+.p4b-treeview-toggle::after {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  content: "";
+  border-block-start: 0.3125rem solid var(--bs-secondary-color);
+  border-inline: 0.25rem solid transparent;
+  transform: translateY(-50%) rotate(-90deg);
+  transition: transform 0.2s ease-in-out;
+}
+[dir="rtl"] .p4b-treeview-toggle::after {
+  transform: translateY(-50%) rotate(90deg);
+}
+.p4b-treeview-toggle.p4b-treeview-expanded::after,
+details[open] > .p4b-treeview-summary::after {
+  transform: translateY(-50%) rotate(0deg);
+}
+.p4b-treeview-summary {
+  list-style: none;
+}
+.p4b-treeview-summary::-webkit-details-marker {
+  display: none;
+}
+.p4b-treeview-row:hover > .p4b-treeview-text {
+  color: var(--bs-emphasis-color);
+}
+.p4b-treeview .p4b-treeview-selected > .p4b-treeview-text {
+  color: var(--bs-primary);
+}
+.p4b-treeview-item:focus {
+  outline: 0;
+}
+.p4b-treeview-item:focus-visible > .p4b-treeview-row {
+  border-radius: var(--bs-border-radius);
+  box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+.p4b-treeview-check {
+  flex-shrink: 0;
+  margin: 0;
+  margin-inline-start: 1rem;
+}
+.p4b-treeview-check + .p4b-treeview-text {
+  padding-inline-start: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .p4b-treeview-toggle::after {
+    transition: none;
+  }
+}
+
+/* EmptyState: width of the illustration and of the text. */
+.p4b-empty-state-image {
+  max-inline-size: 15rem;
+}
+.p4b-empty-state-text {
+  max-inline-size: 36rem;
+}
+
+/* CountUp: fixed-width digits so that the number does not jump while counting. */
+.p4b-count-up {
+  font-variant-numeric: tabular-nums;
+}
+
+/* TypedText: the cursor blinks like typed.js's (still with prefers-reduced-motion). */
+.p4b-typed-text > .p4b-typed-cursor {
+  animation: p4b-typed-blink 0.7s infinite;
+}
+@keyframes p4b-typed-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p4b-typed-text > .p4b-typed-cursor {
+    animation: none;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Table and DataTable (#31)                                                   */
+/* -------------------------------------------------------------------------- */
+/* p4b-data-table-* classes of IStyleProvider (the column sort arrows). */
+.p4b-data-table { position: relative; }
+.p4b-data-table-sort {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  font: inherit;
+  font-weight: inherit;
+  color: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+.p4b-data-table-sort::after {
+  content: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3IiBoZWlnaHQ9IjkiIHZpZXdCb3g9IjAgMCA3IDkiPjxwYXRoIGQ9Ik0zLjUgMC41IDYuNSAzLjc1SDAuNVoiIGZpbGw9IiM2RTc4OTEiLz48cGF0aCBkPSJNMy41IDguNSAwLjUgNS4yNUg2LjVaIiBmaWxsPSIjNkU3ODkxIi8+PC9zdmc+');
+  margin-inline-start: 0.25rem;
+}
+.p4b-data-table-sort-asc::after {
+  content: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3IiBoZWlnaHQ9IjkiIHZpZXdCb3g9IjAgMCA3IDkiPjxwYXRoIGQ9Ik0zLjUgOC41IDAuNSA1LjI1SDYuNVoiIGZpbGw9IiM2RTc4OTEiLz48L3N2Zz4=');
+  margin-top: -1px;
+}
+.p4b-data-table-sort-desc::after {
+  content: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3IiBoZWlnaHQ9IjkiIHZpZXdCb3g9IjAgMCA3IDkiPjxwYXRoIGQ9Ik0zLjUgMC41IDYuNSAzLjc1SDAuNVoiIGZpbGw9IiM2RTc4OTEiLz48L3N2Zz4=');
+}
+.p4b-data-table-sort:hover { color: var(--bs-emphasis-color); }
+.p4b-data-table-sort:focus-visible {
+  border-radius: var(--bs-border-radius-sm);
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+.p4b-data-table-sort-order {
+  margin-inline-start: 0.125rem;
+  font-size: 0.75em;
+  font-weight: 700;
+  color: var(--bs-primary);
+}
+.p4b-data-table-check {
+  width: 1.125rem;
+  max-width: 1.25rem;
+}
+.p4b-data-table-loading tbody {
+  opacity: 0.5;
+  transition: opacity 0.15s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .p4b-data-table-loading tbody { transition: none; }
+}
+
+/* ========================================================================================================== */
+/*  Sortable (#33)                                                                                              */
+/*  p4b-sortable-* classes of IStyleProvider.Sortable*: the look of the sortable lists (SortableJS). */
+/*  The copy that follows the pointer is placed by the SortableList JS module via CSSOM (left/top).                   */
+/* ========================================================================================================== */
+.p4b-sortable {
+  display: flex;
+}
+.p4b-sortable-vertical {
+  flex-direction: column;
+}
+.p4b-sortable-horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+/* An empty list is still a drop target. */
+.p4b-sortable-empty {
+  min-block-size: 3rem;
+}
+.p4b-sortable-item {
+  position: relative;
+}
+.p4b-sortable-item:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+  border-radius: var(--bs-border-radius);
+}
+.p4b-sortable-item-draggable {
+  -webkit-touch-callout: none;
+  user-select: none;
+  cursor: grab;
+}
+.p4b-sortable-item-draggable:active {
+  cursor: grabbing;
+}
+/* The gap where the item will drop. */
+.p4b-sortable-ghost::before {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  content: "";
+  background-color: var(--bs-tertiary-bg);
+  border: 1px dashed var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+}
+/* Grabbed with the keyboard. */
+.p4b-sortable-grabbed {
+  z-index: 1;
+  outline: 2px dashed var(--bs-primary);
+  outline-offset: 2px;
+  border-radius: var(--bs-border-radius);
+}
+.p4b-sortable-hidden {
+  display: none;
+}
+/* The copy that follows the pointer (.sortable-drag, rotated). */
+.p4b-sortable-mirror {
+  position: fixed;
+  z-index: 1100;
+  margin: 0;
+  pointer-events: none;
+  opacity: 1;
+  rotate: -5deg;
+  box-shadow: var(--bs-box-shadow-lg);
+  border-radius: var(--bs-border-radius);
+}
+.p4b-sortable-dragging,
+.p4b-sortable-dragging * {
+  cursor: grabbing !important;
+}
+.p4b-sortable-handle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  font-size: 1rem;
+  line-height: 1;
+  color: inherit;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--bs-border-radius);
+}
+.p4b-sortable-handle:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+.p4b-sortable-handle-static {
+  cursor: default;
+  touch-action: auto;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  QuickGrid (#88)                                                           */
+/* -------------------------------------------------------------------------- */
+/* QuickGrid from Microsoft.AspNetCore.Components.QuickGrid with the look of Table and DataTable (Integrations.QuickGrid or
+   the original QuickGrid with IStyleProvider.QuickGrid(...)). QuickGrid brings isolated CSS (.col-title[b-xxxx]…) and a theme
+   (.quickgrid[theme=default]). Strategy: each selector starts with table.p4b-quickgrid.quickgrid (0,2,1) and repeats
+   then the structure of the original rule, so it always has one element and one class more than the rule with the
+   scope attribute [b-xxxx] (0,1,0) or with [theme=default] (0,2,0), and it wins without !important or depending on the order of the
+   stylesheets. Only colors, sizes and backgrounds are overridden: the placement of the options (also in RTL) is that of
+   QuickGrid. The icons are masks with currentColor (light/dark); QuickGrid's are black. */
+
+/* Headers: centered and on one line, like DataTable's. */
+table.p4b-quickgrid.quickgrid > thead > tr > th {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.p4b-quickgrid.quickgrid .col-header-content {
+  gap: 0.25rem;
+  padding-inline-end: 0;
+}
+/* Column title. The headers of the Themed* columns are painted by ThemedColumnHeader, without the scope attribute
+   of QuickGrid, so the structural rules of its isolated CSS (ColumnBase.razor.css) are repeated here too:
+   flex that fills the column, title at the end in the end-aligned columns, ellipsis and button without border. */
+table.p4b-quickgrid.quickgrid .col-title {
+  display: flex;
+  flex-grow: 1;
+  gap: 0.25rem;
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  font-weight: inherit;
+}
+table.p4b-quickgrid.quickgrid th.col-justify-center .col-title {
+  justify-content: center;
+}
+table.p4b-quickgrid.quickgrid th.col-justify-end .col-title,
+table.p4b-quickgrid.quickgrid th.col-justify-right .col-title {
+  flex-direction: row-reverse;
+}
+table.p4b-quickgrid.quickgrid .col-title-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+table.p4b-quickgrid.quickgrid button.col-title,
+table.p4b-quickgrid.quickgrid a.col-title {
+  position: relative;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--bs-border-radius-sm);
+}
+table.p4b-quickgrid.quickgrid button.col-title:hover,
+table.p4b-quickgrid.quickgrid a.col-title:hover,
+table.p4b-quickgrid.quickgrid button.col-title:active,
+table.p4b-quickgrid.quickgrid a.col-title:active {
+  color: var(--bs-emphasis-color);
+  background-color: transparent;
+}
+table.p4b-quickgrid.quickgrid button.col-title:focus-visible,
+table.p4b-quickgrid.quickgrid a.col-title:focus-visible,
+table.p4b-quickgrid.quickgrid th .col-options-button:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+/* Sort indicator: the DataTable arrows (both if sortable, one in the sorted column). */
+table.p4b-quickgrid.quickgrid th .sort-indicator {
+  flex-shrink: 0;
+  width: 0.4375rem;
+  height: 0.5625rem;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 1;
+  transform: none;
+}
+table.p4b-quickgrid.quickgrid th button.col-title .sort-indicator,
+table.p4b-quickgrid.quickgrid th a.col-title .sort-indicator {
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3IiBoZWlnaHQ9IjkiIHZpZXdCb3g9IjAgMCA3IDkiPjxwYXRoIGQ9Ik0zLjUgMC41IDYuNSAzLjc1SDAuNVoiIGZpbGw9IiM2RTc4OTEiLz48cGF0aCBkPSJNMy41IDguNSAwLjUgNS4yNUg2LjVaIiBmaWxsPSIjNkU3ODkxIi8+PC9zdmc+');
+}
+table.p4b-quickgrid.quickgrid th.col-sort-asc .col-header-content .sort-indicator {
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3IiBoZWlnaHQ9IjkiIHZpZXdCb3g9IjAgMCA3IDkiPjxwYXRoIGQ9Ik0zLjUgOC41IDAuNSA1LjI1SDYuNVoiIGZpbGw9IiM2RTc4OTEiLz48L3N2Zz4=');
+}
+table.p4b-quickgrid.quickgrid th.col-sort-desc .col-header-content .sort-indicator {
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3IiBoZWlnaHQ9IjkiIHZpZXdCb3g9IjAgMCA3IDkiPjxwYXRoIGQ9Ik0zLjUgMC41IDYuNSAzLjc1SDAuNVoiIGZpbGw9IiM2RTc4OTEiLz48L3N2Zz4=');
+}
+
+/* Column options button: icon (three dots) with the secondary text color. */
+table.p4b-quickgrid.quickgrid th .col-options-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  padding: 0;
+  color: var(--bs-secondary-color);
+  background: transparent;
+  border: 0;
+  border-radius: var(--bs-border-radius-sm);
+}
+table.p4b-quickgrid.quickgrid th .col-options-button::before {
+  width: 1rem;
+  height: 1rem;
+  content: "";
+  background-color: currentColor;
+  -webkit-mask: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMSIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNSIgcj0iMSIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTkiIHI9IjEiLz48L3N2Zz4=') center / contain no-repeat;
+  mask: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMSIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iNSIgcj0iMSIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTkiIHI9IjEiLz48L3N2Zz4=') center / contain no-repeat;
+}
+table.p4b-quickgrid.quickgrid th .col-options-button:hover,
+table.p4b-quickgrid.quickgrid th .col-options-button:active {
+  color: var(--bs-emphasis-color);
+  background-color: var(--bs-tertiary-bg);
+}
+
+/* Options panel: with the look of a theme dropdown menu. */
+table.p4b-quickgrid.quickgrid .col-options {
+  z-index: 1000;
+  min-width: 12rem;
+  padding: 1rem;
+  margin-top: 0.125rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--bs-body-color);
+  text-align: start;
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: normal;
+  background-color: var(--bs-body-bg);
+  border: var(--bs-border-width) solid var(--bs-border-color-translucent);
+  border-radius: var(--bs-border-radius);
+  box-shadow: var(--bs-box-shadow);
+}
+
+/* Resize handle (.col-width-draghandle, for own headers) and resizable columns without JS. */
+table.p4b-quickgrid.quickgrid > thead .col-width-draghandle {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  width: 0.5rem;
+  cursor: col-resize;
+  background-color: transparent;
+}
+table.p4b-quickgrid.quickgrid > thead .col-width-draghandle::after {
+  inset-inline-start: 50%;
+  inset-block: 25%;
+  border-inline-start: var(--bs-border-width) solid var(--bs-border-color);
+  border-inline-end: 0;
+}
+table.p4b-quickgrid.quickgrid > thead .col-width-draghandle:hover,
+table.p4b-quickgrid.quickgrid > thead .col-width-draghandle:active {
+  background-color: var(--bs-tertiary-bg);
+}
+table.p4b-quickgrid.quickgrid > thead .col-width-draghandle:hover::after,
+table.p4b-quickgrid.quickgrid > thead .col-width-draghandle:active::after {
+  border-color: var(--bs-primary);
+}
+table.p4b-quickgrid-resizable.quickgrid > thead > tr > th > .col-header-content {
+  min-width: 3rem;
+  /* Space for the handle that the browser paints in the end corner: without it, it covers the end-aligned titles. */
+  padding-inline-end: 0.875rem;
+  overflow: hidden;
+  resize: horizontal;
+}
+
+/* Cell alignment with logical properties (also works with dir="rtl" on a container). */
+table.p4b-quickgrid.quickgrid > tbody > tr > td.col-justify-start { text-align: start; }
+table.p4b-quickgrid.quickgrid > tbody > tr > td.col-justify-center { text-align: center; }
+table.p4b-quickgrid.quickgrid > tbody > tr > td.col-justify-end { text-align: end; }
+
+/* Loading: the painted rows are dimmed (QuickGrid adds .loading) and the Virtualize gaps carry "…". */
+table.p4b-quickgrid.quickgrid.loading > tbody {
+  opacity: 0.5;
+  transition: opacity 0.15s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  table.p4b-quickgrid.quickgrid.loading > tbody {
+    transition: none;
+  }
+}
+table.p4b-quickgrid.quickgrid > tbody > tr > td.grid-cell-placeholder::after {
+  color: var(--bs-secondary-color);
+  content: "\2026";
+}
+
+/* Filler rows of the last page (without aria-rowindex): same height, no border, stripes or highlight. Without rows
+   (p4b-quickgrid-empty) they are hidden and the empty state goes below the table. */
+table.p4b-quickgrid.quickgrid > tbody > tr:not([aria-rowindex]) > td {
+  --bs-table-bg-type: transparent;
+  --bs-table-bg-state: transparent;
+  border-bottom-color: transparent;
+}
+table.p4b-quickgrid.quickgrid > tbody > tr:not([aria-rowindex]) > td::before {
+  content: "\00a0";
+}
+table.p4b-quickgrid-empty.quickgrid > tbody > tr:not([aria-rowindex]) {
+  display: none;
+}
+
+/* QuickGrid's original paginator inside .p4b-quickgrid-paginator (it does not accept a class): theme colors and icons. */
+.p4b-quickgrid-paginator div.paginator {
+  padding-top: 0.75rem;
+  margin-top: 0;
+  font-size: 0.875rem;
+  color: var(--bs-secondary-color);
+  border-top: var(--bs-border-width) solid var(--bs-border-color);
+}
+.p4b-quickgrid-paginator div.paginator nav button,
+.p4b-quickgrid-paginator div.paginator nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bs-body-color);
+  background-image: none;
+  border-radius: var(--bs-border-radius);
+}
+.p4b-quickgrid-paginator div.paginator nav button::before,
+.p4b-quickgrid-paginator div.paginator nav a::before {
+  width: 1rem;
+  height: 1rem;
+  content: "";
+  background-color: currentColor;
+  -webkit-mask: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iMTUgMTggOSAxMiAxNSA2Ii8+PC9zdmc+') center / contain no-repeat;
+  mask: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iMTUgMTggOSAxMiAxNSA2Ii8+PC9zdmc+') center / contain no-repeat;
+}
+.p4b-quickgrid-paginator div.paginator nav .go-first::before,
+.p4b-quickgrid-paginator div.paginator nav .go-last::before {
+  -webkit-mask-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iMTEgMTcgNiAxMiAxMSA3Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTggMTcgMTMgMTIgMTggNyIvPjwvc3ZnPg==');
+  mask-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iMTEgMTcgNiAxMiAxMSA3Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTggMTcgMTMgMTIgMTggNyIvPjwvc3ZnPg==');
+}
+.p4b-quickgrid-paginator div.paginator nav button:not([disabled]):hover,
+.p4b-quickgrid-paginator div.paginator nav a:not([aria-disabled="true"]):hover,
+.p4b-quickgrid-paginator div.paginator nav button:not([disabled]):active,
+.p4b-quickgrid-paginator div.paginator nav a:not([aria-disabled="true"]):active {
+  color: var(--bs-emphasis-color);
+  background-color: var(--bs-tertiary-bg);
+}
+.p4b-quickgrid-paginator div.paginator nav button:focus-visible,
+.p4b-quickgrid-paginator div.paginator nav a:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+/* QuickGrid flips next/last with scaleX(-1); in RTL first/previous are flipped. */
+[dir="rtl"] .p4b-quickgrid-paginator div.paginator nav .go-first,
+[dir="rtl"] .p4b-quickgrid-paginator div.paginator nav .go-previous {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .p4b-quickgrid-paginator div.paginator nav .go-next,
+[dir="rtl"] .p4b-quickgrid-paginator div.paginator nav .go-last {
+  transform: none;
+}
+
+/* ========================================================================================================== */
+/*  TableOfContents (#106): heading index with Scrollspy                                                 */
+/*  p4b-toc* classes of IStyleProvider.TableOfContents*. The active section is marked by Scrollspy (.active).       */
+/* ========================================================================================================== */
+
+/* Fixed variant for side panels: it stays at --p4b-toc-sticky-top from the top edge (by default, below
+   the top bar) and scrolls on its own if it does not fit in the window. */
+.p4b-toc {
+  font-size: 0.875rem;
+}
+.p4b-toc-sticky {
+  position: sticky;
+  inset-block-start: var(--p4b-toc-sticky-top, calc(var(--p4b-navbar-top-height, 4rem) + 1rem));
+  max-block-size: calc(100vh - var(--p4b-toc-sticky-top, calc(var(--p4b-navbar-top-height, 4rem) + 1rem)) - 1rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.p4b-toc-title {
+  margin-block-end: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color);
+}
+/* A single line on the left (on the right in RTL) for the whole index; the active link covers it with its own. */
+.p4b-toc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-inline-start: var(--bs-border-width) solid var(--bs-border-color);
+}
+.p4b-toc-sublist {
+  border-inline-start: 0;
+}
+.p4b-toc-item {
+  margin: 0;
+}
+.p4b-toc-link {
+  display: block;
+  margin-inline-start: calc(-1 * var(--bs-border-width));
+  padding-block: 0.25rem;
+  padding-inline: 0.75rem 0;
+  border-inline-start: 2px solid transparent;
+  color: var(--bs-secondary-color);
+  text-decoration: none;
+}
+.p4b-toc-sublist .p4b-toc-link {
+  padding-inline-start: 1.5rem;
+}
+.p4b-toc-sublist .p4b-toc-sublist .p4b-toc-link {
+  padding-inline-start: 2.25rem;
+}
+.p4b-toc-sublist .p4b-toc-sublist .p4b-toc-sublist .p4b-toc-link {
+  padding-inline-start: 3rem;
+}
+.p4b-toc-sublist .p4b-toc-sublist .p4b-toc-sublist .p4b-toc-sublist .p4b-toc-link {
+  padding-inline-start: 3.75rem;
+}
+.p4b-toc-link:hover {
+  color: var(--bs-emphasis-color);
+}
+.p4b-toc-link.active {
+  font-weight: 600;
+  color: var(--bs-primary);
+  border-inline-start-color: var(--bs-primary);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  CommandPalette (#105)                                                     */
+/* -------------------------------------------------------------------------- */
+/* Modal command palette. Dialog of 40 rem closer to the top edge, list with maximum height (the active option keeps
+   in view the component's module) and matches highlighted without background. */
+.p4b-command-palette-dialog {
+  --bs-modal-width: 40rem;
+}
+@media (min-width: 576px) {
+  .p4b-command-palette-dialog {
+    margin-block-start: 12vh;
+  }
+}
+.p4b-command-palette-icon,
+.p4b-command-palette-group-title,
+.p4b-command-palette-item-detail,
+.p4b-command-palette-status {
+  color: var(--bs-tertiary-color);
+}
+.p4b-command-palette-list {
+  max-block-size: min(60vh, 26rem);
+}
+.p4b-command-palette-list:empty {
+  display: none;
+}
+.p4b-command-palette-item {
+  color: var(--bs-body-color);
+  background-color: transparent;
+}
+.p4b-command-palette-item:hover {
+  color: var(--bs-body-color);
+  background-color: var(--bs-tertiary-bg);
+}
+.p4b-command-palette-item.active {
+  color: var(--bs-primary-text-emphasis);
+  background-color: var(--bs-primary-bg-subtle);
+}
+.p4b-command-palette-item.active .p4b-command-palette-item-detail {
+  color: inherit;
+}
+.p4b-command-palette-mark {
+  padding: 0;
+  font-weight: 700;
+  color: var(--bs-primary);
+  background-color: transparent;
+}
+.p4b-command-palette-item.active .p4b-command-palette-mark {
+  color: inherit;
+}
+
+/* LinkPreview (#107): link preview panel. It is the theme's popover, without arrow and wider; it is placed by
+   Floating UI via CSSOM (until then, p4b-floating takes it out of the flow). The transition is that of .fade; without it, with
+   prefers-reduced-motion. The container (p4b-link-preview-host) has no rules: it is a hook for the application. */
+.p4b-link-preview.popover {
+  max-inline-size: min(24rem, calc(100vw - 1rem));
+}
+.p4b-link-preview > .popover-body > :first-child {
+  margin-block-start: 0;
+}
+.p4b-link-preview > .popover-body > :last-child {
+  margin-block-end: 0;
+}
+.p4b-link-preview-loading {
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .p4b-link-preview.fade {
+    transition: none;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  ZoomPanViewer (#108)                                                      */
+/*  p4b-zoom-pan* classes of IStyleProvider.ZoomPanViewer*.                    */
+/* -------------------------------------------------------------------------- */
+
+/* Frame with a height (--p4b-zoom-pan-height: the component sets it via CSSOM with Height) and the floating bar. */
+.p4b-zoom-pan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  block-size: var(--p4b-zoom-pan-height, 24rem);
+  min-block-size: 0;
+  overflow: hidden;
+  background-color: var(--bs-body-bg);
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+}
+.p4b-zoom-pan-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+.p4b-zoom-pan-viewport:focus {
+  outline: 0;
+}
+.p4b-zoom-pan-viewport:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: -2px;
+}
+.p4b-zoom-pan-viewport[data-p4b-dragging] {
+  cursor: grabbing;
+  user-select: none;
+}
+/* The JS module transforms the content (style.transform via CSSOM) with the origin at its top-left corner, and
+   takes into account where the flow places it (on the right in RTL). */
+.p4b-zoom-pan-content {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: max-content;
+  transform-origin: 0 0;
+}
+.p4b-zoom-pan-content[data-p4b-animate] {
+  transition: transform 0.2s ease-out;
+}
+/* Natural size: without the max-width: 100% of Bootstrap's images nor the one Mermaid sets on the svg itself. */
+.p4b-zoom-pan-content > svg,
+.p4b-zoom-pan-content > img {
+  display: block;
+  max-inline-size: none !important;
+}
+.p4b-zoom-pan-toolbar {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background-color: rgba(var(--bs-body-bg-rgb), 0.92);
+  border-radius: var(--bs-border-radius);
+  box-shadow: var(--bs-box-shadow-sm);
+}
+.p4b-zoom-pan-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.45rem;
+  line-height: 1;
+}
+.p4b-zoom-pan-level {
+  min-inline-size: 3.25rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+/* Full screen: fixed layer that fills the window (also when the browser does not provide its own). */
+.p4b-zoom-pan-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1060;
+  block-size: auto;
+  border: 0;
+  border-radius: 0;
+}
+/* Static SSR: natural size with native scrollbars, no grip. */
+.p4b-zoom-pan-static > .p4b-zoom-pan-viewport {
+  overflow: auto;
+  cursor: auto;
+  touch-action: auto;
+}
+.p4b-zoom-pan-static > .p4b-zoom-pan-viewport > .p4b-zoom-pan-content {
+  position: static;
+}
+@media (prefers-reduced-motion: reduce) {
+  .p4b-zoom-pan-content[data-p4b-animate] {
+    transition: none;
+  }
+}
+
+/* Apps (#42): Kanban, Chat, EmojiPicker, EmailList/EmailView and FileManager. Own rules, written over the variables
+   of Bootstrap (the Phoenix theme receives its own when compiled) and with logical properties for RTL. */
+
+/* Kanban: columns in a row with horizontal scrolling; each column's list is a SortableList. */
+.p4b-kanban {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-block-end: 0.5rem;
+}
+.p4b-kanban-column {
+  display: flex;
+  flex: 0 0 var(--p4b-kanban-column-width, 18rem);
+  flex-direction: column;
+  max-block-size: var(--p4b-kanban-height, none);
+  background-color: var(--bs-tertiary-bg);
+  border: var(--bs-border-width) solid var(--bs-border-color-translucent);
+  border-radius: var(--bs-border-radius-lg);
+}
+.p4b-kanban-column-header {
+  padding: 0.75rem 0.75rem 0.5rem;
+}
+.p4b-kanban-column-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 0.5rem;
+  min-block-size: 3rem;
+  padding: 0.25rem 0.75rem 0.75rem;
+  overflow-y: auto;
+}
+.p4b-kanban-item {
+  padding: 0.75rem;
+  color: var(--bs-body-color);
+  background-color: var(--bs-body-bg);
+  border: var(--bs-border-width) solid var(--bs-border-color-translucent);
+  border-radius: var(--bs-border-radius);
+  box-shadow: var(--bs-box-shadow-sm);
+}
+.p4b-kanban-column-footer {
+  padding: 0 0.75rem 0.75rem;
+}
+
+/* Chat: two panels from md; below, the list at the top with limited height. */
+.p4b-chat {
+  display: flex;
+  flex-direction: column;
+  block-size: var(--p4b-chat-height, 36rem);
+  overflow: hidden;
+  background-color: var(--bs-body-bg);
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+}
+.p4b-chat-sidebar {
+  flex: 0 0 auto;
+  max-block-size: 40%;
+  overflow-y: auto;
+  border-block-end: var(--bs-border-width) solid var(--bs-border-color);
+}
+.p4b-chat-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+@media (min-width: 768px) {
+  .p4b-chat {
+    flex-direction: row;
+  }
+  .p4b-chat-sidebar {
+    flex-basis: var(--p4b-chat-sidebar-width, 20rem);
+    max-block-size: none;
+    border-block-end: 0;
+    border-inline-end: var(--bs-border-width) solid var(--bs-border-color);
+  }
+}
+.p4b-chat-conversations {
+  padding: 0.5rem;
+}
+.p4b-chat-conversation {
+  padding: 0.5rem 0.75rem;
+  color: var(--bs-body-color);
+  background-color: transparent;
+  border-radius: var(--bs-border-radius);
+}
+.p4b-chat-conversation:hover {
+  color: var(--bs-body-color);
+  background-color: var(--bs-tertiary-bg);
+}
+.p4b-chat-conversation.active {
+  background-color: var(--bs-primary-bg-subtle);
+}
+.p4b-chat-conversation:disabled {
+  opacity: 0.65;
+}
+.p4b-chat-conversation-text,
+.p4b-chat-header-text,
+.p4b-email-link,
+.p4b-email-summary {
+  min-inline-size: 0;
+}
+.p4b-chat-header {
+  flex: 0 0 auto;
+  padding: 0.75rem 1rem;
+  border-block-end: var(--bs-border-width) solid var(--bs-border-color);
+}
+/* The inverted column anchors the scroll to the end without JS: new messages are visible without moving the bar. */
+.p4b-chat-thread {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column-reverse;
+  min-block-size: 0;
+  padding: 1rem;
+  overflow-y: auto;
+}
+.p4b-chat-thread-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.p4b-chat-avatar-spacer {
+  flex: 0 0 1.5rem;
+}
+.p4b-chat-message-body {
+  max-inline-size: min(75%, 36rem);
+}
+.p4b-chat-bubble {
+  padding: 0.5rem 0.875rem;
+  overflow-wrap: anywhere;
+  color: var(--bs-body-color);
+  background-color: var(--bs-tertiary-bg);
+  border-radius: var(--bs-border-radius-lg);
+  border-end-start-radius: var(--bs-border-radius-sm);
+}
+.p4b-chat-bubble-own {
+  color: var(--bs-white);
+  background-color: var(--bs-primary);
+  border-end-start-radius: var(--bs-border-radius-lg);
+  border-end-end-radius: var(--bs-border-radius-sm);
+}
+.p4b-chat-bubble > :last-child {
+  margin-block-end: 0;
+}
+.p4b-chat-separator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+.p4b-chat-separator::before,
+.p4b-chat-separator::after {
+  flex: 1 1 auto;
+  content: "";
+  border-block-start: var(--bs-border-width) solid var(--bs-border-color);
+}
+.p4b-chat-composer {
+  flex: 0 0 auto;
+  padding: 0.75rem 1rem;
+  border-block-start: var(--bs-border-width) solid var(--bs-border-color);
+}
+.p4b-chat-send,
+.p4b-emoji-picker-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.p4b-emoji-picker-toggle {
+  padding: 0.5rem;
+  font-size: 1.125rem;
+  color: var(--bs-secondary-color);
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--bs-border-radius);
+}
+.p4b-emoji-picker-toggle:hover,
+.p4b-emoji-picker-toggle:focus-visible {
+  color: var(--bs-body-color);
+  background-color: var(--bs-tertiary-bg);
+}
+.p4b-emoji-picker {
+  inline-size: 18.5rem;
+}
+.p4b-emoji-picker-scroll {
+  max-block-size: 16rem;
+  padding: 0.5rem;
+  overflow-y: auto;
+}
+.p4b-emoji-picker-category + .p4b-emoji-picker-category {
+  margin-block-start: 0.5rem;
+}
+.p4b-emoji-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.125rem;
+}
+.p4b-emoji-picker-item {
+  padding: 0.25rem;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--bs-border-radius-sm);
+}
+.p4b-emoji-picker-item:hover,
+.p4b-emoji-picker-item:focus-visible {
+  background-color: var(--bs-tertiary-bg);
+}
+
+/* Email: inbox rows with sender, summary and date on one line. */
+.p4b-email-list {
+  background-color: var(--bs-body-bg);
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+}
+.p4b-email-list-toolbar {
+  padding: 0.75rem 1rem;
+  border-block-end: var(--bs-border-width) solid var(--bs-border-color);
+}
+.p4b-email-item {
+  padding: 0.5rem 1rem;
+  color: var(--bs-secondary-color);
+  border-block-end: var(--bs-border-width) solid var(--bs-border-color-translucent);
+}
+.p4b-email-item:last-child {
+  border-block-end: 0;
+}
+.p4b-email-item:hover {
+  background-color: var(--bs-tertiary-bg);
+}
+.p4b-email-item-unread {
+  color: var(--bs-body-color);
+  font-weight: 600;
+}
+.p4b-email-item-selected {
+  background-color: var(--bs-primary-bg-subtle);
+}
+.p4b-email-star {
+  display: inline-flex;
+  padding: 0.25rem;
+  color: var(--bs-tertiary-color);
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--bs-border-radius-sm);
+}
+.p4b-email-star-on {
+  color: var(--bs-warning);
+}
+.p4b-email-link {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0;
+  font-weight: inherit;
+  color: inherit;
+  text-align: start;
+  text-decoration: none;
+  background-color: transparent;
+  border: 0;
+}
+.p4b-email-link:hover {
+  color: inherit;
+}
+.p4b-email-sender {
+  flex: 0 0 var(--p4b-email-sender-width, 12rem);
+  color: var(--bs-body-color);
+}
+.p4b-email-summary {
+  flex: 1 1 auto;
+}
+.p4b-email-subject {
+  color: var(--bs-body-color);
+}
+.p4b-email-date {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+@media (max-width: 575.98px) {
+  .p4b-email-link {
+    flex-wrap: wrap;
+    row-gap: 0.125rem;
+  }
+  .p4b-email-sender {
+    flex-basis: auto;
+  }
+  .p4b-email-summary {
+    flex-basis: 100%;
+    order: 1;
+  }
+}
+.p4b-email-view,
+.p4b-file-manager {
+  min-inline-size: 0;
+}
+.p4b-email-view-body {
+  overflow-wrap: anywhere;
+}
+.p4b-email-attachment {
+  padding: 0.5rem 0.75rem;
+  color: var(--bs-body-color);
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+}
+a.p4b-email-attachment:hover {
+  color: var(--bs-body-color);
+  background-color: var(--bs-tertiary-bg);
+}
+
+/* FileManager: responsive tile grid and table for the list view. */
+.p4b-file-manager-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--p4b-file-tile-width, 9rem), 1fr));
+  gap: 1rem;
+}
+.p4b-file-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem 0.75rem 0.75rem;
+  text-align: center;
+  background-color: var(--bs-body-bg);
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+}
+.p4b-file-tile:hover {
+  background-color: var(--bs-tertiary-bg);
+}
+.p4b-file-tile-selected {
+  background-color: var(--bs-primary-bg-subtle);
+  border-color: var(--bs-primary-border-subtle);
+}
+.p4b-file-tile-check {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+}
+.p4b-file-tile-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+.p4b-file-tile-name {
+  display: -webkit-box;
+  max-inline-size: 100%;
+  padding: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  color: var(--bs-body-color);
+  text-decoration: none;
+  background-color: transparent;
+  border: 0;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.p4b-file-name {
+  padding: 0;
+  color: var(--bs-body-color);
+  text-align: start;
+  text-decoration: none;
+  background-color: transparent;
+  border: 0;
+}
+a.p4b-file-tile-name:hover,
+button.p4b-file-tile-name:hover,
+a.p4b-file-name:hover,
+button.p4b-file-name:hover {
+  color: var(--bs-primary);
+  text-decoration: underline;
+}
+.p4b-file-manager-table > thead > tr > th {
+  white-space: nowrap;
+}
+.p4b-file-check-cell {
+  inline-size: 2.5rem;
+}
+.p4b-file-sort {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0;
+  font-weight: inherit;
+  color: inherit;
+  background-color: transparent;
+  border: 0;
+}
+.p4b-file-sort.active {
+  color: var(--bs-primary);
+}

@@ -1,0 +1,19 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@implements IDisposable
+
+<CascadingValue Value="_context">
+  <main @attributes="AdditionalAttributes" id="@(Id ?? "top")" class="@CombineClass(StyleProvider.LayoutMain())"
+        style="@CombineStyle((string?)null)">
+    @if (_context.HasVerticalNavbar)
+    {
+      @VerticalNav
+    }
+    @TopNav
+    <div class="@(new CssBuilder(StyleProvider.LayoutContent()).AddClass(ContentClass).Build())">
+      @ChildContent
+      @Footer
+    </div>
+    @AfterContent
+  </main>
+</CascadingValue>

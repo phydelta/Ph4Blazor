@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>SplitPane · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>SplitPane</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>Paneles redimensionables: el separador se arrastra con el ratón o el dedo y, con el foco en él, se mueve con las flechas, Inicio y Fin; Intro pliega o despliega el panel plegable. Los tamaños se aplican por CSSOM desde un módulo JS (sin atributos &lt;code&gt;style&lt;/code&gt;, compatible con una CSP estricta). En Static SSR los paneles se reparten a partes iguales y los separadores son decorativos. Renderizador:</value>
+  </data>
+  <data name="TituloEditor" xml:space="preserve">
+    <value>Editor y vista previa</value>
+  </data>
+  <data name="DescEditor" xml:space="preserve">
+    <value>Dos paneles uno junto a otro (60 % y 40 %, mínimos de 240 px y 20 %), guardados en &lt;code&gt;localStorage&lt;/code&gt; con &lt;code&gt;StorageKey&lt;/code&gt; y apilados por debajo de &lt;code&gt;md&lt;/code&gt;. La vista previa se puede plegar con Intro desde el separador o con el botón. Tamaños:</value>
+  </data>
+  <data name="MostrarVista" xml:space="preserve">
+    <value>Mostrar la vista previa</value>
+  </data>
+  <data name="OcultarVista" xml:space="preserve">
+    <value>Ocultar la vista previa</value>
+  </data>
+  <data name="Restablecer" xml:space="preserve">
+    <value>Restablecer</value>
+  </data>
+  <data name="CambiarTamano" xml:space="preserve">
+    <value>Cambiar el tamaño del editor</value>
+  </data>
+  <data name="Texto" xml:space="preserve">
+    <value>Texto</value>
+  </data>
+  <data name="TextoEjemplo" xml:space="preserve">
+    <value># Vista previa
+Escribe a la izquierda y mira el resultado a la derecha.
+## Teclado
+Con el foco en el separador: flechas, Inicio, Fin e Intro.</value>
+  </data>
+  <data name="SinCambios" xml:space="preserve">
+    <value>sin cambios</value>
+  </data>
+  <data name="TituloVertical" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="DescVertical" xml:space="preserve">
+    <value>&lt;code&gt;Orientation="Orientation.Vertical"&lt;/code&gt;: uno encima de otro; el contenedor necesita un alto. El panel inferior tiene un mínimo y un máximo en píxeles.</value>
+  </data>
+  <data name="ResultadosConsulta" xml:space="preserve">
+    <value>Resultados de la consulta.</value>
+  </data>
+  <data name="Registro" xml:space="preserve">
+    <value>Registro: 3 avisos, 0 errores.</value>
+  </data>
+  <data name="TituloAnidados" xml:space="preserve">
+    <value>Anidados y con tres paneles</value>
+  </data>
+  <data name="DescAnidados" xml:space="preserve">
+    <value>Un &lt;code&gt;SplitPane&lt;/code&gt; horizontal de tres paneles (cada separador mueve sus dos vecinos) con uno vertical en el central.</value>
+  </data>
+  <data name="Arbol" xml:space="preserve">
+    <value>Árbol</value>
+  </data>
+  <data name="Documento" xml:space="preserve">
+    <value>Documento</value>
+  </data>
+  <data name="Diferencias" xml:space="preserve">
+    <value>Diferencias</value>
+  </data>
+  <data name="Propiedades" xml:space="preserve">
+    <value>Propiedades</value>
+  </data>
+</root>

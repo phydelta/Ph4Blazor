@@ -1,0 +1,18 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.OffcanvasHeader())" style="@CombineStyle((string?)null)">
+  @ChildContent
+  @if (Dismissible && Parent is not null)
+  {
+    @if (!IsStaticRendering)
+    {
+      <CloseButton AriaLabel="@CloseLabel" White="CloseWhite" OnClick="Parent.HideAsync" />
+    }
+    else if (CloseHref is not null)
+    {
+      @* Static SSR: the X would do nothing; with CloseHref it is a link to the page without the open panel. *@
+      <a class="@StyleProvider.CloseButton()" href="@CloseHref" aria-label="@(CloseLabel ?? GetText(Ph4TextKeys.Close))" data-bs-theme="@(CloseWhite ? "dark" : null)"></a>
+    }
+  }
+</div>

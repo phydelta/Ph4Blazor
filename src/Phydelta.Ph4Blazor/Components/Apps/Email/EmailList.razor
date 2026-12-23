@@ -1,0 +1,99 @@
+@namespace Phydelta.Ph4Blazor
+@typeparam TItem
+@inherits Ph4ComponentBase
+
+@{
+    var estatico = IsStaticRendering;
+    var todos = Items.Count > 0 && Items.All(IsSelected);
+}
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.EmailList())" style="@CombineStyle((string?)null)">
+  @if (Selectable || ToolbarContent is not null)
+  {
+    <div class="@StyleProvider.EmailListToolbar()">
+      @if (Selectable)
+      {
+        <input type="checkbox" class="@StyleProvider.FormCheckInputStandalone()" checked="@todos" disabled="@(estatico || Items.Count == 0)"
+               aria-label="@(SelectAllLabel ?? GetText(Ph4TextKeys.EmailSelectAll))" @onchange="ToggleAllAsync" />
+      }
+      @ToolbarContent
+    </div>
+  }
+  @if (Items.Count == 0)
+  {
+    <div class="@StyleProvider.EmailListEmpty()">@(EmptyContent ?? (RenderFragment)(b => b.AddContent(0, EmptyText ?? GetText(Ph4TextKeys.EmailEmpty))))</div>
+  }
+  else
+  {
+    <ul class="@StyleProvider.EmailListItems()" aria-label="@(AriaLabel ?? GetAdditionalAttribute("aria-label") ?? GetText(Ph4TextKeys.EmailListLabel))">
+      @foreach (var item in Items)
+      {
+        var noLeido = ItemUnread?.Invoke(item) ?? false;
+        var seleccionado = IsSelected(item);
+        var remitente = ItemSender(item);
+        var asunto = ItemSubject?.Invoke(item);
+        var href = ItemHref?.Invoke(item);
+        var fecha = ItemDate?.Invoke(item);
+        <li @key="KeyOf(item)" class="@StyleProvider.EmailListItem(noLeido, seleccionado)" data-p4b-email="@(noLeido ? "unread" : "read")">
+          @if (Selectable)
+          {
+            <input type="checkbox" class="@StyleProvider.FormCheckInputStandalone()" checked="@seleccionado" disabled="@estatico"
+                   aria-label="@FormatText(Ph4TextKeys.EmailSelect, remitente, asunto)" @onchange="e => ToggleAsync(item, e)" />
+          }
+          @if (ItemStarred is not null)
+          {
+            var destacado = ItemStarred(item);
+            var etiqueta = StarLabel ?? GetText(Ph4TextKeys.EmailStar);
+            <button type="button" class="@StyleProvider.EmailListStar(destacado)" aria-pressed="@(destacado ? "true" : "false")"
+                    aria-label="@etiqueta" title="@etiqueta" disabled="@(estatico || !OnStarredChanged.HasDelegate)"
+                    @onclick="() => OnStarredChanged.InvokeAsync(new EmailStarredChangedEventArgs<TItem>(item, !destacado))">@(destacado ? AppIcons.StarFilled : AppIcons.Star)</button>
+          }
+          @if (ItemAvatarSrc is not null || ShowAvatars)
+          {
+            <Avatar Size="AvatarSize.Small" Src="@ItemAvatarSrc?.Invoke(item)" Name="@remitente" Alt="@(ItemAvatarSrc?.Invoke(item) is null ? null : string.Empty)" Class="@StyleProvider.EmailListAvatar()" aria-hidden="true" />
+          }
+          @if (href is not null)
+          {
+            <a class="@StyleProvider.EmailListLink()" href="@href" @onclick="() => OnItemClick.InvokeAsync(item)">@Contenido(item, remitente, asunto, fecha, noLeido)</a>
+          }
+          else if (OnItemClick.HasDelegate)
+          {
+            <button type="button" class="@StyleProvider.EmailListLink()" disabled="@estatico" @onclick="() => OnItemClick.InvokeAsync(item)">@Contenido(item, remitente, asunto, fecha, noLeido)</button>
+          }
+          else
+          {
+            <div class="@StyleProvider.EmailListLink()">@Contenido(item, remitente, asunto, fecha, noLeido)</div>
+          }
+        </li>
+      }
+    </ul>
+  }
+</div>
+
+@code {
+    private RenderFragment Contenido(TItem item, string remitente, string? asunto, DateTimeOffset? fecha, bool noLeido) => __builder =>
+    {
+        <span class="@StyleProvider.EmailListSender()">@remitente</span>
+        <span class="@StyleProvider.EmailListSummary()">
+          @if (noLeido)
+          {
+            <span class="@StyleProvider.VisuallyHidden()">@(UnreadText ?? GetText(Ph4TextKeys.EmailUnread)) </span>
+          }
+          <span class="@StyleProvider.EmailListSubject()">@asunto</span>
+          @if (ItemPreview?.Invoke(item) is { Length: > 0 } resumen)
+          {
+            <span class="@StyleProvider.EmailListPreview()"> – @resumen</span>
+          }
+        </span>
+        @if (ItemHasAttachments?.Invoke(item) == true)
+        {
+          <span class="@StyleProvider.EmailListAttachment()" title="@(AttachmentsText ?? GetText(Ph4TextKeys.EmailAttachments))">
+            @AppIcons.Clip<span class="@StyleProvider.VisuallyHidden()">@(AttachmentsText ?? GetText(Ph4TextKeys.EmailAttachments))</span>
+          </span>
+        }
+        @if (fecha is { } f)
+        {
+          <time class="@StyleProvider.EmailListDate()" datetime="@f.ToString("O", System.Globalization.CultureInfo.InvariantCulture)">@FormatDate(f)</time>
+        }
+    };
+
+}

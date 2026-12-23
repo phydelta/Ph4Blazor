@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Editor · Formularios · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;TinyMceEditor&lt;/code&gt; (paquete &lt;code&gt;Phydelta.Ph4Blazor.Integrations.Editor&lt;/code&gt;) envuelve &lt;a href="https://www.tiny.cloud/docs/tinymce/latest/"&gt;TinyMCE&lt;/a&gt; 8 con el aspecto del tema, en claro y en oscuro: &lt;code&gt;@bind-Value&lt;/code&gt; con el HTML, validación de &lt;code&gt;EditForm&lt;/code&gt;, barra configurable y solo lectura. El paquete no incluye TinyMCE: la demo lo aloja en su propio origen (&lt;code&gt;lib/tinymce&lt;/code&gt;, licencia GPL, sin CDN) y lo registra con &lt;code&gt;AddTinyMceEditor&lt;/code&gt;. Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploSencillo" xml:space="preserve">
+    <value>Ejemplo</value>
+  </data>
+  <data name="EjemploSencilloDescripcion" xml:space="preserve">
+    <value>Como en la plantilla de referencia: sin menú ni barra de estado, la barra de deshacer, formato, alineación, listas y enlace, y 50vh de alto.</value>
+  </data>
+  <data name="AriaContenido" xml:space="preserve">
+    <value>Contenido</value>
+  </data>
+  <data name="EjemploEnUnFormulario" xml:space="preserve">
+    <value>En un formulario</value>
+  </data>
+  <data name="EjemploEnUnFormularioDescripcion" xml:space="preserve">
+    <value>Dentro de un &lt;code&gt;FormField&lt;/code&gt;: la etiqueta lleva al editor, la ayuda y el error se enlazan con &lt;code&gt;aria-describedby&lt;/code&gt; y el borde se pone rojo con errores (&lt;code&gt;is-invalid&lt;/code&gt; del tema). &lt;code&gt;Immediate&lt;/code&gt; actualiza el valor mientras se escribe.</value>
+  </data>
+  <data name="Resumen" xml:space="preserve">
+    <value>Resumen</value>
+  </data>
+  <data name="AyudaResumen" xml:space="preserve">
+    <value>Obligatorio. Se valida al cambiar y al enviar.</value>
+  </data>
+  <data name="EscribeResumen" xml:space="preserve">
+    <value>Escribe un resumen…</value>
+  </data>
+  <data name="Vacio" xml:space="preserve">
+    <value>(vacío)</value>
+  </data>
+  <data name="EjemploBarraConfigurable" xml:space="preserve">
+    <value>Barra configurable</value>
+  </data>
+  <data name="EjemploBarraConfigurableDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Toolbar&lt;/code&gt; y &lt;code&gt;Plugins&lt;/code&gt; con la sintaxis de TinyMCE, y &lt;code&gt;ShowMenuBar&lt;/code&gt;/&lt;code&gt;ShowStatusBar&lt;/code&gt;.</value>
+  </data>
+  <data name="AriaNotas" xml:space="preserve">
+    <value>Notas de la versión</value>
+  </data>
+  <data name="EjemploSoloLectura" xml:space="preserve">
+    <value>Solo lectura</value>
+  </data>
+  <data name="EjemploSoloLecturaDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;ReadOnly&lt;/code&gt; se puede cambiar sin volver a crear el editor.</value>
+  </data>
+  <data name="AriaCondiciones" xml:space="preserve">
+    <value>Condiciones</value>
+  </data>
+  <data name="PermitirEditar" xml:space="preserve">
+    <value>Permitir editar</value>
+  </data>
+  <data name="SoloLectura" xml:space="preserve">
+    <value>Solo lectura</value>
+  </data>
+  <data name="Enviar" xml:space="preserve">
+    <value>Enviar</value>
+  </data>
+  <data name="Enviado" xml:space="preserve">
+    <value>Enviado: {0} caracteres de resumen y {1} de contenido.</value>
+  </data>
+  <data name="ContenidoInicial" xml:space="preserve">
+    <value>Escribe aquí el texto de tu producto, correo o artículo.</value>
+  </data>
+  <data name="NotasTitulo" xml:space="preserve">
+    <value>Notas de la versión</value>
+  </data>
+  <data name="NotasTexto" xml:space="preserve">
+    <value>Barra con &lt;strong&gt;bloques&lt;/strong&gt;, tablas, código y contador de palabras.</value>
+  </data>
+  <data name="NotasMenus" xml:space="preserve">
+    <value>Menús de TinyMCE</value>
+  </data>
+  <data name="NotasBarra" xml:space="preserve">
+    <value>Barra de estado</value>
+  </data>
+  <data name="CondicionesInicial" xml:space="preserve">
+    <value>Texto de &lt;em&gt;solo lectura&lt;/em&gt;: se puede seleccionar y copiar, pero no cambiar.</value>
+  </data>
+</root>

@@ -1,0 +1,831 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PasoCuenta" xml:space="preserve">
+    <value>Cuenta</value>
+  </data>
+  <data name="Nombre" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="EmailObligatorio" xml:space="preserve">
+    <value>Email*</value>
+  </data>
+  <data name="DireccionDeEmail" xml:space="preserve">
+    <value>Dirección de email</value>
+  </data>
+  <data name="ContrasenaObligatoria" xml:space="preserve">
+    <value>Contraseña*</value>
+  </data>
+  <data name="Contrasena" xml:space="preserve">
+    <value>Contraseña</value>
+  </data>
+  <data name="ConfirmarContrasenaObligatoria" xml:space="preserve">
+    <value>Confirmar contraseña*</value>
+  </data>
+  <data name="ConfirmarContrasena" xml:space="preserve">
+    <value>Confirmar contraseña</value>
+  </data>
+  <data name="AceptoLosTerminos" xml:space="preserve">
+    <value>Acepto los &lt;a href="formularios/asistente#terminos"&gt;términos&lt;/a&gt; y la &lt;a href="formularios/asistente#privacidad"&gt;política de privacidad&lt;/a&gt;</value>
+  </data>
+  <data name="PasoPersonal" xml:space="preserve">
+    <value>Personal</value>
+  </data>
+  <data name="FotoDePerfil" xml:space="preserve">
+    <value>Foto de perfil</value>
+  </data>
+  <data name="SubeFoto" xml:space="preserve">
+    <value>Sube una foto de perfil</value>
+  </data>
+  <data name="AyudaFoto" xml:space="preserve">
+    <value>Una imagen jpg de 300×300 de 400 KB como máximo.</value>
+  </data>
+  <data name="Genero" xml:space="preserve">
+    <value>Género</value>
+  </data>
+  <data name="EligeGenero" xml:space="preserve">
+    <value>Elige tu género…</value>
+  </data>
+  <data name="Hombre" xml:space="preserve">
+    <value>Hombre</value>
+  </data>
+  <data name="Mujer" xml:space="preserve">
+    <value>Mujer</value>
+  </data>
+  <data name="Otro" xml:space="preserve">
+    <value>Otro</value>
+  </data>
+  <data name="Telefono" xml:space="preserve">
+    <value>Teléfono</value>
+  </data>
+  <data name="FechaDeNacimiento" xml:space="preserve">
+    <value>Fecha de nacimiento</value>
+  </data>
+  <data name="Direccion" xml:space="preserve">
+    <value>Dirección</value>
+  </data>
+  <data name="PasoFacturacion" xml:space="preserve">
+    <value>Facturación</value>
+  </data>
+  <data name="NumeroDeTarjeta" xml:space="preserve">
+    <value>Número de tarjeta</value>
+  </data>
+  <data name="Titular" xml:space="preserve">
+    <value>Titular</value>
+  </data>
+  <data name="Pais" xml:space="preserve">
+    <value>País</value>
+  </data>
+  <data name="EligePais" xml:space="preserve">
+    <value>Elige tu país…</value>
+  </data>
+  <data name="CodigoPostal" xml:space="preserve">
+    <value>Código postal</value>
+  </data>
+  <data name="Caducidad" xml:space="preserve">
+    <value>Caducidad</value>
+  </data>
+  <data name="Cvv" xml:space="preserve">
+    <value>CVV</value>
+  </data>
+  <data name="PasoHecho" xml:space="preserve">
+    <value>Hecho</value>
+  </data>
+  <data name="HechoTitulo" xml:space="preserve">
+    <value>¡Ya está todo listo!</value>
+  </data>
+  <data name="YaPuedesAcceder" xml:space="preserve">
+    <value>Ya puedes acceder a tu cuenta</value>
+  </data>
+  <data name="CuandoYDondeQuieras" xml:space="preserve">
+    <value>cuando y donde quieras</value>
+  </data>
+  <data name="NombrePais0" xml:space="preserve">
+    <value>Afganistán</value>
+  </data>
+  <data name="NombrePais1" xml:space="preserve">
+    <value>Albania</value>
+  </data>
+  <data name="NombrePais2" xml:space="preserve">
+    <value>Argelia</value>
+  </data>
+  <data name="NombrePais3" xml:space="preserve">
+    <value>Samoa Americana</value>
+  </data>
+  <data name="NombrePais4" xml:space="preserve">
+    <value>Andorra</value>
+  </data>
+  <data name="NombrePais5" xml:space="preserve">
+    <value>Angola</value>
+  </data>
+  <data name="NombrePais6" xml:space="preserve">
+    <value>Anguila</value>
+  </data>
+  <data name="NombrePais7" xml:space="preserve">
+    <value>Antártida</value>
+  </data>
+  <data name="NombrePais8" xml:space="preserve">
+    <value>Antigua y Barbuda</value>
+  </data>
+  <data name="NombrePais9" xml:space="preserve">
+    <value>Argentina</value>
+  </data>
+  <data name="NombrePais10" xml:space="preserve">
+    <value>Armenia</value>
+  </data>
+  <data name="NombrePais11" xml:space="preserve">
+    <value>Aruba</value>
+  </data>
+  <data name="NombrePais12" xml:space="preserve">
+    <value>Australia</value>
+  </data>
+  <data name="NombrePais13" xml:space="preserve">
+    <value>Austria</value>
+  </data>
+  <data name="NombrePais14" xml:space="preserve">
+    <value>Azerbaiyán</value>
+  </data>
+  <data name="NombrePais15" xml:space="preserve">
+    <value>Bahamas</value>
+  </data>
+  <data name="NombrePais16" xml:space="preserve">
+    <value>Baréin</value>
+  </data>
+  <data name="NombrePais17" xml:space="preserve">
+    <value>Bangladés</value>
+  </data>
+  <data name="NombrePais18" xml:space="preserve">
+    <value>Barbados</value>
+  </data>
+  <data name="NombrePais19" xml:space="preserve">
+    <value>Bielorrusia</value>
+  </data>
+  <data name="NombrePais20" xml:space="preserve">
+    <value>Bélgica</value>
+  </data>
+  <data name="NombrePais21" xml:space="preserve">
+    <value>Belice</value>
+  </data>
+  <data name="NombrePais22" xml:space="preserve">
+    <value>Benín</value>
+  </data>
+  <data name="NombrePais23" xml:space="preserve">
+    <value>Bermudas</value>
+  </data>
+  <data name="NombrePais24" xml:space="preserve">
+    <value>Bután</value>
+  </data>
+  <data name="NombrePais25" xml:space="preserve">
+    <value>Bolivia</value>
+  </data>
+  <data name="NombrePais26" xml:space="preserve">
+    <value>Bosnia y Herzegovina</value>
+  </data>
+  <data name="NombrePais27" xml:space="preserve">
+    <value>Botsuana</value>
+  </data>
+  <data name="NombrePais28" xml:space="preserve">
+    <value>Isla Bouvet</value>
+  </data>
+  <data name="NombrePais29" xml:space="preserve">
+    <value>Brasil</value>
+  </data>
+  <data name="NombrePais30" xml:space="preserve">
+    <value>Territorio Británico del Océano Índico</value>
+  </data>
+  <data name="NombrePais31" xml:space="preserve">
+    <value>Brunéi</value>
+  </data>
+  <data name="NombrePais32" xml:space="preserve">
+    <value>Bulgaria</value>
+  </data>
+  <data name="NombrePais33" xml:space="preserve">
+    <value>Burkina Faso</value>
+  </data>
+  <data name="NombrePais34" xml:space="preserve">
+    <value>Burundi</value>
+  </data>
+  <data name="NombrePais35" xml:space="preserve">
+    <value>Camboya</value>
+  </data>
+  <data name="NombrePais36" xml:space="preserve">
+    <value>Camerún</value>
+  </data>
+  <data name="NombrePais37" xml:space="preserve">
+    <value>Canadá</value>
+  </data>
+  <data name="NombrePais38" xml:space="preserve">
+    <value>Cabo Verde</value>
+  </data>
+  <data name="NombrePais39" xml:space="preserve">
+    <value>Islas Caimán</value>
+  </data>
+  <data name="NombrePais40" xml:space="preserve">
+    <value>República Centroafricana</value>
+  </data>
+  <data name="NombrePais41" xml:space="preserve">
+    <value>Chad</value>
+  </data>
+  <data name="NombrePais42" xml:space="preserve">
+    <value>Chile</value>
+  </data>
+  <data name="NombrePais43" xml:space="preserve">
+    <value>China</value>
+  </data>
+  <data name="NombrePais44" xml:space="preserve">
+    <value>Isla de Navidad</value>
+  </data>
+  <data name="NombrePais45" xml:space="preserve">
+    <value>Islas Cocos (Keeling)</value>
+  </data>
+  <data name="NombrePais46" xml:space="preserve">
+    <value>Colombia</value>
+  </data>
+  <data name="NombrePais47" xml:space="preserve">
+    <value>Comoras</value>
+  </data>
+  <data name="NombrePais48" xml:space="preserve">
+    <value>Congo</value>
+  </data>
+  <data name="NombrePais49" xml:space="preserve">
+    <value>República Democrática del Congo</value>
+  </data>
+  <data name="NombrePais50" xml:space="preserve">
+    <value>Islas Cook</value>
+  </data>
+  <data name="NombrePais51" xml:space="preserve">
+    <value>Costa Rica</value>
+  </data>
+  <data name="NombrePais52" xml:space="preserve">
+    <value>Costa de Marfil</value>
+  </data>
+  <data name="NombrePais53" xml:space="preserve">
+    <value>Croacia</value>
+  </data>
+  <data name="NombrePais54" xml:space="preserve">
+    <value>Cuba</value>
+  </data>
+  <data name="NombrePais55" xml:space="preserve">
+    <value>Chipre</value>
+  </data>
+  <data name="NombrePais56" xml:space="preserve">
+    <value>República Checa</value>
+  </data>
+  <data name="NombrePais57" xml:space="preserve">
+    <value>Dinamarca</value>
+  </data>
+  <data name="NombrePais58" xml:space="preserve">
+    <value>Yibuti</value>
+  </data>
+  <data name="NombrePais59" xml:space="preserve">
+    <value>Dominica</value>
+  </data>
+  <data name="NombrePais60" xml:space="preserve">
+    <value>República Dominicana</value>
+  </data>
+  <data name="NombrePais61" xml:space="preserve">
+    <value>Timor Oriental</value>
+  </data>
+  <data name="NombrePais62" xml:space="preserve">
+    <value>Ecuador</value>
+  </data>
+  <data name="NombrePais63" xml:space="preserve">
+    <value>Egipto</value>
+  </data>
+  <data name="NombrePais64" xml:space="preserve">
+    <value>El Salvador</value>
+  </data>
+  <data name="NombrePais65" xml:space="preserve">
+    <value>Guinea Ecuatorial</value>
+  </data>
+  <data name="NombrePais66" xml:space="preserve">
+    <value>Eritrea</value>
+  </data>
+  <data name="NombrePais67" xml:space="preserve">
+    <value>Estonia</value>
+  </data>
+  <data name="NombrePais68" xml:space="preserve">
+    <value>Etiopía</value>
+  </data>
+  <data name="NombrePais69" xml:space="preserve">
+    <value>Islas Malvinas</value>
+  </data>
+  <data name="NombrePais70" xml:space="preserve">
+    <value>Islas Feroe</value>
+  </data>
+  <data name="NombrePais71" xml:space="preserve">
+    <value>Fiyi</value>
+  </data>
+  <data name="NombrePais72" xml:space="preserve">
+    <value>Finlandia</value>
+  </data>
+  <data name="NombrePais73" xml:space="preserve">
+    <value>Francia</value>
+  </data>
+  <data name="NombrePais74" xml:space="preserve">
+    <value>Francia metropolitana</value>
+  </data>
+  <data name="NombrePais75" xml:space="preserve">
+    <value>Guayana Francesa</value>
+  </data>
+  <data name="NombrePais76" xml:space="preserve">
+    <value>Polinesia Francesa</value>
+  </data>
+  <data name="NombrePais77" xml:space="preserve">
+    <value>Tierras Australes y Antárticas Francesas</value>
+  </data>
+  <data name="NombrePais78" xml:space="preserve">
+    <value>Gabón</value>
+  </data>
+  <data name="NombrePais79" xml:space="preserve">
+    <value>Gambia</value>
+  </data>
+  <data name="NombrePais80" xml:space="preserve">
+    <value>Georgia</value>
+  </data>
+  <data name="NombrePais81" xml:space="preserve">
+    <value>Alemania</value>
+  </data>
+  <data name="NombrePais82" xml:space="preserve">
+    <value>Ghana</value>
+  </data>
+  <data name="NombrePais83" xml:space="preserve">
+    <value>Gibraltar</value>
+  </data>
+  <data name="NombrePais84" xml:space="preserve">
+    <value>Grecia</value>
+  </data>
+  <data name="NombrePais85" xml:space="preserve">
+    <value>Groenlandia</value>
+  </data>
+  <data name="NombrePais86" xml:space="preserve">
+    <value>Granada</value>
+  </data>
+  <data name="NombrePais87" xml:space="preserve">
+    <value>Guadalupe</value>
+  </data>
+  <data name="NombrePais88" xml:space="preserve">
+    <value>Guam</value>
+  </data>
+  <data name="NombrePais89" xml:space="preserve">
+    <value>Guatemala</value>
+  </data>
+  <data name="NombrePais90" xml:space="preserve">
+    <value>Guinea</value>
+  </data>
+  <data name="NombrePais91" xml:space="preserve">
+    <value>Guinea-Bisáu</value>
+  </data>
+  <data name="NombrePais92" xml:space="preserve">
+    <value>Guyana</value>
+  </data>
+  <data name="NombrePais93" xml:space="preserve">
+    <value>Haití</value>
+  </data>
+  <data name="NombrePais94" xml:space="preserve">
+    <value>Islas Heard y McDonald</value>
+  </data>
+  <data name="NombrePais95" xml:space="preserve">
+    <value>Santa Sede</value>
+  </data>
+  <data name="NombrePais96" xml:space="preserve">
+    <value>Honduras</value>
+  </data>
+  <data name="NombrePais97" xml:space="preserve">
+    <value>Hong Kong</value>
+  </data>
+  <data name="NombrePais98" xml:space="preserve">
+    <value>Hungría</value>
+  </data>
+  <data name="NombrePais99" xml:space="preserve">
+    <value>Islandia</value>
+  </data>
+  <data name="NombrePais100" xml:space="preserve">
+    <value>India</value>
+  </data>
+  <data name="NombrePais101" xml:space="preserve">
+    <value>Indonesia</value>
+  </data>
+  <data name="NombrePais102" xml:space="preserve">
+    <value>Irán</value>
+  </data>
+  <data name="NombrePais103" xml:space="preserve">
+    <value>Irak</value>
+  </data>
+  <data name="NombrePais104" xml:space="preserve">
+    <value>Irlanda</value>
+  </data>
+  <data name="NombrePais105" xml:space="preserve">
+    <value>Israel</value>
+  </data>
+  <data name="NombrePais106" xml:space="preserve">
+    <value>Italia</value>
+  </data>
+  <data name="NombrePais107" xml:space="preserve">
+    <value>Jamaica</value>
+  </data>
+  <data name="NombrePais108" xml:space="preserve">
+    <value>Japón</value>
+  </data>
+  <data name="NombrePais109" xml:space="preserve">
+    <value>Jordania</value>
+  </data>
+  <data name="NombrePais110" xml:space="preserve">
+    <value>Kazajistán</value>
+  </data>
+  <data name="NombrePais111" xml:space="preserve">
+    <value>Kenia</value>
+  </data>
+  <data name="NombrePais112" xml:space="preserve">
+    <value>Kiribati</value>
+  </data>
+  <data name="NombrePais113" xml:space="preserve">
+    <value>Corea del Norte</value>
+  </data>
+  <data name="NombrePais114" xml:space="preserve">
+    <value>Corea del Sur</value>
+  </data>
+  <data name="NombrePais115" xml:space="preserve">
+    <value>Kuwait</value>
+  </data>
+  <data name="NombrePais116" xml:space="preserve">
+    <value>Kirguistán</value>
+  </data>
+  <data name="NombrePais117" xml:space="preserve">
+    <value>Laos</value>
+  </data>
+  <data name="NombrePais118" xml:space="preserve">
+    <value>Letonia</value>
+  </data>
+  <data name="NombrePais119" xml:space="preserve">
+    <value>Líbano</value>
+  </data>
+  <data name="NombrePais120" xml:space="preserve">
+    <value>Lesoto</value>
+  </data>
+  <data name="NombrePais121" xml:space="preserve">
+    <value>Liberia</value>
+  </data>
+  <data name="NombrePais122" xml:space="preserve">
+    <value>Libia</value>
+  </data>
+  <data name="NombrePais123" xml:space="preserve">
+    <value>Liechtenstein</value>
+  </data>
+  <data name="NombrePais124" xml:space="preserve">
+    <value>Lituania</value>
+  </data>
+  <data name="NombrePais125" xml:space="preserve">
+    <value>Luxemburgo</value>
+  </data>
+  <data name="NombrePais126" xml:space="preserve">
+    <value>Macao</value>
+  </data>
+  <data name="NombrePais127" xml:space="preserve">
+    <value>Macedonia del Norte</value>
+  </data>
+  <data name="NombrePais128" xml:space="preserve">
+    <value>Madagascar</value>
+  </data>
+  <data name="NombrePais129" xml:space="preserve">
+    <value>Malaui</value>
+  </data>
+  <data name="NombrePais130" xml:space="preserve">
+    <value>Malasia</value>
+  </data>
+  <data name="NombrePais131" xml:space="preserve">
+    <value>Maldivas</value>
+  </data>
+  <data name="NombrePais132" xml:space="preserve">
+    <value>Malí</value>
+  </data>
+  <data name="NombrePais133" xml:space="preserve">
+    <value>Malta</value>
+  </data>
+  <data name="NombrePais134" xml:space="preserve">
+    <value>Islas Marshall</value>
+  </data>
+  <data name="NombrePais135" xml:space="preserve">
+    <value>Martinica</value>
+  </data>
+  <data name="NombrePais136" xml:space="preserve">
+    <value>Mauritania</value>
+  </data>
+  <data name="NombrePais137" xml:space="preserve">
+    <value>Mauricio</value>
+  </data>
+  <data name="NombrePais138" xml:space="preserve">
+    <value>Mayotte</value>
+  </data>
+  <data name="NombrePais139" xml:space="preserve">
+    <value>México</value>
+  </data>
+  <data name="NombrePais140" xml:space="preserve">
+    <value>Micronesia</value>
+  </data>
+  <data name="NombrePais141" xml:space="preserve">
+    <value>Moldavia</value>
+  </data>
+  <data name="NombrePais142" xml:space="preserve">
+    <value>Mónaco</value>
+  </data>
+  <data name="NombrePais143" xml:space="preserve">
+    <value>Mongolia</value>
+  </data>
+  <data name="NombrePais144" xml:space="preserve">
+    <value>Montserrat</value>
+  </data>
+  <data name="NombrePais145" xml:space="preserve">
+    <value>Marruecos</value>
+  </data>
+  <data name="NombrePais146" xml:space="preserve">
+    <value>Mozambique</value>
+  </data>
+  <data name="NombrePais147" xml:space="preserve">
+    <value>Birmania</value>
+  </data>
+  <data name="NombrePais148" xml:space="preserve">
+    <value>Namibia</value>
+  </data>
+  <data name="NombrePais149" xml:space="preserve">
+    <value>Nauru</value>
+  </data>
+  <data name="NombrePais150" xml:space="preserve">
+    <value>Nepal</value>
+  </data>
+  <data name="NombrePais151" xml:space="preserve">
+    <value>Países Bajos</value>
+  </data>
+  <data name="NombrePais152" xml:space="preserve">
+    <value>Antillas Neerlandesas</value>
+  </data>
+  <data name="NombrePais153" xml:space="preserve">
+    <value>Nueva Caledonia</value>
+  </data>
+  <data name="NombrePais154" xml:space="preserve">
+    <value>Nueva Zelanda</value>
+  </data>
+  <data name="NombrePais155" xml:space="preserve">
+    <value>Nicaragua</value>
+  </data>
+  <data name="NombrePais156" xml:space="preserve">
+    <value>Níger</value>
+  </data>
+  <data name="NombrePais157" xml:space="preserve">
+    <value>Nigeria</value>
+  </data>
+  <data name="NombrePais158" xml:space="preserve">
+    <value>Niue</value>
+  </data>
+  <data name="NombrePais159" xml:space="preserve">
+    <value>Isla Norfolk</value>
+  </data>
+  <data name="NombrePais160" xml:space="preserve">
+    <value>Islas Marianas del Norte</value>
+  </data>
+  <data name="NombrePais161" xml:space="preserve">
+    <value>Noruega</value>
+  </data>
+  <data name="NombrePais162" xml:space="preserve">
+    <value>Omán</value>
+  </data>
+  <data name="NombrePais163" xml:space="preserve">
+    <value>Pakistán</value>
+  </data>
+  <data name="NombrePais164" xml:space="preserve">
+    <value>Palaos</value>
+  </data>
+  <data name="NombrePais165" xml:space="preserve">
+    <value>Panamá</value>
+  </data>
+  <data name="NombrePais166" xml:space="preserve">
+    <value>Papúa Nueva Guinea</value>
+  </data>
+  <data name="NombrePais167" xml:space="preserve">
+    <value>Paraguay</value>
+  </data>
+  <data name="NombrePais168" xml:space="preserve">
+    <value>Perú</value>
+  </data>
+  <data name="NombrePais169" xml:space="preserve">
+    <value>Filipinas</value>
+  </data>
+  <data name="NombrePais170" xml:space="preserve">
+    <value>Pitcairn</value>
+  </data>
+  <data name="NombrePais171" xml:space="preserve">
+    <value>Polonia</value>
+  </data>
+  <data name="NombrePais172" xml:space="preserve">
+    <value>Portugal</value>
+  </data>
+  <data name="NombrePais173" xml:space="preserve">
+    <value>Puerto Rico</value>
+  </data>
+  <data name="NombrePais174" xml:space="preserve">
+    <value>Catar</value>
+  </data>
+  <data name="NombrePais175" xml:space="preserve">
+    <value>Reunión</value>
+  </data>
+  <data name="NombrePais176" xml:space="preserve">
+    <value>Rumanía</value>
+  </data>
+  <data name="NombrePais177" xml:space="preserve">
+    <value>Rusia</value>
+  </data>
+  <data name="NombrePais178" xml:space="preserve">
+    <value>Ruanda</value>
+  </data>
+  <data name="NombrePais179" xml:space="preserve">
+    <value>San Cristóbal y Nieves</value>
+  </data>
+  <data name="NombrePais180" xml:space="preserve">
+    <value>Santa Lucía</value>
+  </data>
+  <data name="NombrePais181" xml:space="preserve">
+    <value>San Vicente y las Granadinas</value>
+  </data>
+  <data name="NombrePais182" xml:space="preserve">
+    <value>Samoa</value>
+  </data>
+  <data name="NombrePais183" xml:space="preserve">
+    <value>San Marino</value>
+  </data>
+  <data name="NombrePais184" xml:space="preserve">
+    <value>Santo Tomé y Príncipe</value>
+  </data>
+  <data name="NombrePais185" xml:space="preserve">
+    <value>Arabia Saudí</value>
+  </data>
+  <data name="NombrePais186" xml:space="preserve">
+    <value>Senegal</value>
+  </data>
+  <data name="NombrePais187" xml:space="preserve">
+    <value>Seychelles</value>
+  </data>
+  <data name="NombrePais188" xml:space="preserve">
+    <value>Sierra Leona</value>
+  </data>
+  <data name="NombrePais189" xml:space="preserve">
+    <value>Singapur</value>
+  </data>
+  <data name="NombrePais190" xml:space="preserve">
+    <value>Eslovaquia</value>
+  </data>
+  <data name="NombrePais191" xml:space="preserve">
+    <value>Eslovenia</value>
+  </data>
+  <data name="NombrePais192" xml:space="preserve">
+    <value>Islas Salomón</value>
+  </data>
+  <data name="NombrePais193" xml:space="preserve">
+    <value>Somalia</value>
+  </data>
+  <data name="NombrePais194" xml:space="preserve">
+    <value>Sudáfrica</value>
+  </data>
+  <data name="NombrePais195" xml:space="preserve">
+    <value>Georgia del Sur y Sandwich del Sur</value>
+  </data>
+  <data name="NombrePais196" xml:space="preserve">
+    <value>España</value>
+  </data>
+  <data name="NombrePais197" xml:space="preserve">
+    <value>Sri Lanka</value>
+  </data>
+  <data name="NombrePais198" xml:space="preserve">
+    <value>Santa Elena</value>
+  </data>
+  <data name="NombrePais199" xml:space="preserve">
+    <value>San Pedro y Miquelón</value>
+  </data>
+  <data name="NombrePais200" xml:space="preserve">
+    <value>Sudán</value>
+  </data>
+  <data name="NombrePais201" xml:space="preserve">
+    <value>Surinam</value>
+  </data>
+  <data name="NombrePais202" xml:space="preserve">
+    <value>Svalbard y Jan Mayen</value>
+  </data>
+  <data name="NombrePais203" xml:space="preserve">
+    <value>Esuatini</value>
+  </data>
+  <data name="NombrePais204" xml:space="preserve">
+    <value>Suecia</value>
+  </data>
+  <data name="NombrePais205" xml:space="preserve">
+    <value>Suiza</value>
+  </data>
+  <data name="NombrePais206" xml:space="preserve">
+    <value>Siria</value>
+  </data>
+  <data name="NombrePais207" xml:space="preserve">
+    <value>Taiwán</value>
+  </data>
+  <data name="NombrePais208" xml:space="preserve">
+    <value>Tayikistán</value>
+  </data>
+  <data name="NombrePais209" xml:space="preserve">
+    <value>Tanzania</value>
+  </data>
+  <data name="NombrePais210" xml:space="preserve">
+    <value>Tailandia</value>
+  </data>
+  <data name="NombrePais211" xml:space="preserve">
+    <value>Togo</value>
+  </data>
+  <data name="NombrePais212" xml:space="preserve">
+    <value>Tokelau</value>
+  </data>
+  <data name="NombrePais213" xml:space="preserve">
+    <value>Tonga</value>
+  </data>
+  <data name="NombrePais214" xml:space="preserve">
+    <value>Trinidad y Tobago</value>
+  </data>
+  <data name="NombrePais215" xml:space="preserve">
+    <value>Túnez</value>
+  </data>
+  <data name="NombrePais216" xml:space="preserve">
+    <value>Turquía</value>
+  </data>
+  <data name="NombrePais217" xml:space="preserve">
+    <value>Turkmenistán</value>
+  </data>
+  <data name="NombrePais218" xml:space="preserve">
+    <value>Islas Turcas y Caicos</value>
+  </data>
+  <data name="NombrePais219" xml:space="preserve">
+    <value>Tuvalu</value>
+  </data>
+  <data name="NombrePais220" xml:space="preserve">
+    <value>Uganda</value>
+  </data>
+  <data name="NombrePais221" xml:space="preserve">
+    <value>Ucrania</value>
+  </data>
+  <data name="NombrePais222" xml:space="preserve">
+    <value>Emiratos Árabes Unidos</value>
+  </data>
+  <data name="NombrePais223" xml:space="preserve">
+    <value>Reino Unido</value>
+  </data>
+  <data name="NombrePais224" xml:space="preserve">
+    <value>Estados Unidos</value>
+  </data>
+  <data name="NombrePais225" xml:space="preserve">
+    <value>Islas Ultramarinas Menores de Estados Unidos</value>
+  </data>
+  <data name="NombrePais226" xml:space="preserve">
+    <value>Uruguay</value>
+  </data>
+  <data name="NombrePais227" xml:space="preserve">
+    <value>Uzbekistán</value>
+  </data>
+  <data name="NombrePais228" xml:space="preserve">
+    <value>Vanuatu</value>
+  </data>
+  <data name="NombrePais229" xml:space="preserve">
+    <value>Venezuela</value>
+  </data>
+  <data name="NombrePais230" xml:space="preserve">
+    <value>Vietnam</value>
+  </data>
+  <data name="NombrePais231" xml:space="preserve">
+    <value>Islas Vírgenes Británicas</value>
+  </data>
+  <data name="NombrePais232" xml:space="preserve">
+    <value>Islas Vírgenes de los Estados Unidos</value>
+  </data>
+  <data name="NombrePais233" xml:space="preserve">
+    <value>Wallis y Futuna</value>
+  </data>
+  <data name="NombrePais234" xml:space="preserve">
+    <value>Sahara Occidental</value>
+  </data>
+  <data name="NombrePais235" xml:space="preserve">
+    <value>Yemen</value>
+  </data>
+  <data name="NombrePais236" xml:space="preserve">
+    <value>Yugoslavia</value>
+  </data>
+  <data name="NombrePais237" xml:space="preserve">
+    <value>Zambia</value>
+  </data>
+  <data name="NombrePais238" xml:space="preserve">
+    <value>Zimbabue</value>
+  </data>
+</root>

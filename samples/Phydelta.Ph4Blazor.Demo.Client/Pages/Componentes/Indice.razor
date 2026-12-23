@@ -1,0 +1,58 @@
+@page "/componentes"
+@inject IStringLocalizer<Indice> Localizador
+
+@* Links only. The pages do not set @rendermode: the mode is chosen by the header selector (App.razor). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Introduccion")
+</p>
+
+<ul>
+  <li>@T.Html("Botones")</li>
+  <li>@T.Html("Insignias")</li>
+  <li>@T.Html("Alertas")</li>
+  <li>@T.Html("Spinners")</li>
+  <li>@T.Html("Progreso")</li>
+  <li>@T.Html("Placeholders")</li>
+  <li>@T.Html("Tarjetas")</li>
+  <li>@T.Html("Listas")</li>
+  <li>@T.Html("Migas")</li>
+  <li>@T.Html("Paginacion")</li>
+  <li>@T.Html("Avatares")</li>
+  <li>@T.Html("Collapse")</li>
+  <li>@T.Html("Acordeon")</li>
+  <li>@T.Html("NavsYTabs")</li>
+  <li>@T.Html("Dropdowns")</li>
+  <li>@T.Html("Tooltips")</li>
+  <li>@T.Html("Popovers")</li>
+  <li>@T.Html("Modales")</li>
+  <li>@T.Html("Confirmacion")</li>
+  <li>@T.Html("Offcanvas")</li>
+  <li>@T.Html("Toasts")</li>
+  <li>@T.Html("Carrusel")</li>
+  <li>@T.Html("Scrollspy")</li>
+  <li>@T.Html("Lightbox")</li>
+  <li>@T.Html("SplitPane")</li>
+  <li>@T.Html("AtajosDeTeclado")</li>
+  <li>@T.Html("Prosa")</li>
+  <li>@T.Html("Diferencias")</li>
+  <li>@T.Html("LineaDeTiempo")</li>
+  <li>@T.Html("Arbol")</li>
+  <li>@T.Html("Widgets")</li>
+  <li>@T.Html("Efectos")</li>
+  <li>@T.Html("Sortable")</li>
+  <li>@T.Html("IndiceDeContenidos")</li>
+  <li>@T.Html("PaletaDeOrdenes")</li>
+  <li>@T.Html("VistaPreviaDeEnlaces")</li>
+  <li>@T.Html("VisorAmpliable")</li>
+</ul>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+}

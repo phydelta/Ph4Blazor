@@ -1,0 +1,27 @@
+@namespace Phydelta.Ph4Blazor.Icons
+@inherits Ph4ComponentBase
+
+@if (Source is SvgIconSource svg)
+{
+  @if (Title is null)
+  {
+    <svg @attributes="_svgAttributes" id="@Id" class="@_class" style="@_style" viewBox="@svg.ViewBox"
+         aria-hidden="true" focusable="false">@((MarkupString)svg.Content)</svg>
+  }
+  else
+  {
+    <svg @attributes="_svgAttributes" id="@Id" class="@_class" style="@_style" viewBox="@svg.ViewBox"
+         role="img" aria-label="@Title" focusable="false"><title>@Title</title>@((MarkupString)svg.Content)</svg>
+  }
+}
+else if (Source is CssIconSource)
+{
+  @if (Title is null)
+  {
+    <span @attributes="AdditionalAttributes" id="@Id" class="@_class" style="@_style" aria-hidden="true"></span>
+  }
+  else
+  {
+    <span @attributes="AdditionalAttributes" id="@Id" class="@_class" style="@_style" role="img" aria-label="@Title"></span>
+  }
+}

@@ -1,0 +1,268 @@
+@page "/graficos/grafo"
+@inject IStringLocalizer<Grafo> Localizador
+
+@* Link graph (#34, S-Brain case): ECharts graph series with force-directed layout, nodes by category (the
+   legend filters), directed edges, click on a node towards C# with its data, neighbors highlighted on mouse over
+   (emphasis.focus = adjacency), zoom and pan (roam) and data updated without recreating the chart, up to
+   2,000 nodes. It does not come from the reference template. Without @rendermode: the mode is chosen by the header selector. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<div class="row g-4">
+  <div class="col-xl-9">
+    <Ejemplo Titulo="@T["EnlacesEntreNotas"]" Codigo="@Codigo">
+      <ChildContent>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+          <label class="form-label mb-0" for="grafo-nodos">@T["Nodos"]</label>
+          <select id="grafo-nodos" class="form-select form-select-sm w-auto" @bind="_nodos" @bind:after="Regenerar"
+                  disabled="@(AssignedRenderMode is null && !RendererInfo.IsInteractive)">
+            @foreach (var n in Tamaños)
+            {
+              <option value="@n">@n.ToString("N0")</option>
+            }
+          </select>
+          <Button Color="Color.Primary" Size="Size.Small" OnClick="Regenerar">@T["DatosNuevos"]</Button>
+          <Button Color="Color.Secondary" Variant="ButtonVariant.Outline" Size="Size.Small" OnClick="AlternarEtiquetas">
+            @(_etiquetas ? T["OcultarEtiquetas"] : T["MostrarEtiquetas"])
+          </Button>
+        </div>
+        <EChart @ref="_grafico" Options="_opciones" Height="36rem" AriaLabel="@T["AriaGrafo", _nodos]"
+                OnClick="AlPulsar" OnLegendSelectChanged="AlCambiarLeyenda">
+          <p>@T["GrafoNota", _nodos, Categorias.Length]</p>
+        </EChart>
+      </ChildContent>
+    </Ejemplo>
+  </div>
+  <div class="col-xl-3">
+    <Card>
+      <CardBody>
+        <h2 class="h5">@T["NodoSeleccionado"]</h2>
+        @if (_seleccionado is null)
+        {
+          <p class="text-body-tertiary mb-0">@T["PulsaUnNodo"]</p>
+        }
+        else
+        {
+          <dl class="mb-0">
+            <dt>@T["Nombre"]</dt>
+            <dd>@_seleccionado.Name</dd>
+            <dt>Id</dt>
+            <dd><code>@_seleccionado.DataId</code></dd>
+            <dt>@T["Categoria"]</dt>
+            <dd>@Categoria(_seleccionado)</dd>
+            <dt>@T["Enlaces"]</dt>
+            <dd>@Grado(_seleccionado)</dd>
+            <dt>@T["Datos"]</dt>
+            <dd><code class="text-break">@_seleccionado.Data?.GetRawText()</code></dd>
+          </dl>
+        }
+        <h2 class="h5 mt-4">@T["CategoriasVisibles"]</h2>
+        <p class="mb-0">@string.Join(", ", _visibles)</p>
+      </CardBody>
+    </Card>
+  </div>
+</div>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private static readonly int[] Tamaños = [200, 500, 1000, 2000];
+
+    private string[] Categorias => [T["CategoriaProyectos"], T["CategoriaAreas"], T["CategoriaRecursos"], T["CategoriaArchivo"], T["CategoriaDiario"]];
+
+    private string[] Singulares => [T["SingularProyecto"], T["SingularArea"], T["SingularRecurso"], T["SingularArchivo"], T["SingularDiario"]];
+
+    private EChart? _grafico;
+    private EChartOptions _opciones = default!;
+    private int _nodos = 200;
+    private int _semilla = 1;
+    private bool _etiquetas;
+    private EChartEventArgs? _seleccionado;
+    private Dictionary<string, int> _grados = [];
+    private List<string> _visibles = [];
+
+    protected override void OnInitialized()
+    {
+        _visibles = [.. Categorias];
+        var (nodos, enlaces) = Generar(_nodos, _semilla);
+        _opciones = new EChartOptions
+        {
+            Tooltip = new() { Trigger = "item" },
+            Legend = new() { Data = Categorias, Top = "0", Type = "scroll" },
+            Animation = false,
+            Series =
+            [
+                new()
+                {
+                    Id = "notas",
+                    Type = EChartSeriesType.Graph,
+                    Name = T["Notas"],
+                    Layout = "force",
+                    Roam = true,
+                    Draggable = true,
+                    Categories = [.. Categorias.Select(c => new EChartGraphCategory { Name = c })],
+                    Data = EChartData.From(nodos),
+                    Links = EChartData.From(enlaces),
+                    EdgeSymbol = ["none", "arrow"],
+                    Center = new JsonArray("50%", "55%"),
+                    Label = new() { ["show"] = false, ["position"] = "right" },
+                    LineStyle = new() { ["opacity"] = 0.5, ["width"] = 1, ["curveness"] = 0.1 },
+                    Emphasis = new() { ["focus"] = "adjacency", ["label"] = new JsonObject { ["show"] = true }, ["lineStyle"] = new JsonObject { ["width"] = 2 } },
+                    Force = new() { ["repulsion"] = 60, ["edgeLength"] = new JsonArray(20, 60), ["gravity"] = 0.1, ["friction"] = 0.2 },
+                    Extra = new() { ["edgeSymbolSize"] = 6, ["scaleLimit"] = new JsonObject { ["min"] = 0.2, ["max"] = 6 } },
+                },
+            ],
+        };
+    }
+
+    private (List<EChartGraphNode> Nodos, List<EChartGraphLink> Enlaces) Generar(int total, int semilla)
+    {
+        var azar = new Random(semilla);
+        var categorias = Categorias;
+        var singulares = Singulares;
+        var nodos = new List<EChartGraphNode>(total);
+        var enlaces = new List<EChartGraphLink>(total * 2);
+        var grados = new Dictionary<string, int>(total);
+        for (var i = 0; i < total; i++)
+        {
+            var id = $"n{i}";
+            var categoria = azar.Next(categorias.Length);
+            nodos.Add(new EChartGraphNode
+            {
+                Id = id,
+                Name = $"{singulares[categoria]} {i + 1}",
+                Category = categoria,
+                // The node's own data: they come back in EChartEventArgs.Data when it is clicked.
+                Extra = new() { ["ruta"] = $"/{categorias[categoria].ToLowerInvariant()}/nota-{i + 1}.md", ["palabras"] = azar.Next(50, 3000) },
+            });
+            grados[id] = 0;
+
+            // Each note links to 1 to 3 earlier ones, preferring the first ones (the centers of the graph).
+            for (var e = 0; i > 0 && e < 1 + azar.Next(3); e++)
+            {
+                var destino = $"n{(int)(Math.Pow(azar.NextDouble(), 2) * i)}";
+                enlaces.Add(new EChartGraphLink { Source = id, Target = destino });
+                grados[id]++;
+                grados[destino]++;
+            }
+        }
+
+        foreach (var nodo in nodos)
+        {
+            nodo.SymbolSize = Math.Min(40, 6 + (grados[nodo.Id!] * 1.5));
+            nodo.Value = grados[nodo.Id!];
+        }
+
+        _grados = grados;
+        return (nodos, enlaces);
+    }
+
+    private async Task Regenerar()
+    {
+        if (_grafico is null)
+        {
+            return;
+        }
+
+        _semilla++;
+        _seleccionado = null;
+        var (nodos, enlaces) = Generar(_nodos, _semilla);
+        // Only the data of the "notas" series: the chart, the zoom and the legend are kept.
+        await _grafico.SetOptionAsync(new EChartOptions
+        {
+            Series = [new() { Id = "notas", Data = EChartData.From(nodos), Links = EChartData.From(enlaces) }],
+        });
+    }
+
+    private async Task AlternarEtiquetas()
+    {
+        _etiquetas = !_etiquetas;
+        if (_grafico is not null)
+        {
+            await _grafico.SetOptionAsync(new EChartOptions
+            {
+                Series = [new() { Id = "notas", Label = new() { ["show"] = _etiquetas } }],
+            });
+        }
+    }
+
+    private void AlPulsar(EChartEventArgs e)
+    {
+        if (e.DataType == "node")
+        {
+            _seleccionado = e;
+        }
+    }
+
+    private void AlCambiarLeyenda(EChartLegendSelectChangedEventArgs e) =>
+        _visibles = [.. e.Selected.Where(s => s.Value).Select(s => s.Key)];
+
+    private string Categoria(EChartEventArgs e) =>
+        e.Data is { } d && d.TryGetProperty("category", out var c) && c.TryGetInt32(out var i) && i < Categorias.Length
+            ? Categorias[i]
+            : "—";
+
+    private string Grado(EChartEventArgs e) => e.DataId is { } id && _grados.TryGetValue(id, out var g) ? g.ToString() : "—";
+
+    private const string Codigo = """
+        <EChart @ref="chart" Options="_options" Height="36rem" OnClick="OnChartClick" OnLegendSelectChanged="OnLegendChanged" />
+
+        @code {
+            private EChart? chart;
+            private EChartEventArgs? _selected;
+            private List<string> _visibleCategories = [];
+
+            private static readonly string[] CategoryNames = ["Ideas", "Tasks"];
+
+            // The notes (nodes) and the links between them, built from your data: EChartGraphNode and EChartGraphLink.
+            private static readonly EChartGraphNode[] Nodes =
+            [
+                new() { Id = "n1", Name = "Plan the release", Category = 1 },
+                new() { Id = "n2", Name = "Write the notes", Category = 0 },
+            ];
+
+            private static readonly EChartGraphLink[] Links =
+            [
+                new() { Source = "n2", Target = "n1" },
+            ];
+
+            private readonly EChartOptions _options = new()
+            {
+                Tooltip = new() { Trigger = "item" },
+                Legend = new() { Data = CategoryNames },                 // filters by category
+                Series = [new()
+                {
+                    Id = "notes", Type = EChartSeriesType.Graph, Layout = "force", Roam = true, Draggable = true,
+                    Categories = [.. CategoryNames.Select(c => new EChartGraphCategory { Name = c })],
+                    Data = EChartData.From(Nodes),
+                    Links = EChartData.From(Links),
+                    EdgeSymbol = ["none", "arrow"],                      // directed edges
+                    Emphasis = new() { ["focus"] = "adjacency" },        // neighbors on hover
+                }],
+            };
+
+            private void OnChartClick(EChartEventArgs e)
+            {
+                if (e.DataType == "node")
+                {
+                    _selected = e;
+                }
+            }
+
+            private void OnLegendChanged(EChartLegendSelectChangedEventArgs e) =>
+                _visibleCategories = [.. e.Selected.Where(s => s.Value).Select(s => s.Key)];
+
+            // New data without recreating the chart: only the series with the "notes" id.
+            private Task RefreshAsync() => chart!.SetOptionAsync(new EChartOptions
+            {
+                Series = [new() { Id = "notes", Data = EChartData.From(Nodes), Links = EChartData.From(Links) }],
+            });
+        }
+        """;
+}

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Offcanvas · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Offcanvas</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Offcanvas&lt;/code&gt;, &lt;code&gt;OffcanvasHeader&lt;/code&gt;, &lt;code&gt;OffcanvasTitle&lt;/code&gt; and &lt;code&gt;OffcanvasBody&lt;/code&gt;, without &lt;code&gt;bootstrap.js&lt;/code&gt;. Opening them requires interactivity: in Static SSR the buttons are disabled and the “Link with href” link opens the panel from the server (&lt;code&gt;?panel=ejemplo&amp;amp;modo=ssr&lt;/code&gt;).</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Example</value>
+  </data>
+  <data name="EnlaceConHref" xml:space="preserve">
+    <value>Link with href</value>
+  </data>
+  <data name="BotonDataBsTarget" xml:space="preserve">
+    <value>Button with data-bs-target</value>
+  </data>
+  <data name="TextoPlaceholder" xml:space="preserve">
+    <value>Some text as placeholder. In real life you can have the elements you have chosen. Like, text, images, lists, etc.</value>
+  </data>
+  <data name="BotonDesplegable" xml:space="preserve">
+    <value>Dropdown button</value>
+  </data>
+  <data name="Accion" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="OtraAccion" xml:space="preserve">
+    <value>Another action</value>
+  </data>
+  <data name="OtraCosa" xml:space="preserve">
+    <value>Something else here</value>
+  </data>
+  <data name="EjemploDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;@bind-Visible&lt;/code&gt; opens and closes the panel; the class &lt;code&gt;show&lt;/code&gt; (and &lt;code&gt;showing&lt;/code&gt;/&lt;code&gt;hiding&lt;/code&gt; during the animation) is set by the component.</value>
+  </data>
+  <data name="EjemploPlacement" xml:space="preserve">
+    <value>Placement</value>
+  </data>
+  <data name="PlacementDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Placement&lt;/code&gt;: &lt;code&gt;Top&lt;/code&gt;, &lt;code&gt;End&lt;/code&gt; (right in LTR), &lt;code&gt;Start&lt;/code&gt; (default) and &lt;code&gt;Bottom&lt;/code&gt;.</value>
+  </data>
+  <data name="PosicionTop" xml:space="preserve">
+    <value>Top Offcanvas</value>
+  </data>
+  <data name="PosicionEnd" xml:space="preserve">
+    <value>Right Offcanvas</value>
+  </data>
+  <data name="PosicionStart" xml:space="preserve">
+    <value>Left Offcanvas</value>
+  </data>
+  <data name="PosicionBottom" xml:space="preserve">
+    <value>Bottom offcanvas</value>
+  </data>
+  <data name="TituloPosicionTop" xml:space="preserve">
+    <value>Offcanvas top</value>
+  </data>
+  <data name="TituloPosicionEnd" xml:space="preserve">
+    <value>Offcanvas right</value>
+  </data>
+  <data name="TituloPosicionStart" xml:space="preserve">
+    <value>Offcanvas left</value>
+  </data>
+  <data name="TituloPosicionBottom" xml:space="preserve">
+    <value>Offcanvas bottom</value>
+  </data>
+  <data name="EjemploFondo" xml:space="preserve">
+    <value>Backdrop</value>
+  </data>
+  <data name="FondoDescripcion" xml:space="preserve">
+    <value>With the panel and its backdrop open the page cannot be scrolled. &lt;code&gt;BodyScroll&lt;/code&gt; allows it and &lt;code&gt;Backdrop="OverlayBackdrop.None"&lt;/code&gt; removes the backdrop (and with both, focus is not trapped in the panel).</value>
+  </data>
+  <data name="HabilitarScroll" xml:space="preserve">
+    <value>Enable body scrolling</value>
+  </data>
+  <data name="HabilitarFondo" xml:space="preserve">
+    <value>Enable backdrop (default)</value>
+  </data>
+  <data name="HabilitarAmbos" xml:space="preserve">
+    <value>Enable both scrolling &amp; backdrop</value>
+  </data>
+  <data name="FondoEstatico" xml:space="preserve">
+    <value>Static backdrop</value>
+  </data>
+  <data name="TituloColorConScroll" xml:space="preserve">
+    <value>Colored with scrolling</value>
+  </data>
+  <data name="TituloConFondo" xml:space="preserve">
+    <value>Offcanvas with backdrop</value>
+  </data>
+  <data name="TituloFondoConScroll" xml:space="preserve">
+    <value>Backdropped with scrolling</value>
+  </data>
+  <data name="PruebaScroll" xml:space="preserve">
+    <value>Try scrolling the rest of the page to see this option in action.</value>
+  </data>
+  <data name="FondoEstaticoTexto" xml:space="preserve">
+    <value>A click on the backdrop does not close it; the cross and Escape do.</value>
+  </data>
+  <data name="EjemploResponsive" xml:space="preserve">
+    <value>Responsive</value>
+  </data>
+  <data name="ResponsiveDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Responsive="Breakpoint.Large"&lt;/code&gt; (&lt;code&gt;offcanvas-lg&lt;/code&gt;): panel below &lt;code&gt;lg&lt;/code&gt; and normal content from there on (also in Static SSR); if it was open, it closes when the window is widened.</value>
+  </data>
+  <data name="AlternarOffcanvas" xml:space="preserve">
+    <value>Toggle offcanvas</value>
+  </data>
+  <data name="AvisoResponsive" xml:space="preserve">
+    <value>Resize the window below &lt;code&gt;lg&lt;/code&gt; to see the panel.</value>
+  </data>
+  <data name="TituloResponsive" xml:space="preserve">
+    <value>Responsive offcanvas</value>
+  </data>
+  <data name="CuerpoResponsive" xml:space="preserve">
+    <value>This is only a panel below &lt;code&gt;lg&lt;/code&gt;.</value>
+  </data>
+  <data name="EjemploContenido" xml:space="preserve">
+    <value>Contained offcanvas</value>
+  </data>
+  <data name="ContenidoDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Variant="OffcanvasVariant.Contained"&lt;/code&gt;: the application panel (mail, chat, filters), absolute inside a container with &lt;code&gt;IStyleProvider.ContainedOffcanvasContainer()&lt;/code&gt; (or fixed with &lt;code&gt;Fixed&lt;/code&gt;) and its own backdrop (&lt;code&gt;IStyleProvider.ContainedOffcanvasBackdrop()&lt;/code&gt;).</value>
+  </data>
+  <data name="Filtros" xml:space="preserve">
+    <value>Filters</value>
+  </data>
+  <data name="ContenidoPanelLateral" xml:space="preserve">
+    <value>Side panel content.</value>
+  </data>
+  <data name="MostrarFiltros" xml:space="preserve">
+    <value>Show filters</value>
+  </data>
+  <data name="ContenidoPagina" xml:space="preserve">
+    <value>Page content next to the panel.</value>
+  </data>
+</root>

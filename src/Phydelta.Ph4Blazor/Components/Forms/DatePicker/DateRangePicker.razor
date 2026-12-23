@@ -1,0 +1,58 @@
+@namespace Phydelta.Ph4Blazor
+@inherits DatePickerBase<DateRange?>
+
+@if (IsStaticRendering)
+{
+  @* Static SSR: two native controls ({name}.Start and {name}.End), which form binding converts into a DateRange. *@
+  <div class="@StyleProvider.InputGroup(CurrentSize)">
+    <input @attributes="AdditionalAttributes" type="date" id="@InputId" name="@NativeName("Start")" class="@ControlClass(StyleProvider.FormInput())"
+           min="@NativeMin" max="@NativeMax" aria-describedby="@DescribedBy" disabled="@IsDisabled" readonly="@IsReadOnly" value="@Native(CurrentValue?.Start)" />
+    <span class="@StyleProvider.InputGroupText()" aria-hidden="true">@Separator</span>
+    <input type="date" name="@NativeName("End")" class="@ControlClass(StyleProvider.FormInput())" min="@NativeMin" max="@NativeMax"
+           aria-label="@(EndLabel ?? GetText(Ph4TextKeys.DatePickerRangeEnd))" aria-describedby="@DescribedBy"
+           disabled="@IsDisabled" readonly="@IsReadOnly" value="@Native(CurrentValue?.End)" />
+  </div>
+}
+else if (Inline)
+{
+  <div @attributes="AdditionalAttributes" id="@InputId" class="@ControlClass(StyleProvider.DatePickerInline())" role="group"
+       aria-label="@CurrentToggleLabel" aria-describedby="@DescribedBy">
+    @RenderBody(autoFocus: false)
+  </div>
+}
+else
+{
+  <div class="@StyleProvider.DatePicker()" @ref="ContainerElement">
+    <input @attributes="AdditionalAttributes" type="text" id="@InputId" name="@NameAttributeValue"
+           class="@ControlClass(StyleProvider.DatePickerInput(CurrentSize))" placeholder="@PlaceholderText" autocomplete="off"
+           aria-describedby="@DescribedBy" disabled="@IsDisabled" readonly="@IsReadOnly" @bind="CurrentValueAsString" @onclick="OnInputClickAsync" @onkeydown="OnInputKeyDownAsync"
+           @ref="InputElement" />
+    <button type="button" class="@StyleProvider.DatePickerToggle()" aria-label="@CurrentToggleLabel" aria-haspopup="dialog"
+            aria-expanded="@(IsOpen ? "true" : "false")" aria-controls="@(IsOpen ? PopupId : null)"
+            disabled="@(IsDisabled || IsReadOnly)" @onclick="OnToggleClickAsync" @ref="ToggleElement">@(ToggleContent ?? AuthIcons.Calendar)</button>
+    @if (IsOpen)
+    {
+      <div id="@PopupId" class="@PopupClass" role="dialog" aria-modal="true" aria-label="@CurrentToggleLabel" data-bs-popper="static"
+           @ref="PopupElement">
+        @RenderBody(autoFocus: FocusCalendar)
+      </div>
+    }
+  </div>
+}
+
+@code {
+    private RenderFragment RenderBody(bool autoFocus) => __builder =>
+    {
+        <DateCalendar @ref="_calendar" Inline="false" RangeStart="ShownStart" RangeEnd="ShownEnd" OnDateSelected="OnDateSelectedAsync"
+                      Min="Min" Max="Max" DisabledDates="DisabledDates" ItemDisabled="ItemDisabled" FirstDayOfWeek="FirstDayOfWeek"
+                      Disabled="IsDisabled || IsReadOnly" AutoFocus="autoFocus" PreviousMonthLabel="@PreviousMonthLabel"
+                      NextMonthLabel="@NextMonthLabel" />
+        if (CanClear)
+        {
+          <div class="@StyleProvider.DatePickerFooter()">
+            <button type="button" class="@StyleProvider.DatePickerFooterButton()" disabled="@(IsDisabled || IsReadOnly)"
+                    @onclick="ClearAsync">@(ClearLabel ?? GetText(Ph4TextKeys.DatePickerClear))</button>
+          </div>
+        }
+    };
+}

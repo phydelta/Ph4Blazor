@@ -1,0 +1,52 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.AuthFooter())" style="@CombineStyle((string?)null)">
+  @if (Illustration is not null)
+  {
+    @Illustration
+  }
+  else
+  {
+    @if (ImageSrc is not null)
+    {
+      <img src="@ImageSrc" alt="" class="@(new CssBuilder(StyleProvider.AuthIllustration()).AddClass(StyleProvider.ColorSchemeImage(dark: false), DarkImageSrc is not null).Build())" />
+    }
+    @if (DarkImageSrc is not null)
+    {
+      <img src="@DarkImageSrc" alt="" class="@(new CssBuilder(StyleProvider.AuthIllustration()).AddClass(StyleProvider.ColorSchemeImage(dark: true)).Build())" />
+    }
+  }
+  <div class="@StyleProvider.AuthHeader()">
+    @if ((Title ?? GetText(Ph4TextKeys.SignOutTitle)) is { Length: > 0 } titulo)
+    {
+      <h1 class="@StyleProvider.AuthTitle()">@titulo</h1>
+    }
+    <p class="@StyleProvider.AuthSubtitle()">
+      @if (ChildContent is not null)
+      {
+        @ChildContent
+      }
+      else
+      {
+        @(Text ?? GetText(Ph4TextKeys.SignOutText))
+      }
+    </p>
+  </div>
+  @if (Action is not null)
+  {
+    <form method="post" action="@Action">
+      <AntiforgeryToken />
+      @if (ReturnUrl is not null)
+      {
+        <input type="hidden" name="ReturnUrl" value="@ReturnUrl" />
+      }
+      <button type="submit" class="@StyleProvider.AuthSubmit()">@(SubmitText ?? GetText(Ph4TextKeys.SignOutSubmit))</button>
+    </form>
+  }
+  else if (SignInHref is not null)
+  {
+    <a class="@StyleProvider.AuthSubmit()" href="@SignInHref"><span class="@StyleProvider.ButtonIcon()">@AuthIcons.ChevronLeft</span>@(SignInText ?? GetText(Ph4TextKeys.SignOutSignIn))</a>
+  }
+  @FooterContent
+</div>

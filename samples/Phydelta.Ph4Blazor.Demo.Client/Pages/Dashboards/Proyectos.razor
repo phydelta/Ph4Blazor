@@ -1,0 +1,192 @@
+@page "/dashboards/proyectos"
+@inject IStringLocalizer<Proyectos> Localizador
+
+@* Project management dashboard (#39): figures, milestones, issues, sprint burndown, to-do list, recent activity
+   and project summary. Only library components and fictitious data from DatosDeLosDashboards. Without
+   @rendermode: marking pending tasks needs interactivity; in Static SSR the list is seen without being able to mark it. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+  <div>
+    <h1 class="mb-2">@T["Titulo"]</h1>
+    <p class="h5 text-body-tertiary fw-semibold mb-0">@T["Subtitulo"]</p>
+  </div>
+  <Button Color="Color.Primary" Href="apps/gantt">
+    <IconStart><Icon Source='@FontAwesomeIcons.Solid("chart-gantt")' /></IconStart>
+    <ChildContent>@T["VerPlan"]</ChildContent>
+  </Button>
+</div>
+
+<div class="row g-4 mb-5">
+  <div class="col-12 col-xxl-2">
+    <div class="row g-3">
+      <div class="col-6 col-md-3 col-xxl-12">
+        <StatCard Layout="StatCardLayout.Inline" Title="@T["Numero", DatosDeLosDashboards.Proyectos.Count]" Subtitle="@T["ProyectosActivos"]" IconColor="Color.Primary">
+          <Icon><Icon Source='@FontAwesomeIcons.Solid("briefcase")' /></Icon>
+        </StatCard>
+      </div>
+      <div class="col-6 col-md-3 col-xxl-12">
+        <StatCard Layout="StatCardLayout.Inline" Title="@T["Numero", _tareasTotales]" Subtitle="@T["TareasTotales"]" IconColor="Color.Info">
+          <Icon><Icon Source='@FontAwesomeIcons.Solid("list-check")' /></Icon>
+        </StatCard>
+      </div>
+      <div class="col-6 col-md-3 col-xxl-12">
+        <StatCard Layout="StatCardLayout.Inline" Title="@T["Numero", _retrasados]" Subtitle="@T["ProyectosRetrasados"]" IconColor="Color.Danger">
+          <Icon><Icon Source='@FontAwesomeIcons.Solid("triangle-exclamation")' /></Icon>
+        </StatCard>
+      </div>
+      <div class="col-6 col-md-3 col-xxl-12">
+        <StatCard Layout="StatCardLayout.Inline" Title="@T["Numero", _personas]" Subtitle="@T["Personas"]" IconColor="Color.Success">
+          <Icon><Icon Source='@FontAwesomeIcons.Solid("users")' /></Icon>
+        </StatCard>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-xl-6 col-xxl-5">
+    <Card Class="h-100">
+      <CardBody>
+        <h2 class="h4 mb-1">@T["Hitos"]</h2>
+        <p class="text-body-tertiary">@T["HitosSubtitulo"]</p>
+        <Timeline HeadingLevel="3">
+          <TimelineItem Title="@T["HitoDiseno"]" Time="@Fecha(-12)" IconColor="Color.Success">
+            <Icon><Icon Source='@FontAwesomeIcons.Solid("check")' /></Icon>
+            <ChildContent><p class="text-body-tertiary mb-0">@T["HitoDisenoTexto"]</p></ChildContent>
+          </TimelineItem>
+          <TimelineItem Title="@T["HitoBeta"]" Time="@Fecha(4)" IconColor="Color.Primary">
+            <Icon><Icon Source='@FontAwesomeIcons.Solid("flag")' /></Icon>
+            <ChildContent><p class="text-body-tertiary mb-0">@T["HitoBetaTexto"]</p></ChildContent>
+          </TimelineItem>
+          <TimelineItem Title="@T["HitoLanzamiento"]" Time="@Fecha(21)" IconColor="Color.Warning">
+            <Icon><Icon Source='@FontAwesomeIcons.Solid("rocket")' /></Icon>
+            <ChildContent><p class="text-body-tertiary mb-0">@T["HitoLanzamientoTexto"]</p></ChildContent>
+          </TimelineItem>
+        </Timeline>
+      </CardBody>
+    </Card>
+  </div>
+
+  <div class="col-12 col-xl-6 col-xxl-5">
+    <Card Class="h-100 overflow-hidden">
+      <CardImage Src="@DemoImagenes.FondoMontanas" Alt="" Class="object-fit-cover" style="height: 10rem" />
+      <CardBody>
+        <h2 class="h4">@T["Retrospectiva"]</h2>
+        <p class="text-body-secondary">@T["RetrospectivaTexto", Fecha(2)]</p>
+        <div class="d-flex justify-content-between align-items-center">
+          <AvatarGroup Dense="true" Size="AvatarSize.Small" MoreCount="3">
+            @foreach (var persona in Asistentes)
+            {
+              <Avatar Src="@DatosDeLosDashboards.AvatarDe(persona)" Name="@persona" />
+            }
+          </AvatarGroup>
+          <Button Color="Color.Primary" Variant="ButtonVariant.Outline" Size="Size.Small" Disabled="_apuntado || !RendererInfo.IsInteractive"
+                  OnClick="() => _apuntado = true">@(_apuntado ? T["Apuntado"] : T["Apuntarse"])</Button>
+        </div>
+      </CardBody>
+    </Card>
+  </div>
+</div>
+
+<div class="row g-4 mb-5">
+  <div class="col-12 col-xl-5">
+    <Card Class="h-100">
+      <CardBody>
+        <h2 class="h4 mb-1">@T["Incidencias"]</h2>
+        <p class="text-body-tertiary">@T["IncidenciasSubtitulo", _incidenciasTotales]</p>
+        <EChart Options="_incidencias" Height="260px" AutoDescription="true" AriaLabel="@T["AriaIncidencias"]" />
+      </CardBody>
+    </Card>
+  </div>
+  <div class="col-12 col-xl-7">
+    <Card Class="h-100">
+      <CardBody>
+        <h2 class="h4 mb-1">@T["Burndown"]</h2>
+        <p class="text-body-tertiary">@T["BurndownSubtitulo"]</p>
+        <EChart Options="_burndown" Height="260px" AutoDescription="true" AriaLabel="@T["AriaBurndown"]" />
+      </CardBody>
+    </Card>
+  </div>
+</div>
+
+<div class="row g-4 mb-5">
+  <div class="col-12 col-xl-7">
+    <Card Class="h-100">
+      <CardHeader Class="d-flex justify-content-between align-items-center">
+        <h2 class="h4 mb-0">@T["Pendientes"]</h2>
+        <Badge Color="Color.Primary" Pill="true">@T.Plural("PorHacer", _pendientes.Count(p => !p.Hecha))</Badge>
+      </CardHeader>
+      <ListGroup Flush="true">
+        @foreach (var tarea in _pendientes)
+        {
+          <ListGroupItem Class="d-flex flex-wrap align-items-center gap-2">
+            <FormCheck @bind-Value="tarea.Hecha" Disabled="!RendererInfo.IsInteractive" Class="flex-grow-1 mb-0">
+              <span class="@(tarea.Hecha ? "text-decoration-line-through text-body-tertiary" : null)">@T[tarea.Titulo]</span>
+            </FormCheck>
+            <Badge Color="tarea.Tono" Variant="BadgeVariant.Subtle">@T[tarea.Etiqueta]</Badge>
+            <span class="small text-nowrap @(tarea.VenceEnDias < 0 && !tarea.Hecha ? "text-danger" : "text-body-tertiary")">@Vence(tarea.VenceEnDias)</span>
+            <Avatar Src="@DatosDeLosDashboards.AvatarDe(tarea.Persona)" Name="@tarea.Persona" Size="AvatarSize.Small" translate="no" />
+          </ListGroupItem>
+        }
+      </ListGroup>
+    </Card>
+  </div>
+  <div class="col-12 col-xl-5">
+    <Card Class="h-100">
+      <CardBody>
+        <h2 class="h4 mb-4">@T["ActividadReciente"]</h2>
+        <Timeline HeadingLevel="3">
+          @foreach (var actividad in DatosDeLosDashboards.ActividadReciente)
+          {
+            <TimelineItem Time="@Hace(actividad.HaceMinutos)" IconColor="actividad.Tono">
+              <Icon><span aria-hidden="true"><Avatar Src="@DatosDeLosDashboards.AvatarDe(actividad.Persona)" Name="@actividad.Persona" Alt="" Size="AvatarSize.Small" /></span></Icon>
+              <TitleContent><span translate="no">@actividad.Persona</span></TitleContent>
+              <ChildContent><p class="text-body-secondary mb-0">@T[actividad.Texto, T[actividad.Proyecto]]</p></ChildContent>
+            </TimelineItem>
+          }
+        </Timeline>
+      </CardBody>
+    </Card>
+  </div>
+</div>
+
+<SectionTitle Title="@T["Resumen"]" Subtitle="@T["ResumenSubtitulo"]" Color="Color.Primary" HeadingLevel="2" Class="mb-3">
+  <Icon><Icon Source='@FontAwesomeIcons.Solid("briefcase")' /></Icon>
+</SectionTitle>
+
+<Card>
+  <CardBody>
+    <DataTable Items="DatosDeLosDashboards.Proyectos" PageSize="10" Hover="true" ShowSearch="true" SortMode="DataTableSortMode.Single"
+               SearchPlaceholder="@T["BuscarProyectos"]" SearchLabel="@T["BuscarProyectos"]" AriaLabel="@T["Resumen"]"
+               QueryPrefix="proyectos" UseQueryString="true">
+      <TemplateColumn Title="@T["ColumnaProyecto"]" Key="proyecto" SortBy="DataTableSort<Proyecto>.By(p => T[p.Nombre])" SearchValue="p => T[p.Nombre]">
+        <span class="fw-semibold">@T[context.Nombre]</span>
+      </TemplateColumn>
+      <TemplateColumn Title="@T["ColumnaEquipo"]" Key="equipo" SearchValue="p => string.Join(' ', p.Equipo)">
+        <AvatarGroup Dense="true" Size="AvatarSize.Small" translate="no">
+          @foreach (var persona in context.Equipo)
+          {
+            <Avatar Src="@DatosDeLosDashboards.AvatarDe(persona)" Name="@persona" />
+          }
+        </AvatarGroup>
+      </TemplateColumn>
+      <TemplateColumn Title="@T["ColumnaTareas"]" Key="tareas" Alignment="Alignment.End" SortBy="DataTableSort<Proyecto>.By(p => p.Tareas)">
+        @context.Tareas
+      </TemplateColumn>
+      <TemplateColumn Title="@T["ColumnaProgreso"]" Key="progreso" SortBy="DataTableSort<Proyecto>.By(p => p.Progreso)" CellClass="w-25">
+        <div class="d-flex align-items-center gap-2">
+          <ProgressBar Value="context.Progreso" Color="TonoDe(context.Estado)" Height=".375rem" Class="flex-grow-1"
+                       AriaLabel="@T["ProgresoDe", T[context.Nombre]]" />
+          <span class="small text-body-tertiary">@T["Porcentaje", context.Progreso]</span>
+        </div>
+      </TemplateColumn>
+      <TemplateColumn Title="@T["ColumnaEstado"]" Key="estado" SortBy="DataTableSort<Proyecto>.By(p => p.Estado)" SearchValue="EstadoTexto">
+        <Badge Color="TonoDe(context.Estado)" Variant="BadgeVariant.Subtle">@EstadoTexto(context)</Badge>
+      </TemplateColumn>
+      <TemplateColumn Title="@T["ColumnaFechaLimite"]" Key="fecha" Alignment="Alignment.End"
+                      SortBy="DataTableSort<Proyecto>.By(p => p.VenceEnDias)" InitialSort="DataTableSortDirection.Ascending">
+        <span class="text-nowrap">@Fecha(context.VenceEnDias)</span>
+      </TemplateColumn>
+    </DataTable>
+  </CardBody>
+</Card>

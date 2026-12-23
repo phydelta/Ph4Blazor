@@ -1,0 +1,202 @@
+@inherits Ph4BlazorTestContext
+
+@* FormCheck, FormSwitch, FormRadioGroup and FormRadio. *@
+
+@code {
+    private readonly ModeloDePrueba _modelo = new();
+
+    [Fact]
+    public void FormCheck_Default_ContainerBoxAndLabelLinked()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><FormCheck @bind-Value="_modelo.Avisos" Label="Recibir avisos" /></EditForm>);
+
+        var contenedor = cut.Find("form > div");
+        Assert.Equal("form-check", contenedor.GetAttribute("class"));
+        var casilla = contenedor.QuerySelector("input")!;
+        Assert.Equal("checkbox", casilla.GetAttribute("type"));
+        Assert.Equal("form-check-input", casilla.GetAttribute("class"));
+        Assert.StartsWith("p4b-check-", casilla.Id, StringComparison.Ordinal);
+        var etiqueta = contenedor.QuerySelector("label")!;
+        etiqueta.ShouldHaveClasses("form-check-label");
+        Assert.Equal(casilla.Id, etiqueta.GetAttribute("for"));
+        Assert.Equal("Recibir avisos", etiqueta.TextContent);
+        Assert.Null(casilla.GetAttribute("role"));
+    }
+
+    [Fact]
+    public void FormCheck_Change_UpdatesModel()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><FormCheck @bind-Value="_modelo.Avisos" Id="avisos" Label="Avisos" /></EditForm>);
+
+        cut.Find("input#avisos").Change(true);
+
+        Assert.True(_modelo.Avisos);
+    }
+
+    [Fact]
+    public void FormCheck_InlineWithContentAndAttributes_ClassesAndDisabledOnBox()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormCheck @bind-Value="_modelo.Avisos" Inline="true" disabled Class="me-4" Style="color: red" InputClass="mi-casilla">
+                              Elemento <b>3</b>
+                            </FormCheck>
+                          </EditForm>);
+
+        var contenedor = cut.Find("form > div");
+        contenedor.ShouldHaveClasses("form-check", "form-check-inline", "me-4");
+        Assert.Equal("color: red", contenedor.GetAttribute("style"));
+        var casilla = cut.Find("input");
+        casilla.ShouldHaveClasses("form-check-input", "mi-casilla").ShouldNotHaveClasses("me-4");
+        Assert.True(casilla.HasAttribute("disabled"));
+        Assert.Equal("3", cut.Find("label > b").TextContent);
+    }
+
+    [Fact]
+    public void FormSwitch_Always_FormSwitchAndRoleSwitch()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><FormSwitch @bind-Value="_modelo.Avisos" Label="Avisos" Inline="true" /></EditForm>);
+
+        cut.Find("form > div").ShouldHaveClasses("form-check", "form-switch", "form-check-inline");
+        cut.Find("input").ShouldHaveRole("switch");
+    }
+
+    [Fact]
+    public void FormCheck_WithSwitch_FormSwitch()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><FormCheck @bind-Value="_modelo.Avisos" Switch="true" Label="Avisos" /></EditForm>);
+
+        cut.Find("form > div").ShouldHaveClasses("form-check", "form-switch").ShouldNotHaveClasses("form-check-inline");
+    }
+
+    [Fact]
+    public void FormCheck_Standalone_OnlyBoxWithMt0()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <InputGroupText><FormCheck @bind-Value="_modelo.Avisos" Standalone="true" Class="extra" aria-label="Marcar" /></InputGroupText>
+                          </EditForm>);
+
+        var casilla = cut.Find("span.input-group-text > input");
+        casilla.ShouldHaveClasses("form-check-input", "mt-0", "extra").ShouldHaveAria("label", "Marcar");
+        Assert.Empty(cut.FindAll("label, div.form-check"));
+    }
+
+    [Fact]
+    public void FormCheck_LooseWithErrors_RendersItsMessageAndLinksIt()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormCheck @bind-Value="_modelo.Acepto" Id="acepto" Label="Acepto" />
+                          </EditForm>);
+
+        cut.Find("form").Submit();
+
+        var error = cut.Find("div.form-check > div.invalid-feedback");
+        Assert.Equal("acepto-error", error.Id);
+        Assert.Equal("Tienes que aceptar.", error.TextContent);
+        cut.Find("input#acepto").ShouldHaveClasses("form-check-input", "is-invalid").ShouldHaveAria("describedby", "acepto-error");
+
+        cut.Find("input#acepto").Change(true);
+
+        Assert.Empty(cut.FindAll(".invalid-feedback"));
+        cut.Find("input#acepto").ShouldNotHaveClasses("is-invalid").ShouldNotHaveAria("describedby");
+    }
+
+    [Fact]
+    public void FormCheck_InFormField_MessageRendersField()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormField InputId="terminos"><FormCheck @bind-Value="_modelo.Acepto" Label="Acepto" /></FormField>
+                          </EditForm>);
+
+        cut.Find("form").Submit();
+
+        Assert.Single(cut.FindAll(".invalid-feedback"));
+        Assert.NotNull(cut.Find("#terminos-error"));
+        cut.Find("input[type=checkbox]").ShouldHaveAria("describedby", "terminos-error");
+    }
+
+    [Fact]
+    public void FormRadioGroup_Stacked_RadiosWithLabelAndRadiogroup()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormRadioGroup @bind-Value="_modelo.Plan" aria-label="Plan">
+                              <FormRadio Value="@("personal")" Label="Personal" Id="personal" />
+                              <FormRadio Value="@("empresa")" Label="Empresa" Id="empresa" disabled />
+                            </FormRadioGroup>
+                          </EditForm>);
+
+        var grupo = cut.Find("div[role=radiogroup]");
+        grupo.ShouldHaveAria("label", "Plan");
+        var radios = cut.FindAll("div.form-check");
+        Assert.Equal(2, radios.Count);
+        Assert.All(radios, r => r.ShouldNotHaveClasses("form-check-inline"));
+        var personal = cut.Find("input#personal");
+        Assert.Equal("radio", personal.GetAttribute("type"));
+        personal.ShouldHaveClasses("form-check-input");
+        Assert.Equal("personal", cut.Find("label[for=personal]").GetAttribute("for"));
+        Assert.True(cut.Find("input#empresa").HasAttribute("disabled"));
+        Assert.Equal(personal.GetAttribute("name"), cut.Find("input#empresa").GetAttribute("name"));
+    }
+
+    [Fact]
+    public void FormRadioGroup_Change_UpdatesModel()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormRadioGroup @bind-Value="_modelo.Plan">
+                              <FormRadio Value="@("personal")" Label="Personal" Id="personal" />
+                              <FormRadio Value="@("empresa")" Label="Empresa" Id="empresa" />
+                            </FormRadioGroup>
+                          </EditForm>);
+
+        cut.Find("input#empresa").Change("empresa");
+
+        Assert.Equal("empresa", _modelo.Plan);
+    }
+
+    [Fact]
+    public void FormRadioGroup_Inline_RadiosStayInlineUnlessOverridden()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormRadioGroup @bind-Value="_modelo.Plan" Inline="true">
+                              <FormRadio Value="@("a")" Label="A" Id="a" />
+                              <FormRadio Value="@("b")" Label="B" Id="b" Inline="false" />
+                            </FormRadioGroup>
+                          </EditForm>);
+
+        cut.Find("input#a").ParentElement!.ShouldHaveClasses("form-check", "form-check-inline");
+        cut.Find("input#b").ParentElement!.ShouldNotHaveClasses("form-check-inline");
+    }
+
+    [Fact]
+    public void FormRadioGroup_LooseWithErrors_MessageBelowAndIsInvalid()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormRadioGroup @bind-Value="_modelo.Plan" Id="plan">
+                              <FormRadio Value="@("a")" Label="A" Id="a" />
+                            </FormRadioGroup>
+                          </EditForm>);
+
+        cut.Find("form").Submit();
+
+        var grupo = cut.Find("div#plan");
+        grupo.ShouldHaveAria("invalid", "true").ShouldHaveAria("describedby", "plan-error");
+        Assert.Equal("Elige un plan.", cut.Find("div#plan > div#plan-error.invalid-feedback").TextContent);
+        cut.Find("input#a").ShouldHaveClasses("form-check-input", "is-invalid");
+    }
+
+    [Fact]
+    public void Checkboxes_StaticSsr_AreSentWithForm()
+    {
+        UsarStaticSsr();
+
+        var cut = Render(@<EditForm Model="_modelo" FormName="prueba">
+                            <FormCheck @bind-Value="_modelo.Avisos" Label="Avisos" />
+                            <FormRadioGroup @bind-Value="_modelo.Plan"><FormRadio Value="@("a")" Label="A" /></FormRadioGroup>
+                          </EditForm>);
+
+        Assert.Equal("_modelo.Avisos", cut.Find("input[type=checkbox]").GetAttribute("name"));
+        Assert.Equal("_modelo.Plan", cut.Find("input[type=radio]").GetAttribute("name"));
+    }
+}

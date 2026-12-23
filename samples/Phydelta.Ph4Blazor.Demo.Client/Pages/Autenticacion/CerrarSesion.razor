@@ -1,0 +1,19 @@
+@page "/autenticacion/simple/cerrar-sesion"
+@page "/autenticacion/tarjeta/cerrar-sesion"
+@page "/autenticacion/dividido/cerrar-sesion"
+@layout AuthDemoLayout
+@inject NavigationManager Navigation
+@inject IStringLocalizer<CerrarSesion> Localizador
+
+@* Signed-out screen (#30). With Action, SignOutForm is the POST form for signing out
+   (e.g. to Identity's Account/Logout); /autenticacion shows it. *@
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<SignOutForm SignInHref="@DemoAuth.Ruta(Navigation, "login")"
+             ImageSrc="@Assets[DemoImagenes.Hecho]" DarkImageSrc="@Assets[DemoImagenes.HechoOscuro]" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+}

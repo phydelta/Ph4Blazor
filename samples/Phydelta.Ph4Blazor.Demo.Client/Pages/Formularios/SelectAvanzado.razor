@@ -1,0 +1,276 @@
+@page "/formularios/select-avanzado"
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject IStringLocalizer<SelectAvanzado> Localizador
+
+@* The Choices.js examples with Select and MultiSelect, without third-party JavaScript. Without @rendermode: the mode is chosen by the
+   header selector (App.razor). In Static SSR the controls are native <select> elements that are sent with the form
+   (POST with FormName); with interactivity, search, keyboard, tags and validation on change. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<EditForm Model="Datos" FormName="select-avanzado" OnSubmit="() => _enviado = true">
+  <Ejemplo Titulo="@T["EjemploMultiple"]" Codigo="@CodigoMultiple">
+    <FormField Label="@T["Multiple"]" InputId="organizadores" BottomMargin="false">
+      <MultiSelect Items="SelectDeEjemplo.Organizadores" @bind-Value="Datos!.Organizadores" Placeholder="@T["EligeOrganizadores"]" />
+    </FormField>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploSencillo"]" Codigo="@CodigoSencillo">
+    <FormField Label="@T["Sencilla"]" InputId="organizador" BottomMargin="false">
+      <Select Items="SelectDeEjemplo.Organizadores" @bind-Value="Datos!.Organizador" Placeholder="@T["EligeUnOrganizador"]" Clearable="true" />
+    </FormField>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploEtiquetaFlotante"]" Codigo="@CodigoFlotante">
+    <FloatingLabel Label="@T["Sencilla"]">
+      <Select Items="SelectDeEjemplo.Organizadores" @bind-Value="Datos!.OrganizadorFlotante" Clearable="true" />
+    </FloatingLabel>
+    <FloatingLabel Label="@T["Multiple"]" BottomMargin="false">
+      <MultiSelect Items="SelectDeEjemplo.Organizadores" @bind-Value="Datos!.OrganizadoresFlotantes" />
+    </FloatingLabel>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploGrupos"]" Codigo="@CodigoGrupos">
+    <Descripcion>@T.Html("EjemploGruposDescripcion")</Descripcion>
+    <ChildContent>
+      <FormField Label="@T["Ciudad"]" InputId="ciudad" BottomMargin="false">
+        <Select Items="_ciudades" ItemValue="c => (int?)c.Id" ItemText="c => c.Nombre" ItemGroup="c => c.Pais"
+                @bind-Value="Datos!.Ciudad" Placeholder="@T["EligeUnaCiudad"]">
+          <ItemTemplate Context="ciudad">
+            <div class="d-flex justify-content-between gap-3">
+              <span>@ciudad.Nombre</span>
+              <small class="opacity-75">@T["Habitantes", ciudad.Habitantes]</small>
+            </div>
+          </ItemTemplate>
+        </Select>
+      </FormField>
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploBusquedaRemota"]" Codigo="@CodigoRemota">
+    <Descripcion>@T.Html("EjemploBusquedaRemotaDescripcion")</Descripcion>
+    <ChildContent>
+      <FormField Label="@T["Pais"]" Help="@T["EscribeAlMenosDos"]" InputId="pais" BottomMargin="false">
+        <Select TItem="string" TValue="string" Search="SelectDeEjemplo.BuscarPaisesAsync" MinSearchLength="2"
+                @bind-Value="Datos!.Pais" Placeholder="@T["BuscaUnPais"]" Clearable="true" />
+      </FormField>
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploEtiquetasNuevas"]" Codigo="@CodigoEtiquetas">
+    <Descripcion>@T.Html("EjemploEtiquetasNuevasDescripcion")</Descripcion>
+    <ChildContent>
+      <FormField Label="@T["Etiquetas"]" InputId="etiquetas" BottomMargin="false">
+        <MultiSelect Items="SelectDeEjemplo.EtiquetasSugeridas" @bind-Value="Datos!.Etiquetas" AllowCreate="true"
+                     CreateItem="t => t.ToLowerInvariant()" MaxItems="5" Placeholder="@T["AnadeEtiquetas"]" />
+      </FormField>
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploListasLargas"]" Codigo="@CodigoVirtualizacion">
+    <Descripcion>@T.Html("EjemploListasLargasDescripcion")</Descripcion>
+    <ChildContent>
+      <FormField Label="@T["Elemento"]" InputId="elemento" BottomMargin="false">
+        <Select Items="SelectDeEjemplo.Elementos" ItemValue="n => (int?)n" ItemText="@(n => T["ElementoNumero", n])"
+                @bind-Value="Datos!.Elemento" Virtualize="true" Placeholder="@T["EligeEntre5000"]" />
+      </FormField>
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploSinBusqueda"]" Codigo="@CodigoSinBusqueda">
+    <div class="row g-3">
+      <FormField Label="@T["TallaSinBusqueda"]" Class="col-md-6" BottomMargin="false">
+        <Select Items="SelectDeEjemplo.Tallas" @bind-Value="Datos!.Talla" Searchable="false" />
+      </FormField>
+      <FormField Label="@T["Deshabilitado"]" Class="col-md-6" BottomMargin="false">
+        <Select Items="SelectDeEjemplo.Tallas" @bind-Value="Datos!.Talla" disabled />
+      </FormField>
+      <FormField Label="@T["Pequeno"]" Size="Size.Small" Class="col-md-6" BottomMargin="false">
+        <Select Items="SelectDeEjemplo.Organizadores" @bind-Value="Datos!.Pequeno" Placeholder="form-select-sm" />
+      </FormField>
+      <FormField Label="@T["Grande"]" Size="Size.Large" Class="col-md-6" BottomMargin="false">
+        <Select Items="SelectDeEjemplo.Organizadores" @bind-Value="Datos!.Grande" Placeholder="form-select-lg" />
+      </FormField>
+    </div>
+  </Ejemplo>
+
+  <div class="mb-9">
+    <Button Type="ButtonType.Submit" Color="Color.Primary">@T["Enviar"]</Button>
+    @if (_enviado)
+    {
+      <Alert Color="Color.Success" Class="mt-3 mb-0">@T["Enviado", Datos!.Organizadores.Count, Datos.Organizador, Datos.Ciudad?.ToString() ?? "—", Datos.Pais, string.Join(", ", Datos.Etiquetas)]</Alert>
+    }
+  </div>
+</EditForm>
+
+<Ejemplo Titulo="@T["Validacion"]" Codigo="@CodigoValidacion">
+  <Descripcion>@T.Html("ValidacionDescripcion")</Descripcion>
+  <ChildContent>
+    <EditForm Model="Validacion" FormName="select-validacion" OnValidSubmit="() => _validado = true">
+      <DataAnnotationsValidator />
+      <FieldValidationClasses ShowValid="true" />
+      <FormField Label="@T["Multiple"]">
+        <MultiSelect Items="SelectDeEjemplo.Organizadores" @bind-Value="Validacion!.Organizadores" Placeholder="@T["EligeOrganizadores"]" />
+      </FormField>
+      <FormField Label="@T["Sencilla"]">
+        <Select Items="SelectDeEjemplo.Organizadores" @bind-Value="Validacion!.Organizador" Placeholder="@T["EligeUnOrganizador"]" />
+      </FormField>
+      <Button Type="ButtonType.Submit" Color="Color.Primary">@T["Enviar"]</Button>
+      @if (_validado)
+      {
+        <Alert Color="Color.Success" Class="mt-3 mb-0">@T["FormularioValido"]</Alert>
+      }
+    </EditForm>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Select<,>)" />
+<TablaDeParametros Tipo="typeof(MultiSelect<,>)" />
+
+@code {
+    private const string CodigoSinBusqueda = """
+        <FormField Label="Size">
+          <Select Items="sizes" @bind-Value="model.Size" Searchable="false" />
+        </FormField>
+        <FormField Label="Disabled">
+          <Select Items="sizes" @bind-Value="model.Size" disabled />
+        </FormField>
+        <FormField Label="Small" Size="Size.Small">
+          <Select Items="organizers" @bind-Value="model.Small" />
+        </FormField>
+        <FormField Label="Large" Size="Size.Large">
+          <Select Items="organizers" @bind-Value="model.Large" />
+        </FormField>
+        """;
+
+    private const string CodigoMultiple = """
+        <FormField Label="Multiple">
+          <MultiSelect Items="organizers" @bind-Value="model.Organizers" Placeholder="Choose organizers…" />
+        </FormField>
+
+        @code {
+            // In the model: public IReadOnlyList<string> Organizers { get; set; } = [];
+        }
+        """;
+
+    private const string CodigoSencillo = """
+        <FormField Label="Single">
+          <Select Items="organizers" @bind-Value="model.Organizer" Placeholder="Choose an organizer…" Clearable="true" />
+        </FormField>
+        """;
+
+    private const string CodigoFlotante = """
+        <FloatingLabel Label="Single">
+          <Select Items="organizers" @bind-Value="model.Organizer" Clearable="true" />
+        </FloatingLabel>
+        <FloatingLabel Label="Multiple">
+          <MultiSelect Items="organizers" @bind-Value="model.Organizers" />
+        </FloatingLabel>
+        """;
+
+    private const string CodigoGrupos = """
+        <Select Items="cities" ItemValue="c => (int?)c.Id" ItemText="c => c.Name" ItemGroup="c => c.Country"
+                @bind-Value="model.City" Placeholder="Choose a city…">
+          <ItemTemplate>
+            <span>@context.Name</span> <small>@context.Population.ToString("N0") inhabitants</small>
+          </ItemTemplate>
+        </Select>
+        """;
+
+    private const string CodigoRemota = """
+        <Select TItem="string" TValue="string" Search="SearchAsync" MinSearchLength="2" @bind-Value="model.Country" />
+
+        @code {
+            private async Task<IEnumerable<string>> SearchAsync(string text, CancellationToken token) =>
+                await api.SearchCountriesAsync(text, token);
+        }
+        """;
+
+    private const string CodigoEtiquetas = """
+        <MultiSelect Items="suggested" @bind-Value="model.Tags" AllowCreate="true"
+                     CreateItem="t => t.ToLowerInvariant()" OnItemCreated="SaveAsync" MaxItems="5" />
+        """;
+
+    private const string CodigoVirtualizacion = """
+        <Select Items="items" ItemValue="n => (int?)n" ItemText="@(n => $"Item {n:0000}")"
+                @bind-Value="model.Item" Virtualize="true" />
+        """;
+
+    private const string CodigoValidacion = """
+        @using System.ComponentModel.DataAnnotations
+        <EditForm Model="Input" FormName="select-validacion" OnValidSubmit="SaveAsync">
+          <DataAnnotationsValidator />
+          <FieldValidationClasses ShowValid="true" />
+          <FormField Label="Multiple">
+            <MultiSelect Items="OrganizerOptions" @bind-Value="Input.Organizers" />
+          </FormField>
+          <FormField Label="Single">
+            <Select Items="OrganizerOptions" @bind-Value="Input.Organizer" Placeholder="Choose an organizer…" />
+          </FormField>
+          <Button Type="ButtonType.Submit" Color="Color.Primary">Submit</Button>
+        </EditForm>
+
+        @code {
+            private static readonly string[] OrganizerOptions = ["Ana", "Ben", "Chloe"];
+
+            [SupplyParameterFromForm(FormName = "select-validacion")]
+            private Model? Input { get; set; }
+
+            protected override void OnInitialized() => Input ??= new();
+
+            private Task SaveAsync(EditContext context)
+            {
+                // Save the selection.
+                return Task.CompletedTask;
+            }
+
+            public sealed class Model
+            {
+                [AtLeastOne(ErrorMessage = "Choose one or more organizers.")]
+                public IReadOnlyList<string> Organizers { get; set; } = [];
+
+                [Required(ErrorMessage = "Choose an organizer.")]
+                public string? Organizer { get; set; }
+            }
+
+            [AttributeUsage(AttributeTargets.Property)]
+            public sealed class AtLeastOneAttribute : ValidationAttribute
+            {
+                public override bool IsValid(object? value) => value is IEnumerable<string> items && items.Any();
+            }
+        }
+        """;
+
+    // One property per form: in Static SSR only the submitted form's is filled.
+    [SupplyParameterFromForm(FormName = "select-avanzado")]
+    private DatosDelSelect? Datos { get; set; }
+
+    [SupplyParameterFromForm(FormName = "select-validacion")]
+    private ValidacionDelSelect? Validacion { get; set; }
+
+    private bool _enviado;
+    private bool _validado;
+    private SelectDeEjemplo.Ciudad[] _ciudades = [];
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    protected override void OnInitialized()
+    {
+        Datos ??= new();
+        Validacion ??= new();
+        _ciudades = [.. SelectDeEjemplo.Ciudades.Select(c => c with { Nombre = T[$"Ciudad{c.Id}"], Pais = PaisLocal(c.Pais) })];
+    }
+
+    private string PaisLocal(string pais) => pais switch
+    {
+        "España" => T["PaisEspana"],
+        "Portugal" => T["PaisPortugal"],
+        "Francia" => T["PaisFrancia"],
+        _ => T["PaisItalia"],
+    };
+}

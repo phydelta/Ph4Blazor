@@ -1,0 +1,124 @@
+@page "/tablas/seleccion-multiple"
+@using System.Text.Json
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@using Phydelta.Ph4Blazor.Styling
+@inject IStyleProvider Styles
+@inject IStringLocalizer<SeleccionMultiple> Localizador
+
+@* Multiple selection: DataTable with Selectable replaces the multiple-selection script of the
+   reference template. Selection needs interactivity; in Static SSR the checkboxes and buttons are disabled. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Introduccion", RendererInfo.Name)
+</p>
+
+<Ejemplo Titulo="@T["Ejemplo"]" Codigo="@Codigo">
+  <DataTable Items="personas" PageSize="5" ShowViewAll="true" Selectable="true" @bind-SelectedItems="seleccionadas"
+               ItemLabel="p => p.Nombre">
+      <ToolbarContent>
+        <Button Variant="ButtonVariant.Neutral" Color="Color.Success" Size="Size.Small" Disabled="@(!RendererInfo.IsInteractive)"
+                OnClick="Nuevo">@T["Nuevo"]</Button>
+      </ToolbarContent>
+      <BulkActions>
+        <span class="small text-body-secondary">@T["Seleccionadas", context.Count]</span>
+        <select class="@Styles.FormSelect(Size.Small) w-auto" aria-label="@T["AccionesEnBloque"]" @bind="accion">
+          <option value="">@T["AccionesEnBloque"]</option>
+          <option value="borrar">@T["Borrar"]</option>
+          <option value="archivar">@T["Archivar"]</option>
+        </select>
+        <Button Variant="ButtonVariant.Neutral" Color="Color.Danger" Size="Size.Small" Disabled="@(accion.Length == 0)"
+                OnClick="Aplicar">@T["Aplicar"]</Button>
+      </BulkActions>
+      <ChildContent>
+        <PropertyColumn Property="p => p.Nombre" />
+        <PropertyColumn Property="p => p.Email" />
+        <PropertyColumn Property="p => p.Edad" />
+      </ChildContent>
+    </DataTable>
+
+  <p class="mt-3 mb-2">@T["PulsaParaVer"]</p>
+  <Button Color="Color.Warning" Disabled="@(!RendererInfo.IsInteractive)" OnClick="VerSeleccionadas">@T["VerSeleccionadas"]</Button>
+  @if (json is not null)
+  {
+    <pre class="mt-3" role="status">@json</pre>
+  }
+  @if (mensaje is not null)
+  {
+    <p class="mt-3 mb-0" role="status">@mensaje</p>
+  }
+</Ejemplo>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private List<Persona> personas = [.. DatosDeTablas.Personas];
+    private IReadOnlyList<Persona> seleccionadas = [];
+    private string accion = "";
+    private string? json;
+    private string? mensaje;
+    private int nuevas;
+
+    private static readonly JsonSerializerOptions Sangrado = new() { WriteIndented = true };
+
+    private void VerSeleccionadas() => json = JsonSerializer.Serialize(seleccionadas, Sangrado);
+
+    private void Nuevo()
+    {
+        nuevas++;
+        personas = [new Persona(T["Nueva", nuevas], $"nueva{nuevas}@example.com", 20), .. personas];
+        mensaje = T["Anadida", T["Nueva", nuevas]];
+    }
+
+    private void Aplicar()
+    {
+        var nombres = string.Join(", ", seleccionadas.Select(p => p.Nombre));
+        if (accion == "borrar")
+        {
+            personas = [.. personas.Except(seleccionadas)];
+            mensaje = T["Borradas", nombres];
+        }
+        else
+        {
+            mensaje = T["Archivadas", nombres];
+        }
+
+        seleccionadas = [];
+        accion = "";
+        json = null;
+    }
+
+    private const string Codigo = """
+        <DataTable Items="people" PageSize="5" ShowViewAll="true" Selectable="true"
+                   @bind-SelectedItems="selected" ItemLabel="p => p.Name">
+          <ToolbarContent>
+            <Button Variant="ButtonVariant.Neutral" Color="Color.Success" Size="Size.Small" OnClick="New">New</Button>
+          </ToolbarContent>
+          <BulkActions>
+            <span class="small text-body-secondary">@context.Count selected</span>
+            <select class="form-select form-select-sm w-auto" aria-label="Bulk actions" @bind="action">
+              <option value="">Bulk actions</option>
+              <option value="delete">Delete</option>
+              <option value="archive">Archive</option>
+            </select>
+            <Button Variant="ButtonVariant.Neutral" Color="Color.Danger" Size="Size.Small" Disabled="@(action.Length == 0)"
+                    OnClick="Apply">Apply</Button>
+          </BulkActions>
+          <ChildContent>
+            <PropertyColumn Property="p => p.Name" />
+            <PropertyColumn Property="p => p.Email" />
+            <PropertyColumn Property="p => p.Age" />
+          </ChildContent>
+        </DataTable>
+
+        @code {
+            private IReadOnlyList<Person> selected = [];
+            private string action = "";
+        }
+        """;
+}

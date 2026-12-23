@@ -1,0 +1,54 @@
+/*
+ * Phydelta.Ph4Blazor.Integrations.Editor (#35): editor content (inside the TinyMCE iframe), after TinyMCE's
+ * content.min.css (skins/content/default or dark).
+ *
+ * The iframe does not inherit the page's theme variables: the TinyMceEditor.razor.js module copies the values of the active
+ * theme into the --p4b-editor-* properties of the iframe's <html> through CSSOM (no style attributes nor <style>: compatible
+ * with a strict CSP) and copies them again when the theme or dark mode changes. It replaces TinyMCE's content_style option,
+ * which could not be used with a strict CSP. Own design, with Bootstrap 5.3 fallback values (light).
+ */
+
+html {
+  color-scheme: var(--p4b-editor-color-scheme, light);
+}
+
+body.mce-content-body {
+  margin: 1rem;
+  /* TinyMCE adds "body { min-height: 150px }" with a <style>, which a strict CSP blocks: the same here. */
+  min-height: 150px;
+  color: var(--p4b-editor-color, #212529);
+  background-color: var(--p4b-editor-bg, #fff);
+  font-family: var(--p4b-editor-font, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif);
+  font-size: var(--p4b-editor-font-size, 1rem);
+  line-height: 1.5;
+}
+
+.mce-content-body[data-mce-placeholder]:not(.mce-visualblocks)::before {
+  color: var(--p4b-editor-placeholder, #6c757d);
+  font-weight: var(--p4b-editor-placeholder-weight, inherit);
+  font-size: var(--p4b-editor-placeholder-size, inherit);
+}
+
+.mce-content-body a {
+  color: var(--p4b-editor-link, #0d6efd);
+}
+
+.mce-content-body code {
+  color: var(--p4b-editor-code, #d63384);
+}
+
+.mce-content-body table,
+.mce-content-body table th,
+.mce-content-body table td {
+  border-color: var(--p4b-editor-border, #dee2e6);
+}
+
+.mce-content-body blockquote {
+  border-inline-start: 3px solid var(--p4b-editor-border, #dee2e6);
+  margin-inline-start: 0;
+  padding-inline-start: 1rem;
+}
+
+.mce-content-body hr {
+  border-color: var(--p4b-editor-border, #dee2e6);
+}

@@ -1,0 +1,25 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@if (Href is not null)
+{
+  <a @attributes="AdditionalAttributes" id="@Id" class="@_class" style="@_style" href="@Href">@RenderContent()</a>
+}
+else
+{
+  <span @attributes="AdditionalAttributes" id="@Id" class="@_class" style="@_style">@RenderContent()</span>
+}
+
+@code {
+    private RenderFragment RenderContent() => __builder =>
+    {
+        if (IconEnd is null)
+        {
+            @ChildContent
+        }
+        else
+        {
+            <span class="@StyleProvider.BadgeLabel()">@ChildContent</span><span class="@StyleProvider.BadgeIcon()">@IconEnd</span>
+        }
+    };
+}

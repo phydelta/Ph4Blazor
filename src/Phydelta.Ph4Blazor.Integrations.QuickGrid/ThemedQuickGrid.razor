@@ -1,0 +1,43 @@
+@namespace Phydelta.Ph4Blazor.Integrations.QuickGrid
+@inherits Ph4ComponentBase
+@typeparam TGridItem
+@attribute [CascadingTypeParameter(nameof(TGridItem))]
+
+@if (Responsive is { } responsive)
+{
+  <div class="@(new CssBuilder(StyleProvider.TableResponsive(responsive)).AddClass(WrapperClass).Build())">
+    @Tabla
+  </div>
+}
+else
+{
+  @Tabla
+}
+@if (IsEmpty)
+{
+  <div class="@StyleProvider.QuickGridEmpty()" role="status">
+    @(EmptyContent ?? (RenderFragment)(@<span>@(EmptyText ?? GetText(Ph4TextKeys.DataTableEmpty))</span>))
+  </div>
+}
+
+@code {
+    private RenderFragment Tabla =>
+        @<QuickGrid TGridItem="TGridItem" @ref="_grid"
+                   ItemsProvider="_provider"
+                   Class="@TableClass"
+                   Theme="@Theme"
+                   Virtualize="Virtualize"
+                   OverscanCount="OverscanCount"
+                   ItemSize="ItemSize"
+                   ItemKey="ItemKey"
+                   Pagination="Pagination"
+                   RowClass="RowClass"
+                   OnRowClick="OnRowClick"
+                   QueryParameterNameOptions="QueryParameterNameOptions"
+                   InitialItemIndex="InitialItemIndex"
+                   AnchorMode="AnchorMode"
+                   ItemComparer="ItemComparer"
+                   AdditionalAttributes="TableAttributes">
+          @ChildContent
+        </QuickGrid>;
+}

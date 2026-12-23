@@ -1,0 +1,347 @@
+@page "/localizacion"
+@using System.Globalization
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@using Phydelta.Ph4Blazor.Styling
+@using Phydelta.Ph4Blazor.Localization
+@inject IStyleProvider Styles
+@inject NavigationManager Navigation
+@inject IStringLocalizer<Localizacion> Localizador
+@inject IStringLocalizer<TextosDeLaBarraSuperior> TextosDeLaBarra
+
+@* Localization (#74, docs/localization.md, ADR-007 and ADR-018): the whole demo follows the language of the top bar
+   (#81), and here the language change is also LOCAL to this page (menus and top bar apart). The ES/EN switch links to the same page with
+   ?idioma=en (no JS: it works in Static SSR, and with interactivity the router repaints the page without reloading).
+   When it changes, the whole page changes: the page's own texts come from Localizacion.resx (English) and
+   Localizacion.es.resx with TextosLocales in the chosen culture, and those of the components, from <Ph4Culture>, which wraps
+   all the content. The links keep the rest of the URL (?modo=…&prerender=…). *@
+
+<div lang="@Idioma" id="pagina-localizada">
+<Ph4Culture Culture="@Idioma">
+<PageHeader Title="@T["Titulo"]" DocumentTitle="@T["TituloDelDocumento"]" Subtitle="@T["Subtitulo"]" />
+
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+<p id="textos-propios">@T.Html("TextosPropios")</p>
+
+<div class="d-flex flex-wrap align-items-center gap-2 mb-4" id="idioma">
+  <span id="idioma-etiqueta" class="fw-semibold">@T["IdiomaDeLaPagina"]</span>
+  <div class="@Styles.ButtonGroup(Size.Small)" role="group" aria-labelledby="idioma-etiqueta">
+    @foreach (var (codigo, nombre) in Idiomas)
+    {
+      var activo = codigo == Idioma;
+      <a class="@Styles.Button(activo ? ButtonVariant.Solid : ButtonVariant.Outline, Color.Primary, Size.Small)"
+         href="@HrefDelIdioma(codigo)" hreflang="@codigo" lang="@codigo" title="@nombre"
+         aria-current="@(activo ? "true" : null)" data-idioma="@codigo">@codigo.ToUpperInvariant()</a>
+    }
+  </div>
+  <span class="text-body-tertiary fs-9">@T.Html("EnlacesConIdioma", "?idioma=" + (Idioma == "es" ? "en" : "es"))</span>
+</div>
+
+<div id="ejemplos-localizados" data-cultura="@Idioma">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <Ejemplo Titulo="@T["AlertaTitulo"]" Codigo="@CodigoAlerta">
+          <Descripcion>@T["AlertaDescripcion"]</Descripcion>
+          <ChildContent>
+            @if (_avisoVisible)
+            {
+              <Alert Color="Color.Info" Dismissible="true" OnHidden="() => _avisoVisible = false" Class="mb-2">
+                @T["AlertaTexto"]
+              </Alert>
+            }
+            else
+            {
+              <Button Color="Color.Secondary" Size="Size.Small" OnClick="() => _avisoVisible = true">@T["VolverAMostrar"]</Button>
+            }
+          </ChildContent>
+        </Ejemplo>
+
+        <Ejemplo Titulo="@T["BreadcrumbTitulo"]" Codigo="@CodigoBreadcrumb">
+          <Descripcion>@T["BreadcrumbDescripcion"]</Descripcion>
+          <ChildContent>
+            <Breadcrumb ListClass="mb-2">
+              <BreadcrumbItem Href="">@T["Inicio"]</BreadcrumbItem>
+              <BreadcrumbItem Active="true">@T["Titulo"]</BreadcrumbItem>
+            </Breadcrumb>
+            <Spinner Color="Color.Primary" Size="Size.Small" />
+            <span class="ms-2 text-body-tertiary fs-9">@T["TextoDelSpinner", SpinnerTexto]</span>
+          </ChildContent>
+        </Ejemplo>
+
+        <Ejemplo Titulo="Pagination" Codigo="@CodigoPaginacion">
+          <Descripcion>@T["PaginationDescripcion"]</Descripcion>
+          <ChildContent>
+            <Pagination TotalPages="20" @bind-CurrentPage="_pagina" ShowFirstLast="true" ListClass="mb-0" />
+          </ChildContent>
+        </Ejemplo>
+
+        <Ejemplo Titulo="AvatarGroup" Codigo="@CodigoAvatares">
+          <Descripcion>@T["AvatarGroupDescripcion"]</Descripcion>
+          <ChildContent>
+            <AvatarGroup MoreCount="3" aria-label="@T["Equipo"]">
+              <Avatar Src="@Assets[DemoImagenes.Avatar1]" Alt="Ana" Status="AvatarStatus.Online" />
+              <Avatar Name="Marta Ruiz" />
+              <Avatar Src="@Assets[DemoImagenes.SinFoto]" Alt="@T["SinFoto"]" />
+            </AvatarGroup>
+          </ChildContent>
+        </Ejemplo>
+
+        <Ejemplo Titulo="NotificationDropdown" Codigo="@CodigoNotificaciones">
+          <Descripcion>@T["NotificacionesDescripcion"]</Descripcion>
+          <ChildContent>
+            <div class="d-flex align-items-center gap-3">
+              <ul class="navbar-nav flex-row">
+                <NotificationDropdown Items="NotificacionesDelIdioma" HistoryHref="@EstaPagina("notificaciones")" Id="notificaciones"
+                                      OnReadChanged="CambiarLeida" OnMarkAllAsRead="MarcarTodas" />
+              </ul>
+              <span id="sin-leer" class="text-body-tertiary fs-9">@T.Plural("SinLeer", _notificaciones.Count(n => !n.IsRead))</span>
+            </div>
+          </ChildContent>
+        </Ejemplo>
+      </div>
+
+      <div class="col-lg-6">
+        <Ejemplo Titulo="Carousel" Codigo="@CodigoCarrusel">
+          <Descripcion>@T["CarruselDescripcion"]</Descripcion>
+          <ChildContent>
+            <Carousel Id="carrusel-localizado" InnerClass="rounded">
+              @for (var i = 0; i < 3; i++)
+              {
+                <CarouselItem @key="i"><img class="d-block w-100" src="@ImagenDeEjemplo.Svg(i, $"{i + 1}", 1200, 400)" alt="@(T["Imagen", i + 1])" /></CarouselItem>
+              }
+            </Carousel>
+          </ChildContent>
+        </Ejemplo>
+
+        <Ejemplo Titulo="SplitPane" Codigo="@CodigoSplitPane">
+          <Descripcion>@T["SplitPaneDescripcion"]</Descripcion>
+          <ChildContent>
+            <div class="localizacion-split">
+              <SplitPane Class="h-100 border rounded">
+                <SplitPanel MinSize="20%"><div class="p-3">@T["PanelIzquierdo"]</div></SplitPanel>
+                <SplitPanel MinSize="20%"><div class="p-3">@T["PanelDerecho"]</div></SplitPanel>
+              </SplitPane>
+            </div>
+          </ChildContent>
+        </Ejemplo>
+
+        <Ejemplo Titulo="SignInForm" Codigo="@CodigoSignInForm">
+          <Descripcion>@T["SignInDescripcion"]</Descripcion>
+          <ChildContent>
+            <SignInForm Model="Input" FormName="signin-localizacion" OnValidSubmit="Enviar" Message="@_mensaje"
+                        MessageColor="Color.Success" ForgotPasswordHref="@EstaPagina("signinform")" />
+          </ChildContent>
+        </Ejemplo>
+      </div>
+    </div>
+</div>
+
+<Ejemplo Titulo="@T["LadoALado"]" Codigo="@Codigo">
+  <Descripcion>@T.Html("LadoALadoDescripcion")</Descripcion>
+  <ChildContent>
+    <div class="row g-4" id="columnas-es-en">
+      @foreach (var (codigo, nombre) in Idiomas)
+      {
+        var TColumna = new TextosLocales(Localizador, CultureInfo.GetCultureInfo(codigo));
+        <div class="col-md-6" lang="@codigo" data-cultura="@codigo">
+          <h3 class="h5">@nombre</h3>
+          <Ph4Culture Culture="@codigo">
+            <SearchBox TItem="string" Search="BuscarAsync" Action="buscar" Pill="false" Class="mb-3" />
+            @if (!_avisosCerrados.Contains(codigo))
+            {
+              <Alert Color="Color.Warning" Dismissible="true" OnHidden="() => _avisosCerrados.Add(codigo)" Class="mb-3">@TColumna["AvisoDeLaDemo"]</Alert>
+            }
+            <Pagination TotalPages="5" CurrentPage="@(PaginaDeLaUrl ?? 2)" PageHref="HrefDePagina" ListClass="mb-3" />
+            <div class="d-flex align-items-center gap-3">
+              <Spinner Size="Size.Small" />
+              <AvatarGroup MoreCount="5"><Avatar Name="Ana López" /></AvatarGroup>
+            </div>
+          </Ph4Culture>
+        </div>
+      }
+    </div>
+  </ChildContent>
+</Ejemplo>
+</Ph4Culture>
+</div>
+
+<TablaDeParametros Tipo="typeof(Ph4Culture)" />
+
+@code {
+    // Language names in their own language (they are not translated).
+    private static readonly (string Codigo, string Nombre)[] Idiomas = [("es", "Español"), ("en", "English")];
+
+    private bool _avisoVisible = true;
+    private int _pagina = 3;
+    private string? _mensaje;
+    private readonly HashSet<string> _avisosCerrados = [];
+    private List<NotificationItem> _notificaciones = [];
+
+    /// <summary>Page language: <c>?idioma=en</c> or <c>?idioma=es</c>; any other value (or none), the demo's.</summary>
+    [SupplyParameterFromQuery(Name = "idioma")]
+    public string? IdiomaDeLaUrl { get; set; }
+
+    /// <summary>Page of the paginations with links of the side-by-side example (<c>?pagina=</c>).</summary>
+    [SupplyParameterFromQuery(Name = "pagina")]
+    public int? PaginaDeLaUrl { get; set; }
+
+    [SupplyParameterFromForm(FormName = "signin-localizacion")]
+    private SignInModel? Input { get; set; }
+
+    private string Idioma => IdiomasDeLaDemo.De(IdiomaDeLaUrl) ?? IdiomasDeLaDemo.Actual;
+
+    private CultureInfo Cultura => CultureInfo.GetCultureInfo(Idioma);
+
+    // The page's own texts (Localizacion.resx and .es.resx) in the language of the switch, not in the thread's: the
+    // Ph4Culture is inside this page, so its cascade does not reach it (ADR-018).
+    private TextosLocales T => new(Localizador, Cultura);
+
+    // The spinner's hidden text, visible here so that the change can be seen.
+    private string SpinnerTexto => Ph4Texts.Default.Get(Ph4TextKeys.Loading, Cultura);
+
+    protected override void OnInitialized()
+    {
+        Input ??= new();
+        _notificaciones = DemoBarraSuperior.Notificaciones(Assets[DemoBarraSuperior.Avatar]).ToList();
+    }
+
+    // The notifications are stored with the message key and translated when painted: the switch does not reload the
+    // page (with interactivity) and the read state is kept.
+    private IReadOnlyList<NotificationItem> NotificacionesDelIdioma =>
+        DemoBarraSuperior.Traducir(_notificaciones, new TextosLocales(TextosDeLaBarra, Cultura));
+
+    // Same page with ?idioma= (without it for the demo's language), keeping ?modo= and ?prerender=.
+    private string HrefDelIdioma(string codigo) =>
+        Navigation.GetUriWithQueryParameter("idioma", codigo == IdiomasDeLaDemo.Actual ? null : codigo);
+
+    private string HrefDePagina(int pagina) => Navigation.GetUriWithQueryParameter("pagina", pagina) + "#" + AnclaLadoALado;
+
+    // The anchor of the "Side by side" example (Ejemplo takes it from the title).
+    private string AnclaLadoALado => new(T["LadoALado"].ToLowerInvariant().Select(c => char.IsLetterOrDigit(c) ? c : '-').ToArray());
+
+    // This page (with its language and its mode) in an anchor.
+    private string EstaPagina(string ancla) => HrefDelIdioma(Idioma) + "#" + ancla;
+
+    private void Enviar(SignInModel datos) => _mensaje = T["DatosValidos", datos.Email];
+
+    private void CambiarLeida(NotificationReadChangedEventArgs e) =>
+        _notificaciones = _notificaciones.Select(n => n.Id == e.Item.Id ? n with { IsRead = e.IsRead } : n).ToList();
+
+    private void MarcarTodas() => _notificaciones = _notificaciones.Select(n => n with { IsRead = true }).ToList();
+
+    // Bilingual data on purpose (the search in the two columns finds in both languages): they are not texts of the
+    // page and do not go in the resources.
+    private static Task<IEnumerable<SearchResultGroup<string>>> BuscarAsync(string texto, CancellationToken cancellationToken) =>
+        Task.FromResult<IEnumerable<SearchResultGroup<string>>>(
+            [new("Páginas / Pages", new[] { "Botones", "Alertas", "Paginación", "Buttons", "Alerts", "Pagination" }
+                .Where(p => p.Contains(texto, StringComparison.CurrentCultureIgnoreCase)).ToList())]);
+
+    private const string Codigo = """
+        <Ph4Culture Culture="en">
+            <Pagination TotalPages="5" @bind-CurrentPage="page" />   @* "Previous page", "Page 2"… *@
+            <SignInForm Model="model" OnValidSubmit="SignInAsync" />  @* "Sign in", "Enter your email." *@
+        </Ph4Culture>
+
+        @* The language from the URL (?lang=en): it also works in Static SSR. Only the library's components change:
+           the page's own content follows the application's culture. *@
+        <Ph4Culture Culture="@Language">
+            <Pagination TotalPages="5" @bind-CurrentPage="page" />
+        </Ph4Culture>
+
+        @code {
+            [SupplyParameterFromQuery(Name = "lang")] public string? Language { get; set; }
+            private int page = 1;
+            private SignInModel model = new();
+            private Task SignInAsync() => Task.CompletedTask;
+        }
+        """;
+
+    private const string CodigoAlerta = """
+        @if (_alertVisible)
+        {
+          <Alert Color="Color.Info" Dismissible="true" OnHidden="() => _alertVisible = false" Class="mb-2">
+            A demo alert you can dismiss.
+          </Alert>
+        }
+        else
+        {
+          <Button Color="Color.Secondary" Size="Size.Small" OnClick="() => _alertVisible = true">Show it again</Button>
+        }
+
+        @code {
+            private bool _alertVisible = true;
+        }
+        """;
+
+    private const string CodigoBreadcrumb = """
+        <Breadcrumb ListClass="mb-2">
+          <BreadcrumbItem Href="">Home</BreadcrumbItem>
+          <BreadcrumbItem Active="true">Localization</BreadcrumbItem>
+        </Breadcrumb>
+        <Spinner Color="Color.Primary" Size="Size.Small" />
+        <span class="ms-2 text-body-tertiary fs-9">Loading…</span>
+        """;
+
+    private const string CodigoPaginacion = """
+        <Pagination TotalPages="20" @bind-CurrentPage="page" ShowFirstLast="true" ListClass="mb-0" />
+
+        @code {
+            private int page = 3;
+        }
+        """;
+
+    private const string CodigoAvatares = """
+        <AvatarGroup MoreCount="3" aria-label="Team">
+          <Avatar Src="img/avatar.webp" Alt="Ana" Status="AvatarStatus.Online" />
+          <Avatar Name="Marta Ruiz" />
+          <Avatar Src="img/avatar-placeholder.webp" Alt="No photo" />
+        </AvatarGroup>
+        """;
+
+    private const string CodigoNotificaciones = """
+        <NotificationDropdown Items="notifications" HistoryHref="notifications" Id="notifications"
+                              OnReadChanged="ChangeRead" OnMarkAllAsRead="MarkAll" />
+
+        @code {
+            private List<NotificationItem> notifications =
+                [new() { Id = "1", Title = "Elena Castro", Message = "📅 Created an event.", Ago = "20m" }];
+
+            private void ChangeRead(NotificationReadChangedEventArgs e) =>
+                notifications = notifications.Select(n => n.Id == e.Item.Id ? n with { IsRead = e.IsRead } : n).ToList();
+
+            private void MarkAll() =>
+                notifications = notifications.Select(n => n with { IsRead = true }).ToList();
+        }
+        """;
+
+    private const string CodigoCarrusel = """
+        <Carousel InnerClass="rounded">
+          @for (var i = 0; i < 3; i++)
+          {
+            <CarouselItem @key="i"><img class="d-block w-100" src="img/slide-@(i + 1).webp" alt="Image @(i + 1)" /></CarouselItem>
+          }
+        </Carousel>
+        """;
+
+    private const string CodigoSplitPane = """
+        <SplitPane Class="h-100 border rounded">
+          <SplitPanel MinSize="20%"><div class="p-3">Left panel</div></SplitPanel>
+          <SplitPanel MinSize="20%"><div class="p-3">Right panel</div></SplitPanel>
+        </SplitPane>
+        """;
+
+    private const string CodigoSignInForm = """
+        <SignInForm Model="Input" FormName="signin" OnValidSubmit="Send" Message="@message"
+                    MessageColor="Color.Success" ForgotPasswordHref="forgot-password" />
+
+        @code {
+            [SupplyParameterFromForm(FormName = "signin")]
+            private SignInModel? Input { get; set; }
+
+            private string? message;
+
+            protected override void OnInitialized() => Input ??= new();
+
+            private void Send(SignInModel data) => message = $"Valid data for {data.Email}.";
+        }
+        """;
+}

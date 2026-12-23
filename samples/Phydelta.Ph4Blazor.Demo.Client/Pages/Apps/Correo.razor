@@ -1,0 +1,279 @@
+@page "/apps/correo"
+@using System.Globalization
+@inject IStringLocalizer<Correo> Localizador
+@inject TimeProvider Reloj
+
+@* Email (#42): inbox with EmailList (selection, stars and actions) and reading with EmailView. Without
+   @rendermode: the mode is chosen by the header selector. It requires interactivity: in Static SSR the inbox
+   shows no actions and the buttons are disabled. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion")</p>
+
+<Ejemplo Titulo="@T["TituloBandeja"]" Codigo="@CodigoBandeja">
+  <Descripcion>@T.Html("DescripcionBandeja", RendererInfo.Name)</Descripcion>
+  <ChildContent>
+    @if (_abierto is { } abierto)
+    {
+      <EmailView Subject="@T[abierto.Asunto]" Sender="@T[abierto.Remitente]" SenderAddress="@abierto.Direccion"
+                 Recipients="@T[abierto.Para]" Timestamp="@abierto.Fecha" Attachments="@AdjuntosDe(abierto)">
+        <ToolbarContent>
+          <Button Id="correo-volver" Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small" OnClick="Volver">@T["Volver"]</Button>
+        </ToolbarContent>
+        <ChildContent>
+          <p>@T[abierto.Cuerpo]</p>
+        </ChildContent>
+        <FooterContent>
+          <Button Variant="ButtonVariant.Neutral" Color="Color.Primary" Size="Size.Small" OnClick="@(() => Accion("Responder"))">@T["Responder"]</Button>
+          <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small" OnClick="@(() => Accion("Reenviar"))">@T["Reenviar"]</Button>
+        </FooterContent>
+      </EmailView>
+    }
+    else
+    {
+      <EmailList TItem="Mensaje" Items="_mensajes" ItemSender="m => T[m.Remitente]" ItemSubject="m => T[m.Asunto]"
+                 ItemPreview="m => T[m.Resumen]" ItemDate="m => m.Fecha" ItemUnread="m => m.NoLeido"
+                 ItemStarred="m => m.Destacado" ItemHasAttachments="m => m.Adjuntos.Count > 0" ItemKey="m => m.Id"
+                 ShowAvatars="true" Selectable="true" @bind-SelectedItems="_seleccion" OnItemClick="Abrir"
+                 OnStarredChanged="AlDestacar">
+        <ToolbarContent>
+          <Button Id="correo-leido" Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small"
+                  Disabled="_seleccion.Count == 0" OnClick="MarcarLeidos">@T["MarcarLeido"]</Button>
+          <Button Id="correo-archivar" Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small"
+                  Disabled="_seleccion.Count == 0" OnClick="Archivar">@T["Archivar"]</Button>
+        </ToolbarContent>
+      </EmailList>
+      <p class="mt-3 mb-0 text-body-tertiary" id="correo-seleccion">@T.Plural("Seleccionados", _seleccion.Count)</p>
+    }
+    @if (_aviso is not null)
+    {
+      <p class="mt-3 mb-0 text-body-tertiary" role="status">@_aviso</p>
+    }
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloVacia"]" Codigo="@CodigoVacia">
+  <Descripcion>@T.Html("DescripcionVacia")</Descripcion>
+  <ChildContent>
+    <EmailList TItem="Mensaje" Items="_sinMensajes" ItemSender="m => T[m.Remitente]" EmptyText="@T["BandejaVacia"]" />
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(EmailList<>)" />
+<TablaDeParametros Tipo="typeof(EmailView)" />
+<TablaDeParametros Tipo="typeof(EmailAttachment)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    /// <summary>Sample message. The texts are resource keys of the page (ADR-018).</summary>
+    private sealed class Mensaje
+    {
+        public string Id { get; init; } = "";
+        public string Remitente { get; init; } = "";
+        public string Direccion { get; init; } = "";
+        public string Asunto { get; init; } = "";
+        public string Resumen { get; init; } = "";
+        public string Cuerpo { get; init; } = "";
+        public string Para { get; init; } = "Yo";
+        public DateTimeOffset Fecha { get; init; }
+        public bool NoLeido { get; set; }
+        public bool Destacado { get; set; }
+        public List<Adjunto> Adjuntos { get; init; } = [];
+    }
+
+    /// <summary>Attachment: name key; with <paramref name="Href"/>, a <c>wwwroot</c> file that is downloaded.</summary>
+    private sealed record Adjunto(string Clave, long Tamano, string? Href = null);
+
+    private readonly List<Mensaje> _mensajes = [];
+    private readonly List<Mensaje> _sinMensajes = [];
+    private IReadOnlyCollection<Mensaje> _seleccion = [];
+    private Mensaje? _abierto;
+    private string? _aviso;
+
+    protected override void OnInitialized()
+    {
+        var ahora = Reloj.GetLocalNow();
+        _mensajes.AddRange(
+        [
+            new Mensaje
+            {
+                Id = "m1", Remitente = "RemitenteLaura", Direccion = "laura.ortega@example.com", Asunto = "AsuntoPresupuesto",
+                Resumen = "ResumenPresupuesto", Cuerpo = "CuerpoPresupuesto", Fecha = ahora.AddMinutes(-15), NoLeido = true, Destacado = true,
+                Adjuntos = [new Adjunto("AdjuntoPresupuesto", 72, "adjuntos/presupuesto-2027.txt"), new Adjunto("AdjuntoNotas", 1_258_291)],
+            },
+            new Mensaje
+            {
+                Id = "m2", Remitente = "RemitenteMarta", Direccion = "marta.gil@example.com", Asunto = "AsuntoReunion",
+                Resumen = "ResumenReunion", Cuerpo = "CuerpoReunion", Para = "YoYMarta", Fecha = ahora.AddHours(-3), NoLeido = true,
+            },
+            new Mensaje
+            {
+                Id = "m3", Remitente = "RemitenteSoporte", Direccion = "soporte@example.com", Asunto = "AsuntoIncidencia",
+                Resumen = "ResumenIncidencia", Cuerpo = "CuerpoIncidencia", Fecha = ahora.AddDays(-1), NoLeido = true,
+                Adjuntos = [new Adjunto("AdjuntoCaptura", 412_006)],
+            },
+            new Mensaje
+            {
+                Id = "m4", Remitente = "RemitenteJavier", Direccion = "javier.ruiz@example.com", Asunto = "AsuntoCurso",
+                Resumen = "ResumenCurso", Cuerpo = "CuerpoCurso", Fecha = ahora.AddDays(-3), Destacado = true,
+            },
+            new Mensaje
+            {
+                Id = "m5", Remitente = "RemitenteSofia", Direccion = "sofia.navarro@example.com", Asunto = "AsuntoFotos",
+                Resumen = "ResumenFotos", Cuerpo = "CuerpoFotos", Fecha = ahora.AddDays(-9),
+                Adjuntos = [new Adjunto("AdjuntoFotos", 24_117_248)],
+            },
+            new Mensaje
+            {
+                Id = "m6", Remitente = "RemitenteBoletin", Direccion = "boletin@example.com", Asunto = "AsuntoBoletin",
+                Resumen = "ResumenBoletin", Cuerpo = "CuerpoBoletin", Fecha = ahora.AddDays(-12),
+            },
+        ]);
+    }
+
+    private void Abrir(Mensaje mensaje)
+    {
+        mensaje.NoLeido = false;
+        _abierto = mensaje;
+        _aviso = null;
+    }
+
+    private void Volver()
+    {
+        _abierto = null;
+        _aviso = null;
+    }
+
+    private void AlDestacar(EmailStarredChangedEventArgs<Mensaje> e) => e.Item.Destacado = e.Starred;
+
+    private void MarcarLeidos()
+    {
+        foreach (var mensaje in _seleccion)
+        {
+            mensaje.NoLeido = false;
+        }
+
+        _seleccion = [];
+    }
+
+    private void Archivar()
+    {
+        _mensajes.RemoveAll(m => _seleccion.Contains(m));
+        _seleccion = [];
+    }
+
+    private void Accion(string clave) => _aviso = T["AvisoAccion", T[clave]];
+
+    private RenderFragment? AdjuntosDe(Mensaje mensaje) => mensaje.Adjuntos.Count == 0 ? null : @<text>
+        @foreach (var adjunto in mensaje.Adjuntos)
+        {
+          <EmailAttachment Name="@T[adjunto.Clave]" Size="adjunto.Tamano" Href="@adjunto.Href" />
+        }
+      </text>;
+
+    private const string CodigoBandeja = """
+        <EmailList TItem="Message" Items="messages" ItemSender="m => m.Sender" ItemSubject="m => m.Subject"
+                   ItemPreview="m => m.Preview" ItemDate="m => m.Date" ItemUnread="m => m.Unread"
+                   ItemStarred="m => m.Starred" ItemHasAttachments="m => m.HasAttachments" ItemKey="m => m.Id"
+                   ShowAvatars="true" Selectable="true" @bind-SelectedItems="selected"
+                   OnItemClick="Open" OnStarredChanged="Star">
+          <ToolbarContent>
+            <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small"
+                    Disabled="selected.Count == 0" OnClick="MarkAsRead">Mark as read</Button>
+          </ToolbarContent>
+        </EmailList>
+
+        @if (opened is not null)
+        {
+            <EmailView Subject="@opened.Subject" Sender="@opened.Sender" SenderAddress="@opened.Address"
+                       Recipients="me" Timestamp="@opened.Date">
+                <ToolbarContent>
+                    <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small" OnClick="Back">Back</Button>
+                </ToolbarContent>
+                <ChildContent>
+                    <p>@opened.Body</p>
+                </ChildContent>
+                <Attachments>
+                    <EmailAttachment Name="Notes.pdf" Size="1258291" />
+                </Attachments>
+                <FooterContent>
+                    <Button Variant="ButtonVariant.Neutral" Color="Color.Primary" Size="Size.Small">Reply</Button>
+                </FooterContent>
+            </EmailView>
+        }
+
+        @code {
+            private sealed class Message
+            {
+                public string Id { get; set; } = "";
+                public string Sender { get; set; } = "";
+                public string Address { get; set; } = "";
+                public string Subject { get; set; } = "";
+                public string Preview { get; set; } = "";
+                public string Body { get; set; } = "";
+                public DateTimeOffset Date { get; set; }
+                public bool Unread { get; set; }
+                public bool Starred { get; set; }
+                public bool HasAttachments { get; set; }
+            }
+
+            private readonly List<Message> messages = [];
+            private IReadOnlyCollection<Message> selected = [];
+            private Message? opened;
+
+            protected override void OnInitialized()
+            {
+                var now = DateTimeOffset.Now;
+                messages.AddRange(
+                [
+                    new Message { Id = "1", Sender = "Laura Ortega", Address = "laura.ortega@example.com",
+                        Subject = "Q3 budget: review before Friday", Preview = "I attached the new draft.",
+                        Body = "Hi! I attached the new draft. The travel line has changed.", Date = now.AddMinutes(-15),
+                        Unread = true, Starred = true, HasAttachments = true },
+                    new Message { Id = "2", Sender = "Marta Gil", Address = "marta.gil@example.com",
+                        Subject = "Meeting moved to 4 pm", Preview = "The room is the same.",
+                        Body = "The meeting moves to 4 pm. The room is the same.", Date = now.AddDays(-1), Unread = true },
+                ]);
+            }
+
+            private void Open(Message message)
+            {
+                message.Unread = false;
+                opened = message;
+            }
+
+            private void Back() => opened = null;
+
+            private void Star(EmailStarredChangedEventArgs<Message> e) => e.Item.Starred = e.Starred;
+
+            private void MarkAsRead()
+            {
+                foreach (var message in selected)
+                {
+                    message.Unread = false;
+                }
+
+                selected = [];
+            }
+        }
+        """;
+
+    private const string CodigoVacia = """
+        <EmailList TItem="Message" Items="messages" ItemSender="m => m.Sender" EmptyText="Your inbox is empty." />
+
+        @code {
+            private sealed class Message
+            {
+                public string Sender { get; set; } = "";
+            }
+
+            private readonly List<Message> messages = [];
+        }
+        """;
+}

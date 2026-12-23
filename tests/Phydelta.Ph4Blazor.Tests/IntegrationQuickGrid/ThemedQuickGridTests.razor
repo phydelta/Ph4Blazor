@@ -1,0 +1,518 @@
+@inherits Ph4BlazorTestContext
+
+@* ThemedQuickGrid, ThemedPropertyColumn and ThemedTemplateColumn (#88): QuickGrid with the theme classes. *@
+
+@code {
+    private readonly IQueryable<PersonaDePrueba> _personas = PersonaDePrueba.Lista().AsQueryable();
+    private readonly QuickGridJs _js;
+
+    public ThemedQuickGridTests() => _js = QuickGridJs.Configurar(JSInterop);
+
+    private NavigationManager Navegacion => Services.GetRequiredService<NavigationManager>();
+
+    // bUnit does not navigate when a link is clicked: it navigates to its href, as the browser or the Blazor router would do.
+    private void Seguir(AngleSharp.Dom.IElement enlace) => Navegacion.NavigateTo(enlace.GetAttribute("href")!);
+
+    private static string[] Nombres(IRenderedComponent<IComponent> cut) =>
+        cut.FindAll("tbody tr[aria-rowindex]").Select(f => f.Children[0].TextContent.Trim()).ToArray();
+
+    private RenderFragment Grid(PaginationState? paginacion = null, bool opciones = false) =>
+        @<ThemedQuickGrid Items="_personas" Pagination="paginacion">
+          <ThemedPropertyColumn Property="p => p.Nombre" Sortable="true">
+            <ColumnOptions>@if (opciones) { <input class="filtro" autofocus /> }</ColumnOptions>
+          </ThemedPropertyColumn>
+          <ThemedPropertyColumn Property="p => p.Edad" Sortable="true" Align="Align.End" />
+          <ThemedTemplateColumn Title="Correo">@context.Email</ThemedTemplateColumn>
+        </ThemedQuickGrid>;
+
+    // ---------------------------------------------------------------------------------------------------
+    // Render and classes
+    // ---------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void Render_ByDefault_ThemeClassesWithoutQuickGridTheme()
+    {
+        var cut = Render(Grid());
+
+        var tabla = cut.Find("table");
+        tabla.ShouldHaveClasses("quickgrid", "table", "p4b-quickgrid", "mb-0").ShouldHaveNoDuplicateClasses()
+            .ShouldNotHaveClasses("p4b-quickgrid-resizable", "p4b-quickgrid-empty");
+        Assert.False(tabla.HasAttribute("theme"));
+        Assert.False(tabla.ParentElement!.ClassList.Contains("table-responsive"));
+        Assert.Equal(new[] { "Nombre", "Edad", "Correo" }, cut.FindAll("thead th").Select(c => c.TextContent.Trim()));
+        Assert.Equal(12, Nombres(cut).Length);
+        Assert.Empty(cut.FindAll("[role=status]"));
+    }
+
+    [Fact]
+    public void Render_Look_TableAndResponsiveContainerClasses()
+    {
+        var cut = Render(@<ThemedQuickGrid Items="_personas" Striped="true" StripedColumns="true" Hover="true" Bordered="true" Small="true"
+                                           Color="Color.Dark" ResizableColumns="true" Responsive="Breakpoint.Medium"
+                                           WrapperClass="mb-4">
+                           <ThemedPropertyColumn Property="p => p.Nombre" />
+                         </ThemedQuickGrid>);
+
+        var tabla = cut.Find("table");
+        tabla.ShouldHaveClasses("table", "table-dark", "table-striped", "table-striped-columns", "table-hover", "table-bordered",
+            "table-sm", "p4b-quickgrid", "p4b-quickgrid-resizable").ShouldHaveNoDuplicateClasses();
+        tabla.ParentElement!.ShouldHaveClasses("table-responsive-md", "mb-4");
+    }
+
+    [Fact]
+    public void Render_ClassIdStyleAndAttributes_GoToTable()
+    {
+        var cut = Render(@<ThemedQuickGrid Items="_personas" Id="personas" Class="fs-10" Style="color: red" aria-label="Personas" Theme="propio">
+                           <ThemedPropertyColumn Property="p => p.Nombre" />
+                         </ThemedQuickGrid>);
+
+        var tabla = cut.Find("table#personas");
+        tabla.ShouldHaveClasses("p4b-quickgrid", "fs-10").ShouldHaveNoDuplicateClasses().ShouldHaveAria("label", "Personas");
+        Assert.Equal("color: red", tabla.GetAttribute("style"));
+        Assert.Equal("propio", tabla.GetAttribute("theme"));
+    }
+
+    [Fact]
+    public void Render_PhoenixTheme_PhoenixProviderClasses()
+    {
+        Services.AddSingleton<IStyleProvider>(new PhoenixStyleProvider());
+
+        var cut = Render(Grid());
+
+        cut.Find("table").ShouldHaveClasses("table", "p4b-quickgrid", "fs-9", "mb-0");
+    }
+
+    [Fact]
+    public void Render_Alignment_QuickGridClassesInHeaderAndCells()
+    {
+        var cut = Render(Grid());
+
+        cut.FindAll("thead th")[1].ShouldHaveClasses("col-justify-end");
+        cut.FindAll("tbody tr")[0].Children[1].ShouldHaveClasses("col-justify-end");
+        Assert.Equal("18", cut.FindAll("tbody tr")[0].Children[1].TextContent);
+    }
+
+    [Fact]
+    public void Render_HeaderTemplate_ReplacesHeader()
+    {
+        var cut = Render(@<ThemedQuickGrid Items="_personas">
+                           <ThemedPropertyColumn Property="p => p.Nombre" Sortable="true">
+                             <HeaderTemplate><span class="propia">@(context.Title)</span></HeaderTemplate>
+                           </ThemedPropertyColumn>
+                         </ThemedQuickGrid>);
+
+        Assert.Equal("Nombre", cut.Find("thead th .propia").TextContent);
+        Assert.Empty(cut.FindAll("thead button"));
+    }
+
+    // ---------------------------------------------------------------------------------------------------
+    // Sorting
+    // ---------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void Header_Sortable_LinkWithOrderInUrl()
+    {
+        var cut = Render(Grid());
+
+        var enlace = cut.Find("thead th a.col-title");
+        Assert.Equal("http://localhost/?sort=Nombre&direction=asc", enlace.GetAttribute("href"));
+        Assert.Equal("Nombre", enlace.QuerySelector(".col-title-text")!.TextContent);
+        Assert.Equal("true", enlace.QuerySelector("span.sort-indicator")!.GetAttribute("aria-hidden"));
+        var noOrdenable = cut.FindAll("thead th")[2];
+        Assert.Null(noOrdenable.QuerySelector("a"));
+        Assert.Null(noOrdenable.QuerySelector(".sort-indicator"));
+        Assert.Equal("div", noOrdenable.QuerySelector(".col-title")!.TagName.ToLowerInvariant());
+    }
+
+    [Fact]
+    public void Sort_HeaderClick_SortsAndMarksAriaSort()
+    {
+        var cut = Render(Grid());
+
+        Seguir(cut.FindAll("thead th a.col-title")[1]);
+
+        cut.WaitForAssertion(() => Assert.Equal("ascending", cut.FindAll("thead th")[1].GetAttribute("aria-sort")));
+        cut.FindAll("thead th")[1].ShouldHaveClasses("col-sort-asc");
+        Assert.Equal("Anna", Nombres(cut)[0]);
+        Assert.Equal("http://localhost/?sort=Edad&direction=desc", cut.FindAll("thead th a.col-title")[1].GetAttribute("href"));
+
+        Seguir(cut.FindAll("thead th a.col-title")[1]);
+
+        cut.WaitForAssertion(() => Assert.Equal("descending", cut.FindAll("thead th")[1].GetAttribute("aria-sort")));
+        Assert.Contains(Nombres(cut)[0], new[] { "Oscar", "Jennifer", "Ramón" });
+    }
+
+    [Fact]
+    public void Sort_Initial_DefaultColumnDescending()
+    {
+        var cut = Render(@<ThemedQuickGrid Items="_personas">
+                           <ThemedPropertyColumn Property="p => p.Nombre" Sortable="true" />
+                           <ThemedTemplateColumn Title="Edad" SortBy="GridSort<PersonaDePrueba>.ByAscending(p => p.Edad)"
+                                                 IsDefaultSortColumn="true" InitialSortDirection="SortDirection.Descending">@context.Edad</ThemedTemplateColumn>
+                         </ThemedQuickGrid>);
+
+        Assert.Equal("descending", cut.FindAll("thead th")[1].GetAttribute("aria-sort"));
+        // The default column is already descending: its link makes it ascending (as QuickGrid.GetSortUrl does).
+        Assert.Equal("http://localhost/?sort=Edad&direction=asc", cut.FindAll("thead th")[1].QuerySelector("a.col-title")!.GetAttribute("href"));
+        Assert.Equal("http://localhost/?sort=Nombre&direction=asc", cut.FindAll("thead th")[0].QuerySelector("a.col-title")!.GetAttribute("href"));
+        Assert.Equal("52", cut.FindAll("tbody tr")[0].Children[1].TextContent);
+    }
+
+    [Fact]
+    public async Task SortByColumnAsync_FromReference_SortsLikeQuickGrid()
+    {
+        ThemedQuickGrid<PersonaDePrueba>? grid = null;
+        ThemedPropertyColumn<PersonaDePrueba, int>? edad = null;
+        var cut = Render(@<ThemedQuickGrid @ref="grid" Items="_personas">
+                           <ThemedPropertyColumn Property="p => p.Nombre" />
+                           <ThemedPropertyColumn @ref="edad" Property="p => p.Edad" Sortable="true" />
+                         </ThemedQuickGrid>);
+
+        await cut.InvokeAsync(() => grid!.SortByColumnAsync(edad!, SortDirection.Descending));
+
+        Assert.Equal("descending", cut.FindAll("thead th")[1].GetAttribute("aria-sort"));
+        Assert.NotNull(grid!.Grid);
+    }
+
+    // ---------------------------------------------------------------------------------------------------
+    // Column options
+    // ---------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void ColumnOptions_Button_LocalizedAndBeforeTitle()
+    {
+        var cut = Render(Grid(opciones: true));
+
+        var boton = cut.Find("thead th button.col-options-button");
+        Assert.Equal("Opciones de la columna Nombre", boton.GetAttribute("aria-label"));
+        Assert.Equal("Opciones de la columna Nombre", boton.GetAttribute("title"));
+        Assert.Equal("button", boton.GetAttribute("type"));
+        Assert.True(cut.Find("thead th .col-header-content").FirstElementChild!.ClassList.Contains("col-options-button"));
+    }
+
+    [Fact]
+    public void ColumnOptions_EndAligned_ButtonAfterTitle()
+    {
+        var cut = Render(@<ThemedQuickGrid Items="_personas">
+                           <ThemedPropertyColumn Property="p => p.Edad" Align="Align.End"><ColumnOptions>x</ColumnOptions></ThemedPropertyColumn>
+                         </ThemedQuickGrid>);
+
+        Assert.True(cut.Find("thead th .col-header-content").LastElementChild!.ClassList.Contains("col-options-button"));
+    }
+
+    [Fact]
+    public void ColumnOptions_InEnglish_LabelInEnglish()
+    {
+        var cut = Render(@<Ph4Culture Culture="en">
+                           <ThemedQuickGrid Items="_personas">
+                             <ThemedPropertyColumn Property="p => p.Nombre"><ColumnOptions>x</ColumnOptions></ThemedPropertyColumn>
+                             <ThemedTemplateColumn><ColumnOptions>y</ColumnOptions></ThemedTemplateColumn>
+                           </ThemedQuickGrid>
+                         </Ph4Culture>);
+
+        var botones = cut.FindAll("button.col-options-button");
+        Assert.Equal("Nombre column options", botones[0].GetAttribute("aria-label"));
+        Assert.Equal("Column options", botones[1].GetAttribute("aria-label"));
+    }
+
+    [Fact]
+    public async Task ColumnOptions_Click_ShowsPanelPlacedByJsAndCloses()
+    {
+        ThemedQuickGrid<PersonaDePrueba>? grid = null;
+        var cut = Render(@<ThemedQuickGrid @ref="grid" Items="_personas">
+                           <ThemedPropertyColumn Property="p => p.Nombre"><ColumnOptions><input class="filtro" /></ColumnOptions></ThemedPropertyColumn>
+                         </ThemedQuickGrid>);
+        Assert.Empty(cut.FindAll(".col-options"));
+
+        cut.Find("button.col-options-button").Click();
+
+        Assert.NotNull(cut.Find("thead th .col-options input.filtro"));
+        _js.Modulo.VerifyInvoke("checkColumnOptionsPosition");
+
+        await cut.InvokeAsync(() => grid!.HideColumnOptionsAsync());
+
+        Assert.Empty(cut.FindAll(".col-options"));
+    }
+
+    // ---------------------------------------------------------------------------------------------------
+    // Pagination and states
+    // ---------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void Pagination_LastPage_FillerRowsWithoutAriaRowindex()
+    {
+        var paginacion = new PaginationState { ItemsPerPage = 5 };
+        var cut = Render(@<div>@Grid(paginacion)<ThemedPaginator State="paginacion" /></div>);
+
+        Seguir(cut.Find("nav a[aria-label='Última página']"));
+
+        cut.WaitForAssertion(() => Assert.Equal(new[] { "Antony", "Ramón" }, Nombres(cut)));
+        Assert.Equal(3, cut.FindAll("tbody tr:not([aria-rowindex])").Count);
+        Assert.Equal(2, paginacion.CurrentPageIndex);
+        cut.Find("table").ShouldNotHaveClasses("p4b-quickgrid-empty");
+    }
+
+    [Fact]
+    public void EmptyState_WithoutRows_LocalizedTextAndMarkedTable()
+    {
+        var vacia = Enumerable.Empty<PersonaDePrueba>().AsQueryable();
+        var cut = Render(@<ThemedQuickGrid Items="vacia" Pagination="new PaginationState { ItemsPerPage = 3 }">
+                           <ThemedPropertyColumn Property="p => p.Nombre" />
+                         </ThemedQuickGrid>);
+
+        cut.WaitForAssertion(() => cut.Find("table").ShouldHaveClasses("p4b-quickgrid-empty"));
+        var estado = cut.Find("div[role=status]");
+        estado.ShouldHaveClasses("text-center", "text-body-secondary", "py-4");
+        Assert.Equal("No hay elementos.", estado.TextContent.Trim());
+    }
+
+    [Fact]
+    public void EmptyState_EmptyContentAndEmptyText_ReplaceText()
+    {
+        var vacia = Enumerable.Empty<PersonaDePrueba>().AsQueryable();
+        var cut = Render(@<div>
+                           <ThemedQuickGrid Items="vacia" EmptyText="Nada">
+                             <ThemedPropertyColumn Property="p => p.Nombre" />
+                           </ThemedQuickGrid>
+                           <ThemedQuickGrid Items="vacia">
+                             <ChildContent><ThemedPropertyColumn Property="p => p.Nombre" /></ChildContent>
+                             <EmptyContent><em class="vacio">Sin datos</em></EmptyContent>
+                           </ThemedQuickGrid>
+                         </div>);
+
+        cut.WaitForAssertion(() => Assert.Equal(2, cut.FindAll("div[role=status]").Count));
+        Assert.Equal("Nada", cut.FindAll("div[role=status]")[0].TextContent.Trim());
+        Assert.Equal("Sin datos", cut.Find("div[role=status] em.vacio").TextContent);
+    }
+
+    [Fact]
+    public void EmptyState_SourceChanges_DisappearsWhenThereAreRows()
+    {
+        IQueryable<PersonaDePrueba> datos = Enumerable.Empty<PersonaDePrueba>().AsQueryable();
+        var cut = Render<ThemedQuickGrid<PersonaDePrueba>>(ps => ps
+            .Add(p => p.Items, datos)
+            .Add(p => p.ChildContent, (RenderFragment)(@<ThemedPropertyColumn TGridItem="PersonaDePrueba" TProp="string" Property="p => p.Nombre" />)));
+        cut.WaitForAssertion(() => Assert.NotNull(cut.Find("div[role=status]")));
+
+        cut.Render(ps => ps.Add(p => p.Items, _personas));
+
+        cut.WaitForAssertion(() => Assert.Empty(cut.FindAll("div[role=status]")));
+        Assert.Equal(12, cut.Instance.TotalItemCount);
+        cut.Find("table").ShouldNotHaveClasses("p4b-quickgrid-empty");
+    }
+
+    // ---------------------------------------------------------------------------------------------------
+    // Data
+    // ---------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void ItemsProvider_ReceivesRequestWithOrderAndReturnsTotal()
+    {
+        var peticiones = new List<GridItemsProviderRequest<PersonaDePrueba>>();
+        GridItemsProvider<PersonaDePrueba> proveedor = peticion =>
+        {
+            peticiones.Add(peticion);
+            var filas = peticion.ApplySorting(_personas).Skip(peticion.StartIndex).Take(peticion.Count ?? 100).ToArray();
+            return ValueTask.FromResult(GridItemsProviderResult.From(filas, 12));
+        };
+        var paginacion = new PaginationState { ItemsPerPage = 4 };
+        var cut = Render<ThemedQuickGrid<PersonaDePrueba>>(ps => ps
+            .Add(p => p.ItemsProvider, proveedor)
+            .Add(p => p.Pagination, paginacion)
+            .Add(p => p.ChildContent, (RenderFragment)(@<ThemedPropertyColumn TGridItem="PersonaDePrueba" TProp="int" Property="p => p.Edad" Sortable="true" />)));
+
+        Assert.Equal(4, cut.FindAll("tbody tr").Count);
+        Assert.Equal(12, cut.Instance.TotalItemCount);
+        Assert.Equal(12, paginacion.TotalItemCount);
+
+        Seguir(cut.Find("a.col-title"));
+
+        cut.WaitForAssertion(() => Assert.True(peticiones[^1].SortByAscending));
+        Assert.NotNull(peticiones[^1].SortByColumn);
+        Assert.Equal(4, peticiones[^1].Count);
+        Assert.Equal("18", cut.FindAll("tbody tr")[0].TextContent.Trim());
+    }
+
+    [Fact]
+    public void Items_AndItemsProviderAtOnce_Throws()
+    {
+        GridItemsProvider<PersonaDePrueba> proveedor = _ => ValueTask.FromResult(GridItemsProviderResult.From(Array.Empty<PersonaDePrueba>(), 0));
+
+        Assert.Throws<InvalidOperationException>(() => Render<ThemedQuickGrid<PersonaDePrueba>>(ps => ps
+            .Add(p => p.Items, _personas).Add(p => p.ItemsProvider, proveedor)));
+    }
+
+    [Fact]
+    public void Items_WithAsyncExecutor_UsesExecutorAsQuickGrid()
+    {
+        var ejecutor = new EjecutorDePrueba();
+        Services.AddSingleton<Microsoft.AspNetCore.Components.QuickGrid.IAsyncQueryExecutor>(ejecutor);
+        var consulta = new ConsultaDePrueba<PersonaDePrueba>(PersonaDePrueba.Lista());
+
+        var cut = Render(@<ThemedQuickGrid Items="consulta" Pagination="new PaginationState { ItemsPerPage = 5 }">
+                           <ThemedPropertyColumn Property="p => p.Nombre" />
+                         </ThemedQuickGrid>);
+
+        Assert.Equal(5, Nombres(cut).Length);
+        Assert.True(ejecutor.Conteos > 0);
+        Assert.True(ejecutor.Consultas > 0);
+    }
+
+    [Fact]
+    public void Items_SameQueryOnRerender_DoesNotQueryAgain()
+    {
+        var consultas = 0;
+        GridItemsProvider<PersonaDePrueba> proveedor = peticion =>
+        {
+            consultas++;
+            return ValueTask.FromResult(GridItemsProviderResult.From(_personas.ToArray(), 12));
+        };
+        var cut = Render<ThemedQuickGrid<PersonaDePrueba>>(ps => ps
+            .Add(p => p.ItemsProvider, proveedor)
+            .Add(p => p.ChildContent, (RenderFragment)(@<ThemedPropertyColumn TGridItem="PersonaDePrueba" TProp="string" Property="p => p.Nombre" />)));
+        var antes = consultas;
+
+        cut.Render(ps => ps.Add(p => p.Hover, true));
+
+        Assert.Equal(antes, consultas);
+        cut.Find("table").ShouldHaveClasses("table-hover");
+    }
+
+    // ---------------------------------------------------------------------------------------------------
+    // Lifecycle and render modes
+    // ---------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public async Task Dispose_ReleasesListenersAndQuickGridModule()
+    {
+        var paginacion = new PaginationState { ItemsPerPage = 5 };
+        Render(@<div>@Grid(paginacion)<ThemedPaginator State="paginacion" /></div>);
+        _js.Modulo.VerifyInvoke("init");
+
+        await DisposeComponentsAsync();
+
+        _js.Escuchas.VerifyInvoke("stop");
+        Assert.Null(EscuchasDelTotal(paginacion));
+    }
+
+    [Fact]
+    public void StaticSsr_OrderAndPageFromUrl_LinksWithoutOptions()
+    {
+        UsarStaticSsr();
+        Navegacion.NavigateTo("/?sort=Edad&direction=desc&page=2");
+        var paginacion = new PaginationState { ItemsPerPage = 5 };
+
+        var cut = Render(@<div>@Grid(paginacion, opciones: true)<ThemedPaginator State="paginacion" /></div>);
+
+        Assert.Empty(cut.FindAll("thead button"));
+        Assert.Equal(new[] { "Nombre", "Edad" }, cut.FindAll("thead th a.col-title").Select(t => t.TextContent.Trim()));
+        Assert.Equal("descending", cut.FindAll("thead th")[1].GetAttribute("aria-sort"));
+        Assert.Equal(1, paginacion.CurrentPageIndex);
+        Assert.Equal(5, Nombres(cut).Length);
+        Assert.Empty(cut.FindAll("nav button"));
+    }
+
+    [Fact]
+    public void OnRowClick_RowClick_ReceivesRow()
+    {
+        PersonaDePrueba? pulsada = null;
+        var cut = Render(@<ThemedQuickGrid Items="_personas" OnRowClick="(PersonaDePrueba p) => pulsada = p">
+                           <ThemedPropertyColumn Property="p => p.Nombre" />
+                         </ThemedQuickGrid>);
+
+        var fila = cut.FindAll("tbody tr[aria-rowindex]")[1];
+        fila.ShouldHaveClasses("row-clickable");
+        fila.Click();
+
+        Assert.Equal(_personas.ElementAt(1), pulsada);
+    }
+
+    [Fact]
+    public void StaticSsr_SortedColumn_KeepsIndicator()
+    {
+        UsarStaticSsr();
+
+        var cut = Render(@<ThemedQuickGrid Items="_personas">
+                           <ThemedPropertyColumn Property="p => p.Edad" Sortable="true" IsDefaultSortColumn="true" InitialSortDirection="SortDirection.Ascending" />
+                         </ThemedQuickGrid>);
+
+        var cabecera = cut.Find("thead th");
+        cabecera.ShouldHaveClasses("col-sort-asc");
+        Assert.NotNull(cabecera.QuerySelector("a.col-title .sort-indicator"));
+    }
+
+    [Fact]
+    public void Prerender_SameMarkupAsInteractive()
+    {
+        UsarPrerender();
+
+        var cut = Render<ThemedQuickGrid<PersonaDePrueba>>(ps => ps
+            .SetAssignedRenderMode(Microsoft.AspNetCore.Components.Web.RenderMode.InteractiveServer)
+            .Add(p => p.Items, _personas)
+            .Add(p => p.ChildContent, (RenderFragment)(@<ThemedPropertyColumn TGridItem="PersonaDePrueba" TProp="string" Property="p => p.Nombre" Sortable="true">
+                                                          <ColumnOptions>x</ColumnOptions>
+                                                        </ThemedPropertyColumn>)));
+
+        Assert.NotNull(cut.Find("thead a.col-title"));
+        Assert.NotNull(cut.Find("thead button.col-options-button"));
+    }
+
+    [Fact]
+    public void QuickGridOriginal_WithProviderClass_LooksWithTheme()
+    {
+        var cut = Render(@<QuickGrid Items="_personas" Class="@(new Bootstrap5StyleProvider().QuickGrid(hover: true))" Theme="@null">
+                           <Microsoft.AspNetCore.Components.QuickGrid.PropertyColumn Property="p => p.Nombre" Sortable="true" />
+                         </QuickGrid>);
+
+        var tabla = cut.Find("table");
+        tabla.ShouldHaveClasses("quickgrid", "table", "table-hover", "p4b-quickgrid");
+        Assert.False(tabla.HasAttribute("theme"));
+        // .NET 11: without interactivity, QuickGrid renders the sortable header as a link (<a class="col-title" href="?sort=…">).
+        Assert.NotNull(cut.Find("thead th .col-title .sort-indicator"));
+    }
+
+    [Fact]
+    public void Provider_WithIQuickGridStyleProvider_UsesItsClassesAndDefaultsForOthers()
+    {
+        Services.AddSingleton<IStyleProvider>(new TemaQuickGridPropio());
+        var vacia = Enumerable.Empty<PersonaDePrueba>().AsQueryable();
+
+        var cut = Render(@<ThemedQuickGrid Items="vacia">
+                           <ThemedPropertyColumn Property="p => p.Nombre" />
+                         </ThemedQuickGrid>);
+
+        cut.WaitForAssertion(() => cut.Find("div[role=status]").ShouldHaveClasses("p4b-vacio-propio"));
+        cut.Find("table").ShouldHaveClasses("table", "p4b-quickgrid", "mb-0", "p4b-quickgrid-empty");
+    }
+
+    // Theme that only changes the empty state of QuickGrid; the rest comes from the default implementations.
+    private sealed class TemaQuickGridPropio : Bootstrap5StyleProvider, IQuickGridStyleProvider
+    {
+        public string QuickGridEmpty() => "p4b-vacio-propio";
+    }
+
+    private static Delegate? EscuchasDelTotal(PaginationState estado) =>
+        (Delegate?)typeof(PaginationState).GetField(nameof(PaginationState.TotalItemCountChanged),
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(estado);
+
+    private sealed class EjecutorDePrueba : Microsoft.AspNetCore.Components.QuickGrid.IAsyncQueryExecutor
+    {
+        public int Conteos { get; private set; }
+
+        public int Consultas { get; private set; }
+
+        public bool IsSupported<T>(IQueryable<T> queryable) => true;
+
+        public Task<int> CountAsync<T>(IQueryable<T> queryable)
+        {
+            Conteos++;
+            return Task.FromResult(queryable.Count());
+        }
+
+        public Task<T[]> ToArrayAsync<T>(IQueryable<T> queryable)
+        {
+            Consultas++;
+            return Task.FromResult(queryable.ToArray());
+        }
+    }
+}

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Link preview · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Link preview</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>&lt;code&gt;LinkPreview&lt;/code&gt; shows a preview of the links in content that cannot be wrapped link by link, such as the HTML generated from markdown inside &lt;code&gt;Prose&lt;/code&gt;: it listens to the pointer and the focus on the container and asks the application for the content with the value of the &lt;code&gt;data-p4b-preview&lt;/code&gt; attribute. Move the mouse over a link or reach it with the tab key; Escape closes it, and the panel stays open while the pointer is over it. Renderer:</value>
+  </data>
+  <data name="SinInteractividad" xml:space="preserve">
+    <value>(without interactivity: the links work, without preview)</value>
+  </data>
+  <data name="TituloWikilinks" xml:space="preserve">
+    <value>Wikilinks in generated HTML</value>
+  </data>
+  <data name="DescWikilinks" xml:space="preserve">
+    <value>Title, summary and type of the linked page. The link to &lt;em&gt;Page without summary&lt;/em&gt; returns &lt;code&gt;null&lt;/code&gt;: nothing is shown. &lt;em&gt;SplitPane&lt;/em&gt; takes 1.5 s (simulated delay); if you leave before it finishes, the request is cancelled.</value>
+  </data>
+  <data name="TituloCarga" xml:space="preserve">
+    <value>Loading indicator, cache and delays</value>
+  </data>
+  <data name="DescCarga1" xml:space="preserve">
+    <value>With &lt;code&gt;ShowLoading&lt;/code&gt; the panel opens as soon as the preview is requested, with an indicator until the content arrives; with &lt;code&gt;CacheContent&lt;/code&gt; each page is requested only once (requests made:</value>
+  </data>
+  <data name="DescCarga2" xml:space="preserve">
+    <value>. Delays: 150 ms to open and 400 ms to close; panel on the right.</value>
+  </data>
+  <data name="VaciarCache" xml:space="preserve">
+    <value>Clear the cache</value>
+  </data>
+  <data name="Popovers" xml:space="preserve">
+    <value>Popovers</value>
+  </data>
+  <data name="Prosa" xml:space="preserve">
+    <value>Prose</value>
+  </data>
+  <data name="SplitPane" xml:space="preserve">
+    <value>SplitPane</value>
+  </data>
+  <data name="TituloLocalizacion" xml:space="preserve">
+    <value>Localization</value>
+  </data>
+  <data name="TituloIconos" xml:space="preserve">
+    <value>Icons</value>
+  </data>
+  <data name="TipoComponente" xml:space="preserve">
+    <value>Component</value>
+  </data>
+  <data name="TipoGuia" xml:space="preserve">
+    <value>Guide</value>
+  </data>
+  <data name="TipoReferencia" xml:space="preserve">
+    <value>Reference</value>
+  </data>
+  <data name="ResumenPopovers" xml:space="preserve">
+    <value>Floating panels that open with a click next to the element, placed with Floating UI and with an arrow.</value>
+  </data>
+  <data name="ResumenProsa" xml:space="preserve">
+    <value>Reading styles for generated HTML: line width, headings with anchors, tables and code.</value>
+  </data>
+  <data name="ResumenSplitPane" xml:space="preserve">
+    <value>Resizable panels with dragging, keyboard and sizes saved in localStorage.</value>
+  </data>
+  <data name="ResumenLocalizacion" xml:space="preserve">
+    <value>Internal texts in Spanish and English with .resx resources and a local culture selector (Ph4Culture).</value>
+  </data>
+  <data name="ResumenIconos" xml:space="preserve">
+    <value>Catalogue of the included icon sets: Feather and Font Awesome.</value>
+  </data>
+</root>

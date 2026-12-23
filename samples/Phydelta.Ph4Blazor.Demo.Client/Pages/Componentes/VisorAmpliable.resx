@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>ZoomPanViewer · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>ZoomPanViewer</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>Viewer for large diagrams (Mermaid, org charts, plans) and images: &lt;strong&gt;Ctrl + wheel&lt;/strong&gt; (or pinch) zooms around the pointer without taking the page's scrolling; dragging pans; double click zooms in (with Shift, zooms out). With the focus on the viewer: &lt;kbd&gt;+&lt;/kbd&gt; and &lt;kbd&gt;-&lt;/kbd&gt;, &lt;kbd&gt;0&lt;/kbd&gt; to fit, &lt;kbd&gt;1&lt;/kbd&gt; for the actual size, arrows to scroll and &lt;kbd&gt;Esc&lt;/kbd&gt; to leave full screen. The transform is applied through CSSOM (compatible with a strict CSP). Renderer:</value>
+  </data>
+  <data name="TituloOrganigrama" xml:space="preserve">
+    <value>Org chart (inline SVG)</value>
+  </data>
+  <data name="DescOrganigrama" xml:space="preserve">
+    <value>An SVG of 1600 × 860 with &lt;code&gt;width&lt;/code&gt; and &lt;code&gt;height&lt;/code&gt;: it starts fitted to the viewer (28rem high with &lt;code&gt;Height&lt;/code&gt;) and goes up to 400 % (&lt;code&gt;MaxScale&lt;/code&gt;). Current scale:</value>
+  </data>
+  <data name="OrganigramaEmpresa" xml:space="preserve">
+    <value>Company org chart</value>
+  </data>
+  <data name="OrganigramaTitulo" xml:space="preserve">
+    <value>Org chart: general management, four areas and their teams</value>
+  </data>
+  <data name="DireccionGeneral" xml:space="preserve">
+    <value>General management</value>
+  </data>
+  <data name="Personas" xml:space="preserve">
+    <value>people</value>
+  </data>
+  <data name="AreaTecnologia" xml:space="preserve">
+    <value>Technology</value>
+  </data>
+  <data name="AreaOperaciones" xml:space="preserve">
+    <value>Operations</value>
+  </data>
+  <data name="AreaComercial" xml:space="preserve">
+    <value>Sales</value>
+  </data>
+  <data name="AreaPersonas" xml:space="preserve">
+    <value>People and finance</value>
+  </data>
+  <data name="EqPlataforma" xml:space="preserve">
+    <value>Platform</value>
+  </data>
+  <data name="EqProductoWeb" xml:space="preserve">
+    <value>Web product</value>
+  </data>
+  <data name="EqAppsMoviles" xml:space="preserve">
+    <value>Mobile apps</value>
+  </data>
+  <data name="EqDatos" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="EqLogistica" xml:space="preserve">
+    <value>Logistics</value>
+  </data>
+  <data name="EqCompras" xml:space="preserve">
+    <value>Purchasing</value>
+  </data>
+  <data name="EqCalidad" xml:space="preserve">
+    <value>Quality</value>
+  </data>
+  <data name="EqVentas" xml:space="preserve">
+    <value>Sales</value>
+  </data>
+  <data name="EqMarketing" xml:space="preserve">
+    <value>Marketing</value>
+  </data>
+  <data name="EqAtencion" xml:space="preserve">
+    <value>Customer service</value>
+  </data>
+  <data name="EqAlianzas" xml:space="preserve">
+    <value>Partnerships</value>
+  </data>
+  <data name="EqSeleccion" xml:space="preserve">
+    <value>Recruitment</value>
+  </data>
+  <data name="EqContabilidad" xml:space="preserve">
+    <value>Accounting</value>
+  </data>
+  <data name="EqLegal" xml:space="preserve">
+    <value>Legal</value>
+  </data>
+  <data name="TituloImagen" xml:space="preserve">
+    <value>Image at actual size</value>
+  </data>
+  <data name="DescImagen" xml:space="preserve">
+    <value>An &lt;code&gt;&amp;lt;img&amp;gt;&lt;/code&gt; of 1920 × 1080 that starts at actual size (&lt;code&gt;InitialView&lt;/code&gt;), without full screen (&lt;code&gt;AllowFullscreen="false"&lt;/code&gt;) and with bigger zoom steps (&lt;code&gt;ZoomStep="1.5"&lt;/code&gt;).</value>
+  </data>
+  <data name="FotografiaFondo" xml:space="preserve">
+    <value>Landscape image</value>
+  </data>
+  <data name="FondoAlt" xml:space="preserve">
+    <value>Mountains in the mist</value>
+  </data>
+  <data name="TituloFlujo" xml:space="preserve">
+    <value>Flow diagram in full screen</value>
+  </data>
+  <data name="DescFlujo" xml:space="preserve">
+    <value>An SVG with only &lt;code&gt;viewBox&lt;/code&gt; and &lt;code&gt;width="100%"&lt;/code&gt;, like the ones Mermaid generates: the viewer takes the size of the &lt;code&gt;viewBox&lt;/code&gt;. The button opens the viewer in full screen from code (&lt;code&gt;SetFullscreenAsync&lt;/code&gt;); Esc or the button in the bar closes it. Full screen:</value>
+  </data>
+  <data name="VerPantallaCompleta" xml:space="preserve">
+    <value>View in full screen</value>
+  </data>
+  <data name="Si" xml:space="preserve">
+    <value>yes</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>no</value>
+  </data>
+  <data name="FlujoAprobacion" xml:space="preserve">
+    <value>Order approval flow</value>
+  </data>
+  <data name="FlujoTitulo" xml:space="preserve">
+    <value>Flow: order, review, approval or rejection, preparation, shipping and delivery</value>
+  </data>
+  <data name="PasoPedido" xml:space="preserve">
+    <value>Order</value>
+  </data>
+  <data name="PasoRevision" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="PasoAprobado" xml:space="preserve">
+    <value>Approved?</value>
+  </data>
+  <data name="PasoPreparacion" xml:space="preserve">
+    <value>Preparation</value>
+  </data>
+  <data name="PasoEnvio" xml:space="preserve">
+    <value>Shipping</value>
+  </data>
+  <data name="PasoSeguimiento" xml:space="preserve">
+    <value>Tracking</value>
+  </data>
+  <data name="PasoEntregado" xml:space="preserve">
+    <value>Delivered</value>
+  </data>
+  <data name="Rechazado" xml:space="preserve">
+    <value>Rejected</value>
+  </data>
+</root>

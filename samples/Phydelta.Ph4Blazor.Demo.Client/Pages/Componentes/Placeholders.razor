@@ -1,0 +1,121 @@
+@page "/componentes/placeholders"
+@inject IStringLocalizer<Placeholders> Localizador
+
+@* Static SSR: placeholders have no behavior. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<Ejemplo Titulo="@T["Ejemplo"]" Codigo="@CodigoEjemplo">
+  <Descripcion>@T["EjemploDescripcion"]</Descripcion>
+  <ChildContent>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <div class="card" style="width: 20rem">
+        <img src="@Assets[DemoImagenes.Avatar3]" class="card-img-top object-fit-cover" style="height: 180px" alt="" />
+        <div class="card-body">
+          <h5 class="card-title">@T["TituloTarjeta"]</h5>
+          <p class="card-text">@T["TextoTarjeta"]</p>
+          <Button Href="componentes/placeholders">@T["IrAAlgunSitio"]</Button>
+        </div>
+      </div>
+      <div class="card overflow-hidden" style="width: 20rem" aria-hidden="true">
+        <div class="card-img-top" style="height: 180px"><Placeholder Class="w-100 h-100" /></div>
+        <div class="card-body">
+          <PlaceholderGroup TagName="h5" Class="card-title"><Placeholder Columns="6" /></PlaceholderGroup>
+          <PlaceholderGroup TagName="p" Class="card-text">
+            <Placeholder Columns="7" /> <Placeholder Columns="4" /> <Placeholder Columns="4" />
+            <Placeholder Columns="6" /> <Placeholder Columns="8" />
+          </PlaceholderGroup>
+          <Button Href="#" Disabled="true" Class="placeholder col-6"></Button>
+        </div>
+      </div>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Ancho"]" Codigo="@CodigoAncho">
+  <Descripcion>@T.Html("AnchoDescripcion")</Descripcion>
+  <ChildContent>
+    <Placeholder Columns="6" Color="Color.BodyQuaternary" />
+    <Placeholder Class="w-75" Color="Color.BodyQuaternary" />
+    <Placeholder Style="width: 25%" Color="Color.BodyQuaternary" />
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Color"]" Codigo="@CodigoColor">
+  <Descripcion>@T.Html("ColorDescripcion")</Descripcion>
+  <ChildContent>
+    @foreach (var color in Colores)
+    {
+      <Placeholder Columns="12" Color="color" />
+    }
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Tamano"]" Codigo="@CodigoTamano">
+  <Placeholder Columns="12" Color="Color.BodyQuaternary" Size="PlaceholderSize.Large" />
+  <Placeholder Columns="12" Color="Color.BodyQuaternary" />
+  <Placeholder Columns="12" Color="Color.BodyQuaternary" Size="PlaceholderSize.Small" />
+  <Placeholder Columns="12" Color="Color.BodyQuaternary" Size="PlaceholderSize.ExtraSmall" />
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Animacion"]" Codigo="@CodigoAnimacion">
+  <PlaceholderGroup TagName="p"><Placeholder Columns="12" /></PlaceholderGroup>
+  <PlaceholderGroup TagName="p" Animation="PlaceholderAnimation.Wave"><Placeholder Columns="12" /></PlaceholderGroup>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Placeholder)" />
+<TablaDeParametros Tipo="typeof(PlaceholderGroup)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private static readonly Color[] Colores =
+        [Color.Primary, Color.Secondary, Color.Success, Color.Danger, Color.Warning, Color.Info, Color.BodyHighlight, Color.Dark];
+
+    private const string CodigoEjemplo = """
+        <div class="card" style="width: 20rem">
+          <img src="avatar.jpg" class="card-img-top object-fit-cover" style="height: 180px" alt="" />
+          <div class="card-body">
+            <h5 class="card-title">Card title</h5>
+            <p class="card-text">A short example text to go with the card title and make up most of its content.</p>
+            <Button Href="#">Go somewhere</Button>
+          </div>
+        </div>
+        <div class="card overflow-hidden" style="width: 20rem" aria-hidden="true">
+          <div class="card-img-top" style="height: 180px"><Placeholder Class="w-100 h-100" /></div>
+          <div class="card-body">
+            <PlaceholderGroup TagName="h5" Class="card-title"><Placeholder Columns="6" /></PlaceholderGroup>
+            <PlaceholderGroup TagName="p" Class="card-text">
+              <Placeholder Columns="7" /> <Placeholder Columns="4" /> <Placeholder Columns="4" />
+              <Placeholder Columns="6" /> <Placeholder Columns="8" />
+            </PlaceholderGroup>
+            <Button Href="#" Disabled="true" Class="placeholder col-6"></Button>
+          </div>
+        </div>
+        """;
+
+    private const string CodigoAncho = """
+        <Placeholder Columns="6" />
+        <Placeholder Class="w-75" />
+        <Placeholder Style="width: 25%" />
+        """;
+
+    private const string CodigoColor = """
+        <Placeholder Columns="12" Color="Color.Primary" />
+        <Placeholder Columns="12" Color="Color.Danger" />
+        """;
+
+    private const string CodigoTamano = """
+        <Placeholder Columns="12" Size="PlaceholderSize.Large" />
+        """;
+
+    private const string CodigoAnimacion = """
+        <PlaceholderGroup TagName="p"><Placeholder Columns="12" /></PlaceholderGroup>
+        <PlaceholderGroup TagName="p" Animation="PlaceholderAnimation.Wave"><Placeholder Columns="12" /></PlaceholderGroup>
+        """;
+}

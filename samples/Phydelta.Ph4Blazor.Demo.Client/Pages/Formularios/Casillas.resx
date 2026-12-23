@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Checkboxes and radios · Forms · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Checkboxes and radios</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;FormCheck&lt;/code&gt; (checkbox), &lt;code&gt;FormSwitch&lt;/code&gt; (toggle switch, &lt;code&gt;role="switch"&lt;/code&gt;), &lt;code&gt;FormRadioGroup&lt;/code&gt; and &lt;code&gt;FormRadio&lt;/code&gt;. The label is linked to the control without writing ids. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploCasillas" xml:space="preserve">
+    <value>Checkboxes</value>
+  </data>
+  <data name="CasillaPorDefecto" xml:space="preserve">
+    <value>Default checkbox</value>
+  </data>
+  <data name="CasillaMarcada" xml:space="preserve">
+    <value>Checked checkbox</value>
+  </data>
+  <data name="EjemploDeshabilitadas" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="CasillaDeshabilitada" xml:space="preserve">
+    <value>Disabled checkbox</value>
+  </data>
+  <data name="CasillaMarcadaDeshabilitada" xml:space="preserve">
+    <value>Checked and disabled checkbox</value>
+  </data>
+  <data name="EjemploRadios" xml:space="preserve">
+    <value>Radios</value>
+  </data>
+  <data name="Plan" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+  <data name="Personal" xml:space="preserve">
+    <value>Personal</value>
+  </data>
+  <data name="Empresa" xml:space="preserve">
+    <value>Business</value>
+  </data>
+  <data name="RadioDeshabilitado" xml:space="preserve">
+    <value>Disabled radio</value>
+  </data>
+  <data name="EjemploInterruptores" xml:space="preserve">
+    <value>Switches</value>
+  </data>
+  <data name="RecibirAvisos" xml:space="preserve">
+    <value>Receive notifications</value>
+  </data>
+  <data name="InterruptorDeshabilitado" xml:space="preserve">
+    <value>Disabled switch</value>
+  </data>
+  <data name="EjemploEnLinea" xml:space="preserve">
+    <value>Inline</value>
+  </data>
+  <data name="TresDeshabilitada" xml:space="preserve">
+    <value>3 (disabled)</value>
+  </data>
+  <data name="Talla" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="EjemploSinEtiqueta" xml:space="preserve">
+    <value>Without label</value>
+  </data>
+  <data name="EjemploSinEtiquetaDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Standalone&lt;/code&gt; renders only the checkbox (for tables or input groups); give it an &lt;code&gt;aria-label&lt;/code&gt;.</value>
+  </data>
+  <data name="CasillaSinEtiqueta" xml:space="preserve">
+    <value>Checkbox without label</value>
+  </data>
+  <data name="EjemploEnCampoConLeyenda" xml:space="preserve">
+    <value>In a field with a legend</value>
+  </data>
+  <data name="EjemploEnCampoConLeyendaDescripcion" xml:space="preserve">
+    <value>With &lt;code&gt;Group&lt;/code&gt;, &lt;code&gt;FormField&lt;/code&gt; is a &lt;code&gt;&amp;lt;fieldset&amp;gt;&lt;/code&gt; and its label the &lt;code&gt;&amp;lt;legend&amp;gt;&lt;/code&gt;; the validation message of the radio group appears below it.</value>
+  </data>
+  <data name="PlanAyuda" xml:space="preserve">
+    <value>You can change it whenever you like.</value>
+  </data>
+  <data name="Enviar" xml:space="preserve">
+    <value>Submit</value>
+  </data>
+  <data name="Enviado" xml:space="preserve">
+    <value>Submitted: notifications {0}, plan {1}, size {2}.</value>
+  </data>
+  <data name="Si" xml:space="preserve">
+    <value>yes</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>no</value>
+  </data>
+  <data name="PlanPersonal" xml:space="preserve">
+    <value>personal</value>
+  </data>
+  <data name="PlanEmpresa" xml:space="preserve">
+    <value>business</value>
+  </data>
+  <data name="SinTalla" xml:space="preserve">
+    <value>(none)</value>
+  </data>
+</root>

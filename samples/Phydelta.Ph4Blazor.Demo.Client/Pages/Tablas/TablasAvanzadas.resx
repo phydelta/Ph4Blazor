@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Advanced tables · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Advanced tables</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;DataTable&amp;lt;TItem&amp;gt;&lt;/code&gt; sorts, searches, filters and pages a collection (&lt;code&gt;Items&lt;/code&gt;) or asks a service for each page (&lt;code&gt;ItemsProvider&lt;/code&gt;). Columns are &lt;code&gt;PropertyColumn&lt;/code&gt; (one property, with automatic sorting, search and formatting) and &lt;code&gt;TemplateColumn&lt;/code&gt; (free content). Guide in &lt;code&gt;docs/tables.md&lt;/code&gt;. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="Ejemplo" xml:space="preserve">
+    <value>Example</value>
+  </data>
+  <data name="EjemploDescripcion" xml:space="preserve">
+    <value>Custom paging with &lt;code&gt;PagerContent&lt;/code&gt;: “Previous”, “Next” and “Show all”, as in List.js. Click a header to sort.</value>
+  </data>
+  <data name="VerTodo" xml:space="preserve">
+    <value>Show all</value>
+  </data>
+  <data name="VerMenos" xml:space="preserve">
+    <value>Show less</value>
+  </data>
+  <data name="Anterior" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Siguiente" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="PaginacionNumerada" xml:space="preserve">
+    <value>Numbered paging</value>
+  </data>
+  <data name="PaginacionNumeradaDescripcion" xml:space="preserve">
+    <value>Without &lt;code&gt;PagerContent&lt;/code&gt;, the footer shows the summary and the &lt;code&gt;Pagination&lt;/code&gt; component.</value>
+  </data>
+  <data name="Busqueda" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="BusquedaDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;ShowSearch&lt;/code&gt; adds the search box: it filters by all searchable columns, ignoring case and the culture's accents, with a wait (&lt;code&gt;Debounce&lt;/code&gt;) while typing.</value>
+  </data>
+  <data name="TextoBuscado" xml:space="preserve">
+    <value>Search text: “{0}”.</value>
+  </data>
+  <data name="Filtro" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="FiltroDescripcion" xml:space="preserve">
+    <value>A custom filter (the payment status) is applied to &lt;code&gt;Items&lt;/code&gt; before passing them to the table. Here it is a GET form, so it also works in Static SSR.</value>
+  </data>
+  <data name="EstadoDePagoAria" xml:space="preserve">
+    <value>Payment status</value>
+  </data>
+  <data name="CualquierEstado" xml:space="preserve">
+    <value>Any payment status</value>
+  </data>
+  <data name="Filtrar" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Pago" xml:space="preserve">
+    <value>Payment</value>
+  </data>
+  <data name="Pagado" xml:space="preserve">
+    <value>Paid</value>
+  </data>
+  <data name="Bloqueado" xml:space="preserve">
+    <value>Blocked</value>
+  </data>
+  <data name="Pendiente" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="FiltrosPorColumna" xml:space="preserve">
+    <value>Column filters and state in the URL</value>
+  </data>
+  <data name="FiltrosPorColumnaDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Filterable&lt;/code&gt; puts a filter under the column header. With &lt;code&gt;UseQueryString&lt;/code&gt; the sorting, page, search and filters go in the URL (&lt;code&gt;?t-sort=-Edad&amp;amp;t-page=2&amp;amp;t-q=…&lt;/code&gt;): headers and pages are links and the search box is a GET form, so the table works the same in Static SSR and the state can be shared or bookmarked.</value>
+  </data>
+  <data name="FiltroDominio" xml:space="preserve">
+    <value>domain…</value>
+  </data>
+  <data name="DatosRemotos" xml:space="preserve">
+    <value>Remote data (Ajax)</value>
+  </data>
+  <data name="DatosRemotosDescripcion" xml:space="preserve">
+    <value>With &lt;code&gt;ItemsProvider&lt;/code&gt; the table requests only the visible page with the sorting, search and filters (&lt;code&gt;DataTableItemsProviderRequest&lt;/code&gt;); the service returns the rows and the total. While loading, the table is dimmed and announces &lt;code&gt;aria-busy&lt;/code&gt;; each request cancels the previous one. This example simulates 400 ms of latency.</value>
+  </data>
+  <data name="BuscarPedido" xml:space="preserve">
+    <value>Order, customer or address</value>
+  </data>
+  <data name="Pedido" xml:space="preserve">
+    <value>Order</value>
+  </data>
+  <data name="EnvioA" xml:space="preserve">
+    <value>Ship to</value>
+  </data>
+  <data name="TipoDeEnvio" xml:space="preserve">
+    <value>Shipping type</value>
+  </data>
+  <data name="Estado" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Completado" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="EnCurso" xml:space="preserve">
+    <value>In progress</value>
+  </data>
+  <data name="Retenido" xml:space="preserve">
+    <value>On hold</value>
+  </data>
+  <data name="EnvioContraReembolso" xml:space="preserve">
+    <value>Cash on delivery</value>
+  </data>
+  <data name="EnvioLocal" xml:space="preserve">
+    <value>Local delivery</value>
+  </data>
+  <data name="EnvioGratuito" xml:space="preserve">
+    <value>Free shipping</value>
+  </data>
+  <data name="EnvioViaLibre" xml:space="preserve">
+    <value>Via free road</value>
+  </data>
+  <data name="EnvioTarifaPlana" xml:space="preserve">
+    <value>Flat rate</value>
+  </data>
+  <data name="Virtualizacion" xml:space="preserve">
+    <value>Virtualization</value>
+  </data>
+  <data name="VirtualizacionDescripcion" xml:space="preserve">
+    <value>With &lt;code&gt;Virtualize&lt;/code&gt; there are no pages: only the visible rows of 1,000 are rendered (Blazor's &lt;code&gt;Virtualize&lt;/code&gt;). It requires interactivity; in Static SSR the table pages as without it.</value>
+  </data>
+</root>

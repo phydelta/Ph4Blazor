@@ -1,0 +1,179 @@
+@page "/componentes/indice-de-contenidos"
+@inject IStringLocalizer<IndiceDeContenidos> Localizador
+
+@* TableOfContents (#106). Without @rendermode: the mode is chosen by the header selector (App.razor). In Static SSR the
+   indexes are plain anchors, with no highlight of the active section. Note: the Ejemplo component gives its title an id
+   taken from the text; the document ids carry a prefix (doc-, md-) so that they do not repeat. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>
+  @T.Html("IntroIndice") <strong>@RendererInfo.Name</strong>.
+</p>
+
+<Ejemplo Titulo="@T["TituloLateral"]" Codigo="@CodigoLateral">
+  <Descripcion>
+    @T.Html("DescLateral")
+    <span class="d-block">@T["SeccionActiva"] <strong id="toc-seccion-activa">@(_seccion ?? T["Ninguna"])</strong>.</span>
+  </Descripcion>
+  <ChildContent>
+    <div class="row g-4">
+      <div class="col-lg-9 order-2 order-lg-1">
+        <Prose Html="@DocumentoLateral" />
+      </div>
+      <div class="col-lg-3 order-1 order-lg-2">
+        <TableOfContents Id="toc-lateral" Entries="EntradasLaterales" Sticky="true" Offset="96" Smooth="true"
+                         Title="@T["EnEstaPagina"]" @bind-ActiveSection="_seccion" />
+      </div>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloHtml"]" Codigo="@CodigoHtml">
+  <Descripcion>
+    @T.Html("DescHtml")
+  </Descripcion>
+  <ChildContent>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <TableOfContents Id="toc-markdown" Entries="EntradasMarkdown" ContainerId="toc-doc-markdown" MaxLevel="4"
+                         AriaLabel="@T["IndiceMarkdown"]" />
+      </div>
+      <div class="col-md-8">
+        <div id="toc-doc-markdown" class="documento-con-scroll border rounded p-3" tabindex="0">
+          <Prose Html="@DocumentoMarkdown" />
+        </div>
+      </div>
+    </div>
+    <table id="toc-entradas" class="table table-sm mt-4 mb-0">
+      <caption>@T.Html("CaptionEntradas")</caption>
+      <thead><tr><th scope="col">@T["Nivel"]</th><th scope="col">@T["Id"]</th><th scope="col">@T["Texto"]</th></tr></thead>
+      <tbody>
+        @foreach (var entrada in EntradasMarkdown)
+        {
+          <tr><td>@entrada.Level</td><td><code>@entrada.Id</code></td><td>@entrada.Text</td></tr>
+        }
+      </tbody>
+    </table>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(TableOfContents)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private string? _seccion;
+
+    private (string Id, string Titulo, int Nivel)[] _secciones = [];
+    private IReadOnlyList<TocEntry> EntradasLaterales = [];
+    private string DocumentoLateral = "";
+    private string DocumentoMarkdown = "";
+    private IReadOnlyList<TocEntry> EntradasMarkdown = [];
+
+    protected override void OnInitialized()
+    {
+        _secciones =
+        [
+            ("doc-introduccion", T["SecIntroduccion"], 2),
+            ("doc-instalacion", T["SecInstalacion"], 2),
+            ("doc-requisitos", T["SecRequisitos"], 3),
+            ("doc-paquetes", T["SecPaquetes"], 3),
+            ("doc-configuracion", T["SecConfiguracion"], 2),
+            ("doc-temas", T["SecTemas"], 3),
+            ("doc-textos", T["SecTextos"], 3),
+            ("doc-uso", T["SecUso"], 2),
+            ("doc-preguntas", T["SecPreguntas"], 2),
+        ];
+        EntradasLaterales = [.. _secciones.Select(s => new TocEntry(s.Id, s.Titulo, s.Nivel))];
+        DocumentoLateral = string.Concat(
+            _secciones.Select(s => $"<h{s.Nivel} id=\"{s.Id}\">{s.Titulo}</h{s.Nivel}><p>{Parrafo}</p><p>{Parrafo}</p>"));
+
+        DocumentoMarkdown = Es ? DocumentoMarkdownEs : DocumentoMarkdownEn;
+        EntradasMarkdown = TocEntries.FromHtml(DocumentoMarkdown);
+    }
+
+    private bool Es => T.CulturaDeLosTextos.TwoLetterISOLanguageName == "es";
+
+    private const string Parrafo =
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere " +
+        "velit aliquet. Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor " +
+        "fringilla. Maecenas sed diam eget risus varius blandit sit amet non magna. Nullam quis risus eget urna mollis " +
+        "ornare vel eu leo. Vestibulum id ligula porta felis euismod semper. Curabitur blandit tempus porttitor.";
+
+    private const string DocumentoMarkdownEs = """
+        <h1 id="md-guia">Guía rápida</h1>
+        <p>Documento generado desde markdown con identificadores automáticos y anclas en los títulos.</p>
+        <h2 id="md-empezar"><a class="header-anchor" href="#md-empezar" aria-hidden="true">#</a> Empezar</h2>
+        <p>Instala el paquete y registra los servicios con <code>AddPh4Blazor()</code>.</p>
+        <h3 id="md-instalar">Instalar con <code>dotnet add</code></h3>
+        <p>Una línea en la consola del proyecto.</p>
+        <h3 id="md-registrar">Registrar &amp; configurar</h3>
+        <p>Elige el tema y el idioma de los textos internos.</p>
+        <h4 id="md-tema">El tema &laquo;Bootstrap&raquo;</h4>
+        <p>Sin dependencias: solo Bootstrap 5.</p>
+        <h2 id="md-componentes">Componentes <em>de lectura</em></h2>
+        <p><code>Prose</code> da formato al HTML y <code>TableOfContents</code> pinta su índice.</p>
+        <h3 id="md-prose">Prose</h3>
+        <p>Ancho de línea, ritmo vertical, tablas y código.</p>
+        <h3 id="md-indice">El índice: &lt;nav&gt; con aria-label</h3>
+        <p>Lista anidada por niveles con la sección activa marcada.</p>
+        <h2 id="md-notas">Notas</h2>
+        <p>El texto de cada entrada es texto plano: sin etiquetas y con las entidades decodificadas.</p>
+        <p>Fin del documento.</p>
+        """;
+
+    private const string DocumentoMarkdownEn = """
+        <h1 id="md-guia">Quick guide</h1>
+        <p>Document generated from markdown, with automatic identifiers and anchors in the headings.</p>
+        <h2 id="md-empezar"><a class="header-anchor" href="#md-empezar" aria-hidden="true">#</a> Getting started</h2>
+        <p>Install the package and register the services with <code>AddPh4Blazor()</code>.</p>
+        <h3 id="md-instalar">Install with <code>dotnet add</code></h3>
+        <p>One line in the project console.</p>
+        <h3 id="md-registrar">Register &amp; configure</h3>
+        <p>Choose the theme and the language of the internal texts.</p>
+        <h4 id="md-tema">The &laquo;Bootstrap&raquo; theme</h4>
+        <p>No dependencies: only Bootstrap 5.</p>
+        <h2 id="md-componentes">Components <em>for reading</em></h2>
+        <p><code>Prose</code> formats the HTML and <code>TableOfContents</code> renders its index.</p>
+        <h3 id="md-prose">Prose</h3>
+        <p>Line width, vertical rhythm, tables and code.</p>
+        <h3 id="md-indice">The index: &lt;nav&gt; with aria-label</h3>
+        <p>Nested list by levels, with the active section marked.</p>
+        <h2 id="md-notas">Notes</h2>
+        <p>The text of each entry is plain text: no tags, and the entities are decoded.</p>
+        <p>End of the document.</p>
+        """;
+
+    private const string CodigoLateral = """
+        <div class="row">
+          <div class="col-lg-9"><Prose Html="@html" /></div>
+          <div class="col-lg-3">
+            <TableOfContents Entries="entries" Sticky="true" Offset="96" Smooth="true"
+                             Title="On this page" @bind-ActiveSection="section" />
+          </div>
+        </div>
+
+        @code {
+            private string? section;
+            private IReadOnlyList<TocEntry> entries =
+            [
+                new("doc-introduction", "Introduction", 2),
+                new("doc-installation", "Installation", 2),
+                new("doc-requirements", "Requirements", 3),
+                …
+            ];
+        }
+        """;
+
+    private const string CodigoHtml = """
+        <TableOfContents Entries="@TocEntries.FromHtml(html)" ContainerId="documento" MaxLevel="4" />
+
+        <div id="documento" class="overflow-y-auto" tabindex="0">
+          <Prose Html="@html" />
+        </div>
+        """;
+}

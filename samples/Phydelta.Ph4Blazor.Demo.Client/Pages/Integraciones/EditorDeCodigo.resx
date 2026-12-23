@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Code editor · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Code editor</value>
+  </data>
+  <data name="IntroA" xml:space="preserve">
+    <value>&lt;code&gt;CodeEditor&lt;/code&gt; is a plain text editor with syntax highlighting (Markdown, YAML, JSON or text) on top of &lt;a href="https://codemirror.net" rel="noopener"&gt;CodeMirror 6&lt;/a&gt;, which is included in the package (no CDN). It is bound with &lt;code&gt;@bind-Value&lt;/code&gt;, validated with &lt;code&gt;EditForm&lt;/code&gt;, asks C# for the suggestions and draws the diagnostics you pass to it. It follows the light or dark theme. Renderer:</value>
+  </data>
+  <data name="SinTextarea" xml:space="preserve">
+    <value> (without interactivity: a &amp;lt;textarea&amp;gt; is shown)</value>
+  </data>
+  <data name="TituloNota" xml:space="preserve">
+    <value>Markdown note with preview</value>
+  </data>
+  <data name="DescNota" xml:space="preserve">
+    <value>Type &lt;code&gt;[[&lt;/code&gt; to link another note, &lt;code&gt;[@&lt;/code&gt; to cite a source or &lt;code&gt;#&lt;/code&gt; for a tag: the suggestions are given by an asynchronous C# method. Ctrl+Space asks for them anywhere. Enter continues lists and quotes. The bar uses the command API (&lt;code&gt;WrapSelectionAsync&lt;/code&gt;, &lt;code&gt;InsertAsync&lt;/code&gt;). The preview is updated 300 ms after you stop typing.</value>
+  </data>
+  <data name="FormatoNota" xml:space="preserve">
+    <value>Note formatting</value>
+  </data>
+  <data name="Negrita" xml:space="preserve">
+    <value>Bold</value>
+  </data>
+  <data name="Cursiva" xml:space="preserve">
+    <value>Italic</value>
+  </data>
+  <data name="EnlaceInterno" xml:space="preserve">
+    <value>Internal link</value>
+  </data>
+  <data name="InsertarFecha" xml:space="preserve">
+    <value>Insert date</value>
+  </data>
+  <data name="Sugerencias" xml:space="preserve">
+    <value>Suggestions</value>
+  </data>
+  <data name="TextoNota" xml:space="preserve">
+    <value>Note text</value>
+  </data>
+  <data name="EscribeNota" xml:space="preserve">
+    <value>Write the note in Markdown…</value>
+  </data>
+  <data name="VistaPrevia" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="NotaEjemplo" xml:space="preserve">
+    <value># Architecture meeting
+
+We decided to use [[Hexagonal architecture]] for the notes module, as [@fowler2002] proposes.
+
+## Tasks
+- Review [[Migration plan]]
+- Prepare the demo #s-brain
+- [x] Choose the editor
+
+&gt; CodeMirror is bundled: no CDN.</value>
+  </data>
+  <data name="TituloYaml" xml:space="preserve">
+    <value>YAML with diagnostics</value>
+  </data>
+  <data name="DescYaml" xml:space="preserve">
+    <value>Errors are calculated in C# on every change (here, some example rules for a note header) and passed in &lt;code&gt;Diagnostics&lt;/code&gt;: a mark in the margin, an underline and a message when the pointer passes over it. F8 jumps to the next one and Ctrl+Shift+M opens the panel with all of them. «Go to first» uses &lt;code&gt;GoToLineAsync&lt;/code&gt;.</value>
+  </data>
+  <data name="IrAlPrimero" xml:space="preserve">
+    <value>Go to first</value>
+  </data>
+  <data name="SinErrores" xml:space="preserve">
+    <value>No errors.</value>
+  </data>
+  <data name="Problemas" xml:space="preserve">
+    <value>{0} problem(s).</value>
+  </data>
+  <data name="CabeceraYaml" xml:space="preserve">
+    <value>YAML header</value>
+  </data>
+  <data name="YamlEjemplo" xml:space="preserve">
+    <value>title: Architecture meeting
+date: 2026-11-12
+tags: [architecture, s-brain]
+status draft
+author:</value>
+  </data>
+  <data name="YamlTabuladores" xml:space="preserve">
+    <value>YAML does not allow tabs for indentation.</value>
+  </data>
+  <data name="FaltaDosPuntos" xml:space="preserve">
+    <value>Missing «:» between the key and the value.</value>
+  </data>
+  <data name="FechaFormato" xml:space="preserve">
+    <value>The date must have the format YYYY-MM-DD.</value>
+  </data>
+  <data name="SinValor" xml:space="preserve">
+    <value>«{0}» has no value.</value>
+  </data>
+  <data name="CabeceraTitulo" xml:space="preserve">
+    <value>The header needs «title».</value>
+  </data>
+  <data name="TituloCabecera" xml:space="preserve">
+    <value>Changes from outside: note header</value>
+  </data>
+  <data name="DescCabecera" xml:space="preserve">
+    <value>The «Title» field rewrites only the &lt;code&gt;title:&lt;/code&gt; line of the header and assigns the text to &lt;code&gt;Value&lt;/code&gt;. The editor applies only the part that changes: the cursor and the selection in the body are kept, and Ctrl+Z undoes the title change without touching what you have written.</value>
+  </data>
+  <data name="CampoTitulo" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="NotaConCabecera" xml:space="preserve">
+    <value>Note with header</value>
+  </data>
+  <data name="NotaConCabeceraEjemplo" xml:space="preserve">
+    <value>---
+title: Architecture meeting
+tags: [architecture]
+---
+Write the body of the note here and then change the title.</value>
+  </data>
+  <data name="NotaReunion" xml:space="preserve">
+    <value>Architecture meeting</value>
+  </data>
+  <data name="TituloFormulario" xml:space="preserve">
+    <value>In a form with validation</value>
+  </data>
+  <data name="DescFormulario" xml:space="preserve">
+    <value>Inside &lt;code&gt;FormField&lt;/code&gt; and &lt;code&gt;EditForm&lt;/code&gt;: the label names the editor (and a click on it focuses it), the &lt;code&gt;DataAnnotations&lt;/code&gt; errors are linked with &lt;code&gt;aria-describedby&lt;/code&gt; and the border takes the theme's validation colour. In Static SSR the &lt;code&gt;&amp;lt;textarea&amp;gt;&lt;/code&gt; is sent with the form.</value>
+  </data>
+  <data name="CampoNombre" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="ConfiguracionJson" xml:space="preserve">
+    <value>Configuration (JSON)</value>
+  </data>
+  <data name="AlMenos20" xml:space="preserve">
+    <value>At least 20 characters.</value>
+  </data>
+  <data name="Guardar" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="PlantillaNota" xml:space="preserve">
+    <value>Note template</value>
+  </data>
+  <data name="GuardadaMensaje" xml:space="preserve">
+    <value>Saved «{0}» ({1} characters).</value>
+  </data>
+  <data name="TituloLectura" xml:space="preserve">
+    <value>Read only</value>
+  </data>
+  <data name="DescLectura" xml:space="preserve">
+    <value>&lt;code&gt;ReadOnly&lt;/code&gt; lets you select, copy and search (Ctrl+F) without changing the text; without line numbers with &lt;code&gt;ShowLineNumbers="false"&lt;/code&gt;.</value>
+  </data>
+  <data name="RespuestaEjemplo" xml:space="preserve">
+    <value>Example response</value>
+  </data>
+  <data name="TituloTeclado" xml:space="preserve">
+    <value>Keyboard and screen reader</value>
+  </data>
+  <data name="DescTeclado" xml:space="preserve">
+    <value>The editable area is a multiline text box with a name (the field's label or &lt;code&gt;AriaLabel&lt;/code&gt;). Tab leaves the editor so as not to trap the focus; with &lt;code&gt;TabIndents="true"&lt;/code&gt; it indents, and then &lt;kbd&gt;Esc&lt;/kbd&gt; followed by &lt;kbd&gt;Tab&lt;/kbd&gt; (or &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;M&lt;/kbd&gt;) leaves. On macOS, &lt;kbd&gt;Cmd&lt;/kbd&gt; instead of &lt;kbd&gt;Ctrl&lt;/kbd&gt;.</value>
+  </data>
+  <data name="Atajo" xml:space="preserve">
+    <value>Shortcut</value>
+  </data>
+  <data name="Accion" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="NotaArquitectura" xml:space="preserve">
+    <value>Hexagonal architecture</value>
+  </data>
+  <data name="NotaMigracion" xml:space="preserve">
+    <value>Migration plan</value>
+  </data>
+  <data name="NotaModos" xml:space="preserve">
+    <value>Blazor render modes</value>
+  </data>
+  <data name="NotaCsp" xml:space="preserve">
+    <value>Content Security Policy</value>
+  </data>
+  <data name="NotaCodeMirror" xml:space="preserve">
+    <value>CodeMirror 6</value>
+  </data>
+  <data name="NotaDiario" xml:space="preserve">
+    <value>Diary 2026-11-12</value>
+  </data>
+  <data name="CarpetaDiseno" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="CarpetaProyecto" xml:space="preserve">
+    <value>Projects/Phydelta.Ph4Blazor</value>
+  </data>
+  <data name="CarpetaReuniones" xml:space="preserve">
+    <value>Meetings</value>
+  </data>
+  <data name="CarpetaBlazor" xml:space="preserve">
+    <value>Blazor</value>
+  </data>
+  <data name="CarpetaSeguridad" xml:space="preserve">
+    <value>Security</value>
+  </data>
+  <data name="CarpetaHerramientas" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="CarpetaDiario" xml:space="preserve">
+    <value>Diary</value>
+  </data>
+  <data name="FuenteFowler" xml:space="preserve">
+    <value>Fowler, M. Patterns of Enterprise Application Architecture (2002)</value>
+  </data>
+  <data name="FuenteEvans" xml:space="preserve">
+    <value>Evans, E. Domain-Driven Design (2003)</value>
+  </data>
+  <data name="FuenteHaverbeke" xml:space="preserve">
+    <value>Haverbeke, M. Eloquent JavaScript, 3rd ed. (2018)</value>
+  </data>
+</root>

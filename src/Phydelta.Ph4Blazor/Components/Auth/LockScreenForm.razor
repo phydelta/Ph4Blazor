@@ -1,0 +1,46 @@
+@namespace Phydelta.Ph4Blazor
+@inherits AuthFormBase<LockScreenModel>
+
+@if (HeaderContent is not null)
+{
+  <div class="@StyleProvider.AuthHeader()">@HeaderContent</div>
+}
+else
+{
+  <div class="@StyleProvider.AuthHeader()">
+    @if (Avatar is not null)
+    {
+      @Avatar
+    }
+    else if (AvatarSrc is not null || UserName is not null)
+    {
+      <Phydelta.Ph4Blazor.Avatar Src="@AvatarSrc" Name="@UserName" Alt="@(AvatarSrc is null ? null : string.Empty)" Size="AvatarSize.ExtraLarge4" Class="@StyleProvider.AuthAvatar()" />
+    }
+    <h1 class="@StyleProvider.AuthTitle()">
+      @if ((Greeting ?? GetText(Ph4TextKeys.LockScreenGreeting)) is { Length: > 0 } saludo)
+      {
+        <span class="@StyleProvider.AuthGreeting()">@saludo </span>
+      }
+      @(UserName ?? CurrentTitle)
+    </h1>
+    @if (!string.IsNullOrEmpty(CurrentSubtitle))
+    {
+      <p class="@StyleProvider.AuthSubtitle()">@CurrentSubtitle</p>
+    }
+  </div>
+}
+<EditForm @attributes="AdditionalAttributes" id="@Id" class="@CombineClass((string?)null)" style="@CombineStyle((string?)null)"
+          EditContext="EditContext" FormName="@FormName" Enhance="Enhance" OnValidSubmit="HandleValidSubmitAsync">
+  @Validator
+  @RenderMessage()
+  <div class="@StyleProvider.AuthField()">
+    <label class="@StyleProvider.VisuallyHidden()" for="@FieldId(nameof(LockScreenModel.Password))">@PasswordLabelOrDefault</label>
+    <InputPassword @bind-Value="CurrentModel.Password" id="@FieldId(nameof(LockScreenModel.Password))"
+                   name="@FieldName(nameof(LockScreenModel.Password))" autocomplete="current-password" placeholder="@PasswordLabelOrDefault"
+                   autofocus aria-describedby="@DescribedBy(nameof(LockScreenModel.Password))" />
+    @RenderValidation(nameof(LockScreenModel.Password))
+  </div>
+  @ChildContent
+  <button type="submit" class="@StyleProvider.AuthSubmit()">@CurrentSubmitText</button>
+  @FooterContent
+</EditForm>

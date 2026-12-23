@@ -1,0 +1,158 @@
+@page "/formularios/asistente"
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject IStringLocalizer<Asistente> Localizador
+
+@* Wizard without JavaScript: the three examples ("Progress Tab", "With Validation" and "Vertical wizard") with Wizard and
+   WizardStep. Without @rendermode: the mode is chosen by the header selector (App.razor). In Static SSR each step is a
+   POST (FormName + [SupplyParameterFromForm]) with the step in hidden fields; with interactivity, the step changes without
+   reloading and validation happens while typing. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<div class="row g-4">
+  <div class="col-12 col-xxl-6">
+    <Ejemplo Titulo="@T["EjemploProgreso"]" Codigo="@CodigoProgreso">
+      <Descripcion>@T.Html("EjemploProgresoDescripcion")</Descripcion>
+      <ChildContent>
+        <Wizard Model="Progreso" FormName="asistente-progreso" Class="mb-5" OnReset="() => Progreso = new()">
+          <PasosDelAlta Modelo="Progreso!" Prefijo="progreso" />
+        </Wizard>
+      </ChildContent>
+    </Ejemplo>
+  </div>
+  <div class="col-12 col-xxl-6">
+    <Ejemplo Titulo="@T["EjemploValidacion"]" Codigo="@CodigoValidacion">
+      <Descripcion>@T.Html("EjemploValidacionDescripcion")</Descripcion>
+      <ChildContent>
+        <Wizard Model="ConValidacion" FormName="asistente-validacion" Class="mb-5" @bind-ActiveIndex="_pasoConValidacion"
+                OnStepChanging="AlCambiarDePaso" OnFinish="AlFinalizar" OnReset="() => ConValidacion = new()">
+          <DataAnnotationsValidator />
+          <ValidadorDelAlta />
+          <PasosDelAlta Modelo="ConValidacion!" Prefijo="validacion" />
+        </Wizard>
+        @if (_ultimoEvento is not null)
+        {
+          <p class="fs-9 text-body-tertiary mb-0" role="status">@_ultimoEvento</p>
+        }
+      </ChildContent>
+    </Ejemplo>
+  </div>
+  <div class="col-12 col-xxl-8">
+    <Ejemplo Titulo="@T["EjemploVertical"]" Codigo="@CodigoVertical">
+      <Descripcion>@T.Html("EjemploVerticalDescripcion")</Descripcion>
+      <ChildContent>
+        <Wizard Model="EnVertical" FormName="asistente-vertical" Vertical="true" Class="mb-5" OnReset="() => EnVertical = new()">
+          <PasosDelAlta Modelo="EnVertical!" Prefijo="vertical" Vertical="true" />
+        </Wizard>
+      </ChildContent>
+    </Ejemplo>
+  </div>
+</div>
+
+<TablaDeParametros Tipo="typeof(Wizard)" />
+<TablaDeParametros Tipo="typeof(WizardStep)" />
+<TablaDeParametros Tipo="typeof(WizardResetButton)" />
+
+@code {
+    private const string CodigoProgreso = """
+        <Wizard Model="Input" FormName="sign-up" OnReset="() => Input = new()">
+          <WizardStep Title="Account" Icon="@AccountIcon">
+            <FormField Label="Name"><FormInput @bind-Value="Input.Name" /></FormField>
+            …
+          </WizardStep>
+          <WizardStep Title="Personal" Icon="@PersonalIcon">…</WizardStep>
+          <WizardStep Title="Billing" Icon="@BillingIcon">…</WizardStep>
+          <WizardStep Title="Done" Icon="@DoneIcon" Final="true">
+            <h5>All set!</h5>
+            <WizardResetButton Class="px-6" />
+          </WizardStep>
+        </Wizard>
+
+        @code {
+            private static readonly RenderFragment AccountIcon = @<Icon Source="FeatherIcons.User" />;
+            private static readonly RenderFragment PersonalIcon = @<Icon Source="FeatherIcons.Mail" />;
+            private static readonly RenderFragment BillingIcon = @<Icon Source="FeatherIcons.CreditCard" />;
+            private static readonly RenderFragment DoneIcon = @<Icon Source="FeatherIcons.Check" />;
+
+            [SupplyParameterFromForm(FormName = "sign-up")]
+            private SignUpModel? Input { get; set; }
+
+            protected override void OnInitialized() => Input ??= new();
+        }
+        """;
+
+    private const string CodigoValidacion = """
+        <Wizard Model="Input" FormName="sign-up-validation" @bind-ActiveIndex="step"
+                OnStepChanging="OnStepChanging" OnFinish="SaveAsync">
+          <DataAnnotationsValidator />
+          @* Your own component with the rules that compare several fields (not part of the library). *@
+          <WizardStep Title="Account">…</WizardStep>
+          …
+        </Wizard>
+
+        @code {
+            [SupplyParameterFromForm(FormName = "sign-up-validation")]
+            private SignUpModel? Input { get; set; }
+
+            private int step;
+
+            protected override void OnInitialized() => Input ??= new();
+
+            private void OnStepChanging(WizardStepChangingEventArgs e)
+            {
+                // Cancel the change if the current step is not valid.
+            }
+
+            private Task SaveAsync(WizardFinishEventArgs e)
+            {
+                // Set e.Cancel = true if the server rejects the data: the wizard stays on the last step.
+                return Task.CompletedTask;
+            }
+        }
+        """;
+
+    private const string CodigoVertical = """
+        <Wizard Model="Input" FormName="sign-up-vertical" Vertical="true">
+          <WizardStep Title="Account" Icon="@AccountIcon">…</WizardStep>
+          …
+        </Wizard>
+
+        @code {
+            private static readonly RenderFragment AccountIcon = @<Icon Source="FeatherIcons.User" />;
+        }
+        """;
+
+    // One property per wizard: in Static SSR only the submitted form's property is filled. Name = "Modelo" because the
+    // fields are in PasosDelAlta, where the model is the Modelo parameter (name="Modelo.Nombre"…).
+    [SupplyParameterFromForm(FormName = "asistente-progreso", Name = "Modelo")]
+    private AltaEnPasos? Progreso { get; set; }
+
+    [SupplyParameterFromForm(FormName = "asistente-validacion", Name = "Modelo")]
+    private AltaEnPasos? ConValidacion { get; set; }
+
+    [SupplyParameterFromForm(FormName = "asistente-vertical", Name = "Modelo")]
+    private AltaEnPasos? EnVertical { get; set; }
+
+    private int _pasoConValidacion;
+    private string? _ultimoEvento;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    protected override void OnInitialized()
+    {
+        Progreso ??= new();
+        ConValidacion ??= new();
+        EnVertical ??= new();
+    }
+
+    private void AlCambiarDePaso(WizardStepChangingEventArgs e) =>
+        _ultimoEvento = T["EventoCambioDePaso", e.CurrentStep + 1, e.NewStep + 1, e.Navigation];
+
+    private void AlFinalizar(WizardFinishEventArgs e) =>
+        _ultimoEvento = T["EventoFinal", ConValidacion!.Nombre];
+}

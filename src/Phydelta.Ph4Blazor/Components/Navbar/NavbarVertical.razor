@@ -1,0 +1,128 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@implements IDisposable
+
+<nav @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.NavbarVertical(Breakpoint))"
+     style="@CombineStyle((string?)null)" aria-label="@(AriaLabel ?? GetText(Ph4TextKeys.NavbarVerticalAriaLabel))"
+     data-navbar-appearance="@(EffectiveAppearance == NavbarAppearance.Darker ? "darker" : null)">
+  <div id="@CollapseId" class="@(new CssBuilder(StyleProvider.NavbarVerticalCollapse()).AddClass("show", Layout?.IsVerticalNavOpen == true).Build())">
+    <div class="@StyleProvider.NavbarVerticalContent()">
+      @HeaderContent
+      <ul class="@StyleProvider.NavbarVerticalNav()">
+        @foreach (var section in EffectiveMenu.Sections)
+        {
+          <li class="@StyleProvider.NavItem()">
+            @if (section.Label is not null)
+            {
+              <p class="@StyleProvider.NavbarVerticalLabel()">@section.Label</p>
+              <hr class="@StyleProvider.NavbarVerticalLine()" />
+            }
+            @foreach (var item in section.Items)
+            {
+              <div class="@StyleProvider.NavbarVerticalItemWrapper()">@RenderItem(item, 0)</div>
+            }
+          </li>
+        }
+      </ul>
+      @if (ShowComboMenu && Layout?.Position == NavbarPosition.Combo)
+      {
+        @* Combo: a copy of the top menu, only below the breakpoint (in other templates JavaScript moves it). *@
+        <div class="@StyleProvider.NavbarComboMoveContainer(Breakpoint)">
+          <div class="@StyleProvider.NavbarComboDivider()"><hr class="@StyleProvider.NavbarComboLine()" /></div>
+          <NavbarTopMenu IdPrefix="navbarComboMenu" OpenOnHover="false" ShowMore="false" />
+        </div>
+      }
+      @ChildContent
+    </div>
+  </div>
+  @if (ShowCollapseToggle)
+  {
+    <div class="@StyleProvider.NavbarVerticalFooter()">
+      <button type="button" class="@StyleProvider.NavbarVerticalToggle()" aria-pressed="@(IsCollapsed ? "true" : "false")"
+              title="@CollapseTextOrDefault" data-p4b-navbar-vertical-toggle="@(RendererInfo.IsInteractive ? null : string.Empty)"
+              @onclick="ToggleCollapsedAsync">
+        <span data-p4b-collapsed-icon="false" hidden="@IsCollapsed" aria-hidden="true">@CollapseIcon</span>
+        <span data-p4b-collapsed-icon="true" hidden="@(!IsCollapsed)" aria-hidden="true">@ExpandIcon</span>
+        <span class="@StyleProvider.NavbarVerticalToggleText()">@CollapseTextOrDefault</span>
+      </button>
+    </div>
+  }
+</nav>
+
+@code {
+    private RenderFragment RenderItem(NavMenuItem item, int depth) => __builder =>
+    {
+        var active = Layout?.IsActive(item) ?? false;
+        var icon = depth == 0 || item.Icon is not null;
+        if (item.HasChildren)
+        {
+            var groupId = GroupId(item);
+            var expanded = IsExpanded(item);
+            <button type="button" class="@StyleProvider.NavbarVerticalLink(depth, group: true, active: false, item.Disabled)"
+                    aria-expanded="@(expanded ? "true" : "false")" aria-controls="@groupId" disabled="@item.Disabled"
+                    data-p4b-collapse="@(RendererInfo.IsInteractive ? null : depth == 0 ? CollapseId : string.Empty)"
+                    @onclick="() => ToggleGroup(item)">
+              <div class="@StyleProvider.NavbarVerticalLinkContent()">
+                <div class="@StyleProvider.NavbarVerticalIndicatorWrapper()">
+                  <span class="@StyleProvider.NavbarVerticalIndicator()" aria-hidden="true">@CaretIcon</span>
+                </div>
+                @if (icon && item.Icon is not null)
+                {
+                  <span class="@StyleProvider.NavbarVerticalLinkIcon()" aria-hidden="true">@item.Icon</span>
+                }
+                <span class="@StyleProvider.NavbarVerticalLinkText()">@item.Title</span>
+                @RenderBadge(item, depth)
+              </div>
+            </button>
+            <div class="@StyleProvider.NavbarVerticalParentWrapper(depth)">
+              <ul id="@groupId" class="@(new CssBuilder(StyleProvider.NavbarVerticalSubnav()).AddClass("show", expanded).Build())">
+                @if (depth == 0)
+                {
+                  <li class="@StyleProvider.NavbarVerticalCollapsedTitle()" aria-hidden="true">@item.Title</li>
+                }
+                @foreach (var child in item.Children)
+                {
+                  <li class="@StyleProvider.NavItem()">@RenderItem(child, depth + 1)</li>
+                }
+              </ul>
+            </div>
+        }
+        else
+        {
+            <a class="@StyleProvider.NavbarVerticalLink(depth, group: false, active, item.Disabled)"
+               href="@(item.Disabled ? null : item.Href)" target="@item.Target"
+               aria-current="@(active ? "page" : null)" aria-disabled="@(item.Disabled ? "true" : null)">
+              <div class="@StyleProvider.NavbarVerticalLinkContent()">
+                @if (item.Icon is not null)
+                {
+                  <span class="@StyleProvider.NavbarVerticalLinkIcon()" aria-hidden="true">@item.Icon</span>
+                }
+                @if (depth == 0)
+                {
+                  <span class="@StyleProvider.NavbarVerticalLinkTextWrapper()"><span class="@StyleProvider.NavbarVerticalLinkText()">@item.Title</span></span>
+                }
+                else
+                {
+                  <span class="@StyleProvider.NavbarVerticalLinkText()">@item.Title</span>
+                }
+                @RenderBadge(item, depth)
+              </div>
+            </a>
+        }
+    };
+
+    private RenderFragment? RenderBadge(NavMenuItem item, int depth) => item.Badge is null ? null : __builder =>
+    {
+        <span class="@StyleProvider.NavbarVerticalBadge(item.BadgeColor, depth == 0)">@item.Badge</span>
+    };
+
+    // Inline SVG icons (Font Awesome caret-right and Feather chevrons; MIT/CC BY) so as not to depend on an icon set.
+    private static readonly RenderFragment CaretIcon =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="8" height="12" viewBox="0 0 256 512" fill="currentColor" focusable="false"><path d="M246.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-9.2-9.2-22.9-11.9-34.9-6.9S64 115.1 64 128v256c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l128-128z"></path></svg>;
+
+    private static readonly RenderFragment CollapseIcon =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polyline points="11 17 6 12 11 7"></polyline><polyline points="18 17 13 12 18 7"></polyline></svg>;
+
+    private static readonly RenderFragment ExpandIcon =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>;
+}

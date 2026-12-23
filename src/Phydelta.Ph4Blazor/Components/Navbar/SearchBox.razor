@@ -1,0 +1,100 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@typeparam TItem
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.SearchBox(Navbar))" style="@CombineStyle((string?)null)">
+  <form @ref="_form" class="@StyleProvider.SearchBoxForm()" role="search" method="get" action="@Action"
+        @onsubmit="OnSubmitAsync" @onsubmit:preventDefault="true">
+    <input type="search" id="@InputId" name="@Name" class="@StyleProvider.SearchBoxInput(Pill, Size)"
+           placeholder="@(Placeholder ?? GetText(Ph4TextKeys.SearchBoxPlaceholder))" aria-label="@AriaLabelOrDefault" autocomplete="off" value="@_query" disabled="@IsDisabled"
+           role="combobox" aria-autocomplete="list" aria-expanded="@(_open ? "true" : "false")" aria-controls="@ListId"
+           aria-activedescendant="@(_open && _active >= 0 ? OptionId(_active) : null)"
+           @oninput="OnInputAsync" @onfocus="OnFocusAsync" @onkeydown="OnKeyDownAsync" />
+    <span class="@StyleProvider.SearchBoxIcon()" aria-hidden="true">@SearchIcon</span>
+    @if (!string.IsNullOrEmpty(_query) && !IsStaticRendering)
+    {
+      <button type="button" class="@StyleProvider.SearchBoxDismiss()" aria-label="@(ClearLabel ?? GetText(Ph4TextKeys.SearchBoxDismiss))" @onclick="ClearAsync"></button>
+    }
+  </form>
+  <div @ref="_menu" class="@(new CssBuilder(StyleProvider.SearchBoxMenu()).AddClass("show", _open).Build())">
+    <div class="@StyleProvider.NavbarDropdownScroll()">
+      @if (ShowsEmptyContent)
+      {
+        @EmptyContent
+      }
+      else
+      {
+        <div class="@StyleProvider.SearchBoxList()" id="@ListId" role="listbox" aria-label="@AriaLabelOrDefault">
+          @if (_searching && _total == 0)
+          {
+            <p class="@StyleProvider.SearchBoxStatus()" role="status">@(SearchingText ?? GetText(Ph4TextKeys.SearchBoxSearching))</p>
+          }
+          else if (_searched && _total == 0)
+          {
+            <p class="@StyleProvider.SearchBoxStatus()" role="status">@(NoResultsText ?? GetText(Ph4TextKeys.SearchBoxNoResults))</p>
+          }
+          else if (_total > 0)
+          {
+            @if (ShowCount)
+            {
+              <h6 class="@StyleProvider.SearchBoxCount()" role="status">@CountText(_total)</h6>
+            }
+            var index = 0;
+            for (var g = 0; g < _groups.Count; g++)
+            {
+              var group = _groups[g];
+              if (group.Items.Count == 0)
+              {
+                continue;
+              }
+              var titleId = $"{ListId}-group-{g}";
+              <hr class="@StyleProvider.SearchBoxDivider()" />
+              <div role="group" aria-labelledby="@(group.Title is null ? null : titleId)">
+                @if (group.Title is not null)
+                {
+                  <h6 class="@StyleProvider.SearchBoxGroupTitle()" id="@titleId">@group.Title</h6>
+                }
+                <div class="@StyleProvider.SearchBoxGroup()">
+                  @foreach (var item in group.Items)
+                  {
+                    var position = index++;
+                    var href = ItemHref?.Invoke(item);
+                    var active = position == _active;
+                    if (href is not null)
+                    {
+                      <a class="@StyleProvider.SearchBoxItem(active)" id="@OptionId(position)" role="option" href="@href"
+                         aria-selected="@(active ? "true" : "false")" tabindex="-1" @onclick="() => SelectAsync(item, navigate: false)">@RenderItem(item)</a>
+                    }
+                    else
+                    {
+                      <button type="button" class="@StyleProvider.SearchBoxItem(active)" id="@OptionId(position)" role="option"
+                              aria-selected="@(active ? "true" : "false")" tabindex="-1" @onclick="() => SelectAsync(item, navigate: false)">@RenderItem(item)</button>
+                    }
+                  }
+                </div>
+              </div>
+            }
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+@code {
+    private RenderFragment RenderItem(TItem item) => __builder =>
+    {
+        if (ItemTemplate is not null)
+        {
+            @ItemTemplate(item)
+        }
+        else
+        {
+            @(ItemText?.Invoke(item) ?? item?.ToString())
+        }
+    };
+
+    // Feather magnifier (MIT) in inline SVG.
+    private static readonly RenderFragment SearchIcon =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>;
+}

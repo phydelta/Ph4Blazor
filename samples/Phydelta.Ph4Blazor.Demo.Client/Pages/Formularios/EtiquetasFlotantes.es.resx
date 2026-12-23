@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Etiquetas flotantes · Formularios · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Etiquetas flotantes</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;FloatingLabel&lt;/code&gt; es un &lt;code&gt;FormField&lt;/code&gt; con la etiqueta dentro del control (&lt;code&gt;form-floating&lt;/code&gt;): pone el control antes de la etiqueta y le da el &lt;code&gt;placeholder&lt;/code&gt; que necesita el CSS. Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploSencillo" xml:space="preserve">
+    <value>Ejemplo</value>
+  </data>
+  <data name="EjemploConIcono" xml:space="preserve">
+    <value>Con icono</value>
+  </data>
+  <data name="EjemploValidacion" xml:space="preserve">
+    <value>Validación</value>
+  </data>
+  <data name="EjemploValidacionDescripcion" xml:space="preserve">
+    <value>Las clases las pone el formulario al validar (ver &lt;a href="formularios/validacion"&gt;Validación&lt;/a&gt;); aquí, fijas con &lt;code&gt;Class&lt;/code&gt;.</value>
+  </data>
+  <data name="CampoValido" xml:space="preserve">
+    <value>Campo válido</value>
+  </data>
+  <data name="CampoNoValido" xml:space="preserve">
+    <value>Campo no válido</value>
+  </data>
+  <data name="EjemploAreasDeTexto" xml:space="preserve">
+    <value>Áreas de texto</value>
+  </data>
+  <data name="EjemploSelects" xml:space="preserve">
+    <value>Selects</value>
+  </data>
+  <data name="FuncionaConSelects" xml:space="preserve">
+    <value>Funciona con selects</value>
+  </data>
+  <data name="AbreEsteMenu" xml:space="preserve">
+    <value>Abre este menú</value>
+  </data>
+  <data name="Uno" xml:space="preserve">
+    <value>Uno</value>
+  </data>
+  <data name="Dos" xml:space="preserve">
+    <value>Dos</value>
+  </data>
+  <data name="Tres" xml:space="preserve">
+    <value>Tres</value>
+  </data>
+  <data name="EjemploRejilla" xml:space="preserve">
+    <value>Rejilla</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Contrasena" xml:space="preserve">
+    <value>Contraseña</value>
+  </data>
+  <data name="Comentarios" xml:space="preserve">
+    <value>Comentarios</value>
+  </data>
+  <data name="Ciudad" xml:space="preserve">
+    <value>Ciudad</value>
+  </data>
+</root>

@@ -1,0 +1,9 @@
+@* The script goes before the stylesheets: a synchronous script after a <link> would wait for the stylesheet to load. *@
+<meta name="color-scheme" content="light dark" />
+<ThemeInitScript Nonce="@Nonce" />
+<link rel="stylesheet" href="@(IsRtl ? BootstrapRtl : BootstrapLtr)" data-p4b-href-ltr="@BootstrapLtr" data-p4b-href-rtl="@BootstrapRtl" />
+@if (Options.Value.IncludeCompat)
+{
+  @* A single stylesheet for LTR and RTL (logical properties): it does not need the data-p4b-href-* attributes. *@
+  <link rel="stylesheet" href="@Assets[BootstrapThemeAssets.CompatStylesheet]" />
+}

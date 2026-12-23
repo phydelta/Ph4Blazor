@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Tooltips · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Tooltips</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Tooltip&lt;/code&gt; wraps the element that opens it, without &lt;code&gt;bootstrap.js&lt;/code&gt;: Floating UI positions it, with the arrow facing the element. It opens when the pointer hovers over it or when it receives focus, and it closes when the pointer leaves or with Escape. It requires interactivity: in Static SSR it does not open and the text goes to the browser's native &lt;code&gt;title&lt;/code&gt;.</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Example</value>
+  </data>
+  <data name="EjemploTexto0" xml:space="preserve">
+    <value>Hover over the links below to see tooltips:</value>
+  </data>
+  <data name="EjemploTexto1" xml:space="preserve">
+    <value>Tight pants next level keffiyeh</value>
+  </data>
+  <data name="EjemploTexto2" xml:space="preserve">
+    <value>haven't heard of them. Photo booth beard raw denim letterpress vegan messenger bag stumptown. Farm-to-table seitan, mcsweeney's fixie sustainable quinoa 8-bit american apparel</value>
+  </data>
+  <data name="EjemploTexto3" xml:space="preserve">
+    <value>terry richardson vinyl chambray. Beard stumptown, cardigans banh mi lomo thundercats. Tofu biodiesel williamsburg marfa, four loko mcsweeney's cleanse vegan chambray. A really ironic artisan</value>
+  </data>
+  <data name="EjemploTexto4" xml:space="preserve">
+    <value>, scenester farm-to-table banksy Austin</value>
+  </data>
+  <data name="EjemploTexto5" xml:space="preserve">
+    <value>freegan cred raw denim single-origin coffee viral.</value>
+  </data>
+  <data name="EjemploEnlace1" xml:space="preserve">
+    <value>you probably</value>
+  </data>
+  <data name="EjemploEnlace2" xml:space="preserve">
+    <value>have a</value>
+  </data>
+  <data name="EjemploEnlace3" xml:space="preserve">
+    <value>whatever keytar</value>
+  </data>
+  <data name="EjemploEnlace4" xml:space="preserve">
+    <value>twitter handle</value>
+  </data>
+  <data name="EjemploTooltip1" xml:space="preserve">
+    <value>Default tooltip</value>
+  </data>
+  <data name="EjemploTooltip2" xml:space="preserve">
+    <value>Another tooltip</value>
+  </data>
+  <data name="EjemploTooltip3" xml:space="preserve">
+    <value>Another one here too</value>
+  </data>
+  <data name="EjemploTooltip4" xml:space="preserve">
+    <value>The last tip!</value>
+  </data>
+  <data name="LadoTop" xml:space="preserve">
+    <value>Tooltip on top</value>
+  </data>
+  <data name="LadoDerecha" xml:space="preserve">
+    <value>Tooltip on right</value>
+  </data>
+  <data name="LadoAbajo" xml:space="preserve">
+    <value>Tooltip on bottom</value>
+  </data>
+  <data name="LadoIzquierda" xml:space="preserve">
+    <value>Tooltip on left</value>
+  </data>
+  <data name="TooltipPalabra" xml:space="preserve">
+    <value>Tooltip</value>
+  </data>
+  <data name="Con" xml:space="preserve">
+    <value>with</value>
+  </data>
+  <data name="BotonHtml" xml:space="preserve">
+    <value>Tooltip with HTML</value>
+  </data>
+  <data name="EjemploFondoClaro" xml:space="preserve">
+    <value>Light background</value>
+  </data>
+  <data name="FondoClaroDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Light&lt;/code&gt; uses &lt;code&gt;tooltip-light&lt;/code&gt;, the variant with the theme background. It only changes the background: the text colour is given in the content.</value>
+  </data>
+  <data name="TooltipClaro" xml:space="preserve">
+    <value>Tooltip light</value>
+  </data>
+  <data name="EjemploDisparadores" xml:space="preserve">
+    <value>Triggers and delay</value>
+  </data>
+  <data name="DisparadoresDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Trigger&lt;/code&gt; combines &lt;code&gt;Hover&lt;/code&gt;, &lt;code&gt;Focus&lt;/code&gt; and &lt;code&gt;Click&lt;/code&gt; (by default &lt;code&gt;Hover | Focus&lt;/code&gt;); &lt;code&gt;Delay&lt;/code&gt; and &lt;code&gt;HideDelay&lt;/code&gt;, of type &lt;code&gt;TimeSpan&lt;/code&gt;. A disabled element does not receive events: the wrapper with &lt;code&gt;tabindex="0"&lt;/code&gt; receives them instead.</value>
+  </data>
+  <data name="TextoSoloPuntero" xml:space="preserve">
+    <value>Only on hover</value>
+  </data>
+  <data name="TextoSoloFoco" xml:space="preserve">
+    <value>Only with focus (Tab)</value>
+  </data>
+  <data name="TextoSoloClic" xml:space="preserve">
+    <value>Click to open and close</value>
+  </data>
+  <data name="TextoMedioSegundo" xml:space="preserve">
+    <value>Half a second of delay</value>
+  </data>
+  <data name="TextoBotonDeshabilitado" xml:space="preserve">
+    <value>Disabled button</value>
+  </data>
+  <data name="BotonHover" xml:space="preserve">
+    <value>Hover</value>
+  </data>
+  <data name="BotonFoco" xml:space="preserve">
+    <value>Focus</value>
+  </data>
+  <data name="BotonClic" xml:space="preserve">
+    <value>Click</value>
+  </data>
+  <data name="BotonRetardo" xml:space="preserve">
+    <value>Delay 500 ms</value>
+  </data>
+  <data name="BotonDeshabilitado" xml:space="preserve">
+    <value>Disabled button</value>
+  </data>
+  <data name="EjemploManual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="ManualDescripcion" xml:space="preserve">
+    <value>With &lt;code&gt;TooltipTrigger.Manual&lt;/code&gt; only &lt;code&gt;@bind-Open&lt;/code&gt; (or &lt;code&gt;OpenAsync&lt;/code&gt;/&lt;code&gt;CloseAsync&lt;/code&gt;) opens it. State: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EstadoAbierto" xml:space="preserve">
+    <value>open</value>
+  </data>
+  <data name="EstadoCerrado" xml:space="preserve">
+    <value>closed</value>
+  </data>
+  <data name="TextoDesdeCodigo" xml:space="preserve">
+    <value>Opened from code</value>
+  </data>
+  <data name="Destino" xml:space="preserve">
+    <value>Target</value>
+  </data>
+  <data name="CerrarTooltip" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="AbrirTooltip" xml:space="preserve">
+    <value>Open</value>
+  </data>
+</root>

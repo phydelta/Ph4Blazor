@@ -1,0 +1,201 @@
+@page "/formularios/selector-de-fechas"
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject TimeProvider Reloj
+@inject IStringLocalizer<SelectorDeFechas> Localizador
+
+@* The flatpickr examples with DatePicker, DateRangePicker and DateCalendar, without third-party JavaScript. Without
+   @rendermode: the mode is chosen by the header selector (App.razor). In Static SSR the pickers are drawn as
+   native controls (date, datetime-local, time) that are sent with the form. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<EditForm Model="Input" FormName="fechas" OnSubmit="() => _enviado = true">
+  <div class="row g-3">
+    <div class="col-xl-6">
+      <Ejemplo Titulo="@T["EjemploFecha"]" Codigo="@CodigoFecha">
+        <FormField Label="@T["FechaDeInicio"]" BottomMargin="false">
+          <DatePicker @bind-Value="Input!.Inicio" Format="dd/MM/yyyy" placeholder="@T["FormatoFecha"]" />
+        </FormField>
+      </Ejemplo>
+    </div>
+    <div class="col-xl-6">
+      <Ejemplo Titulo="@T["EjemploHora"]" Codigo="@CodigoHora">
+        <FormField Label="@T["HoraDeInicio"]" BottomMargin="false">
+          <DatePicker @bind-Value="Input!.Hora" Format="HH:mm" placeholder="@T["FormatoHora"]" />
+        </FormField>
+      </Ejemplo>
+    </div>
+    <div class="col-xl-6">
+      <Ejemplo Titulo="@T["EjemploFechaYHora"]" Codigo="@CodigoFechaYHora">
+        <FormField Label="@T["Inicio"]" BottomMargin="false">
+          <DatePicker @bind-Value="Input!.InicioConHora" Mode="DatePickerMode.DateTime" Format="dd/MM/yy HH:mm"
+                      placeholder="@T["FormatoFechaHora"]" />
+        </FormField>
+      </Ejemplo>
+    </div>
+    <div class="col-xl-6">
+      <Ejemplo Titulo="@T["EjemploIntervalo"]" Codigo="@CodigoIntervalo">
+        <FormField Label="@T["EligeElIntervalo"]" BottomMargin="false">
+          <DateRangePicker @bind-Value="Input!.Intervalo" Format="dd/MM/yy" placeholder="@T["FormatoIntervalo"]" />
+        </FormField>
+      </Ejemplo>
+    </div>
+  </div>
+
+  <Ejemplo Titulo="@T["EjemploLimites"]" Codigo="@CodigoLimites">
+    <Descripcion>@T.Html("EjemploLimitesDescripcion")</Descripcion>
+    <ChildContent>
+      <div class="row g-3">
+        <FormField Label="@T["Cita"]" Help="@T["RangoDeFechas", Hoy, Hoy.AddDays(60)]" Class="col-md-6" BottomMargin="false">
+          <DatePicker @bind-Value="Input!.Cita" Min="Hoy" Max="Hoy.AddDays(60)" DisabledDates="Festivos"
+                      ItemDisabled="d => d.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday" />
+        </FormField>
+        <FormField Label="@T["Pequeno"]" Size="Size.Small" Class="col-md-6" BottomMargin="false">
+          <DatePicker @bind-Value="Input!.Pequena" />
+        </FormField>
+      </div>
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploEnLinea"]" Codigo="@CodigoEnLinea">
+    <Descripcion>@T.Html("EjemploEnLineaDescripcion")</Descripcion>
+    <ChildContent>
+      <div class="d-flex flex-wrap gap-3">
+        <DatePicker @bind-Value="Input!.EnLinea" Inline="true" aria-label="@T["FechaEnLinea"]" />
+        <DateRangePicker @bind-Value="Input!.IntervaloEnLinea" Inline="true" aria-label="@T["IntervaloEnLinea"]" />
+      </div>
+      <p class="mt-3 mb-0" role="status">
+        @T["Elegida", Input!.EnLinea?.ToString("D") ?? T["Ninguna"], Intervalo(Input!.IntervaloEnLinea)]
+      </p>
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploOtraCultura"]" Codigo="@CodigoCultura">
+    <Descripcion>@T.Html("EjemploOtraCulturaDescripcion")</Descripcion>
+    <ChildContent>
+      <Ph4Culture Culture="en-US">
+        <FormField Label="@T["Reunion"]" BottomMargin="false">
+          <DatePicker @bind-Value="Input!.Reunion" Mode="DatePickerMode.DateTime" />
+        </FormField>
+      </Ph4Culture>
+    </ChildContent>
+  </Ejemplo>
+
+  <Button Type="ButtonType.Submit" Color="Color.Primary">@T["Enviar"]</Button>
+  @if (_enviado)
+  {
+    <p class="mt-3" role="status">
+      @T["Enviado", Input!.Inicio?.ToString("d") ?? "—", Input!.Hora?.ToString("t") ?? "—", Intervalo(Input!.Intervalo)]
+    </p>
+  }
+</EditForm>
+
+<Ejemplo Titulo="@T["Validacion"]" Codigo="@CodigoValidacion">
+  <Descripcion>@T.Html("EjemploValidacionDescripcion")</Descripcion>
+  <ChildContent>
+    <EditForm Model="Obligatorias" FormName="fechas-validacion" OnValidSubmit="() => _validado = true">
+      <DataAnnotationsValidator />
+      <FormField Label="@T["Fecha"]">
+        <DatePicker @bind-Value="Obligatorias!.Fecha" placeholder="@T["FormatoCorto"]" />
+      </FormField>
+      <FormField Label="@T["FechaYHora"]">
+        <DatePicker @bind-Value="Obligatorias!.FechaYHora" Mode="DatePickerMode.DateTime" placeholder="@T["FormatoCortoHora"]" />
+      </FormField>
+      <FormField Label="@T["Estancia"]">
+        <DateRangePicker @bind-Value="Obligatorias!.Estancia" />
+      </FormField>
+      <Button Type="ButtonType.Submit" Color="Color.Primary">@T["EnviarElFormulario"]</Button>
+      @if (_validado)
+      {
+        <p class="mt-3 mb-0" role="status">@T["FormularioValidoNoGuarda"]</p>
+      }
+    </EditForm>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploCalendario"]" Codigo="@CodigoCalendario">
+  <Descripcion>@T.Html("EjemploCalendarioDescripcion")</Descripcion>
+  <ChildContent>
+    <DateCalendar @bind-Value="_dia" aria-label="@T["CalendarioDeEjemplo"]" />
+    <p class="mt-3 mb-0" role="status">@T["Dia", _dia?.ToString("D") ?? T["Ninguno"]]</p>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(DatePicker<>)" />
+<TablaDeParametros Tipo="typeof(DateRangePicker)" />
+<TablaDeParametros Tipo="typeof(DateCalendar)" />
+
+@code {
+    private const string CodigoFecha = """
+        <FormField Label="Start date">
+          <DatePicker @bind-Value="model.Start" Format="dd/MM/yyyy" placeholder="dd/mm/yyyy" />
+        </FormField>
+        """;
+
+    private const string CodigoHora = """
+        <!-- TimeOnly: time only -->
+        <DatePicker @bind-Value="model.Time" Format="HH:mm" placeholder="hour : minute" />
+        """;
+
+    private const string CodigoFechaYHora = """<DatePicker @bind-Value="model.StartWithTime" Mode="DatePickerMode.DateTime" Format="dd/MM/yy HH:mm" />""";
+
+    private const string CodigoIntervalo = """<DateRangePicker @bind-Value="model.Interval" Format="dd/MM/yy" placeholder="d/m/y to d/m/y" />""";
+
+    private const string CodigoLimites = """
+        <DatePicker @bind-Value="model.Appointment" Min="today" Max="today.AddDays(60)" DisabledDates="holidays"
+                    ItemDisabled="d => d.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday" />
+        """;
+
+    private const string CodigoEnLinea = """
+        <DatePicker @bind-Value="model.Inline" Inline="true" aria-label="Inline date" />
+        <DateRangePicker @bind-Value="model.InlineInterval" Inline="true" aria-label="Inline interval" />
+        """;
+
+    private const string CodigoCultura = """
+        <Ph4Culture Culture="en-US">
+          <DatePicker @bind-Value="model.Meeting" Mode="DatePickerMode.DateTime" />
+        </Ph4Culture>
+        """;
+
+    private const string CodigoValidacion = """
+        <EditForm Model="model" FormName="fechas-validacion" OnValidSubmit="SaveAsync">
+          <DataAnnotationsValidator />
+          <FormField Label="Date"><DatePicker @bind-Value="model.Date" /></FormField>
+          <FormField Label="Stay"><DateRangePicker @bind-Value="model.Stay" /></FormField>
+          <Button Type="ButtonType.Submit" Color="Color.Primary">Submit form</Button>
+        </EditForm>
+        """;
+
+    private const string CodigoCalendario = """<DateCalendar @bind-Value="day" />""";
+
+    [SupplyParameterFromForm(FormName = "fechas")]
+    private DatosDeFechas? Input { get; set; }
+
+    [SupplyParameterFromForm(FormName = "fechas-validacion")]
+    private FechasObligatorias? Obligatorias { get; set; }
+
+    private DateOnly? _dia;
+    private bool _enviado;
+    private bool _validado;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private DateOnly Hoy => DateOnly.FromDateTime(Reloj.GetLocalNow().DateTime);
+
+    // Two sample holidays within the allowed range.
+    private DateOnly[] Festivos => [Hoy.AddDays(7), Hoy.AddDays(14)];
+
+    protected override void OnInitialized()
+    {
+        Input ??= new();
+        Obligatorias ??= new();
+    }
+
+    private string Intervalo(DateRange? intervalo) =>
+        intervalo is { Start: { } inicio } ? T["IntervaloFechas", inicio, intervalo.End?.ToString("d") ?? "…"] : T["Ninguno"];
+}

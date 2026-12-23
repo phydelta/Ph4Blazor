@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Acordeon" xml:space="preserve">
+    <value>Accordion</value>
+  </data>
+  <data name="Alertas" xml:space="preserve">
+    <value>Alerts</value>
+  </data>
+  <data name="Arbol" xml:space="preserve">
+    <value>Tree</value>
+  </data>
+  <data name="Asistente" xml:space="preserve">
+    <value>Wizard</value>
+  </data>
+  <data name="AtajosDeTeclado" xml:space="preserve">
+    <value>Keyboard shortcuts</value>
+  </data>
+  <data name="Autenticacion" xml:space="preserve">
+    <value>Authentication</value>
+  </data>
+  <data name="Avanzados" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="Avatares" xml:space="preserve">
+    <value>Avatars</value>
+  </data>
+  <data name="BarraSuperior" xml:space="preserve">
+    <value>Top bar</value>
+  </data>
+  <data name="Barras" xml:space="preserve">
+    <value>Bar</value>
+  </data>
+  <data name="Basicos" xml:space="preserve">
+    <value>Basic</value>
+  </data>
+  <data name="Botones" xml:space="preserve">
+    <value>Buttons</value>
+  </data>
+  <data name="Calendario" xml:space="preserve">
+    <value>Calendar</value>
+  </data>
+  <data name="DashboardComercio" xml:space="preserve">
+    <value>E-commerce</value>
+  </data>
+  <data name="DashboardCrm" xml:space="preserve">
+    <value>CRM</value>
+  </data>
+  <data name="DashboardProyectos" xml:space="preserve">
+    <value>Projects</value>
+  </data>
+  <data name="Dashboards" xml:space="preserve">
+    <value>Dashboards</value>
+  </data>
+  <data name="Gantt" xml:space="preserve">
+    <value>Gantt</value>
+  </data>
+  <data name="Carrusel" xml:space="preserve">
+    <value>Carousel</value>
+  </data>
+  <data name="CasillasYRadios" xml:space="preserve">
+    <value>Checks and radios</value>
+  </data>
+  <data name="Collapse" xml:space="preserve">
+    <value>Collapse</value>
+  </data>
+  <data name="ComoUsar" xml:space="preserve">
+    <value>How to use</value>
+  </data>
+  <data name="Componentes" xml:space="preserve">
+    <value>Components</value>
+  </data>
+  <data name="Confirmacion" xml:space="preserve">
+    <value>Confirmation</value>
+  </data>
+  <data name="Contenido" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="Controles" xml:space="preserve">
+    <value>Controls</value>
+  </data>
+  <data name="Deslizador" xml:space="preserve">
+    <value>Range slider</value>
+  </data>
+  <data name="DiagramasMermaid" xml:space="preserve">
+    <value>Mermaid diagrams</value>
+  </data>
+  <data name="Diferencias" xml:space="preserve">
+    <value>Diff</value>
+  </data>
+  <data name="Dispersion" xml:space="preserve">
+    <value>Scatter</value>
+  </data>
+  <data name="Disposicion" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="Editor" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="EditorDeCodigo" xml:space="preserve">
+    <value>Code editor</value>
+  </data>
+  <data name="Efectos" xml:space="preserve">
+    <value>Effects</value>
+  </data>
+  <data name="EtiquetasFlotantes" xml:space="preserve">
+    <value>Floating labels</value>
+  </data>
+  <data name="Formularios" xml:space="preserve">
+    <value>Forms</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Graficos" xml:space="preserve">
+    <value>Charts</value>
+  </data>
+  <data name="Grafo" xml:space="preserve">
+    <value>Graph</value>
+  </data>
+  <data name="GruposDeEntrada" xml:space="preserve">
+    <value>Input groups</value>
+  </data>
+  <data name="Iconos" xml:space="preserve">
+    <value>Icons</value>
+  </data>
+  <data name="Utilidades" xml:space="preserve">
+    <value>Utilities</value>
+  </data>
+  <data name="Indicadores" xml:space="preserve">
+    <value>Gauges</value>
+  </data>
+  <data name="Indice" xml:space="preserve">
+    <value>Index</value>
+  </data>
+  <data name="IndiceDeContenidos" xml:space="preserve">
+    <value>Table of contents</value>
+  </data>
+  <data name="Inicio" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Insignias" xml:space="preserve">
+    <value>Badges</value>
+  </data>
+  <data name="Integraciones" xml:space="preserve">
+    <value>Integrations</value>
+  </data>
+  <data name="Interactivos" xml:space="preserve">
+    <value>Interactive</value>
+  </data>
+  <data name="Layout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="Lightbox" xml:space="preserve">
+    <value>Lightbox</value>
+  </data>
+  <data name="LineaDeTiempo" xml:space="preserve">
+    <value>Timeline</value>
+  </data>
+  <data name="Lineas" xml:space="preserve">
+    <value>Line</value>
+  </data>
+  <data name="Listas" xml:space="preserve">
+    <value>Lists</value>
+  </data>
+  <data name="Localizacion" xml:space="preserve">
+    <value>Localization</value>
+  </data>
+  <data name="Mapas" xml:space="preserve">
+    <value>Maps</value>
+  </data>
+  <data name="MapasDeCalor" xml:space="preserve">
+    <value>Heatmaps</value>
+  </data>
+  <data name="MenusDesplegables" xml:space="preserve">
+    <value>Dropdowns</value>
+  </data>
+  <data name="MigasDePan" xml:space="preserve">
+    <value>Breadcrumbs</value>
+  </data>
+  <data name="Modales" xml:space="preserve">
+    <value>Modals</value>
+  </data>
+  <data name="NavsYTabs" xml:space="preserve">
+    <value>Navs and tabs</value>
+  </data>
+  <data name="Offcanvas" xml:space="preserve">
+    <value>Offcanvas</value>
+  </data>
+  <data name="Paginacion" xml:space="preserve">
+    <value>Pagination</value>
+  </data>
+  <data name="PaletaDeOrdenes" xml:space="preserve">
+    <value>Command palette</value>
+  </data>
+  <data name="Personalizacion" xml:space="preserve">
+    <value>Customization</value>
+  </data>
+  <data name="Placeholders" xml:space="preserve">
+    <value>Placeholders</value>
+  </data>
+  <data name="Popovers" xml:space="preserve">
+    <value>Popovers</value>
+  </data>
+  <data name="Progreso" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="Prosa" xml:space="preserve">
+    <value>Prose</value>
+  </data>
+  <data name="QuickGrid" xml:space="preserve">
+    <value>QuickGrid</value>
+  </data>
+  <data name="Radar" xml:space="preserve">
+    <value>Radar</value>
+  </data>
+  <data name="Recursos" xml:space="preserve">
+    <value>Resources</value>
+  </data>
+  <data name="Scrollspy" xml:space="preserve">
+    <value>Scrollspy</value>
+  </data>
+  <data name="SeleccionMultiple" xml:space="preserve">
+    <value>Multiple selection</value>
+  </data>
+  <data name="SelectAvanzado" xml:space="preserve">
+    <value>Advanced select</value>
+  </data>
+  <data name="SelectorDeFechas" xml:space="preserve">
+    <value>Date picker</value>
+  </data>
+  <data name="ShellYNavegacion" xml:space="preserve">
+    <value>Shell and navigation</value>
+  </data>
+  <data name="Sortable" xml:space="preserve">
+    <value>Sortable</value>
+  </data>
+  <data name="Spinners" xml:space="preserve">
+    <value>Spinners</value>
+  </data>
+  <data name="SplitPane" xml:space="preserve">
+    <value>SplitPane</value>
+  </data>
+  <data name="SubidaDeFicheros" xml:space="preserve">
+    <value>File upload</value>
+  </data>
+  <data name="Tablas" xml:space="preserve">
+    <value>Tables</value>
+  </data>
+  <data name="TablasAvanzadas" xml:space="preserve">
+    <value>Advanced tables</value>
+  </data>
+  <data name="TablasBasicas" xml:space="preserve">
+    <value>Basic tables</value>
+  </data>
+  <data name="Tarjetas" xml:space="preserve">
+    <value>Cards</value>
+  </data>
+  <data name="Tartas" xml:space="preserve">
+    <value>Pie</value>
+  </data>
+  <data name="Tema" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Toasts" xml:space="preserve">
+    <value>Toasts</value>
+  </data>
+  <data name="Tooltips" xml:space="preserve">
+    <value>Tooltips</value>
+  </data>
+  <data name="Validacion" xml:space="preserve">
+    <value>Validation</value>
+  </data>
+  <data name="Valoracion" xml:space="preserve">
+    <value>Rating</value>
+  </data>
+  <data name="Velas" xml:space="preserve">
+    <value>Candlestick</value>
+  </data>
+  <data name="VisorAmpliable" xml:space="preserve">
+    <value>Zoom and pan viewer</value>
+  </data>
+  <data name="VistaPreviaDeEnlaces" xml:space="preserve">
+    <value>Link preview</value>
+  </data>
+  <data name="Visualizacion" xml:space="preserve">
+    <value>Data display</value>
+  </data>
+  <data name="Widgets" xml:space="preserve">
+    <value>Widgets</value>
+  </data>
+  <data name="Guia" xml:space="preserve">
+    <value>Guide</value>
+  </data>
+  <data name="Instalacion" xml:space="preserve">
+    <value>Installation</value>
+  </data>
+  <data name="PrimerosPasos" xml:space="preserve">
+    <value>Getting started</value>
+  </data>
+  <data name="PersonalizarEstilos" xml:space="preserve">
+    <value>Customising styles</value>
+  </data>
+  <data name="CrearUnTema" xml:space="preserve">
+    <value>Creating a theme</value>
+  </data>
+  <data name="Kanban" xml:space="preserve">
+    <value>Kanban</value>
+  </data>
+  <data name="Chat" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+  <data name="Correo" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Archivos" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="ModosDeRender" xml:space="preserve">
+    <value>Render modes</value>
+  </data>
+  <data name="Ejemplos" xml:space="preserve">
+    <value>Examples</value>
+  </data>
+  <data name="Apps" xml:space="preserve">
+    <value>Apps</value>
+  </data>
+  <data name="Biblioteca" xml:space="preserve">
+    <value>Library</value>
+  </data>
+</root>

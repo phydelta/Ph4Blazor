@@ -1,0 +1,276 @@
+@page "/apps/calendario"
+@using Phydelta.Ph4Blazor.Integrations.Calendar
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject IStringLocalizer<Calendario> Localizador
+
+@* Calendar app with EventCalendar (package Phydelta.Ph4Blazor.Integrations.Calendar, #36). Without @rendermode: the mode
+   is chosen by the header selector. It requires interactivity: in Static SSR the calendar shows the list of
+   events and the buttons are disabled. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<div class="row g-0 mb-4 align-items-center">
+  <div class="col-5 col-md-6">
+    <h1 class="h4 mb-0 text-body-emphasis fw-bold fs-md-6">
+      <span class="d-block d-md-inline mb-1 text-capitalize">@Hoy.ToString("dddd", Cultura)</span>
+      <span class="px-3 fw-thin text-body-quaternary d-none d-md-inline" aria-hidden="true">|</span>
+      <span>@Hoy.ToString("d MMM, yyyy", Cultura)</span>
+    </h1>
+  </div>
+  <div class="col-7 col-md-6 d-flex justify-content-end gap-2">
+    <Button Variant="ButtonVariant.Link" Color="Color.Body" Class="px-0 me-2 me-md-4" OnClick="SincronizarAsync">@T["Sincronizar"]</Button>
+    <Button Id="calendario-nuevo" Size="Size.Small" OnClick="() => AbrirAlta(null, false)">@T["NuevoEvento"]</Button>
+  </div>
+</div>
+
+<EventCalendar @ref="_calendario" Id="calendario-app" Events="_eventos" @bind-View="_vista" Editable="true" DayMaxEvents="3"
+               Height="800px" OnEventClick="VerEvento" OnDateClick="AltaEnFecha" OnEventDrop="AlCambiar"
+               OnEventResize="AlCambiar" Views="Vistas" />
+
+<p class="mt-3 text-body-tertiary" id="calendario-ultimo-cambio">
+  @T.Html("CambioYVista", _vista, _ultimoCambio ?? "—")
+</p>
+
+<FormCheck @bind-Value="_bloquearFinDeSemana" Label="@T["NoPermitirFinDeSemana"]" />
+
+<h2 class="h4 mt-6">@T["OtrosEjemplos"]</h2>
+
+<Ejemplo Titulo="@T["EventosPorRango"]" Codigo="@CodigoProveedor">
+  <Descripcion>@T.Html("DescripcionRango", RendererInfo.Name)</Descripcion>
+  <ChildContent>
+    <EventCalendar Id="calendario-rango" EventsProvider="peticion => DatosDelCalendario.CargarAsync(peticion, T)" View="CalendarView.Week" Selectable="true"
+                   NowIndicator="true" SlotMinTime="new TimeOnly(8, 0)" SlotMaxTime="new TimeOnly(19, 0)" Height="auto"
+                   OnSelect="AlSeleccionar" OnDatesSet="AlCambiarPeriodo" />
+    <p class="mt-3 mb-0 text-body-tertiary" id="calendario-rango-estado">@(_seleccion ?? T["SeleccionaUnRango"]) · @_periodo</p>
+  </ChildContent>
+</Ejemplo>
+
+@* Event detail. *@
+<Modal Id="calendario-detalle" @bind-Visible="_detalleVisible" Centered="true">
+  @if (_seleccionado is { } evento)
+  {
+    <ModalHeader>
+      <div>
+        <ModalTitle>@evento.Title</ModalTitle>
+        @if ((evento as EventoDeDemo)?.Organizador is { } organizador)
+        {
+          <p class="mb-0 fs-9 mt-1">@T["Por", organizador]</p>
+        }
+      </div>
+    </ModalHeader>
+    <ModalBody Class="fs-9">
+      @if ((evento as EventoDeDemo)?.Descripcion is { } descripcion)
+      {
+        <div class="border-bottom border-translucent pb-3">
+          <h3 class="h5 mb-0 text-body-secondary">@T["Descripcion"]</h3>
+          <p class="mb-0 mt-2">@descripcion</p>
+        </div>
+      }
+      <div class="mt-4">
+        <h3 class="h5 mb-0 text-body-secondary">@T["FechaYHora"]</h3>
+        <p class="mb-1 mt-2">@Cuando(evento)</p>
+      </div>
+      @if ((evento as EventoDeDemo)?.Lugar is { } lugar)
+      {
+        <div class="mt-4 border-top border-translucent pt-3">
+          <h3 class="h5 mb-0 text-body-secondary">@T["Lugar"]</h3>
+          <p class="mb-0 mt-2">@lugar</p>
+        </div>
+      }
+      @if (evento is EventoDeDemo { Programa.Count: > 0 } conPrograma)
+      {
+        <div class="mt-3">
+          <h3 class="h5 mb-0 text-body-secondary">@T["Programa"]</h3>
+          <Timeline Class="mt-2">
+            @foreach (var acto in conPrograma.Programa)
+            {
+              <TimelineItem Title="@acto" />
+            }
+          </Timeline>
+        </div>
+      }
+    </ModalBody>
+    <ModalFooter>
+      @if (!string.IsNullOrEmpty(evento.Url))
+      {
+        <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small" Href="@evento.Url" target="_blank" rel="noopener">@T["AbrirEnlace"]</Button>
+      }
+      <Button Id="calendario-borrar" Variant="ButtonVariant.Neutral" Color="Color.Danger" Size="Size.Small" OnClick="BorrarAsync">@T["Borrar"]</Button>
+      <Button Size="Size.Small" OnClick="() => _detalleVisible = false">@T["Cerrar"]</Button>
+    </ModalFooter>
+  }
+</Modal>
+
+@* Creating an event with the form controls and the library's DatePicker. *@
+<Modal Id="calendario-alta" @bind-Visible="_altaVisible">
+  <EditForm Model="_alta" OnValidSubmit="GuardarAsync">
+    <DataAnnotationsValidator />
+    <ModalHeader>
+      <div>
+        <ModalTitle>@T["Nuevo"]</ModalTitle>
+        <FormRadioGroup @bind-Value="_alta.Tipo" Inline="true" Class="mt-2 mb-0">
+          <FormRadio Value="@("evento")" Label="@T["Evento"]" />
+          <FormRadio Value="@("tarea")" Label="@T["Tarea"]" />
+        </FormRadioGroup>
+      </div>
+    </ModalHeader>
+    <ModalBody>
+      <FloatingLabel Label="@T["Titulo"]">
+        <FormInput @bind-Value="_alta.Titulo" />
+      </FloatingLabel>
+      <FloatingLabel Label="@T["Etiqueta"]">
+        <FormSelect @bind-Value="_alta.Etiqueta">
+          @foreach (var (color, clave) in DatosDelCalendario.Etiquetas)
+          {
+            <option value="@color">@T[clave]</option>
+          }
+        </FormSelect>
+      </FloatingLabel>
+      <FormField Label="@T["Empieza"]">
+        <DatePicker @bind-Value="_alta.Inicio" Mode="@(_alta.TodoElDia ? DatePickerMode.Date : DatePickerMode.DateTime)" />
+      </FormField>
+      <FormField Label="@T["Termina"]">
+        <DatePicker @bind-Value="_alta.Fin" Mode="@(_alta.TodoElDia ? DatePickerMode.Date : DatePickerMode.DateTime)" />
+      </FormField>
+      <FormCheck @bind-Value="_alta.TodoElDia" Label="@T["TodoElDia"]" />
+      <FloatingLabel Label="@T["Descripcion"]" BottomMargin="false">
+        <FormTextArea @bind-Value="_alta.Descripcion" rows="4" />
+      </FloatingLabel>
+    </ModalBody>
+    <ModalFooter>
+      <Button Variant="ButtonVariant.Link" Color="Color.Body" OnClick="() => _altaVisible = false">@T["Descartar"]</Button>
+      <Button Id="calendario-guardar" Type="ButtonType.Submit" Class="px-4">@T["Guardar"]</Button>
+    </ModalFooter>
+  </EditForm>
+</Modal>
+
+<TablaDeParametros Tipo="typeof(EventCalendar)" />
+
+@code {
+    private static readonly CalendarView[] Vistas =
+        [CalendarView.Month, CalendarView.Week, CalendarView.Day, CalendarView.List, CalendarView.ListYear];
+
+    private static System.Globalization.CultureInfo Cultura => System.Globalization.CultureInfo.CurrentCulture;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private EventCalendar? _calendario;
+    private List<CalendarEvent> _eventos = [];
+    private CalendarView _vista = CalendarView.Month;
+    private CalendarEvent? _seleccionado;
+    private bool _detalleVisible;
+    private bool _altaVisible;
+    private AltaDeEvento _alta = new();
+    private string? _ultimoCambio;
+    private bool _bloquearFinDeSemana;
+    private string? _seleccion;
+    private string _periodo = "";
+
+    private static DateTime Hoy => DateTime.Today;
+
+    protected override void OnInitialized() => _eventos = DatosDelCalendario.Eventos(DateOnly.FromDateTime(Hoy), T);
+
+    private void VerEvento(CalendarEventClickEventArgs e)
+    {
+        _seleccionado = e.Event;
+        _detalleVisible = true;
+    }
+
+    private void AltaEnFecha(CalendarDateClickEventArgs e) => AbrirAlta(e.Date, e.AllDay);
+
+    private void AbrirAlta(DateTime? inicio, bool todoElDia)
+    {
+        _alta = new AltaDeEvento { Inicio = inicio ?? DateTime.Today.AddHours(DateTime.Now.Hour + 1), TodoElDia = todoElDia };
+        _altaVisible = true;
+    }
+
+    private async Task GuardarAsync()
+    {
+        var todoElDia = _alta.TodoElDia;
+        var inicio = todoElDia ? _alta.Inicio!.Value.Date : _alta.Inicio!.Value;
+        DateTime? fin = _alta.Fin is { } f && f > inicio ? (todoElDia ? f.Date.AddDays(1) : f) : null;
+        _eventos.Add(new EventoDeDemo
+        {
+            Title = _alta.Tipo == "tarea" ? $"☐ {_alta.Titulo}" : _alta.Titulo!,
+            Start = inicio,
+            End = fin,
+            AllDay = todoElDia,
+            Color = _alta.Etiqueta,
+            Descripcion = _alta.Descripcion,
+        });
+        _altaVisible = false;
+        _ultimoCambio = T["UltimoAlta", _alta.Titulo];
+        if (_calendario is not null)
+        {
+            await _calendario.RefreshEventsAsync();
+        }
+    }
+
+    private async Task BorrarAsync()
+    {
+        if (_seleccionado is { } evento)
+        {
+            _eventos.Remove(evento);
+            _ultimoCambio = T["UltimoBorrado", evento.Title];
+        }
+
+        _detalleVisible = false;
+        if (_calendario is not null)
+        {
+            await _calendario.RefreshEventsAsync();
+        }
+    }
+
+    private void AlCambiar(CalendarEventChangeEventArgs e)
+    {
+        if (_bloquearFinDeSemana && e.Start.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday)
+        {
+            e.Cancel = true;
+            _ultimoCambio = T["UltimoCancelado", e.Event.Title, e.Start.ToString("dddd", Cultura)];
+            return;
+        }
+
+        var accion = e.Kind == CalendarEventChangeKind.Drop ? T["Movido"] : T["Redimensionado"];
+        _ultimoCambio = T["CambioDeEvento", e.Event.Title, accion, e.Start.ToString(e.AllDay ? "d" : "g", Cultura)] +
+            (e.End is { } fin ? $" → {fin.ToString(e.AllDay ? "d" : "g", Cultura)}" : "");
+    }
+
+    private async Task SincronizarAsync()
+    {
+        _eventos = DatosDelCalendario.Eventos(DateOnly.FromDateTime(Hoy), T);
+        _ultimoCambio = T["UltimoSincronizado"];
+        await Task.CompletedTask;
+    }
+
+    private void AlSeleccionar(CalendarSelectEventArgs e) =>
+        _seleccion = e.AllDay
+            ? T["Seleccionado", e.FirstDay.ToString("d", Cultura), e.LastDay.ToString("d", Cultura)]
+            : T["Seleccionado", e.Start.ToString("g", Cultura), e.End.ToString("t", Cultura)];
+
+    private void AlCambiarPeriodo(CalendarDatesSetEventArgs e) => _periodo = T["Periodo", e.Title];
+
+    private static string Cuando(CalendarEvent evento)
+    {
+        if (evento.AllDay)
+        {
+            var primero = evento.StartDate.ToString("D", Cultura);
+            return evento.LastDate > evento.StartDate ? $"{primero} – {evento.LastDate.ToString("D", Cultura)}" : primero;
+        }
+
+        var inicio = evento.Start.ToString("f", Cultura);
+        return evento.End is { } fin ? $"{inicio} – {fin.ToString("f", Cultura)}" : inicio;
+    }
+
+    private const string CodigoProveedor = """
+        <EventCalendar EventsProvider="LoadAsync" View="CalendarView.Week" Selectable="true"
+                       NowIndicator="true" SlotMinTime="new TimeOnly(8, 0)" SlotMaxTime="new TimeOnly(19, 0)" Height="auto"
+                       OnSelect="SelectRange" OnDatesSet="PeriodChanged" />
+
+        @code {
+            async ValueTask<IEnumerable<CalendarEvent>> LoadAsync(CalendarEventsRequest request) =>
+                await api.GetEventsAsync(request.Start, request.End, request.CancellationToken);
+        }
+        """;
+}

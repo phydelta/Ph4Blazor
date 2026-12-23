@@ -1,0 +1,101 @@
+<Project>
+
+  <!--
+    SCSS pipeline of the Phoenix theme (issue #6, docs/styles.md).
+
+    Before the SDK collects the static web assets (ResolveProjectStaticWebAssets), it runs:
+      1. PhoenixNpmCi: `npm ci` only if node_modules is missing or package-lock.json is newer than the last
+         install (node_modules/.package-lock.json).
+      2. PhoenixCompilarScss: scripts/compilar-scss.mjs (Dart Sass + autoprefixer + rtlcss) only if some
+         .scss, the script or the dependencies have changed. It generates wwwroot/css/phoenix*.css (not versioned).
+      3. PhoenixIncluirCss: adds the freshly generated CSS to Content so that it enters as a static web asset
+         (in a clean build it did not exist when the project was evaluated).
+
+    Propiedades:
+      PhoenixSkipScss=true  Does not compile the SCSS (machines without Node). The CSS already in wwwroot/css is used.
+  -->
+
+  <PropertyGroup>
+    <PhoenixSkipScss Condition="'$(PhoenixSkipScss)' == ''">false</PhoenixSkipScss>
+    <_PhoenixScssActivo>false</_PhoenixScssActivo>
+    <_PhoenixScssActivo Condition="'$(PhoenixSkipScss)' != 'true' And '$(DesignTimeBuild)' != 'true' And '$(NoBuild)' != 'true'">true</_PhoenixScssActivo>
+    <_PhoenixNodeModules>$(MSBuildProjectDirectory)/node_modules/</_PhoenixNodeModules>
+    <_PhoenixMarcaNpm>$(_PhoenixNodeModules).package-lock.json</_PhoenixMarcaNpm>
+    <_PhoenixSalidaCss>$(MSBuildProjectDirectory)/wwwroot/css/</_PhoenixSalidaCss>
+    <_PhoenixMensajeSinNode>Phydelta.Ph4Blazor.Themes.Phoenix necesita Node.js (18 o superior) y npm en el PATH para compilar el SCSS del tema. Instálalo (https://nodejs.org; en Alpine: apk add nodejs npm) o compila con -p:PhoenixSkipScss=true para usar el CSS que ya exista en wwwroot/css.</_PhoenixMensajeSinNode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <_PhoenixEntradaNpm Include="$(MSBuildProjectDirectory)/package.json;$(MSBuildProjectDirectory)/package-lock.json" />
+
+    <_PhoenixEntradaScss Include="$(MSBuildProjectDirectory)/Styles/**/*.scss" />
+    <_PhoenixEntradaScss Include="$(MSBuildProjectDirectory)/scripts/compilar-scss.mjs" />
+    <_PhoenixEntradaScss Include="$(MSBuildProjectDirectory)/../Phydelta.Ph4Blazor.Themes.Bootstrap/wwwroot/css/ph4blazor-compat.css" />
+    <_PhoenixEntradaScss Include="@(_PhoenixEntradaNpm)" />
+    <_PhoenixEntradaScss Include="$(_PhoenixMarcaNpm)" />
+
+    <_PhoenixHojaCss Include="phoenix" />
+    <_PhoenixSalidaScss Include="@(_PhoenixHojaCss->'$(_PhoenixSalidaCss)%(Identity).css')" />
+    <_PhoenixSalidaScss Include="@(_PhoenixHojaCss->'$(_PhoenixSalidaCss)%(Identity).min.css')" />
+    <_PhoenixSalidaScss Include="@(_PhoenixHojaCss->'$(_PhoenixSalidaCss)%(Identity).rtl.css')" />
+    <_PhoenixSalidaScss Include="@(_PhoenixHojaCss->'$(_PhoenixSalidaCss)%(Identity).rtl.min.css')" />
+    <_PhoenixSalidaScss Include="@(_PhoenixSalidaScss->'%(FullPath).map')" />
+    <_PhoenixSalidaScss Include="$(MSBuildProjectDirectory)/obj/scss/ph4blazor-compat.css" />
+  </ItemGroup>
+
+  <!-- Fails with a clear message if there is no Node. It is only called from the targets that will really run. -->
+  <Target Name="_PhoenixComprobarNode">
+    <Exec Command="node --version" EchoOff="true" IgnoreExitCode="true" StandardOutputImportance="low"
+          StandardErrorImportance="low" IgnoreStandardErrorWarningFormat="true">
+      <Output TaskParameter="ExitCode" PropertyName="_PhoenixNodeExitCode" />
+    </Exec>
+    <Error Condition="'$(_PhoenixNodeExitCode)' != '0'" Code="P4B0001" Text="$(_PhoenixMensajeSinNode)" />
+  </Target>
+
+  <Target Name="PhoenixNpmCi" Condition="'$(_PhoenixScssActivo)' == 'true'"
+          Inputs="@(_PhoenixEntradaNpm)" Outputs="$(_PhoenixMarcaNpm)">
+    <CallTarget Targets="_PhoenixComprobarNode" />
+    <Message Importance="high" Text="Phydelta.Ph4Blazor.Themes.Phoenix: npm ci (dependencias del pipeline SCSS)" />
+    <!-- npm output must not become MSBuild warnings/errors (TreatWarningsAsErrors). -->
+    <Exec Command="npm ci --no-audit --no-fund" WorkingDirectory="$(MSBuildProjectDirectory)"
+          IgnoreStandardErrorWarningFormat="true" IgnoreExitCode="true" StandardErrorImportance="normal">
+      <Output TaskParameter="ExitCode" PropertyName="_PhoenixNpmExitCode" />
+    </Exec>
+    <Error Condition="'$(_PhoenixNpmExitCode)' != '0'" Code="P4B0002"
+           Text="Phydelta.Ph4Blazor.Themes.Phoenix: falló 'npm ci' (código $(_PhoenixNpmExitCode)). Revisa los mensajes anteriores." />
+    <!-- npm rewrites this file on every install; it is touched so that the marker is always newer. -->
+    <Touch Files="$(_PhoenixMarcaNpm)" AlwaysCreate="true" />
+  </Target>
+
+  <Target Name="PhoenixCompilarScss" Condition="'$(_PhoenixScssActivo)' == 'true'" DependsOnTargets="PhoenixNpmCi"
+          Inputs="@(_PhoenixEntradaScss)" Outputs="@(_PhoenixSalidaScss)">
+    <CallTarget Targets="_PhoenixComprobarNode" />
+    <Exec Command="node scripts/compilar-scss.mjs" WorkingDirectory="$(MSBuildProjectDirectory)"
+          IgnoreStandardErrorWarningFormat="true" IgnoreExitCode="true" StandardOutputImportance="high"
+          StandardErrorImportance="high">
+      <Output TaskParameter="ExitCode" PropertyName="_PhoenixSassExitCode" />
+    </Exec>
+    <Error Condition="'$(_PhoenixSassExitCode)' != '0'" Code="P4B0003"
+           Text="Phydelta.Ph4Blazor.Themes.Phoenix: falló la compilación del SCSS (código $(_PhoenixSassExitCode)). Revisa los mensajes anteriores." />
+    <!-- If the build does not rewrite a file (same content), it must not be left out of date. -->
+    <Touch Files="@(_PhoenixSalidaScss)" />
+  </Target>
+
+  <!-- It always runs (also when PhoenixCompilarScss is up to date): it puts the CSS in Content before
+       DefineStaticWebAssets turns it into static web assets (_content/Phydelta.Ph4Blazor.Themes.Phoenix/css/...). -->
+  <Target Name="PhoenixIncluirCss" BeforeTargets="ResolveProjectStaticWebAssets" DependsOnTargets="PhoenixCompilarScss"
+          Condition="'$(NoBuild)' != 'true'">
+    <Message Condition="'$(PhoenixSkipScss)' == 'true'" Importance="high"
+             Text="Phydelta.Ph4Blazor.Themes.Phoenix: compilación SCSS desactivada (PhoenixSkipScss=true); se usa el CSS existente en wwwroot/css." />
+    <ItemGroup>
+      <Content Remove="wwwroot/css/**" />
+      <Content Include="wwwroot/css/**" />
+    </ItemGroup>
+  </Target>
+
+  <!-- dotnet clean also deletes the generated CSS. -->
+  <Target Name="PhoenixLimpiarCss" AfterTargets="Clean" Condition="'$(PhoenixSkipScss)' != 'true'">
+    <Delete Files="@(_PhoenixSalidaScss)" />
+  </Target>
+
+</Project>

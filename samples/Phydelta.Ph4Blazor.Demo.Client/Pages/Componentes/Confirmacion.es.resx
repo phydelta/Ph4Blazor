@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Diálogo de confirmación · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Diálogo de confirmación</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;ConfirmService.ConfirmAsync(opciones)&lt;/code&gt; abre un diálogo de confirmación sobre &lt;code&gt;ModalService&lt;/code&gt; (lo pinta el mismo &lt;code&gt;&amp;lt;ModalHost /&amp;gt;&lt;/code&gt; del layout) y devuelve &lt;code&gt;true&lt;/code&gt; solo si se confirma: cancelar, el aspa, Escape o el clic en el fondo devuelven &lt;code&gt;false&lt;/code&gt;. Con &lt;code&gt;RequireTypedText&lt;/code&gt; el botón de confirmar no se habilita hasta escribir el texto pedido, como GitHub al borrar un repositorio. Requiere interactividad. Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="UltimoResultado" xml:space="preserve">
+    <value>Último resultado: &lt;strong&gt;{0}&lt;/strong&gt;</value>
+  </data>
+  <data name="Confirmado" xml:space="preserve">
+    <value>confirmado</value>
+  </data>
+  <data name="Cancelado" xml:space="preserve">
+    <value>cancelado</value>
+  </data>
+  <data name="AccionDescartar" xml:space="preserve">
+    <value>Descartar</value>
+  </data>
+  <data name="AccionVaciar" xml:space="preserve">
+    <value>Vaciar la papelera</value>
+  </data>
+  <data name="AccionBorrarPagina" xml:space="preserve">
+    <value>Borrar la página</value>
+  </data>
+  <data name="AccionRetirarFuente" xml:space="preserve">
+    <value>Retirar la fuente</value>
+  </data>
+  <data name="AccionPublicar" xml:space="preserve">
+    <value>Publicar</value>
+  </data>
+  <data name="AccionIngles" xml:space="preserve">
+    <value>Inglés</value>
+  </data>
+  <data name="EjemploSimple" xml:space="preserve">
+    <value>Simple</value>
+  </data>
+  <data name="SimpleDescripcion" xml:space="preserve">
+    <value>Un mensaje y los textos por defecto (localizados). El foco empieza en el botón de cancelar, el seguro.</value>
+  </data>
+  <data name="BotonDescartar" xml:space="preserve">
+    <value>Descartar los cambios</value>
+  </data>
+  <data name="MensajeDescartar" xml:space="preserve">
+    <value>Se perderán los cambios que no has guardado.</value>
+  </data>
+  <data name="EjemploDanger" xml:space="preserve">
+    <value>Danger</value>
+  </data>
+  <data name="DangerDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Color = Color.Danger&lt;/code&gt; para una acción destructiva, con título y textos de los botones propios.</value>
+  </data>
+  <data name="BotonVaciarPapelera" xml:space="preserve">
+    <value>Vaciar la papelera</value>
+  </data>
+  <data name="TituloVaciar" xml:space="preserve">
+    <value>Vaciar la papelera</value>
+  </data>
+  <data name="MensajeVaciar" xml:space="preserve">
+    <value>Se borrarán para siempre los 12 elementos de la papelera.</value>
+  </data>
+  <data name="BotonVaciar" xml:space="preserve">
+    <value>Vaciar</value>
+  </data>
+  <data name="BotonMantener" xml:space="preserve">
+    <value>No, mantenerlos</value>
+  </data>
+  <data name="EjemploExacta" xml:space="preserve">
+    <value>Confirmación escrita exacta</value>
+  </data>
+  <data name="ExactaDescripcion" xml:space="preserve">
+    <value>Borrar una página escribiendo su slug: la comparación por defecto es exacta (&lt;code&gt;StringComparison.Ordinal&lt;/code&gt;), así que &lt;code&gt;Guia-de-estilo&lt;/code&gt; no vale. El foco empieza en el campo; Intro confirma cuando coincide.</value>
+  </data>
+  <data name="BotonBorrarExacta" xml:space="preserve">
+    <value>Borrar la página</value>
+  </data>
+  <data name="TituloBorrarPagina" xml:space="preserve">
+    <value>Borrar la página</value>
+  </data>
+  <data name="MensajeBorrarPagina" xml:space="preserve">
+    <value>Se borrarán la página «Guía de estilo», su historial y sus enlaces entrantes. No se puede deshacer.</value>
+  </data>
+  <data name="BotonBorrarPagina" xml:space="preserve">
+    <value>Borrar la página</value>
+  </data>
+  <data name="EjemploSinMayusculas" xml:space="preserve">
+    <value>Confirmación escrita sin mayúsculas</value>
+  </data>
+  <data name="SinMayusculasDescripcion" xml:space="preserve">
+    <value>Retirar una fuente escribiendo su ruta, sin distinguir mayúsculas (&lt;code&gt;TypedTextComparison = StringComparison.OrdinalIgnoreCase&lt;/code&gt;) y con etiqueta propia.</value>
+  </data>
+  <data name="BotonRetirarRuta" xml:space="preserve">
+    <value>Retirar «{0}»</value>
+  </data>
+  <data name="TituloRetirarFuente" xml:space="preserve">
+    <value>Retirar la fuente</value>
+  </data>
+  <data name="MensajeRetirarFuente" xml:space="preserve">
+    <value>Las páginas que la citan dejarán de enlazarla y se marcarán para revisar.</value>
+  </data>
+  <data name="BotonRetirar" xml:space="preserve">
+    <value>Retirar</value>
+  </data>
+  <data name="EtiquetaRuta" xml:space="preserve">
+    <value>Escribe la ruta {0} (sin distinguir mayúsculas):</value>
+  </data>
+  <data name="EjemploFragmento" xml:space="preserve">
+    <value>Mensaje con RenderFragment</value>
+  </data>
+  <data name="FragmentoDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;MessageContent&lt;/code&gt; admite marcado: listas, negritas, enlaces. Tiene prioridad sobre &lt;code&gt;Message&lt;/code&gt;.</value>
+  </data>
+  <data name="BotonPublicar3" xml:space="preserve">
+    <value>Publicar 3 páginas</value>
+  </data>
+  <data name="TituloPublicar" xml:space="preserve">
+    <value>Publicar las páginas</value>
+  </data>
+  <data name="MensajePublicar" xml:space="preserve">
+    <value>Se publicarán estas páginas y serán visibles para &lt;strong&gt;todos los lectores&lt;/strong&gt;:</value>
+  </data>
+  <data name="PaginaGuia" xml:space="preserve">
+    <value>Guía de estilo</value>
+  </data>
+  <data name="PaginaGlosario" xml:space="preserve">
+    <value>Glosario</value>
+  </data>
+  <data name="PaginaPreguntas" xml:space="preserve">
+    <value>Preguntas frecuentes</value>
+  </data>
+  <data name="BotonPublicar" xml:space="preserve">
+    <value>Publicar</value>
+  </data>
+  <data name="EjemploIdioma" xml:space="preserve">
+    <value>En otro idioma</value>
+  </data>
+  <data name="IdiomaDescripcion" xml:space="preserve">
+    <value>Los textos por defecto salen de los recursos de la librería (castellano e inglés, ADR-007) según la cultura de la aplicación. El diálogo se pinta en el &lt;code&gt;ModalHost&lt;/code&gt; del layout, fuera de cualquier &lt;code&gt;Ph4Culture&lt;/code&gt; de la página: &lt;code&gt;Culture&lt;/code&gt; lo abre en otro idioma.</value>
+  </data>
+  <data name="BotonIngles" xml:space="preserve">
+    <value>Confirmar en inglés</value>
+  </data>
+  <data name="MensajeIngles" xml:space="preserve">
+    <value>Los textos por defecto vienen de los recursos de la librería.</value>
+  </data>
+</root>

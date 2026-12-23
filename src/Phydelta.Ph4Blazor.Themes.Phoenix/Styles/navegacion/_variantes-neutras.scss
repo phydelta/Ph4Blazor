@@ -1,0 +1,70 @@
+// ----------------------------------------------------------------------------
+// Own theme variants for buttons, badges and alerts:
+//   btn-phoenix-*   (ButtonVariant.Neutral): panel background, neutral border and colored text.
+//   badge-phoenix-* (BadgeVariant.Soft):     small caps, soft background, soft border and intense colored text.
+//   alert-phoenix-* (AlertVariant.Neutral):  no background, neutral border and colored text.
+// All with Bootstrap custom properties (--phoenix-btn-*, --phoenix-alert-*), so dark mode comes on its own from
+// the theme colors, which already change with color-mode(dark).
+// ----------------------------------------------------------------------------
+
+$_v: "--#{$prefix}";
+
+// Colors with a neutral variant (the theme ones except light and dark, as PhoenixStyleProvider says).
+$colores-neutros: map-keys(map-remove($theme-colors, "light", "dark"));
+
+// Text of each color: the secondary one is a dark gray, not the medium gray of $secondary.
+@function texto-neutro($color) {
+  @return if($color == "secondary", var(#{$_v}body-highlight-color), var(#{$_v}#{$color}));
+}
+
+// --- Botones btn-phoenix-* -----------------------------------------------------
+@each $color in $colores-neutros {
+  .btn-phoenix-#{$color} {
+    #{$_v}btn-color: #{texto-neutro($color)};
+    #{$_v}btn-bg: var(#{$_v}emphasis-bg);
+    #{$_v}btn-border-color: var(#{$_v}border-color-translucent);
+    #{$_v}btn-hover-color: #{texto-neutro($color)};
+    #{$_v}btn-hover-bg: var(#{$_v}body-highlight-bg);
+    #{$_v}btn-hover-border-color: var(#{$_v}border-color);
+    #{$_v}btn-focus-shadow-rgb: var(#{$_v}#{$color}-rgb);
+    #{$_v}btn-active-color: #{texto-neutro($color)};
+    #{$_v}btn-active-bg: var(#{$_v}secondary-bg);
+    #{$_v}btn-active-border-color: var(#{$_v}border-color);
+    #{$_v}btn-disabled-color: #{texto-neutro($color)};
+    #{$_v}btn-disabled-bg: var(#{$_v}emphasis-bg);
+    #{$_v}btn-disabled-border-color: var(#{$_v}border-color-translucent);
+  }
+}
+
+// --- Insignias badge-phoenix ----------------------------------------------------
+.badge-phoenix {
+  font-size: .75rem;
+  font-weight: $font-weight-bold;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  border: var(#{$_v}border-width) solid transparent;
+
+  // Badges inside titles or buttons: they follow the size of the text around them.
+  h1 &, h2 &, h3 &, h4 &, .btn & {
+    font-size: .75em;
+  }
+}
+
+@each $color in map-keys($theme-colors) {
+  .badge-phoenix-#{$color} {
+    color: var(#{$_v}#{$color}-text-emphasis);
+    background-color: var(#{$_v}#{$color}-bg-subtle);
+    border-color: var(#{$_v}#{$color}-border-subtle);
+  }
+}
+
+// --- Alertas alert-phoenix-* -----------------------------------------------------
+@each $color in map-keys($theme-colors) {
+  .alert-phoenix-#{$color} {
+    #{$_v}alert-color: #{if(index($colores-neutros, $color), texto-neutro($color), var(#{$_v}body-highlight-color))};
+    #{$_v}alert-bg: transparent;
+    #{$_v}alert-border-color: var(#{$_v}border-color);
+    #{$_v}alert-link-color: #{if(index($colores-neutros, $color), texto-neutro($color), var(#{$_v}body-highlight-color))};
+  }
+}

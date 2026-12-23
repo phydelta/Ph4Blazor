@@ -1,0 +1,81 @@
+@page "/layout/personalizacion"
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject IStringLocalizer<Personalizacion> Localizador
+
+@* Theme customization panel (#29): SettingsPanel and SettingToggle. The real demo panel is in MainLayout
+   (floating button "Personalizar"). It is opened with the query parameter ?ajustes=true, so that it also works without
+   interactivity: then the controls are handled by the theme script (ThemeInitScript) and the page reloads when
+   changing the navigation. *@
+
+<PageHeader Title="@T["Titulo"]" DocumentTitle="@T["TituloDelDocumento"]"
+            Subtitle="@T["Subtitulo"]"
+            BreadcrumbItems="Ruta">
+  <Actions>
+    <Button Href="layout/barra-superior" Variant="ButtonVariant.Subtle" Color="Color.Secondary">@T["BarraSuperior"]</Button>
+    <Button Href="@Navigation.GetUriWithQueryParameter("ajustes", true)" Color="Color.Primary">@T["AbrirElPanel"]</Button>
+  </Actions>
+</PageHeader>
+
+<Ejemplo Titulo="SettingsPanel" Codigo="@CodigoPanel">
+  <Descripcion>@T.Html("DescripcionPanel")</Descripcion>
+  <ChildContent>
+    <Button Href="@Navigation.GetUriWithQueryParameter("ajustes", true)" Color="Color.Primary">@T["AbrirElPanelDeLaDemo"]</Button>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TextosYSecciones"]" Codigo="@CodigoTextos">
+  <Descripcion>@T.Html("DescripcionTextos")</Descripcion>
+  <ChildContent>
+    <Button Href="@Navigation.GetUriWithQueryParameter("ejemplo", true)" Variant="ButtonVariant.Subtle" Color="Color.Primary">
+      @T["AbrirElPanelConOtrosTextos"]
+    </Button>
+    <SettingsPanel Id="settings-offcanvas-en" ShowRtl="false" ShowNavigationType="false"
+                   ShowVerticalNavbarAppearance="false" Visible="Ejemplo == true"
+                   Title="@T["EtiquetaTitulo"]" Subtitle="@T["EtiquetaSubtitulo"]" CloseLabel="@T["EtiquetaCerrar"]"
+                   ResetText="@T["EtiquetaRestablecer"]" ColorSchemeText="@T["EtiquetaEsquema"]"
+                   LightText="@T["EtiquetaClaro"]" DarkText="@T["EtiquetaOscuro"]" AutoText="@T["EtiquetaAutomatico"]"
+                   TopNavbarShapeText="@T["EtiquetaFormaBarra"]" TopNavbarAppearanceText="@T["EtiquetaAparienciaBarra"]"
+                   DefaultOptionText="@T["EtiquetaPredeterminado"]" DarkerText="@T["EtiquetaMasOscura"]"
+                   SlimText="@T["EtiquetaCompacta"]" TopNavbarShapeUnavailableText="@T["EtiquetaFormaNoDisponible"]"
+                   CloseHref="@Navigation.GetUriWithQueryParameter("ejemplo", (bool?)null)">
+      <div class="p-3 border border-translucent rounded-3">
+        <h5 class="mb-1">@T["SeccionPropia"]</h5>
+        <p class="mb-0 fs-9 text-body-tertiary">@T["SeccionPropiaDescripcion"]</p>
+      </div>
+    </SettingsPanel>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(SettingsPanel)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private BreadcrumbItemModel[] Ruta => [new(T["Inicio"], "/"), new(T["Layout"]), new(T["Personalizacion"])];
+
+
+    [Inject] private NavigationManager Navigation { get; set; } = default!;
+
+    [SupplyParameterFromQuery(Name = "ejemplo")] private bool? Ejemplo { get; set; }
+
+    private const string CodigoPanel = """
+        @* In the layout: floating button and panel. With ?settings=true it also opens without interactivity. *@
+        <SettingsPanel ShowToggle Visible="Settings == true"
+                       ToggleHref="@Navigation.GetUriWithQueryParameter("settings", true)"
+                       CloseHref="@Navigation.GetUriWithQueryParameter("settings", (bool?)null)" />
+
+        @code {
+            [SupplyParameterFromQuery(Name = "settings")] bool? Settings { get; set; }
+        }
+        """;
+
+    private const string CodigoTextos = """
+        <SettingsPanel Id="settings-offcanvas-en" ShowRtl="false" ShowNavigationType="false"
+                       ShowVerticalNavbarAppearance="false" @bind-Visible="open"
+                       Title="Theme Customizer" ResetText="Reset" LightText="Light" DarkText="Dark">
+          <div class="p-3 border rounded-3">Custom section</div>
+        </SettingsPanel>
+        """;
+}

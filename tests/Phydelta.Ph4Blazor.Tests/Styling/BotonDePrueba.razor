@@ -1,0 +1,14 @@
+@* Test component that follows the Ph4ComponentBase contract: IStyleProvider classes + the consumer's Class/Style. *@
+@inherits Ph4ComponentBase
+
+<button @attributes="AdditionalAttributes" type="button" id="@Id" class="@CombineClass(StyleProvider.Button(Variant, Color, Size))"
+        style="@CombineStyle(new StyleBuilder().AddStyle("min-width", "6rem"))">
+  @ChildContent
+</button>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public ButtonVariant Variant { get; set; }
+    [Parameter] public Color Color { get; set; } = Color.Primary;
+    [Parameter] public Size Size { get; set; }
+}

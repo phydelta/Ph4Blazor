@@ -1,0 +1,64 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.ErrorPage())" style="@CombineStyle((string?)null)">
+  <div class="@StyleProvider.ErrorPageRow(FullHeight)">
+    <div class="@StyleProvider.ErrorPageColumn()">
+      <div class="@StyleProvider.ErrorPageContent()">
+        @if (Illustration is not null || ImageSrc is not null || DarkImageSrc is not null)
+        {
+          <div class="@StyleProvider.ErrorPageIllustration()">
+            @if (Illustration is not null)
+            {
+              @Illustration
+            }
+            else
+            {
+              @if (ImageSrc is not null)
+              {
+                <img src="@ImageSrc" alt="" width="400" class="@StyleProvider.ErrorPageIllustrationImage(dark: false)" />
+              }
+              @if (DarkImageSrc is not null)
+              {
+                <img src="@DarkImageSrc" alt="" width="540" class="@StyleProvider.ErrorPageIllustrationImage(dark: true)" />
+              }
+            }
+          </div>
+        }
+        <div class="@StyleProvider.ErrorPageBody()">
+          @if (CodeImageSrc is not null)
+          {
+            <img src="@CodeImageSrc" alt="@CodeText" class="@StyleProvider.ErrorPageCodeImage(dark: false)" />
+            @if (CodeImageDarkSrc is not null)
+            {
+              <img src="@CodeImageDarkSrc" alt="@CodeText" class="@StyleProvider.ErrorPageCodeImage(dark: true)" />
+            }
+          }
+          else if (StatusCode is not null)
+          {
+            <p class="@StyleProvider.ErrorPageCode()">@StatusCode</p>
+          }
+          <h1 class="@StyleProvider.ErrorPageTitle()">@EffectiveTitle</h1>
+          <p class="@StyleProvider.ErrorPageMessage()">
+            @if (ChildContent is not null)
+            {
+              @ChildContent
+            }
+            else
+            {
+              @EffectiveMessage
+            }
+          </p>
+          @if (Actions is not null)
+          {
+            @Actions
+          }
+          else if (HomeHref is not null)
+          {
+            <a class="@StyleProvider.ErrorPageAction()" href="@HomeHref">@(HomeText ?? GetText(Ph4TextKeys.ErrorPageHome))</a>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

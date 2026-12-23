@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Titulo" xml:space="preserve">
+    <value>Parámetros de &lt;code&gt;{0}&lt;/code&gt;</value>
+  </data>
+  <data name="Parametro" xml:space="preserve">
+    <value>Parámetro</value>
+  </data>
+  <data name="Tipo" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="PorDefecto" xml:space="preserve">
+    <value>Por defecto</value>
+  </data>
+  <data name="Descripcion" xml:space="preserve">
+    <value>Descripción</value>
+  </data>
+  <data name="Obligatorio" xml:space="preserve">
+    <value>obligatorio</value>
+  </data>
+  <data name="CapturaAtributos" xml:space="preserve">
+    <value>Recoge los atributos que no son parámetros.</value>
+  </data>
+  <data name="Comunes" xml:space="preserve">
+    <value>Además, los parámetros comunes de todos los componentes (&lt;code&gt;Ph4ComponentBase&lt;/code&gt;): &lt;code&gt;{0}&lt;/code&gt;.</value>
+  </data>
+</root>

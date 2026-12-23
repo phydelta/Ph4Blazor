@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Navs y tabs · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Navs y tabs</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Nav&lt;/code&gt; y &lt;code&gt;NavItem&lt;/code&gt; para navegación (enlaces con &lt;code&gt;Href&lt;/code&gt;, activos a mano o según la URL con &lt;code&gt;Match&lt;/code&gt;) y &lt;code&gt;Tabs&lt;/code&gt;/&lt;code&gt;TabPanel&lt;/code&gt; para pestañas con el patrón ARIA (flechas, Inicio y Fin). En Static SSR los enlaces funcionan y las pestañas no activas y los &lt;code&gt;NavItem&lt;/code&gt; con &lt;code&gt;OnClick&lt;/code&gt; se deshabilitan. Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="Navs" xml:space="preserve">
+    <value>Navs</value>
+  </data>
+  <data name="Tabs" xml:space="preserve">
+    <value>Tabs</value>
+  </data>
+  <data name="Activo" xml:space="preserve">
+    <value>Activo</value>
+  </data>
+  <data name="Enlace" xml:space="preserve">
+    <value>Enlace</value>
+  </data>
+  <data name="Deshabilitado" xml:space="preserve">
+    <value>Deshabilitado</value>
+  </data>
+  <data name="EnlaceMuyLargo" xml:space="preserve">
+    <value>Enlace mucho más largo</value>
+  </data>
+  <data name="EjemploHorizontal" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="EjemploVertical" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="EjemploPills" xml:space="preserve">
+    <value>Pills</value>
+  </data>
+  <data name="EjemploRelleno" xml:space="preserve">
+    <value>Relleno y justificado</value>
+  </data>
+  <data name="EjemploBotones" xml:space="preserve">
+    <value>Botones</value>
+  </data>
+  <data name="BotonesDescripcion" xml:space="preserve">
+    <value>Sin &lt;code&gt;Href&lt;/code&gt;, &lt;code&gt;NavItem&lt;/code&gt; es un botón con &lt;code&gt;OnClick&lt;/code&gt;. Vista: &lt;strong&gt;{0}&lt;/strong&gt;. En Static SSR el clic no llegaría nunca, así que los botones se renderizan deshabilitados.</value>
+  </data>
+  <data name="VistaDia" xml:space="preserve">
+    <value>Día</value>
+  </data>
+  <data name="VistaSemana" xml:space="preserve">
+    <value>Semana</value>
+  </data>
+  <data name="VistaMes" xml:space="preserve">
+    <value>Mes</value>
+  </data>
+  <data name="EjemploActivoSegunUrl" xml:space="preserve">
+    <value>Activo según la URL</value>
+  </data>
+  <data name="ActivoSegunUrlDescripcion" xml:space="preserve">
+    <value>Con &lt;code&gt;Match&lt;/code&gt; el elemento se marca activo (y con &lt;code&gt;aria-current="page"&lt;/code&gt;) cuando la URL coincide, como el &lt;code&gt;NavLink&lt;/code&gt; de Blazor.</value>
+  </data>
+  <data name="Componentes" xml:space="preserve">
+    <value>Componentes</value>
+  </data>
+  <data name="NavNavsYTabs" xml:space="preserve">
+    <value>Navs y tabs</value>
+  </data>
+  <data name="NavAcordeon" xml:space="preserve">
+    <value>Acordeón</value>
+  </data>
+  <data name="NavCollapse" xml:space="preserve">
+    <value>Collapse</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Ejemplo básico</value>
+  </data>
+  <data name="TabsBasicoDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;@bind-ActiveTab&lt;/code&gt; con el &lt;code&gt;Name&lt;/code&gt; de cada panel. Activa: &lt;strong&gt;{0}&lt;/strong&gt;. Prueba las flechas, Inicio y Fin con el foco en una pestaña.</value>
+  </data>
+  <data name="IrAContactDesdeFuera" xml:space="preserve">
+    <value>Ir a Contacto desde fuera</value>
+  </data>
+  <data name="TabInicio" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="TabPerfil" xml:space="preserve">
+    <value>Perfil</value>
+  </data>
+  <data name="TabContacto" xml:space="preserve">
+    <value>Contacto</value>
+  </data>
+  <data name="PanelInicio" xml:space="preserve">
+    <value>Denim crudo, de esos que quizá no conoces, pantalones cortos vaqueros de Austin. Tofu de tienda de barrio, sintetizador retro y dieta de limpieza. Bigote clásico tempor, vegano de Williamsburg y Helvetica. Reprehenderit con keffiyeh retro y un sintetizador atrapasueños.</value>
+  </data>
+  <data name="PanelPerfil" xml:space="preserve">
+    <value>Food truck fixie de proximidad, café de origen único y calamar de McSweeney's en Marfa. Exercitation +1 labore velit, blog sartorial, mallas PBR de nueva generación al estilo Wes Anderson, four loko artesanal de la granja a la mesa y cerveza artesanal twee.</value>
+  </data>
+  <data name="PanelContacto" xml:space="preserve">
+    <value>Mixtape de Etsy y gafas wayfarer, tofu ético al estilo Wes Anderson antes de agotarse, lomo ecológico de McSweeney's, riñonera retro lo-fi de la granja a la mesa y readymade. Bolso mensajero gentrificado, pitchfork tatuado y cerveza artesanal.</value>
+  </data>
+  <data name="EjemploVariantes" xml:space="preserve">
+    <value>Variantes</value>
+  </data>
+  <data name="VariantesDescripcion" xml:space="preserve">
+    <value>Pestañas (&lt;code&gt;nav-tabs&lt;/code&gt;, por defecto), cápsulas y cápsulas segmentadas (&lt;code&gt;NavVariant.Segmented&lt;/code&gt;), con una pestaña deshabilitada que las flechas saltan.</value>
+  </data>
+  <data name="TabUno" xml:space="preserve">
+    <value>Uno</value>
+  </data>
+  <data name="TabDos" xml:space="preserve">
+    <value>Dos</value>
+  </data>
+  <data name="TabDeshabilitada" xml:space="preserve">
+    <value>Deshabilitada</value>
+  </data>
+  <data name="TabCuatro" xml:space="preserve">
+    <value>Cuatro</value>
+  </data>
+  <data name="PanelPrimerPanel" xml:space="preserve">
+    <value>Primer panel ({0}).</value>
+  </data>
+  <data name="PanelSegundoPanel" xml:space="preserve">
+    <value>Segundo panel ({0}).</value>
+  </data>
+  <data name="PanelNoActivable" xml:space="preserve">
+    <value>No se puede activar.</value>
+  </data>
+  <data name="PanelCuartoPanel" xml:space="preserve">
+    <value>Cuarto panel ({0}).</value>
+  </data>
+  <data name="EjemploVerticalPestanas" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="TabMensajes" xml:space="preserve">
+    <value>Mensajes</value>
+  </data>
+  <data name="TabAjustes" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="ContenidoPestana" xml:space="preserve">
+    <value>Este es un contenido de ejemplo asociado a la pestaña {0}.</value>
+  </data>
+  <data name="ColumnaDescripcion" xml:space="preserve">
+    <value>Lista en columna junto a los paneles; las flechas arriba y abajo cambian de pestaña.</value>
+  </data>
+  <data name="EjemploCargaPerezosa" xml:space="preserve">
+    <value>Carga perezosa</value>
+  </data>
+  <data name="CargaPerezosaDescripcion" xml:space="preserve">
+    <value>Con &lt;code&gt;Lazy&lt;/code&gt; un panel no se renderiza hasta que se abre por primera vez (el segundo no está en el DOM hasta entonces); con &lt;code&gt;KeepAlive="false"&lt;/code&gt; solo está en el DOM mientras está activo y su estado se pierde al salir.</value>
+  </data>
+  <data name="TabPrimero" xml:space="preserve">
+    <value>Primero</value>
+  </data>
+  <data name="TabSegundoPerezoso" xml:space="preserve">
+    <value>Segundo (perezoso)</value>
+  </data>
+  <data name="TabTerceroSinKeepAlive" xml:space="preserve">
+    <value>Tercero (sin KeepAlive)</value>
+  </data>
+  <data name="PanelPrimeroTexto" xml:space="preserve">
+    <value>Escribe algo, cambia de pestaña y vuelve: se conserva.</value>
+  </data>
+  <data name="TextoPrimerPanel" xml:space="preserve">
+    <value>Texto del primer panel</value>
+  </data>
+  <data name="PanelSegundoTexto" xml:space="preserve">
+    <value>Renderizado al abrirlo por primera vez.</value>
+  </data>
+  <data name="PanelTerceroTexto" xml:space="preserve">
+    <value>Escribe algo, cambia de pestaña y vuelve: se pierde.</value>
+  </data>
+  <data name="TextoTercerPanel" xml:space="preserve">
+    <value>Texto del tercer panel</value>
+  </data>
+  <data name="Ejemplo" xml:space="preserve">
+    <value>Ejemplo</value>
+  </data>
+</root>

@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Projects dashboard · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Projects dashboard</value>
+  </data>
+  <data name="Subtitulo" xml:space="preserve">
+    <value>Milestones, tasks and team activity at a glance. Sample data, no backend.</value>
+  </data>
+  <data name="VerPlan" xml:space="preserve">
+    <value>View plan</value>
+  </data>
+  <data name="Numero" xml:space="preserve">
+    <value>{0:N0}</value>
+  </data>
+  <data name="Porcentaje" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+  <data name="ProyectosActivos" xml:space="preserve">
+    <value>Projects</value>
+  </data>
+  <data name="TareasTotales" xml:space="preserve">
+    <value>Tasks</value>
+  </data>
+  <data name="ProyectosRetrasados" xml:space="preserve">
+    <value>Delayed</value>
+  </data>
+  <data name="Personas" xml:space="preserve">
+    <value>People</value>
+  </data>
+  <data name="Hitos" xml:space="preserve">
+    <value>Milestones</value>
+  </data>
+  <data name="HitosSubtitulo" xml:space="preserve">
+    <value>Key dates of the online shop project</value>
+  </data>
+  <data name="HitoDiseno" xml:space="preserve">
+    <value>Design signed off</value>
+  </data>
+  <data name="HitoDisenoTexto" xml:space="preserve">
+    <value>Mock-ups and design system approved by the client.</value>
+  </data>
+  <data name="HitoBeta" xml:space="preserve">
+    <value>Public beta</value>
+  </data>
+  <data name="HitoBetaTexto" xml:space="preserve">
+    <value>First version open to a group of real customers.</value>
+  </data>
+  <data name="HitoLanzamiento" xml:space="preserve">
+    <value>Launch</value>
+  </data>
+  <data name="HitoLanzamientoTexto" xml:space="preserve">
+    <value>Go live with payments and order tracking.</value>
+  </data>
+  <data name="Retrospectiva" xml:space="preserve">
+    <value>Sprint retrospective</value>
+  </data>
+  <data name="RetrospectivaTexto" xml:space="preserve">
+    <value>Review what went well and what to improve. Meeting on {0}, in the big room.</value>
+  </data>
+  <data name="Apuntarse" xml:space="preserve">
+    <value>Join</value>
+  </data>
+  <data name="Apuntado" xml:space="preserve">
+    <value>You are in</value>
+  </data>
+  <data name="Incidencias" xml:space="preserve">
+    <value>Issues</value>
+  </data>
+  <data name="IncidenciasSubtitulo" xml:space="preserve">
+    <value>{0:N0} open issues by type</value>
+  </data>
+  <data name="IncidenciaError" xml:space="preserve">
+    <value>Bug</value>
+  </data>
+  <data name="IncidenciaFuncionalidad" xml:space="preserve">
+    <value>Feature</value>
+  </data>
+  <data name="IncidenciaMejora" xml:space="preserve">
+    <value>Improvement</value>
+  </data>
+  <data name="IncidenciaDocumentacion" xml:space="preserve">
+    <value>Documentation</value>
+  </data>
+  <data name="AriaIncidencias" xml:space="preserve">
+    <value>Doughnut chart: open issues by type</value>
+  </data>
+  <data name="Burndown" xml:space="preserve">
+    <value>Sprint burndown</value>
+  </data>
+  <data name="BurndownSubtitulo" xml:space="preserve">
+    <value>Remaining tasks at the end of each day</value>
+  </data>
+  <data name="Real" xml:space="preserve">
+    <value>Actual</value>
+  </data>
+  <data name="Ideal" xml:space="preserve">
+    <value>Ideal</value>
+  </data>
+  <data name="Dia" xml:space="preserve">
+    <value>Day {0}</value>
+  </data>
+  <data name="AriaBurndown" xml:space="preserve">
+    <value>Line chart: remaining tasks per day compared to the ideal line</value>
+  </data>
+  <data name="Pendientes" xml:space="preserve">
+    <value>To-do list</value>
+  </data>
+  <data name="PorHacer.One" xml:space="preserve">
+    <value>{0} to do</value>
+  </data>
+  <data name="PorHacer.Other" xml:space="preserve">
+    <value>{0} to do</value>
+  </data>
+  <data name="PendienteRevisarDiseno" xml:space="preserve">
+    <value>Review the checkout design</value>
+  </data>
+  <data name="PendientePruebasPago" xml:space="preserve">
+    <value>Test card payments</value>
+  </data>
+  <data name="PendienteDocumentarApi" xml:space="preserve">
+    <value>Document the orders API</value>
+  </data>
+  <data name="PendientePlanificarSprint" xml:space="preserve">
+    <value>Plan the next sprint</value>
+  </data>
+  <data name="PendienteActualizarDependencias" xml:space="preserve">
+    <value>Update dependencies</value>
+  </data>
+  <data name="PendientePresentacion" xml:space="preserve">
+    <value>Prepare the client demo</value>
+  </data>
+  <data name="EtiquetaDiseno" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="EtiquetaUrgente" xml:space="preserve">
+    <value>Urgent</value>
+  </data>
+  <data name="EtiquetaDocumentacion" xml:space="preserve">
+    <value>Docs</value>
+  </data>
+  <data name="EtiquetaReunion" xml:space="preserve">
+    <value>Meeting</value>
+  </data>
+  <data name="EtiquetaMantenimiento" xml:space="preserve">
+    <value>Maintenance</value>
+  </data>
+  <data name="EtiquetaCliente" xml:space="preserve">
+    <value>Client</value>
+  </data>
+  <data name="VenceHoy" xml:space="preserve">
+    <value>Due today</value>
+  </data>
+  <data name="VenceManana" xml:space="preserve">
+    <value>Due tomorrow</value>
+  </data>
+  <data name="VenceEn.One" xml:space="preserve">
+    <value>Due in {0} day</value>
+  </data>
+  <data name="VenceEn.Other" xml:space="preserve">
+    <value>Due in {0} days</value>
+  </data>
+  <data name="VencidaHace.One" xml:space="preserve">
+    <value>Overdue by {0} day</value>
+  </data>
+  <data name="VencidaHace.Other" xml:space="preserve">
+    <value>Overdue by {0} days</value>
+  </data>
+  <data name="ActividadReciente" xml:space="preserve">
+    <value>Recent activity</value>
+  </data>
+  <data name="ActividadCompletoTarea" xml:space="preserve">
+    <value>Completed a task in {0}.</value>
+  </data>
+  <data name="ActividadAbrioIncidencia" xml:space="preserve">
+    <value>Opened a bug in {0}.</value>
+  </data>
+  <data name="ActividadComento" xml:space="preserve">
+    <value>Commented on the weekly report in {0}.</value>
+  </data>
+  <data name="ActividadCerroProyecto" xml:space="preserve">
+    <value>Closed {0}.</value>
+  </data>
+  <data name="ActividadPausoProyecto" xml:space="preserve">
+    <value>Put {0} on hold.</value>
+  </data>
+  <data name="HaceMinutos.One" xml:space="preserve">
+    <value>{0} minute ago</value>
+  </data>
+  <data name="HaceMinutos.Other" xml:space="preserve">
+    <value>{0} minutes ago</value>
+  </data>
+  <data name="HaceHoras.One" xml:space="preserve">
+    <value>{0} hour ago</value>
+  </data>
+  <data name="HaceHoras.Other" xml:space="preserve">
+    <value>{0} hours ago</value>
+  </data>
+  <data name="HaceDias.One" xml:space="preserve">
+    <value>{0} day ago</value>
+  </data>
+  <data name="HaceDias.Other" xml:space="preserve">
+    <value>{0} days ago</value>
+  </data>
+  <data name="Resumen" xml:space="preserve">
+    <value>Projects summary</value>
+  </data>
+  <data name="ResumenSubtitulo" xml:space="preserve">
+    <value>Team, progress and deadline of every project</value>
+  </data>
+  <data name="BuscarProyectos" xml:space="preserve">
+    <value>Search projects</value>
+  </data>
+  <data name="ColumnaProyecto" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="ColumnaEquipo" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="ColumnaTareas" xml:space="preserve">
+    <value>Tasks</value>
+  </data>
+  <data name="ColumnaProgreso" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="ColumnaEstado" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="ColumnaFechaLimite" xml:space="preserve">
+    <value>Deadline</value>
+  </data>
+  <data name="ProgresoDe" xml:space="preserve">
+    <value>Progress of {0}</value>
+  </data>
+  <data name="EstadoEnCurso" xml:space="preserve">
+    <value>In progress</value>
+  </data>
+  <data name="EstadoRetrasado" xml:space="preserve">
+    <value>Delayed</value>
+  </data>
+  <data name="EstadoTerminado" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="EstadoEnPausa" xml:space="preserve">
+    <value>On hold</value>
+  </data>
+  <data name="ProyectoTienda" xml:space="preserve">
+    <value>Online shop</value>
+  </data>
+  <data name="ProyectoAppMovil" xml:space="preserve">
+    <value>Mobile app</value>
+  </data>
+  <data name="ProyectoMigracion" xml:space="preserve">
+    <value>Cloud migration</value>
+  </data>
+  <data name="ProyectoIntranet" xml:space="preserve">
+    <value>New intranet</value>
+  </data>
+  <data name="ProyectoMarca" xml:space="preserve">
+    <value>Brand refresh</value>
+  </data>
+  <data name="ProyectoInformes" xml:space="preserve">
+    <value>Sales reports</value>
+  </data>
+  <data name="ProyectoSoporte" xml:space="preserve">
+    <value>Support portal</value>
+  </data>
+</root>

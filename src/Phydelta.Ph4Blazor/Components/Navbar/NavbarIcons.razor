@@ -1,0 +1,9 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@* Not IsFixed: when the bar's shape changes (theme), the widgets are re-rendered with their narrow variant. *@
+<CascadingValue Value="this">
+  <ul @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.NavbarIcons())" style="@CombineStyle((string?)null)">
+    @ChildContent
+  </ul>
+</CascadingValue>

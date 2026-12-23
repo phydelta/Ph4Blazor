@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="444" height="358" viewBox="0 0 444 358">
+<!-- Ilustración de tarea terminada (sesión cerrada, alta completada). Tema claro. Dibujo propio de la demo de Ph4Blazor (#120), licencia MIT. -->
+<ellipse cx="222" cy="190" rx="190" ry="150" fill="#e8eefc"/>
+<path d="M60 300 C140 300 120 230 200 240" fill="none" stroke="#9fa6bc" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/>
+<path d="M200 230 L390 70 L300 290 L255 220 Z" fill="#3874ff" stroke="#31374a" stroke-width="7" stroke-linejoin="round"/>
+<path d="M200 230 L255 220 L390 70 Z" fill="#a9c2ff" stroke="#31374a" stroke-width="7" stroke-linejoin="round"/>
+<path d="M255 220 L262 290 L300 290" fill="#3874ff" stroke="#31374a" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="110" cy="110" r="44" fill="#25b003" stroke="#31374a" stroke-width="7"/>
+<path d="M90 110 l14 14 l26 -28" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M340 270 v24 M328 282 h24 M60 200 v20 M50 210 h20" stroke="#ffb547" stroke-width="6" stroke-linecap="round"/>
+</svg>

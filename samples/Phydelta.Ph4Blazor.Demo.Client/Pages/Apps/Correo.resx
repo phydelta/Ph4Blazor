@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Mail · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Mail</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;EmailList&lt;/code&gt; is the inbox and &lt;code&gt;EmailView&lt;/code&gt; the open message. The list is controlled: the selection and the stars are changed by the page, not by the component.</value>
+  </data>
+  <data name="TituloBandeja" xml:space="preserve">
+    <value>Inbox</value>
+  </data>
+  <data name="DescripcionBandeja" xml:space="preserve">
+    <value>The check boxes select messages and the toolbar acts on them; the star marks a message (the page changes it). Open a message to read it and «Back» returns to the list. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="MarcarLeido" xml:space="preserve">
+    <value>Mark as read</value>
+  </data>
+  <data name="Archivar" xml:space="preserve">
+    <value>Archive</value>
+  </data>
+  <data name="Seleccionados.One" xml:space="preserve">
+    <value>{0} message selected</value>
+  </data>
+  <data name="Seleccionados.Other" xml:space="preserve">
+    <value>{0} messages selected</value>
+  </data>
+  <data name="Volver" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Responder" xml:space="preserve">
+    <value>Reply</value>
+  </data>
+  <data name="Reenviar" xml:space="preserve">
+    <value>Forward</value>
+  </data>
+  <data name="AvisoAccion" xml:space="preserve">
+    <value>This is a demo: «{0}» does not send anything.</value>
+  </data>
+  <data name="TituloVacia" xml:space="preserve">
+    <value>Empty list</value>
+  </data>
+  <data name="DescripcionVacia" xml:space="preserve">
+    <value>Without messages, the list shows &lt;code&gt;EmptyText&lt;/code&gt; (or &lt;code&gt;EmptyContent&lt;/code&gt;, for markup).</value>
+  </data>
+  <data name="BandejaVacia" xml:space="preserve">
+    <value>There are no messages in this folder.</value>
+  </data>
+  <data name="RemitenteLaura" xml:space="preserve">
+    <value>Laura Ortega</value>
+  </data>
+  <data name="RemitenteMarta" xml:space="preserve">
+    <value>Marta Gil</value>
+  </data>
+  <data name="RemitenteSoporte" xml:space="preserve">
+    <value>Technical support</value>
+  </data>
+  <data name="RemitenteJavier" xml:space="preserve">
+    <value>Javier Ruiz</value>
+  </data>
+  <data name="RemitenteSofia" xml:space="preserve">
+    <value>Sofia Navarro</value>
+  </data>
+  <data name="RemitenteBoletin" xml:space="preserve">
+    <value>Weekly digest</value>
+  </data>
+  <data name="AsuntoPresupuesto" xml:space="preserve">
+    <value>Q3 budget: review before Friday</value>
+  </data>
+  <data name="ResumenPresupuesto" xml:space="preserve">
+    <value>I attached the new draft. The travel line has changed.</value>
+  </data>
+  <data name="CuerpoPresupuesto" xml:space="preserve">
+    <value>Hi! I attached the new draft of the Q3 budget. The travel line has changed after the supplier review, so please check it before Friday. The notes are in the second file.</value>
+  </data>
+  <data name="AsuntoReunion" xml:space="preserve">
+    <value>Meeting moved to 4 pm</value>
+  </data>
+  <data name="ResumenReunion" xml:space="preserve">
+    <value>The room is the same.</value>
+  </data>
+  <data name="CuerpoReunion" xml:space="preserve">
+    <value>The meeting moves to 4 pm. The room is the same. Bring the figures of the last sprint.</value>
+  </data>
+  <data name="AsuntoIncidencia" xml:space="preserve">
+    <value>[Ticket 4821] Login error on Safari</value>
+  </data>
+  <data name="ResumenIncidencia" xml:space="preserve">
+    <value>The screenshot shows the message.</value>
+  </data>
+  <data name="CuerpoIncidencia" xml:space="preserve">
+    <value>A customer cannot sign in with Safari 17. The screenshot shows the message. We are looking into it.</value>
+  </data>
+  <data name="AsuntoCurso" xml:space="preserve">
+    <value>Course certificate</value>
+  </data>
+  <data name="ResumenCurso" xml:space="preserve">
+    <value>Here is your certificate, well done.</value>
+  </data>
+  <data name="CuerpoCurso" xml:space="preserve">
+    <value>Here is your certificate for the course. Well done, and thanks for finishing it.</value>
+  </data>
+  <data name="AsuntoFotos" xml:space="preserve">
+    <value>Team photos from the offsite</value>
+  </data>
+  <data name="ResumenFotos" xml:space="preserve">
+    <value>All the photos in one file.</value>
+  </data>
+  <data name="CuerpoFotos" xml:space="preserve">
+    <value>All the photos of the day, in one file. Choose the ones you like for the newsletter.</value>
+  </data>
+  <data name="AsuntoBoletin" xml:space="preserve">
+    <value>Weekly digest</value>
+  </data>
+  <data name="ResumenBoletin" xml:space="preserve">
+    <value>This week: release notes and three articles.</value>
+  </data>
+  <data name="CuerpoBoletin" xml:space="preserve">
+    <value>This week: the release notes, three articles and the calendar of events for next month.</value>
+  </data>
+  <data name="Yo" xml:space="preserve">
+    <value>me</value>
+  </data>
+  <data name="YoYMarta" xml:space="preserve">
+    <value>me, Marta Gil</value>
+  </data>
+  <data name="AdjuntoPresupuesto" xml:space="preserve">
+    <value>Budget-2027.txt</value>
+  </data>
+  <data name="AdjuntoNotas" xml:space="preserve">
+    <value>Notes.pdf</value>
+  </data>
+  <data name="AdjuntoCaptura" xml:space="preserve">
+    <value>Screenshot.png</value>
+  </data>
+  <data name="AdjuntoFotos" xml:space="preserve">
+    <value>Team-photos.zip</value>
+  </data>
+</root>

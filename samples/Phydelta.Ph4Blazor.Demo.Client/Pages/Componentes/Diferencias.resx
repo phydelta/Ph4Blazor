@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Differences · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Differences</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>&lt;code&gt;DiffView&lt;/code&gt; compares two versions of a text, side by side or unified, with line numbers, collapsible context and the changed words highlighted; &lt;code&gt;MergeView&lt;/code&gt; merges two versions that start from a base and lets you choose at each conflict. Everything is calculated in C# (&lt;code&gt;TextDiff&lt;/code&gt; and &lt;code&gt;TextMerge&lt;/code&gt;, also usable without an interface), without JavaScript. Changes are not indicated by colour alone: &lt;code&gt;+&lt;/code&gt;/&lt;code&gt;-&lt;/code&gt; marks and hidden text for screen readers. Renderer:</value>
+  </data>
+  <data name="TituloHistorial" xml:space="preserve">
+    <value>Version history</value>
+  </data>
+  <data name="Revisiones" xml:space="preserve">
+    <value>Revisions</value>
+  </data>
+  <data name="DescHistorial" xml:space="preserve">
+    <value>Each revision compared with the previous one, with title, author and date in the header of each column. The revision is chosen with links (&lt;code&gt;?rev=&lt;/code&gt;), so it also works in Static SSR.</value>
+  </data>
+  <data name="Rev1Titulo" xml:space="preserve">
+    <value>Revision 1</value>
+  </data>
+  <data name="Rev2Titulo" xml:space="preserve">
+    <value>Revision 2</value>
+  </data>
+  <data name="Rev3Titulo" xml:space="preserve">
+    <value>Revision 3</value>
+  </data>
+  <data name="Rev2Descripcion" xml:space="preserve">
+    <value>Adds the health check</value>
+  </data>
+  <data name="Rev3Descripcion" xml:space="preserve">
+    <value>Rollback and logging</value>
+  </data>
+  <data name="DocRev1" xml:space="preserve">
+    <value># Deployment guide
+This guide explains how to deploy the application.
+## Requirements
+- .NET 10
+- Docker
+## Steps
+1. Build the solution.
+2. Publish the image.
+3. Start the container.</value>
+  </data>
+  <data name="DocRev2" xml:space="preserve">
+    <value># Deployment guide
+This guide explains how to deploy the application to production.
+## Requirements
+- .NET 10
+- Docker 27 or later
+## Steps
+1. Build the solution in Release.
+2. Publish the image.
+3. Start the container.
+4. Check the status at /health.</value>
+  </data>
+  <data name="DocRev3" xml:space="preserve">
+    <value># Deployment guide
+This guide explains how to deploy the application to production.
+## Requirements
+- .NET 10
+- Docker 27 or later
+- Access to the image registry
+## Steps
+1. Build the solution in Release.
+2. Publish the image to the registry.
+3. Start the container.
+4. Check the status at /health.
+## Rollback
+If something fails, start the previous image.</value>
+  </data>
+  <data name="DocPropuesta" xml:space="preserve">
+    <value># Deployment guide
+This guide explains, step by step, how to deploy the application to production.
+## Requirements
+- .NET 10
+- Docker 27 or later
+- Write access to the image registry
+## Steps
+1. Build the solution in Release.
+2. Publish the image to the registry.
+3. Start the container.
+4. Check the status at /health.
+## Backups
+Make a copy of the database before each deployment.
+## Rollback
+If something fails, start the previous image.</value>
+  </data>
+  <data name="DocGuardadaPorOtro" xml:space="preserve">
+    <value># Deployment guide
+This guide explains how to deploy the application to production and to staging.
+## Requirements
+- .NET 10
+- Docker 27 or later
+- Access to the image registry
+## Steps
+1. Build the solution in Release.
+2. Publish the image to the private registry.
+3. Start the container.
+4. Check the status at /health.
+## Rollback
+If something fails, start the previous image.</value>
+  </data>
+  <data name="DocLaTuya" xml:space="preserve">
+    <value># Deployment guide
+This guide explains how to deploy the application to production.
+## Requirements
+- .NET 10
+- Docker 27 or later
+- Access to the image registry
+## Steps
+1. Build the solution in Release.
+2. Publish the image with the version tag.
+3. Start the container.
+4. Check the status at /health.
+## Rollback
+If something fails, start the previous image and let the team know.</value>
+  </data>
+  <data name="DocComun" xml:space="preserve">
+    <value>Delivery time: 15 days.
+Price: 1.200 €.
+Payment method: bank transfer.
+Warranty: 1 year.
+Support: by email.</value>
+  </data>
+  <data name="DocPropuestaA" xml:space="preserve">
+    <value>Delivery time: 10 days.
+Price: 1.200 €.
+Payment method: bank transfer or card.
+Warranty: 1 year.
+Support: by email.</value>
+  </data>
+  <data name="DocPropuestaB" xml:space="preserve">
+    <value>Delivery time: 20 days.
+Price: 1.150 €.
+Payment method: bank transfer.
+Warranty: 2 years.
+Support: by email and phone.</value>
+  </data>
+  <data name="Publicada" xml:space="preserve">
+    <value>Published</value>
+  </data>
+  <data name="EquipoDocumentacion" xml:space="preserve">
+    <value>Documentation team</value>
+  </data>
+  <data name="Propuesta42" xml:space="preserve">
+    <value>Proposal #42</value>
+  </data>
+  <data name="DescPropuesta42" xml:space="preserve">
+    <value>Clarifies the requirements and adds the backups section</value>
+  </data>
+  <data name="Rechazar" xml:space="preserve">
+    <value>Reject</value>
+  </data>
+  <data name="Aceptar" xml:space="preserve">
+    <value>Accept</value>
+  </data>
+  <data name="PropuestaRechazada" xml:space="preserve">
+    <value>Proposal rejected.</value>
+  </data>
+  <data name="PropuestaAceptada" xml:space="preserve">
+    <value>Proposal accepted.</value>
+  </data>
+  <data name="LadoALado" xml:space="preserve">
+    <value>side by side</value>
+  </data>
+  <data name="Unificada" xml:space="preserve">
+    <value>unified</value>
+  </data>
+  <data name="TituloPropuesta" xml:space="preserve">
+    <value>Review of a proposal</value>
+  </data>
+  <data name="DescPropuesta1" xml:space="preserve">
+    <value>Side by side or unified with &lt;code&gt;ShowModeSwitch&lt;/code&gt; and &lt;code&gt;@bind-Mode&lt;/code&gt; (with interactivity); in Static SSR, with links:</value>
+  </data>
+  <data name="DescPropuesta2" xml:space="preserve">
+    <value>. Own buttons in &lt;code&gt;ToolbarContent&lt;/code&gt;. Current view:</value>
+  </data>
+  <data name="TituloConcurrente" xml:space="preserve">
+    <value>Concurrent change when saving</value>
+  </data>
+  <data name="DescConcurrente" xml:space="preserve">
+    <value>Someone saved the page while you were editing it: the base is the version you opened, the left one is the saved one and the right one is yours. Changes that do not clash are taken automatically; in each conflict you choose one side or both. &lt;code&gt;@bind-AllResolved&lt;/code&gt; enables «Save». Choosing requires interactivity (in Static SSR the buttons are disabled).</value>
+  </data>
+  <data name="AlAbrir" xml:space="preserve">
+    <value>On open</value>
+  </data>
+  <data name="Guardada" xml:space="preserve">
+    <value>Saved</value>
+  </data>
+  <data name="LaTuya" xml:space="preserve">
+    <value>Yours</value>
+  </data>
+  <data name="Guardar" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="GuardadoLineas" xml:space="preserve">
+    <value>Saved: {0} lines.</value>
+  </data>
+  <data name="TituloTresVias" xml:space="preserve">
+    <value>Conflict resolution: common, A and B</value>
+  </data>
+  <data name="DescTresVias1" xml:space="preserve">
+    <value>Two proposals on the same base, with &lt;code&gt;AllowBase&lt;/code&gt; to discard both changes, a header template (&lt;code&gt;HeaderTemplate&lt;/code&gt;) and without the result panel. Choices:</value>
+  </data>
+  <data name="Ninguna" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="Conflicto" xml:space="preserve">
+    <value>conflict {0}: {1}</value>
+  </data>
+  <data name="ElegirIzquierda" xml:space="preserve">
+    <value>the left side</value>
+  </data>
+  <data name="ElegirDerecha" xml:space="preserve">
+    <value>the right side</value>
+  </data>
+  <data name="ElegirAmbas" xml:space="preserve">
+    <value>both</value>
+  </data>
+  <data name="ElegirBase" xml:space="preserve">
+    <value>the base</value>
+  </data>
+  <data name="TituloComun" xml:space="preserve">
+    <value>Common</value>
+  </data>
+  <data name="VersionComun" xml:space="preserve">
+    <value>common version</value>
+  </data>
+  <data name="PropuestaDeAna" xml:space="preserve">
+    <value>Ana's proposal</value>
+  </data>
+  <data name="PropuestaDeLuis" xml:space="preserve">
+    <value>Luis's proposal</value>
+  </data>
+  <data name="TituloGrande" xml:space="preserve">
+    <value>Large file (5000 lines)</value>
+  </data>
+  <data name="DescGrande1" xml:space="preserve">
+    <value>With the context folded only the changes are drawn. To see it whole, &lt;code&gt;Context="null"&lt;/code&gt; and &lt;code&gt;Virtualize&lt;/code&gt; draw only the visible rows inside a scrolling body (with interactivity). Comparison result:</value>
+  </data>
+  <data name="CalculoGrande" xml:space="preserve">
+    <value>{0} added and {1} removed</value>
+  </data>
+  <data name="VerEntero" xml:space="preserve">
+    <value>View the whole file with Virtualize</value>
+  </data>
+  <data name="Plegado" xml:space="preserve">
+    <value>folded</value>
+  </data>
+  <data name="LineaInfo" xml:space="preserve">
+    <value>{0:D5} INFO request served in {1} ms</value>
+  </data>
+  <data name="Lenta" xml:space="preserve">
+    <value>(slow)</value>
+  </data>
+  <data name="LineaError" xml:space="preserve">
+    <value>{0:D5} ERROR connection lost</value>
+  </data>
+  <data name="LineaReintento" xml:space="preserve">
+    <value>{0:D5} INFO retry 1</value>
+  </data>
+  <data name="TituloParche" xml:space="preserve">
+    <value>Without UI: the unified patch</value>
+  </data>
+  <data name="DescParche" xml:space="preserve">
+    <value>&lt;code&gt;TextDiff.Compare(...).ToUnifiedDiff()&lt;/code&gt; of the previous proposal, to save or send it.</value>
+  </data>
+</root>

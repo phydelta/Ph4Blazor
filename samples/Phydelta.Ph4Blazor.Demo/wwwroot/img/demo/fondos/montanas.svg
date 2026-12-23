@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<!-- Cordillera entre la niebla (fondo claro). Dibujo propio de la demo de Ph4Blazor (#120), licencia MIT. -->
+<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfe"/><stop offset="1" stop-color="#eef2f8"/></linearGradient><linearGradient id="niebla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfe" stop-opacity="0"/><stop offset="1" stop-color="#fbfcfe" stop-opacity=".85"/></linearGradient></defs>
+<rect width="1920" height="1080" fill="url(#cielo)"/>
+<path d="M-192 529 C-168 519 -96 468 -48 468 C0 467 48 510 96 526 C144 542 192 562 240 564 C288 565 336 543 384 536 C432 529 480 524 528 522 C576 520 624 529 672 526 C720 523 768 504 816 503 C864 502 912 527 960 521 C1008 516 1056 469 1104 470 C1152 471 1200 518 1248 529 C1296 539 1344 536 1392 533 C1440 530 1488 514 1536 510 C1584 505 1632 501 1680 504 C1728 508 1776 530 1824 531 C1872 533 1920 511 1968 513 C2016 515 2088 537 2112 542 L2112 1080 L-192 1080 Z" fill="#edf0f5"/>
+<rect y="480" width="1920" height="600" fill="url(#niebla)" opacity=".5"/>
+<path d="M-192 654 C-160 659 -64 696 0 685 C64 674 128 615 192 591 C256 566 320 536 384 538 C448 541 512 596 576 605 C640 614 704 588 768 593 C832 598 896 620 960 635 C1024 650 1088 684 1152 683 C1216 681 1280 631 1344 625 C1408 619 1472 647 1536 647 C1600 647 1664 645 1728 625 C1792 606 1856 531 1920 531 C1984 530 2080 607 2112 622 L2112 1080 L-192 1080 Z" fill="#e0e5ee"/>
+<rect y="580" width="1920" height="500" fill="url(#niebla)" opacity=".5"/>
+<path d="M-192 709 C-149 710 -21 720 64 716 C149 712 235 675 320 687 C405 698 491 769 576 785 C661 801 747 812 832 784 C917 756 1003 622 1088 616 C1173 610 1259 751 1344 749 C1429 746 1515 607 1600 603 C1685 599 1771 717 1856 724 C1941 731 2069 656 2112 642 L2112 1080 L-192 1080 Z" fill="#d1d8e3"/>
+<rect y="700" width="1920" height="380" fill="url(#niebla)" opacity=".5"/>
+<path d="M-192 928 C-137 933 27 959 137 960 C247 961 357 962 466 932 C576 902 686 785 795 781 C905 777 1015 881 1125 909 C1234 937 1344 955 1454 950 C1563 946 1673 869 1783 881 C1893 894 2057 1002 2112 1027 L2112 1080 L-192 1080 Z" fill="#c1c9d6"/>
+<rect y="840" width="1920" height="240" fill="url(#niebla)" opacity=".5"/>
+</svg>

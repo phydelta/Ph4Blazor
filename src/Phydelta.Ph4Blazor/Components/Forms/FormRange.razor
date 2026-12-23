@@ -1,0 +1,16 @@
+@namespace Phydelta.Ph4Blazor
+@typeparam TValue
+@inherits Ph4InputBase<TValue>
+
+@if (Immediate)
+{
+  <input @attributes="AdditionalAttributes" type="range" id="@InputId" name="@NameAttributeValue" class="@ControlClass(StyleProvider.FormRange())"
+         min="@Invariant(Min)" max="@Invariant(Max)" step="@Invariant(Step)" aria-describedby="@DescribedBy" disabled="@IsDisabled"
+         @bind="CurrentValueAsString" @bind:event="oninput" />
+}
+else
+{
+  <input @attributes="AdditionalAttributes" type="range" id="@InputId" name="@NameAttributeValue" class="@ControlClass(StyleProvider.FormRange())"
+         min="@Invariant(Min)" max="@Invariant(Max)" step="@Invariant(Step)" aria-describedby="@DescribedBy" disabled="@IsDisabled"
+         @bind="CurrentValueAsString" />
+}

@@ -1,0 +1,365 @@
+@page "/componentes/botones"
+@inject IStringLocalizer<Botones> Localizador
+
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>
+  @T.Html("Introduccion", RendererInfo.Name)
+</p>
+
+<Ejemplo Titulo="@T["BotonesNeutros"]" Codigo="@CodigoNeutros">
+  @foreach (var color in Colores)
+  {
+    <Button Variant="ButtonVariant.Neutral" Color="color" Class="me-1 mb-1">@NombreDelColor(color)</Button>
+  }
+</Ejemplo>
+
+<Ejemplo Titulo="@T["BotonesSolidos"]" Codigo="@CodigoSolidos">
+  @foreach (var color in Colores)
+  {
+    <Button Color="color" Class="me-1 mb-1">@NombreDelColor(color)</Button>
+  }
+  <Button Variant="ButtonVariant.Link" Class="me-1 mb-1">@T["Enlace"]</Button>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["BotonesSuaves"]" Codigo="@CodigoSuaves">
+  @foreach (var color in Colores)
+  {
+    <Button Variant="ButtonVariant.Subtle" Color="color" Class="me-1 mb-1">@NombreDelColor(color)</Button>
+  }
+</Ejemplo>
+
+<Ejemplo Titulo="@T["BotonesConBorde"]" Codigo="@CodigoBorde">
+  <Descripcion>@T.Html("BordeDescripcion")</Descripcion>
+  <ChildContent>
+    @foreach (var color in Colores)
+    {
+      <Button Variant="ButtonVariant.Outline" Color="color" Class="me-1 mb-1">@NombreDelColor(color)</Button>
+    }
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["BotonesDeCerrar"]" Codigo="@CodigoCerrar">
+  <Descripcion>
+    @T.Html("CerrarDescripcion", _cierres)
+  </Descripcion>
+  <ChildContent>
+    <CloseButton OnClick="() => _cierres++" />
+    <CloseButton Disabled="true" />
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["BotonesDeCerrarBlancos"]" Codigo="@CodigoCerrarBlanco">
+  <Descripcion>
+    @T.Html("BlancosDescripcion")
+  </Descripcion>
+  <ChildContent>
+    <div class="bg-body-highlight rounded-1 p-3" data-bs-theme="dark">
+      <CloseButton />
+      <CloseButton Disabled="true" />
+    </div>
+    <div class="bg-dark rounded-1 p-3 mt-2">
+      <CloseButton White="true" />
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Tamanos"]" Codigo="@CodigoTamanos">
+  <Button Size="Size.Small" Class="me-1 mb-1">@T["SolicitarPago"]</Button>
+  <Button Class="me-1 mb-1">@T["SolicitarPago"]</Button>
+  <Button Size="Size.Large" Class="me-1 mb-1">@T["SolicitarPago"]</Button>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["BotonesConIcono"]" Codigo="@CodigoIconos">
+  <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Small" Class="me-1 mb-1" IconStart="Mas">@T["Pequeno"]</Button>
+  <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Class="me-1 mb-1" IconStart="Mas">@T["Normal"]</Button>
+  <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Size="Size.Large" Class="me-1 mb-1" IconStart="Mas">@T["Grande"]</Button>
+  <hr />
+  <Button Class="me-1 mb-1" IconStart="Mas">@T["Normal"]</Button>
+  <Button Variant="ButtonVariant.Outline" Class="me-1 mb-1" IconStart="Mas">@T["ConBorde"]</Button>
+  <hr />
+  <Button Class="me-1 mb-1" IconEnd="Papelera">@T["Eliminar"]</Button>
+  <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Class="me-1 mb-1" IconStart="Mas" aria-label="@T["AriaAnadir"]" />
+</Ejemplo>
+
+<Ejemplo Titulo="@T["BotonesCapsula"]" Codigo="@CodigoCapsula">
+  <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Pill="true" Class="me-1 mb-1">@T["Ejemplo"]</Button>
+  <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Pill="true" Class="me-1 mb-1" IconStart="AlinearIzquierda">@T["IconoIzquierda"]</Button>
+  <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Pill="true" Class="me-1 mb-1" IconEnd="AlinearDerecha">@T["IconoDerecha"]</Button>
+  <Button Variant="ButtonVariant.Outline" Pill="true" Class="me-1 mb-1">@T["ConBorde"]</Button>
+  <hr />
+  <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Pill="true" Size="Size.Small" Class="me-1 mb-1">@T["CapsulaPequena"]</Button>
+  <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Pill="true" Class="me-1 mb-1">@T["CapsulaNormal"]</Button>
+  <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Pill="true" Size="Size.Large" Class="me-1 mb-1">@T["CapsulaGrande"]</Button>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["GrupoDeBotones"]" Codigo="@CodigoGrupo">
+  <ButtonGroup AriaLabel="@T["AriaEjemploBasico"]">
+    <Button Color="Color.Secondary">@T["Izquierda"]</Button>
+    <Button Color="Color.Secondary">@T["Centro"]</Button>
+    <Button Color="Color.Secondary">@T["Derecha"]</Button>
+  </ButtonGroup>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["BarraDeBotones"]" Codigo="@CodigoBarra">
+  <ButtonToolbar AriaLabel="@T["AriaBarra"]">
+    <ButtonGroup AriaLabel="@T["PrimerGrupo"]" Class="me-2 mb-2">
+      @for (var i = 1; i <= 4; i++)
+      {
+        <Button Color="Color.Secondary">@i</Button>
+      }
+    </ButtonGroup>
+    <ButtonGroup AriaLabel="@T["SegundoGrupo"]" Class="me-2 mb-2">
+      @for (var i = 5; i <= 7; i++)
+      {
+        <Button Color="Color.Secondary">@i</Button>
+      }
+    </ButtonGroup>
+    <ButtonGroup AriaLabel="@T["TercerGrupo"]" Class="mb-2">
+      <Button Color="Color.Secondary">8</Button>
+    </ButtonGroup>
+  </ButtonToolbar>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["BarraDeBotonesConGrupoDeCampo"]" Codigo="@CodigoBarraConCampo">
+  <ButtonToolbar AriaLabel="@T["AriaBarra"]" Class="mb-3">
+    <ButtonGroup AriaLabel="@T["PrimerGrupo"]" Class="me-2 mb-2">
+      @for (var i = 1; i <= 4; i++)
+      {
+        <Button Color="Color.Secondary">@i</Button>
+      }
+    </ButtonGroup>
+    <div class="input-group mb-2">
+      <div class="input-group-text" id="btnGroupAddon">@@</div>
+      <input type="text" class="form-control" placeholder="@T["EjemploGrupoDeEntrada"]" aria-label="@T["EjemploGrupoDeEntrada"]"
+             aria-describedby="btnGroupAddon" />
+    </div>
+  </ButtonToolbar>
+  <ButtonToolbar AriaLabel="@T["AriaBarra"]" Class="justify-content-between">
+    <ButtonGroup AriaLabel="@T["PrimerGrupo"]" Class="mb-2">
+      @for (var i = 1; i <= 4; i++)
+      {
+        <Button Color="Color.Secondary">@i</Button>
+      }
+    </ButtonGroup>
+    <div class="input-group mb-2 w-auto">
+      <div class="input-group-text" id="btnGroupAddon2">@@</div>
+      <input type="text" class="form-control" placeholder="@T["EjemploGrupoDeEntrada"]" aria-label="@T["EjemploGrupoDeEntrada"]"
+             aria-describedby="btnGroupAddon2" />
+    </div>
+  </ButtonToolbar>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TamanosDeGrupo"]" Codigo="@CodigoTamanosDeGrupo">
+  <ButtonGroup Size="Size.Large" AriaLabel="@T["GrupoGrande"]" Class="me-2">
+    <Button Color="Color.Secondary">@T["Izquierda"]</Button>
+    <Button Color="Color.Secondary">@T["Centro"]</Button>
+    <Button Color="Color.Secondary">@T["Derecha"]</Button>
+  </ButtonGroup>
+  <ButtonGroup AriaLabel="@T["GrupoNormal"]" Class="mt-2 me-2">
+    <Button Color="Color.Secondary">@T["Izquierda"]</Button>
+    <Button Color="Color.Secondary">@T["Centro"]</Button>
+    <Button Color="Color.Secondary">@T["Derecha"]</Button>
+  </ButtonGroup>
+  <ButtonGroup Size="Size.Small" AriaLabel="@T["GrupoPequeno"]" Class="mt-2">
+    <Button Color="Color.Secondary">@T["Izquierda"]</Button>
+    <Button Color="Color.Secondary">@T["Centro"]</Button>
+    <Button Color="Color.Secondary">@T["Derecha"]</Button>
+  </ButtonGroup>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["GrupoVertical"]" Codigo="@CodigoVertical">
+  <ButtonGroup Vertical="true" AriaLabel="@T["GrupoVertical"]">
+    @for (var i = 0; i < 6; i++)
+    {
+      <Button Color="Color.Secondary">@T["Boton"]</Button>
+    }
+  </ButtonGroup>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Deshabilitados"]" Codigo="@CodigoDeshabilitados">
+  <Button Size="Size.Large" Disabled="true">@T["BotonPrimario"]</Button>
+  <Button Color="Color.Secondary" Size="Size.Large" Disabled="true" Class="ms-2">@T["Boton"]</Button>
+  <Button Href="componentes" Color="Color.Secondary" Size="Size.Large" Disabled="true" Class="ms-2">@T["Enlace"]</Button>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["AnchoCompleto"]" Codigo="@CodigoAnchoCompleto">
+  <div class="d-grid gap-2">
+    <Button>@T["Boton"]</Button>
+    <Button>@T["Boton"]</Button>
+  </div>
+  <Button Block="true" Variant="ButtonVariant.Neutral" Color="Color.Secondary" Class="mt-2">@T["Bloque"]</Button>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["CargandoYEnlaces"]" Codigo="@CodigoCargando">
+  <Descripcion>
+    @T.Html("CargandoDescripcion")
+  </Descripcion>
+  <ChildContent>
+    <Button Loading="_enviando" OnClick="EnviarAsync" Class="me-1 mb-1">@(_enviando ? T["Enviando"] : T["Enviar"])</Button>
+    <Button Loading="true" Variant="ButtonVariant.Neutral" Color="Color.Secondary" Class="me-1 mb-1">@T["Cargando"]</Button>
+    <Button Href="componentes" Variant="ButtonVariant.Subtle" Color="Color.Info" Class="me-1 mb-1">@T["VolverAlIndice"]</Button>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Button)" />
+<TablaDeParametros Tipo="typeof(ButtonGroup)" />
+<TablaDeParametros Tipo="typeof(CloseButton)" />
+<TablaDeParametros Tipo="typeof(ButtonToolbar)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private static readonly Color[] Colores =
+        [Color.Primary, Color.Secondary, Color.Success, Color.Danger, Color.Warning, Color.Info];
+
+    private static readonly RenderFragment Mas = @<Icon Source='@FontAwesomeIcons.Solid("plus")' />;
+    private static readonly RenderFragment Papelera = @<Icon Source='@FontAwesomeIcons.Solid("trash")' />;
+    private static readonly RenderFragment AlinearIzquierda = @<Icon Source='@FontAwesomeIcons.Solid("align-left")' />;
+    private static readonly RenderFragment AlinearDerecha = @<Icon Source='@FontAwesomeIcons.Solid("align-right")' />;
+
+    private const string CodigoNeutros = """
+        <Button Variant="ButtonVariant.Neutral" Color="Color.Primary">Primary</Button>
+        """;
+
+    private const string CodigoCerrar = """
+        <CloseButton OnClick="Close" />
+        <CloseButton Disabled="true" />
+        """;
+
+    private const string CodigoCerrarBlanco = """
+        <CloseButton White="true" />
+        """;
+
+    private const string CodigoDeshabilitados = """
+        <Button Disabled="true">Primary button</Button>
+        <Button Href="#" Disabled="true">Link</Button>
+        """;
+
+    private const string CodigoAnchoCompleto = """
+        <Button Block="true">Button</Button>
+        """;
+
+    private const string CodigoCargando = """
+        <Button Loading="@sending" OnClick="SendAsync">Send</Button>
+        """;
+
+    private const string CodigoIconos = """
+        <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary">
+          <IconStart><Icon Source='@FontAwesomeIcons.Solid("plus")' /></IconStart>
+          <ChildContent>Regular</ChildContent>
+        </Button>
+        """;
+
+    private const string CodigoGrupo = """
+        <ButtonGroup AriaLabel="Basic example">
+          <Button Color="Color.Secondary">Left</Button>
+          <Button Color="Color.Secondary">Middle</Button>
+        </ButtonGroup>
+        """;
+
+    private const string CodigoSolidos = """
+        <Button Color="Color.Primary">Primary</Button>
+        <Button Color="Color.Success">Success</Button>
+        <Button Variant="ButtonVariant.Link">Link</Button>
+        """;
+
+    private const string CodigoSuaves = """
+        <Button Variant="ButtonVariant.Subtle" Color="Color.Primary">Primary</Button>
+        """;
+
+    private const string CodigoBorde = """
+        <Button Variant="ButtonVariant.Outline" Color="Color.Primary">Primary</Button>
+        """;
+
+    private const string CodigoTamanos = """
+        <Button Size="Size.Small">Request payout</Button>
+        <Button>Request payout</Button>
+        <Button Size="Size.Large">Request payout</Button>
+        """;
+
+    private const string CodigoCapsula = """
+        <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Pill="true">Example</Button>
+        <Button Variant="ButtonVariant.Outline" Pill="true">Outline</Button>
+        """;
+
+    private const string CodigoBarra = """
+        <ButtonToolbar AriaLabel="Toolbar with button groups">
+          <ButtonGroup AriaLabel="First group" Class="me-2 mb-2">
+            <Button Color="Color.Secondary">1</Button>
+            <Button Color="Color.Secondary">2</Button>
+            <Button Color="Color.Secondary">3</Button>
+            <Button Color="Color.Secondary">4</Button>
+          </ButtonGroup>
+          <ButtonGroup AriaLabel="Second group" Class="me-2 mb-2">
+            <Button Color="Color.Secondary">5</Button>
+            <Button Color="Color.Secondary">6</Button>
+            <Button Color="Color.Secondary">7</Button>
+          </ButtonGroup>
+          <ButtonGroup AriaLabel="Third group" Class="mb-2">
+            <Button Color="Color.Secondary">8</Button>
+          </ButtonGroup>
+        </ButtonToolbar>
+        """;
+
+    private const string CodigoBarraConCampo = """
+        <ButtonToolbar AriaLabel="Toolbar with button groups" Class="justify-content-between">
+          <ButtonGroup AriaLabel="First group" Class="mb-2">
+            <Button Color="Color.Secondary">1</Button>
+            <Button Color="Color.Secondary">2</Button>
+            <Button Color="Color.Secondary">3</Button>
+            <Button Color="Color.Secondary">4</Button>
+          </ButtonGroup>
+          <div class="input-group mb-2 w-auto">
+            <div class="input-group-text" id="btnGroupAddon2">@@</div>
+            <input type="text" class="form-control" placeholder="Input group example" aria-label="Input group example"
+                   aria-describedby="btnGroupAddon2" />
+          </div>
+        </ButtonToolbar>
+        """;
+
+    private const string CodigoTamanosDeGrupo = """
+        <ButtonGroup Size="Size.Large" AriaLabel="Large group" Class="me-2">
+          <Button Color="Color.Secondary">Left</Button>
+          <Button Color="Color.Secondary">Middle</Button>
+          <Button Color="Color.Secondary">Right</Button>
+        </ButtonGroup>
+        <ButtonGroup Size="Size.Small" AriaLabel="Small group" Class="mt-2">
+          <Button Color="Color.Secondary">Left</Button>
+          <Button Color="Color.Secondary">Middle</Button>
+          <Button Color="Color.Secondary">Right</Button>
+        </ButtonGroup>
+        """;
+
+    private const string CodigoVertical = """
+        <ButtonGroup Vertical="true" AriaLabel="Vertical group">
+          <Button Color="Color.Secondary">Button</Button>
+          <Button Color="Color.Secondary">Button</Button>
+          <Button Color="Color.Secondary">Button</Button>
+        </ButtonGroup>
+        """;
+
+    private int _cierres;
+    private bool _enviando;
+
+    private string NombreDelColor(Color color) => color switch
+    {
+        _ when color == Color.Primary => T["ColorPrimario"],
+        _ when color == Color.Secondary => T["ColorSecundario"],
+        _ when color == Color.Success => T["ColorExito"],
+        _ when color == Color.Danger => T["ColorPeligro"],
+        _ when color == Color.Warning => T["ColorAviso"],
+        _ => T["ColorInformacion"],
+    };
+
+    private async Task EnviarAsync()
+    {
+        _enviando = true;
+        await Task.Delay(1500);
+        _enviando = false;
+    }
+}

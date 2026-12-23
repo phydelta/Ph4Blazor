@@ -1,0 +1,345 @@
+@page "/graficos/velas"
+@inject IStringLocalizer<Velas> Localizador
+
+@* Candlestick charts (#34): ports the candlestick charts of the reference template (the basic and the mixed one). The dates
+   of dayjs/getPastDates are computed in C# with fixed dates. Without @rendermode: the mode is chosen by the selector of the
+   header. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion")</p>
+
+<div class="row g-4">
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["VelasBasico"]" Codigo="@CodigoBasico">
+      <EChart Options="_basico" Height="300px" AriaLabel="@T["AriaBasico"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["VelasCombinado"]" Codigo="@CodigoMixto">
+      <EChart Options="_mixto" Height="320px" AriaLabel="@T["AriaMixto"]" />
+    </Ejemplo>
+  </div>
+</div>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    // "24 ene" (dd MMM): the day and the short month from the resources, with the FechaCorta format.
+    private string Corta(DateOnly fecha) => T["FechaCorta", fecha.Day, T[$"MesCorto{fecha.Month}"]];
+
+    // Basic candlestick chart: date, open, close, low, high.
+    private static readonly (string Fecha, double Apertura, double Cierre, double Minimo, double Maximo)[] Sesiones =
+    [
+        ("2013/1/24", 2320.26, 2320.26, 2287.3, 2362.94), ("2013/1/25", 2300, 2291.3, 2288.26, 2308.38),
+        ("2013/1/28", 2295.35, 2346.5, 2295.35, 2346.92), ("2013/1/29", 2347.22, 2358.98, 2337.35, 2363.8),
+        ("2013/1/30", 2360.75, 2382.48, 2347.89, 2383.76), ("2013/1/31", 2383.43, 2385.42, 2371.23, 2391.82),
+        ("2013/2/1", 2377.41, 2419.02, 2369.57, 2421.15), ("2013/2/4", 2425.92, 2428.15, 2417.58, 2440.38),
+        ("2013/2/5", 2411, 2433.13, 2403.3, 2437.42), ("2013/2/6", 2432.68, 2434.48, 2427.7, 2441.73),
+        ("2013/2/7", 2430.69, 2418.53, 2394.22, 2433.89), ("2013/2/8", 2416.62, 2432.4, 2414.4, 2443.03),
+        ("2013/2/18", 2441.91, 2421.56, 2415.43, 2444.8), ("2013/2/19", 2420.26, 2382.91, 2373.53, 2427.07),
+        ("2013/2/20", 2383.49, 2397.18, 2370.61, 2397.94), ("2013/2/21", 2378.82, 2325.95, 2309.17, 2378.82),
+        ("2013/2/22", 2322.94, 2314.16, 2308.76, 2330.88), ("2013/2/25", 2320.62, 2325.82, 2315.01, 2338.78),
+        ("2013/2/26", 2313.74, 2293.34, 2289.89, 2340.71), ("2013/2/27", 2297.77, 2313.22, 2292.03, 2324.63),
+        ("2013/2/28", 2322.32, 2365.59, 2308.92, 2366.16), ("2013/3/1", 2364.54, 2359.51, 2330.86, 2369.65),
+        ("2013/3/4", 2332.08, 2273.4, 2259.25, 2333.54), ("2013/3/5", 2274.81, 2326.31, 2270.1, 2328.14),
+        ("2013/3/6", 2333.61, 2347.18, 2321.6, 2351.44), ("2013/3/7", 2340.44, 2324.29, 2304.27, 2352.02),
+        ("2013/3/8", 2326.42, 2318.61, 2314.59, 2333.67), ("2013/3/11", 2314.68, 2310.59, 2296.58, 2320.96),
+        ("2013/3/12", 2309.16, 2286.6, 2264.83, 2333.29), ("2013/3/13", 2282.17, 2263.97, 2253.25, 2286.33),
+        ("2013/3/14", 2255.77, 2270.28, 2253.31, 2276.22), ("2013/3/15", 2269.31, 2278.4, 2250, 2312.08),
+        ("2013/3/18", 2267.29, 2240.02, 2239.21, 2276.05), ("2013/3/19", 2244.26, 2257.43, 2232.02, 2261.31),
+        ("2013/3/20", 2257.74, 2317.37, 2257.42, 2317.86), ("2013/3/21", 2318.21, 2324.24, 2311.6, 2330.81),
+        ("2013/3/22", 2321.4, 2328.28, 2314.97, 2332), ("2013/3/25", 2334.74, 2326.72, 2319.91, 2344.89),
+        ("2013/3/26", 2318.58, 2297.67, 2281.12, 2319.99), ("2013/3/27", 2299.38, 2301.26, 2289, 2323.48),
+        ("2013/3/28", 2273.55, 2236.3, 2232.91, 2273.55), ("2013/3/29", 2238.49, 2236.62, 2228.81, 2246.87),
+        ("2013/4/1", 2229.46, 2234.4, 2227.31, 2243.95), ("2013/4/2", 2234.9, 2227.74, 2220.44, 2253.42),
+        ("2013/4/3", 2232.69, 2225.29, 2217.25, 2241.34), ("2013/4/8", 2196.24, 2211.59, 2180.67, 2212.59),
+        ("2013/4/9", 2215.47, 2225.77, 2215.47, 2234.73), ("2013/4/10", 2224.93, 2226.13, 2212.56, 2233.04),
+        ("2013/4/11", 2236.98, 2219.55, 2217.26, 2242.48), ("2013/4/12", 2218.09, 2206.78, 2204.44, 2226.26),
+    ];
+
+    // Mixed candlestick chart: open, close, low, high and volume of 61 sessions.
+    private static readonly double[][] SesionesConVolumen =
+    [
+        [17512.58, 17633.11, 17434.27, 17642.81, 86160000], [17652.36, 17716.66, 17652.36, 17790.11, 79330000],
+        [17716.05, 17685.09, 17669.72, 17755.7, 102600000], [17661.74, 17792.75, 17568.02, 17811.48, 104890000],
+        [17799.39, 17737, 17710.67, 17806.38, 85230000], [17718.03, 17603.32, 17579.56, 17718.03, 115230000],
+        [17605.45, 17716.05, 17542.54, 17723.55, 99410000], [17687.28, 17541.96, 17484.23, 17687.28, 90120000],
+        [17555.39, 17576.96, 17528.16, 17694.51, 79990000], [17586.48, 17556.41, 17555.9, 17731.63, 107100000],
+        [17571.34, 17721.25, 17553.57, 17744.43, 81020000], [17741.66, 17908.28, 17741.66, 17918.35, 91710000],
+        [17912.25, 17926.43, 17885.44, 17962.14, 84510000], [17925.95, 17897.46, 17867.41, 17937.65, 118160000],
+        [17890.2, 18004.16, 17848.22, 18009.53, 89390000], [18012.1, 18053.6, 17984.43, 18103.46, 89820000],
+        [18059.49, 18096.27, 18031.21, 18167.63, 100210000], [18092.84, 17982.52, 17963.89, 18107.29, 102720000],
+        [17985.05, 18003.75, 17909.89, 18026.85, 134120000], [17990.94, 17977.24, 17855.55, 17990.94, 83770000],
+        [17987.38, 17990.32, 17934.17, 18043.77, 92570000], [17996.14, 18041.55, 17920.26, 18084.66, 109090000],
+        [18023.88, 17830.76, 17796.55, 18035.73, 100920000], [17813.09, 17773.64, 17651.98, 17814.83, 136670000],
+        [17783.78, 17891.16, 17773.71, 17912.35, 80100000], [17870.75, 17750.91, 17670.88, 17870.75, 97060000],
+        [17735.02, 17651.26, 17609.01, 17738.06, 95020000], [17664.48, 17660.71, 17615.82, 17736.11, 81530000],
+        [17650.3, 17740.63, 17580.38, 17744.54, 80020000], [17743.85, 17705.91, 17668.38, 17783.16, 85590000],
+        [17726.66, 17928.35, 17726.66, 17934.61, 75790000], [17919.03, 17711.12, 17711.05, 17919.03, 87390000],
+        [17711.12, 17720.5, 17625.38, 17798.19, 88560000], [17711.12, 17535.32, 17512.48, 17734.74, 86640000],
+        [17531.76, 17710.71, 17531.76, 17755.8, 88440000], [17701.46, 17529.98, 17469.92, 17701.46, 103260000],
+        [17501.28, 17526.62, 17418.21, 17636.22, 79120000], [17514.16, 17435.4, 17331.07, 17514.16, 95530000],
+        [17437.32, 17500.94, 17437.32, 17571.75, 111990000], [17507.04, 17492.93, 17480.05, 17550.7, 87790000],
+        [17525.19, 17706.05, 17525.19, 17742.59, 86480000], [17735.09, 17851.51, 17735.09, 17891.71, 79180000],
+        [17859.52, 17828.29, 17803.82, 17888.66, 68940000], [17826.85, 17873.22, 17824.73, 17873.22, 73190000],
+        [17891.5, 17787.2, 17724.03, 17899.24, 147390000], [17754.55, 17789.67, 17664.79, 17809.18, 78530000],
+        [17789.05, 17838.56, 17703.55, 17838.56, 75560000], [17799.8, 17807.06, 17689.68, 17833.17, 82270000],
+        [17825.69, 17920.33, 17822.81, 17949.68, 71870000], [17936.22, 17938.28, 17936.22, 18003.23, 78750000],
+        [17931.91, 18005.05, 17931.91, 18016, 71260000], [17969.98, 17985.19, 17915.88, 18005.22, 69690000],
+        [17938.82, 17865.34, 17812.34, 17938.82, 90540000], [17830.5, 17732.48, 17731.35, 17893.28, 101690000],
+        [17710.77, 17674.82, 17595.79, 17733.92, 93740000], [17703.65, 17640.17, 17629.01, 17762.96, 94130000],
+        [17602.23, 17733.1, 17471.29, 17754.91, 91950000], [17733.44, 17675.16, 17602.78, 17733.44, 248680000],
+        [17736.87, 17804.87, 17736.87, 17946.36, 99380000], [17827.33, 17829.73, 17799.8, 17877.84, 85130000],
+        [17832.67, 17780.83, 17770.36, 17920.16, 89440000],
+    ];
+
+    private EChartOptions _basico = default!;
+    private EChartOptions _mixto = default!;
+
+    protected override void OnInitialized()
+    {
+        _basico = Basico();
+        _mixto = Mixto();
+    }
+
+    private EChartOptions Basico()
+    {
+        // dayjs(value).format('MMM DD') → the label is computed here ("24 ene").
+        var dias = Sesiones.Select(s => Corta(DateOnly.ParseExact(s.Fecha, "yyyy/M/d", System.Globalization.CultureInfo.InvariantCulture)));
+        var velas = new JsonArray([.. Sesiones.Select(s => (JsonNode)new JsonArray(s.Apertura, s.Cierre, s.Minimo, s.Maximo))]);
+
+        return new EChartOptions
+        {
+            Tooltip = new()
+            {
+                Trigger = "axis",
+                Position = ChartFunctions.TooltipPosition,
+                Extra = new() { ["axisPointer"] = new JsonObject { ["type"] = "none" } },
+            },
+            XAxis =
+            [
+                new()
+                {
+                    Type = "category",
+                    Data = [.. dias],
+                    Scale = true,
+                    Min = "dataMin",
+                    Max = "dataMax",
+                    BoundaryGap = true,
+                    Extra = new()
+                    {
+                        ["splitLine"] = new JsonObject { ["show"] = false },
+                        ["splitNumber"] = 10,
+                        ["axisTick"] = new JsonObject { ["show"] = false },
+                        ["axisLabel"] = new JsonObject { ["margin"] = 15, ["fontWeight"] = 500 },
+                    },
+                },
+            ],
+            YAxis =
+            [
+                new()
+                {
+                    Scale = true,
+                    BoundaryGap = false,
+                    Extra = new()
+                    {
+                        ["axisPointer"] = new JsonObject { ["show"] = false },
+                        ["axisLabel"] = new JsonObject { ["margin"] = 15, ["fontWeight"] = 500 },
+                        ["axisTick"] = new JsonObject { ["show"] = false },
+                        ["axisLine"] = new JsonObject { ["show"] = false },
+                    },
+                },
+            ],
+            Series =
+            [
+                new()
+                {
+                    Type = "candlestick",
+                    Name = T["Volumen"],
+                    Data = velas,
+                    // color/borderColor: bullish candles; color0/borderColor0: bearish.
+                    ItemStyle = new()
+                    {
+                        ["color"] = ChartColors.Warning,
+                        ["color0"] = ChartColors.Primary,
+                        ["borderColor"] = ChartColors.Warning,
+                        ["borderColor0"] = ChartColors.Primary,
+                    },
+                },
+            ],
+            Grid = new() { Right = "5", Left = "5", Bottom = "5", Top = "15%", ContainLabel = true },
+            Extra = new()
+            {
+                ["toolbox"] = new JsonObject
+                {
+                    ["top"] = 0,
+                    ["feature"] = new JsonObject
+                    {
+                        ["dataZoom"] = new JsonObject { ["yAxisIndex"] = false },
+                        ["restore"] = new JsonObject { ["show"] = true },
+                    },
+                    ["iconStyle"] = new JsonObject { ["borderColor"] = ChartColors.TertiaryColor, ["borderWidth"] = 1 },
+                    ["emphasis"] = new JsonObject { ["iconStyle"] = new JsonObject { ["textFill"] = ChartColors.TertiaryColor } },
+                },
+                ["dataZoom"] = new JsonArray(new JsonObject { ["type"] = "inside", ["start"] = 0, ["end"] = 100, ["minValueSpan"] = 10 }),
+            },
+        };
+    }
+
+    private EChartOptions Mixto()
+    {
+        // getPastDates(61) → 61 fixed days up to 31 October 2026.
+        var ultimo = new DateOnly(2026, 10, 31);
+        var fechas = new JsonArray([.. Enumerable.Range(0, SesionesConVolumen.Length)
+            .Select(i => (JsonNode)Corta(ultimo.AddDays(i - SesionesConVolumen.Length + 1)))]);
+
+        var opciones = EChartOptions.FromJson("""
+            {
+              "animation": false,
+              "color": [
+                "var(--p4b-theme-primary, var(--bs-primary))",
+                "var(--p4b-theme-info, var(--bs-info))",
+                "var(--p4b-theme-light-text-emphasis, var(--bs-light-text-emphasis))",
+                "var(--p4b-theme-warning, var(--bs-warning))"
+              ],
+              "legend": { "top": 0, "data": ["MA1", "MA5", "Volumen"] },
+              "tooltip": { "trigger": "axis", "position": "p4b:tooltip-position" },
+              "axisPointer": { "link": [{ "xAxisIndex": [0, 1] }] },
+              "dataZoom": [
+                {
+                  "type": "slider", "xAxisIndex": [0, 1], "realtime": false, "start": 20, "end": 70, "top": 35, "height": 15,
+                  "handleIcon": "path://M10.7,11.9H9.3c-4.9,0.3-8.8,4.4-8.8,9.4c0,5,3.9,9.1,8.8,9.4h1.3c4.9-0.3,8.8-4.4,8.8-9.4C19.5,16.3,15.6,12.2,10.7,11.9z M13.3,24.4H6.7V23h6.6V24.4z M13.3,19.6H6.7v-1.4h6.6V19.6z",
+                  "handleSize": "120%"
+                },
+                { "type": "inside", "xAxisIndex": [0, 1], "start": 40, "end": 70, "top": 30, "height": 20 }
+              ],
+              "xAxis": [
+                { "type": "category", "boundaryGap": false, "min": "dataMin", "max": "dataMax", "axisPointer": { "show": true } },
+                {
+                  "type": "category", "gridIndex": 1, "scale": true, "boundaryGap": false,
+                  "splitLine": { "show": false }, "axisLabel": { "show": false }, "axisTick": { "show": false },
+                  "splitNumber": 20, "min": "dataMin", "max": "dataMax",
+                  "axisPointer": { "type": "shadow", "label": { "show": false }, "triggerTooltip": true }
+                }
+              ],
+              "yAxis": [
+                { "scale": true, "splitNumber": 2, "axisLine": { "show": false }, "splitLine": { "lineStyle": { "type": "solid" } }, "axisTick": { "show": false } },
+                {
+                  "scale": true, "gridIndex": 1, "splitNumber": 2, "axisLabel": { "show": false },
+                  "axisLine": { "show": false }, "axisTick": { "show": false }, "splitLine": { "show": false }
+                }
+              ],
+              "grid": [
+                { "left": 5, "right": 12, "bottom": 60, "height": 160, "containLabel": true },
+                { "left": 50, "right": 12, "height": 40, "top": 260, "containLabel": true }
+              ],
+              "series": [
+                {
+                  "name": "Volumen", "type": "bar", "xAxisIndex": 1, "yAxisIndex": 1,
+                  "itemStyle": { "color": "var(--p4b-theme-primary, var(--bs-primary))" },
+                  "emphasis": { "itemStyle": { "color": "var(--p4b-theme-primary, var(--bs-primary))" } }
+                },
+                {
+                  "type": "candlestick", "name": "MA1",
+                  "itemStyle": {
+                    "color": "var(--p4b-theme-success, var(--bs-success))",
+                    "color0": "var(--p4b-theme-info, var(--bs-info))",
+                    "borderColor": "var(--p4b-theme-success, var(--bs-success))",
+                    "borderColor0": "var(--p4b-theme-info, var(--bs-info))"
+                  }
+                },
+                {
+                  "name": "MA5", "type": "line", "smooth": true, "showSymbol": false,
+                  "lineStyle": { "width": 1, "color": "var(--p4b-theme-primary, var(--bs-primary))" }
+                }
+              ]
+            }
+            """);
+
+        // The data are computed in C# and inserted in the JSON.
+        var json = opciones.Extra!;
+        json["xAxis"]![0]!["data"] = fechas;
+        json["xAxis"]![1]!["data"] = fechas.DeepClone();
+        json["series"]![0]!["data"] = new JsonArray([.. SesionesConVolumen.Select(s => (JsonNode)s[4])]);
+        json["series"]![1]!["data"] = new JsonArray([.. SesionesConVolumen.Select(s => (JsonNode)new JsonArray(s[0], s[1], s[2], s[3]))]);
+        json["series"]![2]!["data"] = MediaMovil(5, SesionesConVolumen);
+        // Translated names: the legend and the volume series.
+        json["legend"]!["data"] = new JsonArray("MA1", "MA5", T["Volumen"]);
+        json["series"]![0]!["name"] = T["Volumen"];
+        return opciones;
+    }
+
+    // calculateMA of the original example: average of the closes of the last "dias" days ("-" while there is no
+    // enough data).
+    private static JsonArray MediaMovil(int dias, double[][] sesiones)
+    {
+        var resultado = new JsonArray();
+        for (var i = 0; i < sesiones.Length; i++)
+        {
+            resultado.Add(i < dias
+                ? JsonValue.Create("-")
+                : JsonValue.Create(Math.Round(Enumerable.Range(0, dias).Sum(j => sesiones[i - j][1]) / dias, 2)));
+        }
+
+        return resultado;
+    }
+
+    private const string CodigoBasico = """
+        <EChart Options="_candles" Height="300px" AriaLabel="Daily candlestick prices" />
+
+        @code {
+            private static readonly string[] Days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+
+            // One [open, close, low, high] entry per day.
+            private static readonly double[][] Prices = [[20, 34, 10, 38], [40, 35, 30, 50], [31, 38, 33, 44], [38, 15, 5, 42], [15, 20, 10, 25]];
+
+            private readonly EChartOptions _candles = new()
+            {
+                Tooltip = new() { Trigger = "axis", Position = ChartFunctions.TooltipPosition },
+                XAxis = [new() { Type = "category", Data = Days, Scale = true }],
+                YAxis = [new() { Scale = true }],
+                Series = [new()
+                {
+                    Type = "candlestick",
+                    Data = EChartData.From(Prices),
+                    ItemStyle = new()
+                    {
+                        ["color"] = ChartColors.Warning, ["color0"] = ChartColors.Primary,
+                        ["borderColor"] = ChartColors.Warning, ["borderColor0"] = ChartColors.Primary,
+                    },
+                }],
+                Extra = new() { ["dataZoom"] = new JsonArray(new JsonObject { ["type"] = "inside" }) },
+            };
+        }
+        """;
+
+    private const string CodigoMixto = """"
+        <EChart Options="_combined" Height="420px" AriaLabel="Candlesticks with volume and a moving average" />
+
+        @code {
+            // Two grids with linked axes: the price on top, the volume below. The options are JSON; the data goes in the series.
+            private readonly EChartOptions _combined = EChartOptions.FromJson("""
+                {
+                  "axisPointer": { "link": [{ "xAxisIndex": [0, 1] }] },
+                  "grid": [{ "left": "8%", "right": "3%", "height": "60%" }, { "left": "8%", "right": "3%", "top": "72%", "height": "16%" }],
+                  "xAxis": [
+                    { "type": "category", "gridIndex": 0, "data": ["Mon", "Tue", "Wed"] },
+                    { "type": "category", "gridIndex": 1, "data": ["Mon", "Tue", "Wed"] }
+                  ],
+                  "yAxis": [{ "gridIndex": 0, "scale": true }, { "gridIndex": 1, "scale": true }],
+                  "dataZoom": [{ "type": "inside", "xAxisIndex": [0, 1] }],
+                  "series": [
+                    { "name": "Volume", "type": "bar", "xAxisIndex": 1, "yAxisIndex": 1, "data": [120, 90, 150] },
+                    { "name": "Price", "type": "candlestick", "data": [[20, 34, 10, 38], [40, 35, 30, 50], [31, 38, 33, 44]] },
+                    { "name": "MA5", "type": "line", "data": ["-", "-", 36.2] }
+                  ]
+                }
+                """);
+        }
+        """";
+}

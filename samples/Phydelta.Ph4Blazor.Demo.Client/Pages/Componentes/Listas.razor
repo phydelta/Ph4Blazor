@@ -1,0 +1,176 @@
+@page "/componentes/listas"
+@using Phydelta.Ph4Blazor.Styling
+@inject IStyleProvider Styles
+@inject IStringLocalizer<Listas> Localizador
+
+@* Interactive (Auto) because of the button example; the lists with links and without action also work in Static SSR. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Introduccion", RendererInfo.Name)
+</p>
+
+<div class="row g-4 mb-5">
+  <section aria-labelledby="basica" class="col-12 col-lg-6">
+    <h2 id="basica" class="h4">@T["EjemploBasico"]</h2>
+    <ListGroup>
+      <ListGroupItem>@T["Novedades"]</ListGroupItem>
+      <ListGroupItem>@T["Mensajes"]</ListGroupItem>
+      <ListGroupItem>@T["Eventos"]</ListGroupItem>
+      <ListGroupItem>@T["Grupos"]</ListGroupItem>
+      <ListGroupItem>@T["Paginas"]</ListGroupItem>
+    </ListGroup>
+  </section>
+
+  <section aria-labelledby="activo" class="col-12 col-lg-6">
+    <h2 id="activo" class="h4">@T["ElementoActivoYDeshabilitado"]</h2>
+    <ListGroup Actionable="true">
+      <ListGroupItem Href="componentes/listas" Active="true">@T["Novedades"]</ListGroupItem>
+      <ListGroupItem Href="componentes/listas">@T["Mensajes"]</ListGroupItem>
+      <ListGroupItem Href="componentes/listas">@T["Eventos"]</ListGroupItem>
+      <ListGroupItem Href="componentes/listas">@T["Grupos"]</ListGroupItem>
+      <ListGroupItem Href="componentes/listas" Disabled="true">@T["Paginas"]</ListGroupItem>
+    </ListGroup>
+  </section>
+
+  <section aria-labelledby="botones" class="col-12 col-lg-6">
+    <h2 id="botones" class="h4">@T["BotonesInteractivo"]</h2>
+    <ListGroup Actionable="true">
+      @foreach (var opcion in Opciones)
+      {
+        <ListGroupItem @key="opcion" Active="@(opcion == seleccionada)" Disabled="@(opcion == "Paginas")"
+                       OnClick="() => seleccionada = opcion">@T[opcion]</ListGroupItem>
+      }
+    </ListGroup>
+    <p role="status" class="mt-2">@T["Seleccionada", T[seleccionada]]</p>
+  </section>
+
+  <section aria-labelledby="flush" class="col-12 col-lg-6">
+    <h2 id="flush" class="h4">@T["SinBordesExteriores"]</h2>
+    <ListGroup Flush="true">
+      <ListGroupItem>@T["Mensajes"]</ListGroupItem>
+      <ListGroupItem>@T["Eventos"]</ListGroupItem>
+      <ListGroupItem>@T["Grupos"]</ListGroupItem>
+      <ListGroupItem>@T["Paginas"]</ListGroupItem>
+    </ListGroup>
+  </section>
+
+  <section aria-labelledby="insignias" class="col-12 col-lg-6">
+    <h2 id="insignias" class="h4">@T["ConInsignias"]</h2>
+    <ListGroup>
+      @foreach (var (clave, numero) in ConNumero)
+      {
+        <ListGroupItem @key="clave" Class="d-flex justify-content-between align-items-center">
+          @T[clave]
+          <span class="@Styles.Badge(BadgeVariant.Soft, Color.Primary, pill: true)">@numero</span>
+        </ListGroupItem>
+      }
+    </ListGroup>
+  </section>
+
+  <section aria-labelledby="numerada" class="col-12 col-lg-6">
+    <h2 id="numerada" class="h4">@T["Numerada"]</h2>
+    <ListGroup Numbered="true">
+      <ListGroupItem>@T["PrepararElEntorno"]</ListGroupItem>
+      <ListGroupItem>@T["InstalarLosPaquetes"]</ListGroupItem>
+      <ListGroupItem>@T["RegistrarElTema"]</ListGroupItem>
+    </ListGroup>
+  </section>
+
+  <section aria-labelledby="colores" class="col-12 col-lg-6">
+    <h2 id="colores" class="h4">@T["Colores"]</h2>
+    <ListGroup>
+      <ListGroupItem Class="py-3">@T["EjemploConFondo"]</ListGroupItem>
+      @foreach (var color in ColoresDeTema)
+      {
+        <ListGroupItem @key="color" Color="color" Class="py-3">@T["ElementoDeColor", NombreDelColor(color)]</ListGroupItem>
+      }
+    </ListGroup>
+  </section>
+
+  <section aria-labelledby="enlaces" class="col-12 col-lg-6">
+    <h2 id="enlaces" class="h4">@T["ConContenido"]</h2>
+    <ListGroup Actionable="true">
+      @for (var i = 0; i < Articulos.Length; i++)
+      {
+        var (titulo, texto, pie) = Articulos[i];
+        var primero = i == 0;
+        <ListGroupItem @key="titulo" Href="componentes/listas" Active="primero" Class="flex-column align-items-start p-3 p-sm-4">
+          <div class="d-flex flex-column flex-sm-row justify-content-between mb-1 mb-md-0">
+            <h5 class="mb-1">@T[titulo]</h5>
+            <small class="@(primero ? null : "text-body-tertiary")">@T["HaceTresDias"]</small>
+          </div>
+          <p class="mb-1">@T[texto]</p>
+          <small class="@(primero ? null : "text-body-tertiary")">@T[pie]</small>
+        </ListGroupItem>
+      }
+    </ListGroup>
+  </section>
+
+  <section aria-labelledby="horizontal" class="col-12">
+    <h2 id="horizontal" class="h4">@T["Horizontal"]</h2>
+    <ListGroup Horizontal="Breakpoint.ExtraSmall" Class="mb-3">
+      <ListGroupItem>@T["HorizontalSiempre"]</ListGroupItem>
+      <ListGroupItem>@T["HorizontalEn"]</ListGroupItem>
+      <ListGroupItem>@T["HorizontalSolo"]</ListGroupItem>
+    </ListGroup>
+    <ListGroup Horizontal="Breakpoint.Medium">
+      <ListGroupItem>@T["Horizontal"]</ListGroupItem>
+      <ListGroupItem>@T["HorizontalDesde"]</ListGroupItem>
+      <ListGroupItem>md</ListGroupItem>
+    </ListGroup>
+  </section>
+</div>
+
+<BloqueDeCodigo Codigo="@CodigoResumen" />
+
+<TablaDeParametros Tipo="typeof(ListGroup)" />
+<TablaDeParametros Tipo="typeof(ListGroupItem)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    // The options are resource keys: the internal value and the displayed text are kept apart.
+    private static readonly string[] Opciones = ["Novedades", "Mensajes", "Eventos", "Grupos", "Paginas"];
+
+    private static readonly (string, int)[] ConNumero = [("Mensajes", 14), ("Eventos", 2), ("Grupos", 1), ("Paginas", 9)];
+
+    private static readonly Color[] ColoresDeTema =
+        [Color.Primary, Color.Secondary, Color.Success, Color.Danger, Color.Warning, Color.Info, Color.Light, Color.Dark];
+
+    // Resource keys: title, text and footer of each article.
+    private static readonly (string, string, string)[] Articulos =
+    [
+        ("Articulo1Titulo", "Articulo1Texto", "Articulo1Pie"),
+        ("Articulo2Titulo", "Articulo2Texto", "Articulo2Pie"),
+        ("Articulo3Titulo", "Articulo3Texto", "Articulo3Pie"),
+    ];
+
+    private const string CodigoResumen = """
+        <ListGroup Actionable="true">
+          <ListGroupItem Href="/news" Active="true">News</ListGroupItem>
+          <ListGroupItem OnClick="Select">Messages</ListGroupItem>
+          <ListGroupItem Href="/pages" Disabled="true">Pages</ListGroupItem>
+        </ListGroup>
+        <ListGroup Numbered="true" Horizontal="Breakpoint.Medium" Flush="true">…</ListGroup>
+        """;
+
+    private string seleccionada = "Novedades";
+
+    private string NombreDelColor(Color color) => color switch
+    {
+        _ when color == Color.Primary => T["ColorPrimario"],
+        _ when color == Color.Secondary => T["ColorSecundario"],
+        _ when color == Color.Success => T["ColorExito"],
+        _ when color == Color.Danger => T["ColorPeligro"],
+        _ when color == Color.Warning => T["ColorAviso"],
+        _ when color == Color.Info => T["ColorInformacion"],
+        _ when color == Color.Light => T["ColorClaro"],
+        _ => T["ColorOscuro"],
+    };
+}

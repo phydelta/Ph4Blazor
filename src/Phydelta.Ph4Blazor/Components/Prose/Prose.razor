@@ -1,0 +1,8 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.Prose(Size, FullWidth))"
+     style="@CombineStyle((string?)null)">@ChildContent@if (Html is not null)
+  {
+    @((MarkupString)Html)
+  }</div>

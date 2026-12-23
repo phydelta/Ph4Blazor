@@ -1,0 +1,79 @@
+@namespace Phydelta.Ph4Blazor.Integrations.Gantt
+@inherits Ph4ComponentBase
+
+@if (IsStaticRendering)
+{
+    @* Static SSR: no DHTMLX Gantt nor controls. Notice and table of the tasks in tree order. *@
+    <div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.GanttChart(interactive: false))"
+         style="@CombineStyle((string?)null)" role="region" aria-label="@Label">
+        <p>@(StaticText ?? GetText(Ph4TextKeys.GanttStatic))</p>
+        @if (StaticRows is { Count: > 0 } filas)
+        {
+            <table class="@StyleProvider.GanttStaticTable()">
+                <thead>
+                    <tr>
+                        <th scope="col">@(TaskNameText ?? GetText(Ph4TextKeys.GanttTaskName))</th>
+                        <th scope="col">@(StartText ?? GetText(Ph4TextKeys.GanttStart))</th>
+                        <th scope="col">@(EndText ?? GetText(Ph4TextKeys.GanttEnd))</th>
+                        <th scope="col">@(DurationText ?? GetText(Ph4TextKeys.GanttDuration))</th>
+                        <th scope="col">@(ProgressText ?? GetText(Ph4TextKeys.GanttProgress))</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var (tarea, nivel) in filas)
+                    {
+                        <tr>
+                            <th scope="row" class="@NullIfEmpty(StyleProvider.GanttStaticIndent(nivel))">@tarea.Text</th>
+                            <td><time datetime="@tarea.Start.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)">@tarea.Start.ToString("d", Culture)</time></td>
+                            <td>
+                                @if (tarea.Type != GanttTaskType.Milestone)
+                                {
+                                    var ultimo = LastDay(tarea);
+                                    <time datetime="@ultimo.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)">@ultimo.ToString("d", Culture)</time>
+                                }
+                            </td>
+                            <td>@tarea.Duration.ToString(Culture)</td>
+                            <td>@Math.Clamp(tarea.Progress, 0, 1).ToString("P0", Culture)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>@GetText(Ph4TextKeys.GanttNoTasks)</p>
+        }
+    </div>
+}
+else
+{
+    <div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.GanttChart())" style="@CombineStyle((string?)null)"
+         role="region" aria-label="@Label">
+        @if (ShowToolbar)
+        {
+            <div class="@StyleProvider.GanttToolbar()" role="toolbar" aria-label="@(ToolbarLabel ?? GetText(Ph4TextKeys.GanttToolbar))"
+                 aria-controls="@CanvasId">
+                <button type="button" class="@StyleProvider.GanttTodayButton()" @onclick="ScrollToTodayAsync">
+                    @(TodayText ?? GetText(Ph4TextKeys.GanttToday))
+                </button>
+                @if (CurrentScales.Count > 1)
+                {
+                    <div class="@StyleProvider.ButtonGroup(Size.Small)" role="group" aria-label="@GetText(Ph4TextKeys.GanttScales)">
+                        @foreach (var escala in CurrentScales)
+                        {
+                            var activa = escala == _scale;
+                            <button type="button" class="@StyleProvider.GanttScaleButton(activa)" aria-pressed="@(activa ? "true" : "false")"
+                                    data-p4b-scale="@ScaleName(escala)" @onclick="() => SelectScaleAsync(escala)">
+                                @GetText(ScaleTextKey(escala))
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+        }
+        <div id="@CanvasId" class="@StyleProvider.GanttCanvas(placeholder: !_drawn)">
+            @* DHTMLX draws inside this element, which Blazor does not touch again (its class does not change). *@
+            <div class="p4b-gantt-host" @ref="_element"></div>
+        </div>
+    </div>
+}

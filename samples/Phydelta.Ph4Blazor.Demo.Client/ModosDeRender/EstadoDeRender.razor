@@ -1,0 +1,18 @@
+@inject IStringLocalizer<EstadoDeRender> Localizador
+
+@* Current render state of the page (the layout shows it on all of them): requested mode, RendererInfo and
+   AssignedRenderMode. The data-* attributes are read by the demo's tests (tests/Phydelta.Ph4Blazor.Demo.Tests). *@
+<p id="p4b-demo-render" class="small text-body-tertiary mb-0" role="status"
+   data-modo="@Solicitado.Token" data-prerender="@(Solicitado.Prerender ? "true" : "false")"
+   data-renderer="@RendererInfo.Name" data-interactivo="@(RendererInfo.IsInteractive ? "true" : "false")"
+   data-asignado="@ModoDeRenderDemo.NombreDe(AssignedRenderMode)">
+  @T.Html(Solicitado.EsInteractivo && !Solicitado.Prerender ? "ModoPedidoSinPrerender" : "ModoPedido", Solicitado.Nombre) ·
+  @T.Html("Renderizador", RendererInfo.Name, T[RendererInfo.IsInteractive ? "Interactivo" : Solicitado.EsInteractivo ? "Prerender" : "SinInteractividad"]) ·
+  @T.Html("Asignado", AssignedRenderMode is null ? T["Ninguno"] : ModoDeRenderDemo.NombreDe(AssignedRenderMode))
+</p>
+
+@code {
+    [CascadingParameter] private ModoDeRenderDemo Solicitado { get; set; } = ModoDeRenderDemo.PorDefecto;
+
+    private TextosLocales T => new(Localizador);
+}

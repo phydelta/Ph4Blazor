@@ -1,0 +1,32 @@
+@page "/formularios"
+@inject IStringLocalizer<Indice> Localizador
+
+@* Links only. The pages do not set @rendermode: the mode is chosen by the header selector (App.razor). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion")</p>
+
+<ul>
+  <li><a href="formularios/controles">@T["Controles"]</a>@T.Html("ControlesDescripcion")</li>
+  <li><a href="formularios/casillas">@T["Casillas"]</a>@T.Html("CasillasDescripcion")</li>
+  <li><a href="formularios/etiquetas-flotantes">@T["EtiquetasFlotantes"]</a>@T.Html("EtiquetasFlotantesDescripcion")</li>
+  <li><a href="formularios/grupos-de-entrada">@T["GruposDeEntrada"]</a>@T.Html("GruposDeEntradaDescripcion")</li>
+  <li><a href="formularios/disposicion">@T["Disposicion"]</a>@T.Html("DisposicionDescripcion")</li>
+  <li><a href="formularios/validacion">@T["Validacion"]</a>@T.Html("ValidacionDescripcion")</li>
+  <li><a href="formularios/asistente">@T["Asistente"]</a>@T.Html("AsistenteDescripcion")</li>
+  <li><a href="formularios/selector-de-fechas">@T["SelectorDeFechas"]</a>@T.Html("SelectorDeFechasDescripcion")</li>
+  <li><a href="formularios/subida-de-ficheros">@T["SubidaDeFicheros"]</a>@T.Html("SubidaDeFicherosDescripcion")</li>
+  <li><a href="formularios/valoracion">@T["Valoracion"]</a>@T.Html("ValoracionDescripcion")</li>
+  <li><a href="formularios/deslizador">@T["Deslizador"]</a>@T.Html("DeslizadorDescripcion")</li>
+  <li><a href="formularios/select-avanzado">@T["SelectAvanzado"]</a>@T.Html("SelectAvanzadoDescripcion")</li>
+  <li><a href="formularios/editor">@T["Editor"]</a>@T.Html("EditorDescripcion")</li>
+</ul>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+}

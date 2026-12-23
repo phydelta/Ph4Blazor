@@ -1,0 +1,153 @@
+@page "/componentes/scrollspy"
+@inject IStringLocalizer<SeguimientoDeScroll> Localizador
+
+@* Without @rendermode: the mode is chosen by the header selector (App.razor).
+   The file name is not "Scrollspy" so that it does not clash with the component. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion")</p>
+
+<Ejemplo Titulo="@T["EjemploBasico"]" Codigo="@CodigoBasico">
+  <Descripcion>
+    @T.Html("VentanaDescripcion")
+    <span class="d-block">@T["SeccionActiva"] <strong id="seccion-activa">@(_seccion ?? T["Ninguna"])</strong>.</span>
+  </Descripcion>
+  <ChildContent>
+    <Scrollspy Id="scrollspy-ventana" @bind-ActiveSection="_seccion" Offset="100" Smooth="true" Class="row">
+      <div class="col-sm-auto">
+        <div class="sticky-top">
+          <Nav Id="v-pills" Variant="NavVariant.Pills" Vertical="true" aria-label="@T["SeccionesDelEjemplo"]">
+            @foreach (var seccion in Secciones)
+            {
+              <NavItem Href="@($"#v-pills-{seccion.ToLowerInvariant()}")" Class="ps-0 ps-sm-3">@Nombre(seccion)</NavItem>
+            }
+          </Nav>
+        </div>
+      </div>
+      <div class="col-sm">
+        @foreach (var seccion in Secciones)
+        {
+          <h3 id="@($"v-pills-{seccion.ToLowerInvariant()}")">@Nombre(seccion)</h3>
+          <p class="mb-6">@Texto</p>
+        }
+      </div>
+    </Scrollspy>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploContenedor"]" Codigo="@CodigoContenedor">
+  <Descripcion>@T.Html("ContenedorDescripcion")</Descripcion>
+  <ChildContent>
+    <Scrollspy ContainerId="scrollspy-contenedor" Class="row">
+      <div class="col-4">
+        <ListGroup Id="lista-scrollspy" Actionable="true">
+          @foreach (var i in Enumerable.Range(1, 4))
+          {
+            <ListGroupItem Href="@($"#list-item-{i}")">@T["Elemento", i]</ListGroupItem>
+          }
+        </ListGroup>
+      </div>
+      <div class="col-8">
+        <div id="scrollspy-contenedor" class="position-relative overflow-y-auto border rounded p-3" style="height: 220px" tabindex="0">
+          @foreach (var i in Enumerable.Range(1, 4))
+          {
+            <h4 id="@($"list-item-{i}")">@T["Elemento", i]</h4>
+            <p>@Texto[..600]</p>
+          }
+        </div>
+      </div>
+    </Scrollspy>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Scrollspy)" />
+
+@code {
+    // The section identifiers (in English) form the ids and the anchors: they are not translated.
+    private static readonly string[] Secciones = ["Home", "Profile", "Messages", "Settings"];
+
+    private string? _seccion;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private string Nombre(string seccion) => seccion switch
+    {
+        "Home" => T["Inicio"],
+        "Profile" => T["Perfil"],
+        "Messages" => T["Mensajes"],
+        "Settings" => T["Ajustes"],
+        _ => seccion,
+    };
+
+    private const string Texto =
+        "Lorem ipsum dolor sit amet, consectetur adipisicing elit. A accusantium, alias autem beatae blanditiis corporis " +
+        "debitis eligendi, enim error excepturi exercitationem odit porro quasi reiciendis saepe sapiente veritatis? Aliquam " +
+        "assumenda beatae, cumque delectus dolorem enim, eveniet facere fugit harum illum iure magnam nemo neque nisi omnis, " +
+        "pariatur tenetur vel? Accusantium aut cum deleniti dolor doloribus eum, molestiae nulla officiis quasi. At cupiditate " +
+        "dolor explicabo id nesciunt placeat unde voluptates. Asperiores cum doloremque esse fugit labore quia reprehenderit " +
+        "similique. Architecto est ipsum maiores odio perferendis quibusdam tempore velit? Accusantium aliquid consequatur " +
+        "corporis dignissimos distinctio eos eum fugiat impedit nam obcaecati officiis, porro, quia quibusdam repellendus " +
+        "sapiente suscipit temporibus ullam velit vitae voluptates? Aliquam consectetur consequatur consequuntur deleniti dicta " +
+        "dolores ducimus, excepturi ipsam iure molestias necessitatibus numquam optio quaerat quasi quo repudiandae sed. Ad " +
+        "aliquam animi beatae culpa delectus esse excepturi in incidunt ipsam iusto labore laboriosam minima, nam, nemo nisi " +
+        "nobis, nulla praesentium provident quae quaerat qui quia quibusdam quis quisquam quos repellendus sint suscipit tempora " +
+        "vero vitae! Animi assumenda dolorum eaque, explicabo laborum officia praesentium quia repudiandae. Aliquam asperiores " +
+        "cupiditate deserunt nobis nostrum reprehenderit voluptates? Dolorem doloremque ducimus magni, maxime sint tenetur " +
+        "totam. Accusamus atque beatae consequatur corporis, dignissimos dolore dolores dolorum earum error eum eveniet, facere " +
+        "impedit incidunt minima molestias nemo non nostrum placeat quasi qui ratione repudiandae suscipit tenetur ullam vel " +
+        "velit voluptatibus. Accusantium alias assumenda blanditiis consectetur cupiditate delectus dolor dolores dolorum, " +
+        "ducimus eaque enim, error esse eum fugiat fugit id ipsam ipsum laboriosam laudantium minus modi molestias mollitia " +
+        "necessitatibus nihil odio officia praesentium quaerat quis quisquam quos reiciendis tempora tempore ut velit vitae " +
+        "voluptas voluptatem! Accusantium adipisci architecto assumenda atque aut consectetur consequuntur cum, deserunt " +
+        "doloribus ea excepturi exercitationem expedita explicabo facere fuga fugit impedit iste iusto laboriosam molestiae " +
+        "nihil officiis perferendis porro possimus provident quae quaerat qui quibusdam quos reiciendis repellendus vel vero, " +
+        "voluptatem! Ab amet aperiam assumenda aut error eveniet, id inventore laudantium molestias mollitia natus neque nulla " +
+        "officiis, porro quam quas quisquam repellendus repudiandae saepe sapiente ut voluptas, voluptate.";
+
+    private const string CodigoBasico = """
+        <Scrollspy @bind-ActiveSection="_section" Offset="100" Smooth="true" Class="row">
+          <div class="col-sm-auto">
+            <div class="sticky-top">
+              <Nav Variant="NavVariant.Pills" Vertical="true">
+                <NavItem Href="#v-pills-home" Class="ps-0 ps-sm-3">Home</NavItem>
+                <NavItem Href="#v-pills-profile" Class="ps-0 ps-sm-3">Profile</NavItem>
+              </Nav>
+            </div>
+          </div>
+          <div class="col-sm">
+            <h3 id="v-pills-home">Home</h3>
+            <p class="mb-6">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+            <h3 id="v-pills-profile">Profile</h3>
+            <p class="mb-6">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+          </div>
+        </Scrollspy>
+        <p>Active section: @_section</p>
+
+        @code {
+            private string? _section;
+        }
+        """;
+
+    private const string CodigoContenedor = """
+        <Scrollspy ContainerId="container" Class="row">
+          <div class="col-4">
+            <ListGroup Actionable="true">
+              <ListGroupItem Href="#list-item-1">Item 1</ListGroupItem>
+              <ListGroupItem Href="#list-item-2">Item 2</ListGroupItem>
+            </ListGroup>
+          </div>
+          <div class="col-8">
+            <div id="container" class="position-relative overflow-y-auto" style="height: 220px" tabindex="0">
+              <h4 id="list-item-1">Item 1</h4>
+              <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+              <h4 id="list-item-2">Item 2</h4>
+              <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+            </div>
+          </div>
+        </Scrollspy>
+        """;
+}

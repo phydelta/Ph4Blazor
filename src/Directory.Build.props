@@ -1,0 +1,41 @@
+<Project>
+
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <!-- Publishable libraries (RCL). Used from Static SSR, Server, WebAssembly (with trimming/AOT) and Auto. -->
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <IsTrimmable>true</IsTrimmable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <!-- SourceLink and the repository commit in the package (#121) only when building on GitHub Actions: the SDK includes
+       SourceLink for GitHub. Locally, and on runners that only emulate GitHub Actions (Gitea also exports GITHUB_ACTIONS),
+       the remote may be another server, whose address must not end up in the PDB files or the .nuspec
+       (ci/auditar-paquetes.sh). -->
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true' And '$(GITEA_ACTIONS)' != 'true'">
+    <EnableSourceLink>true</EnableSourceLink>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' != 'true' Or '$(GITEA_ACTIONS)' == 'true'">
+    <EnableSourceLink>false</EnableSourceLink>
+    <PublishRepositoryUrl>false</PublishRepositoryUrl>
+  </PropertyGroup>
+
+  <!-- Package validation (#124): the public API cannot break the one of the last version published on nuget.org.
+       On pack, ApiCompat compares against the package of PackageValidationBaselineVersion; bump it on each release.
+       No baseline while 2.0 (#131) is being prepared, which breaks the 1.x API on purpose: after publishing
+       2.0.0, set PackageValidationBaselineVersion = 2.0.0 again for the published packages. -->
+  <PropertyGroup>
+    <EnablePackageValidation>true</EnablePackageValidation>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildProjectDirectory)/README.md" Pack="true" PackagePath="/" />
+    <None Include="$(MSBuildThisFileDirectory)../assets/icon.png" Pack="true" PackagePath="/" Visible="false" />
+  </ItemGroup>
+
+</Project>

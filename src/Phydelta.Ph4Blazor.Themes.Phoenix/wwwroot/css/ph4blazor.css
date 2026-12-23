@@ -1,0 +1,1403 @@
+/*
+ * Ph4Blazor: the components' own styles with the Phoenix theme (ADR-001: the core carries no CSS).
+ * Only what is not in phoenix.css: p4b-* classes returned by IStyleProvider. Written by hand (not generated from the
+ * SCSS pipeline), with logical properties: the same stylesheet serves LTR and RTL. ThemeHead links it.
+ */
+
+/* Variable bridge (ADR-014): the core, the integrations and the demo do not read theme variables by name,
+   but --p4b-theme-* with a --bs-* fallback (the one of the Bootstrap theme). Here the Phoenix theme declares them from its own
+   ones. They go in :root and in each [data-bs-theme] so that they follow light/dark mode also in a container with
+   its own data-bs-theme. If a new variable outside the theme is used, it must be added here. */
+:root,
+[data-bs-theme] {
+  --p4b-theme-body-bg: var(--phoenix-body-bg);
+  --p4b-theme-body-bg-rgb: var(--phoenix-body-bg-rgb);
+  --p4b-theme-body-color: var(--phoenix-body-color);
+  --p4b-theme-body-color-rgb: var(--phoenix-body-color-rgb);
+  --p4b-theme-body-font-size: var(--phoenix-body-font-size);
+  --p4b-theme-body-highlight-bg: var(--phoenix-body-highlight-bg);
+  --p4b-theme-body-highlight-bg-rgb: var(--phoenix-body-highlight-bg-rgb);
+  --p4b-theme-body-highlight-color: var(--phoenix-body-highlight-color);
+  --p4b-theme-body-highlight-color-rgb: var(--phoenix-body-highlight-color-rgb);
+  --p4b-theme-border-color: var(--phoenix-border-color);
+  --p4b-theme-border-color-translucent: var(--phoenix-border-color-translucent);
+  --p4b-theme-border-radius: var(--phoenix-border-radius);
+  --p4b-theme-border-radius-lg: var(--phoenix-border-radius-lg);
+  --p4b-theme-border-radius-sm: var(--phoenix-border-radius-sm);
+  --p4b-theme-border-width: var(--phoenix-border-width);
+  --p4b-theme-box-shadow: var(--phoenix-box-shadow);
+  --p4b-theme-box-shadow-lg: var(--phoenix-box-shadow-lg);
+  --p4b-theme-box-shadow-sm: var(--phoenix-box-shadow-sm);
+  --p4b-theme-code-color: var(--phoenix-code-color);
+  --p4b-theme-danger: var(--phoenix-danger);
+  --p4b-theme-danger-bg-subtle: var(--phoenix-danger-bg-subtle);
+  --p4b-theme-danger-border-subtle: var(--phoenix-danger-border-subtle);
+  --p4b-theme-danger-rgb: var(--phoenix-danger-rgb);
+  --p4b-theme-danger-text-emphasis: var(--phoenix-danger-text-emphasis);
+  --p4b-theme-dark: var(--phoenix-dark);
+  --p4b-theme-dark-bg-subtle: var(--phoenix-dark-bg-subtle);
+  --p4b-theme-dark-border-subtle: var(--phoenix-dark-border-subtle);
+  --p4b-theme-dark-rgb: var(--phoenix-dark-rgb);
+  --p4b-theme-dark-text-emphasis: var(--phoenix-dark-text-emphasis);
+  --p4b-theme-emphasis-bg: var(--phoenix-emphasis-bg);
+  --p4b-theme-emphasis-bg-rgb: var(--phoenix-emphasis-bg-rgb);
+  --p4b-theme-emphasis-color: var(--phoenix-emphasis-color);
+  --p4b-theme-emphasis-color-rgb: var(--phoenix-emphasis-color-rgb);
+  --p4b-theme-font-monospace: var(--phoenix-font-monospace);
+  --p4b-theme-font-sans-serif: var(--phoenix-font-sans-serif);
+  --p4b-theme-form-invalid-border-color: var(--phoenix-form-invalid-border-color);
+  --p4b-theme-form-valid-border-color: var(--phoenix-form-valid-border-color);
+  --p4b-theme-heading-color: var(--phoenix-heading-color);
+  --p4b-theme-highlight-bg: var(--phoenix-highlight-bg);
+  --p4b-theme-highlight-color: var(--phoenix-highlight-color);
+  --p4b-theme-info: var(--phoenix-info);
+  --p4b-theme-info-bg-subtle: var(--phoenix-info-bg-subtle);
+  --p4b-theme-info-border-subtle: var(--phoenix-info-border-subtle);
+  --p4b-theme-info-rgb: var(--phoenix-info-rgb);
+  --p4b-theme-info-text-emphasis: var(--phoenix-info-text-emphasis);
+  --p4b-theme-input-focus-border-color: var(--phoenix-input-focus-border-color);
+  --p4b-theme-light: var(--phoenix-light);
+  --p4b-theme-light-bg-subtle: var(--phoenix-light-bg-subtle);
+  --p4b-theme-light-border-subtle: var(--phoenix-light-border-subtle);
+  --p4b-theme-light-rgb: var(--phoenix-light-rgb);
+  --p4b-theme-light-text-emphasis: var(--phoenix-light-text-emphasis);
+  --p4b-theme-link-color: var(--phoenix-link-color);
+  --p4b-theme-link-color-rgb: var(--phoenix-link-color-rgb);
+  --p4b-theme-link-hover-color: var(--phoenix-link-hover-color);
+  --p4b-theme-link-hover-color-rgb: var(--phoenix-link-hover-color-rgb);
+  --p4b-theme-primary: var(--phoenix-primary);
+  --p4b-theme-primary-bg-subtle: var(--phoenix-primary-bg-subtle);
+  --p4b-theme-primary-border-subtle: var(--phoenix-primary-border-subtle);
+  --p4b-theme-primary-dark: var(--phoenix-primary-dark);
+  --p4b-theme-primary-rgb: var(--phoenix-primary-rgb);
+  --p4b-theme-primary-text-emphasis: var(--phoenix-primary-text-emphasis);
+  --p4b-theme-quaternary-bg: var(--phoenix-quaternary-bg);
+  --p4b-theme-quaternary-bg-rgb: var(--phoenix-quaternary-bg-rgb);
+  --p4b-theme-quaternary-color: var(--phoenix-quaternary-color);
+  --p4b-theme-quaternary-color-rgb: var(--phoenix-quaternary-color-rgb);
+  --p4b-theme-secondary: var(--phoenix-secondary);
+  --p4b-theme-secondary-bg: var(--phoenix-secondary-bg);
+  --p4b-theme-secondary-bg-rgb: var(--phoenix-secondary-bg-rgb);
+  --p4b-theme-secondary-bg-subtle: var(--phoenix-secondary-bg-subtle);
+  --p4b-theme-secondary-border-subtle: var(--phoenix-secondary-border-subtle);
+  --p4b-theme-secondary-color: var(--phoenix-secondary-color);
+  --p4b-theme-secondary-color-rgb: var(--phoenix-secondary-color-rgb);
+  --p4b-theme-secondary-lighter-rgb: var(--phoenix-secondary-lighter-rgb);
+  --p4b-theme-secondary-rgb: var(--phoenix-secondary-rgb);
+  --p4b-theme-secondary-text-emphasis: var(--phoenix-secondary-text-emphasis);
+  --p4b-theme-success: var(--phoenix-success);
+  --p4b-theme-success-bg-subtle: var(--phoenix-success-bg-subtle);
+  --p4b-theme-success-border-subtle: var(--phoenix-success-border-subtle);
+  --p4b-theme-success-rgb: var(--phoenix-success-rgb);
+  --p4b-theme-success-text-emphasis: var(--phoenix-success-text-emphasis);
+  --p4b-theme-tertiary-bg: var(--phoenix-tertiary-bg);
+  --p4b-theme-tertiary-bg-rgb: var(--phoenix-tertiary-bg-rgb);
+  --p4b-theme-tertiary-color: var(--phoenix-tertiary-color);
+  --p4b-theme-tertiary-color-rgb: var(--phoenix-tertiary-color-rgb);
+  --p4b-theme-warning: var(--phoenix-warning);
+  --p4b-theme-warning-bg-subtle: var(--phoenix-warning-bg-subtle);
+  --p4b-theme-warning-border-subtle: var(--phoenix-warning-border-subtle);
+  --p4b-theme-warning-dark: var(--phoenix-warning-dark);
+  --p4b-theme-warning-rgb: var(--phoenix-warning-rgb);
+  --p4b-theme-warning-text-emphasis: var(--phoenix-warning-text-emphasis);
+}
+
+/* AccordionItem in Static SSR: native <details>/<summary> (IStyleProvider.AccordionSummary). The button is rendered
+   always closed (collapsed); with [open] it takes the open look of .accordion-button:not(.collapsed). */
+.p4b-accordion-summary {
+  display: block;
+  list-style: none;
+}
+.p4b-accordion-summary::-webkit-details-marker {
+  display: none;
+}
+[open] > .p4b-accordion-summary > .accordion-button.collapsed {
+  color: var(--phoenix-accordion-active-color);
+  background-color: var(--phoenix-accordion-active-bg);
+  box-shadow: inset 0 calc(-1 * var(--phoenix-accordion-border-width)) 0 var(--phoenix-accordion-border-color);
+}
+[open] > .p4b-accordion-summary > .accordion-button.collapsed::after {
+  background-image: var(--phoenix-accordion-btn-active-icon);
+  transform: var(--phoenix-accordion-btn-icon-transform);
+}
+
+/* Carousel and Lightbox (#18). theme-slider is already in phoenix.css; here, the own extensions. */
+
+/* Button to pause or resume a carousel that advances on its own (IStyleProvider.CarouselPauseButton, WCAG 2.2.2). */
+.p4b-carousel-pause {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.45);
+  border: 0;
+  border-radius: 50%;
+  opacity: 0.6;
+  transition: opacity 0.15s ease;
+}
+.p4b-carousel-pause:hover,
+.p4b-carousel-pause:focus-visible {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .p4b-carousel-pause {
+    transition: none;
+  }
+}
+
+/* Lightbox: the enlarged image or video fits in the window (IStyleProvider.LightboxMedia). */
+.p4b-lightbox-media {
+  max-height: calc(100vh - 8rem);
+  object-fit: contain;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  NavbarVertical (#26): size of the text and the icons                    */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * Phoenix uses 0.8rem for the links and 0.64rem for the labels (small next to the 1rem text of the pages) and its
+ * icons (feather) measure 16px; those of Phydelta.Ph4Blazor.Icons measure 1em. They are matched with variables that the application can
+ * change (in :root or in the .navbar-vertical itself).
+ */
+:root {
+  --p4b-navbar-vertical-font-size: 0.9375rem;
+  --p4b-navbar-vertical-label-font-size: 0.75rem;
+  --p4b-navbar-vertical-icon-size: 1.125rem;
+}
+/* :root raises the specificity above the rules of theme.css, which loads later. */
+:root .navbar-vertical .navbar-vertical-content .navbar-nav,
+:root .navbar-vertical .navbar-vertical-content .navbar-nav .nav {
+  font-size: var(--p4b-navbar-vertical-font-size);
+}
+:root .navbar-vertical .navbar-vertical-content .navbar-vertical-label {
+  font-size: var(--p4b-navbar-vertical-label-font-size);
+}
+:root .navbar-vertical .navbar-vertical-content .nav-link-icon {
+  font-size: var(--p4b-navbar-vertical-icon-size);
+  line-height: 1;
+}
+/* The groups are buttons: they take the available width minus their margins (with width: 100% they overflowed the menu and
+   a horizontal scrollbar appeared). */
+.navbar-vertical .nav-link.dropdown-indicator {
+  width: -webkit-fill-available;
+  width: -moz-available;
+  width: stretch;
+}
+.navbar-vertical .navbar-vertical-toggle {
+  font-size: var(--p4b-navbar-vertical-font-size);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  NavbarTop and NavbarTopMenu (#27)                                           */
+/* -------------------------------------------------------------------------- */
+
+/* Submenu arrow: in Phoenix it is the uil-angle-right icon from Unicons, which rotates with these same rules. */
+.navbar-nav-top .dropdown-indicator-icon {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+[dir='rtl'] .navbar-nav-top .dropdown-indicator-icon svg {
+  transform: scaleX(-1);
+}
+:root .navbar-nav-top .dropdown-menu [aria-expanded='true'] .dropdown-indicator-icon {
+  transform: rotate(90deg);
+}
+:root[dir='rtl'] .navbar-nav-top .dropdown-menu [aria-expanded='true'] .dropdown-indicator-icon {
+  transform: rotate(-90deg);
+}
+@media (min-width: 992px) {
+  /* Horizontal bar: the submenus open to the side (the arrow does not rotate), except those of "More", which open inside. */
+  :root .navbar-expand-lg .navbar-nav-top .dropdown-menu [aria-expanded='true'] .dropdown-indicator-icon {
+    transform: none;
+  }
+  :root .navbar-expand-lg .navbar-nav-top .dropdown-inside > .dropdown-item .dropdown-indicator-icon {
+    transform: rotate(90deg);
+  }
+  :root .navbar-expand-lg .navbar-nav-top .dropdown-inside > [aria-expanded='true'] .dropdown-indicator-icon {
+    transform: rotate(-90deg);
+  }
+}
+@media (min-width: 1200px) {
+  :root .navbar-expand-xl .navbar-nav-top .dropdown-menu [aria-expanded='true'] .dropdown-indicator-icon {
+    transform: none;
+  }
+  :root .navbar-expand-xl .navbar-nav-top .dropdown-inside > .dropdown-item .dropdown-indicator-icon {
+    transform: rotate(90deg);
+  }
+  :root .navbar-expand-xl .navbar-nav-top .dropdown-inside > [aria-expanded='true'] .dropdown-indicator-icon {
+    transform: rotate(-90deg);
+  }
+}
+/* Phydelta.Ph4Blazor.Icons icons (1em) sized to those of Phoenix in the top menu. */
+.navbar-nav-top .nav-link > .fs-8,
+.navbar-nav-top .dropdown-item-wrapper .me-2,
+.navbar-nav-top .dropdown-item-group > .me-2 {
+  display: inline-flex;
+  line-height: 1;
+}
+
+/* Shadow on scroll (NavbarScrollEffect.Shadow): Phoenix's one, which is in the example pages' stylesheets. */
+.navbar-shadow {
+  box-shadow: 0px 8px 24px -4px rgba(36, 40, 46, 0.08);
+}
+[data-bs-theme='dark'] .navbar-shadow {
+  box-shadow: 0px 8px 24px -4px rgba(0, 0, 0, 0.6);
+}
+
+/* Background that appears on scroll (NavbarScrollEffect.Soft): the theme's script sets --p4b-scroll-progress (0 to 1). */
+:root .navbar.navbar-soft {
+  background-color: rgba(var(--phoenix-emphasis-bg-rgb), var(--p4b-scroll-progress, 0));
+}
+
+/* Direct first-level links (sections without a label): in Phoenix the whole first level is made of dropdowns, so
+   they get the same color as these (also with the dark appearance) and the active one. */
+:root .navbar-top .navbar-nav-top > .nav-item > .nav-link:not(.dropdown-toggle) {
+  color: var(--phoenix-navbar-top-dropdown-color);
+}
+:root .navbar-top .navbar-nav-top > .nav-item > .nav-link.active:not(.dropdown-toggle) {
+  color: var(--phoenix-navbar-top-link-active-color);
+}
+
+/* Standalone NavbarTopMenu, in a navbar that is not the top one (.navbar-top): Phoenix only styles the top menu
+   inside [data-navigation-type=horizontal|combo|dual] .navbar-top. Without this, with the menu vertical, the
+   dropdowns had no minimum width and the mega menu columns came out on top of each other. They are the same rules
+   of Phoenix for the expanded bar (-lg and -xl). */
+@media (min-width: 992px) {
+  :root .navbar-expand-lg:not(.navbar-top) .navbar-nav-top .dropdown-toggle::after {
+    display: none;
+  }
+  :root .navbar-expand-lg:not(.navbar-top) .navbar-nav-top .dropdown-toggle > .dropdown-item-wrapper {
+    display: flex;
+    flex-direction: row-reverse;
+  }
+  :root .navbar-expand-lg:not(.navbar-top) .navbar-nav-top .dropdown-item-wrapper {
+    width: 100%;
+    padding-inline-start: 0;
+    margin-inline-start: 0;
+  }
+  :root .navbar-expand-lg:not(.navbar-top) .navbar-nav-top .dropdown-indicator-icon {
+    margin-inline-start: auto;
+  }
+  :root .navbar-expand-lg:not(.navbar-top) .navbar-nav-top .dropdown.nav-item > .dropdown-menu {
+    margin-top: var(--phoenix-navbar-top-menu-margin);
+  }
+  :root .navbar-expand-lg:not(.navbar-top) .navbar-nav-top .dropdown .dropdown-menu {
+    min-width: 13rem;
+    box-shadow: -8px 0px 16px -4px rgba(0, 0, 0, 0.1);
+    inset-inline-start: 0;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+    border: 1px solid var(--phoenix-navbar-top-border-color);
+  }
+  :root .navbar-expand-lg:not(.navbar-top) .navbar-nav-top .dropdown .dropdown-menu .dropdown-item {
+    padding-inline-start: 1rem !important;
+  }
+  :root .navbar-expand-lg:not(.navbar-top) .navbar-nav-top .dropdown .dropdown-menu.dropdown-menu-card {
+    min-width: 550px;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+  }
+  :root[dir='rtl'] .navbar-expand-lg:not(.navbar-top) .navbar-nav-top .dropdown .dropdown-menu.dropdown-menu-card {
+    transform: translateX(50%);
+  }
+  :root .navbar-expand-lg:not(.navbar-top) .navbar-nav-top .dropdown .dropdown-menu.dropdown-menu-card.navbar-dropdown-caret::after {
+    inset-inline-start: 50%;
+    transform: translateX(-50%) rotate(45deg);
+  }
+  :root .navbar-expand-lg:not(.navbar-top) .navbar-nav-top .dropdown .dropdown-item:hover,
+  :root .navbar-expand-lg:not(.navbar-top) .navbar-nav-top .dropdown .dropdown-item.show {
+    background-color: var(--phoenix-navbar-top-link-hover-bg);
+  }
+  :root .navbar-expand-lg:not(.navbar-top) .navbar-nav-top .dropdown .dropdown {
+    position: relative;
+  }
+  :root .navbar-expand-lg:not(.navbar-top) .navbar-nav-top .dropdown .dropdown .dropdown-menu {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 100%;
+  }
+  :root .navbar-expand-lg:not(.navbar-top) .navbar-nav-top .dropdown.dropdown-inside .dropdown-menu.show {
+    position: static;
+    border: none;
+    margin: 0;
+    box-shadow: none;
+    padding-top: 0;
+    padding-bottom: 0;
+    min-width: 100%;
+  }
+  :root .navbar-expand-lg:not(.navbar-top) .navbar-nav-top .dropdown.dropdown-inside .dropdown-menu.show .dropdown-item {
+    padding-inline-start: 2.5rem !important;
+  }
+}
+@media (min-width: 1200px) {
+  :root .navbar-expand-xl:not(.navbar-top) .navbar-nav-top .dropdown-toggle::after {
+    display: none;
+  }
+  :root .navbar-expand-xl:not(.navbar-top) .navbar-nav-top .dropdown-toggle > .dropdown-item-wrapper {
+    display: flex;
+    flex-direction: row-reverse;
+  }
+  :root .navbar-expand-xl:not(.navbar-top) .navbar-nav-top .dropdown-item-wrapper {
+    width: 100%;
+    padding-inline-start: 0;
+    margin-inline-start: 0;
+  }
+  :root .navbar-expand-xl:not(.navbar-top) .navbar-nav-top .dropdown-indicator-icon {
+    margin-inline-start: auto;
+  }
+  :root .navbar-expand-xl:not(.navbar-top) .navbar-nav-top .dropdown.nav-item > .dropdown-menu {
+    margin-top: var(--phoenix-navbar-top-menu-margin);
+  }
+  :root .navbar-expand-xl:not(.navbar-top) .navbar-nav-top .dropdown .dropdown-menu {
+    min-width: 13rem;
+    box-shadow: -8px 0px 16px -4px rgba(0, 0, 0, 0.1);
+    inset-inline-start: 0;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+    border: 1px solid var(--phoenix-navbar-top-border-color);
+  }
+  :root .navbar-expand-xl:not(.navbar-top) .navbar-nav-top .dropdown .dropdown-menu .dropdown-item {
+    padding-inline-start: 1rem !important;
+  }
+  :root .navbar-expand-xl:not(.navbar-top) .navbar-nav-top .dropdown .dropdown-menu.dropdown-menu-card {
+    min-width: 550px;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+  }
+  :root[dir='rtl'] .navbar-expand-xl:not(.navbar-top) .navbar-nav-top .dropdown .dropdown-menu.dropdown-menu-card {
+    transform: translateX(50%);
+  }
+  :root .navbar-expand-xl:not(.navbar-top) .navbar-nav-top .dropdown .dropdown-menu.dropdown-menu-card.navbar-dropdown-caret::after {
+    inset-inline-start: 50%;
+    transform: translateX(-50%) rotate(45deg);
+  }
+  :root .navbar-expand-xl:not(.navbar-top) .navbar-nav-top .dropdown .dropdown-item:hover,
+  :root .navbar-expand-xl:not(.navbar-top) .navbar-nav-top .dropdown .dropdown-item.show {
+    background-color: var(--phoenix-navbar-top-link-hover-bg);
+  }
+  :root .navbar-expand-xl:not(.navbar-top) .navbar-nav-top .dropdown .dropdown {
+    position: relative;
+  }
+  :root .navbar-expand-xl:not(.navbar-top) .navbar-nav-top .dropdown .dropdown .dropdown-menu {
+    position: absolute;
+    top: 0;
+    inset-inline-start: 100%;
+  }
+  :root .navbar-expand-xl:not(.navbar-top) .navbar-nav-top .dropdown.dropdown-inside .dropdown-menu.show {
+    position: static;
+    border: none;
+    margin: 0;
+    box-shadow: none;
+    padding-top: 0;
+    padding-bottom: 0;
+    min-width: 100%;
+  }
+  :root .navbar-expand-xl:not(.navbar-top) .navbar-nav-top .dropdown.dropdown-inside .dropdown-menu.show .dropdown-item {
+    padding-inline-start: 2.5rem !important;
+  }
+}
+
+/* Collapsed side menu: Phoenix sets it to position: absolute and it scrolls with the page, so when scrolling down
+   it disappears. It stays fixed, like when expanded (and like in the Bootstrap theme); the icons fit easily on the screen. */
+@media (min-width: 576px) {
+  :root.navbar-vertical-collapsed .navbar-vertical.navbar-expand-sm {
+    position: fixed;
+    height: 100%;
+    min-height: 0;
+  }
+}
+@media (min-width: 768px) {
+  :root.navbar-vertical-collapsed .navbar-vertical.navbar-expand-md {
+    position: fixed;
+    height: 100%;
+    min-height: 0;
+  }
+}
+@media (min-width: 992px) {
+  :root.navbar-vertical-collapsed .navbar-vertical.navbar-expand-lg {
+    position: fixed;
+    height: 100%;
+    min-height: 0;
+  }
+}
+@media (min-width: 1200px) {
+  :root.navbar-vertical-collapsed .navbar-vertical.navbar-expand-xl {
+    position: fixed;
+    height: 100%;
+    min-height: 0;
+  }
+}
+@media (min-width: 1540px) {
+  :root.navbar-vertical-collapsed .navbar-vertical.navbar-expand-xxl {
+    position: fixed;
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+/* ========================================================================================================== */
+/*  SplitPane (#70), keyboard shortcuts (#71) and prose (#73)                                                      */
+/*  p4b-* classes of IStyleProvider.SplitPane*, HotkeyScope, KeyboardShortcut*, HotkeysHelp* and Prose.            */
+/* ========================================================================================================== */
+
+/* SplitPane: flex container; each panel grows in proportion to its size (style.flexGrow, set by the JS module via
+   CSSOM: no style attributes, compatible with a strict CSP). Without JS (Static SSR, prerender) they are shared equally. */
+.p4b-split-pane {
+  display: flex;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+}
+.p4b-split-pane-horizontal {
+  flex-direction: row;
+}
+.p4b-split-pane-vertical {
+  flex-direction: column;
+}
+.p4b-split-pane-panel {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+}
+.p4b-split-pane-panel-collapsed {
+  display: none;
+}
+.p4b-split-pane-separator {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--phoenix-secondary-bg);
+  touch-action: none;
+  user-select: none;
+  transition: background-color 0.15s ease-in-out;
+}
+.p4b-split-pane-horizontal > .p4b-split-pane-separator {
+  inline-size: 0.5rem;
+  cursor: col-resize;
+  border-inline: 1px solid var(--phoenix-border-color);
+}
+.p4b-split-pane-vertical > .p4b-split-pane-separator {
+  block-size: 0.5rem;
+  cursor: row-resize;
+  border-block: 1px solid var(--phoenix-border-color);
+}
+/* Asa central. */
+.p4b-split-pane-separator::after {
+  content: "";
+  border-radius: 1rem;
+  background-color: var(--phoenix-tertiary-color);
+  opacity: 0.6;
+}
+.p4b-split-pane-horizontal > .p4b-split-pane-separator::after {
+  inline-size: 2px;
+  block-size: 1.5rem;
+}
+.p4b-split-pane-vertical > .p4b-split-pane-separator::after {
+  inline-size: 1.5rem;
+  block-size: 2px;
+}
+.p4b-split-pane-separator:hover,
+.p4b-split-pane[data-p4b-dragging] > .p4b-split-pane-separator:focus {
+  background-color: color-mix(in srgb, var(--phoenix-primary) 20%, var(--phoenix-secondary-bg));
+}
+.p4b-split-pane-separator:focus {
+  outline: 0;
+}
+.p4b-split-pane-separator:focus-visible {
+  outline: 2px solid var(--phoenix-primary);
+  outline-offset: -2px;
+}
+/* Static SSR: decorative, cannot be moved. */
+.p4b-split-pane > .p4b-split-pane-separator-static {
+  cursor: default;
+}
+.p4b-split-pane > .p4b-split-pane-separator-static:hover {
+  background-color: var(--phoenix-secondary-bg);
+}
+/* During the drag: no text selection, and the panels (iframes, editors) do not keep the pointer. */
+.p4b-split-pane[data-p4b-dragging] {
+  user-select: none;
+}
+.p4b-split-pane-horizontal[data-p4b-dragging] {
+  cursor: col-resize;
+}
+.p4b-split-pane-vertical[data-p4b-dragging] {
+  cursor: row-resize;
+}
+.p4b-split-pane[data-p4b-dragging] > .p4b-split-pane-panel {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .p4b-split-pane-separator {
+    transition: none;
+  }
+}
+/* StackBelow = ExtraSmall: stacked at all widths. */
+.p4b-split-pane-stack-xs {
+  flex-direction: column;
+  overflow: visible;
+}
+.p4b-split-pane-stack-xs > .p4b-split-pane-panel {
+  flex: 0 0 auto !important;
+  overflow: visible;
+}
+.p4b-split-pane-stack-xs > .p4b-split-pane-separator {
+  display: none;
+}
+/* Stacked below a breakpoint (SplitPane.StackBelow): natural height, no separators. The !important
+   wins over the flex-grow that the JS module sets on the element itself. */
+@media (max-width: 575.98px) {
+  .p4b-split-pane-stack-sm {
+    flex-direction: column;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-sm > .p4b-split-pane-panel {
+    flex: 0 0 auto !important;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-sm > .p4b-split-pane-separator {
+    display: none;
+  }
+}
+@media (max-width: 767.98px) {
+  .p4b-split-pane-stack-md {
+    flex-direction: column;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-md > .p4b-split-pane-panel {
+    flex: 0 0 auto !important;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-md > .p4b-split-pane-separator {
+    display: none;
+  }
+}
+@media (max-width: 991.98px) {
+  .p4b-split-pane-stack-lg {
+    flex-direction: column;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-lg > .p4b-split-pane-panel {
+    flex: 0 0 auto !important;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-lg > .p4b-split-pane-separator {
+    display: none;
+  }
+}
+@media (max-width: 1199.98px) {
+  .p4b-split-pane-stack-xl {
+    flex-direction: column;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-xl > .p4b-split-pane-panel {
+    flex: 0 0 auto !important;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-xl > .p4b-split-pane-separator {
+    display: none;
+  }
+}
+@media (max-width: 1539.98px) {
+  .p4b-split-pane-stack-xxl {
+    flex-direction: column;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-xxl > .p4b-split-pane-panel {
+    flex: 0 0 auto !important;
+    overflow: visible;
+  }
+  .p4b-split-pane-stack-xxl > .p4b-split-pane-separator {
+    display: none;
+  }
+}
+
+/* Keyboard shortcuts: scope (no look of its own) and key combinations as separate keys (not Bootstrap's dark kbd
+   ), readable in light and dark. */
+.p4b-hotkey-scope {
+  min-inline-size: 0;
+}
+.p4b-kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.8em;
+  color: inherit;
+  white-space: nowrap;
+  vertical-align: baseline;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.p4b-kbd-key,
+.p4b-prose :where(kbd:not(.p4b-kbd, :has(kbd))) {
+  display: inline-block;
+  min-inline-size: 1.75em;
+  padding: 0.125em 0.4em;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--phoenix-emphasis-color);
+  text-align: center;
+  background-color: var(--phoenix-body-bg);
+  border: 1px solid var(--phoenix-border-color);
+  border-block-end-width: 2px;
+  border-radius: 0.3em;
+  box-shadow: none;
+}
+.p4b-prose :where(kbd:not(.p4b-kbd, :has(kbd))) {
+  font-size: 0.85em;
+}
+/* <kbd><kbd>Ctrl</kbd>+<kbd>C</kbd></kbd>: the outer one only groups. */
+.p4b-prose :where(kbd:not(.p4b-kbd):has(kbd)) {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.p4b-kbd-separator {
+  color: var(--phoenix-secondary-color);
+}
+
+/* Prose (Prose): generated HTML (markdown) with reading formatting, in the style of Tailwind Typography. All with :where()
+   so that the specificity is that of .p4b-prose: any class of the content (Prism, highlight.js, utilities)
+   takes precedence over these rules. Colors from the theme variables: light and dark without separate rules. */
+.p4b-prose {
+  max-inline-size: 70ch;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--phoenix-body-color);
+  overflow-wrap: break-word;
+}
+.p4b-prose-sm {
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+.p4b-prose-lg {
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+.p4b-prose-full {
+  max-inline-size: none;
+}
+.p4b-prose > :first-child {
+  margin-block-start: 0;
+}
+.p4b-prose > :last-child {
+  margin-block-end: 0;
+}
+.p4b-prose :where(p) {
+  margin-block: 1.25em;
+}
+.p4b-prose :where(a) {
+  font-weight: 500;
+  color: var(--phoenix-link-color);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.p4b-prose :where(a):hover {
+  color: var(--phoenix-link-hover-color);
+}
+.p4b-prose :where(strong, b) {
+  font-weight: 700;
+  color: var(--phoenix-emphasis-color);
+}
+.p4b-prose :where(h1, h2, h3, h4, h5, h6) {
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--phoenix-heading-color);
+  margin-block: 2em 0.75em;
+}
+.p4b-prose :where(h1) {
+  font-size: 2.25em;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-block: 0 0.9em;
+}
+.p4b-prose :where(h2) {
+  font-size: 1.5em;
+  line-height: 1.35;
+}
+.p4b-prose :where(h3) {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin-block: 1.6em 0.6em;
+}
+.p4b-prose :where(h4) {
+  font-size: 1.125em;
+  font-weight: 600;
+  margin-block: 1.5em 0.5em;
+}
+.p4b-prose :where(h5) {
+  font-size: 1em;
+  font-weight: 600;
+  margin-block: 1.5em 0.5em;
+}
+.p4b-prose :where(h6) {
+  font-size: 0.875em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--phoenix-secondary-color);
+  margin-block: 1.5em 0.5em;
+}
+.p4b-prose :where(h1, h2, h3, h4, h5, h6)[id] {
+  scroll-margin-block-start: 5rem;
+}
+.p4b-prose :where(h2 + *, h3 + *, h4 + *, h5 + *, h6 + *) {
+  margin-block-start: 0;
+}
+/* Heading anchors (markdown-it-anchor: .header-anchor; GitHub: .anchor; rehype-autolink-headings:
+   .heading-anchor): they appear when hovering over the heading or when focused. A fully linked heading is not underlined. */
+.p4b-prose :where(h1, h2, h3, h4, h5, h6) :where(a.anchor, a.header-anchor, a.heading-anchor) {
+  margin-inline: 0.25em;
+  font-weight: 400;
+  color: var(--phoenix-tertiary-color);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s ease-in-out;
+}
+.p4b-prose :where(h1, h2, h3, h4, h5, h6):hover :where(a.anchor, a.header-anchor, a.heading-anchor),
+.p4b-prose :where(h1, h2, h3, h4, h5, h6) :where(a.anchor, a.header-anchor, a.heading-anchor):focus-visible {
+  opacity: 1;
+}
+.p4b-prose :where(h1, h2, h3, h4, h5, h6) > :where(a:only-child) {
+  font-weight: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+.p4b-prose :where(ul, ol) {
+  padding-inline-start: 1.625em;
+  margin-block: 1.25em;
+}
+.p4b-prose :where(ul) {
+  list-style-type: disc;
+}
+.p4b-prose :where(ol) {
+  list-style-type: decimal;
+}
+.p4b-prose :where(ul ul, ol ul) {
+  list-style-type: circle;
+}
+.p4b-prose :where(li) {
+  padding-inline-start: 0.375em;
+  margin-block: 0.5em;
+}
+.p4b-prose :where(li)::marker {
+  color: var(--phoenix-tertiary-color);
+}
+.p4b-prose :where(ol > li)::marker {
+  font-weight: 400;
+  color: var(--phoenix-secondary-color);
+}
+.p4b-prose :where(li > ul, li > ol) {
+  margin-block: 0.75em;
+}
+.p4b-prose :where(li > p) {
+  margin-block: 0.75em;
+}
+/* Task lists (Markdig and GitHub: .contains-task-list/.task-list-item; also the checkbox at the start). */
+.p4b-prose :where(ul.contains-task-list, ul:has(> li > input[type="checkbox"]:first-child)) {
+  padding-inline-start: 0.25em;
+  list-style-type: none;
+}
+.p4b-prose :where(li.task-list-item, li:has(> input[type="checkbox"]:first-child)) {
+  padding-inline-start: 0;
+}
+.p4b-prose :where(li.task-list-item, li) > :where(input[type="checkbox"]) {
+  margin-inline: 0 0.5em;
+  vertical-align: -0.125em;
+  accent-color: var(--phoenix-primary);
+}
+.p4b-prose :where(dl) {
+  margin-block: 1.25em;
+}
+.p4b-prose :where(dt) {
+  margin-block-start: 1.25em;
+  font-weight: 600;
+  color: var(--phoenix-emphasis-color);
+}
+.p4b-prose :where(dd) {
+  padding-inline-start: 1.625em;
+  margin-block-start: 0.5em;
+  margin-inline-start: 0;
+}
+.p4b-prose :where(blockquote) {
+  padding-inline-start: 1em;
+  margin-block: 1.6em;
+  margin-inline: 0;
+  font-style: italic;
+  color: var(--phoenix-secondary-color);
+  border-inline-start: 0.25rem solid var(--phoenix-border-color);
+}
+.p4b-prose :where(blockquote p) {
+  margin-block: 0.75em;
+}
+.p4b-prose :where(hr) {
+  margin-block: 3em;
+  border: 0;
+  border-block-start: 1px solid var(--phoenix-border-color);
+  opacity: 1;
+}
+.p4b-prose :where(hr + *) {
+  margin-block-start: 0;
+}
+/* Inline code and blocks. Without highlighter classes, neutral theme colors; with them (Prism: language-*,
+   highlight.js: .hljs) the highlighter's classes take precedence. */
+.p4b-prose :where(code) {
+  padding: 0.15em 0.35em;
+  font-family: var(--phoenix-font-monospace);
+  font-size: 0.875em;
+  font-weight: 500;
+  color: var(--phoenix-code-color);
+  background-color: var(--phoenix-tertiary-bg);
+  border-radius: 0.3em;
+}
+.p4b-prose :where(a code, h1 code, h2 code, h3 code, h4 code) {
+  color: inherit;
+}
+.p4b-prose :where(pre) {
+  padding: 0.85em 1.15em;
+  margin-block: 1.7em;
+  overflow-x: auto;
+  font-family: var(--phoenix-font-monospace);
+  font-size: 0.875em;
+  line-height: 1.7;
+  color: var(--phoenix-body-color);
+  background-color: var(--phoenix-tertiary-bg);
+  border: 1px solid var(--phoenix-border-color);
+  border-radius: 0.5rem;
+}
+.p4b-prose :where(pre code) {
+  padding: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  white-space: pre;
+  background-color: transparent;
+  border-radius: 0;
+}
+/* Tables: full width; on narrow screens they scroll horizontally (no wrapper in the HTML). */
+.p4b-prose :where(table) {
+  inline-size: 100%;
+  margin-block: 2em;
+  font-size: 0.875em;
+  line-height: 1.6;
+  border-collapse: collapse;
+}
+.p4b-prose :where(thead th) {
+  font-weight: 600;
+  color: var(--phoenix-emphasis-color);
+  vertical-align: bottom;
+  border-block-end: 1px solid var(--phoenix-border-color);
+}
+.p4b-prose :where(th, td) {
+  padding: 0.55em 0.75em;
+  text-align: start;
+  vertical-align: top;
+}
+.p4b-prose :where(tbody tr) {
+  border-block-end: 1px solid var(--phoenix-border-color-translucent);
+}
+.p4b-prose :where(tbody tr:last-child) {
+  border-block-end: 0;
+}
+.p4b-prose :where(.table-responsive) {
+  margin-block: 2em;
+}
+.p4b-prose :where(.table-responsive > table) {
+  margin-block: 0;
+}
+@media (max-width: 767.98px) {
+  .p4b-prose :where(table) {
+    display: block;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+/* Images, video and figures. */
+.p4b-prose :where(img, video, picture) {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+.p4b-prose :where(img, video) {
+  margin-block: 2em;
+  border-radius: 0.5rem;
+}
+.p4b-prose :where(figure) {
+  margin-block: 2em;
+  margin-inline: 0;
+}
+.p4b-prose :where(figure > img, figure > video, figure > picture img) {
+  margin-block: 0;
+}
+.p4b-prose :where(figcaption) {
+  margin-block-start: 0.75em;
+  font-size: 0.875em;
+  line-height: 1.5;
+  color: var(--phoenix-secondary-color);
+  text-align: center;
+}
+/* Footnotes (Markdig: .footnotes, .footnote-ref, .footnote-back-ref; GitHub: [data-footnotes]). */
+.p4b-prose :where(sup) {
+  font-size: 0.75em;
+}
+.p4b-prose :where(a.footnote-ref, a[data-footnote-ref], a.footnote-back-ref, a[data-footnote-backref]) {
+  font-weight: 600;
+  text-decoration: none;
+}
+.p4b-prose :where(.footnotes, section[data-footnotes]) {
+  margin-block-start: 3em;
+  font-size: 0.875em;
+  color: var(--phoenix-secondary-color);
+}
+.p4b-prose :where(.footnotes hr) {
+  margin-block: 0 1.5em;
+}
+.p4b-prose :where(.footnotes li, section[data-footnotes] li) {
+  margin-block: 0.25em;
+}
+.p4b-prose :where(.footnotes p, section[data-footnotes] p) {
+  margin-block: 0.25em;
+}
+.p4b-prose :where(details) {
+  margin-block: 1.25em;
+}
+.p4b-prose :where(summary) {
+  font-weight: 600;
+  color: var(--phoenix-emphasis-color);
+  cursor: pointer;
+}
+.p4b-prose :where(mark) {
+  padding: 0.1em 0.2em;
+  color: inherit;
+  background-color: var(--phoenix-highlight-bg);
+  border-radius: 0.2em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .p4b-prose :where(h1, h2, h3, h4, h5, h6) :where(a.anchor, a.header-anchor, a.heading-anchor) {
+    transition: none;
+  }
+}
+
+/* Top bar dropdowns (notifications and applications, #28): maximum height and their own scrolling (in
+   Phoenix SimpleBar does it with a fixed height per component). */
+.p4b-dropdown-scroll {
+  max-height: min(27rem, 60vh);
+  overflow-y: auto;
+}
+
+/* Content Security Policy (#75): rules that replace the style attributes the components generated, so that
+   they work with style-src without 'unsafe-inline' (see docs/csp.md). */
+
+/* Scrolling area of the NavbarTopMenu mega menu (in Phoenix, style="max-height: 60vh"). */
+.p4b-navbar-mega-menu-scroll {
+  max-height: 60vh;
+}
+
+/* Tooltip and Popover floating element before overlay.js places it (it sets position and inset via CSSOM). */
+.p4b-floating {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+/* Stacked modals (ModalStack): each level raises Bootstrap's z-index by 10 ($zindex-modal-backdrop: 1050,
+   $zindex-modal: 1055) so that the backdrop of a modal stays above the previous modal. */
+.modal-backdrop.p4b-modal-level-1 {
+  z-index: 1060;
+}
+.modal.p4b-modal-level-1 {
+  z-index: 1065;
+}
+.modal-backdrop.p4b-modal-level-2 {
+  z-index: 1070;
+}
+.modal.p4b-modal-level-2 {
+  z-index: 1075;
+}
+.modal-backdrop.p4b-modal-level-3 {
+  z-index: 1080;
+}
+.modal.p4b-modal-level-3 {
+  z-index: 1085;
+}
+.modal-backdrop.p4b-modal-level-4 {
+  z-index: 1090;
+}
+.modal.p4b-modal-level-4 {
+  z-index: 1095;
+}
+.modal-backdrop.p4b-modal-level-5 {
+  z-index: 1100;
+}
+.modal.p4b-modal-level-5 {
+  z-index: 1105;
+}
+
+/* Visualization (#32): Timeline, TreeView, EmptyState, CountUp and TypedText. timeline-basic, treeview, treeview-list,
+   treeview-text… are already in phoenix.css; here, the components' own. */
+
+/* Timeline: the last item has no bar or bottom margin (without depending on the item's index). */
+.p4b-timeline > :last-child .timeline-bar {
+  display: none;
+}
+.p4b-timeline > :last-child .p4b-timeline-content {
+  margin-block-end: 0 !important;
+}
+
+/* TreeView: clickable rows with Phoenix's arrow drawn with borders (without data-bs-toggle or SVG in data:), the
+   fallback to <details> in Static SSR, the selected node, focus and checkboxes. */
+.p4b-treeview,
+.p4b-treeview-group {
+  margin-block-end: 0;
+  list-style: none;
+}
+.p4b-treeview-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.p4b-treeview-row > .treeview-text {
+  padding-inline-start: 0.5rem;
+  margin-inline-start: 0.5rem;
+}
+.p4b-treeview-toggle::after {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  content: "";
+  border-block-start: 0.3125rem solid var(--phoenix-quaternary-color);
+  border-inline: 0.25rem solid transparent;
+  transform: translateY(-50%) rotate(-90deg);
+  transition: transform 0.2s ease-in-out;
+}
+[dir="rtl"] .p4b-treeview-toggle::after {
+  transform: translateY(-50%) rotate(90deg);
+}
+.p4b-treeview-toggle.p4b-treeview-expanded::after,
+details[open] > .p4b-treeview-summary::after {
+  transform: translateY(-50%) rotate(0deg);
+}
+.p4b-treeview-summary {
+  list-style: none;
+}
+.p4b-treeview-summary::-webkit-details-marker {
+  display: none;
+}
+.p4b-treeview-row:hover > .treeview-text {
+  color: var(--phoenix-emphasis-color);
+}
+.p4b-treeview .p4b-treeview-selected > .treeview-text {
+  color: var(--phoenix-primary);
+}
+.p4b-treeview-item:focus {
+  outline: 0;
+}
+.p4b-treeview-item:focus-visible > .p4b-treeview-row {
+  border-radius: var(--phoenix-border-radius);
+  box-shadow: 0 0 0 0.25rem rgba(var(--phoenix-primary-rgb), 0.25);
+}
+.p4b-treeview-check {
+  flex-shrink: 0;
+  margin: 0;
+  margin-inline-start: 1rem;
+}
+.p4b-treeview-check + .treeview-text {
+  padding-inline-start: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .p4b-treeview-toggle::after {
+    transition: none;
+  }
+}
+
+/* EmptyState: width of the illustration and of the text. */
+.p4b-empty-state-image {
+  max-inline-size: 15rem;
+}
+.p4b-empty-state-text {
+  max-inline-size: 36rem;
+}
+
+/* CountUp: fixed-width digits so that the number does not jump while counting. */
+.p4b-count-up {
+  font-variant-numeric: tabular-nums;
+}
+
+/* TypedText: the cursor blinks like typed.js's (still with prefers-reduced-motion). */
+.p4b-typed-text > .p4b-typed-cursor {
+  animation: p4b-typed-blink 0.7s infinite;
+}
+@keyframes p4b-typed-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p4b-typed-text > .p4b-typed-cursor {
+    animation: none;
+  }
+}
+
+/* ========================================================================================================== */
+/*  TableOfContents (#106): heading index with Scrollspy                                                 */
+/*  p4b-toc* classes of IStyleProvider.TableOfContents*. The active section is marked by Scrollspy (.active).       */
+/* ========================================================================================================== */
+
+/* Fixed variant for side panels: it stays at --p4b-toc-sticky-top from the top edge (by default, below
+   the top bar) and scrolls on its own if it does not fit in the window. */
+.p4b-toc {
+  font-size: 0.875rem;
+}
+.p4b-toc-sticky {
+  position: sticky;
+  inset-block-start: var(--p4b-toc-sticky-top, calc(var(--p4b-navbar-top-height, 4rem) + 1rem));
+  max-block-size: calc(100vh - var(--p4b-toc-sticky-top, calc(var(--p4b-navbar-top-height, 4rem) + 1rem)) - 1rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.p4b-toc-title {
+  margin-block-end: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--phoenix-secondary-color);
+}
+/* A single line on the left (on the right in RTL) for the whole index; the active link covers it with its own. */
+.p4b-toc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-inline-start: var(--phoenix-border-width) solid var(--phoenix-border-color);
+}
+.p4b-toc-sublist {
+  border-inline-start: 0;
+}
+.p4b-toc-item {
+  margin: 0;
+}
+.p4b-toc-link {
+  display: block;
+  margin-inline-start: calc(-1 * var(--phoenix-border-width));
+  padding-block: 0.25rem;
+  padding-inline: 0.75rem 0;
+  border-inline-start: 2px solid transparent;
+  color: var(--phoenix-secondary-color);
+  text-decoration: none;
+}
+.p4b-toc-sublist .p4b-toc-link {
+  padding-inline-start: 1.5rem;
+}
+.p4b-toc-sublist .p4b-toc-sublist .p4b-toc-link {
+  padding-inline-start: 2.25rem;
+}
+.p4b-toc-sublist .p4b-toc-sublist .p4b-toc-sublist .p4b-toc-link {
+  padding-inline-start: 3rem;
+}
+.p4b-toc-sublist .p4b-toc-sublist .p4b-toc-sublist .p4b-toc-sublist .p4b-toc-link {
+  padding-inline-start: 3.75rem;
+}
+.p4b-toc-link:hover {
+  color: var(--phoenix-emphasis-color);
+}
+.p4b-toc-link.active {
+  font-weight: 600;
+  color: var(--phoenix-primary);
+  border-inline-start-color: var(--phoenix-primary);
+}
+
+/* CommandPalette (#105): modal command palette. 40 rem dialog closer to the top edge, list with maximum height
+   (the active option keeps the component's module in view) and matches highlighted without background. */
+.p4b-command-palette-dialog {
+  --phoenix-modal-width: 40rem;
+}
+@media (min-width: 576px) {
+  .p4b-command-palette-dialog {
+    margin-block-start: 12vh;
+  }
+}
+.p4b-command-palette-icon,
+.p4b-command-palette-group-title,
+.p4b-command-palette-item-detail,
+.p4b-command-palette-status {
+  color: var(--phoenix-tertiary-color);
+}
+.p4b-command-palette-list {
+  max-block-size: min(60vh, 26rem);
+}
+.p4b-command-palette-list:empty {
+  display: none;
+}
+.p4b-command-palette-item {
+  color: var(--phoenix-body-color);
+  background-color: transparent;
+}
+.p4b-command-palette-item:hover {
+  color: var(--phoenix-body-color);
+  background-color: var(--phoenix-body-highlight-bg);
+}
+.p4b-command-palette-item.active {
+  color: var(--phoenix-primary-text-emphasis);
+  background-color: var(--phoenix-primary-bg-subtle);
+}
+.p4b-command-palette-item.active .p4b-command-palette-item-detail {
+  color: inherit;
+}
+.p4b-command-palette-mark {
+  padding: 0;
+  font-weight: 700;
+  color: var(--phoenix-primary);
+  background-color: transparent;
+}
+.p4b-command-palette-item.active .p4b-command-palette-mark {
+  color: inherit;
+}
+
+/* LinkPreview (#107): link preview panel. It is the theme's popover, without arrow and wider; it is placed by
+   Floating UI via CSSOM (until then, p4b-floating takes it out of the flow). The transition is that of .fade; without it, with
+   prefers-reduced-motion. The container (p4b-link-preview-host) has no rules: it is a hook for the application. */
+.p4b-link-preview.popover {
+  max-inline-size: min(24rem, calc(100vw - 1rem));
+}
+.p4b-link-preview > .popover-body > :first-child {
+  margin-block-start: 0;
+}
+.p4b-link-preview > .popover-body > :last-child {
+  margin-block-end: 0;
+}
+.p4b-link-preview-loading {
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .p4b-link-preview.fade {
+    transition: none;
+  }
+}
+
+/* ========================================================================================================== */
+/*  ZoomPanViewer (#108)                                                                                        */
+/*  p4b-zoom-pan* classes of IStyleProvider.ZoomPanViewer*.                                                      */
+/* ========================================================================================================== */
+
+/* Frame with a height (--p4b-zoom-pan-height: the component sets it via CSSOM with Height) and the floating bar. */
+.p4b-zoom-pan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  block-size: var(--p4b-zoom-pan-height, 24rem);
+  min-block-size: 0;
+  overflow: hidden;
+  background-color: var(--phoenix-body-bg);
+  border: var(--phoenix-border-width) solid var(--phoenix-border-color);
+  border-radius: var(--phoenix-border-radius-lg);
+}
+.p4b-zoom-pan-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+.p4b-zoom-pan-viewport:focus {
+  outline: 0;
+}
+.p4b-zoom-pan-viewport:focus-visible {
+  outline: 2px solid var(--phoenix-primary);
+  outline-offset: -2px;
+}
+.p4b-zoom-pan-viewport[data-p4b-dragging] {
+  cursor: grabbing;
+  user-select: none;
+}
+/* The JS module transforms the content (style.transform via CSSOM) with the origin at its top-left corner, and
+   takes into account where the flow places it (on the right in RTL). */
+.p4b-zoom-pan-content {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: max-content;
+  transform-origin: 0 0;
+}
+.p4b-zoom-pan-content[data-p4b-animate] {
+  transition: transform 0.2s ease-out;
+}
+/* Natural size: without the max-width: 100% of Bootstrap's images nor the one Mermaid sets on the svg itself. */
+.p4b-zoom-pan-content > svg,
+.p4b-zoom-pan-content > img {
+  display: block;
+  max-inline-size: none !important;
+}
+.p4b-zoom-pan-toolbar {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background-color: rgba(var(--phoenix-body-bg-rgb), 0.92);
+  border-radius: var(--phoenix-border-radius);
+  box-shadow: var(--phoenix-box-shadow-sm);
+}
+.p4b-zoom-pan-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.45rem;
+  line-height: 1;
+}
+.p4b-zoom-pan-level {
+  min-inline-size: 3.25rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+/* Full screen: fixed layer that fills the window (also when the browser does not provide its own). */
+.p4b-zoom-pan-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1060;
+  block-size: auto;
+  border: 0;
+  border-radius: 0;
+}
+/* Static SSR: natural size with native scrollbars, no grip. */
+.p4b-zoom-pan-static > .p4b-zoom-pan-viewport {
+  overflow: auto;
+  cursor: auto;
+  touch-action: auto;
+}
+.p4b-zoom-pan-static > .p4b-zoom-pan-viewport > .p4b-zoom-pan-content {
+  position: static;
+}
+@media (prefers-reduced-motion: reduce) {
+  .p4b-zoom-pan-content[data-p4b-animate] {
+    transition: none;
+  }
+}

@@ -1,0 +1,44 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.TimelineItem())"
+     style="@CombineStyle((string?)null)" role="listitem">
+  <div class="@StyleProvider.TimelineItemRow()">
+    <div class="@StyleProvider.TimelineMarkerColumn()">
+      <div class="@StyleProvider.TimelineMarker()">
+        <div class="@StyleProvider.TimelineIcon()"><span class="@StyleProvider.TimelineIconContent(IconColor)">@Icon</span></div>
+        <span class="@StyleProvider.TimelineBar()" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="@StyleProvider.TimelineBodyColumn()">
+      <div class="@StyleProvider.TimelineHeader()">
+        <div class="@StyleProvider.TimelineTitleGroup()">
+          @RenderTitle
+          @TitleEnd
+        </div>
+        @if (HasTime)
+        {
+          <p class="@StyleProvider.TimelineTime()">
+            @if (TimeIconOrDefault is not null)
+            {
+              <span class="@StyleProvider.TimelineTimeIcon()" aria-hidden="true">@TimeIconOrDefault</span>
+            }
+            @if (DateTime is { } fecha)
+            {
+              <time datetime="@fecha.ToString("yyyy-MM-ddTHH:mm:sszzz", System.Globalization.CultureInfo.InvariantCulture)">@RenderTime</time>
+            }
+            else
+            {
+              @RenderTime
+            }
+          </p>
+        }
+      </div>
+      @if (Byline is not null)
+      {
+        <p class="@StyleProvider.TimelineByline()">@Byline</p>
+      }
+      <div class="@StyleProvider.TimelineContent()">@ChildContent</div>
+    </div>
+  </div>
+</div>

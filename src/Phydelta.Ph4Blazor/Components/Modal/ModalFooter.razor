@@ -1,0 +1,11 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.ModalFooter())" style="@CombineStyle((string?)null)">
+  @ChildContent
+</div>
+
+@code {
+    /// <summary>Content, usually the buttons of the modal.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

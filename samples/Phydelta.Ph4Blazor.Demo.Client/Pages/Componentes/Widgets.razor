@@ -1,0 +1,142 @@
+@page "/componentes/widgets"
+@inject IStringLocalizer<Widgets> Localizador
+
+@* SectionTitle, StatCard and EmptyState (#32): the section titles of the landing pages, the KPI cards
+   of the dashboards (orders, new customers, e-commerce and analytics statistics) and the empty state. Without
+   @rendermode: only markup, the same in all modes. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Introduccion")
+</p>
+
+<Ejemplo Titulo="@T["TituloDeSeccion"]" Codigo="@CodigoTitulo">
+  <SectionTitle Title="@T["Proyectos"]" Subtitle="@T["SubtituloProyectos"]" Color="Color.Primary">
+    <Icon><Icon Source='@FontAwesomeIcons.Solid("list-check")' /></Icon>
+  </SectionTitle>
+  <SectionTitle Title="@T["Equipo"]" Subtitle="@T["SubtituloEquipo"]" Color="Color.Success" HeadingLevel="4" Class="mt-5">
+    <Icon><Icon Source='@FontAwesomeIcons.Solid("users")' /></Icon>
+  </SectionTitle>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TarjetasCard"]" Codigo="@CodigoCard">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <StatCard Title="@T["TotalPedidos"]" Value="@T["ValorPedidos"]" Subtitle="@T["UltimosSieteDias"]" Trend="-6.8%" TrendColor="Color.Warning">
+        <Icon><Icon Source='@FontAwesomeIcons.Solid("cart-shopping")' /></Icon>
+      </StatCard>
+    </div>
+    <div class="col-md-6">
+      <StatCard Title="@T["NuevosClientes"]" Value="356" Subtitle="@T["UltimosSieteDias"]" Trend="+26.5%">
+        <Icon><Icon Source='@FontAwesomeIcons.Solid("user-plus")' /></Icon>
+      </StatCard>
+    </div>
+  </div>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EnLineaInline"]" Codigo="@CodigoInline">
+  <div class="row g-4">
+    <div class="col-sm-4">
+      <StatCard Layout="StatCardLayout.Inline" Title="@T["PedidosNuevos"]" Subtitle="@T["PendientesDeTramitar"]" IconColor="Color.Success">
+        <Icon><Icon Source='@FontAwesomeIcons.Solid("star")' /></Icon>
+      </StatCard>
+    </div>
+    <div class="col-sm-4">
+      <StatCard Layout="StatCardLayout.Inline" Title="@T["CincoPedidos"]" Subtitle="@T["EnEspera"]" IconColor="Color.Warning">
+        <Icon><Icon Source='@FontAwesomeIcons.Solid("pause")' /></Icon>
+      </StatCard>
+    </div>
+    <div class="col-sm-4">
+      <StatCard Layout="StatCardLayout.Inline" Title="@T["QuinceProductos"]" Subtitle="@T["Agotados"]" IconColor="Color.Danger">
+        <Icon><Icon Source='@FontAwesomeIcons.Solid("xmark")' /></Icon>
+      </StatCard>
+    </div>
+  </div>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["CentradasCentered"]" Codigo="@CodigoCentrada">
+  <div class="row g-4">
+    <div class="col-6 col-md-3">
+      <StatCard Layout="StatCardLayout.Centered" Value="365" Subtitle="@T["VisitantesQueVuelven"]" IconColor="Color.Primary">
+        <Icon><Icon Source='@FontAwesomeIcons.Solid("rotate")' /></Icon>
+      </StatCard>
+    </div>
+    <div class="col-6 col-md-3">
+      <StatCard Layout="StatCardLayout.Centered" Value="@T["ValorVistas"]" Subtitle="@T["VisualizacionesDePagina"]" IconColor="Color.Info">
+        <Icon><Icon Source='@FontAwesomeIcons.Solid("eye")' /></Icon>
+      </StatCard>
+    </div>
+    <div class="col-6 col-md-3">
+      <StatCard Layout="StatCardLayout.Centered" Subtitle="@T["Visitantes"]" IconColor="Color.Success">
+        <Icon><Icon Source='@FontAwesomeIcons.Solid("users")' /></Icon>
+        <ValueContent><CountUp End="119" /></ValueContent>
+      </StatCard>
+    </div>
+    <div class="col-6 col-md-3">
+      <StatCard Layout="StatCardLayout.Centered" Value="@T["ValorTiempo"]" Subtitle="@T["TiempoMedio"]" IconColor="Color.Warning">
+        <Icon><Icon Source='@FontAwesomeIcons.Regular("clock")' /></Icon>
+      </StatCard>
+    </div>
+  </div>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EstadoVacio"]" Codigo="@CodigoVacio">
+  <div class="row g-4">
+    <div class="col-md-6">
+      <EmptyState Title="@T["NoHayProyectos"]" Description="@T["CreaTuPrimerProyecto"]">
+        <Icon><Icon Source='@FontAwesomeIcons.Solid("folder-open")' /></Icon>
+        <Actions><Button Color="Color.Primary">@T["NuevoProyecto"]</Button></Actions>
+      </EmptyState>
+    </div>
+    <div class="col-md-6">
+      <EmptyState Description="@T["SinTituloExplicito"]">
+        <Icon><Icon Source='@FontAwesomeIcons.Solid("inbox")' /></Icon>
+      </EmptyState>
+    </div>
+  </div>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(SectionTitle)" />
+<TablaDeParametros Tipo="typeof(StatCard)" />
+<TablaDeParametros Tipo="typeof(EmptyState)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private const string CodigoTitulo = """
+        <SectionTitle Title="Projects" Subtitle="Your projects at a glance" Color="Color.Primary">
+          <Icon><Icon Source='@FontAwesomeIcons.Solid("list-check")' /></Icon>
+        </SectionTitle>
+        """;
+
+    private const string CodigoCard = """
+        <StatCard Title="Total orders" Value="16,247" Subtitle="Last 7 days" Trend="-6.8%" TrendColor="Color.Warning">
+          <Icon><Icon Source='@FontAwesomeIcons.Solid("cart-shopping")' /></Icon>
+        </StatCard>
+        """;
+
+    private const string CodigoInline = """
+        <StatCard Layout="StatCardLayout.Inline" Title="57 new orders" Subtitle="Awaiting processing" IconColor="Color.Success">
+          <Icon><Icon Source='@FontAwesomeIcons.Solid("star")' /></Icon>
+        </StatCard>
+        """;
+
+    private const string CodigoCentrada = """
+        <StatCard Layout="StatCardLayout.Centered" Subtitle="Visitors" IconColor="Color.Success">
+          <Icon><Icon Source='@FontAwesomeIcons.Solid("users")' /></Icon>
+          <ValueContent><CountUp End="119" /></ValueContent>
+        </StatCard>
+        """;
+
+    private const string CodigoVacio = """
+        <EmptyState Title="No projects yet" Description="Create your first project to start tracking tasks.">
+          <Icon><Icon Source='@FontAwesomeIcons.Solid("folder-open")' /></Icon>
+          <Actions><Button Color="Color.Primary">New project</Button></Actions>
+        </EmptyState>
+        """;
+}

@@ -1,0 +1,13 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@implements IDisposable
+
+<kbd @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.KeyboardShortcut())"
+     style="@CombineStyle((string?)null)">@for (var i = 0; i < Labels.Count; i++)
+  {
+    if (i > 0 && !string.IsNullOrEmpty(CurrentSeparator))
+    {
+      <span class="@StyleProvider.KeyboardShortcutSeparator()">@CurrentSeparator</span>
+    }
+    <kbd class="@StyleProvider.KeyboardShortcutKey()">@Labels[i]</kbd>
+  }</kbd>

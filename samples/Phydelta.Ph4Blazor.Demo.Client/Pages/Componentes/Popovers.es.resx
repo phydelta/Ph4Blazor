@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Popovers · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Popovers</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Popover&lt;/code&gt; envuelve el elemento que lo abre, sin &lt;code&gt;bootstrap.js&lt;/code&gt;: lo coloca Floating UI, con la flecha frente al elemento. Se abre y se cierra con un clic, y se cierra también con un clic fuera o con Escape. Requiere interactividad: en Static SSR no se abre y el título y el texto pasan al &lt;code&gt;title&lt;/code&gt; nativo del navegador.</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Ejemplo básico</value>
+  </data>
+  <data name="LadoTop" xml:space="preserve">
+    <value>Popover superior</value>
+  </data>
+  <data name="LadoStart" xml:space="preserve">
+    <value>Popover izquierda</value>
+  </data>
+  <data name="LadoEnd" xml:space="preserve">
+    <value>Popover derecha</value>
+  </data>
+  <data name="LadoBottom" xml:space="preserve">
+    <value>Popover inferior</value>
+  </data>
+  <data name="EjemploDescartable" xml:space="preserve">
+    <value>Ejemplo descartable</value>
+  </data>
+  <data name="DescartableDescripcion" xml:space="preserve">
+    <value>Usa &lt;code&gt;Trigger="TooltipTrigger.Focus"&lt;/code&gt; para que los popovers se cierren con el siguiente clic del usuario en un elemento distinto del que lo abre.</value>
+  </data>
+  <data name="PopoverDescartable" xml:space="preserve">
+    <value>Popover descartable</value>
+  </data>
+  <data name="TextoDescartable" xml:space="preserve">
+    <value>Aquí hay contenido estupendo. Es muy atractivo, ¿verdad?</value>
+  </data>
+  <data name="EjemploMarcado" xml:space="preserve">
+    <value>Título y contenido con marcado</value>
+  </data>
+  <data name="MarcadoDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;TitleContent&lt;/code&gt; y &lt;code&gt;Content&lt;/code&gt; admiten marcado y componentes; un clic dentro del popover no lo cierra. Último clic: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="PopoverConMarcado" xml:space="preserve">
+    <value>Popover con marcado</value>
+  </data>
+  <data name="ContenidoConMarcado" xml:space="preserve">
+    <value>Contenido con &lt;strong&gt;negrita&lt;/strong&gt; y un botón:</value>
+  </data>
+  <data name="BotonDelPopover" xml:space="preserve">
+    <value>Botón del popover</value>
+  </data>
+  <data name="UltimoBotonDelPopover" xml:space="preserve">
+    <value>botón del popover</value>
+  </data>
+  <data name="EstadoAbierto" xml:space="preserve">
+    <value>abierto</value>
+  </data>
+  <data name="EstadoCerrado" xml:space="preserve">
+    <value>cerrado</value>
+  </data>
+  <data name="Ninguno" xml:space="preserve">
+    <value>ninguno</value>
+  </data>
+  <data name="EjemploManual" xml:space="preserve">
+    <value>Disparadores y modo manual</value>
+  </data>
+  <data name="ManualDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Trigger="TooltipTrigger.Hover"&lt;/code&gt; lo abre al pasar el puntero; con &lt;code&gt;TooltipTrigger.Manual&lt;/code&gt; solo lo abre &lt;code&gt;@bind-Open&lt;/code&gt;. Estado del manual: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="HoverTitulo" xml:space="preserve">
+    <value>Al pasar el puntero</value>
+  </data>
+  <data name="HoverPopover" xml:space="preserve">
+    <value>Popover al pasar el puntero</value>
+  </data>
+  <data name="HoverTexto" xml:space="preserve">
+    <value>Se abre al pasar el puntero.</value>
+  </data>
+  <data name="ManualTitulo" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="ManualTexto" xml:space="preserve">
+    <value>Abierto desde código.</value>
+  </data>
+  <data name="Destino" xml:space="preserve">
+    <value>Destino</value>
+  </data>
+  <data name="CerrarPopover" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="AbrirPopover" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+</root>

@@ -1,0 +1,32 @@
+@page "/autenticacion/simple/restablecer"
+@page "/autenticacion/tarjeta/restablecer"
+@page "/autenticacion/dividido/restablecer"
+@layout AuthDemoLayout
+@inject IStringLocalizer<RestablecerContrasena> Localizador
+
+@* reset-password.pug (#30). The link code from the email would arrive in the query (?code=…) and travels in a hidden field. *@
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<ResetPasswordForm Model="Input" OnValidSubmit="Enviar" Message="@Mensaje" MessageColor="Color.Success" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    [SupplyParameterFromForm(FormName = "reset-password")]
+    private ResetPasswordModel? Input { get; set; }
+
+    [SupplyParameterFromQuery(Name = "code")]
+    private string? Codigo { get; set; }
+
+    private string? Mensaje { get; set; }
+
+    protected override void OnInitialized()
+    {
+        Input ??= new();
+        Input.Code ??= Codigo ?? "demo";
+    }
+
+    private void Enviar(ResetPasswordModel datos) => Mensaje = T["MensajeContrasena", datos.Code];
+}

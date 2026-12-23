@@ -1,0 +1,176 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<ul @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.NavbarTopNav())"
+    style="@CombineStyle((string?)null)" data-p4b-nav-menu=""
+    data-p4b-nav-hover="@(OpenOnHover ? string.Empty : null)" data-p4b-nav-overflow="@(ShowMore ? string.Empty : null)">
+  @for (var i = 0; i < _entries.Count; i++)
+  {
+    var entry = _entries[i];
+    <li class="@StyleProvider.NavbarTopNavItem(entry.IsGroup)" data-p4b-nav-item="@(ShowMore ? string.Empty : null)">
+      @if (entry.IsGroup)
+      {
+        var menuId = MenuId(entry.Key, more: false);
+        <button type="button" class="@StyleProvider.NavbarTopNavLink(toggle: true, disabled: entry.Disabled)"
+                aria-expanded="false" aria-controls="@menuId" disabled="@entry.Disabled" data-p4b-nav-dropdown="">
+          @RenderTopIcon(entry.Icon)@entry.Title
+        </button>
+        @if (entry.MegaMenu)
+        {
+          @RenderMegaMenu(entry.Title, entry.Children, menuId)
+        }
+        else
+        {
+          <ul id="@menuId" class="@StyleProvider.NavbarTopDropdownMenu()">
+            @foreach (var child in entry.Children)
+            {
+              @RenderItem(child, more: false)
+            }
+          </ul>
+        }
+      }
+      else
+      {
+        var item = entry.Item!;
+        var active = IsActive(item);
+        <a class="@StyleProvider.NavbarTopNavLink(toggle: false, active, item.Disabled)" href="@(item.Disabled ? null : item.Href)"
+           target="@item.Target" aria-current="@(active ? "page" : null)" aria-disabled="@(item.Disabled ? "true" : null)">
+          @RenderTopIcon(item.Icon)@item.Title@RenderBadge(item)
+        </a>
+      }
+    </li>
+  }
+  @if (ShowMore && _entries.Count > 0)
+  {
+    var moreId = (IdPrefix ?? DefaultIdPrefix) + "-more";
+    @* "More": a copy of all the items; the theme script shows here those that do not fit in the bar. *@
+    <li class="@StyleProvider.NavbarTopNavItem(dropdown: true)" data-p4b-nav-more="" hidden>
+      <button type="button" class="@StyleProvider.NavbarTopNavLink(toggle: true)" aria-expanded="false"
+              aria-controls="@moreId" data-p4b-nav-dropdown="">
+        @(MoreText ?? GetText(Ph4TextKeys.More))
+      </button>
+      <ul id="@moreId" class="@StyleProvider.NavbarTopDropdownMenu()">
+        @foreach (var entry in _entries)
+        {
+          @if (entry.IsGroup)
+          {
+            var menuId = MenuId(entry.Key, more: true);
+            <li class="@StyleProvider.NavbarTopSubmenu(inside: true)" data-p4b-nav-more-item="" hidden>
+              @RenderSubmenuToggle(entry.Title, entry.Icon, menuId, entry.Disabled)
+              <ul id="@menuId" class="@StyleProvider.NavbarTopDropdownMenu(caret: false)">
+                @foreach (var child in entry.Children)
+                {
+                  @RenderItem(child, more: true)
+                }
+              </ul>
+            </li>
+          }
+          else
+          {
+            <li data-p4b-nav-more-item="" hidden>@RenderLink(entry.Item!)</li>
+          }
+        }
+      </ul>
+    </li>
+  }
+</ul>
+
+@code {
+    private RenderFragment RenderItem(NavMenuItem item, bool more) => __builder =>
+    {
+        if (item.HasChildren)
+        {
+            var menuId = MenuId(item, more);
+            <li class="@StyleProvider.NavbarTopSubmenu()">
+              @RenderSubmenuToggle(item.Title, item.Icon, menuId, item.Disabled)
+              <ul id="@menuId" class="@StyleProvider.NavbarTopDropdownMenu(caret: false)">
+                @foreach (var child in item.Children)
+                {
+                  @RenderItem(child, more)
+                }
+              </ul>
+            </li>
+        }
+        else
+        {
+            <li>@RenderLink(item)</li>
+        }
+    };
+
+    private RenderFragment RenderSubmenuToggle(string title, RenderFragment? icon, string menuId, bool disabled) => __builder =>
+    {
+        <button type="button" class="@StyleProvider.NavbarTopDropdownItem(toggle: true, disabled: disabled)" aria-expanded="false"
+                aria-controls="@menuId" disabled="@disabled" data-p4b-nav-dropdown="">
+          <span class="@StyleProvider.NavbarTopDropdownItemWrapper()">
+            <span class="@StyleProvider.NavbarTopDropdownIndicator()" aria-hidden="true">@ChevronIcon</span>
+            <span>@RenderItemIcon(icon)@title</span>
+          </span>
+        </button>
+    };
+
+    private RenderFragment RenderLink(NavMenuItem item) => __builder =>
+    {
+        var active = IsActive(item);
+        <a class="@StyleProvider.NavbarTopDropdownItem(toggle: false, active, item.Disabled)" href="@(item.Disabled ? null : item.Href)"
+           target="@item.Target" aria-current="@(active ? "page" : null)" aria-disabled="@(item.Disabled ? "true" : null)">
+          <span class="@StyleProvider.NavbarTopDropdownItemWrapper()">@RenderItemIcon(item.Icon)@item.Title@RenderBadge(item)</span>
+        </a>
+    };
+
+    private RenderFragment RenderMegaMenu(string title, IReadOnlyList<NavMenuItem> children, string menuId) => __builder =>
+    {
+        <div id="@menuId" class="@StyleProvider.NavbarTopMegaMenu()">
+          <div class="@StyleProvider.NavbarTopMegaMenuScroll()">
+            <div class="@StyleProvider.NavbarTopMegaMenuBody()">
+              <div class="@StyleProvider.NavbarTopMegaMenuRow()">
+                @foreach (var column in MegaMenuColumns(title, children))
+                {
+                  <div class="@StyleProvider.NavbarTopMegaMenuColumn()">
+                    @for (var i = 0; i < column.Count; i++)
+                    {
+                      var group = column[i];
+                      <div class="@StyleProvider.NavbarTopMegaMenuGroup(first: i == 0)">
+                        @RenderItemIcon(group.Icon)
+                        <h6 class="@StyleProvider.NavbarTopMegaMenuTitle()">@group.Title</h6>
+                      </div>
+                      @foreach (var link in group.Links)
+                      {
+                        @RenderMegaLink(link)
+                      }
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+    };
+
+    private RenderFragment RenderMegaLink(NavMenuItem item) => __builder =>
+    {
+        var active = IsActive(item);
+        <a class="@StyleProvider.NavbarTopMegaMenuLink(active, item.Disabled)" href="@(item.Disabled ? null : item.Href)"
+           target="@item.Target" aria-current="@(active ? "page" : null)" aria-disabled="@(item.Disabled ? "true" : null)">
+          @item.Title@RenderBadge(item)
+        </a>
+    };
+
+    private RenderFragment? RenderTopIcon(RenderFragment? icon) => icon is null ? null : __builder =>
+    {
+        <span class="@StyleProvider.NavbarTopNavIcon()" aria-hidden="true">@icon</span>
+    };
+
+    private RenderFragment? RenderItemIcon(RenderFragment? icon) => icon is null ? null : __builder =>
+    {
+        <span class="@StyleProvider.NavbarTopDropdownItemIcon()" aria-hidden="true">@icon</span>
+    };
+
+    private RenderFragment? RenderBadge(NavMenuItem item) => item.Badge is null ? null : __builder =>
+    {
+        <span class="@StyleProvider.NavbarTopBadge(item.BadgeColor)">@item.Badge</span>
+    };
+
+    // Feather chevron-right (MIT), inline so as not to depend on an icon set; the theme rotates it when opening.
+    private static readonly RenderFragment ChevronIcon =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg>;
+}

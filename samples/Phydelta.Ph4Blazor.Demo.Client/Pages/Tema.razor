@@ -1,0 +1,157 @@
+@page "/tema"
+@implements IDisposable
+@using Phydelta.Ph4Blazor.Styling
+@inject ThemeState Theme
+@inject IStyleProvider Styles
+@inject DemoThemeSelection TemaDemo
+@inject IStringLocalizer<Tema> Localizador
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Renderizador", RendererInfo.Name, RendererInfo.IsInteractive ? T["Interactivo"] : SinInteractividad ? "Static SSR" : T["Prerender"], Ph4BlazorOptions.DefaultThemeStorageKey)
+</p>
+
+<h2>@T["InterruptorClaroOscuro"]</h2>
+<ThemeToggle />
+
+<h2>@T["EsquemaDeColor"]</h2>
+<InputColorScheme Id="esquema" />
+
+<h2>@T["OtrasPreferencias"]</h2>
+@if (SinInteractividad)
+{
+  <p class="text-body-tertiary">@T["SinInteractividad"]</p>
+}
+<div class="@Styles.FormCheck()">
+  <input id="rtl" type="checkbox" class="@Styles.FormCheckInput()" checked="@Theme.Settings.IsRtl" disabled="@SinInteractividad"
+         @onchange="e => Theme.UpdateAsync(s => s with { IsRtl = (bool)e.Value! })" />
+  <label for="rtl" class="@Styles.FormCheckLabel()">@T["DerechaAIzquierda"]</label>
+</div>
+<div class="@Styles.FormCheck()">
+  <input id="colapsado" type="checkbox" class="@Styles.FormCheckInput()" checked="@Theme.Settings.IsNavbarVerticalCollapsed" disabled="@SinInteractividad"
+         @onchange="e => Theme.UpdateAsync(s => s with { IsNavbarVerticalCollapsed = (bool)e.Value! })" />
+  <label for="colapsado" class="@Styles.FormCheckLabel()">@T["MenuLateralColapsado"]</label>
+</div>
+<p class="mt-3">
+  <button type="button" class="@Styles.Button(ButtonVariant.Neutral, Color.Secondary)" disabled="@SinInteractividad"
+          @onclick="Theme.ResetAsync">
+    @T["Restablecer"]
+  </button>
+</p>
+
+<h2>@T["Estado"]</h2>
+<ul>
+  <li>@T.Html("ValorEnCascada", Settings)</li>
+  <li>@T.Html("EsquemaEfectivo", Theme.EffectiveColorScheme, Theme.SystemPrefersDark)</li>
+</ul>
+
+<h2>@T["TemaDeLaDemo"]</h2>
+<p>
+  @T.Html("TemaActivo", TemaDemo.Current)
+</p>
+<div class="@Styles.ButtonGroup() mb-3" role="group" aria-label="@T["TemaDeLaDemo"]">
+  @foreach (var tema in Enum.GetValues<DemoTheme>())
+  {
+    var activo = tema == TemaDemo.Current;
+    @* Full reload: the <head> style sheets and the class provider change (also the WebAssembly one). *@
+    <a class="@Styles.Button(activo ? ButtonVariant.Solid : ButtonVariant.Outline, Color.Primary)"
+       href="@($"demo/tema/{tema}?volver=/tema")" data-enhance-nav="false" aria-current="@(activo ? "true" : null)">@tema</a>
+  }
+  <a class="@Styles.Button(ButtonVariant.Link, Color.Secondary)" href="demo/tema/config?volver=/tema"
+     data-enhance-nav="false">@T["UsarElDeLaConfiguracion"]</a>
+</div>
+
+<h2>@T["ProveedorDeClases"]</h2>
+<p>
+  @T.Html("ProveedorActivo", ProveedorActivo)
+</p>
+<div class="d-flex flex-wrap gap-2 mb-3">
+  @foreach (var variante in Enum.GetValues<ButtonVariant>())
+  {
+    <button type="button" class="@Styles.Button(variante, Color.Primary)">@variante</button>
+  }
+</div>
+<div class="d-flex flex-wrap gap-2 mb-3">
+  @foreach (var variante in Enum.GetValues<BadgeVariant>())
+  {
+    <span class="@Styles.Badge(variante, Color.Success)">@variante</span>
+  }
+</div>
+<div class="@Styles.Alert(AlertVariant.Subtle, Color.Info)" role="alert">@T.Html("Alerta", Styles.Alert(AlertVariant.Subtle, Color.Info))</div>
+
+<h2>@T["ExtensionesDePh4Blazor"]</h2>
+<p>
+  @T.Html("ExtensionesDescripcion")
+</p>
+<div class="d-flex flex-wrap gap-2 mb-3">
+  @foreach (var color in ColoresDeTema)
+  {
+    <button type="button" class="@Styles.Button(ButtonVariant.Subtle, color, Size.Small)">@color</button>
+  }
+</div>
+<div class="d-flex flex-wrap gap-2 mb-3">
+  @foreach (var color in ColoresDeTema)
+  {
+    <span class="@Styles.Badge(BadgeVariant.Soft, color)">@color</span>
+  }
+</div>
+<div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+  @foreach (var tamano in new[] { "s", "m", "l", "xl", "2xl", "3xl" })
+  {
+    <div class="avatar avatar-@tamano status-online">
+      <div class="avatar-name rounded-circle"><span>@tamano</span></div>
+    </div>
+  }
+  <div class="avatar-group">
+    @foreach (var inicial in new[] { "A", "B", "C" })
+    {
+      <div class="avatar avatar-l avatar-bordered"><div class="avatar-name rounded-circle"><span>@inicial</span></div></div>
+    }
+  </div>
+</div>
+<ul class="list-unstyled">
+  @foreach (var color in new[] { Color.BodyEmphasis, Color.BodyHighlight, Color.Body, Color.BodySecondary, Color.BodyTertiary, Color.BodyQuaternary })
+  {
+    <li class="@Styles.TextColor(color)"><code class="text-reset">@Styles.TextColor(color)</code></li>
+  }
+</ul>
+<div class="d-flex flex-wrap gap-2 mb-3">
+  @foreach (var color in new[] { Color.BodyEmphasis, Color.Body, Color.BodyHighlight, Color.BodySecondary, Color.BodyTertiary, Color.BodyQuaternary })
+  {
+    <span class="@Styles.BackgroundColor(color) border rounded px-2 py-1"><code class="text-reset">@Styles.BackgroundColor(color)</code></span>
+  }
+</div>
+
+<h2>@T.Html("ParametrosThemeControl")</h2>
+<p>@T["ParametrosDescripcion"]</p>
+<ul>
+  <li><a href="tema?theme-control=true&color-scheme=dark" data-enhance-nav="false">@T["Oscuro"]</a></li>
+  <li><a href="tema?theme-control=true&color-scheme=auto" data-enhance-nav="false">@T["Automatico"]</a></li>
+  <li><a href="tema?theme-control=true&navbar-vertical-collapsed=true" data-enhance-nav="false">@T["MenuColapsado"]</a></li>
+</ul>
+
+<TablaDeParametros Tipo="typeof(InputColorScheme)" />
+
+@code {
+    [CascadingParameter] private ThemeSettings? Settings { get; set; }
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    // Static SSR: without an assigned interactive mode or interactive renderer (the events would never arrive).
+    private bool SinInteractividad => AssignedRenderMode is null && !RendererInfo.IsInteractive;
+
+    private static readonly Color[] ColoresDeTema = [.. Enum.GetValues<Color>().Where(c => c.IsThemeColor())];
+
+    private string ProveedorActivo => (Styles is DemoStyleProvider demo ? demo.Current : Styles).GetType().Name;
+
+    protected override void OnInitialized() => Theme.Changed += OnThemeChanged;
+
+    private void OnThemeChanged() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Theme.Changed -= OnThemeChanged;
+}

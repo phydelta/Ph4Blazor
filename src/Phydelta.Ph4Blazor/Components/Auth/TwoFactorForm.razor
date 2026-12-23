@@ -1,0 +1,46 @@
+@namespace Phydelta.Ph4Blazor
+@inherits AuthFormBase<TwoFactorModel>
+
+@RenderHeader(Help)
+<EditForm @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.TwoFactorForm())" style="@CombineStyle((string?)null)"
+          EditContext="EditContext" FormName="@FormName" Enhance="Enhance" OnValidSubmit="HandleValidSubmitAsync">
+  @Validator
+  @RenderMessage()
+  <div class="@StyleProvider.TwoFactorDigits()" role="group" aria-label="@(CodeLabel ?? GetText(Ph4TextKeys.TwoFactorCode))" aria-describedby="@DescribedBy(nameof(TwoFactorModel.Code))">
+    @for (var i = 0; i < Length; i++)
+    {
+      var indice = i;
+      if (ShowSeparator && Length > 1 && indice == Length / 2)
+      {
+        <span aria-hidden="true">-</span>
+      }
+      <input type="text" inputmode="numeric" pattern="[0-9]*" id="@DigitId(indice)" name="@DigitName(indice)"
+             autocomplete="@(indice == 0 ? "one-time-code" : "off")" maxlength="@(IsStaticRendering ? "1" : null)"
+             autofocus="@(indice == 0 && AutoFocus)" class="@StyleProvider.TwoFactorDigit(IsInvalid(nameof(TwoFactorModel.Code)))"
+             aria-label="@DigitLabel(indice)" aria-invalid="@AriaInvalid(nameof(TwoFactorModel.Code))"
+             @bind:get="CurrentModel.Digits[indice]" @bind:set="valor => SetDigitAsync(indice, valor)" @bind:event="oninput"
+             @onkeydown="e => OnKeyDownAsync(e, indice)" @ref="_inputs[indice]" />
+    }
+  </div>
+  @RenderValidation(nameof(TwoFactorModel.Code))
+  @if (ShowRememberDevice)
+  {
+    <div class="@StyleProvider.TwoFactorRemember()">
+      <InputCheckbox @bind-Value="CurrentModel.RememberDevice" id="@FieldId(nameof(TwoFactorModel.RememberDevice))"
+                     name="@FieldName(nameof(TwoFactorModel.RememberDevice))" class="@StyleProvider.FormCheckInput()" />
+      <label class="@StyleProvider.FormCheckLabel()" for="@FieldId(nameof(TwoFactorModel.RememberDevice))">@(RememberDeviceLabel ?? GetText(Ph4TextKeys.TwoFactorRememberDevice))</label>
+    </div>
+  }
+  @ChildContent
+  <button type="submit" class="@StyleProvider.AuthSubmit()" disabled="@(!IsStaticRendering && !IsComplete)">@CurrentSubmitText</button>
+  @if (FooterContent is not null)
+  {
+    @FooterContent
+  }
+  else if (ResendHref is not null)
+  {
+    <div class="@StyleProvider.AuthFooter()">
+      <a class="@StyleProvider.AuthLink()" href="@ResendHref">@(ResendText ?? GetText(Ph4TextKeys.TwoFactorResend))</a>
+    </div>
+  }
+</EditForm>

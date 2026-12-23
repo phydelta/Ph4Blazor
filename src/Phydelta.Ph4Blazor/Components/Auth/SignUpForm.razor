@@ -1,0 +1,73 @@
+@namespace Phydelta.Ph4Blazor
+@inherits AuthFormBase<SignUpModel>
+
+@RenderHeader()
+@RenderProviders()
+<EditForm @attributes="AdditionalAttributes" id="@Id" class="@CombineClass((string?)null)" style="@CombineStyle((string?)null)"
+          EditContext="EditContext" FormName="@FormName" Enhance="Enhance" OnValidSubmit="HandleValidSubmitAsync">
+  @Validator
+  @RenderMessage()
+  <div class="@StyleProvider.AuthField()">
+    <label class="@StyleProvider.FormLabel()" for="@FieldId(nameof(SignUpModel.Name))">@(NameLabel ?? GetText(Ph4TextKeys.SignUpName))</label>
+    <InputText @bind-Value="CurrentModel.Name" id="@FieldId(nameof(SignUpModel.Name))" name="@FieldName(nameof(SignUpModel.Name))"
+               autocomplete="name" placeholder="@NullIfEmpty(NamePlaceholder ?? GetText(Ph4TextKeys.SignUpName))" class="@StyleProvider.FormControl(IsInvalid(nameof(SignUpModel.Name)))"
+               aria-invalid="@AriaInvalid(nameof(SignUpModel.Name))" aria-describedby="@DescribedBy(nameof(SignUpModel.Name))" />
+    @RenderValidation(nameof(SignUpModel.Name))
+  </div>
+  <div class="@StyleProvider.AuthField()">
+    <label class="@StyleProvider.FormLabel()" for="@FieldId(nameof(SignUpModel.Email))">@(EmailLabel ?? GetText(Ph4TextKeys.AuthEmail))</label>
+    <InputText @bind-Value="CurrentModel.Email" id="@FieldId(nameof(SignUpModel.Email))" name="@FieldName(nameof(SignUpModel.Email))"
+               type="email" autocomplete="email" placeholder="@NullIfEmpty(EmailPlaceholder ?? GetText(Ph4TextKeys.AuthEmailPlaceholder))" class="@StyleProvider.FormControl(IsInvalid(nameof(SignUpModel.Email)))"
+               aria-invalid="@AriaInvalid(nameof(SignUpModel.Email))" aria-describedby="@DescribedBy(nameof(SignUpModel.Email))" />
+    @RenderValidation(nameof(SignUpModel.Email))
+  </div>
+  <div class="@StyleProvider.AuthFieldRow()">
+    <div class="@StyleProvider.AuthFieldColumn()">
+      <label class="@StyleProvider.FormLabel()" for="@FieldId(nameof(SignUpModel.Password))">@PasswordLabelOrDefault</label>
+      <InputPassword @bind-Value="CurrentModel.Password" id="@FieldId(nameof(SignUpModel.Password))"
+                     name="@FieldName(nameof(SignUpModel.Password))" autocomplete="new-password" placeholder="@PasswordLabelOrDefault"
+                     aria-describedby="@DescribedBy(nameof(SignUpModel.Password))" />
+      @RenderValidation(nameof(SignUpModel.Password))
+    </div>
+    <div class="@StyleProvider.AuthFieldColumn()">
+      <label class="@StyleProvider.FormLabel()" for="@FieldId(nameof(SignUpModel.ConfirmPassword))">@ConfirmPasswordLabelOrDefault</label>
+      <InputPassword @bind-Value="CurrentModel.ConfirmPassword" id="@FieldId(nameof(SignUpModel.ConfirmPassword))"
+                     name="@FieldName(nameof(SignUpModel.ConfirmPassword))" autocomplete="new-password" placeholder="@ConfirmPasswordLabelOrDefault"
+                     aria-describedby="@DescribedBy(nameof(SignUpModel.ConfirmPassword))" />
+      @RenderValidation(nameof(SignUpModel.ConfirmPassword))
+    </div>
+  </div>
+  @if (ShowTerms)
+  {
+    <div class="@StyleProvider.AuthField()">
+      <div class="@StyleProvider.FormCheck()">
+        <InputCheckbox @bind-Value="CurrentModel.AcceptTerms" id="@FieldId(nameof(SignUpModel.AcceptTerms))"
+                       name="@FieldName(nameof(SignUpModel.AcceptTerms))" class="@StyleProvider.FormCheckInput()"
+                       aria-invalid="@AriaInvalid(nameof(SignUpModel.AcceptTerms))" aria-describedby="@DescribedBy(nameof(SignUpModel.AcceptTerms))" />
+        <label class="@StyleProvider.FormCheckLabel()" for="@FieldId(nameof(SignUpModel.AcceptTerms))">
+          @if (Terms is not null)
+          {
+            @Terms
+          }
+          else
+          {
+            @(TermsText ?? GetText(Ph4TextKeys.SignUpTerms))
+          }
+        </label>
+      </div>
+      @RenderValidation(nameof(SignUpModel.AcceptTerms))
+    </div>
+  }
+  @ChildContent
+  <button type="submit" class="@StyleProvider.AuthSubmit()">@CurrentSubmitText</button>
+  @if (FooterContent is not null)
+  {
+    @FooterContent
+  }
+  else if (SignInHref is not null)
+  {
+    <div class="@StyleProvider.AuthFooter()">
+      <a class="@StyleProvider.AuthLink(bold: true)" href="@SignInHref">@(SignInText ?? GetText(Ph4TextKeys.SignUpSignIn))</a>
+    </div>
+  }
+</EditForm>

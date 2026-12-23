@@ -1,0 +1,13 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<CascadingValue Value="this" IsFixed="true">
+  <div @attributes="AdditionalAttributes" id="@Id" role="group" class="@CombineClass(StyleProvider.AvatarGroup(Dense))"
+       style="@CombineStyle((string?)null)">
+    @ChildContent
+    @if (MoreCount > 0)
+    {
+      <Avatar Size="Size" Shape="MoreShape" Text="@($"+{MoreCount}")" Alt="@MoreLabel?.Invoke(MoreCount)" />
+    }
+  </div>
+</CascadingValue>

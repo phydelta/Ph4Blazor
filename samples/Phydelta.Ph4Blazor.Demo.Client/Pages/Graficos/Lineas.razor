@@ -1,0 +1,79 @@
+@page "/graficos/lineas"
+@implements IAsyncDisposable
+@inject IStringLocalizer<Lineas> Localizador
+
+@* Line charts (#34): the 11 examples of src/pug/modules/echarts/line-charts.pug, with the options of
+   src/js/theme/charts/echarts/examples/*.js ported to C# (Lineas.razor.cs). Without @rendermode: the mode is chosen by the
+   header selector. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<div class="row g-4">
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["LineaBasica"]" Codigo="@CodigoBasica">
+      <EChart Options="_basica" Height="300px" AriaLabel="@T["AriaBasica"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["LineaConArea"]" Codigo="@CodigoLineaConArea">
+      <EChart Options="_area" Height="300px" AriaLabel="@T["AriaLineaConArea"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["LineasApiladas"]" Codigo="@CodigoApiladas">
+      <EChart Options="_apiladas" Height="300px" AriaLabel="@T["AriaLineasApiladas"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["AreasApiladas"]" Codigo="@CodigoAreasApiladas">
+      <EChart Options="_areasApiladas" Height="300px" AriaLabel="@T["AriaAreasApiladas"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["LineaConMarcas"]" Codigo="@CodigoMarcas">
+      <EChart Options="_marcas" Height="350px" AriaLabel="@T["AriaMarcas"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["AreaPorTramos"]" Codigo="@CodigoTramos">
+      <EChart Options="_tramos" Height="350px" AriaLabel="@T["AriaTramos"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["LineaEscalonada"]" Codigo="@CodigoEscalonada">
+      <EChart Options="_escalonada" Height="300px" AriaLabel="@T["AriaEscalonada"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["LineaConDegradado"]" Codigo="@CodigoDegradado">
+      <EChart Options="_degradado" Height="300px" AriaLabel="@T["AriaDegradado"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["LineaDinamica"]" Codigo="@CodigoDinamica">
+      <EChart @ref="_graficoDinamico" Options="_dinamica" Height="300px" AriaLabel="@T["AriaDinamica"]">
+        <p>@T["DinamicaNota"]</p>
+      </EChart>
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["EscalaLogaritmica"]" Codigo="@CodigoLogaritmica">
+      <EChart Options="_logaritmica" Height="300px" AriaLabel="@T["AriaLogaritmica"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-12">
+    <Ejemplo Titulo="@T["DatasetCompartido"]" Codigo="@CodigoDataset">
+      <EChart Options="_dataset" Height="500px" AriaLabel="@T["AriaDataset"]" />
+    </Ejemplo>
+  </div>
+</div>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+}

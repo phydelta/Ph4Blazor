@@ -1,0 +1,10 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.Chat())" style="@CombineStyle((string?)null)">
+  @if (Sidebar is not null)
+  {
+    <div class="@StyleProvider.ChatSidebar()">@Sidebar</div>
+  }
+  <div class="@StyleProvider.ChatMain()">@ChildContent</div>
+</div>

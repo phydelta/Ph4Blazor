@@ -1,0 +1,221 @@
+@page "/formularios/controles"
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject IStringLocalizer<Controles> Localizador
+
+@* Form controls, select and range. Without @rendermode: the mode is chosen by the header selector (App.razor)
+   The controls bind with @bind-Value like Blazor's Input* components; in Static SSR they are drawn with their value and sent with
+   the form. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<EditForm Model="_datos" FormName="controles" OnSubmit="Enviar">
+  <Ejemplo Titulo="@T["EjemploBasico"]" Codigo="@CodigoBasico">
+    <FormField Label="Email">
+      <FormInput Type="email" @bind-Value="_datos.Email" placeholder="name@example.com" />
+    </FormField>
+    <FormField Label="@T["TextoLargo"]" Help="@T["HastaQuinientos"]">
+      <FormTextArea @bind-Value="_datos.Notas" Rows="3" maxlength="500" />
+    </FormField>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploTamanos"]" Codigo="@CodigoTamanos">
+    <Descripcion>@T.Html("EjemploTamanosDescripcion")</Descripcion>
+    <ChildContent>
+      <FormInput Size="Size.Large" @bind-Value="_datos.TextoGrande" placeholder=".form-control-lg" aria-label="@T["EjemploGrande"]" Class="mb-2" />
+      <FormInput @bind-Value="_datos.Texto" placeholder="@T["PorDefecto"]" aria-label="@T["EjemploPorDefecto"]" Class="mb-2" />
+      <FormInput Size="Size.Small" @bind-Value="_datos.TextoPequeno" placeholder=".form-control-sm" aria-label="@T["EjemploPequeno"]" />
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploDeshabilitadoYSoloLectura"]" Codigo="@CodigoDeshabilitados">
+    <FormInput @bind-Value="_datos.Texto" placeholder="@T["CampoDeshabilitado"]" aria-label="@T["CampoDeshabilitado"]" disabled Class="mb-2" />
+    <FormInput @bind-Value="_datos.SoloLectura" aria-label="@T["CampoDeSoloLectura"]" readonly />
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploTextoPlano"]" Codigo="@CodigoPlano">
+    <FormField Label="Email" Horizontal="true">
+      <FormInput Plaintext="true" readonly @bind-Value="_datos.EmailFijo" />
+    </FormField>
+    <FormField Label="@T["Contrasena"]" Horizontal="true" BottomMargin="false">
+      <InputPassword @bind-Value="_datos.Clave" />
+    </FormField>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploFicheros"]" Codigo="@CodigoFicheros">
+    <Descripcion>@T.Html("EjemploFicherosDescripcion")</Descripcion>
+    <ChildContent>
+      <FormField Label="@T["EjemploPorDefecto"]"><FormFile OnChange="AlElegir" /></FormField>
+      <FormField Label="@T["VariosFicheros"]"><FormFile Multiple="true" OnChange="AlElegir" /></FormField>
+      <FormField Label="@T["Deshabilitado"]"><FormFile disabled /></FormField>
+      <FormField Label="@T["Pequeno"]" Size="Size.Small"><FormFile /></FormField>
+      <FormField Label="@T["Grande"]" Size="Size.Large" BottomMargin="false"><FormFile /></FormField>
+      @if (_ficheros is not null)
+      {
+        <p class="mt-3 mb-0" role="status">@T["Elegidos", _ficheros]</p>
+      }
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploNumerosYFechas"]" Codigo="@CodigoNumerosYFechas">
+    <div class="row g-3">
+      <FormField Label="@T["Edad"]" Class="col-md-4" BottomMargin="false">
+        <FormNumber @bind-Value="_datos.Edad" min="0" max="120" />
+      </FormField>
+      <FormField Label="@T["Importe"]" Help="@T["ImporteAyuda"]" Class="col-md-4" BottomMargin="false">
+        <FormNumber @bind-Value="_datos.Importe" step="0.01" />
+      </FormField>
+      <FormField Label="@T["Fecha"]" Class="col-md-4" BottomMargin="false">
+        <FormDate @bind-Value="_datos.Fecha" />
+      </FormField>
+    </div>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploCantidad"]" Codigo="@CodigoCantidad">
+    <Descripcion>@T.Html("EjemploCantidadDescripcion")</Descripcion>
+    <ChildContent>
+      <div class="row g-3">
+        <FormField Label="@T["Unidades"]" Class="col-md-4" BottomMargin="false">
+          <InputQuantity @bind-Value="_datos.Cantidad" Min="1" Max="10" />
+        </FormField>
+        <FormField Label="@T["Pequeno"]" Size="Size.Small" Class="col-md-4" BottomMargin="false">
+          <InputQuantity @bind-Value="_datos.CantidadPequena" Min="1" Max="10" />
+        </FormField>
+      </div>
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploSelect"]" Codigo="@CodigoSelect">
+    <FormSelect @bind-Value="_datos.Pais" aria-label="@T["EjemploDeSelect"]" Class="mb-3">
+      <option value="">@T["AbreEsteMenu"]</option>
+      <option value="es">@T["Espana"]</option>
+      <option value="pt">@T["Portugal"]</option>
+      <option value="fr">@T["Francia"]</option>
+    </FormSelect>
+    <FormSelect Size="Size.Large" @bind-Value="_datos.PaisGrande" aria-label="@T["SelectGrande"]" Class="mb-3">
+      <option value="">@T["Grande"]</option>
+      <option value="es">@T["Espana"]</option>
+    </FormSelect>
+    <FormSelect Size="Size.Small" @bind-Value="_datos.PaisPequeno" aria-label="@T["SelectPequeno"]" Class="mb-3">
+      <option value="">@T["Pequeno"]</option>
+      <option value="es">@T["Espana"]</option>
+    </FormSelect>
+    <FormSelect @bind-Value="_datos.Pais" aria-label="@T["SelectDeshabilitado"]" disabled>
+      <option value="">@T["Deshabilitado"]</option>
+    </FormSelect>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploRango"]" Codigo="@CodigoRango">
+    <FormField Label="@T["PorDefecto"]"><FormRange @bind-Value="_datos.Porcentaje" Immediate="true" /></FormField>
+    <FormField Label="@T["Deshabilitado"]"><FormRange @bind-Value="_datos.Porcentaje" disabled /></FormField>
+    <FormField Label="@T["MinimoYMaximo"]"><FormRange @bind-Value="_datos.Volumen" Min="0" Max="5" Step="0.5m" /></FormField>
+    <p class="mb-0" role="status">@T["RangoEstado", _datos.Porcentaje, _datos.Volumen]</p>
+  </Ejemplo>
+
+  <Button Type="ButtonType.Submit" Color="Color.Primary">@T["Enviar"]</Button>
+  @if (_enviado)
+  {
+    <p class="mt-3" role="status">@T["Enviado", _datos.Email ?? T["SinEmail"], _datos.Cantidad]</p>
+  }
+</EditForm>
+
+<TablaDeParametros Tipo="typeof(FormInput)" />
+<TablaDeParametros Tipo="typeof(FormTextArea)" />
+<TablaDeParametros Tipo="typeof(FormNumber<>)" />
+<TablaDeParametros Tipo="typeof(FormDate<>)" />
+<TablaDeParametros Tipo="typeof(FormSelect<>)" />
+<TablaDeParametros Tipo="typeof(FormFile)" />
+<TablaDeParametros Tipo="typeof(FormRange<>)" />
+<TablaDeParametros Tipo="typeof(InputPassword)" />
+<TablaDeParametros Tipo="typeof(InputQuantity<>)" />
+
+@code {
+    private const string CodigoNumerosYFechas = """
+        <FormField Label="Age">
+          <FormNumber @bind-Value="model.Age" min="0" max="120" />
+        </FormField>
+        <FormField Label="Amount" Help="Two decimal places.">
+          <FormNumber @bind-Value="model.Amount" step="0.01" />
+        </FormField>
+        <FormField Label="Date">
+          <FormDate @bind-Value="model.Date" />
+        </FormField>
+        """;
+
+    private const string CodigoFicheros = """
+        <FormField Label="Default"><FormFile OnChange="OnFilesChosen" /></FormField>
+        <FormField Label="Multiple"><FormFile Multiple="true" OnChange="OnFilesChosen" /></FormField>
+        <FormField Label="Disabled"><FormFile disabled /></FormField>
+
+        @code {
+            private void OnFilesChosen(InputFileChangeEventArgs e)
+            {
+                // e.GetMultipleFiles(10) returns the chosen files.
+            }
+        }
+        """;
+
+    private const string CodigoDeshabilitados = """
+        <FormInput @bind-Value="model.Text" placeholder="Disabled" aria-label="Disabled" disabled />
+        <FormInput @bind-Value="model.ReadOnlyText" aria-label="Read-only" readonly />
+        """;
+
+    private const string CodigoTamanos = """
+        <FormInput Size="Size.Large" @bind-Value="model.LargeText" placeholder="Large" aria-label="Large" />
+        <FormInput @bind-Value="model.Text" placeholder="Default" aria-label="Default" />
+        <FormInput Size="Size.Small" @bind-Value="model.SmallText" placeholder="Small" aria-label="Small" />
+        """;
+
+    private const string CodigoBasico = """
+        <FormField Label="Email">
+          <FormInput Type="email" @bind-Value="model.Email" placeholder="name@example.com" />
+        </FormField>
+        <FormField Label="Long text" Help="Up to 500 characters.">
+          <FormTextArea @bind-Value="model.Notes" Rows="3" maxlength="500" />
+        </FormField>
+        """;
+
+    private const string CodigoPlano = """
+        <FormField Label="Email" Horizontal="true">
+          <FormInput Plaintext="true" readonly @bind-Value="model.Email" />
+        </FormField>
+        <FormField Label="Password" Horizontal="true" BottomMargin="false">
+          <InputPassword @bind-Value="model.Password" />
+        </FormField>
+        """;
+
+    private const string CodigoCantidad = """<InputQuantity @bind-Value="model.Quantity" Min="1" Max="10" />""";
+
+    private const string CodigoSelect = """
+        <FormSelect @bind-Value="model.Country">
+          <option value="">Choose a country</option>
+          <option value="es">Spain</option>
+        </FormSelect>
+        """;
+
+    private const string CodigoRango = """<FormRange @bind-Value="model.Volume" Min="0" Max="5" Step="0.5m" />""";
+
+    [SupplyParameterFromForm(FormName = "controles")]
+    private DatosDeEjemplo? Input { get; set; }
+
+    private DatosDeEjemplo _datos = new();
+    private string? _ficheros;
+    private bool _enviado;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    protected override void OnInitialized()
+    {
+        _datos = Input ??= new();
+        _datos.SoloLectura ??= T["SoloLectura"];
+    }
+
+    private void AlElegir(InputFileChangeEventArgs e) =>
+        _ficheros = string.Join(", ", e.GetMultipleFiles(10).Select(f => $"{f.Name} ({T["Tamano", f.Size]})"));
+
+    private void Enviar() => _enviado = true;
+}

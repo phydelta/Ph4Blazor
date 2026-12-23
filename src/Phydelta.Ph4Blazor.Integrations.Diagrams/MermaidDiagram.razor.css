@@ -1,0 +1,71 @@
+/* Mermaid diagrams (#126). Classes of IStyleProvider.MermaidDiagram*(); they live here (package CSS isolation) and not in
+   the theme style sheets. Mermaid creates the SVG inside the canvas, hence ::deep. Its colors come from the active theme
+   (MermaidDiagram.razor.js, --p4b-mermaid-*). */
+
+.p4b-mermaid {
+  position: relative;
+  inline-size: 100%;
+}
+
+/* Block (not flex): Mermaid's temporary container takes the width of the canvas and the diagrams that measure it (Gantt)
+   are laid out at that width. */
+.p4b-mermaid-canvas {
+  display: block;
+  inline-size: 100%;
+  overflow-x: auto;
+}
+
+/* Until there is a diagram: a gap with a minimum height (avoids the jump when it is drawn). */
+.p4b-mermaid-placeholder {
+  min-block-size: var(--p4b-mermaid-min-height, 8rem);
+}
+
+.p4b-mermaid-canvas ::deep svg {
+  display: block;
+  margin-inline: auto;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+/* Inside a ZoomPanViewer the viewer decides the size: the SVG at its natural size. */
+.p4b-mermaid ::deep .p4b-zoom-pan-content .p4b-mermaid-canvas {
+  overflow: visible;
+}
+
+.p4b-mermaid ::deep .p4b-zoom-pan-content svg {
+  max-inline-size: none;
+}
+
+/* Activatable nodes (with OnNodeClick). */
+.p4b-mermaid-canvas.p4b-mermaid-clickable ::deep [role="button"] {
+  cursor: pointer;
+}
+
+.p4b-mermaid-canvas.p4b-mermaid-clickable ::deep [role="button"]:focus {
+  outline: none;
+}
+
+.p4b-mermaid-canvas.p4b-mermaid-clickable ::deep [role="button"]:focus-visible {
+  outline: 2px solid var(--p4b-theme-primary, var(--bs-primary, #0d6efd));
+  outline-offset: 2px;
+}
+
+/* Chromium does not always draw an outline on SVG elements: the node shape's stroke is added too. */
+.p4b-mermaid-canvas.p4b-mermaid-clickable ::deep [role="button"]:focus-visible > :is(rect, polygon, circle, ellipse, path) {
+  stroke: var(--p4b-theme-primary, var(--bs-primary, #0d6efd)) !important;
+  stroke-width: 3px !important;
+}
+
+.p4b-mermaid-canvas.p4b-mermaid-clickable ::deep [role="button"]:hover {
+  filter: brightness(0.95);
+}
+
+.p4b-mermaid-source {
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.p4b-mermaid-error-message {
+  white-space: pre-wrap;
+  font-family: var(--bs-font-monospace, monospace);
+}

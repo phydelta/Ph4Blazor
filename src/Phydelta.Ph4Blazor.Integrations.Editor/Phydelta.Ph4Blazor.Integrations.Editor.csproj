@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <Description>Optional Ph4Blazor integration with TinyMCE 8: rich text editor with @bind-Value, EditForm validation, read-only mode, configurable toolbar and the look of the active theme (light/dark). TinyMCE is not included: the app provides it (self-hosted, GPL or commercial license).</Description>
+    <PackageTags>$(PackageTags);tinymce;editor;wysiwyg;richtext</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Phydelta.Ph4Blazor/Phydelta.Ph4Blazor.csproj" />
+  </ItemGroup>
+
+  <!-- Third-party notices (styles derived from third parties; TinyMCE is not included: the application provides it). -->
+  <ItemGroup>
+    <None Include="THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Phydelta.Ph4Blazor.Tests" />
+  </ItemGroup>
+
+</Project>

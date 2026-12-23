@@ -1,0 +1,38 @@
+@inject IStringLocalizer<ReconnectModal> Localizador
+
+@* Texts in the demo's language (#81): the modal is painted in Static SSR with the request's culture. *@
+<script type="module" src="@Assets["Components/Layout/ReconnectModal.razor.js"]"></script>
+
+<dialog id="components-reconnect-modal" data-nosnippet>
+    <div class="components-reconnect-container">
+        <div class="components-rejoining-animation" aria-hidden="true">
+            <div></div>
+            <div></div>
+        </div>
+        <p class="components-reconnect-first-attempt-visible">
+            @T["Reconectando"]
+        </p>
+        <p class="components-reconnect-repeated-attempt-visible">
+            @T["ReintentoAntes"] <span id="components-seconds-to-next-attempt"></span> @T["ReintentoDespues"]
+        </p>
+        <p class="components-reconnect-failed-visible">
+            @T["SinReconexion"]<br />@T["ReintentaORecarga"]
+        </p>
+        <button id="components-reconnect-button" class="components-reconnect-failed-visible">
+            @T["Reintentar"]
+        </button>
+        <p class="components-pause-visible">
+            @T["SesionEnPausa"]
+        </p>
+        <p class="components-resume-failed-visible">
+            @T["SinReanudar"]<br />@T["ReintentaORecarga"]
+        </p>
+        <button id="components-resume-button" class="components-pause-visible components-resume-failed-visible">
+            @T["Reanudar"]
+        </button>
+    </div>
+</dialog>
+
+@code {
+    private TextosLocales T => new(Localizador);
+}

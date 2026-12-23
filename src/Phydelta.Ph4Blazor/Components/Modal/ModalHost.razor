@@ -1,0 +1,26 @@
+@namespace Phydelta.Ph4Blazor
+
+@foreach (var modal in Service.Modals)
+{
+  var opciones = modal.Options;
+  <Modal @key="modal" @attributes="opciones.AdditionalAttributes" Visible="modal.Visible" VisibleChanged="visible => OnVisibleChanged(modal, visible)"
+         OnHidden="() => OnHidden(modal)" Size="opciones.Size" Centered="opciones.Centered" Scrollable="opciones.Scrollable"
+         Fullscreen="opciones.Fullscreen" Backdrop="opciones.Backdrop" Keyboard="opciones.Keyboard"
+         Animated="opciones.Animated" Class="@opciones.Class" Style="@opciones.Style" DialogClass="@opciones.DialogClass"
+         ContentClass="@opciones.ContentClass">
+    <CascadingValue Value="modal" IsFixed="true">
+      @if (opciones.Title is not null)
+      {
+        <ModalHeader><ModalTitle>@opciones.Title</ModalTitle></ModalHeader>
+      }
+      @if (modal.Content is not null)
+      {
+        @modal.Content(modal)
+      }
+      else if (modal.ComponentType is not null)
+      {
+        @RenderComponent(modal)
+      }
+    </CascadingValue>
+  </Modal>
+}

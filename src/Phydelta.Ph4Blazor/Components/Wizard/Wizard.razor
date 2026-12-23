@@ -1,0 +1,148 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@using System.Globalization
+@using Microsoft.AspNetCore.Components.Forms
+
+<CascadingValue Value="this" IsFixed="true">
+  <EditForm EditContext="CurrentEditContext" FormName="@FormName" Enhance="@Enhance" OnSubmit="HandleSubmitAsync"
+            AdditionalAttributes="FormAttributes">
+    @if (FormName is not null)
+    {
+      @* State for Static SSR: it comes back with each POST (one POST per step). *@
+      <input type="hidden" name="@FormFieldName" value="@FormName" />
+      <input type="hidden" name="@StepFieldName" value="@CurrentIndex.ToString(CultureInfo.InvariantCulture)" />
+      <input type="hidden" name="@FurthestFieldName" value="@_furthest.ToString(CultureInfo.InvariantCulture)" />
+      <input type="hidden" name="@SkippedFieldName" value="@SkippedValue" />
+      <input type="hidden" name="@FinishedFieldName" value="@(_finished ? "true" : "false")" />
+    }
+    @if (IsStaticRendering && ShowFooter)
+    {
+      @* Default button (Enter in a field): in Static SSR "Previous" is also a submit button and goes first. *@
+      <button type="submit" name="@ActionFieldName" value="@ActionNext" hidden tabindex="-1" aria-hidden="true"></button>
+    }
+    @if (Vertical)
+    {
+      <div class="@StyleProvider.WizardBody()">
+        <div class="@StyleProvider.WizardVerticalLayout()">
+          <div class="@StyleProvider.WizardVerticalNavColumn(Breakpoint)">
+            <div class="@StyleProvider.WizardVerticalNavScroll()">@RenderNav()</div>
+          </div>
+          <div class="@StyleProvider.WizardVerticalContentColumn(Breakpoint)">@RenderContent()</div>
+        </div>
+      </div>
+    }
+    else
+    {
+      <div class="@StyleProvider.WizardHeader()">@RenderNav()</div>
+      <div class="@StyleProvider.WizardBody()">@RenderContent()</div>
+    }
+    @if (ShowFooter)
+    {
+      <div class="@StyleProvider.WizardFooter()">@RenderPager()</div>
+    }
+  </EditForm>
+</CascadingValue>
+
+@code {
+    private RenderFragment RenderContent() => __builder =>
+    {
+        <div class="@StyleProvider.TabContent()">@ChildContent</div>
+    };
+
+    private RenderFragment RenderNav() => __builder =>
+    {
+        if (_steps.Count == 0)
+        {
+            return;
+        }
+
+        var check = ShowCheck ?? Vertical;
+        <ol class="@StyleProvider.WizardNav(Vertical, Breakpoint, Success ?? !Vertical)"
+            aria-label="@(AriaLabel ?? GetText(Ph4TextKeys.WizardProgressLabel))">
+          @for (var i = 0; i < _steps.Count; i++)
+          {
+              var indice = i;
+              var paso = _steps[i];
+              var actual = indice == CurrentIndex;
+              var habilitado = CanGoTo(indice);
+              var envio = IsStaticRendering && habilitado && !actual;
+              <li @key="paso" class="@StyleProvider.WizardNavItem()">
+                <button id="@paso.ButtonId" type="@(envio ? "submit" : "button")" name="@(envio ? ActionFieldName : null)"
+                        value="@(envio ? ActionGoTo + indice.ToString(CultureInfo.InvariantCulture) : null)"
+                        formnovalidate="@envio" class="@NavLinkClass(indice)" aria-controls="@paso.PaneId"
+                        aria-current="@(actual ? "step" : null)" aria-label="@StepLabel(indice)" disabled="@(!habilitado)"
+                        @onclick="() => OnStepClickAsync(indice)">
+                  <span class="@StyleProvider.WizardNavLinkContent(Vertical, Breakpoint)">
+                    <span class="@StyleProvider.WizardStepCircleParent()">
+                      <span class="@StyleProvider.WizardStepCircle()">
+                        @if (check)
+                        {
+                          <span class="@StyleProvider.WizardStepIcon()" aria-hidden="true">@RenderStepIcon(paso, indice)</span>
+                          <span class="@StyleProvider.WizardStepCheck()" aria-hidden="true">@WizardIcons.Check</span>
+                        }
+                        else
+                        {
+                          <span aria-hidden="true">@RenderStepIcon(paso, indice)</span>
+                        }
+                      </span>
+                    </span>
+                    <span class="@StyleProvider.WizardStepTitle(Vertical, Breakpoint)" aria-hidden="true">
+                      @paso.Title
+                      @if (paso.Optional)
+                      {
+                        <span class="@StyleProvider.WizardStepOptional()">@(OptionalText ?? GetText(Ph4TextKeys.WizardOptional))</span>
+                      }
+                    </span>
+                  </span>
+                </button>
+              </li>
+          }
+        </ol>
+    };
+
+    private RenderFragment RenderStepIcon(WizardStep paso, int indice) => __builder =>
+    {
+        if (paso.Icon is not null)
+        {
+            @paso.Icon
+        }
+        else
+        {
+            @((indice + 1).ToString(Culture))
+        }
+    };
+
+    private RenderFragment RenderPager() => __builder =>
+    {
+        var envio = IsStaticRendering;
+        <div class="@StyleProvider.WizardPager()">
+          @if (CanGoBack)
+          {
+            <button type="@(envio ? "submit" : "button")" name="@(envio ? ActionFieldName : null)"
+                    value="@(envio ? ActionPrevious : null)" formnovalidate="@envio"
+                    class="@StyleProvider.WizardPreviousButton()" @onclick="OnPreviousClickAsync">
+              <span class="@StyleProvider.WizardButtonIcon(end: false)">@(IsRtl ? WizardIcons.ChevronRight : WizardIcons.ChevronLeft)</span>@(PreviousText ?? GetText(Ph4TextKeys.Previous))
+            </button>
+          }
+          <div class="@StyleProvider.WizardPagerEnd()">
+            @if (Current is { Optional: true })
+            {
+              <button type="@(envio ? "submit" : "button")" name="@(envio ? ActionFieldName : null)"
+                      value="@(envio ? ActionSkip : null)" formnovalidate="@envio"
+                      class="@StyleProvider.WizardSkipButton()" @onclick="OnSkipClickAsync">@(SkipText ?? GetText(Ph4TextKeys.WizardSkip))</button>
+            }
+            <button type="submit" name="@(envio ? ActionFieldName : null)" value="@(envio ? ActionNext : null)"
+                    class="@StyleProvider.WizardNextButton()">
+              @if (IsLastStep)
+              {
+                @(FinishText ?? GetText(Ph4TextKeys.WizardFinish))
+              }
+              else
+              {
+                @(NextText ?? GetText(Ph4TextKeys.Next))<span class="@StyleProvider.WizardButtonIcon(end: true)">@(IsRtl ? WizardIcons.ChevronLeft : WizardIcons.ChevronRight)</span>
+              }
+            </button>
+          </div>
+        </div>
+    };
+}

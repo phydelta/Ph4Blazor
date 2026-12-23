@@ -1,0 +1,103 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@typeparam TItem
+
+@if (!IsStaticRendering)
+{
+  @if (!string.IsNullOrWhiteSpace(Keys))
+  {
+    <Hotkey Keys="@Keys" Description="@(HotkeyDescription ?? GetText(Ph4TextKeys.CommandPaletteHotkeyDescription))" Group="@HotkeyGroup"
+            Global="true" AllowInInputs="true" OnPressed="ToggleAsync" />
+  }
+  <Modal @attributes="ModalAttributes" Id="@Id" Class="@Class" Style="@Style" Visible="_visible" VisibleChanged="OnModalVisibleChangedAsync"
+         DialogClass="@StyleProvider.CommandPaletteDialog()" ContentClass="@StyleProvider.CommandPaletteContent()"
+         OnShown="AttachJsAsync" OnHidden="DetachJsAsync">
+    <div class="@StyleProvider.CommandPaletteSearch()">
+      <span class="@StyleProvider.CommandPaletteIcon()" aria-hidden="true">@SearchIcon</span>
+      <input @ref="_input" type="text" id="@InputId" class="@StyleProvider.CommandPaletteInput()" value="@_query"
+             placeholder="@(Placeholder ?? GetText(Ph4TextKeys.CommandPalettePlaceholder))" aria-label="@AriaLabelOrDefault"
+             autocomplete="off" autocapitalize="off" spellcheck="false" autofocus
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="@(_flat.Count > 0 ? "true" : "false")"
+             aria-controls="@ListId" aria-activedescendant="@(_active >= 0 && _active < _flat.Count ? OptionId(_active) : null)"
+             @oninput="OnInputAsync" @onkeydown="OnKeyDownAsync" />
+    </div>
+    <CascadingValue Name="@CommandHighlight.QueryCascadeName" Value="@HighlightQuery">
+      <div @ref="_list" class="@StyleProvider.CommandPaletteList()" id="@ListId" role="listbox" aria-label="@AriaLabelOrDefault">
+        @{ var index = 0; }
+        @for (var g = 0; g < _visibleGroups.Count; g++)
+        {
+          var group = _visibleGroups[g];
+          if (group.Items.Count == 0)
+          {
+            continue;
+          }
+          var titleId = $"{ListId}-group-{g}";
+          <div role="group" aria-labelledby="@(group.Title is null ? null : titleId)">
+            @if (group.Title is not null)
+            {
+              <p class="@StyleProvider.CommandPaletteGroupTitle()" id="@titleId" role="presentation">@group.Title</p>
+            }
+            @foreach (var item in group.Items)
+            {
+              var position = index++;
+              var href = ItemHref?.Invoke(item);
+              var active = position == _active;
+              if (href is not null)
+              {
+                <a class="@StyleProvider.CommandPaletteItem(active)" id="@OptionId(position)" role="option" href="@href"
+                   aria-selected="@(active ? "true" : "false")" tabindex="-1" @onclick="() => SelectAsync(item, navigate: false)">@RenderItem(item)</a>
+              }
+              else
+              {
+                <button type="button" class="@StyleProvider.CommandPaletteItem(active)" id="@OptionId(position)" role="option"
+                        aria-selected="@(active ? "true" : "false")" tabindex="-1" @onclick="() => SelectAsync(item, navigate: false)">@RenderItem(item)</button>
+              }
+            }
+          </div>
+        }
+      </div>
+    </CascadingValue>
+    @if (_searching && _flat.Count == 0)
+    {
+      <p class="@StyleProvider.CommandPaletteStatus()" role="status">@(SearchingText ?? GetText(Ph4TextKeys.CommandPaletteSearching))</p>
+    }
+    else if (_searched && _flat.Count == 0)
+    {
+      <p class="@StyleProvider.CommandPaletteStatus()" role="status">@(NoResultsText ?? GetText(Ph4TextKeys.CommandPaletteNoResults))</p>
+    }
+    else
+    {
+      <p class="@StyleProvider.VisuallyHidden()" role="status">@(_searched ? CountText(_flat.Count) : null)</p>
+    }
+  </Modal>
+}
+
+@code {
+    private RenderFragment RenderItem(TItem item) => __builder =>
+    {
+        <span class="@StyleProvider.CommandPaletteItemText()">
+          @if (ItemTemplate is not null)
+          {
+            @ItemTemplate(item)
+          }
+          else
+          {
+            <CommandHighlight Text="@(ItemText?.Invoke(item) ?? item?.ToString())" />
+          }
+        </span>
+        var detail = ItemDetail?.Invoke(item);
+        if (!string.IsNullOrEmpty(detail))
+        {
+          <span class="@StyleProvider.CommandPaletteItemDetail()">@detail</span>
+        }
+        var shortcut = ItemShortcut?.Invoke(item);
+        if (!string.IsNullOrEmpty(shortcut))
+        {
+          <span class="@StyleProvider.CommandPaletteItemDetail()"><KeyboardShortcut Keys="@shortcut" /></span>
+        }
+    };
+
+    // Feather magnifier (MIT) as inline SVG, like the one in SearchBox.
+    private static readonly RenderFragment SearchIcon =
+        @<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>;
+}

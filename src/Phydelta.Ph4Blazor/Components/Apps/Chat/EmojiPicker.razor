@@ -1,0 +1,34 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@{
+    var etiqueta = AriaLabel ?? GetText(Ph4TextKeys.EmojiPickerLabel);
+}
+<Dropdown @ref="_dropdown" @attributes="AdditionalAttributes" Id="@Id" Class="@Class" Style="@Style" Open="_open" OpenChanged="OnOpenChanged"
+          AutoClose="DropdownAutoClose.Outside" Placement="Placement">
+  <DropdownToggle Appearance="DropdownToggleAppearance.Bare" Caret="false" Disabled="@(Disabled || IsStaticRendering)"
+                  Class="@StyleProvider.EmojiPickerToggle()" aria-label="@etiqueta" title="@etiqueta">
+    @(Icon ?? AppIcons.Smile)
+  </DropdownToggle>
+  <DropdownMenu Class="@StyleProvider.EmojiPickerMenu()" role="dialog" aria-label="@etiqueta">
+    @if (_open)
+    {
+      <div class="@StyleProvider.EmojiPickerScroll()">
+        @foreach (var categoria in Categories ?? EmojiCatalog.Default)
+        {
+          var tituloId = $"{_idBase}-{categoria.Key}";
+          <div class="@StyleProvider.EmojiPickerCategory()" role="group" aria-labelledby="@tituloId">
+            <h6 id="@tituloId" class="@StyleProvider.EmojiPickerCategoryTitle()">@(categoria.Title ?? TitleOf(categoria.Key))</h6>
+            <div class="@StyleProvider.EmojiPickerGrid()">
+              @foreach (var emoji in categoria.Emojis)
+              {
+                <button type="button" class="@StyleProvider.EmojiPickerItem()" aria-label="@emoji" @onclick="() => SelectAsync(emoji)">@emoji</button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </DropdownMenu>
+</Dropdown>
+

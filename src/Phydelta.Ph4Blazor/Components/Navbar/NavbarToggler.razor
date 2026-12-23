@@ -1,0 +1,9 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<button @attributes="AdditionalAttributes" type="button" id="@Id" class="@CombineClass(StyleProvider.NavbarToggler())"
+        style="@CombineStyle((string?)null)" aria-controls="@Target" aria-expanded="@(IsOpen ? "true" : "false")"
+        aria-label="@(AriaLabel ?? GetText(Ph4TextKeys.NavbarTogglerAriaLabel))" data-p4b-collapse="@(RendererInfo.IsInteractive ? null : string.Empty)"
+        @onclick="ToggleAsync">
+  <span class="@StyleProvider.NavbarToggleIcon()"><span class="@StyleProvider.NavbarToggleLine()"></span></span>
+</button>

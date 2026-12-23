@@ -1,0 +1,33 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@implements IAsyncDisposable
+
+<div @ref="_element" @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.LinkPreview())"
+     style="@CombineStyle((string?)null)">@ChildContent</div>
+@* The panel goes after the container, not inside it: its links do not open another preview. *@
+@if (IsPanelRendered)
+{
+  <div @ref="_panel" id="@_panelId" class="@PanelClassValue" role="tooltip" aria-busy="@(IsLoading ? "true" : null)"
+       data-p4b-link-preview-panel="">
+    <div class="@StyleProvider.LinkPreviewBody()">
+      @if (IsLoading)
+      {
+        @if (LoadingContent is not null)
+        {
+          @LoadingContent
+        }
+        else
+        {
+          <span class="@StyleProvider.LinkPreviewLoading()">
+            <span class="@StyleProvider.Spinner(SpinnerType.Border, null, Size.Small)" aria-hidden="true"></span>
+            <span>@(LoadingText ?? GetText(Ph4TextKeys.LinkPreviewLoading))</span>
+          </span>
+        }
+      }
+      else
+      {
+        @_content
+      }
+    </div>
+  </div>
+}

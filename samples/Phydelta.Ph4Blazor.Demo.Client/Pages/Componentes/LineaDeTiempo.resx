@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Timeline · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Timeline</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Timeline&lt;/code&gt; and &lt;code&gt;TimelineItem&lt;/code&gt; render a vertical list of events with an icon, a dashed bar, title, time, author and content. Markup and CSS only: it looks the same in Static SSR. The theme's CSS hides the bar of the last item.</value>
+  </data>
+  <data name="EventosPorDia" xml:space="preserve">
+    <value>Events by day</value>
+  </data>
+  <data name="FechaHoy" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="FechaOctubre15" xml:space="preserve">
+    <value>15 October 2022</value>
+  </data>
+  <data name="FechaOctubre20" xml:space="preserve">
+    <value>20 October 2022</value>
+  </data>
+  <data name="Por" xml:space="preserve">
+    <value>by</value>
+  </data>
+  <data name="EventoAsignado" xml:space="preserve">
+    <value>Assigned to serve as the {0}project's director</value>
+  </data>
+  <data name="EventoAsignadoTexto" xml:space="preserve">
+    <value>Utilizing best practices to better leverage our assets, we must engage in black sky leadership thinking, not the usual band-aid solution.</value>
+  </data>
+  <data name="EventoConsulta" xml:space="preserve">
+    <value>Query about purchased {0}soccer socks</value>
+  </data>
+  <data name="EventoConsultaTexto" xml:space="preserve">
+    <value>I’ve come across your posts and found some favorable deals on your page. I’ve added a load of products to the cart and I don’t know the payment options you avail. Also, can you enlighten me about any discount.</value>
+  </data>
+  <data name="EventoReunion" xml:space="preserve">
+    <value>Onboarding meeting</value>
+  </data>
+  <data name="EventoDiseno" xml:space="preserve">
+    <value>Designing the dungeon</value>
+  </data>
+  <data name="EventoDisenoTexto" xml:space="preserve">
+    <value>To get off the runway and paradigm shift, we should take brass tacks with above-the-board actionable analytics, ramp up with viral partnering, not the usual goat rodeo putting socks on an octopus.</value>
+  </data>
+  <data name="EventoDolorDeCabeza" xml:space="preserve">
+    <value>How to take the headache {0}out of Order</value>
+  </data>
+  <data name="EventoDolorDeCabezaTexto" xml:space="preserve">
+    <value>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</value>
+  </data>
+  <data name="EventoRevision" xml:space="preserve">
+    <value>Mandatory routine checkup</value>
+  </data>
+  <data name="EventoRevisionTexto" xml:space="preserve">
+    <value>To get the bitter butter out and take the better butter into the bitter dough to make a bitter bread and broad donut.</value>
+  </data>
+  <data name="EventoLanzamiento" xml:space="preserve">
+    <value>Launching Ph4Blazor</value>
+  </data>
+  <data name="EventoHormigas" xml:space="preserve">
+    <value>To take the ants out</value>
+  </data>
+  <data name="EventoHormigasTexto" xml:space="preserve">
+    <value>Many ants are crawling into my PC and now they live in there to get highly skilled in web development.</value>
+  </data>
+  <data name="EventoArchivo" xml:space="preserve">
+    <value>Added file</value>
+  </data>
+  <data name="VersionPublicada" xml:space="preserve">
+    <value>Published version</value>
+  </data>
+  <data name="Revision" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="FechaLegible" xml:space="preserve">
+    <value>With a machine-readable date</value>
+  </data>
+  <data name="FechaDescripcion" xml:space="preserve">
+    <value>With &lt;code&gt;DateTime&lt;/code&gt; the time goes into a &lt;code&gt;&amp;lt;time datetime="…"&amp;gt;&lt;/code&gt; and, without &lt;code&gt;Time&lt;/code&gt;, it is shown in the culture's short date format.</value>
+  </data>
+</root>

@@ -1,0 +1,76 @@
+@* Copies a text to the clipboard (#38). Without interactivity, the Button with OnClick is rendered disabled (docs/render-modes.md). *@
+@implements IDisposable
+@inject IJSRuntime JS
+@inject IStringLocalizer<BotonCopiar> Localizador
+
+<Button Variant="ButtonVariant.Subtle" Color="Color.Secondary" Size="Size.Small" Class="@Class" OnClick="CopiarAsync"
+        aria-label="@T["Copiar"]" title="@T["Copiar"]">
+  <Icon Source="@(_estado == Estado.Copiado ? FeatherIcons.Check : FeatherIcons.Copy)" />
+</Button>
+<span class="visually-hidden" role="status">@Aviso</span>
+
+@code {
+    private enum Estado { Inicial, Copiado, Error }
+
+    private Estado _estado;
+    private CancellationTokenSource? _espera;
+
+    /// <summary>Text to copy.</summary>
+    [Parameter, EditorRequired] public string Texto { get; set; } = "";
+
+    /// <summary>Additional classes of the button.</summary>
+    [Parameter] public string? Class { get; set; }
+
+    /// <summary>How long the confirmation is shown.</summary>
+    [Parameter] public TimeSpan Duracion { get; set; } = TimeSpan.FromSeconds(2);
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private string? Aviso => _estado switch
+    {
+        Estado.Copiado => T["Copiado"],
+        Estado.Error => T["NoSePudoCopiar"],
+        _ => null,
+    };
+
+    private async Task CopiarAsync()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("navigator.clipboard.writeText", Texto);
+            _estado = Estado.Copiado;
+        }
+        catch (JSDisconnectedException)
+        {
+            return; // The Server circuit has been closed.
+        }
+        catch (JSException)
+        {
+            // No permission, or outside a secure context (HTTP that is not localhost).
+            _estado = Estado.Error;
+        }
+
+        _espera?.Cancel();
+        _espera?.Dispose();
+        _espera = new CancellationTokenSource();
+        var token = _espera.Token;
+        StateHasChanged();
+        try
+        {
+            await Task.Delay(Duracion, token);
+            _estado = Estado.Inicial;
+        }
+        catch (TaskCanceledException)
+        {
+            // Another copy is in progress, or the component has been disposed.
+        }
+    }
+
+    public void Dispose()
+    {
+        _espera?.Cancel();
+        _espera?.Dispose();
+    }
+}

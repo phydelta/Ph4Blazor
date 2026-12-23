@@ -1,0 +1,321 @@
+@page "/tablas/avanzadas"
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@using Phydelta.Ph4Blazor.Styling
+@inject IStyleProvider Styles
+@inject IStringLocalizer<TablasAvanzadas> Localizador
+
+@* Advanced tables: DataTable<TItem> replaces List.js (sorting, search, filters and paging) and the script of the
+   Ajax table (ItemsProvider). Without @rendermode: with interactivity everything works on the client; in Static SSR the
+   first page is drawn with the controls disabled, except in the "Estado en la URL" example (UseQueryString), which
+   works with links and a GET form. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Introduccion", RendererInfo.Name)
+</p>
+
+<Ejemplo Titulo="@T["Ejemplo"]" Codigo="@CodigoEjemplo">
+  <Descripcion>
+    @T["EjemploDescripcion"]
+  </Descripcion>
+  <ChildContent>
+    <DataTable Items="DatosDeTablas.Personas" PageSize="5">
+          <PagerContent>
+            <p class="@Styles.DataTableInfo()" role="status">
+              @context.InfoText &mdash;
+              <Button Variant="ButtonVariant.Link" Class="p-0 align-baseline fw-semibold" Disabled="@(!context.IsInteractive)"
+                      OnClick="context.ToggleShowAllAsync">@(context.ShowingAll ? T["VerMenos"] : T["VerTodo"])</Button>
+            </p>
+            <div class="d-flex">
+              <Button Size="Size.Small" Disabled="@(!context.IsInteractive || !context.CanGoPrevious)" OnClick="context.PreviousAsync">@T["Anterior"]</Button>
+              <Button Size="Size.Small" Class="px-4 ms-2" Disabled="@(!context.IsInteractive || !context.CanGoNext)" OnClick="context.NextAsync">@T["Siguiente"]</Button>
+            </div>
+          </PagerContent>
+          <ChildContent>
+            <PropertyColumn Property="p => p.Nombre" />
+            <PropertyColumn Property="p => p.Email" />
+            <PropertyColumn Property="p => p.Edad" />
+          </ChildContent>
+        </DataTable>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["PaginacionNumerada"]" Codigo="@CodigoNumerada">
+  <Descripcion>@T["PaginacionNumeradaDescripcion"]</Descripcion>
+  <ChildContent>
+    <DataTable Items="DatosDeTablas.Personas" PageSize="5" Striped="true" ShowInfo="false" Alignment="Alignment.Center">
+          <PropertyColumn Property="p => p.Nombre" />
+          <PropertyColumn Property="p => p.Email" />
+          <PropertyColumn Property="p => p.Edad" />
+        </DataTable>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Busqueda"]" Codigo="@CodigoBusqueda">
+  <Descripcion>
+    @T.Html("BusquedaDescripcion")
+  </Descripcion>
+  <ChildContent>
+    <DataTable Items="DatosDeTablas.Personas" PageSize="5" Striped="true" ShowSearch="true" @bind-SearchText="busqueda">
+          <PropertyColumn Property="p => p.Nombre" />
+          <PropertyColumn Property="p => p.Email" />
+          <PropertyColumn Property="p => p.Edad" Searchable="false" />
+        </DataTable>
+    <p class="mt-2 mb-0">@T["TextoBuscado", busqueda]</p>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Filtro"]" Id="filtro" Codigo="@CodigoFiltro">
+  <Descripcion>
+    @T["FiltroDescripcion"]
+  </Descripcion>
+  <ChildContent>
+    <form method="get" action="tablas/avanzadas#filtro" class="d-flex justify-content-end gap-2 mb-3">
+      @if (Modo is not null)
+      {
+        <input type="hidden" name="modo" value="@Modo" />
+      }
+      <select name="pago" class="@Styles.FormSelect(Size.Small) w-auto" aria-label="@T["EstadoDePagoAria"]">
+        <option value="" selected="@(EstadoFiltrado is null)">@T["CualquierEstado"]</option>
+        @foreach (var estado in Enum.GetValues<EstadoDePago>())
+        {
+          <option value="@estado" selected="@(EstadoFiltrado == estado)">@TextoDelPago(estado)</option>
+        }
+      </select>
+      <Button Type="ButtonType.Submit" Size="Size.Small" Variant="ButtonVariant.Neutral" Color="Color.Secondary">@T["Filtrar"]</Button>
+    </form>
+    <DataTable Items="ComprasFiltradas" PageSize="5" HeadClass="bg-body-highlight">
+          <PropertyColumn Property="c => c.Cliente" />
+          <PropertyColumn Property="c => c.Email" />
+          <TemplateColumn Title="@T["Pago"]" Key="Pago" Alignment="Alignment.End" SortBy="DataTableSort<Compra>.By(c => c.Estado)"
+                          SearchValue="c => c.Estado.ToString()">
+            <Badge Variant="BadgeVariant.Soft" Color="ColorDelPago(context.Estado)">@TextoDelPago(context.Estado)</Badge>
+          </TemplateColumn>
+        </DataTable>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["FiltrosPorColumna"]" Codigo="@CodigoUrl">
+  <Descripcion>
+    @T.Html("FiltrosPorColumnaDescripcion")
+  </Descripcion>
+  <ChildContent>
+    <DataTable Items="DatosDeTablas.Personas" PageSize="5" ShowSearch="true" ShowViewAll="true" UseQueryString="true"
+                   QueryPrefix="t-" SortMode="DataTableSortMode.Multiple">
+          <PropertyColumn Property="p => p.Nombre" Filterable="true" />
+          <PropertyColumn Property="p => p.Email" Filterable="true" FilterPlaceholder="@T["FiltroDominio"]" />
+          <PropertyColumn Property="p => p.Edad" Alignment="Alignment.End" InitialSort="DataTableSortDirection.Descending" />
+        </DataTable>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["DatosRemotos"]" Codigo="@CodigoAjax">
+  <Descripcion>
+    @T.Html("DatosRemotosDescripcion")
+  </Descripcion>
+  <ChildContent>
+    <DataTable TItem="Pedido" ItemsProvider="DatosDeTablas.ObtenerPedidosAsync" PageSize="6" ShowSearch="true"
+               Alignment="Alignment.Center" SearchPlaceholder="@T["BuscarPedido"]">
+      <PropertyColumn Property="p => p.Numero" Title="@T["Pedido"]" CellClass="fw-semibold" />
+      <PropertyColumn Property="p => p.Cliente" />
+      <PropertyColumn Property="p => p.Fecha" Format="d" />
+      <PropertyColumn Property="p => p.Direccion" Title="@T["EnvioA"]" Sortable="false" />
+      <TemplateColumn Title="@T["TipoDeEnvio"]" Key="Envio" SortBy="DataTableSort<Pedido>.By(p => p.Envio)" SearchValue="p => T[p.Envio]">
+        @T[context.Envio]
+      </TemplateColumn>
+      <TemplateColumn Title="@T["Estado"]" Key="Estado" Alignment="Alignment.Center" SortBy="DataTableSort<Pedido>.By(p => p.Estado)">
+        <Badge Variant="BadgeVariant.Soft" Color="ColorDelPedido(context.Estado)">@TextoDelPedido(context.Estado)</Badge>
+      </TemplateColumn>
+      <PropertyColumn Property="p => p.Importe" Format="C0" Alignment="Alignment.End" />
+    </DataTable>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Virtualizacion"]" Codigo="@CodigoVirtualizar">
+  <Descripcion>
+    @T.Html("VirtualizacionDescripcion")
+  </Descripcion>
+  <ChildContent>
+    <DataTable Items="DatosDeTablas.MuchasPersonas" Virtualize="true" PageSize="10" ShowSearch="true">
+          <PropertyColumn Property="p => p.Nombre" />
+          <PropertyColumn Property="p => p.Email" />
+          <PropertyColumn Property="p => p.Edad" />
+        </DataTable>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(DataTable<>)" />
+<TablaDeParametros Tipo="typeof(PropertyColumn<,>)" />
+<TablaDeParametros Tipo="typeof(TemplateColumn<>)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private string busqueda = "";
+
+    [SupplyParameterFromQuery(Name = "pago")] public string? Pago { get; set; }
+
+    [SupplyParameterFromQuery(Name = "modo")] public string? Modo { get; set; }
+
+    private EstadoDePago? EstadoFiltrado => Enum.TryParse<EstadoDePago>(Pago, out var estado) ? estado : null;
+
+    private IEnumerable<Compra> ComprasFiltradas =>
+        EstadoFiltrado is { } estado ? DatosDeTablas.Compras.Where(c => c.Estado == estado) : DatosDeTablas.Compras;
+
+    private static Color ColorDelPago(EstadoDePago estado) => estado switch
+    {
+        EstadoDePago.Pagado => Color.Success,
+        EstadoDePago.Bloqueado => Color.Secondary,
+        _ => Color.Warning,
+    };
+
+    private static Color ColorDelPedido(EstadoDelPedido estado) => estado switch
+    {
+        EstadoDelPedido.Completado => Color.Success,
+        EstadoDelPedido.EnCurso => Color.Primary,
+        EstadoDelPedido.Retenido => Color.Secondary,
+        _ => Color.Warning,
+    };
+
+    private string TextoDelPago(EstadoDePago estado) => estado switch
+    {
+        EstadoDePago.Pagado => T["Pagado"],
+        EstadoDePago.Bloqueado => T["Bloqueado"],
+        _ => T["Pendiente"],
+    };
+
+    private string TextoDelPedido(EstadoDelPedido estado) => estado switch
+    {
+        EstadoDelPedido.Completado => T["Completado"],
+        EstadoDelPedido.EnCurso => T["EnCurso"],
+        EstadoDelPedido.Retenido => T["Retenido"],
+        _ => T["Pendiente"],
+    };
+
+    private const string CodigoEjemplo = """
+        <DataTable Items="people" PageSize="5">
+          <PagerContent>
+            <p role="status">
+              @context.InfoText &mdash;
+              <Button Variant="ButtonVariant.Link" Disabled="@(!context.IsInteractive)"
+                      OnClick="context.ToggleShowAllAsync">@(context.ShowingAll ? "Show less" : "Show all")</Button>
+            </p>
+            <Button Size="Size.Small" Disabled="@(!context.IsInteractive || !context.CanGoPrevious)"
+                    OnClick="context.PreviousAsync">Previous</Button>
+            <Button Size="Size.Small" Disabled="@(!context.IsInteractive || !context.CanGoNext)"
+                    OnClick="context.NextAsync">Next</Button>
+          </PagerContent>
+          <ChildContent>
+            <PropertyColumn Property="p => p.Name" />
+            <PropertyColumn Property="p => p.Email" />
+            <PropertyColumn Property="p => p.Age" />
+          </ChildContent>
+        </DataTable>
+        """;
+
+    private const string CodigoNumerada = """
+        <DataTable Items="people" PageSize="5" Striped="true" ShowInfo="false"
+                   Alignment="Alignment.Center">
+          <PropertyColumn Property="p => p.Name" />
+          <PropertyColumn Property="p => p.Email" />
+          <PropertyColumn Property="p => p.Age" />
+        </DataTable>
+        """;
+
+    private const string CodigoBusqueda = """
+        <DataTable Items="people" PageSize="5" Striped="true" ShowSearch="true" @bind-SearchText="searchText">
+          <PropertyColumn Property="p => p.Name" />
+          <PropertyColumn Property="p => p.Email" />
+          <PropertyColumn Property="p => p.Age" Searchable="false" />
+        </DataTable>
+        <p class="mt-2 mb-0">Search text: “@searchText”.</p>
+
+        @code {
+            private string searchText = "";
+        }
+        """;
+
+    private const string CodigoFiltro = """
+        <form method="get" action="orders#filter" class="d-flex justify-content-end gap-2 mb-3">
+          <select name="payment" class="form-select form-select-sm w-auto" aria-label="Payment status">
+            <option value="" selected="@(PaymentFilter is null)">Any payment status</option>
+            @foreach (var status in Enum.GetValues<PaymentStatus>())
+            {
+              <option value="@status" selected="@(PaymentFilter == status)">@StatusText(status)</option>
+            }
+          </select>
+          <Button Type="ButtonType.Submit" Size="Size.Small" Variant="ButtonVariant.Neutral" Color="Color.Secondary">Filter</Button>
+        </form>
+        <DataTable Items="FilteredPayments" PageSize="5" HeadClass="bg-body-highlight">
+          <PropertyColumn Property="c => c.Customer" />
+          <PropertyColumn Property="c => c.Email" />
+          <TemplateColumn Title="Payment" Key="Payment" Alignment="Alignment.End" SortBy="DataTableSort<Payment>.By(c => c.Status)"
+                          SearchValue="c => c.Status.ToString()">
+            <Badge Variant="BadgeVariant.Soft" Color="StatusColor(context.Status)">@StatusText(context.Status)</Badge>
+          </TemplateColumn>
+        </DataTable>
+
+        @code {
+            [SupplyParameterFromQuery(Name = "payment")] public string? PaymentQuery { get; set; }
+
+            private PaymentStatus? PaymentFilter => Enum.TryParse<PaymentStatus>(PaymentQuery, out var status) ? status : null;
+
+            private IEnumerable<Payment> FilteredPayments => PaymentFilter is { } status
+                ? payments.Where(c => c.Status == status)
+                : payments;
+        }
+        """;
+
+    private const string CodigoUrl = """
+        <DataTable Items="people" PageSize="5" ShowSearch="true" ShowViewAll="true"
+                   UseQueryString="true" QueryPrefix="t-" SortMode="DataTableSortMode.Multiple">
+          <PropertyColumn Property="p => p.Name" Filterable="true" />
+          <PropertyColumn Property="p => p.Email" Filterable="true" FilterPlaceholder="domain…" />
+          <PropertyColumn Property="p => p.Age" InitialSort="DataTableSortDirection.Descending" />
+        </DataTable>
+        """;
+
+    private const string CodigoAjax = """
+        <DataTable TItem="Order" ItemsProvider="GetOrdersAsync" PageSize="6" ShowSearch="true"
+                   Alignment="Alignment.Center" SearchPlaceholder="Customer or address">
+          <PropertyColumn Property="p => p.Number" Title="Order" CellClass="fw-semibold" />
+          <PropertyColumn Property="p => p.Customer" />
+          <PropertyColumn Property="p => p.Date" Format="d" />
+          <PropertyColumn Property="p => p.Address" Title="Ship to" Sortable="false" />
+          <TemplateColumn Title="Shipping type" Key="Shipping" SortBy="DataTableSort<Order>.By(p => p.Shipping)"
+                          SearchValue="p => ShippingText(p.Shipping)">
+            @ShippingText(context.Shipping)
+          </TemplateColumn>
+          <TemplateColumn Title="Status" Key="Status" Alignment="Alignment.Center" SortBy="DataTableSort<Order>.By(p => p.Status)">
+            <Badge Variant="BadgeVariant.Soft" Color="StatusColor(context.Status)">@StatusText(context.Status)</Badge>
+          </TemplateColumn>
+          <PropertyColumn Property="p => p.Amount" Format="C0" Alignment="Alignment.End" />
+        </DataTable>
+
+        @code {
+            private async ValueTask<DataTableItemsProviderResult<Order>> GetOrdersAsync(
+                DataTableItemsProviderRequest<Order> request)
+            {
+                var query = db.Orders.Where(p => p.Customer.Contains(request.SearchText) || p.Address.Contains(request.SearchText));
+                var total = await query.CountAsync(request.CancellationToken);
+                var rows = await request.ApplySorting(query)
+                    .Skip(request.StartIndex).Take(request.Count ?? total)
+                    .ToListAsync(request.CancellationToken);
+                return new(rows, total);
+            }
+        }
+        """;
+
+    private const string CodigoVirtualizar = """
+        <DataTable Items="manyPeople" Virtualize="true" PageSize="10" ShowSearch="true">
+          <PropertyColumn Property="p => p.Name" />
+          <PropertyColumn Property="p => p.Email" />
+          <PropertyColumn Property="p => p.Age" />
+        </DataTable>
+        """;
+}

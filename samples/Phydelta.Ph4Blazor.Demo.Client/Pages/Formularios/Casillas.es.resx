@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Casillas y radios · Formularios · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Casillas y radios</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;FormCheck&lt;/code&gt; (casilla), &lt;code&gt;FormSwitch&lt;/code&gt; (interruptor, &lt;code&gt;role="switch"&lt;/code&gt;), &lt;code&gt;FormRadioGroup&lt;/code&gt; y &lt;code&gt;FormRadio&lt;/code&gt;. La etiqueta queda enlazada con el control sin escribir ids. Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploCasillas" xml:space="preserve">
+    <value>Casillas</value>
+  </data>
+  <data name="CasillaPorDefecto" xml:space="preserve">
+    <value>Casilla por defecto</value>
+  </data>
+  <data name="CasillaMarcada" xml:space="preserve">
+    <value>Casilla marcada</value>
+  </data>
+  <data name="EjemploDeshabilitadas" xml:space="preserve">
+    <value>Deshabilitadas</value>
+  </data>
+  <data name="CasillaDeshabilitada" xml:space="preserve">
+    <value>Casilla deshabilitada</value>
+  </data>
+  <data name="CasillaMarcadaDeshabilitada" xml:space="preserve">
+    <value>Casilla marcada y deshabilitada</value>
+  </data>
+  <data name="EjemploRadios" xml:space="preserve">
+    <value>Radios</value>
+  </data>
+  <data name="Plan" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+  <data name="Personal" xml:space="preserve">
+    <value>Personal</value>
+  </data>
+  <data name="Empresa" xml:space="preserve">
+    <value>Empresa</value>
+  </data>
+  <data name="RadioDeshabilitado" xml:space="preserve">
+    <value>Radio deshabilitado</value>
+  </data>
+  <data name="EjemploInterruptores" xml:space="preserve">
+    <value>Interruptores</value>
+  </data>
+  <data name="RecibirAvisos" xml:space="preserve">
+    <value>Recibir avisos</value>
+  </data>
+  <data name="InterruptorDeshabilitado" xml:space="preserve">
+    <value>Interruptor deshabilitado</value>
+  </data>
+  <data name="EjemploEnLinea" xml:space="preserve">
+    <value>En línea</value>
+  </data>
+  <data name="TresDeshabilitada" xml:space="preserve">
+    <value>3 (deshabilitada)</value>
+  </data>
+  <data name="Talla" xml:space="preserve">
+    <value>Talla</value>
+  </data>
+  <data name="EjemploSinEtiqueta" xml:space="preserve">
+    <value>Sin etiqueta</value>
+  </data>
+  <data name="EjemploSinEtiquetaDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Standalone&lt;/code&gt; pinta solo la casilla (para tablas o grupos de entrada); ponle &lt;code&gt;aria-label&lt;/code&gt;.</value>
+  </data>
+  <data name="CasillaSinEtiqueta" xml:space="preserve">
+    <value>Casilla sin etiqueta</value>
+  </data>
+  <data name="EjemploEnCampoConLeyenda" xml:space="preserve">
+    <value>En un campo con leyenda</value>
+  </data>
+  <data name="EjemploEnCampoConLeyendaDescripcion" xml:space="preserve">
+    <value>Con &lt;code&gt;Group&lt;/code&gt;, &lt;code&gt;FormField&lt;/code&gt; es un &lt;code&gt;&amp;lt;fieldset&amp;gt;&lt;/code&gt; y su etiqueta, el &lt;code&gt;&amp;lt;legend&amp;gt;&lt;/code&gt;; el mensaje de validación del grupo de radios sale debajo.</value>
+  </data>
+  <data name="PlanAyuda" xml:space="preserve">
+    <value>Puedes cambiarlo cuando quieras.</value>
+  </data>
+  <data name="Enviar" xml:space="preserve">
+    <value>Enviar</value>
+  </data>
+  <data name="Enviado" xml:space="preserve">
+    <value>Enviado: avisos {0}, plan {1}, talla {2}.</value>
+  </data>
+  <data name="Si" xml:space="preserve">
+    <value>sí</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>no</value>
+  </data>
+  <data name="PlanPersonal" xml:space="preserve">
+    <value>personal</value>
+  </data>
+  <data name="PlanEmpresa" xml:space="preserve">
+    <value>empresa</value>
+  </data>
+  <data name="SinTalla" xml:space="preserve">
+    <value>(ninguna)</value>
+  </data>
+</root>

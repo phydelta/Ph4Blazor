@@ -1,0 +1,14 @@
+# Packages published on nuget.org (ADR-015). One per line; lines with # are ignored.
+# Explicit list: a new package does not go to nuget.org until it is added here (and passes ci/auditar-paquetes.sh).
+Phydelta.Ph4Blazor
+Phydelta.Ph4Blazor.Icons
+Phydelta.Ph4Blazor.Charts
+Phydelta.Ph4Blazor.Themes.Bootstrap
+Phydelta.Ph4Blazor.Themes.Phoenix
+Phydelta.Ph4Blazor.Integrations.Calendar
+Phydelta.Ph4Blazor.Integrations.CodeEditor
+Phydelta.Ph4Blazor.Integrations.Diagrams
+Phydelta.Ph4Blazor.Integrations.Editor
+Phydelta.Ph4Blazor.Integrations.Gantt
+Phydelta.Ph4Blazor.Integrations.Maps
+Phydelta.Ph4Blazor.Integrations.QuickGrid

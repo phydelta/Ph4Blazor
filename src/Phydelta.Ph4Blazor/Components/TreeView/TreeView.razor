@@ -1,0 +1,130 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@typeparam TItem where TItem : notnull
+
+@if (IsStaticRendering)
+{
+  @* Static SSR: nested lists with native <details>/<summary> that the browser opens (no ARIA keyboard or events). *@
+  <ul @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.TreeView())"
+      style="@CombineStyle((string?)null)" aria-label="@AriaLabelOrDefault">
+    @RenderStaticNodes(Items)
+  </ul>
+}
+else
+{
+  _tabStop = FindTabStop();
+  <ul @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.TreeView())"
+      style="@CombineStyle((string?)null)" role="tree" aria-label="@AriaLabelOrDefault"
+      aria-multiselectable="@(SelectionMode == TreeViewSelectionMode.Multiple ? "true" : null)"
+      @onkeydown="OnKeyDownAsync" @ref="_tree">
+    @RenderNodes((Items, 1))
+  </ul>
+}
+
+@code {
+    private RenderFragment<(IEnumerable<TItem> Items, int Level)> RenderNodes => context => __builder =>
+    {
+        var lista = context.Items as IReadOnlyList<TItem> ?? context.Items.ToList();
+        for (var i = 0; i < lista.Count; i++)
+        {
+            var item = lista[i];
+            var hijos = GetChildren(item);
+            var desplegable = hijos.Count > 0;
+            var desplegado = desplegable && IsExpanded(item);
+            var elegido = IsSelected(item);
+            var marcado = SelectionMode == TreeViewSelectionMode.Multiple ? GetCheckState(item) : false;
+            <li @key="item" class="@StyleProvider.TreeViewItem()" role="treeitem"
+                tabindex="@(IsTabStop(item) ? "0" : "-1")" aria-level="@context.Level" aria-setsize="@lista.Count"
+                aria-posinset="@(i + 1)" aria-expanded="@(desplegable ? (desplegado ? "true" : "false") : null)"
+                aria-selected="@(SelectionMode == TreeViewSelectionMode.Single ? (elegido ? "true" : "false") : null)"
+                aria-checked="@(SelectionMode == TreeViewSelectionMode.Multiple ? CheckAttribute(marcado) : null)"
+                @ref="_refs[item]" @onfocus="() => OnItemFocus(item)">
+              <div class="@StyleProvider.TreeViewRow(desplegable, desplegado, elegido)" @onclick="() => OnRowClickAsync(item)">
+                @if (SelectionMode == TreeViewSelectionMode.Multiple)
+                {
+                  <input type="checkbox" class="@StyleProvider.TreeViewCheckbox()" tabindex="-1" aria-hidden="true"
+                         checked="@(marcado == true)" @onclick="() => ToggleCheckAsync(item)" @onclick:stopPropagation="true" />
+                }
+                @RenderText(item)
+              </div>
+              @if (desplegado)
+              {
+                <ul role="group" class="@StyleProvider.TreeViewGroup()">
+                  @RenderNodes((hijos, context.Level + 1))
+                </ul>
+              }
+            </li>
+        }
+    };
+
+    private RenderFragment RenderStaticNodes(IEnumerable<TItem> items) => __builder =>
+    {
+        foreach (var item in items)
+        {
+            var hijos = GetChildren(item);
+            var elegido = IsSelected(item);
+            <li @key="item" class="@StyleProvider.TreeViewItem()">
+              @if (hijos.Count > 0)
+              {
+                <details open="@IsExpanded(item)">
+                  <summary class="@($"{StyleProvider.TreeViewRow(true, false, elegido)} {StyleProvider.TreeViewSummary()}")">
+                    @RenderStaticCheckbox(item)
+                    @RenderText(item)
+                  </summary>
+                  <ul class="@StyleProvider.TreeViewGroup()">
+                    @RenderStaticNodes(hijos)
+                  </ul>
+                </details>
+              }
+              else
+              {
+                <div class="@StyleProvider.TreeViewRow(false, false, elegido)">
+                  @RenderStaticCheckbox(item)
+                  @RenderText(item)
+                </div>
+              }
+            </li>
+        }
+    };
+
+    private RenderFragment RenderStaticCheckbox(TItem item) => __builder =>
+    {
+        if (SelectionMode == TreeViewSelectionMode.Multiple)
+        {
+            <input type="checkbox" class="@StyleProvider.TreeViewCheckbox()" disabled aria-hidden="true"
+                   checked="@(GetCheckState(item) == true)" />
+        }
+    };
+
+    private RenderFragment RenderText(TItem item) => __builder =>
+    {
+        if (ItemHref?.Invoke(item) is { } href)
+        {
+            <a class="@StyleProvider.TreeViewText()" href="@href" tabindex="@(IsStaticRendering ? null : "-1")">@RenderTextContent(item)</a>
+        }
+        else
+        {
+            <span class="@StyleProvider.TreeViewText()">@RenderTextContent(item)</span>
+        }
+    };
+
+    private RenderFragment RenderTextContent(TItem item) => __builder =>
+    {
+        if (IconTemplate is not null)
+        {
+            <span class="@StyleProvider.TreeViewIcon()" aria-hidden="true">@IconTemplate(item)</span>
+        }
+        if (ItemTemplate is not null)
+        {
+            @ItemTemplate(item)
+        }
+        else
+        {
+            @GetItemText(item)
+        }
+        if (EndTemplate is not null)
+        {
+            @EndTemplate(item)
+        }
+    };
+}

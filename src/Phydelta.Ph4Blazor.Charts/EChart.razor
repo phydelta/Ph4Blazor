@@ -1,0 +1,22 @@
+@namespace Phydelta.Ph4Blazor.Charts
+@inherits Ph4ComponentBase
+
+@if (IsStaticRendering && ChildContent is not null)
+{
+  @* Static SSR with fallback content: there will never be a chart, so the content (a table, an image…) is shown. *@
+  <div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.Chart(staticFallback: true))"
+       style="@CombineStyle((string?)null)">
+    @ChildContent
+  </div>
+}
+else
+{
+  <div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.Chart())" style="@RootStyle">
+    @* ECharts draws inside this element: Blazor does not paint anything in it. *@
+    <div @ref="_host" class="@StyleProvider.ChartCanvas(placeholder: IsStaticRendering)" role="img" aria-label="@Label"></div>
+    @if (ChildContent is not null)
+    {
+      <div class="@StyleProvider.VisuallyHidden()">@ChildContent</div>
+    }
+  </div>
+}

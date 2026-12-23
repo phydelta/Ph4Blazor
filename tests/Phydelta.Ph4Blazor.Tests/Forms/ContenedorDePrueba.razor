@@ -1,0 +1,6 @@
+@* Container that re-renders its content with cut.Render() (to remove or change controls in the tests). *@
+@ChildContent
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

@@ -1,0 +1,146 @@
+@page "/guia/crear-un-tema"
+@using Phydelta.Ph4Blazor.Styling
+@inject IStyleProvider Styles
+@inject DemoThemeSelection TemaDemo
+@inject IStringLocalizer<CrearUnTema> Localizador
+
+@* Guide (#38): a theme is an IStyleProvider (ADR-001) plus its style sheets. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion")</p>
+
+<h2 class="h4 mt-5">@T["ComoFunciona"]</h2>
+<p>@T.Html("ComoFuncionaDescripcion", TemaDemo.Current)</p>
+<Table Small="true" Responsive="Breakpoint.ExtraSmall">
+  <thead>
+    <tr>
+      <th scope="col">@T["Llamada"]</th>
+      <th scope="col">@T["Clases"]</th>
+    </tr>
+  </thead>
+  <tbody>
+    @foreach (var (llamada, clases) in Llamadas)
+    {
+      <tr>
+        <th scope="row"><code>@llamada</code></th>
+        <td><code>@clases</code></td>
+      </tr>
+    }
+  </tbody>
+</Table>
+
+<h2 class="h4 mt-5">@T["Paso1"]</h2>
+<p>@T.Html("Paso1Descripcion")</p>
+<BloqueDeCodigo Codigo="@CodigoProveedor" />
+
+<h2 class="h4 mt-5">@T["Paso2"]</h2>
+<p>@T.Html("Paso2Descripcion")</p>
+<BloqueDeCodigo Codigo="@CodigoRegistro" />
+
+<h2 class="h4 mt-5">@T["Paso3"]</h2>
+<p>@T.Html("Paso3Descripcion")</p>
+<BloqueDeCodigo Codigo="@CodigoHead" />
+<p class="mt-3">@T.Html("Paso3Puente")</p>
+<BloqueDeCodigo Codigo="@CodigoPuente" />
+
+<h2 class="h4 mt-5">@T["Paso4"]</h2>
+<p>@T.Html("Paso4Descripcion")</p>
+<BloqueDeCodigo Codigo="@CodigoExtension" />
+<BloqueDeCodigo Codigo="@CodigoThemeHead" />
+
+<h2 class="h4 mt-5">@T["Comprobar"]</h2>
+<p>@T.Html("ComprobarDescripcion")</p>
+
+<TablaDeParametros Tipo="typeof(ThemeInitScript)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    // What the active theme's provider answers: it changes with the theme selector.
+    private IEnumerable<(string Llamada, string Clases)> Llamadas =>
+    [
+        ("Button(ButtonVariant.Solid, Color.Primary)", Styles.Button(ButtonVariant.Solid, Color.Primary)),
+        ("Button(ButtonVariant.Neutral, Color.Primary, Size.Small)", Styles.Button(ButtonVariant.Neutral, Color.Primary, Size.Small)),
+        ("Badge(BadgeVariant.Soft, Color.Success)", Styles.Badge(BadgeVariant.Soft, Color.Success)),
+        ("Alert(AlertVariant.Subtle, Color.Danger)", Styles.Alert(AlertVariant.Subtle, Color.Danger)),
+        ("Alert(AlertVariant.Solid, Color.Danger)", Styles.Alert(AlertVariant.Solid, Color.Danger)),
+    ];
+
+    private const string CodigoProveedor = """
+        using Phydelta.Ph4Blazor;
+        using Phydelta.Ph4Blazor.Styling;
+
+        // Inherits all of Bootstrap's classes and changes only what is different.
+        public class MyStyleProvider : Bootstrap5StyleProvider
+        {
+            // Solid buttons, always rounded.
+            public override string Button(ButtonVariant variant, Color color, Size size = Size.Medium) =>
+                variant == ButtonVariant.Solid
+                    ? base.Button(variant, color, size) + " rounded-pill"
+                    : base.Button(variant, color, size);
+
+            // Soft badges with classes of my-theme.css.
+            public override string Badge(BadgeVariant variant, Color color, bool pill = false) =>
+                variant == BadgeVariant.Soft
+                    ? $"badge my-badge-soft-{color.ToCssName()}"
+                    : base.Badge(variant, color, pill);
+        }
+        """;
+
+    private const string CodigoRegistro = """
+        // Program.cs (server and, with WebAssembly or Auto, client)
+        builder.Services.AddPh4Blazor()
+            .AddBootstrapTheme()                    // Bootstrap's CSS and options
+            .UseStyleProvider<MyStyleProvider>();   // replaces the theme's provider
+        """;
+
+    private const string CodigoHead = """
+        @* App.razor: the theme script first, then the stylesheets (LTR and RTL) *@
+        <meta name="color-scheme" content="light dark" />
+        <ThemeInitScript />
+        <link rel="stylesheet" href="@Assets["css/my-theme.css"]"
+              data-p4b-href-ltr="@Assets["css/my-theme.css"]"
+              data-p4b-href-rtl="@Assets["css/my-theme.rtl.css"]" />
+        """;
+
+    private const string CodigoPuente = """
+        /* my-theme.css: only if your variables are not the --bs-* ones */
+        :root,
+        [data-bs-theme] {
+          --p4b-theme-primary: var(--my-primary);
+          --p4b-theme-border-color: var(--my-border-color);
+          --p4b-theme-body-highlight-bg: var(--my-surface);
+        }
+        """;
+
+    private const string CodigoExtension = """
+        // MyTheme/MyThemeBuilderExtensions.cs (Razor class library)
+        using Phydelta.Ph4Blazor;
+
+        namespace Microsoft.Extensions.DependencyInjection;
+
+        public static class MyThemeBuilderExtensions
+        {
+            public static IPh4BlazorBuilder AddMyTheme(this IPh4BlazorBuilder builder) =>
+                builder.UseStyleProvider<MyStyleProvider>();
+        }
+        """;
+
+    private const string CodigoThemeHead = """
+        @* MyTheme/ThemeHead.razor: the stylesheets are in the library's wwwroot/css *@
+        <meta name="color-scheme" content="light dark" />
+        <ThemeInitScript Nonce="@Nonce" />
+        <link rel="stylesheet" href="@Ltr" data-p4b-href-ltr="@Ltr" data-p4b-href-rtl="@Rtl" />
+
+        @code {
+            [Parameter] public string? Nonce { get; set; }
+
+            private string Ltr => Assets["_content/MyTheme/css/my-theme.css"];
+            private string Rtl => Assets["_content/MyTheme/css/my-theme.rtl.css"];
+        }
+        """;
+}

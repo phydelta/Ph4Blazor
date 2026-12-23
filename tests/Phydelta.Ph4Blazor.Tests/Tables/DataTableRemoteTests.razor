@@ -1,0 +1,165 @@
+@inherits Ph4BlazorTestContext
+
+@* DataTable<TItem> (#31): remote data with ItemsProvider (advance-ajax-table.js of the Phoenix theme), loading and cancellation. *@
+
+@code {
+    private readonly List<PersonaDePrueba> _personas = PersonaDePrueba.Lista();
+    private readonly List<DataTableItemsProviderRequest<PersonaDePrueba>> _peticiones = [];
+    private TaskCompletionSource<DataTableItemsProviderResult<PersonaDePrueba>>? _pendiente;
+
+    // Provider that responds immediately (or waits forever with _pendiente) and uses the request helpers.
+    private ValueTask<DataTableItemsProviderResult<PersonaDePrueba>> Proveedor(DataTableItemsProviderRequest<PersonaDePrueba> peticion)
+    {
+        _peticiones.Add(peticion);
+        if (_pendiente is not null)
+        {
+            return new ValueTask<DataTableItemsProviderResult<PersonaDePrueba>>(_pendiente.Task);
+        }
+
+        var filtradas = _personas.Where(p => p.Nombre.Contains(peticion.SearchText, StringComparison.OrdinalIgnoreCase));
+        if (peticion.Filters.TryGetValue("Email", out var correo))
+        {
+            filtradas = filtradas.Where(p => p.Email.Contains(correo, StringComparison.OrdinalIgnoreCase));
+        }
+
+        var lista = peticion.ApplySorting(filtradas).ToList();
+        var pagina = lista.Skip(peticion.StartIndex).Take(peticion.Count ?? int.MaxValue).ToList();
+        return ValueTask.FromResult(new DataTableItemsProviderResult<PersonaDePrueba>(pagina, lista.Count));
+    }
+
+    private static string[] Nombres(IRenderedComponent<IComponent> cut) =>
+        cut.FindAll("tbody tr").Select(f => f.Children[0].TextContent.Trim()).ToArray();
+
+    [Fact]
+    public void ItemsProvider_RequestsPageWithSortSearchAndFilters()
+    {
+        var cut = Render(@<DataTable TItem="PersonaDePrueba" ItemsProvider="Proveedor" PageSize="4" ShowSearch="true" Debounce="TimeSpan.Zero">
+                           <PropertyColumn Property="p => p.Nombre" />
+                           <PropertyColumn Property="p => p.Email" Filterable="true" />
+                           <PropertyColumn Property="p => p.Edad" InitialSort="DataTableSortDirection.Descending" />
+                         </DataTable>);
+
+        var primera = Assert.Single(_peticiones);
+        Assert.Equal((0, (int?)4, ""), (primera.StartIndex, primera.Count, primera.SearchText));
+        Assert.Equal(new[] { new DataTableSortColumn("Edad", DataTableSortDirection.Descending) }, primera.SortBy);
+        Assert.Empty(primera.Filters);
+        Assert.Equal(new[] { "Oscar", "Jennifer", "Ramón", "Clark" }, Nombres(cut));
+        Assert.Equal("1 a 4 de 12 elementos", cut.Find("p[role=status]").TextContent.Trim());
+
+        cut.FindAll("nav button").Single(b => b.TextContent == "3").Click();
+        Assert.Equal((8, (int?)4), (_peticiones[^1].StartIndex, _peticiones[^1].Count));
+
+        cut.Find("thead input[type=search]").Input("example");
+        Assert.Equal("example", _peticiones[^1].Filters["Email"]);
+        Assert.Equal(0, _peticiones[^1].StartIndex);
+
+        cut.Find("form input[type=search]").Input("  an  ");
+        Assert.Equal("an", _peticiones[^1].SearchText);
+        Assert.Equal(new[] { "Anna", "Antony" }, Nombres(cut).Order(StringComparer.Ordinal).ToArray());
+
+        cut.FindAll("thead th button")[0].Click();
+        Assert.Equal(new[] { new DataTableSortColumn("Nombre", DataTableSortDirection.Ascending) }, _peticiones[^1].SortBy);
+        Assert.Equal(new[] { "Anna", "Antony" }, Nombres(cut));
+    }
+
+    [Fact]
+    public void ItemsProvider_WhileLoading_SpinnerAriaBusyAndDimmed()
+    {
+        _pendiente = new();
+        var cut = Render(@<DataTable TItem="PersonaDePrueba" ItemsProvider="Proveedor" PageSize="5">
+                           <PropertyColumn Property="p => p.Nombre" />
+                         </DataTable>);
+
+        cut.Find("table").ShouldHaveAria("busy", "true");
+        cut.Find("tbody td .spinner-border").ShouldHaveRole("status");
+        Assert.Equal("Cargando...", cut.Find("tbody td .visually-hidden").TextContent);
+        cut.Find(".p4b-data-table").ShouldNotHaveClasses("p4b-data-table-loading"); // no rows to dim
+
+        cut.InvokeAsync(() => _pendiente.SetResult(new([.. _personas.Take(5)], 12)));
+        cut.WaitForAssertion(() => Assert.Equal(5, cut.FindAll("tbody tr").Count));
+        cut.Find("table").ShouldNotHaveAria("busy");
+
+        // Reload with rows painted: they stay, dimmed.
+        _pendiente = new();
+        cut.FindAll("nav button").Single(b => b.TextContent == "2").Click();
+        cut.Find(".p4b-data-table").ShouldHaveClasses("p4b-data-table", "p4b-data-table-loading");
+        Assert.Equal(5, cut.FindAll("tbody tr").Count);
+        cut.Find("table").ShouldHaveAria("busy", "true");
+    }
+
+    [Fact]
+    public void ItemsProvider_OwnLoadingContent()
+    {
+        _pendiente = new();
+        var cut = Render(@<DataTable TItem="PersonaDePrueba" ItemsProvider="Proveedor">
+                           <LoadingContent><span class="cargando">Un momento…</span></LoadingContent>
+                           <ChildContent><PropertyColumn Property="p => p.Nombre" /></ChildContent>
+                         </DataTable>);
+
+        Assert.Equal("Un momento…", cut.Find("tbody .cargando").TextContent);
+    }
+
+    [Fact]
+    public void ItemsProvider_OtherRequest_CancelsPrevious()
+    {
+        _pendiente = new();
+        var cut = Render(@<DataTable TItem="PersonaDePrueba" ItemsProvider="Proveedor" PageSize="5" ShowSearch="true" Debounce="TimeSpan.Zero">
+                           <PropertyColumn Property="p => p.Nombre" />
+                         </DataTable>);
+        var primera = _peticiones[0];
+
+        cut.Find("input[type=search]").Input("a");
+
+        Assert.True(primera.CancellationToken.IsCancellationRequested);
+        Assert.False(_peticiones[^1].CancellationToken.IsCancellationRequested);
+    }
+
+    [Fact]
+    public async Task Dispose_CancelsRequestInProgress()
+    {
+        _pendiente = new();
+        Render(@<DataTable TItem="PersonaDePrueba" ItemsProvider="Proveedor"><PropertyColumn Property="p => p.Nombre" /></DataTable>);
+
+        await DisposeComponentsAsync();
+
+        Assert.True(_peticiones[0].CancellationToken.IsCancellationRequested);
+    }
+
+    [Fact]
+    public void ItemsProvider_DelegateChanges_RequestsAgain()
+    {
+        DataTableItemsProvider<PersonaDePrueba> vacio = _ => ValueTask.FromResult(new DataTableItemsProviderResult<PersonaDePrueba>([], 0));
+        var cut = Render(@<DataTable TItem="PersonaDePrueba" ItemsProvider="Proveedor"><PropertyColumn Property="p => p.Nombre" /></DataTable>);
+        Assert.Equal(10, cut.FindAll("tbody tr").Count);
+
+        cut.FindComponent<DataTable<PersonaDePrueba>>().Render(p => p.Add(x => x.ItemsProvider, vacio));
+
+        Assert.Equal("No hay elementos.", cut.Find("tbody td").TextContent.Trim());
+    }
+
+    [Fact]
+    public void ApplySorting_Query_SortsWithColumnExpressions()
+    {
+        Render(@<DataTable TItem="PersonaDePrueba" ItemsProvider="Proveedor" SortMode="DataTableSortMode.Multiple">
+                  <PropertyColumn Property="p => p.Edad" InitialSort="DataTableSortDirection.Ascending" />
+                  <PropertyColumn Property="p => p.Nombre" InitialSort="DataTableSortDirection.Descending" />
+                </DataTable>);
+
+        var ordenadas = _peticiones[0].ApplySorting(_personas.AsQueryable()).Select(p => p.Nombre).Take(3).ToArray();
+
+        Assert.Equal(new[] { "Anna", "Tom", "Jara" }, ordenadas);
+    }
+
+    [Fact]
+    public void Virtualize_WithItemsProvider_RequestsChunksWithCount()
+    {
+        var cut = Render(@<DataTable TItem="PersonaDePrueba" ItemsProvider="Proveedor" Virtualize="true">
+                           <PropertyColumn Property="p => p.Nombre" />
+                         </DataTable>);
+
+        // Not counting the spacers (empty <tr>) of Virtualize.
+        cut.WaitForAssertion(() => Assert.Equal(12, cut.FindAll("tbody tr").Count(f => f.ChildElementCount > 0)));
+        Assert.All(_peticiones, p => Assert.NotNull(p.Count));
+        Assert.Equal("1 a 12 de 12 elementos", cut.Find("p[role=status]").TextContent.Trim());
+    }
+}

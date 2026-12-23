@@ -1,0 +1,27 @@
+@namespace Phydelta.Ph4Blazor.Integrations.QuickGrid
+@inherits Ph4ComponentBase
+@implements IDisposable
+
+@if (State.TotalItemCount is { } total)
+{
+  <div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.QuickGridPaginator())" style="@CombineStyle((string?)null)">
+    @if (ShowSummary)
+    {
+      <p class="@StyleProvider.QuickGridPaginatorSummary()" role="status">
+        @if (SummaryTemplate is not null)
+        {
+          @SummaryTemplate(State)
+        }
+        else
+        {
+          @Summary(total)
+        }
+      </p>
+    }
+    <Pagination TotalPages="TotalPages" CurrentPage="State.CurrentPageIndex + 1" CurrentPageChanged="GoToPageAsync"
+                PageHref="@(QuickGridUrls.Enabled ? PageUrl : null)"
+                ShowFirstLast="ShowFirstLast" ShowPreviousNext="ShowPreviousNext" BoundaryCount="BoundaryCount"
+                SiblingCount="SiblingCount" Size="Size" Alignment="Alignment" AriaLabel="@AriaLabel"
+                ListClass="@StyleProvider.QuickGridPaginatorPagination()" />
+  </div>
+}

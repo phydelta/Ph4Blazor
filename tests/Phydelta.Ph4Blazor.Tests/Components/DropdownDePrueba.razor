@@ -1,0 +1,45 @@
+@* Full dropdown for the DropdownTests tests: button, menu with all its parts and configurable parameters. *@
+<Dropdown @ref="Dropdown" Placement="Placement" Group="Group" AutoClose="AutoClose" Open="Open" OpenChanged="OpenChanged"
+          OpenOnHover="OpenOnHover" Class="@DropdownClass" data-prueba="dropdown">
+  <DropdownToggle Id="@ToggleId" Split="Split" Class="@ToggleClass">Acciones</DropdownToggle>
+  <DropdownMenu Alignment="Alignment" Class="@MenuClass" data-prueba="menu" @attributes="MenuAttributes">
+    <DropdownHeader>Cabecera</DropdownHeader>
+    <DropdownItem OnClick="@(() => Elegidos.Add("editar"))">Editar</DropdownItem>
+    <DropdownItem Href="/papelera" Active="true">Papelera</DropdownItem>
+    <DropdownItem Disabled="true" OnClick="@(() => Elegidos.Add("deshabilitado"))">Deshabilitado</DropdownItem>
+    <DropdownDivider />
+    <DropdownText>Texto</DropdownText>
+  </DropdownMenu>
+</Dropdown>
+
+@code {
+    public Dropdown Dropdown { get; private set; } = default!;
+
+    public List<string> Elegidos { get; } = [];
+
+    [Parameter] public Placement Placement { get; set; } = Placement.Bottom;
+
+    [Parameter] public bool Group { get; set; }
+
+    [Parameter] public DropdownAutoClose AutoClose { get; set; }
+
+    [Parameter] public bool Open { get; set; }
+
+    [Parameter] public EventCallback<bool> OpenChanged { get; set; }
+
+    [Parameter] public bool OpenOnHover { get; set; }
+
+    [Parameter] public Alignment Alignment { get; set; }
+
+    [Parameter] public bool Split { get; set; }
+
+    [Parameter] public string? ToggleId { get; set; }
+
+    [Parameter] public string? DropdownClass { get; set; }
+
+    [Parameter] public string? ToggleClass { get; set; }
+
+    [Parameter] public string? MenuClass { get; set; }
+
+    [Parameter] public Dictionary<string, object>? MenuAttributes { get; set; }
+}

@@ -1,0 +1,19 @@
+@namespace Phydelta.Ph4Blazor
+@inherits TooltipBase
+
+@* The popover goes after the wrapper, not inside it: its clicks do not count as clicks on the element that opens it. *@
+<span @ref="TriggerElement" @attributes="TriggerAttributes" id="@Id" class="@TriggerClass" style="@TriggerStyle">@ChildContent</span>
+@if (IsRendered)
+{
+  <div @ref="FloatingElement" id="@FloatingId" class="@FloatingClass" role="tooltip">
+    <div @ref="ArrowElement" class="@StyleProvider.PopoverArrow()"></div>
+    @if (HasTitle)
+    {
+      <h3 class="@StyleProvider.PopoverHeader()">@(TitleContent ?? RenderTitle)</h3>
+    }
+    @if (HasBody)
+    {
+      <div class="@StyleProvider.PopoverBody()">@(Content ?? RenderText)</div>
+    }
+  </div>
+}

@@ -1,0 +1,28 @@
+@using System.Reflection
+@using Phydelta.Ph4Blazor.Demo.Client.ModosDeRender
+
+@* Routing root. App.razor (server) applies the chosen render mode to it (?modo= or the selector's cookie):
+   in Static SSR it is rendered without @rendermode and in the interactive modes it is the interactivity boundary, so
+   it only receives serializable parameters (Modo is a string). It lives in the client project so that WebAssembly and Auto
+   can run it. *@
+<CascadingValue Value="ModoSolicitado" IsFixed="true">
+  <Router AppAssembly="typeof(Routes).Assembly" AdditionalAssemblies="AdditionalAssemblies" NotFoundPage="typeof(Pages.NotFound)">
+    <Found Context="routeData">
+      <RouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)" />
+      <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+  </Router>
+</CascadingValue>
+
+@code {
+    /// <summary>Requested mode, in the cookie format (<see cref="ModoDeRenderDemo.ValorDeCookie"/>).</summary>
+    [Parameter] public string? Modo { get; set; }
+
+    /// <summary>
+    /// Assemblies with more pages (the server ones, like <c>/Error</c>). Only in Static SSR: an
+    /// <see cref="Assembly"/> cannot be serialized across the boundary of an interactive mode.
+    /// </summary>
+    [Parameter] public IEnumerable<Assembly>? AdditionalAssemblies { get; set; }
+
+    private ModoDeRenderDemo ModoSolicitado => ModoDeRenderDemo.LeerCookie(Modo) ?? ModoDeRenderDemo.PorDefecto;
+}

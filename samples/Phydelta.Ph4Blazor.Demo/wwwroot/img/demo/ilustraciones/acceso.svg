@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="890" height="700" viewBox="0 0 890 700">
+<!-- Ilustración del inicio de sesión. Tema claro. Dibujo propio de la demo de Ph4Blazor (#120), licencia MIT. -->
+<ellipse cx="445" cy="380" rx="360" ry="290" fill="#e8eefc"/>
+<path d="M445 110 L660 190 V360 C660 500 560 590 445 640 C330 590 230 500 230 360 V190 Z" fill="#3874ff" stroke="#31374a" stroke-width="8" stroke-linejoin="round"/>
+<path d="M445 160 L615 222 V360 C615 470 535 545 445 588 Z" fill="#ffffff" opacity=".18"/>
+<path d="M395 360 v-50 a50 50 0 0 1 100 0 v50" fill="none" stroke="#31374a" stroke-width="18" stroke-linecap="round"/>
+<path d="M395 360 v-50 a50 50 0 0 1 100 0 v50" fill="none" stroke="#ffe0a8" stroke-width="8" stroke-linecap="round"/>
+<rect x="360" y="350" width="170" height="140" rx="20" fill="#ffb547" stroke="#31374a" stroke-width="8"/>
+<circle cx="445" cy="405" r="15" fill="#31374a"/><rect x="438" y="408" width="14" height="44" rx="7" fill="#31374a"/>
+<rect x="80" y="520" width="230" height="64" rx="32" fill="#ffffff" stroke="#31374a" stroke-width="6"/>
+<circle cx="120" cy="552" r="10" fill="#31374a"/>
+<circle cx="158" cy="552" r="10" fill="#31374a"/>
+<circle cx="196" cy="552" r="10" fill="#31374a"/>
+<circle cx="234" cy="552" r="10" fill="#31374a"/>
+<circle cx="272" cy="552" r="10" fill="#31374a"/>
+<path d="M710 140 v40 M690 160 h40 M760 260 v26 M747 273 h26 M130 220 v30 M115 235 h30" stroke="#ffb547" stroke-width="7" stroke-linecap="round"/>
+</svg>

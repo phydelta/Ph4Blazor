@@ -1,0 +1,79 @@
+@* SplitPane with two (or three) panes for SplitPaneTests, with the parameters the tests exercise. *@
+<SplitPane @ref="Pane" Orientation="Orientation" StackBelow="StackBelow" StorageKey="@StorageKey"
+           KeyboardStep="@KeyboardStep" Class="@PaneClass" Style="@PaneStyle" SizesChanged="t => Cambios.Add(t)"
+           data-prueba="pane">
+  <SplitPanel @ref="Primero" Id="uno" Size="@Size1" MinSize="@Min1" MaxSize="@Max1" Collapsible="Collapsible1"
+              Collapsed="_plegado1" CollapsedChanged="v => _plegado1 = v">Uno</SplitPanel>
+  <SplitPanel @ref="Segundo" Id="dos" Size="@Size2" MinSize="@Min2" MaxSize="@Max2" Collapsible="Collapsible2"
+              Collapsed="_plegado2" CollapsedChanged="v => _plegado2 = v" SeparatorLabel="@SeparatorLabel2">Dos</SplitPanel>
+  @if (Tres)
+  {
+    <SplitPanel Id="tres">Tres</SplitPanel>
+  }
+</SplitPane>
+
+@code {
+    private bool _plegado1;
+    private bool _plegado2;
+
+    public SplitPane Pane { get; private set; } = default!;
+
+    public SplitPanel Primero { get; private set; } = default!;
+
+    public SplitPanel Segundo { get; private set; } = default!;
+
+    public List<IReadOnlyList<double>> Cambios { get; } = [];
+
+    public bool Plegado1 => _plegado1;
+
+    public bool Plegado2 => _plegado2;
+
+    [Parameter] public Orientation Orientation { get; set; }
+
+    [Parameter] public Breakpoint? StackBelow { get; set; }
+
+    [Parameter] public string? StorageKey { get; set; }
+
+    [Parameter] public string KeyboardStep { get; set; } = "5%";
+
+    [Parameter] public string? PaneClass { get; set; }
+
+    [Parameter] public string? PaneStyle { get; set; }
+
+    [Parameter] public string? Size1 { get; set; }
+
+    [Parameter] public string? Min1 { get; set; }
+
+    [Parameter] public string? Max1 { get; set; }
+
+    [Parameter] public bool Collapsible1 { get; set; }
+
+    [Parameter] public bool InicialPlegado1 { get; set; }
+
+    [Parameter] public string? Size2 { get; set; }
+
+    [Parameter] public string? Min2 { get; set; }
+
+    [Parameter] public string? Max2 { get; set; }
+
+    [Parameter] public bool Collapsible2 { get; set; }
+
+    [Parameter] public bool InicialPlegado2 { get; set; }
+
+    [Parameter] public string? SeparatorLabel2 { get; set; }
+
+    [Parameter] public bool Tres { get; set; }
+
+    protected override void OnInitialized()
+    {
+        _plegado1 = InicialPlegado1;
+        _plegado2 = InicialPlegado2;
+    }
+
+    /// <summary>Changes the Collapsed of the second pane from outside (like a @bind-Collapsed).</summary>
+    public void PlegarSegundo(bool plegado)
+    {
+        _plegado2 = plegado;
+        StateHasChanged();
+    }
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Presentacion" xml:space="preserve">
+    <value>Demo y documentación viva de los componentes Blazor de Ph4Blazor: empieza por el &lt;a href="componentes"&gt;índice de componentes&lt;/a&gt;. Esta página y el layout son provisionales.</value>
+  </data>
+  <data name="Modos" xml:space="preserve">
+    <value>Todas las páginas se pueden ver en &lt;strong&gt;Static SSR&lt;/strong&gt;, &lt;strong&gt;Interactive Server&lt;/strong&gt;, &lt;strong&gt;Interactive WebAssembly&lt;/strong&gt; y &lt;strong&gt;Auto&lt;/strong&gt;, con y sin prerender: elige el modo en la barra de debajo de la cabecera (se guarda en una cookie) o con la URL, por ejemplo &lt;a href="interactividad?modo=wasm&amp;amp;prerender=false" data-enhance-nav="false"&gt;&lt;code&gt;?modo=wasm&amp;amp;prerender=false&lt;/code&gt;&lt;/a&gt;. La barra muestra también el renderizador real (&lt;code&gt;RendererInfo.Name&lt;/code&gt;) y el modo asignado (&lt;code&gt;AssignedRenderMode&lt;/code&gt;). Ver &lt;code&gt;docs/render-modes.md&lt;/code&gt;.</value>
+  </data>
+  <data name="Guia" xml:space="preserve">
+    <value>¿Primera vez con Ph4Blazor? Empieza por la guía: &lt;a href="guia/instalacion"&gt;instalación&lt;/a&gt; y &lt;a href="guia/primeros-pasos"&gt;primeros pasos&lt;/a&gt;.</value>
+  </data>
+</root>

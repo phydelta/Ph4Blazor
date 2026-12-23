@@ -1,0 +1,6 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.ChatSeparator())" style="@CombineStyle((string?)null)">
+  <span class="@StyleProvider.ChatSeparatorText()">@ChildContent</span>
+</div>

@@ -1,0 +1,212 @@
+@page "/formularios/disposicion"
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject IStringLocalizer<Disposicion> Localizador
+
+@* Without @rendermode: the mode is chosen by the header selector (App.razor). A single EditForm with FormName so that the
+   submit buttons also work in Static SSR. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<EditForm Model="_datos" FormName="disposicion" OnSubmit="Enviar">
+  @if (_enviado)
+  {
+    <Alert Color="Color.Success">@T["FormularioEnviado"]</Alert>
+  }
+
+  <Ejemplo Titulo="@T["EjemploFormularioBasico"]" Codigo="@CodigoFormularioBasico">
+    <FormField Label="@T["Nombre"]"><FormInput @bind-Value="_datos.Texto" placeholder="@T["Nombre"]" /></FormField>
+    <FormField Label="Email"><FormInput Type="email" @bind-Value="_datos.Email" placeholder="name@example.com" /></FormField>
+    <FormField Label="@T["Contrasena"]"><InputPassword @bind-Value="_datos.Clave" placeholder="@T["Contrasena"]" /></FormField>
+    <FormField Label="@T["FechaDeNacimiento"]"><FormDate @bind-Value="_datos.Fecha" /></FormField>
+    <FormField Label="@T["Talla"]">
+      <FormSelect @bind-Value="_datos.Talla">
+        <option value="">@T["EligeTuTalla"]</option>
+        <option value="s">S</option>
+        <option value="m">M</option>
+        <option value="l">L</option>
+      </FormSelect>
+    </FormField>
+    <FormField Label="@T["Cuenta"]" Group="true">
+      <FormRadioGroup @bind-Value="_datos.Plan">
+        <FormRadio Value="@("personal")" Label="@T["CuentaPersonal"]" />
+        <FormRadio Value="@("empresa")" Label="@T["CuentaDeEmpresa"]" />
+      </FormRadioGroup>
+    </FormField>
+    <FormField Label="@T["Imagen"]"><FormFile /></FormField>
+    <FormField Label="@T["Descripcion"]"><FormTextArea @bind-Value="_datos.Notas" Rows="3" placeholder="@T["Descripcion"]" /></FormField>
+    <FormCheck @bind-Value="_datos.Recordarme" Label="@T["Recordarme"]" Class="mb-3" />
+    <Button Type="ButtonType.Submit" Color="Color.Primary">@T["Enviar"]</Button>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploFormularioHorizontal"]" Codigo="@CodigoHorizontal">
+    <FormField Label="Email" Horizontal="true"><FormInput Type="email" @bind-Value="_datos.Email" /></FormField>
+    <FormField Label="@T["Contrasena"]" Horizontal="true"><FormInput Type="password" @bind-Value="_datos.Clave" /></FormField>
+    <FormField Label="@T["Radios"]" Horizontal="true" Group="true">
+      <FormRadioGroup @bind-Value="_datos.Plan" Name="radios-horizontal">
+        <FormRadio Value="@("personal")" Label="@T["PrimerRadio"]" />
+        <FormRadio Value="@("empresa")" Label="@T["SegundoRadio"]" />
+        <FormRadio Value="@("otro")" Label="@T["TercerRadioDeshabilitado"]" disabled />
+      </FormRadioGroup>
+    </FormField>
+    <div class="row mb-3">
+      <div class="col-sm-10 offset-sm-2">
+        <FormCheck @bind-Value="_datos.Avisos" Label="@T["CasillaDeEjemplo"]" />
+      </div>
+    </div>
+    <Button Type="ButtonType.Submit" Color="Color.Primary">@T["Entrar"]</Button>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploTamanoEtiqueta"]" Codigo="@CodigoTamanoEtiqueta">
+    <Descripcion>@T.Html("EjemploTamanoEtiquetaDescripcion")</Descripcion>
+    <ChildContent>
+      <FormField Label="Email" Horizontal="true" Size="Size.Small"><FormInput Type="email" @bind-Value="_datos.Email" placeholder="col-form-label-sm" /></FormField>
+      <FormField Label="Email" Horizontal="true"><FormInput Type="email" @bind-Value="_datos.Email" placeholder="col-form-label" /></FormField>
+      <FormField Label="Email" Horizontal="true" Size="Size.Large" BottomMargin="false"><FormInput Type="email" @bind-Value="_datos.Email" placeholder="col-form-label-lg" /></FormField>
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploRejilla"]" Codigo="@CodigoRejilla">
+    <div class="row g-3">
+      <FormField Label="Email" Class="col-md-6" BottomMargin="false"><FormInput Type="email" @bind-Value="_datos.Email" /></FormField>
+      <FormField Label="@T["Contrasena"]" Class="col-md-6" BottomMargin="false"><FormInput Type="password" @bind-Value="_datos.Clave" /></FormField>
+      <FormField Label="@T["Direccion"]" Class="col-12" BottomMargin="false"><FormInput @bind-Value="_datos.Texto" placeholder="@T["CalleEjemplo"]" /></FormField>
+      <FormField Label="@T["Ciudad"]" Class="col-md-6" BottomMargin="false"><FormInput @bind-Value="_datos.Ciudad" /></FormField>
+      <FormField Label="@T["Provincia"]" Class="col-md-4" BottomMargin="false">
+        <FormSelect @bind-Value="_datos.Pais">
+          <option value="">@T["Elige"]</option>
+          <option value="m">Madrid</option>
+        </FormSelect>
+      </FormField>
+      <FormField Label="@T["CodigoPostalAbreviado"]" Class="col-md-2" BottomMargin="false"><FormInput @bind-Value="_datos.Usuario" /></FormField>
+      <div class="col-12"><FormCheck @bind-Value="_datos.Marcada" Label="@T["Comprobar"]" /></div>
+      <div class="col-12"><Button Type="ButtonType.Submit" Color="Color.Primary">@T["Entrar"]</Button></div>
+    </div>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploEnLinea"]" Codigo="@CodigoEnLinea">
+    <Descripcion>@T.Html("EjemploEnLineaDescripcion")</Descripcion>
+    <ChildContent>
+      <div class="row row-cols-lg-auto g-3 align-items-center">
+        <div class="col-12">
+          <InputGroup>
+            <InputGroupText>@@</InputGroupText>
+            <FormInput @bind-Value="_datos.Usuario" placeholder="@T["Usuario"]" aria-label="@T["Usuario"]" />
+          </InputGroup>
+        </div>
+        <div class="col-12">
+          <FormSelect @bind-Value="_datos.Talla" aria-label="@T["Preferencia"]">
+            <option value="">@T["Elige"]</option>
+            <option value="s">@T["Uno"]</option>
+            <option value="m">@T["Dos"]</option>
+          </FormSelect>
+        </div>
+        <div class="col-12"><FormCheck @bind-Value="_datos.Recordarme" Label="@T["Recordarme"]" /></div>
+        <div class="col-12"><Button Type="ButtonType.Submit" Color="Color.Primary">@T["Enviar"]</Button></div>
+      </div>
+    </ChildContent>
+  </Ejemplo>
+</EditForm>
+
+<TablaDeParametros Tipo="typeof(FormField)" />
+
+@code {
+    private const string CodigoEnLinea = """
+        <div class="row row-cols-lg-auto g-3 align-items-center">
+          <div class="col-12">
+            <InputGroup>
+              <InputGroupText>@@</InputGroupText>
+              <FormInput @bind-Value="model.User" placeholder="User" aria-label="User" />
+            </InputGroup>
+          </div>
+          <div class="col-12">
+            <FormSelect @bind-Value="model.Preference" aria-label="Preference">
+              <option value="">Choose</option>
+              <option value="s">One</option>
+              <option value="m">Two</option>
+            </FormSelect>
+          </div>
+          <div class="col-12"><FormCheck @bind-Value="model.RememberMe" Label="Remember me" /></div>
+          <div class="col-12"><Button Type="ButtonType.Submit" Color="Color.Primary">Submit</Button></div>
+        </div>
+        """;
+
+    private const string CodigoTamanoEtiqueta = """
+        <FormField Label="Small" Horizontal="true" Size="Size.Small">
+          <FormInput @bind-Value="model.Text" />
+        </FormField>
+        <FormField Label="Default" Horizontal="true">
+          <FormInput @bind-Value="model.Text" />
+        </FormField>
+        <FormField Label="Large" Horizontal="true" Size="Size.Large" BottomMargin="false">
+          <FormInput @bind-Value="model.Text" />
+        </FormField>
+        """;
+
+    private const string CodigoFormularioBasico = """
+        <FormField Label="Name"><FormInput @bind-Value="model.Name" placeholder="Name" /></FormField>
+        <FormField Label="Email"><FormInput Type="email" @bind-Value="model.Email" placeholder="name@example.com" /></FormField>
+        <FormField Label="Password"><InputPassword @bind-Value="model.Password" placeholder="Password" /></FormField>
+        <FormField Label="Date of birth"><FormDate @bind-Value="model.BirthDate" /></FormField>
+        <FormField Label="Size">
+          <FormSelect @bind-Value="model.Size">
+            <option value="">Choose your size</option>
+            <option value="s">S</option>
+            <option value="m">M</option>
+            <option value="l">L</option>
+          </FormSelect>
+        </FormField>
+        <FormField Label="Account" Group="true">
+          <FormRadioGroup @bind-Value="model.Plan">
+            <FormRadio Value="@("personal")" Label="Personal account" />
+            <FormRadio Value="@("business")" Label="Business account" />
+          </FormRadioGroup>
+        </FormField>
+        <FormField Label="Image"><FormFile /></FormField>
+        <FormField Label="Description"><FormTextArea @bind-Value="model.Notes" Rows="3" placeholder="Description" /></FormField>
+        <FormCheck @bind-Value="model.RememberMe" Label="Remember me" Class="mb-3" />
+        <Button Type="ButtonType.Submit" Color="Color.Primary">Submit</Button>
+        """;
+
+    private const string CodigoHorizontal = """
+        <FormField Label="Email" Horizontal="true">
+          <FormInput Type="email" @bind-Value="model.Email" />
+        </FormField>
+        <FormField Label="Password" Horizontal="true">
+          <FormInput Type="password" @bind-Value="model.Password" />
+        </FormField>
+        <FormField Label="Radios" Horizontal="true" Group="true">
+          <FormRadioGroup @bind-Value="model.Plan" Name="radios-horizontal">
+            <FormRadio Value="@("personal")" Label="First radio" />
+            <FormRadio Value="@("business")" Label="Second radio" />
+            <FormRadio Value="@("other")" Label="Third radio, disabled" disabled />
+          </FormRadioGroup>
+        </FormField>
+        """;
+
+    private const string CodigoRejilla = """
+        <div class="row g-3">
+          <FormField Label="Email" Class="col-md-6" BottomMargin="false">
+            <FormInput Type="email" @bind-Value="model.Email" />
+          </FormField>
+          <FormField Label="Password" Class="col-md-6" BottomMargin="false">
+            <FormInput Type="password" @bind-Value="model.Password" />
+          </FormField>
+          <FormField Label="Address" Class="col-12" BottomMargin="false">
+            <FormInput @bind-Value="model.Address" placeholder="1234 Main St" />
+          </FormField>
+          …
+        </div>
+        """;
+
+    private readonly DatosDeEjemplo _datos = new();
+    private bool _enviado;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private void Enviar() => _enviado = true;
+}

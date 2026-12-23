@@ -1,0 +1,149 @@
+/*!
+ * Phydelta.Ph4Blazor.Integrations.Gantt · gantt.css
+ * Theme look for DHTMLX Gantt Community Edition (GanttChart, issue #152).
+ */
+
+/*
+ * Rules of this style sheet:
+ *  - It goes AFTER vendor/dhtmlx-gantt/dhtmlxgantt.css (the component's module links both if the page does not have
+ *    them) and works with any theme: each color is var(--p4b-theme-…, var(--bs-…)), so it takes the variable declared
+ *    by the theme or, if there is none, the Bootstrap one, and follows light/dark mode ([data-bs-theme]) without JS.
+ *  - DHTMLX declares its variables in :root and many are derived from others (--dhx-gantt-task-background:
+ *    var(--dhx-gantt-task-blue)…). A derived variable is resolved where it is declared, so redefining only the base ones
+ *    in .p4b-gantt is not enough: the derived ones the chart paints are declared again here too.
+ *  - Customization: the whole look comes from --p4b-gantt-* variables declared in .p4b-gantt. A theme redefines them with a
+ *    more specific selector (for example :root .p4b-gantt). This style sheet uses neither @layer nor !important.
+ *  - Logical properties: the same style sheet serves dir="ltr" and "rtl" (DHTMLX receives config.rtl from the document).
+ *  - Bar colors: IGanttStyleProvider.GanttTaskBar(color) → p4b-gantt-task-{color} on the bar.
+ */
+
+.p4b-gantt {
+  --p4b-gantt-bg: var(--p4b-theme-body-bg, var(--bs-body-bg));
+  --p4b-gantt-color: var(--p4b-theme-body-color, var(--bs-body-color));
+  --p4b-gantt-muted-color: var(--p4b-theme-secondary-color, var(--bs-secondary-color));
+  --p4b-gantt-border-color: var(--p4b-theme-border-color, var(--bs-border-color));
+  --p4b-gantt-border-light-color: var(--p4b-theme-border-color-translucent, var(--bs-border-color-translucent));
+  --p4b-gantt-header-bg: var(--p4b-theme-tertiary-bg, var(--bs-tertiary-bg));
+  --p4b-gantt-hover-bg: var(--p4b-theme-secondary-bg, var(--bs-secondary-bg));
+  --p4b-gantt-select-bg: rgba(var(--p4b-theme-primary-rgb, var(--bs-primary-rgb)), 0.1);
+  --p4b-gantt-primary: var(--p4b-theme-primary, var(--bs-primary));
+  --p4b-gantt-task-bg: var(--p4b-gantt-primary);
+  --p4b-gantt-project-bg: var(--p4b-theme-success, var(--bs-success));
+  --p4b-gantt-milestone-bg: var(--p4b-theme-warning, var(--bs-warning));
+  --p4b-gantt-task-text: #fff;
+  --p4b-gantt-progress: rgba(0, 0, 0, 0.2);
+  --p4b-gantt-link-color: var(--p4b-gantt-muted-color);
+  --p4b-gantt-radius: var(--p4b-theme-border-radius, var(--bs-border-radius, 0.375rem));
+  --p4b-gantt-font-family: inherit;
+  --p4b-gantt-font-size: 0.875rem;
+
+  /* DHTMLX base variables with the theme colors. */
+  --dhx-gantt-font-family: var(--p4b-gantt-font-family);
+  --dhx-gantt-font-size: var(--p4b-gantt-font-size);
+  --dhx-gantt-base-colors-background: var(--p4b-gantt-bg);
+  --dhx-gantt-base-colors-background-alt: var(--p4b-gantt-header-bg);
+  --dhx-gantt-base-colors-white: var(--p4b-gantt-bg);
+  --dhx-gantt-base-colors-text-base: var(--p4b-gantt-color);
+  --dhx-gantt-base-colors-text-light: var(--p4b-gantt-muted-color);
+  --dhx-gantt-base-colors-text-on-fill: var(--p4b-gantt-task-text);
+  --dhx-gantt-base-colors-border: var(--p4b-gantt-border-color);
+  --dhx-gantt-base-colors-border-light: var(--p4b-gantt-border-light-color);
+  --dhx-gantt-base-colors-select: var(--p4b-gantt-select-bg);
+  --dhx-gantt-base-colors-hover-color: var(--p4b-gantt-hover-bg);
+  --dhx-gantt-base-colors-icons: var(--p4b-gantt-muted-color);
+  --dhx-gantt-base-colors-primary: var(--p4b-gantt-primary);
+  --dhx-gantt-base-colors-success: var(--p4b-theme-success, var(--bs-success));
+  --dhx-gantt-base-colors-warning: var(--p4b-theme-warning, var(--bs-warning));
+  --dhx-gantt-base-colors-error: var(--p4b-theme-danger, var(--bs-danger));
+  --dhx-gantt-base-colors-disabled: var(--p4b-gantt-header-bg);
+
+  /* Derived ones (resolved here, from the base ones above). */
+  --dhx-gantt-container-background: var(--p4b-gantt-bg);
+  --dhx-gantt-container-color: var(--p4b-gantt-color);
+  --dhx-gantt-offtime-background: var(--p4b-gantt-header-bg);
+  --dhx-gantt-scale-background: var(--p4b-gantt-header-bg);
+  --dhx-gantt-scale-color: var(--p4b-gantt-muted-color);
+  --dhx-gantt-scale-border-vertical: 1px solid var(--p4b-gantt-border-light-color);
+  --dhx-gantt-scale-border-horizontal: 1px solid var(--p4b-gantt-border-color);
+  --dhx-gantt-grid-scale-background: var(--p4b-gantt-header-bg);
+  --dhx-gantt-grid-scale-color: var(--p4b-gantt-muted-color);
+  --dhx-gantt-grid-scale-border-vertical: 1px solid var(--p4b-gantt-border-light-color);
+  --dhx-gantt-timeline-scale-background: var(--p4b-gantt-header-bg);
+  --dhx-gantt-timeline-scale-color: var(--p4b-gantt-muted-color);
+  --dhx-gantt-timeline-scale-border-vertical: 1px solid var(--p4b-gantt-border-light-color);
+  --dhx-gantt-grid-row-border: 1px solid var(--p4b-gantt-border-color);
+  --dhx-gantt-border-radius: var(--p4b-gantt-radius);
+  --dhx-gantt-default-border: 1px solid var(--p4b-gantt-border-color);
+  --dhx-gantt-header-border: 1px solid var(--p4b-gantt-border-color);
+  --dhx-gantt-task-blue: var(--p4b-gantt-task-bg);
+  --dhx-gantt-task-background-primary: var(--p4b-gantt-task-bg);
+  --dhx-gantt-task-background: var(--p4b-gantt-task-bg);
+  --dhx-gantt-task-border-radius: var(--p4b-gantt-radius);
+  --dhx-gantt-task-color: var(--p4b-gantt-task-text);
+  --dhx-gantt-project-color: var(--p4b-gantt-task-text);
+  --dhx-gantt-task-line-text: var(--p4b-gantt-color);
+  --dhx-gantt-task-row-border: 1px solid var(--p4b-gantt-border-light-color);
+  --dhx-gantt-task-row-background: var(--p4b-gantt-bg);
+  --dhx-gantt-task-row-background--odd: var(--p4b-gantt-bg);
+  --dhx-gantt-task-progress-color: var(--p4b-gantt-progress);
+  --dhx-gantt-project-progress-color: var(--p4b-gantt-progress);
+  --dhx-gantt-project-background: var(--p4b-gantt-project-bg);
+  --dhx-gantt-milestone-background: var(--p4b-gantt-milestone-bg);
+  --dhx-gantt-task-marker-color: var(--p4b-gantt-task-bg);
+  --dhx-gantt-inactive-background: var(--p4b-gantt-header-bg);
+  --dhx-gantt-inactive-color: var(--p4b-gantt-muted-color);
+  --dhx-gantt-inactive-border: 1px dashed var(--p4b-gantt-border-color);
+  --dhx-gantt-link-background: var(--p4b-gantt-link-color);
+  --dhx-gantt-link-background-hover: var(--p4b-gantt-primary);
+  --dhx-gantt-link-handle-border: var(--p4b-gantt-primary);
+  --dhx-gantt-link-handle-border-hover: var(--p4b-gantt-primary);
+  --dhx-gantt-link-handle-background: var(--p4b-gantt-bg);
+  --dhx-gantt-link-handle-background-hover: var(--p4b-gantt-primary);
+  --dhx-gantt-progress-handle-border: var(--p4b-gantt-primary);
+  --dhx-gantt-progress-handle-background: var(--p4b-gantt-bg);
+  --dhx-gantt-progress-handle-background-hover: var(--p4b-gantt-primary);
+  --dhx-gantt-error-text-color: var(--p4b-theme-danger, var(--bs-danger));
+}
+
+/* Container: the chart border with the theme radius. */
+.p4b-gantt .gantt_container {
+  border-color: var(--p4b-gantt-border-color);
+  border-radius: var(--p4b-gantt-radius);
+}
+
+/* The element DHTMLX receives takes the full width; its height comes from autosize or the Height parameter. */
+.p4b-gantt-host {
+  inline-size: 100%;
+}
+
+.p4b-gantt-canvas {
+  min-inline-size: 0;
+}
+
+/* Until DHTMLX draws (prerendering, module loading): reserves space so the page does not move. */
+.p4b-gantt-placeholder {
+  min-block-size: 16rem;
+}
+
+/* Read-only tasks: the name slightly muted in the grid. */
+.p4b-gantt .p4b-gantt-row-readonly .gantt_tree_content {
+  color: var(--p4b-gantt-muted-color);
+}
+
+/* Keyboard focus (keyboard_navigation plugin) with the theme color. */
+.p4b-gantt .gantt_row:focus-visible,
+.p4b-gantt .gantt_task_row:focus-visible,
+.p4b-gantt .gantt_grid_head_cell:focus-visible {
+  outline: 2px solid var(--p4b-gantt-primary);
+  outline-offset: -2px;
+}
+
+/* Bar colors (IGanttStyleProvider.GanttTaskBar). The bar and the milestone diamond use its background color. */
+.p4b-gantt-task-primary { --dhx-gantt-task-background: var(--p4b-theme-primary, var(--bs-primary)); --dhx-gantt-project-background: var(--p4b-theme-primary, var(--bs-primary)); --dhx-gantt-milestone-background: var(--p4b-theme-primary, var(--bs-primary)); }
+.p4b-gantt-task-secondary { --dhx-gantt-task-background: var(--p4b-theme-secondary, var(--bs-secondary)); --dhx-gantt-project-background: var(--p4b-theme-secondary, var(--bs-secondary)); --dhx-gantt-milestone-background: var(--p4b-theme-secondary, var(--bs-secondary)); }
+.p4b-gantt-task-success { --dhx-gantt-task-background: var(--p4b-theme-success, var(--bs-success)); --dhx-gantt-project-background: var(--p4b-theme-success, var(--bs-success)); --dhx-gantt-milestone-background: var(--p4b-theme-success, var(--bs-success)); }
+.p4b-gantt-task-info { --dhx-gantt-task-background: var(--p4b-theme-info, var(--bs-info)); --dhx-gantt-project-background: var(--p4b-theme-info, var(--bs-info)); --dhx-gantt-milestone-background: var(--p4b-theme-info, var(--bs-info)); }
+.p4b-gantt-task-warning { --dhx-gantt-task-background: var(--p4b-theme-warning, var(--bs-warning)); --dhx-gantt-project-background: var(--p4b-theme-warning, var(--bs-warning)); --dhx-gantt-milestone-background: var(--p4b-theme-warning, var(--bs-warning)); }
+.p4b-gantt-task-danger { --dhx-gantt-task-background: var(--p4b-theme-danger, var(--bs-danger)); --dhx-gantt-project-background: var(--p4b-theme-danger, var(--bs-danger)); --dhx-gantt-milestone-background: var(--p4b-theme-danger, var(--bs-danger)); }
+.p4b-gantt-task-light { --dhx-gantt-task-background: var(--p4b-theme-light, var(--bs-light)); --dhx-gantt-project-background: var(--p4b-theme-light, var(--bs-light)); --dhx-gantt-milestone-background: var(--p4b-theme-light, var(--bs-light)); --dhx-gantt-task-color: var(--p4b-theme-dark, var(--bs-dark)); }
+.p4b-gantt-task-dark { --dhx-gantt-task-background: var(--p4b-theme-dark, var(--bs-dark)); --dhx-gantt-project-background: var(--p4b-theme-dark, var(--bs-dark)); --dhx-gantt-milestone-background: var(--p4b-theme-dark, var(--bs-dark)); }

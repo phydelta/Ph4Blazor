@@ -1,0 +1,16 @@
+@page "/not-found"
+@layout MainLayout
+@inject IStringLocalizer<NotFound> Localizador
+
+@* NotFound page of the router (Routes.razor) with ErrorPage (#30), inside the main layout (FullHeight="false"). *@
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<ErrorPage StatusCode="404" FullHeight="false"
+           ImageSrc="@Assets[DemoImagenes.Error(404)]"
+           DarkImageSrc="@Assets[DemoImagenes.Error(404, oscuro: true)]" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+}

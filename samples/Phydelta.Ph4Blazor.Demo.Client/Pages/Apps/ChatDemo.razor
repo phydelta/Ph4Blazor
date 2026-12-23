@@ -1,0 +1,218 @@
+@page "/apps/chat"
+@using System.Globalization
+@inject IStringLocalizer<ChatDemo> Localizador
+
+@* Chat (#42). Without @rendermode: the mode is chosen by the header selector. Opening a conversation and sending a message
+   require interactivity: in Static SSR the conversations and the composer are disabled. The page is named
+   ChatDemo so it does not clash with the Phydelta.Ph4Blazor.Chat component. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Intro")</p>
+
+<Ejemplo Titulo="@T["TituloApp"]" Codigo="@CodigoChat">
+  <Descripcion>@T.Html("DescApp")</Descripcion>
+  <ChildContent>
+    <Chat>
+      <Sidebar>
+        <ChatConversationList>
+          @foreach (var conversacion in _conversaciones)
+          {
+            <ChatConversation Name="@conversacion.Nombre" AvatarSrc="@conversacion.Avatar" Status="@conversacion.Estado"
+                              Preview="@conversacion.Vista" Timestamp="@conversacion.Momento" UnreadCount="@conversacion.NoLeidos"
+                              Active="@(conversacion == _activa)" OnClick="() => Abrir(conversacion)" />
+          }
+        </ChatConversationList>
+      </Sidebar>
+      <ChildContent>
+        <ChatHeader Title="@_activa.Nombre" Subtitle="@_activa.Subtitulo" AvatarSrc="@_activa.Avatar" Status="@_activa.Estado" />
+        <ChatThread>
+          <ChatSeparator>@T["Hoy"]</ChatSeparator>
+          @foreach (var mensaje in _activa.Mensajes)
+          {
+            <ChatMessage Own="@(mensaje.Autor is null)" Author="@mensaje.Autor" AvatarSrc="@mensaje.Avatar" Timestamp="@mensaje.Momento">@mensaje.Texto</ChatMessage>
+          }
+        </ChatThread>
+        <ChatComposer OnSend="Enviar" />
+      </ChildContent>
+    </Chat>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["TituloEmoji"]" Codigo="@CodigoEmoji">
+  <Descripcion>@T.Html("DescEmoji")</Descripcion>
+  <ChildContent>
+    <EmojiPicker OnSelect="AlElegirEmoji" />
+    <p id="chat-emoji" class="mt-3 mb-0" aria-live="polite">@(_emoji is null ? T["NingunEmoji"] : T["EmojiElegido", _emoji])</p>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Chat)" />
+<TablaDeParametros Tipo="typeof(ChatConversationList)" />
+<TablaDeParametros Tipo="typeof(ChatConversation)" />
+<TablaDeParametros Tipo="typeof(ChatHeader)" />
+<TablaDeParametros Tipo="typeof(ChatThread)" />
+<TablaDeParametros Tipo="typeof(ChatMessage)" />
+<TablaDeParametros Tipo="typeof(ChatSeparator)" />
+<TablaDeParametros Tipo="typeof(ChatComposer)" />
+<TablaDeParametros Tipo="typeof(EmojiPicker)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private sealed record Mensaje(string? Autor, string? Avatar, string Texto, DateTimeOffset Momento);
+
+    private sealed class Conversacion(string nombre, string? avatar, AvatarStatus estado, string subtitulo, int noLeidos, List<Mensaje> mensajes)
+    {
+        public string Nombre { get; } = nombre;
+
+        public string? Avatar { get; } = avatar;
+
+        public AvatarStatus Estado { get; } = estado;
+
+        public string Subtitulo { get; } = subtitulo;
+
+        public int NoLeidos { get; set; } = noLeidos;
+
+        public List<Mensaje> Mensajes { get; } = mensajes;
+
+        public string Vista => Mensajes[^1].Texto;
+
+        public DateTimeOffset Momento => Mensajes[^1].Momento;
+    }
+
+    private List<Conversacion> _conversaciones = [];
+    private int _indice;
+    private string? _emoji;
+
+    private Conversacion _activa => _conversaciones[_indice];
+
+    protected override void OnInitialized()
+    {
+        var ahora = DateTimeOffset.Now;
+        var laura = DemoImagenes.Avatar1;
+        var irene = DemoImagenes.Avatar2;
+        var pablo = DemoImagenes.Avatar3;
+        var lucia = DemoImagenes.Avatar4;
+
+        _conversaciones =
+        [
+            new("Laura Ortega", laura, AvatarStatus.Online, T["EstadoActiva"], 2,
+            [
+                new("Laura Ortega", laura, T["MsgLaura1"], ahora.AddMinutes(-42)),
+                new("Laura Ortega", laura, T["MsgLaura2"], ahora.AddMinutes(-40)),
+            ]),
+            new("Irene Navarro", irene, AvatarStatus.Away, T["EstadoAusente"], 0,
+            [
+                new("Irene Navarro", irene, T["MsgIrene1"], ahora.AddHours(-3)),
+                new(null, null, T["MsgYo1"], ahora.AddHours(-2)),
+            ]),
+            new(T["GrupoProducto"], null, AvatarStatus.None, T["EstadoGrupo", 3], 3,
+            [
+                new("Pablo Ramos", pablo, T["MsgPablo1"], ahora.AddDays(-1)),
+                new("Lucia Ferrer", lucia, T["MsgLucia1"], ahora.AddMinutes(-90)),
+                new("Pablo Ramos", pablo, T["MsgPablo2"], ahora.AddMinutes(-15)),
+            ]),
+        ];
+    }
+
+    private void Abrir(Conversacion conversacion)
+    {
+        conversacion.NoLeidos = 0;
+        _indice = _conversaciones.IndexOf(conversacion);
+    }
+
+    private void Enviar(string texto) => _activa.Mensajes.Add(new(null, null, texto, DateTimeOffset.Now));
+
+    private void AlElegirEmoji(string emoji) => _emoji = emoji;
+
+    private const string CodigoChat = """
+        <Chat>
+          <Sidebar>
+            <ChatConversationList>
+              @foreach (var conversation in _conversations)
+              {
+                <ChatConversation Name="@conversation.Name" AvatarSrc="@conversation.Avatar" Status="@conversation.Status"
+                                  Preview="@conversation.Preview" Timestamp="@conversation.Time" UnreadCount="@conversation.Unread"
+                                  Active="@(conversation == _active)" OnClick="() => Open(conversation)" />
+              }
+            </ChatConversationList>
+          </Sidebar>
+          <ChildContent>
+            <ChatHeader Title="@_active.Name" Subtitle="@_active.Subtitle" AvatarSrc="@_active.Avatar" Status="@_active.Status" />
+            <ChatThread>
+              <ChatSeparator>Today</ChatSeparator>
+              @foreach (var message in _active.Messages)
+              {
+                <ChatMessage Own="@(message.Author is null)" Author="@message.Author" AvatarSrc="@message.Avatar" Timestamp="@message.Time">@message.Text</ChatMessage>
+              }
+            </ChatThread>
+            <ChatComposer OnSend="Send" />
+          </ChildContent>
+        </Chat>
+
+        @code {
+            private sealed record Message(string? Author, string? Avatar, string Text, DateTimeOffset Time);
+
+            private sealed class Conversation(string name, string? avatar, AvatarStatus status, string subtitle, int unread, List<Message> messages)
+            {
+                public string Name { get; } = name;
+
+                public string? Avatar { get; } = avatar;
+
+                public AvatarStatus Status { get; } = status;
+
+                public string Subtitle { get; } = subtitle;
+
+                public int Unread { get; set; } = unread;
+
+                public List<Message> Messages { get; } = messages;
+
+                public string Preview => Messages[^1].Text;
+
+                public DateTimeOffset Time => Messages[^1].Time;
+            }
+
+            private readonly List<Conversation> _conversations =
+            [
+                new("Laura Ortega", "img/demo/avatares/avatar-1.svg", AvatarStatus.Online, "Active now", 2,
+                [
+                    new("Laura Ortega", "img/demo/avatares/avatar-1.svg", "Are you joining the five o'clock review?", DateTimeOffset.Now.AddMinutes(-42)),
+                    new("Laura Ortega", "img/demo/avatares/avatar-1.svg", "I want to show you the new dashboard first.", DateTimeOffset.Now.AddMinutes(-40)),
+                ]),
+                new("Irene Navarro", "img/demo/avatares/avatar-2.svg", AvatarStatus.Away, "Away", 0,
+                [
+                    new("Irene Navarro", "img/demo/avatares/avatar-2.svg", "The export file is ready to download.", DateTimeOffset.Now.AddHours(-3)),
+                    new(null, null, "Great, thanks!", DateTimeOffset.Now.AddHours(-2)),
+                ]),
+            ];
+
+            private int _index;
+
+            private Conversation _active => _conversations[_index];
+
+            private void Open(Conversation conversation)
+            {
+                conversation.Unread = 0;
+                _index = _conversations.IndexOf(conversation);
+            }
+
+            private void Send(string text) => _active.Messages.Add(new(null, null, text, DateTimeOffset.Now));
+        }
+        """;
+
+    private const string CodigoEmoji = """
+        <EmojiPicker OnSelect="ChosenEmoji" />
+        <p class="mt-3 mb-0">@(_emoji ?? "No emoji chosen yet.")</p>
+
+        @code {
+            private string? _emoji;
+
+            private void ChosenEmoji(string emoji) => _emoji = emoji;
+        }
+        """;
+}

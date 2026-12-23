@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Personalización · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Personalización</value>
+  </data>
+  <data name="Subtitulo" xml:space="preserve">
+    <value>SettingsPanel: el panel lateral para cambiar el tema y la navegación.</value>
+  </data>
+  <data name="Inicio" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="Layout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="Personalizacion" xml:space="preserve">
+    <value>Personalización</value>
+  </data>
+  <data name="BarraSuperior" xml:space="preserve">
+    <value>Barra superior</value>
+  </data>
+  <data name="AbrirElPanel" xml:space="preserve">
+    <value>Abrir el panel</value>
+  </data>
+  <data name="AbrirElPanelDeLaDemo" xml:space="preserve">
+    <value>Abrir el panel de la demo</value>
+  </data>
+  <data name="AbrirElPanelConOtrosTextos" xml:space="preserve">
+    <value>Abrir el panel con otros textos</value>
+  </data>
+  <data name="TextosYSecciones" xml:space="preserve">
+    <value>Textos y secciones</value>
+  </data>
+  <data name="DescripcionPanel" xml:space="preserve">
+    <value>El panel de la demo (el botón flotante «Personalizar» del borde derecho): esquema de color, RTL, tipo de navegación (vertical, horizontal, combo o doble), apariencia del menú lateral y forma y apariencia de la barra superior. Los cambios se guardan con &lt;code&gt;ThemeState&lt;/code&gt; (en &lt;code&gt;localStorage&lt;/code&gt;) y se aplican al momento; «Restablecer» vuelve a los valores por defecto. Las opciones que no aplican a la navegación elegida se deshabilitan con un aviso. Sin interactividad se abre y se cierra con enlaces (&lt;code&gt;ToggleHref&lt;/code&gt;/&lt;code&gt;CloseHref&lt;/code&gt;) y los controles los maneja el script del tema, que recarga la página al cambiar la navegación.</value>
+  </data>
+  <data name="DescripcionTextos" xml:space="preserve">
+    <value>Los textos se cambian con los parámetros &lt;code&gt;Title&lt;/code&gt;, &lt;code&gt;Subtitle&lt;/code&gt;, &lt;code&gt;*Text&lt;/code&gt; y &lt;code&gt;*Label&lt;/code&gt; (aquí con textos de ejemplo) y cada sección se oculta con su &lt;code&gt;Show*&lt;/code&gt;. &lt;code&gt;ChildContent&lt;/code&gt; añade secciones propias al final.</value>
+  </data>
+  <data name="SeccionPropia" xml:space="preserve">
+    <value>Sección propia</value>
+  </data>
+  <data name="SeccionPropiaDescripcion" xml:space="preserve">
+    <value>Cualquier contenido puede añadirse después de las secciones integradas.</value>
+  </data>
+  <data name="EtiquetaTitulo" xml:space="preserve">
+    <value>Personalizador del tema</value>
+  </data>
+  <data name="EtiquetaSubtitulo" xml:space="preserve">
+    <value>Explora distintos estilos según tus preferencias</value>
+  </data>
+  <data name="EtiquetaCerrar" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="EtiquetaRestablecer" xml:space="preserve">
+    <value>Restablecer</value>
+  </data>
+  <data name="EtiquetaEsquema" xml:space="preserve">
+    <value>Esquema de color</value>
+  </data>
+  <data name="EtiquetaClaro" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="EtiquetaOscuro" xml:space="preserve">
+    <value>Oscuro</value>
+  </data>
+  <data name="EtiquetaAutomatico" xml:space="preserve">
+    <value>Automático</value>
+  </data>
+  <data name="EtiquetaFormaBarra" xml:space="preserve">
+    <value>Forma de la barra superior</value>
+  </data>
+  <data name="EtiquetaAparienciaBarra" xml:space="preserve">
+    <value>Apariencia de la barra superior</value>
+  </data>
+  <data name="EtiquetaPredeterminado" xml:space="preserve">
+    <value>Predeterminada</value>
+  </data>
+  <data name="EtiquetaMasOscura" xml:space="preserve">
+    <value>Más oscura</value>
+  </data>
+  <data name="EtiquetaCompacta" xml:space="preserve">
+    <value>Compacta</value>
+  </data>
+  <data name="EtiquetaFormaNoDisponible" xml:space="preserve">
+    <value>No disponible con la navegación dual.</value>
+  </data>
+</root>

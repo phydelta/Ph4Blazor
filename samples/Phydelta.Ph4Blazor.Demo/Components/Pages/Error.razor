@@ -1,0 +1,34 @@
+@page "/Error"
+@* Uses HttpContext: always in Static SSR, even when the demo is in an interactive mode (App.razor). *@
+@attribute [ExcludeFromInteractiveRouting]
+@using System.Diagnostics
+@inject IStringLocalizer<Error> Localizador
+
+<PageTitle>@T["Titulo"]</PageTitle>
+
+<h1 class="text-danger">@T["Encabezado"]</h1>
+<h2 class="text-danger">@T["Descripcion"]</h2>
+
+@if (ShowRequestId)
+{
+    <p>
+        @T.Html("IdDeLaPeticion", RequestId)
+    </p>
+}
+
+<h3>@T["ModoDesarrollo"]</h3>
+<p>@T.Html("ModoDesarrolloDetalle")</p>
+<p>@T.Html("ModoDesarrolloAviso")</p>
+
+@code{
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    private string? RequestId { get; set; }
+    private bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
+
+    private TextosLocales T => new(Localizador);
+
+    protected override void OnInitialized() =>
+        RequestId = Activity.Current?.Id ?? HttpContext?.TraceIdentifier;
+}

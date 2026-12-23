@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Navs and tabs · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Navs and tabs</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Nav&lt;/code&gt; and &lt;code&gt;NavItem&lt;/code&gt; for navigation (links with &lt;code&gt;Href&lt;/code&gt;, active by hand or according to the URL with &lt;code&gt;Match&lt;/code&gt;) and &lt;code&gt;Tabs&lt;/code&gt;/&lt;code&gt;TabPanel&lt;/code&gt; for tabs with the ARIA pattern (arrows, Home and End). In Static SSR the links work and the inactive tabs and the &lt;code&gt;NavItem&lt;/code&gt; with &lt;code&gt;OnClick&lt;/code&gt; are disabled. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="Navs" xml:space="preserve">
+    <value>Navs</value>
+  </data>
+  <data name="Tabs" xml:space="preserve">
+    <value>Tabs</value>
+  </data>
+  <data name="Activo" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Enlace" xml:space="preserve">
+    <value>Link</value>
+  </data>
+  <data name="Deshabilitado" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="EnlaceMuyLargo" xml:space="preserve">
+    <value>Much longer nav link</value>
+  </data>
+  <data name="EjemploHorizontal" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="EjemploVertical" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="EjemploPills" xml:space="preserve">
+    <value>Pills</value>
+  </data>
+  <data name="EjemploRelleno" xml:space="preserve">
+    <value>Fill and justify</value>
+  </data>
+  <data name="EjemploBotones" xml:space="preserve">
+    <value>Buttons</value>
+  </data>
+  <data name="BotonesDescripcion" xml:space="preserve">
+    <value>Without &lt;code&gt;Href&lt;/code&gt;, &lt;code&gt;NavItem&lt;/code&gt; is a button with &lt;code&gt;OnClick&lt;/code&gt;. View: &lt;strong&gt;{0}&lt;/strong&gt;. In Static SSR the click would never arrive, so the buttons are rendered disabled.</value>
+  </data>
+  <data name="VistaDia" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="VistaSemana" xml:space="preserve">
+    <value>Week</value>
+  </data>
+  <data name="VistaMes" xml:space="preserve">
+    <value>Month</value>
+  </data>
+  <data name="EjemploActivoSegunUrl" xml:space="preserve">
+    <value>Active based on the URL</value>
+  </data>
+  <data name="ActivoSegunUrlDescripcion" xml:space="preserve">
+    <value>With &lt;code&gt;Match&lt;/code&gt; the item is marked active (and with &lt;code&gt;aria-current="page"&lt;/code&gt;) when the URL matches, like Blazor's &lt;code&gt;NavLink&lt;/code&gt;.</value>
+  </data>
+  <data name="Componentes" xml:space="preserve">
+    <value>Components</value>
+  </data>
+  <data name="NavNavsYTabs" xml:space="preserve">
+    <value>Navs and tabs</value>
+  </data>
+  <data name="NavAcordeon" xml:space="preserve">
+    <value>Accordion</value>
+  </data>
+  <data name="NavCollapse" xml:space="preserve">
+    <value>Collapse</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Basic example</value>
+  </data>
+  <data name="TabsBasicoDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;@bind-ActiveTab&lt;/code&gt; with the &lt;code&gt;Name&lt;/code&gt; of each panel. Active: &lt;strong&gt;{0}&lt;/strong&gt;. Try the arrows, Home and End with focus on a tab.</value>
+  </data>
+  <data name="IrAContactDesdeFuera" xml:space="preserve">
+    <value>Go to Contact from outside</value>
+  </data>
+  <data name="TabInicio" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="TabPerfil" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="TabContacto" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="PanelInicio" xml:space="preserve">
+    <value>Raw denim you probably haven't heard of them jean shorts Austin. Nesciunt tofu stumptown aliqua, retro synth master cleanse. Mustache cliche tempor, williamsburg carles vegan helvetica. Reprehenderit butcher retro keffiyeh dreamcatcher synth.</value>
+  </data>
+  <data name="PanelPerfil" xml:space="preserve">
+    <value>Food truck fixie locavore, accusamus mcsweeney's marfa nulla single-origin coffee squid. Exercitation +1 labore velit, blog sartorial PBR leggings next level wes anderson artisan four loko farm-to-table craft beer twee.</value>
+  </data>
+  <data name="PanelContacto" xml:space="preserve">
+    <value>Etsy mixtape wayfarers, ethical wes anderson tofu before they sold out mcsweeney's organic lomo retro fanny pack lo-fi farm-to-table readymade. Messenger bag gentrify pitchfork tattooed craft beer.</value>
+  </data>
+  <data name="EjemploVariantes" xml:space="preserve">
+    <value>Variants</value>
+  </data>
+  <data name="VariantesDescripcion" xml:space="preserve">
+    <value>Tabs (&lt;code&gt;nav-tabs&lt;/code&gt;, the default), pills and segmented pills (&lt;code&gt;NavVariant.Segmented&lt;/code&gt;), with a disabled tab that the arrow keys skip.</value>
+  </data>
+  <data name="TabUno" xml:space="preserve">
+    <value>One</value>
+  </data>
+  <data name="TabDos" xml:space="preserve">
+    <value>Two</value>
+  </data>
+  <data name="TabDeshabilitada" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="TabCuatro" xml:space="preserve">
+    <value>Four</value>
+  </data>
+  <data name="PanelPrimerPanel" xml:space="preserve">
+    <value>First panel ({0}).</value>
+  </data>
+  <data name="PanelSegundoPanel" xml:space="preserve">
+    <value>Second panel ({0}).</value>
+  </data>
+  <data name="PanelNoActivable" xml:space="preserve">
+    <value>It cannot be activated.</value>
+  </data>
+  <data name="PanelCuartoPanel" xml:space="preserve">
+    <value>Fourth panel ({0}).</value>
+  </data>
+  <data name="EjemploVerticalPestanas" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="TabMensajes" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="TabAjustes" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="ContenidoPestana" xml:space="preserve">
+    <value>This is some placeholder content the {0} tab's associated content.</value>
+  </data>
+  <data name="ColumnaDescripcion" xml:space="preserve">
+    <value>Column list next to the panels; the arrow keys up and down change tab.</value>
+  </data>
+  <data name="EjemploCargaPerezosa" xml:space="preserve">
+    <value>Lazy loading</value>
+  </data>
+  <data name="CargaPerezosaDescripcion" xml:space="preserve">
+    <value>With &lt;code&gt;Lazy&lt;/code&gt; a panel is not rendered until it is opened for the first time (the second one is not in the DOM until then); with &lt;code&gt;KeepAlive="false"&lt;/code&gt; it is only in the DOM while active and its state is lost when leaving.</value>
+  </data>
+  <data name="TabPrimero" xml:space="preserve">
+    <value>First</value>
+  </data>
+  <data name="TabSegundoPerezoso" xml:space="preserve">
+    <value>Second (lazy)</value>
+  </data>
+  <data name="TabTerceroSinKeepAlive" xml:space="preserve">
+    <value>Third (no KeepAlive)</value>
+  </data>
+  <data name="PanelPrimeroTexto" xml:space="preserve">
+    <value>Type something, switch tab and come back: it is kept.</value>
+  </data>
+  <data name="TextoPrimerPanel" xml:space="preserve">
+    <value>First panel text</value>
+  </data>
+  <data name="PanelSegundoTexto" xml:space="preserve">
+    <value>Rendered when first opened.</value>
+  </data>
+  <data name="PanelTerceroTexto" xml:space="preserve">
+    <value>Type something, switch tab and come back: it is lost.</value>
+  </data>
+  <data name="TextoTercerPanel" xml:space="preserve">
+    <value>Third panel text</value>
+  </data>
+  <data name="Ejemplo" xml:space="preserve">
+    <value>Example</value>
+  </data>
+</root>

@@ -1,0 +1,21 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.ChatHeader())" style="@CombineStyle((string?)null)">
+  @if (ShowAvatar)
+  {
+    <Avatar Size="AvatarSize.Medium" Src="@AvatarSrc" Name="@Title" Alt="@(AvatarSrc is null ? null : string.Empty)" Status="Status"
+            aria-hidden="@(Status == AvatarStatus.None ? "true" : null)" />
+  }
+  <div class="@StyleProvider.ChatHeaderText()">
+    <h2 class="@StyleProvider.ChatHeaderTitle()">@(TitleContent ?? (RenderFragment)(b => b.AddContent(0, Title)))</h2>
+    @if (!string.IsNullOrEmpty(Subtitle))
+    {
+      <p class="@StyleProvider.ChatHeaderSubtitle()">@Subtitle</p>
+    }
+  </div>
+  @if (ChildContent is not null)
+  {
+    <div class="@StyleProvider.ChatHeaderActions()">@ChildContent</div>
+  }
+</div>

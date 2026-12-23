@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Widgets · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Widgets</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Dashboard pieces: &lt;code&gt;SectionTitle&lt;/code&gt; (title with icon, colored line and subtitle), &lt;code&gt;StatCard&lt;/code&gt; (indicator with value, trend and icon in three layouts) and &lt;code&gt;EmptyState&lt;/code&gt; (empty list message with icon or image, and actions). Markup only: they look the same in Static SSR.</value>
+  </data>
+  <data name="TituloDeSeccion" xml:space="preserve">
+    <value>Section title</value>
+  </data>
+  <data name="Proyectos" xml:space="preserve">
+    <value>Projects</value>
+  </data>
+  <data name="SubtituloProyectos" xml:space="preserve">
+    <value>Your projects at a glance</value>
+  </data>
+  <data name="Equipo" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="SubtituloEquipo" xml:space="preserve">
+    <value>Who is working on what</value>
+  </data>
+  <data name="TarjetasCard" xml:space="preserve">
+    <value>Cards (Card)</value>
+  </data>
+  <data name="TotalPedidos" xml:space="preserve">
+    <value>Total orders</value>
+  </data>
+  <data name="ValorPedidos" xml:space="preserve">
+    <value>16,247</value>
+  </data>
+  <data name="UltimosSieteDias" xml:space="preserve">
+    <value>Last 7 days</value>
+  </data>
+  <data name="NuevosClientes" xml:space="preserve">
+    <value>New customers</value>
+  </data>
+  <data name="EnLineaInline" xml:space="preserve">
+    <value>Inline (Inline)</value>
+  </data>
+  <data name="PedidosNuevos" xml:space="preserve">
+    <value>57 new orders</value>
+  </data>
+  <data name="PendientesDeTramitar" xml:space="preserve">
+    <value>Awaiting processing</value>
+  </data>
+  <data name="CincoPedidos" xml:space="preserve">
+    <value>5 orders</value>
+  </data>
+  <data name="EnEspera" xml:space="preserve">
+    <value>On hold</value>
+  </data>
+  <data name="QuinceProductos" xml:space="preserve">
+    <value>15 products</value>
+  </data>
+  <data name="Agotados" xml:space="preserve">
+    <value>Out of stock</value>
+  </data>
+  <data name="CentradasCentered" xml:space="preserve">
+    <value>Centered (Centered)</value>
+  </data>
+  <data name="VisitantesQueVuelven" xml:space="preserve">
+    <value>Returning visitors</value>
+  </data>
+  <data name="ValorVistas" xml:space="preserve">
+    <value>1,234</value>
+  </data>
+  <data name="VisualizacionesDePagina" xml:space="preserve">
+    <value>Page views</value>
+  </data>
+  <data name="Visitantes" xml:space="preserve">
+    <value>Visitors</value>
+  </data>
+  <data name="ValorTiempo" xml:space="preserve">
+    <value>2m 32s</value>
+  </data>
+  <data name="TiempoMedio" xml:space="preserve">
+    <value>Average time</value>
+  </data>
+  <data name="EstadoVacio" xml:space="preserve">
+    <value>Empty state</value>
+  </data>
+  <data name="NoHayProyectos" xml:space="preserve">
+    <value>No projects yet</value>
+  </data>
+  <data name="CreaTuPrimerProyecto" xml:space="preserve">
+    <value>Create your first project to start tracking tasks.</value>
+  </data>
+  <data name="NuevoProyecto" xml:space="preserve">
+    <value>New project</value>
+  </data>
+  <data name="SinTituloExplicito" xml:space="preserve">
+    <value>No explicit title, the localized text.</value>
+  </data>
+</root>

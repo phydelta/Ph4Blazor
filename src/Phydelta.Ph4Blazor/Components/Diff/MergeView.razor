@@ -1,0 +1,116 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@using Phydelta.Ph4Blazor.Diffing
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.MergeView(ShowLineNumbers))"
+     style="@CombineStyle((string?)null)" role="region" aria-label="@RegionLabel">
+  <div class="@StyleProvider.DiffToolbar()">
+    <span class="@StyleProvider.MergeStatus(IsResolved)" role="status">@StatusText</span>
+    @ToolbarContent
+  </div>
+  @if (ShowHeader)
+  {
+    <div class="@StyleProvider.DiffHeader()">
+      @Header(HeaderContext(DiffColumn.Base))
+      @Header(HeaderContext(DiffColumn.Left))
+      @Header(HeaderContext(DiffColumn.Right))
+    </div>
+  }
+  <div class="@StyleProvider.DiffBody()">
+    @foreach (var section in _sections)
+    {
+      if (section.Chunk.IsConflict)
+      {
+        @ConflictToolbar(section.Chunk)
+      }
+
+      if (!section.Hidden)
+      {
+        @Rows(section)
+      }
+      else if (IsStaticRendering)
+      {
+        <details class="@StyleProvider.DiffGap()">
+          <summary class="@StyleProvider.DiffGapToggle()">@FormatText(Ph4TextKeys.DiffHiddenLines, section.Count)</summary>
+          @Rows(section)
+        </details>
+      }
+      else
+      {
+        var expanded = _expanded.Contains(section.Id);
+        <div class="@StyleProvider.DiffGap()">
+          <button type="button" class="@StyleProvider.DiffGapToggle()" aria-expanded="@(expanded ? "true" : "false")"
+                  aria-controls="@GapId(section)" @onclick="() => ToggleGap(section.Id)">@FormatText(Ph4TextKeys.DiffHiddenLines, section.Count)</button>
+          <div id="@GapId(section)">
+            @if (expanded)
+            {
+              @Rows(section)
+            }
+          </div>
+        </div>
+      }
+    }
+  </div>
+  @if (ShowResult)
+  {
+    <div class="@StyleProvider.MergeResult()">
+      <div class="@StyleProvider.MergeResultTitle()" id="@ResultTitleId">@GetText(Ph4TextKeys.MergeResultTitle)</div>
+      <pre class="@StyleProvider.MergeResultCode()" aria-labelledby="@ResultTitleId" tabindex="0">@_text</pre>
+    </div>
+  }
+</div>
+
+@code {
+    private RenderFragment Rows(Section section) => builder =>
+    {
+        for (var i = 0; i < section.Count; i++)
+        {
+            RenderRow(builder, section, i);
+        }
+    };
+
+    private RenderFragment ConflictToolbar(MergeChunk chunk)
+    {
+        var resolved = _choices.TryGetValue(chunk.ConflictIndex, out var current);
+        return @<div class="@StyleProvider.MergeToolbar(resolved)" role="group" aria-labelledby="@ConflictLabelId(chunk)">
+          <span class="@StyleProvider.MergeToolbarLabel()" id="@ConflictLabelId(chunk)">@FormatText(Ph4TextKeys.MergeConflictLabel, chunk.ConflictIndex + 1, _merge.Conflicts.Count)</span>
+          <div class="@StyleProvider.ButtonGroup(Size.Small)">
+            @if (AllowBase)
+            {
+              @ChoiceButton(chunk, MergeChoice.Base, FormatText(Ph4TextKeys.MergeUse, BaseTitle), resolved && current == MergeChoice.Base)
+            }
+            @ChoiceButton(chunk, MergeChoice.Left, FormatText(Ph4TextKeys.MergeUse, LeftTitle), resolved && current == MergeChoice.Left)
+            @ChoiceButton(chunk, MergeChoice.Right, FormatText(Ph4TextKeys.MergeUse, RightTitle), resolved && current == MergeChoice.Right)
+            @if (AllowBoth)
+            {
+              @ChoiceButton(chunk, MergeChoice.Both, GetText(Ph4TextKeys.MergeUseBoth), resolved && current == MergeChoice.Both)
+            }
+          </div>
+        </div>;
+    }
+
+    private RenderFragment ChoiceButton(MergeChunk chunk, MergeChoice choice, string label, bool pressed) =>
+        @<button type="button" class="@(new CssBuilder(StyleProvider.Button(ButtonVariant.Neutral, Color.Secondary, Size.Small)).AddClass("active", pressed).Build())"
+                 aria-pressed="@(pressed ? "true" : "false")" disabled="@IsStaticRendering"
+                 @onclick="() => ChooseAsync(chunk, choice)">@label</button>;
+
+    private RenderFragment Header(DiffHeaderContext context) =>
+        @<div class="@StyleProvider.DiffHeaderCell()">
+          @if (HeaderTemplate is not null)
+          {
+            @HeaderTemplate(context)
+          }
+          else
+          {
+            <div class="@StyleProvider.DiffHeaderTitle()">@context.Title</div>
+            @if (Meta(context.Version) is { } meta)
+            {
+              <div class="@StyleProvider.DiffHeaderMeta()">@meta</div>
+            }
+            @if (!string.IsNullOrEmpty(context.Version?.Description))
+            {
+              <div class="@StyleProvider.DiffHeaderMeta()">@context.Version.Description</div>
+            }
+          }
+        </div>;
+}

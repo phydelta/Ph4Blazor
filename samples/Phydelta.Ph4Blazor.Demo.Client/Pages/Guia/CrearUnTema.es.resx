@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Crear un tema · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Crear un tema</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Los componentes no contienen CSS ni escriben clases: se las piden al tema. Un tema es un &lt;strong&gt;proveedor de clases&lt;/strong&gt; (&lt;code&gt;IStyleProvider&lt;/code&gt;) más sus &lt;strong&gt;hojas de estilo&lt;/strong&gt;, y cambiar de tema no cambia ningún componente.</value>
+  </data>
+  <data name="ComoFunciona" xml:space="preserve">
+    <value>Cómo funciona</value>
+  </data>
+  <data name="ComoFuncionaDescripcion" xml:space="preserve">
+    <value>Cada componente llama a un método de &lt;code&gt;IStyleProvider&lt;/code&gt; con el significado de sus parámetros (variante, color, tamaño) y recibe las clases. Estas son las respuestas del tema actual (&lt;strong&gt;{0}&lt;/strong&gt;); cámbialo en la barra superior y compara:</value>
+  </data>
+  <data name="Llamada" xml:space="preserve">
+    <value>Llamada</value>
+  </data>
+  <data name="Clases" xml:space="preserve">
+    <value>Clases</value>
+  </data>
+  <data name="Paso1" xml:space="preserve">
+    <value>1. El proveedor de clases</value>
+  </data>
+  <data name="Paso1Descripcion" xml:space="preserve">
+    <value>Hereda de &lt;code&gt;Bootstrap5StyleProvider&lt;/code&gt; (o del proveedor del tema del que partas): todos sus métodos son virtuales, así que sobrescribes solo los que cambian.</value>
+  </data>
+  <data name="Paso2" xml:space="preserve">
+    <value>2. Registrarlo</value>
+  </data>
+  <data name="Paso2Descripcion" xml:space="preserve">
+    <value>&lt;code&gt;UseStyleProvider&lt;/code&gt; sustituye el proveedor registrado; llámalo después del tema, en el servidor y en el cliente WebAssembly. El proveedor es un singleton: no debe depender del usuario ni de la petición.</value>
+  </data>
+  <data name="Paso3" xml:space="preserve">
+    <value>3. Las hojas de estilo</value>
+  </data>
+  <data name="Paso3Descripcion" xml:space="preserve">
+    <value>Si el tema trae su CSS, enlázalo después de &lt;code&gt;ThemeInitScript&lt;/code&gt;: el script aplica el modo claro/oscuro y la dirección antes del primer pintado, y con los atributos &lt;code&gt;data-p4b-href-ltr&lt;/code&gt; y &lt;code&gt;data-p4b-href-rtl&lt;/code&gt; cambia a la hoja RTL sin destello.</value>
+  </data>
+  <data name="Paso3Puente" xml:space="preserve">
+    <value>Los gráficos, las integraciones y el demás CSS de fuera del tema leen &lt;code&gt;var(--p4b-theme-x, var(--bs-x))&lt;/code&gt;. Si tu tema no usa las variables &lt;code&gt;--bs-*&lt;/code&gt;, declara el puente a partir de las tuyas, también bajo cada &lt;code&gt;[data-bs-theme]&lt;/code&gt; para que siga al modo oscuro:</value>
+  </data>
+  <data name="Paso4" xml:space="preserve">
+    <value>4. Empaquetarlo (opcional)</value>
+  </data>
+  <data name="Paso4Descripcion" xml:space="preserve">
+    <value>Para reutilizarlo, ponlo en una librería de clases Razor como los paquetes de tema: el proveedor, el CSS en &lt;code&gt;wwwroot/css&lt;/code&gt;, una extensión &lt;code&gt;AddMyTheme()&lt;/code&gt; y un componente &lt;code&gt;ThemeHead&lt;/code&gt; que emita la cabecera en el orden correcto.</value>
+  </data>
+  <data name="Comprobar" xml:space="preserve">
+    <value>Comprobarlo</value>
+  </data>
+  <data name="ComprobarDescripcion" xml:space="preserve">
+    <value>Recorre las &lt;a href="componentes"&gt;páginas de componentes&lt;/a&gt; en modo claro y oscuro y en RTL (página &lt;a href="tema"&gt;Tema&lt;/a&gt;): cada una muestra el resultado con el tema actual.</value>
+  </data>
+</root>

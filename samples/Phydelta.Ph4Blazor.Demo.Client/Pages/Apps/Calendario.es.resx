@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Calendario · Ph4Blazor</value>
+  </data>
+  <data name="Sincronizar" xml:space="preserve">
+    <value>Sincronizar</value>
+  </data>
+  <data name="NuevoEvento" xml:space="preserve">
+    <value>+ Nuevo evento</value>
+  </data>
+  <data name="CambioYVista" xml:space="preserve">
+    <value>Vista: &lt;strong&gt;{0}&lt;/strong&gt;. Último cambio: {1}</value>
+  </data>
+  <data name="NoPermitirFinDeSemana" xml:space="preserve">
+    <value>No permitir mover eventos a sábado o domingo (cancela el cambio)</value>
+  </data>
+  <data name="OtrosEjemplos" xml:space="preserve">
+    <value>Otros ejemplos</value>
+  </data>
+  <data name="EventosPorRango" xml:space="preserve">
+    <value>Eventos por rango (asíncronos)</value>
+  </data>
+  <data name="DescripcionRango" xml:space="preserve">
+    <value>&lt;code&gt;EventsProvider&lt;/code&gt; recibe el rango visible (y un &lt;code&gt;CancellationToken&lt;/code&gt;) y devuelve los eventos: aquí, reuniones generadas con un retardo de 250 ms. Con &lt;code&gt;Selectable&lt;/code&gt;, arrastrar sobre los días o las horas dispara &lt;code&gt;OnSelect&lt;/code&gt;. Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="SeleccionaUnRango" xml:space="preserve">
+    <value>Selecciona un rango.</value>
+  </data>
+  <data name="Seleccionado" xml:space="preserve">
+    <value>Seleccionado: {0} – {1}</value>
+  </data>
+  <data name="Periodo" xml:space="preserve">
+    <value>Periodo: {0}</value>
+  </data>
+  <data name="Por" xml:space="preserve">
+    <value>por {0}</value>
+  </data>
+  <data name="Descripcion" xml:space="preserve">
+    <value>Descripción</value>
+  </data>
+  <data name="FechaYHora" xml:space="preserve">
+    <value>Fecha y hora</value>
+  </data>
+  <data name="Lugar" xml:space="preserve">
+    <value>Lugar</value>
+  </data>
+  <data name="Programa" xml:space="preserve">
+    <value>Programa</value>
+  </data>
+  <data name="AbrirEnlace" xml:space="preserve">
+    <value>Abrir enlace</value>
+  </data>
+  <data name="Borrar" xml:space="preserve">
+    <value>Borrar</value>
+  </data>
+  <data name="Cerrar" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Nuevo" xml:space="preserve">
+    <value>Nuevo</value>
+  </data>
+  <data name="Evento" xml:space="preserve">
+    <value>Evento</value>
+  </data>
+  <data name="Tarea" xml:space="preserve">
+    <value>Tarea</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Título</value>
+  </data>
+  <data name="Etiqueta" xml:space="preserve">
+    <value>Etiqueta</value>
+  </data>
+  <data name="Empieza" xml:space="preserve">
+    <value>Empieza</value>
+  </data>
+  <data name="Termina" xml:space="preserve">
+    <value>Termina</value>
+  </data>
+  <data name="TodoElDia" xml:space="preserve">
+    <value>Todo el día</value>
+  </data>
+  <data name="Descartar" xml:space="preserve">
+    <value>Descartar</value>
+  </data>
+  <data name="Guardar" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="UltimoAlta" xml:space="preserve">
+    <value>alta de «{0}»</value>
+  </data>
+  <data name="UltimoBorrado" xml:space="preserve">
+    <value>borrado «{0}»</value>
+  </data>
+  <data name="UltimoCancelado" xml:space="preserve">
+    <value>«{0}» no se puede mover al {1}: cancelado</value>
+  </data>
+  <data name="Movido" xml:space="preserve">
+    <value>movido</value>
+  </data>
+  <data name="Redimensionado" xml:space="preserve">
+    <value>redimensionado</value>
+  </data>
+  <data name="CambioDeEvento" xml:space="preserve">
+    <value>«{0}» {1}: {2}</value>
+  </data>
+  <data name="UltimoSincronizado" xml:space="preserve">
+    <value>sincronizado</value>
+  </data>
+  <data name="Trabajo" xml:space="preserve">
+    <value>Trabajo</value>
+  </data>
+  <data name="Personal" xml:space="preserve">
+    <value>Personal</value>
+  </data>
+  <data name="Reunion" xml:space="preserve">
+    <value>Reunión</value>
+  </data>
+  <data name="Cumpleanos" xml:space="preserve">
+    <value>Cumpleaños</value>
+  </data>
+  <data name="Informe" xml:space="preserve">
+    <value>Informe</value>
+  </data>
+  <data name="Imprescindible" xml:space="preserve">
+    <value>Imprescindible</value>
+  </data>
+  <data name="BootCamp" xml:space="preserve">
+    <value>Campamento intensivo</value>
+  </data>
+  <data name="BootCampDescripcion" xml:space="preserve">
+    <value>Boston Harbor Now, junto con los Amigos del Parque Cristóbal Colón, el Consejo del Distrito del Muelle y la ciudad de Boston, anuncia los fuegos artificiales de Nochevieja en el puerto.</value>
+  </data>
+  <data name="BostonLugar" xml:space="preserve">
+    <value>Boston Harborwalk, Christopher Columbus Park, Boston, MA 02109, Estados Unidos</value>
+  </data>
+  <data name="CrainsDescripcion" xml:space="preserve">
+    <value>Salón de la fama de Crain's 2020. Contenido patrocinado por Crain's Content Studio.</value>
+  </data>
+  <data name="Conferencia" xml:space="preserve">
+    <value>Conferencia</value>
+  </data>
+  <data name="ConferenciaDescripcion" xml:space="preserve">
+    <value>La conferencia global del Milken Institute reunió a las mejores mentes del mundo para afrontar algunos de sus retos más difíciles.</value>
+  </data>
+  <data name="Acreditacion" xml:space="preserve">
+    <value>Acreditación</value>
+  </data>
+  <data name="AcreditacionDescripcion" xml:space="preserve">
+    <value>Comienzo de la conferencia.</value>
+  </data>
+  <data name="Comida" xml:space="preserve">
+    <value>Comida</value>
+  </data>
+  <data name="ComidaDescripcion" xml:space="preserve">
+    <value>Comida para todos los asistentes.</value>
+  </data>
+  <data name="Concurso" xml:space="preserve">
+    <value>Concurso</value>
+  </data>
+  <data name="ConcursoProgramacionDescripcion" xml:space="preserve">
+    <value>Comienzo del concurso de programación.</value>
+  </data>
+  <data name="ConcursoPeaceXDescripcion" xml:space="preserve">
+    <value>PeaceX es una organización internacional de paz y amistad.</value>
+  </data>
+  <data name="Cena" xml:space="preserve">
+    <value>Cena</value>
+  </data>
+  <data name="CenaDescripcion" xml:space="preserve">
+    <value>Cena para todos los asistentes.</value>
+  </data>
+  <data name="IctExpo" xml:space="preserve">
+    <value>ICT Expo {0} - Lanzamiento</value>
+  </data>
+  <data name="IctExpoDescripcion" xml:space="preserve">
+    <value>ICT Expo {0} es la mayor exposición privada de productos y servicios TI de Suiza.</value>
+  </data>
+  <data name="ReunionDescripcion" xml:space="preserve">
+    <value>Repaso de los proyectos del año y reparto de tareas.</value>
+  </data>
+  <data name="EventoConEnlace" xml:space="preserve">
+    <value>Evento con enlace</value>
+  </data>
+  <data name="EventoConEnlaceDescripcion" xml:space="preserve">
+    <value>Ejemplo de evento con enlace: el detalle ofrece abrirlo.</value>
+  </data>
+  <data name="Competicion" xml:space="preserve">
+    <value>Competición</value>
+  </data>
+  <data name="CompeticionDescripcion" xml:space="preserve">
+    <value>The Future of Zambia – Top 30 Under 30 reconoce a jóvenes emprendedores de Zambia.</value>
+  </data>
+  <data name="FiestaDeCumpleanos" xml:space="preserve">
+    <value>Fiesta de cumpleaños</value>
+  </data>
+  <data name="FiestaDeCumpleanosDescripcion" xml:space="preserve">
+    <value>Celebración con amigos y familia.</value>
+  </data>
+  <data name="PremioDeEscritura" xml:space="preserve">
+    <value>Premio de escritura</value>
+  </data>
+  <data name="PremioDeEscrituraDescripcion" xml:space="preserve">
+    <value>Abierta la convocatoria del New Media Writing Prize.</value>
+  </data>
+  <data name="ReunionDiaria" xml:space="preserve">
+    <value>Reunión diaria</value>
+  </data>
+  <data name="RevisionDeCodigo" xml:space="preserve">
+    <value>Revisión de código</value>
+  </data>
+</root>

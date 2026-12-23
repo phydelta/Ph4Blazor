@@ -1,0 +1,15 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<span @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.TypedText())"
+      style="@CombineStyle((string?)null)">@if (IsAnimating)
+  {
+    <span aria-hidden="true">@VisibleText</span><span class="@StyleProvider.VisuallyHidden()">@StaticText</span>
+  }
+  else
+  {
+    @VisibleText
+  }@if (ShowCursor)
+  {
+    <span class="@StyleProvider.TypedTextCursor()" aria-hidden="true">@CursorChar</span>
+  }</span>

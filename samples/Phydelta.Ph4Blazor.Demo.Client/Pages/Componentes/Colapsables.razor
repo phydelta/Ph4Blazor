@@ -1,0 +1,147 @@
+@page "/componentes/collapse"
+@inject IStringLocalizer<Colapsables> Localizador
+
+@* Without @rendermode: the page receives the mode from the demo selector (docs/render-modes.md). Opening and closing needs
+   interactivity: in Static SSR Collapse renders its initial state and the buttons that trigger it are disabled. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<Ejemplo Titulo="@T["EjemploBasico"]" Codigo="@CodigoBasico">
+  <Descripcion>@T.Html("EjemploBasicoDescripcion", NombreEstado)</Descripcion>
+  <ChildContent>
+    <p>
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Class="mt-2" aria-expanded="@Aria(_basico)"
+              aria-controls="collapseExample" OnClick="() => _basico = !_basico">@T["BotonAbreYCierra"]</Button>
+    </p>
+    <Collapse Id="collapseExample" @bind-Expanded="_basico" OnShown='() => _estado = "abierto"'
+              OnHidden='() => _estado = "cerrado"'>
+      <div class="border border-translucent p-3 rounded">
+        @T["RellenoDeEjemplo"]
+      </div>
+    </Collapse>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["VariosDestinos"]" Codigo="@CodigoVarios">
+  <Descripcion>@T.Html("VariosDestinosDescripcion")</Descripcion>
+  <ChildContent>
+    <p>
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Class="mt-2 me-2" aria-expanded="@Aria(_primero)"
+              aria-controls="multiCollapseExample1" OnClick="() => _primero = !_primero">@T["AbrirElPrimero"]</Button>
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Class="mt-2 me-2" aria-expanded="@Aria(_segundo)"
+              aria-controls="multiCollapseExample2" OnClick="() => _segundo = !_segundo">@T["AbrirElSegundo"]</Button>
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" Class="mt-2"
+              aria-controls="multiCollapseExample1 multiCollapseExample2" OnClick="AmbosAsync">@T["AbrirLosDos"]</Button>
+    </p>
+    <div class="row">
+      <div class="col-sm-6">
+        <Collapse Id="multiCollapseExample1" @ref="_colapsoUno" @bind-Expanded="_primero" Class="mb-3 mb-sm-0">
+          <Card Class="border border-translucent">
+            <CardBody>
+              @T["RellenoDeEjemplo"]
+            </CardBody>
+          </Card>
+        </Collapse>
+      </div>
+      <div class="col-sm-6">
+        <Collapse Id="multiCollapseExample2" @ref="_colapsoDos" @bind-Expanded="_segundo">
+          <Card Class="border border-translucent">
+            <CardBody>
+              @T["RellenoDeEjemplo"]
+            </CardBody>
+          </Card>
+        </Collapse>
+      </div>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Horizontal"]" Codigo="@CodigoHorizontal">
+  <Descripcion>@T.Html("HorizontalDescripcion")</Descripcion>
+  <ChildContent>
+    <p>
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" aria-expanded="@Aria(_horizontal)"
+              aria-controls="collapseWidthExample" OnClick="() => _horizontal = !_horizontal">@T["AbrirALoAncho"]</Button>
+    </p>
+    <div style="min-height: 120px;">
+      <Collapse Id="collapseWidthExample" Horizontal="true" @bind-Expanded="_horizontal">
+        <Card Style="width: 300px;">
+          <CardBody>@T["ContenidoHorizontal"]</CardBody>
+        </Card>
+      </Collapse>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["SinAnimacion"]" Codigo="@CodigoSinAnimacion">
+  <Descripcion>@T.Html("SinAnimacionDescripcion")</Descripcion>
+  <ChildContent>
+    <p>
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" aria-expanded="@Aria(_sinAnimacion)"
+              aria-controls="collapseSinAnimacion" OnClick="() => _sinAnimacion = !_sinAnimacion">@T["AbrirOCerrar"]</Button>
+    </p>
+    <Collapse Id="collapseSinAnimacion" Animated="false" @bind-Expanded="_sinAnimacion">
+      <div class="border border-translucent p-3 rounded">@T["ContenidoSinAnimacion"]</div>
+    </Collapse>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Collapse)" />
+
+@code {
+    private bool _basico;
+    private bool _primero;
+    private bool _segundo;
+    private bool _horizontal;
+    private bool _sinAnimacion;
+    private string _estado = "cerrado";
+    private Collapse? _colapsoUno;
+    private Collapse? _colapsoDos;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private string NombreEstado => _estado == "abierto" ? T["EstadoAbierto"] : T["EstadoCerrado"];
+
+    private static string Aria(bool abierto) => abierto ? "true" : "false";
+
+    // Like data-bs-target=".multi-collapse": it toggles both with their methods (which notify through @bind-Expanded).
+    private async Task AmbosAsync()
+    {
+        if (_colapsoUno is not null)
+        {
+            await _colapsoUno.ToggleAsync();
+        }
+        if (_colapsoDos is not null)
+        {
+            await _colapsoDos.ToggleAsync();
+        }
+    }
+
+    private const string CodigoBasico = """
+        <Button aria-expanded="@(open ? "true" : "false")" aria-controls="collapseExample"
+                OnClick="() => open = !open">Button that opens and closes</Button>
+        <Collapse Id="collapseExample" @bind-Expanded="open" OnShown="…" OnHidden="…">…</Collapse>
+        """;
+
+    private const string CodigoSinAnimacion = """
+        <Collapse @bind-Expanded="open" Animated="false">…</Collapse>
+        """;
+
+    private const string CodigoVarios = """
+        <Collapse Id="multiCollapseExample1" @ref="first" @bind-Expanded="firstOpen">…</Collapse>
+        <Collapse Id="multiCollapseExample2" @ref="second" @bind-Expanded="secondOpen">…</Collapse>
+        // Both buttons: await first.ToggleAsync(); await second.ToggleAsync();
+        """;
+
+    private const string CodigoHorizontal = """
+        <Collapse Id="collapseWidthExample" Horizontal="true" @bind-Expanded="open">
+          <Card Style="width: 300px;"><CardBody>…</CardBody></Card>
+        </Collapse>
+        """;
+}

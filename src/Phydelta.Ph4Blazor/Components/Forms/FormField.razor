@@ -1,0 +1,132 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@implements IDisposable
+
+<CascadingValue Value="_context" IsFixed="true">
+  @if (Group)
+  {
+    <fieldset @attributes="AdditionalAttributes" id="@Id" class="@RootClass" style="@CombineStyle((string?)null)"
+              aria-describedby="@FieldsetDescribedBy">
+      @if (Horizontal)
+      {
+        @if (HasLabel)
+        {
+          <legend class="@StyleProvider.FormLabelHorizontal(Breakpoint, LabelColumns, CurrentSize, legend: true)">@RenderLabelContent</legend>
+        }
+        <div class="@StyleProvider.FormControlColumn(Breakpoint, 12 - Math.Clamp(LabelColumns, 1, 11))">
+          @ChildContent
+          @RenderFooter
+        </div>
+      }
+      else
+      {
+        @if (HasLabel)
+        {
+          <legend class="@StyleProvider.FormLabel()">@RenderLabelContent</legend>
+        }
+        @ChildContent
+        @RenderFooter
+      }
+    </fieldset>
+  }
+  else if (Horizontal)
+  {
+    <div @attributes="AdditionalAttributes" id="@Id" class="@RootClass" style="@CombineStyle((string?)null)">
+      @if (HasLabel)
+      {
+        <label class="@StyleProvider.FormLabelHorizontal(Breakpoint, LabelColumns, CurrentSize)" for="@_context.InputId">@RenderLabelContent</label>
+      }
+      <div class="@StyleProvider.FormControlColumn(Breakpoint, 12 - Math.Clamp(LabelColumns, 1, 11))">
+        @RenderControl
+        @RenderFooter
+      </div>
+    </div>
+  }
+  else
+  {
+    <div @attributes="AdditionalAttributes" id="@Id" class="@RootClass" style="@CombineStyle((string?)null)">
+      @if (HasLabel && !IsFloating)
+      {
+        <label class="@StyleProvider.FormLabel()" for="@_context.InputId">@RenderLabelContent</label>
+      }
+      @RenderControl
+      @RenderFooter
+    </div>
+  }
+</CascadingValue>
+
+@code {
+    // The control, with the floating label (form-floating) and the icon at the start (form-icon-container) if there are any.
+    private RenderFragment RenderControl => __builder =>
+    {
+        if (Icon is not null)
+        {
+            <div class="@StyleProvider.FormIconContainer()">
+              @RenderFloating
+              <span class="@StyleProvider.FormIcon()" aria-hidden="true">@Icon</span>
+            </div>
+        }
+        else
+        {
+            @RenderFloating
+        }
+    };
+
+    private RenderFragment RenderFloating => __builder =>
+    {
+        if (IsFloating)
+        {
+            <div class="@StyleProvider.FloatingLabel()">
+              @ChildContent
+              @if (HasLabel)
+              {
+                <label for="@_context.InputId" class="@(Icon is null ? null : StyleProvider.FormIconLabel())">@RenderLabelContent</label>
+              }
+            </div>
+        }
+        else
+        {
+            @ChildContent
+        }
+    };
+
+    private RenderFragment RenderLabelContent => __builder =>
+    {
+        if (LabelContent is not null)
+        {
+            @LabelContent
+        }
+        else
+        {
+            @Label
+        }
+    };
+
+    // Help and validation messages (error or valid field) below the control.
+    private RenderFragment RenderFooter => __builder =>
+    {
+        if (HelpContent is not null || !string.IsNullOrEmpty(Help))
+        {
+            <div id="@_context.HelpId" class="@StyleProvider.FormHelp()">
+              @if (HelpContent is not null)
+              {
+                @HelpContent
+              }
+              else
+              {
+                @Help
+              }
+            </div>
+        }
+
+        var mensajes = Messages;
+        if (mensajes.Count > 0)
+        {
+            @FormFeedbackMarkup.Messages(_context.ErrorId, StyleProvider.ValidationFeedback(valid: false, FeedbackTooltip), mensajes)
+        }
+        else if (!string.IsNullOrEmpty(ValidText) && IsValidShown)
+        {
+            <div class="@StyleProvider.ValidationFeedback(valid: true, FeedbackTooltip)">@ValidText</div>
+        }
+    };
+}

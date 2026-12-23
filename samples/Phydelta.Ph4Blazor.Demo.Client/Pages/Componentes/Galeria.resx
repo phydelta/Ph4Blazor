@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Lightbox · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Lightbox</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Lightbox&lt;/code&gt; and &lt;code&gt;LightboxItem&lt;/code&gt; replace glightbox and bigpicture: each thumbnail opens the gallery full screen over a &lt;code&gt;Modal&lt;/code&gt;, with a &lt;code&gt;Carousel&lt;/code&gt; inside (controls, keyboard arrows and touch gestures), a counter, and closing with the X, Escape or the backdrop. In Static SSR each thumbnail is a link to its image.</value>
+  </data>
+  <data name="GaleriaEnRejilla" xml:space="preserve">
+    <value>Gallery grid</value>
+  </data>
+  <data name="GaleriaEnRejillaDescripcion" xml:space="preserve">
+    <value>Like the reference template's grid gallery: a grid of thumbnails that form a single gallery.</value>
+  </data>
+  <data name="GaleriaDeEjemplo" xml:space="preserve">
+    <value>Example gallery</value>
+  </data>
+  <data name="ImagenesEnUnaPublicacion" xml:space="preserve">
+    <value>Images in a post</value>
+  </data>
+  <data name="PublicacionDescripcion" xml:space="preserve">
+    <value>Like the posts of a social network: another gallery on the same page, with its own thumbnails (&lt;code&gt;ChildContent&lt;/code&gt;) and without wrapping around at the end (&lt;code&gt;Wrap="false"&lt;/code&gt;).</value>
+  </data>
+  <data name="FotosDeLaPublicacion" xml:space="preserve">
+    <value>Post photos</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="VideoDescripcion" xml:space="preserve">
+    <value>A &lt;code&gt;LightboxItem Type="LightboxMediaType.Video"&lt;/code&gt; shows a &lt;code&gt;&amp;lt;video controls&amp;gt;&lt;/code&gt; (which only plays while it is the current slide), with &lt;code&gt;Thumbnail&lt;/code&gt; as the poster. The demo does not include videos; YouTube or Vimeo videos (iframes) are not covered (see ADR-006).</value>
+  </data>
+  <data name="FotoPerroSentado" xml:space="preserve">
+    <value>Dog sitting</value>
+  </data>
+  <data name="FotoArbolLago" xml:space="preserve">
+    <value>Tree by the lake</value>
+  </data>
+  <data name="FotoMontanas" xml:space="preserve">
+    <value>Mountains</value>
+  </data>
+  <data name="FotoCiudadNoche" xml:space="preserve">
+    <value>City at night</value>
+  </data>
+  <data name="FotoPlaya" xml:space="preserve">
+    <value>Beach</value>
+  </data>
+  <data name="FotoBosque" xml:space="preserve">
+    <value>Forest</value>
+  </data>
+  <data name="FotoDesierto" xml:space="preserve">
+    <value>Desert</value>
+  </data>
+  <data name="FotoCascada" xml:space="preserve">
+    <value>Waterfall</value>
+  </data>
+</root>

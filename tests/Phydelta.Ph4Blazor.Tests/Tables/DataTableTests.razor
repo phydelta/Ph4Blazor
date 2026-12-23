@@ -1,0 +1,616 @@
+@inherits Ph4BlazorTestContext
+
+@* DataTable<TItem> (#31): columns, sorting, search, filters, pagination and states (list.js of the Phoenix theme). *@
+
+@code {
+    private readonly List<PersonaDePrueba> _personas = PersonaDePrueba.Lista();
+
+    private static string[] Nombres(IRenderedComponent<IComponent> cut, int columna = 0) =>
+        cut.FindAll("tbody tr").Select(f => f.Children[columna].TextContent.Trim()).ToArray();
+
+    private RenderFragment Tabla(int pageSize = 5, DataTableSortMode modo = DataTableSortMode.Single, bool buscar = false) =>
+        @<DataTable Items="_personas" PageSize="pageSize" SortMode="modo" ShowSearch="buscar" Debounce="TimeSpan.Zero" AriaLabel="Personas">
+          <PropertyColumn Property="p => p.Nombre" />
+          <PropertyColumn Property="p => p.Email" />
+          <PropertyColumn Property="p => p.Edad" Alignment="Alignment.End" />
+        </DataTable>;
+
+    // ---------------------------------------------------------------------------------------------------
+    // Render and parameters
+    // ---------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void Render_ByDefault_HeadersRowsAndSummary()
+    {
+        var cut = Render(Tabla());
+
+        var tabla = cut.Find("table");
+        tabla.ShouldHaveClasses("table", "table-sm", "mb-0").ShouldHaveNoDuplicateClasses().ShouldHaveAria("label", "Personas");
+        Assert.Equal("table-responsive", tabla.ParentElement!.GetAttribute("class"));
+        var cabeceras = cut.FindAll("thead th");
+        Assert.Equal(new[] { "Nombre", "Email", "Edad" }, cabeceras.Select(c => c.TextContent.Trim()));
+        Assert.All(cabeceras, c => Assert.Equal("col", c.GetAttribute("scope")));
+        cabeceras[2].ShouldHaveClasses("align-middle", "text-nowrap", "text-end");
+        Assert.Equal(new[] { "Anna", "Homer", "Oscar", "Emily", "Jara" }, Nombres(cut));
+        cut.FindAll("tbody tr")[0].Children[2].ShouldHaveClasses("align-middle", "text-end");
+        Assert.Equal("1 a 5 de 12 elementos", cut.Find("p[role=status]").TextContent.Trim());
+        Assert.Equal(3, cut.FindAll("nav .page-item:not(:first-child):not(:last-child)").Count);
+    }
+
+    [Fact]
+    public void Render_ClassStyleAndAttributes_GoToContainer()
+    {
+        var cut = Render(@<DataTable Items="_personas" Id="tabla" Class="mb-4" Style="color: red" data-x="1" TableClass="fs-10"
+                                     WrapperClass="mx-n1" HeadClass="text-body">
+                           <PropertyColumn Property="p => p.Nombre" />
+                         </DataTable>);
+
+        var raiz = cut.Find("div#tabla");
+        raiz.ShouldHaveClasses("p4b-data-table", "mb-4").ShouldHaveNoDuplicateClasses();
+        Assert.Equal("color: red", raiz.GetAttribute("style"));
+        Assert.Equal("1", raiz.GetAttribute("data-x"));
+        cut.Find("table").ShouldHaveClasses("table", "fs-10");
+        cut.Find("table").ParentElement!.ShouldHaveClasses("table-responsive", "mx-n1");
+        cut.Find("thead").ShouldHaveClasses("text-body");
+    }
+
+    [Fact]
+    public void Render_Look_TableClasses()
+    {
+        var cut = Render(@<DataTable Items="_personas" Striped="true" Hover="true" Bordered="true" Small="false" Color="Color.Dark" Responsive="null">
+                           <PropertyColumn Property="p => p.Nombre" />
+                         </DataTable>);
+
+        var tabla = cut.Find("table");
+        tabla.ShouldHaveClasses("table", "table-dark", "table-striped", "table-hover", "table-bordered", "mb-0").ShouldNotHaveClasses("table-sm");
+        tabla.ParentElement!.ShouldHaveClasses("p4b-data-table");
+    }
+
+    [Fact]
+    public void Render_PropertyColumn_FormatWithCultureAndTitle()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+        var cut = Render(@<DataTable Items="_personas" PageSize="1">
+                           <PropertyColumn Property="p => p.Saldo" Format="N2" Title="Saldo (€)" HeaderClass="pe-3" CellClass="fw-bold" />
+                         </DataTable>);
+
+        cut.Find("thead th").ShouldHaveClasses("pe-3");
+        Assert.Equal("Saldo (€)", cut.Find("thead th").TextContent.Trim());
+        var celda = cut.Find("tbody td");
+        Assert.Equal("1.234,50", celda.TextContent);
+        celda.ShouldHaveClasses("align-middle", "fw-bold");
+    }
+
+    [Fact]
+    public void Render_TemplateColumn_ContentWithRowAndOwnHeader()
+    {
+        var cut = Render(@<DataTable Items="_personas" PageSize="2" RowClass="@(p => p.Edad > 30 ? "table-warning" : null)">
+                           <TemplateColumn TItem="PersonaDePrueba" Title="Usuario">
+                             <HeaderContent><em>Usuario</em></HeaderContent>
+                             <ChildContent><a href="@($"mailto:{context.Email}")">@context.Nombre</a></ChildContent>
+                           </TemplateColumn>
+                         </DataTable>);
+
+        Assert.Equal("Usuario", cut.Find("thead th em").TextContent);
+        Assert.Empty(cut.FindAll("thead button"));
+        var enlaces = cut.FindAll("tbody a");
+        Assert.Equal("mailto:anna@example.com", enlaces[0].GetAttribute("href"));
+        Assert.False(cut.FindAll("tbody tr")[0].HasAttribute("class"));
+        cut.FindAll("tbody tr")[1].ShouldHaveClasses("table-warning");
+    }
+
+    [Fact]
+    public void Render_ColumnOutsideTable_Throws()
+    {
+        var error = Assert.Throws<InvalidOperationException>(() => Render(@<PropertyColumn Property="(PersonaDePrueba p) => p.Nombre" />));
+
+        Assert.Contains("DataTable", error.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Render_ItemsAndItemsProvider_Throws()
+    {
+        DataTableItemsProvider<PersonaDePrueba> proveedor = _ => ValueTask.FromResult(new DataTableItemsProviderResult<PersonaDePrueba>([], 0));
+
+        Assert.Throws<InvalidOperationException>(() => Render(@<DataTable Items="_personas" ItemsProvider="proveedor">
+                                                                  <PropertyColumn Property="p => p.Nombre" />
+                                                                </DataTable>));
+    }
+
+    [Fact]
+    public void Render_WithoutRows_EmptyMessageAcrossWholeRow()
+    {
+        var cut = Render(@<DataTable Items="new List<PersonaDePrueba>()" Selectable="true">
+                           <PropertyColumn Property="p => p.Nombre" />
+                           <PropertyColumn Property="p => p.Edad" />
+                         </DataTable>);
+
+        var celda = cut.Find("tbody td");
+        Assert.Equal("3", celda.GetAttribute("colspan"));
+        celda.ShouldHaveClasses("text-center", "text-body-secondary", "py-4");
+        Assert.Equal("No hay elementos.", celda.TextContent.Trim());
+        Assert.Equal("0 a 0 de 0 elementos", cut.Find("p[role=status]").TextContent.Trim());
+        Assert.Empty(cut.FindAll("nav"));
+        Assert.True(cut.Find("thead input[type=checkbox]").HasAttribute("disabled"));
+    }
+
+    [Fact]
+    public void Render_OwnEmptyContent_ReplacesText()
+    {
+        var cut = Render(@<DataTable Items="new List<PersonaDePrueba>()" EmptyText="Nada">
+                           <PropertyColumn Property="p => p.Nombre" />
+                         </DataTable>);
+        var propio = Render(@<DataTable Items="new List<PersonaDePrueba>()">
+                              <EmptyContent><strong>Sin personas</strong></EmptyContent>
+                              <ChildContent><PropertyColumn Property="p => p.Nombre" /></ChildContent>
+                            </DataTable>);
+
+        Assert.Equal("Nada", cut.Find("tbody td").TextContent.Trim());
+        Assert.Equal("Sin personas", propio.Find("tbody td strong").TextContent);
+    }
+
+    [Fact]
+    public void Render_WithoutPaginationOrSummary_AllRowsWithoutFooter()
+    {
+        var cut = Render(@<DataTable Items="_personas" PageSize="0" ShowInfo="false">
+                           <PropertyColumn Property="p => p.Nombre" />
+                         </DataTable>);
+
+        Assert.Equal(12, cut.FindAll("tbody tr").Count);
+        Assert.Empty(cut.FindAll("p[role=status]"));
+        Assert.Empty(cut.FindAll("nav"));
+        Assert.False(cut.Find("table").HasAttribute("aria-rowcount"));
+    }
+
+    [Fact]
+    public void ConditionalColumn_WhenRemoved_DisappearsFromTable()
+    {
+        var cut = Render(@<DataTable Items="_personas">@Columnas(true)</DataTable>);
+        Assert.Equal(2, cut.FindAll("thead th").Count);
+
+        cut.FindComponent<DataTable<PersonaDePrueba>>().Render(p => p.Add(x => x.ChildContent, Columnas(false)));
+
+        Assert.Single(cut.FindAll("thead th"));
+    }
+
+    private static RenderFragment Columnas(bool conEmail) =>
+        @<text>
+          <PropertyColumn Property="(PersonaDePrueba p) => p.Nombre" />
+          @if (conEmail)
+          {
+            <PropertyColumn Property="(PersonaDePrueba p) => p.Email" />
+          }
+        </text>;
+
+    // ---------------------------------------------------------------------------------------------------
+    // Sorting
+    // ---------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void Sort_HeaderClick_AscendingThenDescending()
+    {
+        var cut = Render(Tabla(pageSize: 0));
+        var boton = cut.FindAll("thead th button")[2];
+        boton.ShouldHaveClasses("p4b-data-table-sort").ShouldNotHaveClasses("p4b-data-table-sort-asc");
+        Assert.Equal("button", boton.GetAttribute("type"));
+
+        boton.Click();
+
+        var cabecera = cut.FindAll("thead th")[2];
+        cabecera.ShouldHaveAria("sort", "ascending");
+        cut.FindAll("thead th button")[2].ShouldHaveClasses("p4b-data-table-sort", "p4b-data-table-sort-asc");
+        Assert.Equal("Anna", Nombres(cut)[0]);
+        Assert.Equal(new[] { "18", "25", "25" }, Nombres(cut, 2)[..3]);
+        // Stable sort: with the same age, the original order (Jara before Tom).
+        Assert.Equal(new[] { "Jara", "Tom" }, Nombres(cut)[1..3]);
+
+        cut.FindAll("thead th button")[2].Click();
+
+        cut.FindAll("thead th")[2].ShouldHaveAria("sort", "descending");
+        cut.FindAll("thead th button")[2].ShouldHaveClasses("p4b-data-table-sort-desc");
+        Assert.Equal("52", Nombres(cut, 2)[0]);
+        cut.FindAll("thead th")[0].ShouldNotHaveAria("sort");
+    }
+
+    [Fact]
+    public void Sort_Texts_WithCultureIgnoringCaseAndAccents()
+    {
+        // Culture comparison: it is set (in CI the culture is the invariant one).
+        using var _ = new CulturaDePrueba("es-ES");
+        _personas.Add(new(13, "ana", "ana@example.com", 40));
+        var cut = Render(Tabla(pageSize: 0));
+
+        cut.FindAll("thead th button")[0].Click();
+
+        Assert.Equal(new[] { "ana", "Anna", "Antony", "Clark" }, Nombres(cut)[..4]);
+        Assert.Equal(new[] { "Oscar", "Ramón", "Tom", "Tony" }, Nombres(cut)[^4..]);
+    }
+
+    [Fact]
+    public void Sort_OneColumn_RemovesPreviousOrder()
+    {
+        var cut = Render(Tabla(pageSize: 0));
+
+        cut.FindAll("thead th button")[2].Click();
+        cut.FindAll("thead th button")[0].Click();
+
+        cut.FindAll("thead th button")[2].ShouldNotHaveClasses("p4b-data-table-sort-asc");
+        cut.FindAll("thead th")[0].ShouldHaveAria("sort", "ascending");
+        Assert.Empty(cut.FindAll(".p4b-data-table-sort-order"));
+    }
+
+    [Fact]
+    public void Sort_SeveralColumns_AddChangeAndRemoveWithOrderNumber()
+    {
+        var cut = Render(Tabla(pageSize: 0, modo: DataTableSortMode.Multiple));
+
+        cut.FindAll("thead th button")[2].Click(); // Age ascending
+        cut.FindAll("thead th button")[0].Click(); // and then Name
+
+        Assert.Equal(new[] { "Anna", "Jara", "Tom", "Emily", "Tony" }, Nombres(cut)[..5]);
+        var numeros = cut.FindAll(".p4b-data-table-sort-order");
+        Assert.Equal(new[] { "2", "1" }, numeros.Select(n => n.TextContent));
+        Assert.All(numeros, n => n.ShouldHaveAria("hidden", "true"));
+        // aria-sort only on the main column.
+        cut.FindAll("thead th")[2].ShouldHaveAria("sort", "ascending");
+        cut.FindAll("thead th")[0].ShouldNotHaveAria("sort");
+
+        cut.FindAll("thead th button")[2].Click(); // Age descending
+        Assert.Equal(new[] { "Jennifer", "Oscar", "Ramón" }, Nombres(cut)[..3]);
+
+        cut.FindAll("thead th button")[2].Click(); // removes Age
+        Assert.Empty(cut.FindAll(".p4b-data-table-sort-order"));
+        cut.FindAll("thead th")[0].ShouldHaveAria("sort", "ascending");
+        Assert.Equal("Anna", Nombres(cut)[0]);
+    }
+
+    [Fact]
+    public void Sort_InitialAndTemplateColumnWithSortBy()
+    {
+        var cut = Render(@<DataTable Items="_personas" PageSize="3">
+                           <PropertyColumn Property="p => p.Nombre" Sortable="false" />
+                           <TemplateColumn TItem="PersonaDePrueba" Title="Edad" InitialSort="DataTableSortDirection.Descending"
+                                           SortBy="DataTableSort<PersonaDePrueba>.By(p => p.Edad).ThenBy(p => p.Nombre)">@context.Edad</TemplateColumn>
+                           <TemplateColumn TItem="PersonaDePrueba" Title="Sin orden" InitialSort="DataTableSortDirection.Ascending">x</TemplateColumn>
+                         </DataTable>);
+
+        Assert.Empty(cut.FindAll("thead th")[0].QuerySelectorAll("button"));
+        Assert.Empty(cut.FindAll("thead th")[2].QuerySelectorAll("button"));
+        cut.FindAll("thead th")[1].ShouldHaveAria("sort", "descending");
+        // Age descending and, with the same age, name in the same direction (descending).
+        Assert.Equal(new[] { "Ramón", "Oscar", "Jennifer" }, Nombres(cut));
+    }
+
+    [Fact]
+    public void Sort_ReturnsToFirstPageAndAnnounces()
+    {
+        var paginas = new List<int>();
+        var cut = Render(@<DataTable Items="_personas" PageSize="5" CurrentPage="2" CurrentPageChanged="@((int p) => paginas.Add(p))">
+                           <PropertyColumn Property="p => p.Nombre" />
+                         </DataTable>);
+        Assert.Equal("Clark", Nombres(cut)[0]);
+
+        cut.Find("thead button").Click();
+
+        Assert.Equal(new[] { 1 }, paginas);
+        Assert.Equal("Anna", Nombres(cut)[0]);
+    }
+
+    // ---------------------------------------------------------------------------------------------------
+    // Search and filters
+    // ---------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void Search_IgnoringCaseAndAccents_FiltersAndUpdatesSummary()
+    {
+        using var _ = new CulturaDePrueba("es-ES");
+        var textos = new List<string>();
+        var cut = Render(@<DataTable Items="_personas" PageSize="5" ShowSearch="true" Debounce="TimeSpan.Zero"
+                                     SearchTextChanged="@((string t) => textos.Add(t))">
+                           <PropertyColumn Property="p => p.Nombre" />
+                           <PropertyColumn Property="p => p.Email" />
+                         </DataTable>);
+        var campo = cut.Find("input[type=search]");
+        campo.ShouldHaveAria("label", "Buscar en la tabla");
+        Assert.Equal("Buscar…", campo.GetAttribute("placeholder"));
+        campo.ShouldHaveClasses("form-control", "search-input", "form-control-sm").ShouldNotHaveClasses("rounded-pill");
+        Assert.Equal(cut.Find("table").Id, campo.GetAttribute("aria-controls"));
+
+        campo.Input("RAMON");
+
+        Assert.Equal(new[] { "Ramón" }, Nombres(cut));
+        Assert.Equal("1 a 1 de 1 elementos", cut.Find("p[role=status]").TextContent.Trim());
+        Assert.Equal(new[] { "RAMON" }, textos);
+
+        cut.Find("input[type=search]").Input("example.com");
+        Assert.Equal(5, cut.FindAll("tbody tr").Count);
+        Assert.Equal("1 a 5 de 12 elementos", cut.Find("p[role=status]").TextContent.Trim());
+    }
+
+    [Fact]
+    public void Search_NoResults_NoMatchesMessage()
+    {
+        var cut = Render(Tabla(buscar: true));
+
+        cut.Find("input[type=search]").Input("zzz");
+
+        var celda = cut.Find("tbody td");
+        Assert.Equal("No se han encontrado resultados.", celda.TextContent.Trim());
+        Assert.Equal("3", celda.GetAttribute("colspan"));
+        Assert.Empty(cut.FindAll("nav"));
+    }
+
+    [Fact]
+    public void Search_Escape_ClearsSearch()
+    {
+        var cut = Render(Tabla(buscar: true));
+        cut.Find("input[type=search]").Input("anna");
+        Assert.Single(cut.FindAll("tbody tr"));
+
+        cut.Find("input[type=search]").KeyDown(Key.Escape);
+
+        Assert.Equal(5, cut.FindAll("tbody tr").Count);
+        Assert.Equal("", cut.Find("input[type=search]").GetAttribute("value"));
+    }
+
+    [Fact]
+    public void Search_WithDelay_AppliesAfterPauseOrEnter()
+    {
+        var tiempo = new TiempoDePrueba();
+        Services.AddSingleton<TimeProvider>(tiempo);
+        var cut = Render(@<DataTable Items="_personas" ShowSearch="true">
+                           <PropertyColumn Property="p => p.Nombre" />
+                         </DataTable>);
+
+        cut.Find("input[type=search]").Input("to");
+        Assert.Equal(10, cut.FindAll("tbody tr").Count);
+
+        tiempo.Avanzar(TimeSpan.FromMilliseconds(300));
+        cut.WaitForAssertion(() => Assert.Equal(new[] { "Tony", "Tom", "Antony" }, Nombres(cut)));
+
+        // The continuation of the previous wait runs on another thread and may still have the dispatcher busy: then the
+        // following events are queued and the render arrives later, so it is awaited here too.
+        cut.Find("input[type=search]").Input("tom");
+        cut.Find("form").Submit();
+        cut.WaitForAssertion(() => Assert.Equal(new[] { "Tom" }, Nombres(cut)));
+    }
+
+    [Fact]
+    public void Search_TemplateColumn_OnlyWithSearchValueNotInExcludedColumns()
+    {
+        var cut = Render(@<DataTable Items="_personas" ShowSearch="true" Debounce="TimeSpan.Zero">
+                           <PropertyColumn Property="p => p.Nombre" Searchable="false" />
+                           <TemplateColumn TItem="PersonaDePrueba" Title="Correo" SearchValue="p => p.Email">@context.Email</TemplateColumn>
+                           <TemplateColumn TItem="PersonaDePrueba" Title="Edad">@context.Edad</TemplateColumn>
+                         </DataTable>);
+
+        cut.Find("input[type=search]").Input("anna");
+        Assert.Equal(new[] { "Anna" }, Nombres(cut));
+
+        cut.Find("input[type=search]").Input("Clark");
+        Assert.Equal(new[] { "Clark" }, Nombres(cut)); // by email, not by name
+
+        cut.Find("input[type=search]").Input("52");
+        Assert.Equal("No se han encontrado resultados.", cut.Find("tbody td").TextContent.Trim());
+    }
+
+    [Fact]
+    public void Search_BoundSearchText_FiltersFromOutside()
+    {
+        var cut = Render(@<DataTable Items="_personas" SearchText="oscar">
+                           <PropertyColumn Property="p => p.Nombre" />
+                         </DataTable>);
+
+        Assert.Equal(new[] { "Oscar" }, Nombres(cut));
+    }
+
+    [Fact]
+    public void Filter_ByColumn_FilterRowWithLabelAndEscape()
+    {
+        var cut = Render(@<DataTable Items="_personas" PageSize="0" Debounce="TimeSpan.Zero">
+                           <PropertyColumn Property="p => p.Nombre" />
+                           <PropertyColumn Property="p => p.Edad" Filterable="true" FilterPlaceholder="Años" />
+                         </DataTable>);
+        var filas = cut.FindAll("thead tr");
+        Assert.Equal(2, filas.Count);
+        var filtro = cut.Find("thead input[type=search]");
+        filtro.ShouldHaveAria("label", "Filtrar por Edad").ShouldHaveClasses("form-control", "form-control-sm");
+        Assert.Equal("Años", filtro.GetAttribute("placeholder"));
+        Assert.Empty(filas[1].Children[0].Children);
+
+        filtro.Input("39");
+        Assert.Equal(new[] { "Clark", "Michael", "Antony" }, Nombres(cut));
+
+        cut.Find("thead input[type=search]").KeyDown(Key.Escape);
+        Assert.Equal(12, cut.FindAll("tbody tr").Count);
+    }
+
+    // ---------------------------------------------------------------------------------------------------
+    // Pagination
+    // ---------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void Paginate_PageClick_RowsSummaryAriaAndAnnouncement()
+    {
+        var paginas = new List<int>();
+        var cut = Render(@<DataTable Items="_personas" PageSize="5" CurrentPageChanged="@((int p) => paginas.Add(p))">
+                           <PropertyColumn Property="p => p.Nombre" />
+                         </DataTable>);
+        var tabla = cut.Find("table");
+        Assert.Equal("13", tabla.GetAttribute("aria-rowcount"));
+        Assert.Equal("1", cut.Find("thead tr").GetAttribute("aria-rowindex"));
+        Assert.Equal("2", cut.Find("tbody tr").GetAttribute("aria-rowindex"));
+        cut.Find("nav").ShouldHaveAria("controls", tabla.Id!);
+        cut.Find("nav ul").ShouldHaveClasses("pagination", "mb-0");
+
+        cut.FindAll("nav button").Single(b => b.TextContent == "2").Click();
+
+        Assert.Equal(new[] { 2 }, paginas);
+        Assert.Equal(new[] { "Clark", "Jennifer", "Tony", "Tom", "Michael" }, Nombres(cut));
+        Assert.Equal("6 a 10 de 12 elementos", cut.Find("p[role=status]").TextContent.Trim());
+        Assert.Equal("7", cut.Find("tbody tr").GetAttribute("aria-rowindex"));
+        cut.FindAll("nav button").Single(b => b.TextContent == "2").ShouldHaveAria("current", "page");
+    }
+
+    [Fact]
+    public void Paginate_BoundCurrentPage_ShowsPageAndAdjustsIfOver()
+    {
+        var cut = Render(@<DataTable Items="_personas" PageSize="5" CurrentPage="3" ShowSearch="true" Debounce="TimeSpan.Zero">
+                           <PropertyColumn Property="p => p.Nombre" />
+                         </DataTable>);
+        Assert.Equal(new[] { "Antony", "Ramón" }, Nombres(cut));
+
+        cut.FindComponent<DataTable<PersonaDePrueba>>().Render(p => p.Add(x => x.CurrentPage, 9));
+
+        // Out of range: the last page.
+        Assert.Equal(new[] { "Antony", "Ramón" }, Nombres(cut));
+    }
+
+    [Fact]
+    public void Paginate_ShowAll_AllRowsAndShowLess()
+    {
+        var cut = Render(@<DataTable Items="_personas" PageSize="5" ShowViewAll="true">
+                           <PropertyColumn Property="p => p.Nombre" />
+                         </DataTable>);
+        var boton = cut.Find("p[role=status] button");
+        boton.ShouldHaveClasses("btn", "btn-link", "p-0", "fw-semibold");
+        Assert.Equal("Ver todo", boton.TextContent);
+
+        boton.Click();
+
+        Assert.Equal(12, cut.FindAll("tbody tr").Count);
+        Assert.Empty(cut.FindAll("nav"));
+        Assert.Equal("Ver menos", cut.Find("p[role=status] button").TextContent);
+        Assert.False(cut.Find("table").HasAttribute("aria-rowcount"));
+
+        cut.Find("p[role=status] button").Click();
+        Assert.Equal(5, cut.FindAll("tbody tr").Count);
+    }
+
+    [Fact]
+    public void Paginate_OwnTemplate_PreviousNextWithContext()
+    {
+        DataTablePagerContext? contexto = null;
+        var cut = Render(@<DataTable Items="_personas" PageSize="5">
+                           <PagerContent>
+                             @{ contexto = context; }
+                             <span class="info">@context.InfoText</span>
+                             <button class="anterior" disabled="@(!context.CanGoPrevious)" @onclick="context.PreviousAsync">Anterior</button>
+                             <button class="siguiente" disabled="@(!context.CanGoNext)" @onclick="context.NextAsync">Siguiente</button>
+                           </PagerContent>
+                           <ChildContent><PropertyColumn Property="p => p.Nombre" /></ChildContent>
+                         </DataTable>);
+        Assert.Empty(cut.FindAll("nav"));
+        Assert.Equal(3, contexto!.TotalPages);
+        Assert.Null(contexto.PageHref(2));
+        Assert.True(contexto.IsInteractive);
+        Assert.True(cut.Find("button.anterior").HasAttribute("disabled"));
+
+        cut.Find("button.siguiente").Click();
+        cut.Find("button.siguiente").Click();
+
+        Assert.Equal("11 a 12 de 12 elementos", cut.Find("span.info").TextContent);
+        Assert.True(cut.Find("button.siguiente").HasAttribute("disabled"));
+        Assert.Equal((3, 11, 12, 12), (contexto.CurrentPage, contexto.FirstItem, contexto.LastItem, contexto.TotalItemCount));
+
+        cut.Find("button.anterior").Click();
+        Assert.Equal("Clark", Nombres(cut)[0]);
+    }
+
+    [Fact]
+    public async Task GoToPageAsync_OutOfRange_DoesNothing()
+    {
+        var cut = Render(Tabla());
+        var tabla = cut.FindComponent<DataTable<PersonaDePrueba>>();
+
+        await tabla.InvokeAsync(() => tabla.Instance.GoToPageAsync(7));
+        Assert.Equal("Anna", Nombres(cut)[0]);
+
+        await tabla.InvokeAsync(() => tabla.Instance.GoToPageAsync(3));
+        Assert.Equal("Antony", Nombres(cut)[0]);
+        Assert.Equal(12, tabla.Instance.TotalItemCount);
+    }
+
+    [Fact]
+    public async Task RefreshDataAsync_AfterChangingList_ReadsAgain()
+    {
+        var cut = Render(Tabla(pageSize: 0));
+        _personas.RemoveAt(0);
+        Assert.Equal(12, cut.FindAll("tbody tr").Count);
+
+        var tabla = cut.FindComponent<DataTable<PersonaDePrueba>>();
+        await tabla.InvokeAsync(tabla.Instance.RefreshDataAsync);
+
+        Assert.Equal(11, cut.FindAll("tbody tr").Count);
+    }
+
+    // ---------------------------------------------------------------------------------------------------
+    // IQueryable of a provider and virtualization
+    // ---------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void Query_SortSearchAndPageWithExpressions()
+    {
+        var consulta = new ConsultaDePrueba<PersonaDePrueba>(_personas);
+        var cut = Render(@<DataTable Items="consulta" PageSize="2" ShowSearch="true" Debounce="TimeSpan.Zero">
+                           <PropertyColumn Property="p => p.Nombre" />
+                           <PropertyColumn Property="p => p.Edad" InitialSort="DataTableSortDirection.Descending" />
+                         </DataTable>);
+        Assert.Equal(new[] { "Oscar", "Jennifer" }, Nombres(cut));
+        Assert.Equal("1 a 2 de 12 elementos", cut.Find("p[role=status]").TextContent.Trim());
+
+        // In the query, Contains is case-sensitive (the provider decides) and Age (int) is not searched.
+        cut.Find("input[type=search]").Input("on");
+        Assert.Equal(new[] { "Antony", "Tony" }, Nombres(cut).Order(StringComparer.Ordinal).ToArray());
+        cut.Find("input[type=search]").Input("ON");
+        Assert.Equal("No se han encontrado resultados.", cut.Find("tbody td").TextContent.Trim());
+    }
+
+    [Fact]
+    public void Virtualize_LongList_RendersWithVirtualizeWithoutPagination()
+    {
+        var muchas = Enumerable.Range(1, 1000).Select(i => new PersonaDePrueba(i, $"Persona {i}", $"p{i}@example.com", i % 90)).ToList();
+        var cut = Render(@<DataTable Items="muchas" Virtualize="true" ItemSize="37" PageSize="5" ShowSearch="true" Debounce="TimeSpan.Zero">
+                           <PropertyColumn Property="p => p.Nombre" />
+                         </DataTable>);
+
+        cut.WaitForAssertion(() => Assert.True(cut.FindAll("tbody tr").Count > 5));
+        Assert.Empty(cut.FindAll("nav"));
+        Assert.False(cut.Find("table").HasAttribute("aria-rowcount"));
+        Assert.Equal("1 a 1000 de 1000 elementos", cut.Find("p[role=status]").TextContent.Trim());
+
+        cut.Find("input[type=search]").Input("Persona 99");
+        cut.WaitForAssertion(() => Assert.Equal("1 a 11 de 11 elementos", cut.Find("p[role=status]").TextContent.Trim()));
+    }
+
+    // ---------------------------------------------------------------------------------------------------
+    // CSP and theme
+    // ---------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void Render_WithoutVirtualize_DoesNotGenerateStyleAttributes()
+    {
+        var cut = Render(@<DataTable Items="_personas" Selectable="true" ShowSearch="true" ShowViewAll="true">
+                           <PropertyColumn Property="p => p.Nombre" Filterable="true" />
+                         </DataTable>);
+
+        Assert.Empty(cut.FindAll("[style]"));
+    }
+
+    [Fact]
+    public void Render_PhoenixTheme_PhoenixUtilities()
+    {
+        Services.AddPh4Blazor().AddPhoenixTheme();
+
+        var cut = Render(@<DataTable Items="_personas" Selectable="true" ShowViewAll="true">
+                           <PropertyColumn Property="p => p.Nombre" />
+                         </DataTable>);
+
+        cut.Find("table").ShouldHaveClasses("table", "table-sm", "fs-9", "mb-0");
+        cut.Find("table").ParentElement!.ShouldHaveClasses("table-responsive", "scrollbar");
+        cut.FindAll("thead th")[1].ShouldHaveClasses("align-middle", "white-space-nowrap");
+        cut.Find("thead th").ShouldHaveClasses("p4b-data-table-check", "fs-9", "ps-0");
+        cut.Find("thead .form-check").ShouldHaveClasses("form-check", "mb-0", "fs-8");
+        cut.Find("p[role=status]").ShouldHaveClasses("mb-0", "fs-9");
+    }
+}

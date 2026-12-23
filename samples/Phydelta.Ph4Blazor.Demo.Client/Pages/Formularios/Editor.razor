@@ -1,0 +1,108 @@
+@page "/formularios/editor"
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@using Phydelta.Ph4Blazor.Integrations.Editor
+@inject IStringLocalizer<Editor> Localizador
+
+@* TinyMCE with the options of the reference template, plus validation, the configurable toolbar and the read-only
+   mode of issue #35. Without @rendermode: the mode is chosen by the header selector (App.razor). In Static SSR each
+   editor is a <textarea> with the HTML that is sent with the form. TinyMCE is in
+   Phydelta.Ph4Blazor.Demo/wwwroot/lib/tinymce (no CDN). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<EditForm Model="_articulo" FormName="editor" OnValidSubmit="Enviar">
+  <DataAnnotationsValidator />
+
+  <Ejemplo Titulo="@T["EjemploSencillo"]" Codigo="@CodigoEjemplo">
+    <Descripcion>@T.Html("EjemploSencilloDescripcion")</Descripcion>
+    <ChildContent>
+      <TinyMceEditor @bind-Value="_articulo.Contenido" Height="50vh" AriaLabel="@T["AriaContenido"]" />
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploEnUnFormulario"]" Codigo="@CodigoFormulario">
+    <Descripcion>@T.Html("EjemploEnUnFormularioDescripcion")</Descripcion>
+    <ChildContent>
+      <FormField Label="@T["Resumen"]" Help="@T["AyudaResumen"]">
+        <TinyMceEditor @bind-Value="_articulo.Resumen" Height="220px" Immediate="true" Placeholder="@T["EscribeResumen"]" />
+      </FormField>
+      <p class="mb-0 small text-body-tertiary">HTML: <code>@(_articulo.Resumen ?? T["Vacio"])</code></p>
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploBarraConfigurable"]" Codigo="@CodigoBarra">
+    <Descripcion>@T.Html("EjemploBarraConfigurableDescripcion")</Descripcion>
+    <ChildContent>
+      <TinyMceEditor @bind-Value="_articulo.Notas" Height="320px" AriaLabel="@T["AriaNotas"]"
+                     Toolbar="undo redo | blocks | bold italic | bullist numlist | table code | removeformat"
+                     Plugins="lists link table code wordcount" ShowMenuBar="true" MenuBar="edit insert format table"
+                     ShowStatusBar="true" />
+    </ChildContent>
+  </Ejemplo>
+
+  <Ejemplo Titulo="@T["EjemploSoloLectura"]" Codigo="@CodigoSoloLectura">
+    <Descripcion>@T.Html("EjemploSoloLecturaDescripcion")</Descripcion>
+    <ChildContent>
+      <TinyMceEditor @bind-Value="_articulo.Condiciones" Height="160px" ReadOnly="_soloLectura" Toolbar="bold italic | link"
+                     AriaLabel="@T["AriaCondiciones"]" />
+      <Button Color="Color.Secondary" Variant="ButtonVariant.Neutral" Size="Size.Small" Class="mt-3"
+              OnClick="() => _soloLectura = !_soloLectura">
+        @T[_soloLectura ? "PermitirEditar" : "SoloLectura"]
+      </Button>
+    </ChildContent>
+  </Ejemplo>
+
+  <Button Type="ButtonType.Submit" Color="Color.Primary">@T["Enviar"]</Button>
+  @if (_enviado)
+  {
+    <p class="mt-3" role="status">@T["Enviado", _articulo.Resumen?.Length ?? 0, _articulo.Contenido?.Length ?? 0]</p>
+  }
+</EditForm>
+
+<TablaDeParametros Tipo="typeof(TinyMceEditor)" />
+
+@code {
+    private const string CodigoEjemplo = """<TinyMceEditor @bind-Value="article.Content" Height="50vh" />""";
+
+    private const string CodigoFormulario = """
+        <EditForm Model="article" FormName="editor" OnValidSubmit="SendAsync">
+          <DataAnnotationsValidator />
+          <FormField Label="Summary" Help="Required.">
+            <TinyMceEditor @bind-Value="article.Summary" Height="220px" Immediate="true" Placeholder="Write a summary…" />
+          </FormField>
+        </EditForm>
+        """;
+
+    private const string CodigoBarra = """
+        <TinyMceEditor @bind-Value="article.Notes" Height="320px"
+                       Toolbar="undo redo | blocks | bold italic | bullist numlist | table code | removeformat"
+                       Plugins="lists link table code wordcount" ShowMenuBar="true" MenuBar="edit insert format table"
+                       ShowStatusBar="true" />
+        """;
+
+    private const string CodigoSoloLectura = """<TinyMceEditor @bind-Value="article.Terms" ReadOnly="readOnly" Toolbar="bold italic | link" />""";
+
+    [SupplyParameterFromForm(FormName = "editor")]
+    private ArticuloDelEditor? Input { get; set; }
+
+    private ArticuloDelEditor _articulo = new();
+    private bool _soloLectura = true;
+    private bool _enviado;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    protected override void OnInitialized()
+    {
+        _articulo = Input ??= new();
+        _articulo.Contenido ??= $"<p>{T["ContenidoInicial"]}</p>";
+        _articulo.Notas ??= $"<h2>{T["NotasTitulo"]}</h2><p>{T["NotasTexto"]}</p><ul><li>{T["NotasMenus"]}</li><li>{T["NotasBarra"]}</li></ul>";
+        _articulo.Condiciones ??= $"<p>{T["CondicionesInicial"]}</p>";
+    }
+
+    private void Enviar() => _enviado = true;
+}

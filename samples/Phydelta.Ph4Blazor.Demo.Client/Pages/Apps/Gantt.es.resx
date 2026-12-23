@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Gantt · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Diagrama de Gantt</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>&lt;code&gt;GanttChart&lt;/code&gt; del paquete opcional &lt;code&gt;Phydelta.Ph4Blazor.Integrations.Gantt&lt;/code&gt;, sobre DHTMLX Gantt Community Edition. Arrastra las barras y su progreso, dibuja enlaces entre tareas, haz doble clic en una tarea para ver su detalle y en un enlace para quitarlo. Los datos son ficticios y relativos a hoy.</value>
+  </data>
+  <data name="TituloPrincipal" xml:space="preserve">
+    <value>Plan de lanzamiento</value>
+  </data>
+  <data name="DescripcionPrincipal" xml:space="preserve">
+    <value>&lt;code&gt;@bind-Scale&lt;/code&gt; mantiene la escala sincronizada con la barra de herramientas. &lt;code&gt;OnTaskChange&lt;/code&gt; puede cancelar un cambio: aquí una tarea no puede empezar más de 30 días antes de hoy. Los enlaces se pueden dibujar porque hay un manejador de &lt;code&gt;OnLinkAdd&lt;/code&gt;; &lt;code&gt;OnLinkDoubleClick&lt;/code&gt; quita uno y llama a &lt;code&gt;RefreshAsync()&lt;/code&gt;. &lt;code&gt;OnTaskOpen&lt;/code&gt; (doble clic en una tarea) abre un &lt;code&gt;Modal&lt;/code&gt; con su detalle.</value>
+  </data>
+  <data name="UltimoCambio" xml:space="preserve">
+    <value>Último cambio: {0}</value>
+  </data>
+  <data name="Estado" xml:space="preserve">
+    <value>Enlaces: {0} · Escala: {1}</value>
+  </data>
+  <data name="Movida" xml:space="preserve">
+    <value>movida</value>
+  </data>
+  <data name="Redimensionada" xml:space="preserve">
+    <value>redimensionada</value>
+  </data>
+  <data name="ProgresoCambiado" xml:space="preserve">
+    <value>progreso</value>
+  </data>
+  <data name="CambioDeTarea" xml:space="preserve">
+    <value>«{0}» {1}: {2}</value>
+  </data>
+  <data name="UltimoCancelado" xml:space="preserve">
+    <value>«{0}» no puede empezar antes de {1}: cancelado</value>
+  </data>
+  <data name="EnlaceAnadido" xml:space="preserve">
+    <value>enlace añadido: «{0}» → «{1}»</value>
+  </data>
+  <data name="EnlaceQuitado" xml:space="preserve">
+    <value>enlace quitado: «{0}» → «{1}»</value>
+  </data>
+  <data name="OtrosEjemplos" xml:space="preserve">
+    <value>Otros ejemplos</value>
+  </data>
+  <data name="TituloSoloLectura" xml:space="preserve">
+    <value>Solo lectura, sin barra de herramientas</value>
+  </data>
+  <data name="DescripcionSoloLectura" xml:space="preserve">
+    <value>&lt;code&gt;ReadOnly&lt;/code&gt; impide arrastrar, &lt;code&gt;ShowToolbar&lt;/code&gt; oculta la barra de herramientas, &lt;code&gt;ShowGrid&lt;/code&gt; oculta la columna de nombres y &lt;code&gt;Scale&lt;/code&gt; fija la escala inicial (aquí, meses).</value>
+  </data>
+  <data name="TituloEscalas" xml:space="preserve">
+    <value>Escalas limitadas</value>
+  </data>
+  <data name="DescripcionEscalas" xml:space="preserve">
+    <value>&lt;code&gt;Scales&lt;/code&gt; elige qué escalas ofrece la barra de herramientas y en qué orden: aquí solo semanas y meses.</value>
+  </data>
+  <data name="Notas" xml:space="preserve">
+    <value>Notas</value>
+  </data>
+  <data name="NotaDependencias" xml:space="preserve">
+    <value>Los enlaces solo se dibujan: la Community Edition no replanifica las tareas cuando una se mueve, y &lt;code&gt;Lag&lt;/code&gt; no se aplica.</value>
+  </data>
+  <data name="NotaCsp" xml:space="preserve">
+    <value>DHTMLX pone estilos en línea en sus elementos, así que la Content Security Policy debe permitir &lt;code&gt;style-src-attr 'unsafe-inline'&lt;/code&gt; (ver las notas de CSP de la documentación).</value>
+  </data>
+  <data name="NotaStaticSsr" xml:space="preserve">
+    <value>Sin interactividad (Static SSR) el diagrama no arranca DHTMLX: muestra una tabla con las tareas en orden de árbol.</value>
+  </data>
+  <data name="Inicio" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="Fin" xml:space="preserve">
+    <value>Fin</value>
+  </data>
+  <data name="Duracion" xml:space="preserve">
+    <value>Duración</value>
+  </data>
+  <data name="DuracionDias" xml:space="preserve">
+    <value>{0} días</value>
+  </data>
+  <data name="Progreso" xml:space="preserve">
+    <value>Progreso</value>
+  </data>
+  <data name="Cerrar" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="EscalaDia" xml:space="preserve">
+    <value>día</value>
+  </data>
+  <data name="EscalaSemana" xml:space="preserve">
+    <value>semana</value>
+  </data>
+  <data name="EscalaMes" xml:space="preserve">
+    <value>mes</value>
+  </data>
+  <data name="EscalaTrimestre" xml:space="preserve">
+    <value>trimestre</value>
+  </data>
+  <data name="EscalaAnio" xml:space="preserve">
+    <value>año</value>
+  </data>
+  <data name="TareaDiseno" xml:space="preserve">
+    <value>Diseño</value>
+  </data>
+  <data name="TareaMaquetas" xml:space="preserve">
+    <value>Maquetas de la home</value>
+  </data>
+  <data name="TareaSistemaDeDiseno" xml:space="preserve">
+    <value>Sistema de diseño</value>
+  </data>
+  <data name="TareaAprobacionLegal" xml:space="preserve">
+    <value>Aprobación legal</value>
+  </data>
+  <data name="TareaDesarrollo" xml:space="preserve">
+    <value>Desarrollo</value>
+  </data>
+  <data name="TareaPlantillas" xml:space="preserve">
+    <value>Plantillas y componentes</value>
+  </data>
+  <data name="TareaFormulario" xml:space="preserve">
+    <value>Formulario de contacto</value>
+  </data>
+  <data name="TareaBlog" xml:space="preserve">
+    <value>Blog y noticias</value>
+  </data>
+  <data name="TareaLanzamiento" xml:space="preserve">
+    <value>Lanzamiento</value>
+  </data>
+  <data name="TareaAccesibilidad" xml:space="preserve">
+    <value>Pruebas de accesibilidad</value>
+  </data>
+  <data name="TareaPublicacion" xml:space="preserve">
+    <value>Publicación en producción</value>
+  </data>
+  <data name="TareaComunicacion" xml:space="preserve">
+    <value>Comunicación de la campaña</value>
+  </data>
+  <data name="HitoRevision" xml:space="preserve">
+    <value>Versión para revisar</value>
+  </data>
+  <data name="HitoSalida" xml:space="preserve">
+    <value>Salida en vivo</value>
+  </data>
+</root>

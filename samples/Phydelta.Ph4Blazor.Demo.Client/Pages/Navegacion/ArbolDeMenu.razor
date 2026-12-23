@@ -1,0 +1,67 @@
+@* Renders a NavMenu as a nested list and marks the active route of the current URL (the one Ph4Layout calculates). *@
+@implements IDisposable
+@inject NavigationManager Navigation
+@inject IStringLocalizer<ArbolDeMenu> Localizador
+
+<div class="row g-4">
+  @foreach (var seccion in Menu.Sections)
+  {
+    <div class="col-12 col-md-6 col-xl-4">
+      <h3 class="h6 text-uppercase text-body-tertiary">@(seccion.Label ?? T["SinEtiqueta"])</h3>
+      @Lista(seccion.Items)
+    </div>
+  }
+</div>
+
+@code {
+    private IReadOnlyList<NavMenuItem> _ruta = [];
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    [Parameter, EditorRequired] public NavMenu Menu { get; set; } = NavMenu.Empty;
+
+    protected override void OnInitialized() => Navigation.LocationChanged += AlCambiarDeUrl;
+
+    protected override void OnParametersSet() => _ruta = Menu.FindActivePath(Navigation.Uri, Navigation.BaseUri);
+
+    private void AlCambiarDeUrl(object? sender, LocationChangedEventArgs e)
+    {
+        _ruta = Menu.FindActivePath(Navigation.Uri, Navigation.BaseUri);
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    private RenderFragment Lista(IReadOnlyList<NavMenuItem> elementos) => @<ul class="list-unstyled ps-3 mb-2">
+      @foreach (var elemento in elementos)
+      {
+        var activo = _ruta.Count > 0 && ReferenceEquals(_ruta[^1], elemento);
+        var enRuta = _ruta.Contains(elemento);
+        <li class="py-1">
+          @if (elemento.Icon is not null)
+          {
+            <span class="me-1">@elemento.Icon</span>
+          }
+          @if (elemento.Href is not null)
+          {
+            <a href="@elemento.Href" class="@(activo ? "fw-bold" : enRuta ? "fw-semibold" : null)"
+               aria-current="@(activo ? "page" : null)">@elemento.Title</a>
+          }
+          else
+          {
+            <span class="@(enRuta ? "fw-semibold text-primary" : "text-body-secondary")">@elemento.Title</span>
+          }
+          @if (elemento.Badge is not null)
+          {
+            <Badge Variant="BadgeVariant.Soft" Color="elemento.BadgeColor" Class="ms-1">@elemento.Badge</Badge>
+          }
+          @if (elemento.HasChildren)
+          {
+            @Lista(elemento.Children)
+          }
+        </li>
+      }
+    </ul>;
+
+    public void Dispose() => Navigation.LocationChanged -= AlCambiarDeUrl;
+}

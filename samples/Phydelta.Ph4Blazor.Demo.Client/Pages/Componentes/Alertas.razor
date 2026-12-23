@@ -1,0 +1,159 @@
+@page "/componentes/alertas"
+@inject IStringLocalizer<Alertas> Localizador
+
+@* Auto: closing the alerts needs interactivity. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<Ejemplo Titulo="@T["VarianteSuave"]" Codigo="@CodigoSuave">
+  @foreach (var color in Colores)
+  {
+    <Alert Variant="AlertVariant.Subtle" Color="color">@T["Alerta", NombreDelColor(color)]</Alert>
+  }
+</Ejemplo>
+
+<Ejemplo Titulo="@T["VarianteBorde"]" Codigo="@CodigoBorde">
+  @foreach (var color in Colores)
+  {
+    <Alert Variant="AlertVariant.Outline" Color="color">@T["Alerta", NombreDelColor(color)]</Alert>
+  }
+</Ejemplo>
+
+<Ejemplo Titulo="@T["VarianteNeutra"]" Codigo="@CodigoNeutra">
+  @foreach (var color in Colores)
+  {
+    <Alert Variant="AlertVariant.Neutral" Color="color">@T["Alerta", NombreDelColor(color)]</Alert>
+  }
+</Ejemplo>
+
+<Ejemplo Titulo="@T["VarianteSolida"]" Codigo="@CodigoSolida">
+  @foreach (var color in Colores)
+  {
+    <Alert Variant="AlertVariant.Solid" Color="color">@T["Alerta", NombreDelColor(color)]</Alert>
+  }
+</Ejemplo>
+
+<Ejemplo Titulo="@T["AlertasConIcono"]" Codigo="@CodigoIcono">
+  <Alert Variant="AlertVariant.Outline" Color="Color.Warning" Dismissible="true">
+    <IconStart><Icon Source='@FontAwesomeIcons.Solid("circle-info")' /></IconStart>
+    <ChildContent><p class="mb-0">@T["AlertaPrimariaIcono"]</p></ChildContent>
+  </Alert>
+  <Alert Variant="AlertVariant.Outline" Color="Color.Success" Dismissible="true">
+    <IconStart><Icon Source='@FontAwesomeIcons.Solid("circle-check")' /></IconStart>
+    <ChildContent><p class="mb-0">@T["AlertaPrimariaIcono"]</p></ChildContent>
+  </Alert>
+  <Alert Variant="AlertVariant.Outline" Color="Color.Danger" Dismissible="true">
+    <IconStart><Icon Source='@FontAwesomeIcons.Solid("circle-xmark")' /></IconStart>
+    <ChildContent><p class="mb-0">@T["AlertaPeligroIcono"]</p></ChildContent>
+  </Alert>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["ContenidoAdicional"]" Codigo="@CodigoContenido">
+  <Alert Color="Color.Success">
+    <HeadingContent>@T["ExitoTitulo"]</HeadingContent>
+    <ChildContent>
+      <p>
+        @T["ContenidoAdicionalTexto"]
+      </p>
+      <hr class="bg-body-tertiary" />
+      <p class="mb-0">@T["ContenidoAdicionalMargenes"]</p>
+    </ChildContent>
+  </Alert>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Cerrar"]" Codigo="@CodigoCerrar">
+  <Descripcion>
+    @T.Html("CerrarDescripcion", _cerradas)
+  </Descripcion>
+  <ChildContent>
+    @if (_visible)
+    {
+      <Alert @key="_version" Color="Color.Warning" Dismissible="true" OnHidden="() => { _cerradas++; _visible = false; }">
+        @T.Html("AvisoCerrar")
+      </Alert>
+    }
+    else
+    {
+      <Button Variant="ButtonVariant.Neutral" Color="Color.Secondary" OnClick="Mostrar">@T["MostrarOtraVez"]</Button>
+    }
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Alert)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private static readonly Color[] Colores =
+        [Color.Primary, Color.Secondary, Color.Success, Color.Danger, Color.Warning, Color.Info];
+
+    private const string CodigoSuave = """
+        <Alert Variant="AlertVariant.Subtle" Color="Color.Primary">A simple primary alert—check it out!</Alert>
+        """;
+
+    private const string CodigoBorde = """
+        <Alert Variant="AlertVariant.Outline" Color="Color.Primary">A simple primary alert—check it out!</Alert>
+        """;
+
+    private const string CodigoNeutra = """
+        <Alert Variant="AlertVariant.Neutral" Color="Color.Primary">A simple primary alert—check it out!</Alert>
+        """;
+
+    private const string CodigoSolida = """
+        <Alert Variant="AlertVariant.Solid" Color="Color.Primary">A simple primary alert—check it out!</Alert>
+        """;
+
+    private const string CodigoContenido = """
+        <Alert Color="Color.Success">
+          <HeadingContent>Well done!</HeadingContent>
+          <ChildContent>
+            <p>Aww yeah, you successfully read this important alert message. This example text is going to run a bit longer so that you can see how spacing within an alert works with this kind of content.</p>
+            <hr class="bg-body-tertiary" />
+            <p class="mb-0">Whenever you need to, be sure to use margin utilities to keep things nice and tidy.</p>
+          </ChildContent>
+        </Alert>
+        """;
+
+    private const string CodigoCerrar = """
+        <Alert Color="Color.Warning" Dismissible="true" OnHidden="OnClose">…</Alert>
+
+        @code {
+            private void OnClose()
+            {
+                // The alert was dismissed.
+            }
+        }
+        """;
+
+    private const string CodigoIcono = """
+        <Alert Variant="AlertVariant.Outline" Color="Color.Warning" Dismissible="true">
+          <IconStart><Icon Source='@FontAwesomeIcons.Solid("circle-info")' /></IconStart>
+          <ChildContent><p class="mb-0">A simple primary alert—check it out!</p></ChildContent>
+        </Alert>
+        """;
+
+    private int _cerradas;
+    private bool _visible = true;
+    private int _version;
+
+    private string NombreDelColor(Color color) => color switch
+    {
+        _ when color == Color.Primary => T["ColorPrimary"],
+        _ when color == Color.Secondary => T["ColorSecondary"],
+        _ when color == Color.Success => T["ColorSuccess"],
+        _ when color == Color.Danger => T["ColorDanger"],
+        _ when color == Color.Warning => T["ColorWarning"],
+        _ => T["ColorInfo"],
+    };
+
+    private void Mostrar()
+    {
+        _version++;
+        _visible = true;
+    }
+}

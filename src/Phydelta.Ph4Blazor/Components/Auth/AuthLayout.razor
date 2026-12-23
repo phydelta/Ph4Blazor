@@ -1,0 +1,89 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<CascadingValue Value="_context">
+  <main @attributes="AdditionalAttributes" id="@(Id ?? "top")" class="@CombineClass(StyleProvider.LayoutMain())"
+        style="@CombineStyle((string?)null)">
+    <div class="@StyleProvider.AuthContainer(Variant)">
+      @switch (Variant)
+      {
+        case AuthLayoutVariant.Card:
+          if (BackgroundImage is not null)
+          {
+            <div class="@StyleProvider.AuthBackground(overlay: true)" style="@BackgroundStyle(BackgroundImage)"></div>
+          }
+          <div class="@StyleProvider.AuthRow(Variant)">
+            <div class="@StyleProvider.AuthColumn(Variant)">
+              <div class="@StyleProvider.AuthCard()">
+                <div class="@StyleProvider.AuthCardBody()">
+                  <div class="@StyleProvider.AuthCardRow()">
+                    @if (Aside is not null || AsideFooter is not null)
+                    {
+                      <div class="@StyleProvider.AuthAside(Variant)">
+                        @if (AsideBackgroundImage is not null)
+                        {
+                          <div class="@StyleProvider.AuthBackground()" style="@BackgroundStyle(AsideBackgroundImage)"></div>
+                        }
+                        @if (Aside is not null)
+                        {
+                          <div class="@StyleProvider.AuthAsideContent()">@Aside</div>
+                        }
+                        @if (AsideFooter is not null)
+                        {
+                          <div class="@StyleProvider.AuthAsideFooter()">@AsideFooter</div>
+                        }
+                      </div>
+                    }
+                    <div class="@StyleProvider.AuthFormColumn()">
+                      <div class="@StyleProvider.AuthFormBox(Variant)">
+                        @RenderLogo()
+                        @Content
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          break;
+
+        case AuthLayoutVariant.Split:
+          <div class="@StyleProvider.AuthRow(Variant)">
+            <div class="@StyleProvider.AuthAside(Variant)">
+              @if (BackgroundImage is not null)
+              {
+                <div class="@StyleProvider.AuthBackground()" style="@BackgroundStyle(BackgroundImage)"></div>
+              }
+              @Aside
+            </div>
+            <div class="@StyleProvider.AuthColumn(Variant)">
+              <div class="@StyleProvider.AuthFormRow()">
+                <div class="@StyleProvider.AuthFormBox(Variant)">
+                  @RenderLogo()
+                  @Content
+                </div>
+              </div>
+            </div>
+          </div>
+          break;
+
+        default:
+          <div class="@StyleProvider.AuthRow(Variant)">
+            <div class="@StyleProvider.AuthColumn(Variant, Wide)">
+              @RenderLogo()
+              @Content
+            </div>
+          </div>
+          break;
+      }
+    </div>
+  </main>
+</CascadingValue>
+
+@code {
+    private RenderFragment? RenderLogo() => Logo is null
+        ? null
+        : LogoHref is null
+            ? @<div class="@StyleProvider.AuthLogo()">@Logo</div>
+            : @<a class="@StyleProvider.AuthLogo()" href="@LogoHref" aria-label="@LogoLabel">@Logo</a>;
+}

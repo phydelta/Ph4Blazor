@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Chat · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>&lt;code&gt;Chat&lt;/code&gt; es la maquetación de una aplicación de mensajería: un panel lateral con las conversaciones y, a su lado, la conversación abierta, con su cabecera, el hilo de mensajes y el redactor. La página guarda el estado: al abrir una conversación se borran sus no leídos, y al enviar un mensaje se añade al hilo. Necesita interactividad: en Static SSR las conversaciones y el redactor salen deshabilitados.</value>
+  </data>
+  <data name="TituloApp" xml:space="preserve">
+    <value>Conversaciones y redactor</value>
+  </data>
+  <data name="DescApp" xml:space="preserve">
+    <value>Elige una conversación para abrirla. Escribe un mensaje y envíalo con Intro o con el botón: se añade al hilo abierto.</value>
+  </data>
+  <data name="TituloEmoji" xml:space="preserve">
+    <value>Selector de emojis</value>
+  </data>
+  <data name="DescEmoji" xml:space="preserve">
+    <value>&lt;code&gt;EmojiPicker&lt;/code&gt; también funciona por separado: lanza &lt;code&gt;OnSelect&lt;/code&gt; con el emoji elegido. El redactor incluye uno delante de su campo de texto.</value>
+  </data>
+  <data name="EmojiElegido" xml:space="preserve">
+    <value>Emoji elegido: {0}</value>
+  </data>
+  <data name="NingunEmoji" xml:space="preserve">
+    <value>Todavía no has elegido ningún emoji.</value>
+  </data>
+  <data name="Hoy" xml:space="preserve">
+    <value>Hoy</value>
+  </data>
+  <data name="GrupoProducto" xml:space="preserve">
+    <value>Equipo de producto</value>
+  </data>
+  <data name="EstadoActiva" xml:space="preserve">
+    <value>Activa ahora</value>
+  </data>
+  <data name="EstadoAusente" xml:space="preserve">
+    <value>Ausente</value>
+  </data>
+  <data name="EstadoGrupo" xml:space="preserve">
+    <value>{0} miembros</value>
+  </data>
+  <data name="MsgLaura1" xml:space="preserve">
+    <value>¿Te unes a la revisión de las cinco?</value>
+  </data>
+  <data name="MsgLaura2" xml:space="preserve">
+    <value>Antes quiero enseñarte el nuevo panel.</value>
+  </data>
+  <data name="MsgIrene1" xml:space="preserve">
+    <value>El fichero de exportación ya está listo para descargar.</value>
+  </data>
+  <data name="MsgYo1" xml:space="preserve">
+    <value>¡Genial, gracias!</value>
+  </data>
+  <data name="MsgPablo1" xml:space="preserve">
+    <value>Las notas de la versión están en la carpeta compartida.</value>
+  </data>
+  <data name="MsgLucia1" xml:space="preserve">
+    <value>He añadido los cambios del lunes.</value>
+  </data>
+  <data name="MsgPablo2" xml:space="preserve">
+    <value>Perfecto, publicamos el viernes.</value>
+  </data>
+</root>

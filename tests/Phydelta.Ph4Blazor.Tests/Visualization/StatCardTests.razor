@@ -1,0 +1,100 @@
+@using Phydelta.Ph4Blazor.Tests.Infrastructure
+@inherits Ph4BlazorTestContext
+
+@* StatCard (#32, widgets and panels of the Phoenix theme). *@
+
+@code {
+    [Fact]
+    public void Render_Card_HeaderWithTitleTrendPeriodAndValueAndContentBelow()
+    {
+        var cut = Render(@<StatCard Title="Total orders" Subtitle="Last 7 days" Value="16,247" Trend="-6.8%" TrendColor="Color.Warning">
+                            <div class="grafico"></div>
+                          </StatCard>);
+
+        cut.MarkupMatches("""
+            <div class="card h-100">
+              <div class="card-body">
+                <div class="d-flex justify-content-between">
+                  <div>
+                    <p class="h5 mb-1">Total orders<span class="badge p4b-badge-soft p4b-badge-soft-warning rounded-pill fs-10 ms-2"><span class="badge-label">-6.8%</span></span></p>
+                    <p class="h6 text-body-tertiary mb-0">Last 7 days</p>
+                  </div>
+                  <p class="h4 mb-0">16,247</p>
+                </div>
+                <div class="grafico"></div>
+              </div>
+            </div>
+            """);
+    }
+
+    [Fact]
+    public void Render_Inline_DecorativeIconValueAndTitle()
+    {
+        var cut = Render(@<StatCard Layout="StatCardLayout.Inline" Value="57 new orders" Title="Awaiting processing" IconColor="Color.Success">
+                            <Icon><i class="estrella"></i></Icon>
+                          </StatCard>);
+
+        cut.MarkupMatches("""
+            <div class="d-flex align-items-center">
+              <span class="flex-shrink-0 me-3 text-success" aria-hidden="true"><i class="estrella"></i></span>
+              <div>
+                <p class="h4 mb-0">57 new orders</p>
+                <p class="text-body-secondary fs-9 mb-0">Awaiting processing</p>
+              </div>
+            </div>
+            """);
+    }
+
+    [Fact]
+    public void Render_Centered_IconLargeValueAndTitle()
+    {
+        var cut = Render(@<StatCard Layout="StatCardLayout.Centered" Value="2,800" Title="Total Emails" Subtitle="Hoy">
+                            <Icon><i class="sobre"></i></Icon>
+                          </StatCard>);
+
+        cut.MarkupMatches("""
+            <div class="text-center">
+              <span class="d-inline-block fs-5 lh-1" aria-hidden="true"><i class="sobre"></i></span>
+              <p class="h1 fs-5 pt-3">2,800</p>
+              <p class="fs-9 mb-0">Total Emails</p>
+              <p class="text-body-tertiary fs-10 mb-0">Hoy</p>
+            </div>
+            """);
+    }
+
+    [Fact]
+    public void Render_ValueContentAndTitleContent_ReplaceTexts()
+    {
+        var cut = Render(@<StatCard Value="ignorado" Title="ignorado">
+                            <TitleContent><b>Ventas</b></TitleContent>
+                            <ValueContent><CountUp End="356" Animated="false" /></ValueContent>
+                          </StatCard>);
+
+        cut.Find("p.h5 > b").MarkupMatches("<b>Ventas</b>");
+        Assert.Equal("356", cut.Find("p.h4 > span.p4b-count-up").TextContent);
+        Assert.DoesNotContain("ignorado", cut.Markup, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Render_ClassStyleAndAttributes_CombineInRoot()
+    {
+        var cut = Render(@<StatCard Id="kpi" Class="card shadow-sm" Style="min-height: 10rem" aria-label="Pedidos" Title="T" />);
+
+        var raiz = cut.Find("#kpi");
+        raiz.ShouldHaveClasses("card", "h-100", "shadow-sm").ShouldHaveNoDuplicateClasses();
+        Assert.Equal("min-height: 10rem", raiz.GetAttribute("style"));
+        raiz.ShouldHaveAria("label", "Pedidos");
+    }
+
+    [Fact]
+    public void Render_StaticSsr_WithCountUpShowsFinalValueWithoutJs()
+    {
+        using var _ = new CulturaDePrueba("en-US");
+        UsarStaticSsr();
+
+        var cut = Render(@<StatCard Title="T" Value="1"><ValueContent><CountUp End="1500" /></ValueContent></StatCard>);
+
+        Assert.Equal("1,500", cut.Find(".p4b-count-up").TextContent);
+        Assert.Empty(JSInterop.Invocations);
+    }
+}

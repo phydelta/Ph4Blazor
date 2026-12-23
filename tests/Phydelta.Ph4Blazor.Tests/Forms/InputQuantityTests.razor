@@ -1,0 +1,194 @@
+@inherits Ph4BlazorTestContext
+@using Microsoft.AspNetCore.Components.Web
+
+@* InputQuantity (replaces quantity.js) and FormRange. *@
+
+@code {
+    private readonly ModeloDePrueba _modelo = new();
+
+    [Fact]
+    public void Render_Default_GroupWithButtonsAndNumericField()
+    {
+        _modelo.Cantidad = 2;
+        var cut = Render(@<EditForm Model="_modelo"><InputQuantity @bind-Value="_modelo.Cantidad" id="cantidad" Min="1" Max="5" /></EditForm>);
+
+        var grupo = cut.Find("div.input-group");
+        grupo.ShouldHaveClasses("input-group", "flex-nowrap");
+        var botones = cut.FindAll("button[type=button]");
+        Assert.Equal(2, botones.Count);
+        botones[0].ShouldHaveClasses("btn", "px-3").ShouldHaveAria("label", "Disminuir").ShouldHaveAria("controls", "cantidad");
+        botones[1].ShouldHaveAria("label", "Aumentar").ShouldHaveAria("controls", "cantidad");
+        Assert.Equal("−", botones[0].TextContent);
+        Assert.Equal("+", botones[1].TextContent);
+
+        var campo = cut.Find("input#cantidad");
+        Assert.Equal("number", campo.GetAttribute("type"));
+        Assert.Equal("2", campo.GetAttribute("value"));
+        Assert.Equal("1", campo.GetAttribute("min"));
+        Assert.Equal("5", campo.GetAttribute("max"));
+        Assert.Equal("1", campo.GetAttribute("step"));
+        Assert.Equal("_modelo.Cantidad", campo.GetAttribute("name"));
+        campo.ShouldHaveClasses("form-control", "text-center", "input-spin-none").ShouldHaveNoDuplicateClasses();
+    }
+
+    [Fact]
+    public void Click_Buttons_AddAndSubtractStep()
+    {
+        _modelo.Cantidad = 2;
+        var cut = Render(@<EditForm Model="_modelo"><InputQuantity @bind-Value="_modelo.Cantidad" Step="2" /></EditForm>);
+
+        cut.Find("button[aria-label=Aumentar]").Click();
+        Assert.Equal(4, _modelo.Cantidad);
+        Assert.Equal("4", cut.Find("input").GetAttribute("value"));
+
+        cut.Find("button[aria-label=Disminuir]").Click();
+        cut.Find("button[aria-label=Disminuir]").Click();
+        Assert.Equal(0, _modelo.Cantidad);
+    }
+
+    [Fact]
+    public void Click_AtLimits_DoesNotPassThemAndDisablesButton()
+    {
+        _modelo.Cantidad = 4;
+        var cut = Render(@<EditForm Model="_modelo"><InputQuantity @bind-Value="_modelo.Cantidad" Min="3" Max="5" Step="2" /></EditForm>);
+
+        cut.Find("button[aria-label=Aumentar]").Click();
+
+        Assert.Equal(5, _modelo.Cantidad);
+        Assert.True(cut.Find("button[aria-label=Aumentar]").HasAttribute("disabled"));
+        Assert.False(cut.Find("button[aria-label=Disminuir]").HasAttribute("disabled"));
+
+        cut.Find("button[aria-label=Disminuir]").Click();
+
+        Assert.Equal(3, _modelo.Cantidad);
+        Assert.True(cut.Find("button[aria-label=Disminuir]").HasAttribute("disabled"));
+    }
+
+    [Fact]
+    public void Click_NullableEmptyDecimal_StartsAtMinimum()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><InputQuantity @bind-Value="_modelo.Precio" Min="0.5m" Step="0.25m" /></EditForm>);
+        Assert.Null(cut.Find("input").GetAttribute("value"));
+
+        cut.Find("button[aria-label=Aumentar]").Click();
+        Assert.Equal(0.5m, _modelo.Precio);
+
+        cut.Find("button[aria-label=Aumentar]").Click();
+        Assert.Equal(0.75m, _modelo.Precio);
+        Assert.Equal("0.75", cut.Find("input").GetAttribute("value"));
+    }
+
+    [Fact]
+    public void Change_NumericText_UpdatesModel()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><InputQuantity @bind-Value="_modelo.Cantidad" /></EditForm>);
+
+        cut.Find("input").Change("7");
+
+        Assert.Equal(7, _modelo.Cantidad);
+    }
+
+    [Fact]
+    public void Change_NonNumericText_LocalizedValidationError()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="Cantidad" InputId="cantidad"><InputQuantity @bind-Value="_modelo.Cantidad" DisplayName="Cantidad" /></FormField>
+                          </EditForm>);
+
+        cut.Find("input").Change("1,5");
+
+        Assert.Equal("El campo Cantidad tiene que ser un número.", cut.Find("#cantidad-error").TextContent);
+        cut.Find("input#cantidad").ShouldHaveClasses("is-invalid").ShouldHaveNoDuplicateClasses()
+            .ShouldHaveAria("invalid", "true").ShouldHaveAria("describedby", "cantidad-error");
+        Assert.Equal(1, _modelo.Cantidad);
+    }
+
+    [Fact]
+    public void Render_Disabled_ButtonsDisabled()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><InputQuantity @bind-Value="_modelo.Cantidad" disabled /></EditForm>);
+
+        Assert.All(cut.FindAll("button"), b => Assert.True(b.HasAttribute("disabled")));
+        Assert.True(cut.Find("input").HasAttribute("disabled"));
+    }
+
+    [Fact]
+    public void Render_OwnTextsAndContent_UsesThem()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <InputQuantity @bind-Value="_modelo.Cantidad" DecreaseLabel="Menos" IncreaseLabel="Más" Size="Size.Small">
+                              <DecreaseContent><i>m</i></DecreaseContent>
+                              <IncreaseContent><i>p</i></IncreaseContent>
+                            </InputQuantity>
+                          </EditForm>);
+
+        Assert.Equal("m", cut.Find("button[aria-label=Menos] > i").TextContent);
+        Assert.Equal("p", cut.Find("button[aria-label=Más] > i").TextContent);
+        cut.Find("div.input-group").ShouldHaveClasses("input-group-sm");
+        cut.Find("button").ShouldHaveClasses("btn-sm");
+    }
+
+    [Fact]
+    public void Render_StaticSsr_NoButtonsAndBrowserArrows()
+    {
+        UsarStaticSsr();
+
+        var cut = Render(@<EditForm Model="_modelo" FormName="prueba"><InputQuantity @bind-Value="_modelo.Cantidad" /></EditForm>);
+
+        Assert.Empty(cut.FindAll("button"));
+        cut.Find("input[type=number]").ShouldNotHaveClasses("input-spin-none");
+    }
+
+    [Fact]
+    public void Render_Prerender_WithButtonsAsInInteractive()
+    {
+        UsarPrerender();
+
+        var cut = Render<ContenedorDePrueba>(p => p
+            .SetAssignedRenderMode(RenderMode.InteractiveServer)
+            .Add(x => x.ChildContent, @<EditForm Model="_modelo"><InputQuantity @bind-Value="_modelo.Cantidad" /></EditForm>));
+
+        Assert.Equal(2, cut.FindAll("button").Count);
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void Render_NonNumericType_Throws()
+    {
+        Assert.Throws<InvalidOperationException>(() =>
+            Render(@<EditForm Model="_modelo"><InputQuantity @bind-Value="_modelo.Nombre" /></EditForm>));
+    }
+
+    // FormRange ------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void FormRange_Default_FormRangeWithLimitsAndValue()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="Volumen" InputId="volumen"><FormRange @bind-Value="_modelo.Volumen" Min="0" Max="5" Step="0.5m" /></FormField>
+                          </EditForm>);
+
+        var campo = cut.Find("input#volumen");
+        Assert.Equal("range", campo.GetAttribute("type"));
+        Assert.Equal("form-range", campo.GetAttribute("class"));
+        Assert.Equal("0", campo.GetAttribute("min"));
+        Assert.Equal("5", campo.GetAttribute("max"));
+        Assert.Equal("0.5", campo.GetAttribute("step"));
+        Assert.Equal("5", campo.GetAttribute("value"));
+
+        campo.Change("2.5");
+
+        Assert.Equal(2.5, _modelo.Volumen);
+    }
+
+    [Fact]
+    public void FormRange_Immediate_UpdatesWhileDragging()
+    {
+        var cut = Render(@<EditForm Model="_modelo"><FormRange @bind-Value="_modelo.Cantidad" Immediate="true" /></EditForm>);
+
+        cut.Find("input").Input("40");
+
+        Assert.Equal(40, _modelo.Cantidad);
+        Assert.Null(cut.Find("input").GetAttribute("min"));
+    }
+}

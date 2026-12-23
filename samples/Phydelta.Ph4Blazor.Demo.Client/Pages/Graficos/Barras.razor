@@ -1,0 +1,82 @@
+@page "/graficos/barras"
+@implements IAsyncDisposable
+@inject IStringLocalizer<Barras> Localizador
+
+@* Bar charts (#34): the 11 examples of src/pug/modules/echarts/bar-charts.pug, with the options of the
+   src/js/theme/charts/echarts/examples/*.js ported to C# (Barras.razor.cs). Without @rendermode: the mode is chosen by the
+   header selector. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<div class="row g-4">
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["BarrasBasicas"]" Codigo="@CodigoBasica">
+      <EChart Options="_basica" Height="300px" AriaLabel="@T["AriaBasicas"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["BarrasHorizontales"]" Codigo="@CodigoHorizontal">
+      <EChart Options="_horizontal" Height="300px" AriaLabel="@T["AriaHorizontales"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["BarrasNegativos"]" Codigo="@CodigoNegativos">
+      <EChart Options="_negativos" Height="300px" AriaLabel="@T["AriaNegativos"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["VariasSeries"]" Codigo="@CodigoVariasSeries">
+      <EChart Options="_series" Height="300px" AriaLabel="@T["AriaVariasSeries"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["BarrasApiladas"]" Codigo="@CodigoApiladas">
+      <EChart Options="_apiladas" Height="350px" AriaLabel="@T["AriaApiladas"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["BarrasHorizontalesApiladas"]" Codigo="@CodigoHorizontalesApiladas">
+      <EChart Options="_horizontalesApiladas" Height="350px" AriaLabel="@T["AriaHorizontalesApiladas"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["Carrera"]" Codigo="@CodigoCarrera">
+      <EChart @ref="_graficoCarrera" Options="_carrera" Height="350px" AriaLabel="@T["AriaCarrera"]">
+        <p>@T["CarreraNota"]</p>
+      </EChart>
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["Degradado"]" Codigo="@CodigoDegradado">
+      <Descripcion>@T["DegradadoDescripcion"]</Descripcion>
+      <ChildContent>
+        <EChart @ref="_graficoDegradado" Options="_degradado" Height="350px" AriaLabel="@T["AriaDegradado"]" OnClick="AcercarAsync" />
+      </ChildContent>
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["BarrasYLinea"]" Codigo="@CodigoMixto">
+      <EChart Options="_mixto" Height="350px" AriaLabel="@T["AriaMixto"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["Cascada"]" Codigo="@CodigoCascada">
+      <EChart Options="_cascada" Height="350px" AriaLabel="@T["AriaCascada"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-12">
+    <Ejemplo Titulo="@T["LineaDeTiempo"]" Codigo="@CodigoLineaDeTiempo">
+      <EChart Options="_lineaDeTiempo" Height="450px" AriaLabel="@T["AriaLineaDeTiempo"]" />
+    </Ejemplo>
+  </div>
+</div>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+}

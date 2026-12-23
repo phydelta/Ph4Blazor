@@ -1,0 +1,12 @@
+@namespace Phydelta.Ph4Blazor
+@inherits TooltipBase
+
+@* The tooltip goes after the wrapper, not inside it: its clicks and pointer do not count as those of the element that opens it. *@
+<span @ref="TriggerElement" @attributes="TriggerAttributes" id="@Id" class="@TriggerClass" style="@TriggerStyle">@ChildContent</span>
+@if (IsRendered)
+{
+  <div @ref="FloatingElement" id="@FloatingId" class="@FloatingClass" role="tooltip">
+    <div @ref="ArrowElement" class="@StyleProvider.TooltipArrow()"></div>
+    <div class="@StyleProvider.TooltipInner()">@(Content ?? RenderText)</div>
+  </div>
+}

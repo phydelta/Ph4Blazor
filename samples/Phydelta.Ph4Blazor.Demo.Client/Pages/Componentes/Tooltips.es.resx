@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Tooltips · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Tooltips</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Tooltip&lt;/code&gt; envuelve el elemento que lo abre, sin &lt;code&gt;bootstrap.js&lt;/code&gt;: lo coloca Floating UI, con la flecha frente al elemento. Se abre al pasar el puntero o al recibir el foco y se cierra al salir o con Escape. Requiere interactividad: en Static SSR no se abre y el texto pasa al &lt;code&gt;title&lt;/code&gt; nativo del navegador.</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Ejemplo</value>
+  </data>
+  <data name="EjemploTexto0" xml:space="preserve">
+    <value>Pasa el puntero sobre los enlaces de abajo para ver los textos de ayuda:</value>
+  </data>
+  <data name="EjemploTexto1" xml:space="preserve">
+    <value>Pantalones ajustados, kufiya de última generación</value>
+  </data>
+  <data name="EjemploTexto2" xml:space="preserve">
+    <value>de los que quizá no conoces. Barba de fotomatón, denim crudo, letterpress, bolso mensajero vegano y stumptown. Seitán de la granja a la mesa, fixie de McSweeney's, quinoa sostenible de 8 bits y ropa americana</value>
+  </data>
+  <data name="EjemploTexto3" xml:space="preserve">
+    <value>chambray de vinilo de Terry Richardson. Barba stumptown, cárdigans banh mi, lomo y thundercats. Tofu biodiésel de Williamsburg en Marfa, four loko, limpieza de McSweeney's y chambray vegano. Un artesano de lo más irónico</value>
+  </data>
+  <data name="EjemploTexto4" xml:space="preserve">
+    <value>, un scenester de la granja a la mesa, banksy de Austin</value>
+  </data>
+  <data name="EjemploTexto5" xml:space="preserve">
+    <value>freegan de prestigio, denim crudo, café de origen único y viral.</value>
+  </data>
+  <data name="EjemploEnlace1" xml:space="preserve">
+    <value>quizá</value>
+  </data>
+  <data name="EjemploEnlace2" xml:space="preserve">
+    <value>tengo un</value>
+  </data>
+  <data name="EjemploEnlace3" xml:space="preserve">
+    <value>lo que sea un keytar</value>
+  </data>
+  <data name="EjemploEnlace4" xml:space="preserve">
+    <value>usuario de Twitter</value>
+  </data>
+  <data name="EjemploTooltip1" xml:space="preserve">
+    <value>Tooltip por defecto</value>
+  </data>
+  <data name="EjemploTooltip2" xml:space="preserve">
+    <value>Otro tooltip</value>
+  </data>
+  <data name="EjemploTooltip3" xml:space="preserve">
+    <value>Otro más, aquí también</value>
+  </data>
+  <data name="EjemploTooltip4" xml:space="preserve">
+    <value>¡El último consejo!</value>
+  </data>
+  <data name="LadoTop" xml:space="preserve">
+    <value>Tooltip arriba</value>
+  </data>
+  <data name="LadoDerecha" xml:space="preserve">
+    <value>Tooltip a la derecha</value>
+  </data>
+  <data name="LadoAbajo" xml:space="preserve">
+    <value>Tooltip abajo</value>
+  </data>
+  <data name="LadoIzquierda" xml:space="preserve">
+    <value>Tooltip a la izquierda</value>
+  </data>
+  <data name="TooltipPalabra" xml:space="preserve">
+    <value>Tooltip</value>
+  </data>
+  <data name="Con" xml:space="preserve">
+    <value>con</value>
+  </data>
+  <data name="BotonHtml" xml:space="preserve">
+    <value>Tooltip con HTML</value>
+  </data>
+  <data name="EjemploFondoClaro" xml:space="preserve">
+    <value>Fondo claro</value>
+  </data>
+  <data name="FondoClaroDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Light&lt;/code&gt; usa &lt;code&gt;tooltip-light&lt;/code&gt;, la variante con el fondo del tema. Solo cambia el fondo: el color del texto se da en el contenido.</value>
+  </data>
+  <data name="TooltipClaro" xml:space="preserve">
+    <value>Tooltip claro</value>
+  </data>
+  <data name="EjemploDisparadores" xml:space="preserve">
+    <value>Disparadores y retardo</value>
+  </data>
+  <data name="DisparadoresDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Trigger&lt;/code&gt; combina &lt;code&gt;Hover&lt;/code&gt;, &lt;code&gt;Focus&lt;/code&gt; y &lt;code&gt;Click&lt;/code&gt; (por defecto &lt;code&gt;Hover | Focus&lt;/code&gt;); &lt;code&gt;Delay&lt;/code&gt; y &lt;code&gt;HideDelay&lt;/code&gt;, de tipo &lt;code&gt;TimeSpan&lt;/code&gt;. Un elemento deshabilitado no recibe eventos: el envoltorio con &lt;code&gt;tabindex="0"&lt;/code&gt; los recibe por él.</value>
+  </data>
+  <data name="TextoSoloPuntero" xml:space="preserve">
+    <value>Solo al pasar el puntero</value>
+  </data>
+  <data name="TextoSoloFoco" xml:space="preserve">
+    <value>Solo con el foco (Tab)</value>
+  </data>
+  <data name="TextoSoloClic" xml:space="preserve">
+    <value>Clic para abrir y cerrar</value>
+  </data>
+  <data name="TextoMedioSegundo" xml:space="preserve">
+    <value>Medio segundo de retardo</value>
+  </data>
+  <data name="TextoBotonDeshabilitado" xml:space="preserve">
+    <value>Botón deshabilitado</value>
+  </data>
+  <data name="BotonHover" xml:space="preserve">
+    <value>Hover</value>
+  </data>
+  <data name="BotonFoco" xml:space="preserve">
+    <value>Foco</value>
+  </data>
+  <data name="BotonClic" xml:space="preserve">
+    <value>Clic</value>
+  </data>
+  <data name="BotonRetardo" xml:space="preserve">
+    <value>Retardo de 500 ms</value>
+  </data>
+  <data name="BotonDeshabilitado" xml:space="preserve">
+    <value>Botón deshabilitado</value>
+  </data>
+  <data name="EjemploManual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="ManualDescripcion" xml:space="preserve">
+    <value>Con &lt;code&gt;TooltipTrigger.Manual&lt;/code&gt; solo lo abre &lt;code&gt;@bind-Open&lt;/code&gt; (o &lt;code&gt;OpenAsync&lt;/code&gt;/&lt;code&gt;CloseAsync&lt;/code&gt;). Estado: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EstadoAbierto" xml:space="preserve">
+    <value>abierto</value>
+  </data>
+  <data name="EstadoCerrado" xml:space="preserve">
+    <value>cerrado</value>
+  </data>
+  <data name="TextoDesdeCodigo" xml:space="preserve">
+    <value>Abierto desde código</value>
+  </data>
+  <data name="Destino" xml:space="preserve">
+    <value>Destino</value>
+  </data>
+  <data name="CerrarTooltip" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="AbrirTooltip" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+</root>

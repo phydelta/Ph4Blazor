@@ -1,0 +1,3 @@
+TinyMCE 8.10.2 (npm: tinymce), con los idiomas es de tinymce-i18n.
+Licencia: GPLv2 o posterior, o licencia comercial de Tiny Technologies (license.md). Los paquetes de idioma tienen
+la misma licencia que TinyMCE. Generado por scripts/actualizar-tinymce.mjs de Ph4Blazor.

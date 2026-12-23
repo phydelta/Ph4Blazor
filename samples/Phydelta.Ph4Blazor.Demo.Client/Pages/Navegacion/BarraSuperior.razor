@@ -1,0 +1,284 @@
+@page "/layout/barra-superior"
+@inject IStringLocalizer<TextosDelMenu> TextosDelMenu
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject IStringLocalizer<TextosDeLaBarraSuperior> TextosDeLaBarra
+@inject IStringLocalizer<BarraSuperior> Localizador
+
+@* Top bar widgets (#28): search, notifications, theme switch, icons, user menu and
+   app launcher. The same widgets are in the demo's real top bar (MainLayout). The
+   dropdowns need interactivity: in Static SSR the icons are links (to the sections of this page) or
+   disabled buttons, and the search is a GET form to /buscar. *@
+
+<PageHeader Title="@T["Titulo"]" DocumentTitle="@T["TituloDelDocumento"]"
+            Subtitle="@T["Subtitulo"]"
+            BreadcrumbItems="Ruta">
+  <Actions>
+    <Button Href="layout" Variant="ButtonVariant.Subtle" Color="Color.Secondary">@T["Shell"]</Button>
+    <Button Href="layout/personalizacion" Color="Color.Primary">@T["Personalizacion"]</Button>
+  </Actions>
+</PageHeader>
+
+<Ejemplo Titulo="NavbarIcons" Codigo="@CodigoIconos">
+  <Descripcion>@T.Html("DescripcionIconos")</Descripcion>
+  <ChildContent>
+    <nav class="navbar navbar-expand border rounded-2 px-3 mb-3 justify-content-end" aria-label="@T["EjemploDeNavbarIcons"]">
+      <NavbarIcons>
+        <ThemeToggle Class="px-2" />
+        <NotificationDropdown Items="_notificaciones" HistoryHref="layout/barra-superior#notificaciones" />
+        <AppLauncher Items="DemoBarraSuperior.Traducir(DemoBarraSuperior.Aplicaciones, TBarra)" Href="layout/barra-superior#aplicaciones" />
+        <UserDropdown Name="Marta Ruiz" AvatarSrc="@Assets[DemoBarraSuperior.Avatar]" Href="layout/barra-superior#perfil"
+                      Links="DemoBarraSuperior.Traducir(DemoBarraSuperior.EnlacesDelPerfil, TBarra)" SignOutHref="layout/barra-superior#salir" />
+      </NavbarIcons>
+    </nav>
+    <nav class="navbar navbar-expand navbar-slim border rounded-2 px-3 justify-content-end" aria-label="@T["EjemploDeNavbarIconsEstrecha"]">
+      <NavbarIcons Slim="true">
+        <ThemeToggle />
+        <NotificationDropdown Items="_notificaciones" HistoryHref="layout/barra-superior#notificaciones" />
+        <AppLauncher Items="DemoBarraSuperior.Traducir(DemoBarraSuperior.Aplicaciones, TBarra)" Href="layout/barra-superior#aplicaciones" />
+        <UserDropdown Name="Olivia" AvatarSrc="@Assets[DemoBarraSuperior.Avatar]" Href="layout/barra-superior#perfil"
+                      Links="DemoBarraSuperior.Traducir(DemoBarraSuperior.EnlacesDelPerfil, TBarra)" SignOutHref="layout/barra-superior#salir" />
+      </NavbarIcons>
+    </nav>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="SearchBox" Codigo="@CodigoBusqueda">
+  <Descripcion>@T.Html("DescripcionBusqueda")</Descripcion>
+  <ChildContent>
+    <div class="d-flex flex-column gap-4">
+      <SearchBox TItem="NavMenuItem" Search="(texto, ct) => DemoBarraSuperior.BuscarPaginasAsync(texto, TextosDelMenu, ct)" ItemHref="i => i.Href" ItemText="i => i.Title"
+                 Action="buscar" Navbar="true" Size="Size.Small" Placeholder="@T["BuscarPaginas"]" @bind-Value="_texto"
+                 OnItemSelected="i => _elegido = i.Title" style="width: 25rem">
+        <EmptyContent>
+          <h6 class="dropdown-header text-body-highlight fs-9 border-bottom border-translucent py-2 lh-sm">@T["BusquedasRecientes"]</h6>
+          <div class="py-2">
+            <a class="dropdown-item" href="componentes/botones">@T["Botones"]</a>
+            <a class="dropdown-item" href="componentes/dropdowns">@T["MenusDesplegables"]</a>
+          </div>
+        </EmptyContent>
+      </SearchBox>
+      <p class="mb-0 fs-9 text-body-tertiary">@T.Html("TextoYElegido", _texto, _elegido ?? "—")</p>
+      <SearchBox TItem="Miembro" Search="BuscarMiembrosAsync" Debounce="TimeSpan.Zero" Pill="false" ShowCount="false"
+                 Placeholder="@T["BuscarMiembros"]" AriaLabel="@T["BuscarMiembrosAria"]" OnItemSelected="m => _elegido = m.Nombre" style="width: 20rem">
+        <ItemTemplate>
+          <span class="d-flex align-items-center">
+            <Avatar Size="AvatarSize.Large" Src="@context.Avatar" Name="@context.Nombre" Status="context.Estado" Class="me-2" />
+            <span class="flex-1">
+              <span class="d-block fw-bold text-body-highlight">@context.Nombre</span>
+              <span class="d-block fs-10 text-body-tertiary">@context.Correo</span>
+            </span>
+          </span>
+        </ItemTemplate>
+      </SearchBox>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<section id="notificaciones">
+  <Ejemplo Titulo="NotificationDropdown" Codigo="@CodigoNotificaciones">
+    <Descripcion>@T.Html("DescripcionNotificaciones", _notificaciones.Count(n => !n.IsRead))</Descripcion>
+    <ChildContent>
+      <div class="d-flex flex-wrap gap-4 align-items-start">
+        <ul class="navbar-nav flex-row">
+          <NotificationDropdown Items="_notificaciones" HistoryHref="layout/barra-superior#notificaciones"
+                                OnReadChanged="CambiarLeida" OnMarkAllAsRead="MarcarTodas" />
+        </ul>
+        <NotificationDropdown Items="_notificaciones.Take(2)" Title="@T["Avisos"]" AriaLabel="@T["Avisos"]">
+          <ItemTemplate>
+            <div>
+              <strong>@context.Title</strong>
+              <p class="mb-0 fs-9">@context.Message</p>
+            </div>
+          </ItemTemplate>
+        </NotificationDropdown>
+        <NotificationDropdown Title="@T["Vacio"]" AriaLabel="@T["NotificacionesVacio"]" />
+      </div>
+    </ChildContent>
+  </Ejemplo>
+</section>
+
+<section id="perfil">
+  <Ejemplo Titulo="UserDropdown" Codigo="@CodigoUsuario">
+    <Descripcion>@T.Html("DescripcionUsuario")</Descripcion>
+    <ChildContent>
+      <div class="d-flex flex-wrap gap-4 align-items-center">
+        <UserDropdown Name="Marta Ruiz" AvatarSrc="@Assets[DemoBarraSuperior.Avatar]" Href="layout/barra-superior#perfil"
+                      Links="DemoBarraSuperior.Traducir(DemoBarraSuperior.EnlacesDelPerfil, TBarra)" FooterLinks="DemoBarraSuperior.Traducir(DemoBarraSuperior.EnlacesDelPie, TBarra)">
+          <ChildContent>
+            <input class="form-control form-control-sm" type="text" placeholder="@T["ActualizaTuEstado"]" aria-label="@T["Estado"]" />
+          </ChildContent>
+          <SignOut>
+            <form method="get" action="layout/barra-superior">
+              <button type="submit" class="@Styles.UserDropdownSignOutButton()">@T["CerrarSesion"]</button>
+            </form>
+          </SignOut>
+          <FooterContent>
+            <a class="text-body-quaternary me-1" href="layout/barra-superior#privacidad">@T["Privacidad"]</a>&bull;<a
+               class="text-body-quaternary ms-1" href="layout/barra-superior#cookies">@T["Cookies"]</a>
+          </FooterContent>
+        </UserDropdown>
+        @* Proper name and sample email: they are not translated (translate="no"). *@
+        <div translate="no">
+          <UserDropdown Name="Ana Pérez" AvatarStatus="AvatarStatus.Online" Links="DemoBarraSuperior.Traducir(DemoBarraSuperior.EnlacesDelPerfil, TBarra)"
+                        SignOutHref="layout/barra-superior#salir">
+            <Subtitle><p class="fs-9 text-body-tertiary mb-0">ana@ejemplo.com</p></Subtitle>
+          </UserDropdown>
+        </div>
+      </div>
+    </ChildContent>
+  </Ejemplo>
+</section>
+
+<section id="aplicaciones">
+  <Ejemplo Titulo="AppLauncher" Codigo="@CodigoAplicaciones">
+    <Descripcion>@T.Html("DescripcionAplicaciones")</Descripcion>
+    <ChildContent>
+      <AppLauncher Items="DemoBarraSuperior.Traducir(DemoBarraSuperior.Aplicaciones, TBarra)" Href="layout/barra-superior#aplicaciones" />
+    </ChildContent>
+  </Ejemplo>
+</section>
+
+<Ejemplo Titulo="ThemeToggle" Codigo="@CodigoInterruptor">
+  <Descripcion>@T.Html("DescripcionInterruptor")</Descripcion>
+  <ChildContent>
+    <div class="d-flex gap-4 align-items-center">
+      <ThemeToggle />
+      <ThemeToggle Slim="true" />
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(NotificationDropdown)" />
+<TablaDeParametros Tipo="typeof(UserDropdown)" />
+<TablaDeParametros Tipo="typeof(AppLauncher)" />
+<TablaDeParametros Tipo="typeof(SearchBox<>)" />
+<TablaDeParametros Tipo="typeof(NavbarIcons)" />
+<TablaDeParametros Tipo="typeof(ThemeToggle)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private TextosLocales TBarra => new(TextosDeLaBarra, CulturaLocal);
+
+    private BreadcrumbItemModel[] Ruta => [new(T["Inicio"], "/"), new(T["Layout"]), new(T["BarraSuperior"])];
+
+    [Inject] private Phydelta.Ph4Blazor.Styling.IStyleProvider Styles { get; set; } = default!;
+
+    private IReadOnlyList<NotificationItem> _notificaciones = [];
+    private string? _texto;
+    private string? _elegido;
+
+    // The culture does not change without reloading: the messages are translated once (ADR-018).
+    protected override void OnInitialized() =>
+        _notificaciones = DemoBarraSuperior.Traducir(DemoBarraSuperior.Notificaciones(Assets[DemoBarraSuperior.Avatar]), TBarra);
+
+    private void CambiarLeida(NotificationReadChangedEventArgs e) =>
+        _notificaciones = _notificaciones.Select(n => n.Id == e.Item.Id ? n with { IsRead = e.IsRead } : n).ToList();
+
+    private void MarcarTodas() =>
+        _notificaciones = _notificaciones.Select(n => n with { IsRead = true }).ToList();
+
+    private sealed record Miembro(string Nombre, string Correo, string? Avatar, AvatarStatus Estado);
+
+    private Miembro[] Miembros => [
+        new("Ana Molina", "ana@example.com", Assets[DemoBarraSuperior.Avatar], AvatarStatus.Online),
+        new("Pablo Romero", "pablo@example.com", null, AvatarStatus.None),
+        new("Elena Castro", "elena@example.com", null, AvatarStatus.Away),
+    ];
+
+    private Task<IEnumerable<SearchResultGroup<Miembro>>> BuscarMiembrosAsync(string texto, CancellationToken cancellationToken) =>
+        Task.FromResult<IEnumerable<SearchResultGroup<Miembro>>>(
+            [new(T["Miembros"], Miembros.Where(m => m.Nombre.Contains(texto, StringComparison.CurrentCultureIgnoreCase)).ToList())]);
+
+    private const string CodigoIconos = """
+        <NavbarTop>
+          <End>
+            <NavbarIcons>                      @* Slim="true" forces the slim variant *@
+              <ThemeToggle />
+              <NotificationDropdown Items="notices" HistoryHref="notifications" />
+              <AppLauncher Items="applications" />
+              <UserDropdown Name="Marta Ruiz" AvatarSrc="img/marta.webp" Links="links" SignOutHref="sign-out" />
+            </NavbarIcons>
+          </End>
+        </NavbarTop>
+        """;
+
+    private const string CodigoBusqueda = """
+        @inject ISearchApi api
+
+        <SearchBox TItem="NavMenuItem" Search="SearchAsync" ItemHref="i => i.Href" ItemText="i => i.Title"
+                   Action="search" Navbar="true" Size="Size.Small" @bind-Value="searchText">
+          <EmptyContent>
+            <a class="dropdown-item" href="components/buttons">Buttons</a>
+            <a class="dropdown-item" href="components/dropdowns">Dropdowns</a>
+          </EmptyContent>
+        </SearchBox>
+
+        <SearchBox TItem="Member" Search="SearchMembersAsync" Debounce="TimeSpan.Zero" Pill="false">
+          <ItemTemplate><Avatar Src="@context.Avatar" Name="@context.Name" /> @context.Name</ItemTemplate>
+        </SearchBox>
+
+        @code {
+            string? searchText;
+
+            // ISearchApi is your own service: it returns the pages that match the text.
+            async Task<IEnumerable<SearchResultGroup<NavMenuItem>>> SearchAsync(string text, CancellationToken ct) =>
+                [new("Components", await api.SearchAsync(text, ct))];
+
+            private sealed record Member(string Name, string Email, string? Avatar, AvatarStatus Status);
+
+            private Member[] members =
+            [
+                new("Elena Castro", "jane@example.com", null, AvatarStatus.Online),
+                new("Pablo Romero", "john@example.com", null, AvatarStatus.Away),
+            ];
+
+            Task<IEnumerable<SearchResultGroup<Member>>> SearchMembersAsync(string text, CancellationToken cancellationToken) =>
+                Task.FromResult<IEnumerable<SearchResultGroup<Member>>>(
+                    [new("Members", members.Where(m => m.Name.Contains(text, StringComparison.CurrentCultureIgnoreCase)).ToList())]);
+        }
+        """;
+
+    private const string CodigoNotificaciones = """
+        <NotificationDropdown Items="notices" HistoryHref="notifications"
+                              OnReadChanged="e => Mark(e.Item, e.IsRead)" OnMarkAllAsRead="MarkAll" />
+
+        <NotificationDropdown Items="notices" Title="Notices">
+          <ItemTemplate><strong>@context.Title</strong> @context.Message</ItemTemplate>
+        </NotificationDropdown>
+
+        @code {
+            List<NotificationItem> notices = [new() { Id = "1", Title = "Elena Castro", Message = "📅 Created an event.", Ago = "20m" }];
+            void Mark(NotificationItem n, bool read) => notices = notices.Select(a => a.Id == n.Id ? a with { IsRead = read } : a).ToList();
+        }
+        """;
+
+    private const string CodigoUsuario = """
+        <UserDropdown Name="Marta Ruiz" AvatarSrc="img/marta.webp" Href="profile" Links="links" FooterLinks="footerLinks">
+          <ChildContent><input class="form-control form-control-sm" placeholder="Update your status" /></ChildContent>
+          <SignOut>
+            <form method="post" action="account/sign-out"><AntiforgeryToken /><button class="@Styles.UserDropdownSignOutButton()">Sign out</button></form>
+          </SignOut>
+          <FooterContent><a href="privacy">Privacy</a></FooterContent>
+        </UserDropdown>
+
+        @code {
+            NavMenuItem[] links = [new() { Title = "Profile", Href = "profile", Icon = @<Icon Source="FeatherIcons.User" /> }];
+        }
+        """;
+
+    private const string CodigoAplicaciones = """
+        <AppLauncher Items="applications" Href="applications" />
+
+        @code {
+            AppLauncherItem[] applications = [new() { Title = "Mail", Href = "mail", ImageSrc = "img/mail.webp" }];
+        }
+        """;
+
+    private const string CodigoInterruptor = """
+        <ThemeToggle />
+        <ThemeToggle Slim="true" SlimLightText="Dark" SlimDarkText="Light" />
+        """;
+}

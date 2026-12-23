@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Command palette · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Command palette</value>
+  </data>
+  <data name="IntroPaleta1" xml:space="preserve">
+    <value>&lt;code&gt;CommandPalette&lt;/code&gt; is a modal to jump to any page or run a command using only the keyboard: it opens with</value>
+  </data>
+  <data name="IntroPaleta2" xml:space="preserve">
+    <value>(registered in &lt;code&gt;HotkeyService&lt;/code&gt;) or with &lt;code&gt;OpenAsync()&lt;/code&gt;, it searches with an asynchronous, cancellable provider, groups the results and highlights the match. Arrows, Home, End, Enter and Escape; the focus returns to where it was when closed. It requires interactivity: in Static SSR it is not drawn. Renderer:</value>
+  </data>
+  <data name="TituloPaginas" xml:space="preserve">
+    <value>Pages, actions and recent items</value>
+  </data>
+  <data name="DescPaginas1" xml:space="preserve">
+    <value>Press</value>
+  </data>
+  <data name="DescPaginas2" xml:space="preserve">
+    <value>on this page (or the button). With an empty query it shows the recent pages; when you type, it searches the demo pages and the actions. Pages navigate (&lt;code&gt;ItemHref&lt;/code&gt;); actions run (&lt;code&gt;OnItemSelected&lt;/code&gt;).</value>
+  </data>
+  <data name="UltimaOrden" xml:space="preserve">
+    <value>Last command:</value>
+  </data>
+  <data name="Ninguna" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="AbrirPaleta" xml:space="preserve">
+    <value>Open the palette</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="TituloPlantilla" xml:space="preserve">
+    <value>Template and slow search</value>
+  </data>
+  <data name="DescPlantilla" xml:space="preserve">
+    <value>Without a shortcut (&lt;code&gt;Keys="@null"&lt;/code&gt;), opened with &lt;code&gt;@bind-Visible&lt;/code&gt;. The search takes half a second («Searching…»): if you keep typing, the previous one is cancelled. &lt;code&gt;ItemTemplate&lt;/code&gt; uses &lt;code&gt;CommandHighlight&lt;/code&gt; to highlight the query.</value>
+  </data>
+  <data name="AbrirLenta" xml:space="preserve">
+    <value>Open the slow palette</value>
+  </data>
+  <data name="BuscaComponente" xml:space="preserve">
+    <value>Search for a component…</value>
+  </data>
+  <data name="RecienteBotones" xml:space="preserve">
+    <value>Buttons</value>
+  </data>
+  <data name="RecienteModales" xml:space="preserve">
+    <value>Modals</value>
+  </data>
+  <data name="DetalleBasicos" xml:space="preserve">
+    <value>Basic</value>
+  </data>
+  <data name="DetalleInteractivos" xml:space="preserve">
+    <value>Interactive</value>
+  </data>
+  <data name="AccionNueva" xml:space="preserve">
+    <value>New page</value>
+  </data>
+  <data name="AccionSincronizar" xml:space="preserve">
+    <value>Sync</value>
+  </data>
+  <data name="AccionBuscarContenido" xml:space="preserve">
+    <value>Search content</value>
+  </data>
+  <data name="GrupoPaginas" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="GrupoAcciones" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="GrupoComponentes" xml:space="preserve">
+    <value>Components</value>
+  </data>
+</root>

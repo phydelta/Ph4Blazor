@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Collapse · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Collapse</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Collapse&lt;/code&gt; guarda el estado en C# (&lt;code&gt;@bind-Expanded&lt;/code&gt;) y anima el alto con la clase &lt;code&gt;collapsing&lt;/code&gt; de Bootstrap, sin &lt;code&gt;bootstrap.js&lt;/code&gt;: solo carga un módulo JS mínimo para medir el contenido. En Static SSR se queda en su estado inicial (los botones que lo abren se deshabilitan; para contenido plegable sin interactividad usa &lt;code&gt;Accordion&lt;/code&gt;, que se degrada a &lt;code&gt;&amp;lt;details&amp;gt;&lt;/code&gt;). Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Ejemplo básico</value>
+  </data>
+  <data name="EjemploBasicoDescripcion" xml:space="preserve">
+    <value>El botón lleva &lt;code&gt;aria-expanded&lt;/code&gt; y &lt;code&gt;aria-controls&lt;/code&gt;. Estado: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EstadoAbierto" xml:space="preserve">
+    <value>abierto</value>
+  </data>
+  <data name="EstadoCerrado" xml:space="preserve">
+    <value>cerrado</value>
+  </data>
+  <data name="BotonAbreYCierra" xml:space="preserve">
+    <value>Botón que abre y cierra</value>
+  </data>
+  <data name="RellenoDeEjemplo" xml:space="preserve">
+    <value>Contenido de relleno para probar la animación al abrir y cerrar el bloque, sin ningún significado concreto. Nada de lo que aparece aquí es importante.</value>
+  </data>
+  <data name="VariosDestinos" xml:space="preserve">
+    <value>Varios destinos</value>
+  </data>
+  <data name="VariosDestinosDescripcion" xml:space="preserve">
+    <value>Cada botón controla uno o los dos &lt;code&gt;Collapse&lt;/code&gt; (aquí, con el estado en dos campos).</value>
+  </data>
+  <data name="AbrirElPrimero" xml:space="preserve">
+    <value>Abrir el primero</value>
+  </data>
+  <data name="AbrirElSegundo" xml:space="preserve">
+    <value>Abrir el segundo</value>
+  </data>
+  <data name="AbrirLosDos" xml:space="preserve">
+    <value>Abrir los dos</value>
+  </data>
+  <data name="Horizontal" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="HorizontalDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Horizontal&lt;/code&gt; anima el ancho (&lt;code&gt;collapse-horizontal&lt;/code&gt;); el contenido necesita un ancho fijo.</value>
+  </data>
+  <data name="AbrirALoAncho" xml:space="preserve">
+    <value>Abrir a lo ancho</value>
+  </data>
+  <data name="ContenidoHorizontal" xml:space="preserve">
+    <value>Este contenido aparece a lo ancho al pulsar el botón.</value>
+  </data>
+  <data name="SinAnimacion" xml:space="preserve">
+    <value>Sin animación</value>
+  </data>
+  <data name="SinAnimacionDescripcion" xml:space="preserve">
+    <value>Con &lt;code&gt;Animated="false"&lt;/code&gt; cambia de estado al momento y no carga JavaScript.</value>
+  </data>
+  <data name="AbrirOCerrar" xml:space="preserve">
+    <value>Abrir o cerrar</value>
+  </data>
+  <data name="ContenidoSinAnimacion" xml:space="preserve">
+    <value>Contenido sin animación.</value>
+  </data>
+</root>

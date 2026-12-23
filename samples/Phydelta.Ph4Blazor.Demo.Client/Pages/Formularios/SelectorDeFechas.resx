@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Date picker · Forms · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Date picker</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;DatePicker&lt;/code&gt;, &lt;code&gt;DateRangePicker&lt;/code&gt; and &lt;code&gt;DateCalendar&lt;/code&gt; replace flatpickr: calendar, time, ranges, limits and disabled days, keyboard support following the ARIA &lt;em&gt;date picker dialog&lt;/em&gt; pattern and the current culture (names, first day of the week, 12- or 24-hour clock). In Static SSR they degrade to the browser's native controls. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploFecha" xml:space="preserve">
+    <value>Date selector</value>
+  </data>
+  <data name="FechaDeInicio" xml:space="preserve">
+    <value>Start date</value>
+  </data>
+  <data name="FormatoFecha" xml:space="preserve">
+    <value>dd/mm/yyyy</value>
+  </data>
+  <data name="EjemploHora" xml:space="preserve">
+    <value>Time selector</value>
+  </data>
+  <data name="HoraDeInicio" xml:space="preserve">
+    <value>Start time</value>
+  </data>
+  <data name="FormatoHora" xml:space="preserve">
+    <value>hour : minute</value>
+  </data>
+  <data name="EjemploFechaYHora" xml:space="preserve">
+    <value>Date and time</value>
+  </data>
+  <data name="Inicio" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="FormatoFechaHora" xml:space="preserve">
+    <value>dd/mm/yy hour : minute</value>
+  </data>
+  <data name="EjemploIntervalo" xml:space="preserve">
+    <value>Range</value>
+  </data>
+  <data name="EligeElIntervalo" xml:space="preserve">
+    <value>Choose the range</value>
+  </data>
+  <data name="FormatoIntervalo" xml:space="preserve">
+    <value>d/m/y to d/m/y</value>
+  </data>
+  <data name="EjemploLimites" xml:space="preserve">
+    <value>Limits and disabled days</value>
+  </data>
+  <data name="EjemploLimitesDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Min&lt;/code&gt; and &lt;code&gt;Max&lt;/code&gt; (flatpickr's &lt;code&gt;minDate&lt;/code&gt;/&lt;code&gt;maxDate&lt;/code&gt;), single days with &lt;code&gt;DisabledDates&lt;/code&gt; and a rule with &lt;code&gt;ItemDisabled&lt;/code&gt; (here, weekends). A date that cannot be chosen when typed by hand is a validation error. In Static SSR, &lt;code&gt;min&lt;/code&gt; and &lt;code&gt;max&lt;/code&gt; of the native control.</value>
+  </data>
+  <data name="Cita" xml:space="preserve">
+    <value>Appointment (the next 60 working days)</value>
+  </data>
+  <data name="RangoDeFechas" xml:space="preserve">
+    <value>From {0:d} to {1:d}.</value>
+  </data>
+  <data name="Pequeno" xml:space="preserve">
+    <value>Small</value>
+  </data>
+  <data name="EjemploEnLinea" xml:space="preserve">
+    <value>Inline</value>
+  </data>
+  <data name="EjemploEnLineaDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Inline="true"&lt;/code&gt; (flatpickr's &lt;code&gt;inline&lt;/code&gt;): the calendar always visible, with no field or dialog.</value>
+  </data>
+  <data name="FechaEnLinea" xml:space="preserve">
+    <value>Inline date</value>
+  </data>
+  <data name="IntervaloEnLinea" xml:space="preserve">
+    <value>Inline range</value>
+  </data>
+  <data name="Elegida" xml:space="preserve">
+    <value>Chosen: {0} · range: {1}</value>
+  </data>
+  <data name="Ninguna" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="Ninguno" xml:space="preserve">
+    <value>none</value>
+  </data>
+  <data name="EjemploOtraCultura" xml:space="preserve">
+    <value>Other culture</value>
+  </data>
+  <data name="EjemploOtraCulturaDescripcion" xml:space="preserve">
+    <value>Inside &lt;code&gt;Ph4Culture Culture="en-US"&lt;/code&gt;: English names, the week starts on Sunday, format &lt;code&gt;M/d/yyyy h:mm tt&lt;/code&gt; and a 12-hour clock with AM/PM. The value is a &lt;code&gt;DateTimeOffset&lt;/code&gt; (the offset of a new one comes from the time zone of the &lt;code&gt;TimeProvider&lt;/code&gt;).</value>
+  </data>
+  <data name="Reunion" xml:space="preserve">
+    <value>Meeting</value>
+  </data>
+  <data name="Enviar" xml:space="preserve">
+    <value>Submit</value>
+  </data>
+  <data name="Enviado" xml:space="preserve">
+    <value>Submitted: start {0}, time {1}, range {2}.</value>
+  </data>
+  <data name="IntervaloFechas" xml:space="preserve">
+    <value>{0:d} – {1}</value>
+  </data>
+  <data name="Validacion" xml:space="preserve">
+    <value>Validation</value>
+  </data>
+  <data name="EjemploValidacionDescripcion" xml:space="preserve">
+    <value>With &lt;code&gt;DataAnnotationsValidator&lt;/code&gt; (in the original example, &lt;code&gt;allowInput: true&lt;/code&gt; and &lt;code&gt;required&lt;/code&gt;): the messages go in the &lt;code&gt;FormField&lt;/code&gt; and the control is marked with &lt;code&gt;is-invalid&lt;/code&gt;.</value>
+  </data>
+  <data name="Fecha" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="FechaYHora" xml:space="preserve">
+    <value>Date and time</value>
+  </data>
+  <data name="Estancia" xml:space="preserve">
+    <value>Stay</value>
+  </data>
+  <data name="FormatoCorto" xml:space="preserve">
+    <value>d/m/y</value>
+  </data>
+  <data name="FormatoCortoHora" xml:space="preserve">
+    <value>d/m/y H:i</value>
+  </data>
+  <data name="EnviarElFormulario" xml:space="preserve">
+    <value>Submit the form</value>
+  </data>
+  <data name="FormularioValidoNoGuarda" xml:space="preserve">
+    <value>Valid form (the demo does not save anything).</value>
+  </data>
+  <data name="EjemploCalendario" xml:space="preserve">
+    <value>Standalone calendar</value>
+  </data>
+  <data name="EjemploCalendarioDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;DateCalendar&lt;/code&gt; is the piece the pickers are built from and can be used on its own with &lt;code&gt;@bind-Value&lt;/code&gt;. Try the keyboard: arrows, Home/End, PageUp/PageDown (Shift: year), Enter. In Static SSR it is read-only.</value>
+  </data>
+  <data name="CalendarioDeEjemplo" xml:space="preserve">
+    <value>Example calendar</value>
+  </data>
+  <data name="Dia" xml:space="preserve">
+    <value>Day: {0}</value>
+  </data>
+</root>

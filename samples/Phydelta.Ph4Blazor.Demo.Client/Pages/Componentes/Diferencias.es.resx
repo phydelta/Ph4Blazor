@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Diferencias · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Diferencias</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>&lt;code&gt;DiffView&lt;/code&gt; compara dos versiones de un texto, lado a lado o unificadas, con números de línea, contexto plegable y las palabras cambiadas resaltadas; &lt;code&gt;MergeView&lt;/code&gt; combina dos versiones que parten de una base y deja elegir en cada conflicto. Todo se calcula en C# (&lt;code&gt;TextDiff&lt;/code&gt; y &lt;code&gt;TextMerge&lt;/code&gt;, también utilizables sin interfaz), sin JavaScript. Los cambios no se indican solo por el color: marcas &lt;code&gt;+&lt;/code&gt;/&lt;code&gt;-&lt;/code&gt; y texto oculto para lectores de pantalla. Renderizador:</value>
+  </data>
+  <data name="TituloHistorial" xml:space="preserve">
+    <value>Historial de versiones</value>
+  </data>
+  <data name="Revisiones" xml:space="preserve">
+    <value>Revisiones</value>
+  </data>
+  <data name="DescHistorial" xml:space="preserve">
+    <value>Cada revisión frente a la anterior, con título, autor y fecha en la cabecera de cada columna. La revisión se elige con enlaces (&lt;code&gt;?rev=&lt;/code&gt;), así que funciona también en Static SSR.</value>
+  </data>
+  <data name="Rev1Titulo" xml:space="preserve">
+    <value>Revisión 1</value>
+  </data>
+  <data name="Rev2Titulo" xml:space="preserve">
+    <value>Revisión 2</value>
+  </data>
+  <data name="Rev3Titulo" xml:space="preserve">
+    <value>Revisión 3</value>
+  </data>
+  <data name="Rev2Descripcion" xml:space="preserve">
+    <value>Añade la comprobación de salud</value>
+  </data>
+  <data name="Rev3Descripcion" xml:space="preserve">
+    <value>Vuelta atrás y registro</value>
+  </data>
+  <data name="DocRev1" xml:space="preserve">
+    <value># Guía de despliegue
+Esta guía explica cómo desplegar la aplicación.
+## Requisitos
+- .NET 10
+- Docker
+## Pasos
+1. Compila la solución.
+2. Publica la imagen.
+3. Arranca el contenedor.</value>
+  </data>
+  <data name="DocRev2" xml:space="preserve">
+    <value># Guía de despliegue
+Esta guía explica cómo desplegar la aplicación en producción.
+## Requisitos
+- .NET 10
+- Docker 27 o superior
+## Pasos
+1. Compila la solución en Release.
+2. Publica la imagen.
+3. Arranca el contenedor.
+4. Comprueba el estado en /salud.</value>
+  </data>
+  <data name="DocRev3" xml:space="preserve">
+    <value># Guía de despliegue
+Esta guía explica cómo desplegar la aplicación en producción.
+## Requisitos
+- .NET 10
+- Docker 27 o superior
+- Acceso al registro de imágenes
+## Pasos
+1. Compila la solución en Release.
+2. Publica la imagen en el registro.
+3. Arranca el contenedor.
+4. Comprueba el estado en /salud.
+## Vuelta atrás
+Si algo falla, arranca la imagen anterior.</value>
+  </data>
+  <data name="DocPropuesta" xml:space="preserve">
+    <value># Guía de despliegue
+Esta guía explica, paso a paso, cómo desplegar la aplicación en producción.
+## Requisitos
+- .NET 10
+- Docker 27 o superior
+- Acceso de escritura al registro de imágenes
+## Pasos
+1. Compila la solución en Release.
+2. Publica la imagen en el registro.
+3. Arranca el contenedor.
+4. Comprueba el estado en /salud.
+## Copias de seguridad
+Haz una copia de la base de datos antes de cada despliegue.
+## Vuelta atrás
+Si algo falla, arranca la imagen anterior.</value>
+  </data>
+  <data name="DocGuardadaPorOtro" xml:space="preserve">
+    <value># Guía de despliegue
+Esta guía explica cómo desplegar la aplicación en producción y en preproducción.
+## Requisitos
+- .NET 10
+- Docker 27 o superior
+- Acceso al registro de imágenes
+## Pasos
+1. Compila la solución en Release.
+2. Publica la imagen en el registro privado.
+3. Arranca el contenedor.
+4. Comprueba el estado en /salud.
+## Vuelta atrás
+Si algo falla, arranca la imagen anterior.</value>
+  </data>
+  <data name="DocLaTuya" xml:space="preserve">
+    <value># Guía de despliegue
+Esta guía explica cómo desplegar la aplicación en producción.
+## Requisitos
+- .NET 10
+- Docker 27 o superior
+- Acceso al registro de imágenes
+## Pasos
+1. Compila la solución en Release.
+2. Publica la imagen con la etiqueta de la versión.
+3. Arranca el contenedor.
+4. Comprueba el estado en /salud.
+## Vuelta atrás
+Si algo falla, arranca la imagen anterior y avisa al equipo.</value>
+  </data>
+  <data name="DocComun" xml:space="preserve">
+    <value>Plazo de entrega: 15 días.
+Precio: 1.200 €.
+Forma de pago: transferencia.
+Garantía: 1 año.
+Soporte: por correo.</value>
+  </data>
+  <data name="DocPropuestaA" xml:space="preserve">
+    <value>Plazo de entrega: 10 días.
+Precio: 1.200 €.
+Forma de pago: transferencia o tarjeta.
+Garantía: 1 año.
+Soporte: por correo.</value>
+  </data>
+  <data name="DocPropuestaB" xml:space="preserve">
+    <value>Plazo de entrega: 20 días.
+Precio: 1.150 €.
+Forma de pago: transferencia.
+Garantía: 2 años.
+Soporte: por correo y teléfono.</value>
+  </data>
+  <data name="Publicada" xml:space="preserve">
+    <value>Publicada</value>
+  </data>
+  <data name="EquipoDocumentacion" xml:space="preserve">
+    <value>Equipo de documentación</value>
+  </data>
+  <data name="Propuesta42" xml:space="preserve">
+    <value>Propuesta #42</value>
+  </data>
+  <data name="DescPropuesta42" xml:space="preserve">
+    <value>Aclara los requisitos y añade la sección de copias</value>
+  </data>
+  <data name="Rechazar" xml:space="preserve">
+    <value>Rechazar</value>
+  </data>
+  <data name="Aceptar" xml:space="preserve">
+    <value>Aceptar</value>
+  </data>
+  <data name="PropuestaRechazada" xml:space="preserve">
+    <value>Propuesta rechazada.</value>
+  </data>
+  <data name="PropuestaAceptada" xml:space="preserve">
+    <value>Propuesta aceptada.</value>
+  </data>
+  <data name="LadoALado" xml:space="preserve">
+    <value>lado a lado</value>
+  </data>
+  <data name="Unificada" xml:space="preserve">
+    <value>unificada</value>
+  </data>
+  <data name="TituloPropuesta" xml:space="preserve">
+    <value>Revisión de una propuesta</value>
+  </data>
+  <data name="DescPropuesta1" xml:space="preserve">
+    <value>Lado a lado o unificada con &lt;code&gt;ShowModeSwitch&lt;/code&gt; y &lt;code&gt;@bind-Mode&lt;/code&gt; (con interactividad); en Static SSR, con enlaces:</value>
+  </data>
+  <data name="DescPropuesta2" xml:space="preserve">
+    <value>. Botones propios en &lt;code&gt;ToolbarContent&lt;/code&gt;. Vista actual:</value>
+  </data>
+  <data name="TituloConcurrente" xml:space="preserve">
+    <value>Cambio concurrente al guardar</value>
+  </data>
+  <data name="DescConcurrente" xml:space="preserve">
+    <value>Alguien guardó la página mientras la editabas: la base es la versión que abriste, la izquierda la guardada y la derecha la tuya. Los cambios que no chocan se toman solos; en cada conflicto se elige un lado o los dos. &lt;code&gt;@bind-AllResolved&lt;/code&gt; habilita «Guardar». Requiere interactividad para elegir (en Static SSR los botones salen deshabilitados).</value>
+  </data>
+  <data name="AlAbrir" xml:space="preserve">
+    <value>Al abrir</value>
+  </data>
+  <data name="Guardada" xml:space="preserve">
+    <value>Guardada</value>
+  </data>
+  <data name="LaTuya" xml:space="preserve">
+    <value>La tuya</value>
+  </data>
+  <data name="Guardar" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="GuardadoLineas" xml:space="preserve">
+    <value>Guardado: {0} líneas.</value>
+  </data>
+  <data name="TituloTresVias" xml:space="preserve">
+    <value>Resolución de conflictos: común, A y B</value>
+  </data>
+  <data name="DescTresVias1" xml:space="preserve">
+    <value>Dos propuestas sobre la misma base, con &lt;code&gt;AllowBase&lt;/code&gt; para descartar los dos cambios, plantilla de cabecera (&lt;code&gt;HeaderTemplate&lt;/code&gt;) y sin el panel del resultado. Elecciones:</value>
+  </data>
+  <data name="Ninguna" xml:space="preserve">
+    <value>ninguna</value>
+  </data>
+  <data name="Conflicto" xml:space="preserve">
+    <value>conflicto {0}: {1}</value>
+  </data>
+  <data name="ElegirIzquierda" xml:space="preserve">
+    <value>la izquierda</value>
+  </data>
+  <data name="ElegirDerecha" xml:space="preserve">
+    <value>la derecha</value>
+  </data>
+  <data name="ElegirAmbas" xml:space="preserve">
+    <value>ambas</value>
+  </data>
+  <data name="ElegirBase" xml:space="preserve">
+    <value>la base</value>
+  </data>
+  <data name="TituloComun" xml:space="preserve">
+    <value>Común</value>
+  </data>
+  <data name="VersionComun" xml:space="preserve">
+    <value>versión común</value>
+  </data>
+  <data name="PropuestaDeAna" xml:space="preserve">
+    <value>propuesta de Ana</value>
+  </data>
+  <data name="PropuestaDeLuis" xml:space="preserve">
+    <value>propuesta de Luis</value>
+  </data>
+  <data name="TituloGrande" xml:space="preserve">
+    <value>Fichero grande (5000 líneas)</value>
+  </data>
+  <data name="DescGrande1" xml:space="preserve">
+    <value>Con el contexto plegado solo se pintan los cambios. Para verlo entero, &lt;code&gt;Context="null"&lt;/code&gt; y &lt;code&gt;Virtualize&lt;/code&gt; pintan solo las filas visibles dentro de un cuerpo con desplazamiento (con interactividad). Cálculo de la comparación:</value>
+  </data>
+  <data name="CalculoGrande" xml:space="preserve">
+    <value>{0} añadidas y {1} eliminadas</value>
+  </data>
+  <data name="VerEntero" xml:space="preserve">
+    <value>Ver entero con Virtualize</value>
+  </data>
+  <data name="Plegado" xml:space="preserve">
+    <value>plegado</value>
+  </data>
+  <data name="LineaInfo" xml:space="preserve">
+    <value>{0:D5} INFO petición atendida en {1} ms</value>
+  </data>
+  <data name="Lenta" xml:space="preserve">
+    <value>(lenta)</value>
+  </data>
+  <data name="LineaError" xml:space="preserve">
+    <value>{0:D5} ERROR conexión perdida</value>
+  </data>
+  <data name="LineaReintento" xml:space="preserve">
+    <value>{0:D5} INFO reintento 1</value>
+  </data>
+  <data name="TituloParche" xml:space="preserve">
+    <value>Sin interfaz: el parche unificado</value>
+  </data>
+  <data name="DescParche" xml:space="preserve">
+    <value>&lt;code&gt;TextDiff.Compare(...).ToUnifiedDiff()&lt;/code&gt; de la propuesta anterior, para guardarlo o enviarlo.</value>
+  </data>
+</root>

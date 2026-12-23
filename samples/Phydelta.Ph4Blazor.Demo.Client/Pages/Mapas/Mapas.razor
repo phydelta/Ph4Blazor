@@ -1,0 +1,244 @@
+@page "/mapas"
+@inject IStringLocalizer<Mapas> Localizador
+@using System.Globalization
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@using Phydelta.Ph4Blazor.Integrations.Maps
+
+@* LeafletMap (#37). Without @rendermode: the page receives the mode from the demo selector (docs/render-modes.md). In
+   Static SSR the maps show only their fallback content; with interactivity, Leaflet. Examples of the map of the
+   e-commerce dashboard and the hotel comparison one of the reference template, plus Blazor popups, events and
+   layers. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<Ejemplo Titulo="@T["DashboardEcommerce"]" Codigo="@CodigoDashboard">
+  <Descripcion>@T.Html("DashboardEcommerceDescripcion")</Descripcion>
+  <ChildContent>
+    <LeafletMap Markers="DatosDeMapas.Marcadores" MarkerIcon="DatosDeMapas.IconoAlfiler" Cluster="true"
+                ClusterOptions="_clusterDashboard" Center="new LatLng(25.659195, 30.182691)" Zoom="0.6" MinZoom="1.4"
+                PopupMinWidth="180" AriaLabel="@T["AriaDashboard"]">
+      <PopupTemplate>
+        @{ var punto = (DatosDeMapas.Punto)context.Data!; }
+        <h6 class="mb-1">@punto.Nombre</h6>
+        @if (punto.Calle is not null)
+        {
+          <p class="m-0 text-body-quaternary">@punto.Calle, @punto.Localidad</p>
+        }
+      </PopupTemplate>
+      <StaticContent>
+        <span>@T["StaticDashboard"]</span>
+      </StaticContent>
+    </LeafletMap>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["CompararHoteles"]" Codigo="@CodigoHoteles">
+  <Descripcion>@T.Html("CompararHotelesDescripcion")</Descripcion>
+  <ChildContent>
+    <div class="border rounded-3 overflow-hidden">
+      <LeafletMap Markers="DatosDeMapas.Marcadores" MarkerIcon="DatosDeMapas.IconoAlfiler" Cluster="true"
+                  ClusterOptions="_clusterDashboard" Center="new LatLng(25.659195, 30.182691)" Zoom="0.6" MinZoom="1.4"
+                  PopupMinWidth="180" Style="--p4b-leaflet-map-min-height: 220px" AriaLabel="@T["AriaHoteles"]" />
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["PopupsBlazor"]" Codigo="@CodigoPopups">
+  <Descripcion>@T.Html("PopupsBlazorDescripcion")</Descripcion>
+  <ChildContent>
+    <LeafletMap Markers="_oficinas" Center="new LatLng(40.2, -3.7)" Zoom="5" PopupMinWidth="200" AriaLabel="@T["AriaOficinas"]">
+      <PopupTemplate>
+        <h6 class="mb-1">@context.Title</h6>
+        <p class="mb-2 text-body-tertiary">@context.Popup</p>
+        <Button Color="Color.Primary" Size="Size.Small" OnClick="() => Visitar(context.Id)">
+          @T["Visitar", Visitas(context.Id)]
+        </Button>
+      </PopupTemplate>
+    </LeafletMap>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EventosYVista"]" Codigo="@CodigoEventos">
+  <Descripcion>@T.Html("EventosYVistaDescripcion")</Descripcion>
+  <ChildContent>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <Button Color="Color.Secondary" Variant="ButtonVariant.Outline" Size="Size.Small" OnClick="IrAMadrid">@T["IrAMadrid"]</Button>
+      <Button Color="Color.Secondary" Variant="ButtonVariant.Outline" Size="Size.Small" OnClick="VerTodos" Disabled="_puntos.Count == 0">
+        @T["VerTodosMarcadores"]
+      </Button>
+      <Button Color="Color.Secondary" Variant="ButtonVariant.Outline" Size="Size.Small" OnClick="Limpiar" Disabled="_puntos.Count == 0">
+        @T["QuitarMarcadores"]
+      </Button>
+    </div>
+    <LeafletMap @ref="_mapaEventos" Markers="_puntos" Center="_centro" Zoom="_zoom" AriaLabel="@T["AriaEventos"]"
+                OnClick="Anadir" OnMoveEnd="Movido" OnMarkerClick="ClicEnMarcador" />
+    <dl class="row mt-3 mb-0 fs-9">
+      <dt class="col-sm-3">@T["UltimoEvento"]</dt>
+      <dd class="col-sm-9">@_ultimoEvento</dd>
+      <dt class="col-sm-3">@T["CentroYZoom"]</dt>
+      <dd class="col-sm-9">@(_vista is null ? "—" : T["ValorCentroZoom", _vista.Center, _vista.Zoom.ToString(T.CulturaDeLosFormatos)])</dd>
+      <dt class="col-sm-3">@T["Limites"]</dt>
+      <dd class="col-sm-9">@(_vista is null ? "—" : $"{_vista.Bounds.SouthWest} — {_vista.Bounds.NorthEast}")</dd>
+    </dl>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["CapasDeTeselas"]" Codigo="@CodigoCapas">
+  <Descripcion>@T.Html("CapasDeTeselasDescripcion")</Descripcion>
+  <ChildContent>
+    <LeafletMap TileLayers="_capas" LightColorFilter="_filtroClaro" Center="new LatLng(48.8566, 2.3522)" Zoom="11"
+                AriaLabel="@T["AriaParis"]" />
+    <div class="form-check form-switch mt-3">
+      <input class="form-check-input" type="checkbox" id="mapa-filtro-claro" @bind="_conFiltroClaro" />
+      <label class="form-check-label" for="mapa-filtro-claro">@T["FiltroClaro"]</label>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(LeafletMap)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private static readonly MapClusterOptions _clusterDashboard = new() { SpiderfyOnMaxZoom = false };
+
+    private MapMarker[] _oficinas = [];
+    private MapTileLayer[] _capas = [];
+
+    private readonly Dictionary<string, int> _visitas = new(StringComparer.Ordinal);
+    private LeafletMap? _mapaEventos;
+    private List<MapMarker> _puntos = [];
+    private LatLng _centro = new(40.4168, -3.7038);
+    private double _zoom = 5;
+    private MapViewEventArgs? _vista;
+    private string _ultimoEvento = "—";
+    private bool _conFiltroClaro = true;
+
+    private IReadOnlyList<string>? _filtroClaro => _conFiltroClaro ? MapColorFilters.Light : null;
+
+    protected override void OnInitialized()
+    {
+        _oficinas =
+        [
+            new("madrid", new LatLng(40.4168, -3.7038)) { Title = "Madrid", Popup = "Paseo de la Castellana 89" },
+            new("barcelona", new LatLng(41.3874, 2.1686)) { Title = "Barcelona", Popup = "Avinguda Diagonal 640" },
+            new("sevilla", new LatLng(37.3891, -5.9845)) { Title = T["Sevilla"], Popup = "Avenida de la Constitución 20" },
+            new("bilbao", new LatLng(43.2630, -2.9350)) { Title = "Bilbao", Popup = "Gran Vía 45" },
+        ];
+
+        _capas =
+        [
+            MapTileLayer.OpenStreetMap,
+            new("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                MapTileLayer.OpenStreetMapAttribution + " &copy; <a href=\"https://carto.com/attributions\">CARTO</a>")
+            {
+                Name = T["CartoClaro"],
+                Subdomains = "abcd",
+                MaxZoom = 20,
+            },
+        ];
+    }
+
+    private int Visitas(string id) => _visitas.GetValueOrDefault(id);
+
+    private void Visitar(string id) => _visitas[id] = Visitas(id) + 1;
+
+    private void Anadir(MapClickEventArgs e)
+    {
+        var numero = _puntos.Count + 1;
+        _puntos = [.. _puntos, new MapMarker($"p{numero}", e.LatLng) { Title = T["Punto", numero], Popup = e.LatLng.ToString() }];
+        _ultimoEvento = T["ClicEn", e.LatLng];
+    }
+
+    private void ClicEnMarcador(MapMarker m) => _ultimoEvento = T["ClicEnMarcador", m.Title];
+
+    private void Movido(MapViewEventArgs e)
+    {
+        _vista = e;
+        _centro = e.Center;
+        _zoom = e.Zoom;
+    }
+
+    private void IrAMadrid()
+    {
+        _centro = new LatLng(40.4168, -3.7038);
+        _zoom = 11;
+    }
+
+    private Task VerTodos() =>
+        _mapaEventos?.FitBoundsAsync(LatLngBounds.FromPoints(_puntos.Select(p => p.Position)), padding: 40) ?? Task.CompletedTask;
+
+    private void Limpiar()
+    {
+        _puntos = [];
+        _ultimoEvento = T["MarcadoresQuitados"];
+    }
+
+    private const string CodigoDashboard = """
+        <LeafletMap Markers="markers" MarkerIcon="pin" Cluster="true"
+                    ClusterOptions="new() { SpiderfyOnMaxZoom = false }"
+                    Center="new LatLng(25.659195, 30.182691)" Zoom="0.6" MinZoom="1.4" PopupMinWidth="180"
+                    AriaLabel="Customers by region">
+          <PopupTemplate>
+            <h6 class="mb-1">@context.Title</h6>
+            <p class="m-0 text-body-quaternary">@context.Popup</p>
+          </PopupTemplate>
+          <StaticContent>The customer map needs interactivity.</StaticContent>
+        </LeafletMap>
+
+        @code {
+            MapMarkerIcon pin = new("data:image/png;base64,…", 25, 41);
+            IReadOnlyList<MapMarker> markers = points.Select((p, i) =>
+                new MapMarker($"point-{i}", new LatLng(p.Lat, p.Lng)) { Title = p.Name, Popup = p.Address }).ToList();
+        }
+        """;
+
+    private const string CodigoHoteles = """
+        <div class="border rounded-3 overflow-hidden">
+          <LeafletMap Markers="markers" MarkerIcon="pin" Cluster="true"
+                      Style="--p4b-leaflet-map-min-height: 220px" AriaLabel="Hotels" />
+        </div>
+        """;
+
+    private const string CodigoPopups = """
+        <LeafletMap Markers="offices" Center="new LatLng(40.2, -3.7)" Zoom="5" PopupMinWidth="200">
+          <PopupTemplate>
+            <h6 class="mb-1">@context.Title</h6>
+            <p class="mb-2 text-body-tertiary">@context.Popup</p>
+            <Button Color="Color.Primary" Size="Size.Small" OnClick="() => Visit(context.Id)">
+              Visit (@Visits(context.Id))
+            </Button>
+          </PopupTemplate>
+        </LeafletMap>
+        """;
+
+    private const string CodigoEventos = """
+        <LeafletMap @ref="map" Markers="points" Center="center" Zoom="zoom"
+                    OnClick="e => points = [.. points, new MapMarker(Guid.NewGuid().ToString(), e.LatLng)]"
+                    OnMoveEnd="e => (center, zoom) = (e.Center, e.Zoom)" />
+
+        <Button OnClick="() => map.FitBoundsAsync(LatLngBounds.FromPoints(points.Select(p => p.Position)))">
+          Show all markers
+        </Button>
+        """;
+
+    private const string CodigoCapas = """
+        <LeafletMap TileLayers="layers" LightColorFilter="MapColorFilters.Light"
+                    Center="new LatLng(48.8566, 2.3522)" Zoom="11" />
+
+        @code {
+            MapTileLayer[] layers =
+            [
+                MapTileLayer.OpenStreetMap,
+                new("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                    MapTileLayer.OpenStreetMapAttribution + " &copy; CARTO") { Name = "CARTO", Subdomains = "abcd" },
+            ];
+        }
+        """;
+}

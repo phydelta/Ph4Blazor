@@ -1,0 +1,204 @@
+@inherits Ph4BlazorTestContext
+
+@* ThemedPaginator (#88): summary and Pagination of the theme over a PaginationState of QuickGrid. *@
+
+@code {
+    private readonly IQueryable<PersonaDePrueba> _personas = PersonaDePrueba.Lista().AsQueryable();
+    private readonly PaginationState _paginacion = new() { ItemsPerPage = 5 };
+
+    public ThemedPaginatorTests() => QuickGridJs.Configurar(JSInterop);
+
+    private NavigationManager Navegacion => Services.GetRequiredService<NavigationManager>();
+
+    // bUnit does not navigate when a link is clicked: it navigates to its href, as the browser or the Blazor router would do.
+    private void Seguir(AngleSharp.Dom.IElement enlace) => Navegacion.NavigateTo(enlace.GetAttribute("href")!);
+
+    private static string[] Nombres(IRenderedComponent<IComponent> cut) =>
+        cut.FindAll("tbody tr[aria-rowindex]").Select(f => f.Children[0].TextContent.Trim()).ToArray();
+
+    private RenderFragment GridYPaginador(RenderFragment paginador) =>
+        @<div>
+          <ThemedQuickGrid Items="_personas" Pagination="_paginacion">
+            <ThemedPropertyColumn Property="p => p.Nombre" />
+          </ThemedQuickGrid>
+          @paginador
+        </div>;
+
+    [Fact]
+    public void Render_WithoutTotal_RendersNothing()
+    {
+        var cut = Render(@<ThemedPaginator State="new PaginationState()" />);
+
+        Assert.Empty(cut.Markup.Trim());
+    }
+
+    [Fact]
+    public void Render_WithGrid_ThemeSummaryAndPagination()
+    {
+        var cut = Render(GridYPaginador(@<ThemedPaginator State="_paginacion" Id="pie" Class="mt-2" data-x="1" />));
+
+        var pie = cut.Find("div#pie");
+        pie.ShouldHaveClasses("d-flex", "flex-wrap", "align-items-center", "justify-content-between", "gap-2", "pt-3", "mt-2")
+            .ShouldHaveNoDuplicateClasses();
+        Assert.Equal("1", pie.GetAttribute("data-x"));
+        var resumen = pie.QuerySelector("p[role=status]")!;
+        resumen.ShouldHaveClasses("mb-0", "small");
+        Assert.Equal("1 a 5 de 12 elementos", resumen.TextContent.Trim());
+        cut.Find("nav ul").ShouldHaveClasses("pagination", "mb-0");
+        Assert.Equal("Paginación", cut.Find("nav").GetAttribute("aria-label"));
+        Assert.NotNull(cut.Find("nav [aria-label='Primera página']"));
+        Assert.Equal("http://localhost/?page=3", cut.Find("nav a[aria-label='Última página']").GetAttribute("href"));
+        Assert.Equal("http://localhost/", cut.Find("nav a[aria-label='Página 1']").GetAttribute("href"));
+        Assert.Equal("1", cut.Find("nav [aria-current=page]").TextContent);
+    }
+
+    [Fact]
+    public void Click_OnPage_ChangesGridStateAndSummary()
+    {
+        var cut = Render(GridYPaginador(@<ThemedPaginator State="_paginacion" />));
+
+        Seguir(cut.Find("nav a[aria-label='Página 2']"));
+
+        cut.WaitForAssertion(() => Assert.Equal(new[] { "Clark", "Jennifer", "Tony", "Tom", "Michael" }, Nombres(cut)));
+        Assert.Equal(1, _paginacion.CurrentPageIndex);
+        Assert.Equal("6 a 10 de 12 elementos", cut.Find("p[role=status]").TextContent.Trim());
+        Assert.Equal("2", cut.Find("nav [aria-current=page]").TextContent);
+    }
+
+    [Fact]
+    public async Task GoToPageAsync_OutOfRangeOrCurrent_DoesNothing()
+    {
+        ThemedPaginator? paginador = null;
+        var cut = Render(GridYPaginador(@<ThemedPaginator @ref="paginador" State="_paginacion" />));
+
+        await cut.InvokeAsync(() => paginador!.GoToPageAsync(0));
+        await cut.InvokeAsync(() => paginador!.GoToPageAsync(4));
+        await cut.InvokeAsync(() => paginador!.GoToPageAsync(1));
+        Assert.Equal(0, _paginacion.CurrentPageIndex);
+
+        await cut.InvokeAsync(() => paginador!.GoToPageAsync(3));
+        cut.WaitForAssertion(() => Assert.Equal(2, _paginacion.CurrentPageIndex));
+        Assert.Equal("http://localhost/?page=3", Navegacion.Uri);
+    }
+
+    [Fact]
+    public void Url_WithPage_StartsOnThatPage()
+    {
+        Navegacion.NavigateTo("/?page=2");
+
+        var cut = Render(GridYPaginador(PaginadorSimple));
+
+        cut.WaitForAssertion(() => Assert.Equal(new[] { "Clark", "Jennifer", "Tony", "Tom", "Michael" }, Nombres(cut)));
+        Assert.Equal("2", cut.Find("nav [aria-current=page]").TextContent);
+    }
+
+    [Fact]
+    public void Url_GridPrefix_PagerUsesSameName()
+    {
+        var cut = Render(@<div>
+                           <ThemedQuickGrid Items="_personas" Pagination="_paginacion" QueryParameterNameOptions="@(new("personas-"))">
+                             <ThemedPropertyColumn Property="p => p.Nombre" />
+                           </ThemedQuickGrid>
+                           <ThemedPaginator State="_paginacion" />
+                         </div>);
+
+        Assert.Equal("http://localhost/?personas-page=2", cut.Find("nav a[aria-label='Página 2']").GetAttribute("href"));
+        Navegacion.NavigateTo("/?page=3");
+        Assert.Equal(0, _paginacion.CurrentPageIndex);
+        Navegacion.NavigateTo("/?personas-page=3");
+        cut.WaitForAssertion(() => Assert.Equal(new[] { "Antony", "Ramón" }, Nombres(cut)));
+    }
+
+    [Fact]
+    public void Url_QueryParameterName_ForOriginalQuickGrid()
+    {
+        var cut = Render(@<div>
+                           <QuickGrid Items="_personas" Pagination="_paginacion" QueryParameterNameOptions="@(new("p-"))">
+                             <Microsoft.AspNetCore.Components.QuickGrid.PropertyColumn Property="p => p.Nombre" />
+                           </QuickGrid>
+                           <ThemedPaginator State="_paginacion" QueryParameterName="p-page" />
+                         </div>);
+
+        Assert.Equal("http://localhost/?p-page=2", cut.Find("nav a[aria-label='Página 2']").GetAttribute("href"));
+    }
+
+    [Fact]
+    public void StaticSsr_LinksThatPaginateWithoutInteractivity()
+    {
+        UsarStaticSsr();
+        Navegacion.NavigateTo("/?page=3");
+
+        var cut = Render(GridYPaginador(PaginadorSimple));
+
+        Assert.Equal(new[] { "Antony", "Ramón" }, Nombres(cut));
+        Assert.Equal("http://localhost/?page=2", cut.Find("nav a[aria-label='Página anterior']").GetAttribute("href"));
+        Assert.Empty(cut.FindAll("nav button"));
+    }
+
+    [Fact]
+    public void Parameters_WithoutSummaryOrEndsAndSize()
+    {
+        var cut = Render(GridYPaginador(@<ThemedPaginator State="_paginacion" ShowSummary="false" ShowFirstLast="false" Size="Size.Small"
+                                                         Alignment="Alignment.End" AriaLabel="Páginas de personas" />));
+
+        Assert.Empty(cut.FindAll("p[role=status]"));
+        Assert.Empty(cut.FindAll("nav [aria-label='Primera página']"));
+        cut.Find("nav ul").ShouldHaveClasses("pagination-sm", "justify-content-end");
+        Assert.Equal("Páginas de personas", cut.Find("nav").GetAttribute("aria-label"));
+    }
+
+    [Fact]
+    public void SummaryTemplate_ReceivesState()
+    {
+        var cut = Render(GridYPaginador(@<ThemedPaginator State="_paginacion">
+                                          <SummaryTemplate><strong>@context.TotalItemCount</strong> personas</SummaryTemplate>
+                                        </ThemedPaginator>));
+
+        Assert.Equal("12 personas", cut.Find("p[role=status]").TextContent.Trim());
+    }
+
+    [Fact]
+    public void Summary_PhoenixThemeAndEnglish()
+    {
+        Services.AddSingleton<IStyleProvider>(new PhoenixStyleProvider());
+
+        var cut = Render(@<Ph4Culture Culture="en">@GridYPaginador(PaginadorSimple)</Ph4Culture>);
+
+        var resumen = cut.Find("p[role=status]");
+        resumen.ShouldHaveClasses("mb-0", "fs-9");
+        Assert.Equal("1 to 5 of 12 items", resumen.TextContent.Trim());
+        Assert.Equal("Pagination", cut.Find("nav").GetAttribute("aria-label"));
+    }
+
+    [Fact]
+    public void Total_WithoutRows_SummaryToZeroWithoutPages()
+    {
+        var vacia = Enumerable.Empty<PersonaDePrueba>().AsQueryable();
+        var cut = Render(@<div>
+                           <ThemedQuickGrid Items="vacia" Pagination="_paginacion"><ThemedPropertyColumn Property="p => p.Nombre" /></ThemedQuickGrid>
+                           <ThemedPaginator State="_paginacion" />
+                         </div>);
+
+        cut.WaitForAssertion(() => Assert.Equal("0 a 0 de 0 elementos", cut.Find("p[role=status]").TextContent.Trim()));
+        Assert.Empty(cut.FindAll("nav"));
+    }
+
+    [Fact]
+    public void State_New_SubscribesToNewAndUnsubscribesFromPrevious()
+    {
+        var otro = new PaginationState { ItemsPerPage = 5 };
+        var cut = Render<ThemedPaginator>(ps => ps.Add(p => p.State, _paginacion));
+        Assert.NotNull(Escuchas(_paginacion));
+
+        cut.Render(ps => ps.Add(p => p.State, otro));
+
+        Assert.Null(Escuchas(_paginacion));
+        Assert.NotNull(Escuchas(otro));
+    }
+
+    private RenderFragment PaginadorSimple => @<ThemedPaginator State="_paginacion" />;
+
+    private static Delegate? Escuchas(PaginationState estado) =>
+        (Delegate?)typeof(PaginationState).GetField(nameof(PaginationState.TotalItemCountChanged),
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(estado);
+}

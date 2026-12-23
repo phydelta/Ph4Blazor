@@ -1,0 +1,60 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@using System.Globalization
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.DateCalendar(Inline))" style="@CombineStyle((string?)null)">
+  <div class="@StyleProvider.DateCalendarHeader()">
+    @if (!IsStaticRendering)
+    {
+      <button type="button" class="@StyleProvider.DateCalendarNavButton()" aria-label="@(PreviousMonthLabel ?? GetText(Ph4TextKeys.DatePickerPreviousMonth))"
+              disabled="@(Disabled || !CanGoPrevious)" @onclick="PreviousMonthAsync">@AuthIcons.ChevronLeft</button>
+    }
+    <div class="@StyleProvider.DateCalendarTitle()">
+      <span>@MonthName</span>
+      <input type="number" class="@StyleProvider.DateCalendarYear()" aria-label="@(YearLabel ?? GetText(Ph4TextKeys.DatePickerYear))"
+             value="@_month.Year.ToString(CultureInfo.InvariantCulture)" min="@MinYear" max="@MaxYear"
+             disabled="@(Disabled || IsStaticRendering)" @onchange="OnYearChangedAsync" />
+    </div>
+    @if (!IsStaticRendering)
+    {
+      <button type="button" class="@StyleProvider.DateCalendarNavButton()" aria-label="@(NextMonthLabel ?? GetText(Ph4TextKeys.DatePickerNextMonth))"
+              disabled="@(Disabled || !CanGoNext)" @onclick="NextMonthAsync">@AuthIcons.ChevronRight</button>
+    }
+  </div>
+  <table role="grid" class="@StyleProvider.DateCalendarGrid()" aria-label="@GridLabel" @ref="_grid" @onkeydown="OnKeyDownAsync">
+    <thead>
+      <tr>
+        @for (var columna = 0; columna < 7; columna++)
+        {
+          var dia = (DayOfWeek)(((int)CurrentFirstDayOfWeek + columna) % 7);
+          <th scope="col" class="@StyleProvider.DateCalendarWeekday()" abbr="@Culture.DateTimeFormat.GetDayName(dia)">@Culture.DateTimeFormat.GetShortestDayName(dia)</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (var semana = 0; semana < Weeks; semana++)
+      {
+        <tr>
+          @for (var columna = 0; columna < 7; columna++)
+          {
+            var indice = semana * 7 + columna;
+            var fecha = GridStart.AddDays(indice);
+            var estado = GetState(fecha);
+            if (estado.HasFlag(DateCalendarDayState.OutsideMonth) && !ShowOutsideDays)
+            {
+              <td></td>
+              continue;
+            }
+            <td aria-selected="@(estado.HasFlag(DateCalendarDayState.Selected) || estado.HasFlag(DateCalendarDayState.InRange) ? "true" : null)">
+              <button type="button" class="@StyleProvider.DateCalendarDay(estado)" tabindex="@(fecha == _focus ? "0" : "-1")"
+                      data-p4b-day="@fecha.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" aria-label="@fecha.ToString("D", Culture)"
+                      aria-current="@(estado.HasFlag(DateCalendarDayState.Today) ? "date" : null)"
+                      aria-disabled="@(estado.HasFlag(DateCalendarDayState.Disabled) ? "true" : null)"
+                      disabled="@(Disabled || IsStaticRendering)" @onclick="() => SelectAsync(fecha)" @ref="_cells[indice]">@fecha.Day.ToString(Culture)</button>
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

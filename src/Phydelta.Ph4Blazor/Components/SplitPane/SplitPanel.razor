@@ -1,0 +1,24 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@implements IDisposable
+
+@if (Index > 0)
+{
+  var separador = Index - 1;
+  if (Parent!.Interactive)
+  {
+    var estado = Parent.GetSeparator(separador);
+    <div class="@StyleProvider.SplitPaneSeparator()" role="separator" tabindex="0"
+         aria-orientation="@(Parent.Vertical ? "horizontal" : "vertical")" aria-valuenow="@estado.Now"
+         aria-valuemin="@estado.Min" aria-valuemax="@estado.Max" aria-controls="@estado.Controls"
+         aria-label="@(SeparatorLabel ?? Parent.SeparatorLabel ?? GetText(Ph4TextKeys.SplitPaneSeparatorLabel))" data-p4b-split-separator="@separador"
+         @onkeydown="e => Parent.OnSeparatorKeyDownAsync(separador, e)"></div>
+  }
+  else
+  {
+    <div class="@StyleProvider.SplitPaneSeparator(interactive: false)" aria-hidden="true"
+         data-p4b-split-separator="@separador"></div>
+  }
+}
+<div @attributes="AdditionalAttributes" id="@PanelId" class="@ClassValue" style="@CombineStyle((string?)null)"
+     data-p4b-split-panel="">@ChildContent</div>

@@ -1,0 +1,116 @@
+// ----------------------------------------------------------------------------
+// Date picker (DatePicker, DateRangePicker and DateCalendar: p4b-datepicker-* and p4b-calendar-* classes).
+// The structure comes from the compatibility layer; here, the family's calendar colors: gray panel without
+// shadow, days outside the month dimmed, weekend in orange and today in a circle of the primary color.
+// ----------------------------------------------------------------------------
+
+$_v: "--#{$prefix}";
+
+:root,
+[data-bs-theme="light"] {
+  #{$_v}flatpickr-calendar-input-bg: var(#{$_v}emphasis-bg);
+  #{$_v}flatpickr-calendar-bg: #{$gray-200};
+  #{$_v}flatpickr-current-month-color: #{$gray-900};
+  #{$_v}flatpickr-weekday-color: #{$gray-900};
+  #{$_v}flatpickr-calendar-day-hover-bg: rgba(var(#{$_v}tertiary-bg-rgb), .5);
+  #{$_v}flatpickr-weekend-days-color: #{$warning};
+  #{$_v}flatpickr-today-color: #{$white};
+  #{$_v}flatpickr-calendar-day-selected-bg: rgba(var(#{$_v}primary-rgb), .2);
+}
+
+@include color-mode(dark, true) {
+  #{$_v}flatpickr-calendar-bg: #{$gray-1100};
+  #{$_v}flatpickr-current-month-color: var(#{$_v}body-highlight-color);
+  #{$_v}flatpickr-weekday-color: var(#{$_v}body-highlight-color);
+  #{$_v}flatpickr-calendar-day-hover-bg: var(#{$_v}body-highlight-bg);
+  #{$_v}flatpickr-weekend-days-color: var(#{$_v}warning);
+  #{$_v}flatpickr-today-color: #{$gray-900};
+}
+
+.p4b-datepicker-popup,
+.p4b-datepicker-inline,
+.p4b-calendar-inline {
+  background-color: var(#{$_v}flatpickr-calendar-bg);
+  border-color: var(#{$_v}border-color-translucent);
+  border-radius: $border-radius-lg;
+}
+
+.p4b-datepicker-popup {
+  box-shadow: var(#{$_v}box-shadow);
+}
+
+.p4b-datepicker-toggle {
+  color: var(#{$_v}tertiary-color);
+}
+
+.p4b-calendar-nav {
+  color: var(#{$_v}tertiary-color);
+}
+
+.p4b-calendar-nav:hover,
+.p4b-calendar-nav:focus-visible {
+  color: var(#{$_v}emphasis-color);
+}
+
+.p4b-calendar-title {
+  color: var(#{$_v}flatpickr-current-month-color);
+}
+
+.p4b-calendar-year:hover,
+.p4b-calendar-year:focus {
+  background-color: var(#{$_v}flatpickr-calendar-day-hover-bg);
+}
+
+.p4b-calendar-weekday {
+  color: var(#{$_v}flatpickr-weekday-color);
+}
+
+.p4b-calendar-day {
+  color: var(#{$_v}body-highlight-color);
+}
+
+.p4b-calendar-day:hover,
+.p4b-calendar-day:focus {
+  background-color: var(#{$_v}flatpickr-calendar-day-hover-bg);
+}
+
+.p4b-calendar-day-weekend {
+  color: var(#{$_v}flatpickr-weekend-days-color);
+}
+
+.p4b-calendar-day-outside,
+.p4b-calendar-day-disabled,
+.p4b-calendar-day-disabled:hover {
+  color: var(#{$_v}quaternary-bg);
+}
+
+.p4b-calendar-day-selected {
+  color: var(#{$_v}body-color);
+  background-color: var(#{$_v}flatpickr-calendar-day-selected-bg);
+}
+
+.p4b-calendar-day-today,
+.p4b-calendar-day-today:hover,
+.p4b-calendar-day-today:focus {
+  color: var(#{$_v}flatpickr-today-color);
+}
+
+.p4b-datepicker-time {
+  border-color: var(#{$_v}border-color-translucent);
+}
+
+.p4b-datepicker-time-input,
+.p4b-datepicker-meridiem {
+  color: var(#{$_v}body-highlight-color);
+}
+
+.p4b-datepicker-time-input:hover,
+.p4b-datepicker-time-input:focus,
+.p4b-datepicker-meridiem:hover,
+.p4b-datepicker-meridiem:focus {
+  background-color: var(#{$_v}flatpickr-calendar-day-hover-bg);
+}
+
+.p4b-datepicker-time-separator {
+  color: var(#{$_v}body-color);
+}

@@ -1,0 +1,740 @@
+@inherits Ph4BlazorTestContext
+@using AngleSharp.Dom
+@using Microsoft.AspNetCore.Components.Web
+@using Phydelta.Ph4Blazor.Interop
+
+@* Select<TItem, TValue> (#21): render, parameters, keyboard, local search, groups, Static SSR, validation and dispose. *@
+
+@code {
+    private readonly ModeloDeSelect _modelo = new();
+    private readonly SelectJs _js;
+
+    // With interactivity the control loads its module on the first render (keyboard) and overlay.js when the list opens.
+    public SelectTests() => _js = SelectJs.Configurar(JSInterop);
+    private static readonly Organizador[] Lista = ModeloDeSelect.Lista;
+
+    private IRenderedComponent<IComponent> Lista1(RenderFragment contenido) =>
+        Render(@<EditForm Model="_modelo">@contenido</EditForm>);
+
+    private static IElement Campo<T>(IRenderedComponent<T> cut) where T : IComponent => cut.Find("input[role=combobox]");
+
+    private static IReadOnlyList<IElement> Opciones<T>(IRenderedComponent<T> cut) where T : IComponent => cut.FindAll("[role=option]");
+
+    // -----------------------------------------------------------------------------------------------------
+    // Rendering
+    // -----------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void Render_Default_ClosedComboboxWithThemeClassesAndOnlyKeyboardModule()
+    {
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" ItemText="o => o.Nombre" @bind-Value="_modelo.Organizador" />);
+
+        cut.Find("div.p4b-select").ShouldHaveClasses("p4b-select").ShouldNotHaveClasses("p4b-select-open", "p4b-select-multiple");
+        cut.Find("div.p4b-select-control").ShouldHaveClasses("form-select", "p4b-select-control").ShouldHaveNoDuplicateClasses();
+        var campo = Campo(cut);
+        campo.ShouldHaveClasses("p4b-select-search").ShouldHaveAria("expanded", "false").ShouldHaveAria("haspopup", "listbox")
+            .ShouldHaveAria("autocomplete", "list").ShouldNotHaveAria("activedescendant");
+        Assert.Equal("text", campo.GetAttribute("type"));
+        Assert.Equal("off", campo.GetAttribute("autocomplete"));
+        Assert.False(campo.HasAttribute("readonly"));
+        Assert.False(campo.HasAttribute("name"));
+        var lista = cut.Find("[role=listbox]");
+        lista.ShouldHaveClasses("p4b-select-list");
+        Assert.Equal(lista.Id, campo.GetAttribute("aria-controls"));
+        Assert.Empty(Opciones(cut));
+        Assert.Equal(0, _js.Cierres);
+        var attach = Assert.Single(_js.Modulo.Invocations[SelectBase<string, string, string>.AttachFunction]);
+        Assert.IsType<ElementReference>(attach.Arguments[0]);
+    }
+
+    [Fact]
+    public void Render_WithValue_TextInFieldAndHiddenFieldWithValue()
+    {
+        _modelo.Organizador = 2;
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" ItemText="o => o.Nombre" @bind-Value="_modelo.Organizador" Placeholder="Elige…" />);
+
+        var campo = Campo(cut);
+        Assert.Equal("University of Chicago", campo.GetAttribute("value"));
+        Assert.False(campo.HasAttribute("placeholder"));
+        var oculto = cut.Find("input[type=hidden]");
+        Assert.Equal("_modelo.Organizador", oculto.GetAttribute("name"));
+        Assert.Equal("2", oculto.GetAttribute("value"));
+    }
+
+    [Fact]
+    public void Render_WithoutValue_PlaceholderAndEmptyHiddenField()
+    {
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" ItemText="o => o.Nombre" @bind-Value="_modelo.Organizador" Placeholder="Elige…" />);
+
+        Assert.Equal("Elige…", Campo(cut).GetAttribute("placeholder"));
+        Assert.Null(Campo(cut).GetAttribute("value"));
+        Assert.Equal("", cut.Find("input[type=hidden]").GetAttribute("value"));
+    }
+
+    [Fact]
+    public void Render_ValueWithoutElement_ShowsValue()
+    {
+        _modelo.Organizador = 99;
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" ItemText="o => o.Nombre" @bind-Value="_modelo.Organizador" />);
+
+        Assert.Equal("99", Campo(cut).GetAttribute("value"));
+    }
+
+    [Fact]
+    public void Render_DefaultValueOfNonNullableType_NoValue()
+    {
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => o.Id" ItemText="o => o.Nombre" @bind-Value="_modelo.Numero" Placeholder="Elige…" />);
+
+        Assert.Equal("Elige…", Campo(cut).GetAttribute("placeholder"));
+        Assert.Null(Campo(cut).GetAttribute("value"));
+    }
+
+    [Fact]
+    public void Render_ItemAsValue_WithoutValueSelector()
+    {
+        _modelo.Ciudad = "Sevilla";
+        var cut = Lista1(@<Select Items="@(new[] { "Madrid", "Sevilla" })" @bind-Value="_modelo.Ciudad" />);
+
+        Assert.Equal("Sevilla", Campo(cut).GetAttribute("value"));
+    }
+
+    [Fact]
+    public void Render_ClassStyleAndAttributes_ClassesToBoxAndAttributesToField()
+    {
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" ItemText="o => o.Nombre" @bind-Value="_modelo.Organizador"
+                                  Class="mi-select form-select" Style="max-width: 20rem" id="org" aria-label="Organizador" data-prueba="1" name="org" />);
+
+        var caja = cut.Find("div.p4b-select-control");
+        caja.ShouldHaveClasses("form-select", "p4b-select-control", "mi-select").ShouldHaveNoDuplicateClasses();
+        Assert.Equal("max-width: 20rem", caja.GetAttribute("style"));
+        var campo = Campo(cut);
+        Assert.Equal("org", campo.Id);
+        Assert.Equal("1", campo.GetAttribute("data-prueba"));
+        campo.ShouldHaveAria("label", "Organizador");
+        Assert.False(campo.HasAttribute("name"));
+        Assert.Equal("org", cut.Find("input[type=hidden]").GetAttribute("name"));
+        cut.Find("[role=listbox]").ShouldHaveAria("label", "Organizador");
+    }
+
+    [Fact]
+    public void Render_Size_SizeClassesOnBox()
+    {
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" Size="Size.Small" />);
+
+        cut.Find("div.p4b-select-control").ShouldHaveClasses("form-select-sm");
+    }
+
+    [Fact]
+    public void Render_InsideFormField_LabelHelpIdAndListName()
+    {
+        var cut = Lista1(@<FormField Label="Organizador" Help="Elige uno." InputId="org">
+                            <Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" />
+                          </FormField>);
+
+        Assert.Equal("org", cut.Find("label").GetAttribute("for"));
+        var campo = Campo(cut);
+        Assert.Equal("org", campo.Id);
+        Assert.Equal(cut.Find(".form-text").Id, campo.GetAttribute("aria-describedby"));
+        cut.Find("[role=listbox]").ShouldHaveAria("label", "Organizador");
+    }
+
+    [Fact]
+    public void Render_Disabled_DoesNotOpenOrClear()
+    {
+        _modelo.Organizador = 1;
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" Clearable="true" disabled />);
+
+        cut.Find("div.p4b-select").ShouldHaveClasses("p4b-select-disabled");
+        Assert.True(Campo(cut).HasAttribute("disabled"));
+        Assert.Empty(cut.FindAll("button"));
+
+        cut.Find("div.p4b-select-control").Click();
+        Campo(cut).KeyDown(Key.Down);
+
+        Campo(cut).ShouldHaveAria("expanded", "false");
+        Assert.Empty(Opciones(cut));
+    }
+
+    // -----------------------------------------------------------------------------------------------------
+    // Open and choose
+    // -----------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void Click_Box_OpensListAndFocusesField()
+    {
+        var js = _js;
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" ItemText="o => o.Nombre" ItemDisabled="o => o.Cerrado" @bind-Value="_modelo.Organizador" />);
+
+        cut.Find("div.p4b-select-control").Click();
+
+        cut.Find("div.p4b-select").ShouldHaveClasses("p4b-select-open");
+        Campo(cut).ShouldHaveAria("expanded", "true");
+        var opciones = Opciones(cut);
+        Assert.Equal(6, opciones.Count);
+        Assert.Equal("Massachusetts Institute of Technology", opciones[0].TextContent.Trim());
+        opciones[0].ShouldHaveClasses("p4b-select-option", "p4b-select-option-active").ShouldHaveAria("selected", "false");
+        Campo(cut).ShouldHaveAria("activedescendant", opciones[0].Id!);
+        opciones[2].ShouldHaveClasses("p4b-select-option-disabled").ShouldHaveAria("disabled", "true");
+        Assert.Equal(1, js.Cierres);
+    }
+
+    [Fact]
+    public void Click_Option_ChoosesValueClosesAndReleasesClose()
+    {
+        var js = _js;
+        int? notificado = null;
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" ItemText="o => o.Nombre"
+                                  Value="_modelo.Organizador" ValueChanged="(int? v) => { notificado = v; _modelo.Organizador = v; }"
+                                  ValueExpression="() => _modelo.Organizador" />);
+        cut.Find("div.p4b-select-control").Click();
+
+        Opciones(cut)[1].Click();
+
+        Assert.Equal(2, notificado);
+        Assert.Equal(2, _modelo.Organizador);
+        Campo(cut).ShouldHaveAria("expanded", "false");
+        Assert.Equal("University of Chicago", Campo(cut).GetAttribute("value"));
+        Assert.Empty(Opciones(cut));
+        Assert.Equal(1, SelectJs.Liberaciones(js.Cierre));
+    }
+
+    [Fact]
+    public void Click_DisabledOption_DoesNotChooseIt()
+    {
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" ItemDisabled="o => o.Cerrado" @bind-Value="_modelo.Organizador" />);
+        cut.Find("div.p4b-select-control").Click();
+
+        Opciones(cut)[2].Click();
+
+        Assert.Null(_modelo.Organizador);
+        Campo(cut).ShouldHaveAria("expanded", "true");
+    }
+
+    [Fact]
+    public void Open_WithValue_ActivatesChosenOption()
+    {
+        _modelo.Organizador = 4;
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" />);
+
+        Campo(cut).KeyDown(Key.Down);
+
+        var opciones = Opciones(cut);
+        opciones[3].ShouldHaveClasses("p4b-select-option-active", "p4b-select-option-selected").ShouldHaveAria("selected", "true");
+        Campo(cut).ShouldHaveAria("activedescendant", opciones[3].Id!);
+    }
+
+    [Fact]
+    public void ClickOutside_ClosesList()
+    {
+        var js = _js;
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" />);
+        cut.Find("div.p4b-select-control").Click();
+
+        cut.InvokeAsync(() => js.CallbacksDelCierre().OnOverlayDismiss("outside"));
+
+        cut.WaitForAssertion(() => Campo(cut).ShouldHaveAria("expanded", "false"));
+        Assert.Equal(1, SelectJs.Liberaciones(js.Cierre));
+    }
+
+    [Fact]
+    public void Clearable_Cross_ClearsValue()
+    {
+        _modelo.Organizador = 1;
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" Clearable="true" />);
+
+        var aspa = cut.Find("button.p4b-select-clear");
+        aspa.ShouldHaveAria("label", "Borrar la selección");
+        Assert.Equal("button", aspa.GetAttribute("type"));
+        aspa.Click();
+
+        Assert.Null(_modelo.Organizador);
+        Assert.Empty(cut.FindAll("button.p4b-select-clear"));
+        Campo(cut).ShouldHaveAria("expanded", "false");
+    }
+
+    [Fact]
+    public void Clearable_WithoutValue_NoCross()
+    {
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" Clearable="true" ClearLabel="Quitar" />);
+
+        Assert.Empty(cut.FindAll("button"));
+    }
+
+    // -----------------------------------------------------------------------------------------------------
+    // Keyboard
+    // -----------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void Keyboard_ArrowsTraverseSkippingDisabledAndWrap()
+    {
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" ItemDisabled="o => o.Cerrado" @bind-Value="_modelo.Organizador" />);
+        var campo = Campo(cut);
+
+        campo.KeyDown(Key.Down);
+        Assert.Equal(Opciones(cut)[0].Id, Campo(cut).GetAttribute("aria-activedescendant"));
+        Campo(cut).KeyDown(Key.Down);
+        Campo(cut).KeyDown(Key.Down);
+        Assert.Equal(Opciones(cut)[3].Id, Campo(cut).GetAttribute("aria-activedescendant"));
+        Campo(cut).KeyDown(Key.Up);
+        Assert.Equal(Opciones(cut)[1].Id, Campo(cut).GetAttribute("aria-activedescendant"));
+        Campo(cut).KeyDown(Key.Up);
+        Campo(cut).KeyDown(Key.Up);
+        Assert.Equal(Opciones(cut)[5].Id, Campo(cut).GetAttribute("aria-activedescendant"));
+        Campo(cut).KeyDown(Key.Down);
+        Assert.Equal(Opciones(cut)[0].Id, Campo(cut).GetAttribute("aria-activedescendant"));
+    }
+
+    [Fact]
+    public void Keyboard_ArrowUpClosed_OpensAtLast()
+    {
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" />);
+
+        Campo(cut).KeyDown(Key.Up);
+
+        Assert.Equal(Opciones(cut)[5].Id, Campo(cut).GetAttribute("aria-activedescendant"));
+    }
+
+    [Fact]
+    public void Keyboard_EnterChoosesActiveAndEscapeCloses()
+    {
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" />);
+
+        Campo(cut).KeyDown(Key.Down);
+        Campo(cut).KeyDown(Key.Down);
+        Campo(cut).KeyDown(Key.Enter);
+
+        Assert.Equal(2, _modelo.Organizador);
+        Campo(cut).ShouldHaveAria("expanded", "false");
+
+        Campo(cut).KeyDown(Key.Down);
+        Campo(cut).ShouldHaveAria("expanded", "true");
+        Campo(cut).KeyDown(Key.Escape);
+        Campo(cut).ShouldHaveAria("expanded", "false");
+        Assert.Equal(2, _modelo.Organizador);
+    }
+
+    [Fact]
+    public void Keyboard_PageUpAndPageDown_JumpTenAtATime()
+    {
+        var numeros = Enumerable.Range(1, 30).ToArray();
+        var cut = Lista1(@<Select Items="numeros" @bind-Value="_modelo.Numero" />);
+
+        Campo(cut).KeyDown(Key.Down);
+        Campo(cut).KeyDown(Key.PageDown);
+        Assert.Equal(Opciones(cut)[10].Id, Campo(cut).GetAttribute("aria-activedescendant"));
+        Campo(cut).KeyDown(Key.PageDown);
+        Campo(cut).KeyDown(Key.PageDown);
+        Assert.Equal(Opciones(cut)[29].Id, Campo(cut).GetAttribute("aria-activedescendant"));
+        Campo(cut).KeyDown(Key.PageUp);
+        Assert.Equal(Opciones(cut)[19].Id, Campo(cut).GetAttribute("aria-activedescendant"));
+    }
+
+    [Fact]
+    public void Keyboard_WithoutSearch_ReadOnlyWithHomeEndAndSpace()
+    {
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" Searchable="false" />);
+        var campo = Campo(cut);
+        Assert.True(campo.HasAttribute("readonly"));
+        campo.ShouldHaveAria("autocomplete", "none");
+
+        campo.KeyDown(Key.Space);
+        Campo(cut).ShouldHaveAria("expanded", "true");
+        Campo(cut).KeyDown(Key.End);
+        Assert.Equal(Opciones(cut)[5].Id, Campo(cut).GetAttribute("aria-activedescendant"));
+        Campo(cut).KeyDown(Key.Home);
+        Assert.Equal(Opciones(cut)[0].Id, Campo(cut).GetAttribute("aria-activedescendant"));
+        Campo(cut).KeyDown(Key.Space);
+
+        Assert.Equal(1, _modelo.Organizador);
+        Campo(cut).ShouldHaveAria("expanded", "false");
+    }
+
+    [Fact]
+    public void Keyboard_Tab_ClosesWithoutChoosing()
+    {
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" />);
+
+        Campo(cut).KeyDown(Key.Down);
+        Campo(cut).KeyDown(Key.Tab);
+
+        Campo(cut).ShouldHaveAria("expanded", "false");
+        Assert.Null(_modelo.Organizador);
+    }
+
+    [Fact]
+    public void Mouse_OverOption_ActivatesIt()
+    {
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" />);
+        Campo(cut).KeyDown(Key.Down);
+
+        Opciones(cut)[4].MouseMove();
+
+        Opciones(cut)[4].ShouldHaveClasses("p4b-select-option-active");
+        Assert.Equal(Opciones(cut)[4].Id, Campo(cut).GetAttribute("aria-activedescendant"));
+    }
+
+    // -----------------------------------------------------------------------------------------------------
+    // Local search, groups and templates
+    // -----------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void Input_Text_FiltersIgnoringCaseAndAccentsAndActivatesFirst()
+    {
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" ItemText="o => o.Nombre" @bind-Value="_modelo.Organizador" />);
+
+        Campo(cut).Input("POLITECNICA");
+
+        var opciones = Opciones(cut);
+        Assert.Single(opciones);
+        Assert.Equal("Universidad Politécnica de Madrid", opciones[0].TextContent.Trim());
+        opciones[0].ShouldHaveClasses("p4b-select-option-active");
+        Assert.Equal("POLITECNICA", Campo(cut).GetAttribute("value"));
+
+        Campo(cut).KeyDown(Key.Enter);
+
+        Assert.Equal(5, _modelo.Organizador);
+        Assert.Equal("Universidad Politécnica de Madrid", Campo(cut).GetAttribute("value"));
+    }
+
+    [Fact]
+    public void Input_NoMatches_NoResultsText()
+    {
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" />);
+
+        Campo(cut).Input("zzz");
+
+        Assert.Empty(Opciones(cut));
+        var estado = cut.Find("[role=status]");
+        estado.ShouldHaveClasses("p4b-select-status");
+        Assert.Equal("Sin resultados", estado.TextContent);
+        Assert.Null(Campo(cut).GetAttribute("aria-activedescendant"));
+    }
+
+    [Fact]
+    public void Input_OwnNoResultsText_UsesIt()
+    {
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" NoResultsText="Nada" />);
+
+        Campo(cut).Input("zzz");
+
+        Assert.Equal("Nada", cut.Find("[role=status]").TextContent);
+    }
+
+    [Fact]
+    public void Input_FilterFunc_FiltersWithOwnFilter()
+    {
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" ItemText="o => o.Nombre" @bind-Value="_modelo.Organizador"
+                                  Filter="(o, texto) => o.Pais.StartsWith(texto, StringComparison.OrdinalIgnoreCase)" />);
+
+        Campo(cut).Input("esp");
+
+        Assert.Equal(2, Opciones(cut).Count);
+    }
+
+    [Fact]
+    public void Input_EscapeWithListClosed_ClearsSearch()
+    {
+        _modelo.Organizador = 1;
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" ItemText="o => o.Nombre" @bind-Value="_modelo.Organizador" />);
+
+        Campo(cut).Input("chi");
+        Campo(cut).KeyDown(Key.Escape);
+
+        Assert.Equal("Massachusetts Institute of Technology", Campo(cut).GetAttribute("value"));
+        Assert.Equal(1, _modelo.Organizador);
+    }
+
+    [Fact]
+    public void Groups_ByGroupSelector_GroupsWithTheirTitle()
+    {
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" ItemText="o => o.Nombre" ItemGroup="o => o.Pais" @bind-Value="_modelo.Organizador" />);
+
+        Campo(cut).KeyDown(Key.Down);
+
+        var grupos = cut.FindAll("[role=group]");
+        Assert.Equal(2, grupos.Count);
+        grupos[0].ShouldHaveClasses("p4b-select-group");
+        var titulo = cut.Find($"#{grupos[0].GetAttribute("aria-labelledby")}");
+        titulo.ShouldHaveClasses("p4b-select-group-header");
+        Assert.Equal("Estados Unidos", titulo.TextContent);
+        Assert.Equal(4, grupos[0].QuerySelectorAll("[role=option]").Length);
+        Assert.Equal(2, grupos[1].QuerySelectorAll("[role=option]").Length);
+
+        // Arrows move from one group to another.
+        for (var i = 0; i < 4; i++)
+        {
+            Campo(cut).KeyDown(Key.Down);
+        }
+        Assert.Equal(grupos[1].QuerySelector("[role=option]")!.Id, Campo(cut).GetAttribute("aria-activedescendant"));
+    }
+
+    [Fact]
+    public void Templates_ItemTemplateInOptions()
+    {
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador">
+                            <ItemTemplate><strong>@context.Nombre</strong> <small>@context.Pais</small></ItemTemplate>
+                          </Select>);
+
+        Campo(cut).KeyDown(Key.Down);
+
+        Assert.Equal("España", Opciones(cut)[4].QuerySelector("small")!.TextContent);
+    }
+
+    [Fact]
+    public void Virtualize_LongList_RendersOptionsWithVirtualize()
+    {
+        var numeros = Enumerable.Range(1, 1000).ToArray();
+        var cut = Lista1(@<Select Items="numeros" @bind-Value="_modelo.Numero" Virtualize="true" ItemSize="28" />);
+
+        Campo(cut).KeyDown(Key.Down);
+        Campo(cut).KeyDown(Key.Down);
+
+        var opciones = Opciones(cut);
+        Assert.NotEmpty(opciones);
+        Assert.Equal("1", opciones[0].TextContent.Trim());
+        Assert.Equal(opciones[1].Id, Campo(cut).GetAttribute("aria-activedescendant"));
+
+        Campo(cut).KeyDown(Key.Enter);
+        Assert.Equal(2, _modelo.Numero);
+    }
+
+    // -----------------------------------------------------------------------------------------------------
+    // Creating items
+    // -----------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void AllowCreate_NewText_AddOptionAndCreatesItem()
+    {
+        var ciudades = new List<string> { "Madrid", "Sevilla" };
+        string? creado = null;
+        var cut = Lista1(@<Select Items="ciudades" @bind-Value="_modelo.Ciudad" AllowCreate="true" CreateItem="t => t" OnItemCreated="(string c) => creado = c" />);
+
+        Campo(cut).Input("Bilbao");
+
+        var opciones = Opciones(cut);
+        Assert.Single(opciones);
+        Assert.Equal("Añadir «Bilbao»", opciones[0].TextContent.Trim());
+        opciones[0].ShouldHaveClasses("p4b-select-option-active");
+
+        Campo(cut).KeyDown(Key.Enter);
+
+        Assert.Equal("Bilbao", creado);
+        Assert.Equal("Bilbao", _modelo.Ciudad);
+        Assert.Equal("Bilbao", Campo(cut).GetAttribute("value"));
+
+        // The created item appears in the list.
+        Campo(cut).KeyDown(Key.Down);
+        Assert.Equal(3, Opciones(cut).Count);
+    }
+
+    [Fact]
+    public void AllowCreate_WithMatches_ActivatesMatchAndDoesNotOfferExisting()
+    {
+        var cut = Lista1(@<Select Items="@(new[] { "Madrid", "Sevilla" })" @bind-Value="_modelo.Ciudad" AllowCreate="true" CreateItem="t => t" />);
+
+        Campo(cut).Input("mad");
+        var opciones = Opciones(cut);
+        Assert.Equal(2, opciones.Count);
+        Assert.Equal("Añadir «mad»", opciones[0].TextContent.Trim());
+        opciones[1].ShouldHaveClasses("p4b-select-option-active");
+
+        Campo(cut).Input("madrid");
+        Assert.Single(Opciones(cut));
+        Assert.Equal("Madrid", Opciones(cut)[0].TextContent.Trim());
+    }
+
+    [Fact]
+    public void AllowCreate_CreateItemReturnsNull_DoesNotCreate()
+    {
+        var cut = Lista1(@<Select Items="@(new[] { "Madrid" })" @bind-Value="_modelo.Ciudad" AllowCreate="true" CreateItem="t => (string?)null" />);
+
+        Campo(cut).Input("Bilbao");
+        Campo(cut).KeyDown(Key.Enter);
+
+        Assert.Null(_modelo.Ciudad);
+    }
+
+    // -----------------------------------------------------------------------------------------------------
+    // Render modes
+    // -----------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void Render_StaticSsr_NativeSelectWithNameGroupsAndPlaceholder()
+    {
+        UsarStaticSsr();
+        _modelo.Organizador = 5;
+
+        var cut = Render(@<EditForm Model="_modelo" FormName="prueba">
+                            <Select Items="Lista" ItemValue="o => (int?)o.Id" ItemText="o => o.Nombre" ItemGroup="o => o.Pais"
+                                    ItemDisabled="o => o.Cerrado" @bind-Value="_modelo.Organizador" Placeholder="Elige…" Class="extra" id="org" />
+                          </EditForm>);
+
+        Assert.Empty(cut.FindAll("input[role=combobox]"));
+        var select = cut.Find("select");
+        Assert.Equal("org", select.Id);
+        Assert.Equal("_modelo.Organizador", select.GetAttribute("name"));
+        Assert.False(select.HasAttribute("multiple"));
+        select.ShouldHaveClasses("form-select", "extra").ShouldNotHaveClasses("p4b-select-control").ShouldHaveNoDuplicateClasses();
+        var opciones = select.QuerySelectorAll("option");
+        Assert.Equal(7, opciones.Length);
+        Assert.Equal("", opciones[0].GetAttribute("value"));
+        Assert.Equal("Elige…", opciones[0].TextContent);
+        var grupos = select.QuerySelectorAll("optgroup");
+        Assert.Equal(["Estados Unidos", "España"], grupos.Select(g => g.GetAttribute("label")));
+        Assert.True(select.QuerySelector("option[value='5']")!.HasAttribute("selected"));
+        Assert.True(select.QuerySelector("option[value='3']")!.HasAttribute("disabled"));
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void Render_StaticSsr_ValueOutsideList_KeptAsOption()
+    {
+        UsarStaticSsr();
+        _modelo.Ciudad = "Bilbao";
+
+        var cut = Render(@<EditForm Model="_modelo" FormName="prueba"><Select Items="@(new[] { "Madrid" })" @bind-Value="_modelo.Ciudad" /></EditForm>);
+
+        var opcion = cut.Find("option[value=Bilbao]");
+        Assert.True(opcion.HasAttribute("selected"));
+    }
+
+    [Fact]
+    public void Render_Prerender_InteractiveMarkupWithoutJs()
+    {
+        UsarPrerender();
+        _modelo.Organizador = 1;
+
+        var cut = Render<ContenedorDePrueba>(p => p
+            .SetAssignedRenderMode(RenderMode.InteractiveServer)
+            .Add(x => x.ChildContent, @<EditForm Model="_modelo"><Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" /></EditForm>));
+
+        Assert.Single(cut.FindAll("input[role=combobox]"));
+        Assert.Equal("1", cut.Find("input[type=hidden]").GetAttribute("value"));
+        Assert.Empty(cut.FindAll("select"));
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    // -----------------------------------------------------------------------------------------------------
+    // Validation
+    // -----------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void Validation_Required_InvalidBoxAndLinkedMessage()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormField Label="Organizador" InputId="org">
+                              <Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" />
+                            </FormField>
+                            <button type="submit">Enviar</button>
+                          </EditForm>);
+
+        cut.Find("form").Submit();
+
+        cut.Find("div.p4b-select-control").ShouldHaveClasses("is-invalid").ShouldHaveNoDuplicateClasses();
+        var campo = Campo(cut);
+        campo.ShouldHaveAria("invalid", "true").ShouldHaveAria("describedby", "org-error");
+        Assert.Equal("Elige un organizador.", cut.Find("#org-error").TextContent);
+    }
+
+    [Fact]
+    public void Validation_OnChoose_RemovesError()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormField Label="Organizador" InputId="org">
+                              <Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" />
+                            </FormField>
+                          </EditForm>);
+        cut.Find("form").Submit();
+
+        Campo(cut).KeyDown(Key.Down);
+        Campo(cut).KeyDown(Key.Enter);
+
+        cut.Find("div.p4b-select-control").ShouldNotHaveClasses("is-invalid");
+        Assert.Empty(cut.FindAll("#org-error"));
+    }
+
+    // -----------------------------------------------------------------------------------------------------
+    // JavaScript and dispose
+    // -----------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void Render_SeveralTimes_LoadsKeyboardModuleOnce()
+    {
+        var js = _js;
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" />);
+
+        Campo(cut).KeyDown(Key.Down);
+        Campo(cut).KeyDown(Key.Escape);
+        cut.Render();
+
+        Assert.Single(js.Modulo.Invocations[SelectBase<string, string, string>.AttachFunction]);
+    }
+
+    [Fact]
+    public void Render_WithValue_ValueTextForJsModule()
+    {
+        _modelo.Organizador = 2;
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" ItemText="o => o.Nombre" @bind-Value="_modelo.Organizador" />);
+
+        // The module selects the whole text on the first key while the field shows it.
+        Assert.Equal("University of Chicago", Campo(cut).GetAttribute("data-p4b-select-text"));
+        Campo(cut).KeyDown(Key.Down);
+        Assert.Equal("University of Chicago", Campo(cut).GetAttribute("value"));
+
+        Campo(cut).Input("mad");
+
+        Assert.Equal("mad", Campo(cut).GetAttribute("value"));
+        Assert.Equal("Universidad Politécnica de Madrid", Assert.Single(Opciones(cut)).TextContent.Trim());
+    }
+
+    [Fact]
+    public void Keyboard_WithModuleLoaded_ScrollsListToActive()
+    {
+        var js = _js;
+        var cut = Lista1(@<Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" />);
+
+        Campo(cut).KeyDown(Key.Down);
+        Campo(cut).KeyDown(Key.Down);
+
+        cut.WaitForAssertion(() => Assert.Equal(2, js.Modulo.Invocations[SelectBase<string, string, string>.ScrollFunction].Count));
+        var ultima = js.Modulo.Invocations[SelectBase<string, string, string>.ScrollFunction][^1];
+        Assert.Equal(Opciones(cut)[1].Id, ultima.Arguments[1]);
+        Assert.Equal(1, ultima.Arguments[2]);
+    }
+
+    [Fact]
+    public void Dispose_Open_ReleasesCloseKeyboardAndModule()
+    {
+        var js = _js;
+        var cut = Render<ContenedorDePrueba>(p => p.Add(x => x.ChildContent,
+            @<EditForm Model="_modelo"><Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" /></EditForm>));
+        Campo(cut).KeyDown(Key.Down);
+        Assert.Equal(1, js.Cierres);
+
+        cut.Render(p => p.Add(x => x.ChildContent, (RenderFragment)(_ => { })));
+
+        cut.WaitForAssertion(() =>
+        {
+            Assert.Equal(1, SelectJs.Liberaciones(js.Cierre));
+            Assert.Equal(1, SelectJs.Liberaciones(js.Teclado));
+        });
+    }
+
+    [Fact]
+    public void Dispose_WithPendingSearch_CancelsIt()
+    {
+        CancellationToken? token = null;
+        var pendiente = new TaskCompletionSource<IEnumerable<Organizador>>();
+        Func<string, CancellationToken, Task<IEnumerable<Organizador>>> buscar = (_, ct) => { token = ct; return pendiente.Task; };
+        var cut = Render<ContenedorDePrueba>(p => p.Add(x => x.ChildContent,
+            @<EditForm Model="_modelo"><Select Items="Lista" ItemValue="o => (int?)o.Id" @bind-Value="_modelo.Organizador" Search="buscar" Debounce="TimeSpan.Zero" /></EditForm>));
+        Campo(cut).Input("mit");
+        Assert.NotNull(token);
+
+        cut.Render(p => p.Add(x => x.ChildContent, (RenderFragment)(_ => { })));
+
+        Assert.True(token!.Value.IsCancellationRequested);
+    }
+}

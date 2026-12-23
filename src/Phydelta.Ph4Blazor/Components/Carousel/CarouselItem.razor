@@ -1,0 +1,13 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@implements IDisposable
+
+<div @ref="Element" @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(Parent!.ItemClasses(this))"
+     style="@CombineStyle((string?)null)" role="group" aria-roledescription="@Parent.SlideRoleDescription"
+     aria-label="@(AriaLabel ?? GetAdditionalAttribute("aria-label") ?? Parent.SlideLabel(this))">
+  @ChildContent
+  @if (Caption is not null)
+  {
+    <div class="@CaptionClasses">@Caption</div>
+  }
+</div>

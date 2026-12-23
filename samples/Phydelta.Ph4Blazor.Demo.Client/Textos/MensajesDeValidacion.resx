@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CvvTresCifras" xml:space="preserve">
+    <value>The CVV has three digits.</value>
+  </data>
+  <data name="CodigoPostalCincoCifras" xml:space="preserve">
+    <value>The postcode has five digits.</value>
+  </data>
+  <data name="EmailNoValido" xml:space="preserve">
+    <value>The email is not valid.</value>
+  </data>
+  <data name="ResumenObligatorio" xml:space="preserve">
+    <value>The summary is required.</value>
+  </data>
+  <data name="ResumenMaximo" xml:space="preserve">
+    <value>The summary cannot exceed 2000 characters (HTML included).</value>
+  </data>
+  <data name="UsuarioLongitud" xml:space="preserve">
+    <value>The username must be between 3 and 20 characters long.</value>
+  </data>
+  <data name="EligeCuandoEmpieza" xml:space="preserve">
+    <value>Choose when it starts.</value>
+  </data>
+  <data name="EligeUsuario" xml:space="preserve">
+    <value>Choose a username.</value>
+  </data>
+  <data name="EligeOrganizador" xml:space="preserve">
+    <value>Choose an organizer.</value>
+  </data>
+  <data name="EligeProvincia" xml:space="preserve">
+    <value>Choose a province.</value>
+  </data>
+  <data name="EligeOrganizadores" xml:space="preserve">
+    <value>Choose one or more organizers.</value>
+  </data>
+  <data name="EscribeNombre" xml:space="preserve">
+    <value>Enter the first name.</value>
+  </data>
+  <data name="EscribeApellidos" xml:space="preserve">
+    <value>Enter the last name.</value>
+  </data>
+  <data name="EscribeTuEmail" xml:space="preserve">
+    <value>Enter your email.</value>
+  </data>
+  <data name="EscribeCodigoPostal" xml:space="preserve">
+    <value>Enter a postcode.</value>
+  </data>
+  <data name="EscribeEmail" xml:space="preserve">
+    <value>Enter an email.</value>
+  </data>
+  <data name="EscribeTitulo" xml:space="preserve">
+    <value>Enter a title.</value>
+  </data>
+  <data name="EscribeCiudad" xml:space="preserve">
+    <value>Enter a valid city.</value>
+  </data>
+  <data name="EscribeContrasena" xml:space="preserve">
+    <value>Enter a password.</value>
+  </data>
+  <data name="CampoObligatorio" xml:space="preserve">
+    <value>This field is required.</value>
+  </data>
+  <data name="RepiteContrasena" xml:space="preserve">
+    <value>Repeat the password.</value>
+  </data>
+  <data name="UsuarioYaExiste" xml:space="preserve">
+    <value>The username “{0}” already exists.</value>
+  </data>
+  <data name="AceptaCondiciones" xml:space="preserve">
+    <value>You have to accept the terms before submitting.</value>
+  </data>
+  <data name="NombreObligatorio" xml:space="preserve">
+    <value>The name is required.</value>
+  </data>
+  <data name="ConfiguracionObligatoria" xml:space="preserve">
+    <value>The configuration is required.</value>
+  </data>
+  <data name="ConfiguracionMinimo" xml:space="preserve">
+    <value>The configuration must be at least 20 characters long.</value>
+  </data>
+  <data name="AdjuntaFichero" xml:space="preserve">
+    <value>Attach at least one file.</value>
+  </data>
+  <data name="ContrasenasNoCoinciden" xml:space="preserve">
+    <value>Passwords do not match.</value>
+  </data>
+  <data name="AceptaTerminos" xml:space="preserve">
+    <value>You have to accept the terms and the privacy policy.</value>
+  </data>
+  <data name="EligeDosFechas" xml:space="preserve">
+    <value>Choose both dates.</value>
+  </data>
+</root>

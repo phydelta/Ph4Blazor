@@ -1,0 +1,38 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.Avatar(TamanoEfectivo, Status, Bordered))"
+     style="@CombineStyle((string?)null)">
+  @if (!string.IsNullOrEmpty(Src))
+  {
+    <img src="@Src" alt="@(Alt ?? Name ?? string.Empty)" class="@StyleProvider.AvatarImage(Shape)" />
+  }
+  else if (!string.IsNullOrWhiteSpace(Name))
+  {
+    <div class="@StyleProvider.AvatarName(Shape)" role="img" aria-label="@(Alt ?? Name)">
+      <span aria-hidden="true">@(Initials ?? GetInitials(Name))</span>
+    </div>
+  }
+  else if (Text is not null)
+  {
+    <div class="@StyleProvider.AvatarName(Shape)" role="@(Alt is null ? null : "img")" aria-label="@Alt">
+      <span aria-hidden="@(Alt is null ? null : "true")">@Text</span>
+    </div>
+  }
+  else if (Emoji is not null)
+  {
+    <div class="@StyleProvider.AvatarEmoji(Shape)">
+      <span role="img" aria-label="@(Alt ?? "Emoji")">@Emoji</span>
+    </div>
+  }
+  else if (ChildContent is not null)
+  {
+    <div class="@StyleProvider.AvatarName(Shape)">
+      <span>@ChildContent</span>
+    </div>
+  }
+  @if (Status != AvatarStatus.None && TextoEstado is { Length: > 0 } estado)
+  {
+    <span class="@StyleProvider.VisuallyHidden()">@estado</span>
+  }
+</div>

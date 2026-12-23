@@ -1,0 +1,25 @@
+@page "/tablas"
+@inject IStringLocalizer<Indice> Localizador
+
+@* Links only. The pages do not set @rendermode: the mode is chosen by the header selector (App.razor). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>
+  @T.Html("Introduccion")
+</p>
+
+<ul>
+  <li>@T.Html("TablasBasicas")</li>
+  <li>@T.Html("TablasAvanzadas")</li>
+  <li>@T.Html("SeleccionMultiple")</li>
+  <li>@T.Html("QuickGrid")</li>
+</ul>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+}

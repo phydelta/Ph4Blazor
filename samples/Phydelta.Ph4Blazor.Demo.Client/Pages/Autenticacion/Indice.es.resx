@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Autenticación y errores · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Autenticación y errores</value>
+  </data>
+  <data name="Subtitulo" xml:space="preserve">
+    <value>AuthLayout en sus tres variantes, los formularios de autenticación y ErrorPage.</value>
+  </data>
+  <data name="PaginasDeAutenticacion" xml:space="preserve">
+    <value>Páginas de autenticación</value>
+  </data>
+  <data name="PaginasDeAutenticacionDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;AuthLayout&lt;/code&gt; con &lt;code&gt;Variant&lt;/code&gt; &lt;em&gt;Simple&lt;/em&gt;, &lt;em&gt;Card&lt;/em&gt; o &lt;em&gt;Split&lt;/em&gt;, como componente envolvente o como layout de Blazor (aquí, un layout propio con &lt;code&gt;@layout&lt;/code&gt;). Los formularios son plantillas &lt;strong&gt;sin lógica de autenticación&lt;/strong&gt;: un &lt;code&gt;EditForm&lt;/code&gt; con nombre que funciona en Static SSR con &lt;code&gt;[SupplyParameterFromForm]&lt;/code&gt; (formulario HTML normal) y en interactivo; la aplicación conecta &lt;code&gt;OnValidSubmit&lt;/code&gt; con Identity, OIDC… La demo solo enseña los datos recibidos.</value>
+  </data>
+  <data name="Pantalla" xml:space="preserve">
+    <value>Pantalla</value>
+  </data>
+  <data name="Componente" xml:space="preserve">
+    <value>Componente</value>
+  </data>
+  <data name="VarianteSimple" xml:space="preserve">
+    <value>Simple</value>
+  </data>
+  <data name="VarianteTarjeta" xml:space="preserve">
+    <value>Tarjeta</value>
+  </data>
+  <data name="VarianteDividido" xml:space="preserve">
+    <value>Dividido</value>
+  </data>
+  <data name="PantallaIniciarSesion" xml:space="preserve">
+    <value>Iniciar sesión</value>
+  </data>
+  <data name="PantallaRegistro" xml:space="preserve">
+    <value>Registro</value>
+  </data>
+  <data name="PantallaOlvido" xml:space="preserve">
+    <value>¿Has olvidado tu contraseña?</value>
+  </data>
+  <data name="PantallaRestablecer" xml:space="preserve">
+    <value>Restablecer contraseña</value>
+  </data>
+  <data name="PantallaVerificacion" xml:space="preserve">
+    <value>Verificación en dos pasos</value>
+  </data>
+  <data name="PantallaBloqueo" xml:space="preserve">
+    <value>Sesión bloqueada</value>
+  </data>
+  <data name="PantallaCerrarSesion" xml:space="preserve">
+    <value>Sesión cerrada</value>
+  </data>
+  <data name="FormularioEnStaticSsr" xml:space="preserve">
+    <value>Formulario en Static SSR</value>
+  </data>
+  <data name="FormularioEnStaticSsrDescripcion" xml:space="preserve">
+    <value>El patrón de las páginas de cuenta de la plantilla de Identity: el modelo con &lt;code&gt;[SupplyParameterFromForm(FormName = "signin")]&lt;/code&gt; en una propiedad &lt;code&gt;Input&lt;/code&gt; (el &lt;code&gt;ModelName&lt;/code&gt; por defecto) y &lt;code&gt;OnValidSubmit&lt;/code&gt;, que se ejecuta en la misma petición POST. Con interactividad funciona igual y añade mostrar la contraseña y el salto entre casillas del código de verificación.</value>
+  </data>
+  <data name="MensajeOlvido" xml:space="preserve">
+    <value>Se enviaría un enlace a {0}.</value>
+  </data>
+  <data name="CerrarSesion" xml:space="preserve">
+    <value>Cerrar sesión</value>
+  </data>
+  <data name="CerrarSesionDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;SignOutForm&lt;/code&gt; con &lt;code&gt;Action&lt;/code&gt; es un formulario HTML &lt;code&gt;POST&lt;/code&gt; con el token antifalsificación, como el que espera el endpoint &lt;code&gt;Account/Logout&lt;/code&gt; de Identity (aquí, un endpoint de la demo que valida el token y lleva a la pantalla de sesión cerrada). Sin &lt;code&gt;Action&lt;/code&gt; es la pantalla «¡Vuelve pronto!».</value>
+  </data>
+  <data name="TituloCerrarSesion" xml:space="preserve">
+    <value>¿Quieres cerrar la sesión?</value>
+  </data>
+  <data name="TextoCerrarSesion" xml:space="preserve">
+    <value>Tendrás que volver a iniciar sesión para entrar.</value>
+  </data>
+  <data name="PaginasDeError" xml:space="preserve">
+    <value>Páginas de error</value>
+  </data>
+  <data name="PaginasDeErrorDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;ErrorPage&lt;/code&gt; con el código, el título, el mensaje, las imágenes y la acción como parámetros (o huecos). A pantalla completa en un layout vacío, o dentro del layout principal con &lt;code&gt;FullHeight="false"&lt;/code&gt; (la página &lt;a href="not-found" translate="no"&gt;not-found&lt;/a&gt; del router).</value>
+  </data>
+  <data name="Layout404" xml:space="preserve">
+    <value>404 en el layout</value>
+  </data>
+</root>

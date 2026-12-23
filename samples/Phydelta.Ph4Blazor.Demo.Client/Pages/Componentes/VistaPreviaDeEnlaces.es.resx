@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Vista previa de enlaces · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Vista previa de enlaces</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>&lt;code&gt;LinkPreview&lt;/code&gt; muestra una vista previa de los enlaces de un contenido que no se puede envolver enlace a enlace, como el HTML generado desde markdown dentro de &lt;code&gt;Prose&lt;/code&gt;: escucha el puntero y el foco en el contenedor y pide el contenido a la aplicación con el valor del atributo &lt;code&gt;data-p4b-preview&lt;/code&gt;. Pasa el ratón por un enlace o llega a él con el tabulador; Escape lo cierra y el panel sigue abierto mientras el puntero está sobre él. Renderizador:</value>
+  </data>
+  <data name="SinInteractividad" xml:space="preserve">
+    <value>(sin interactividad: los enlaces funcionan, sin vista previa)</value>
+  </data>
+  <data name="TituloWikilinks" xml:space="preserve">
+    <value>Wikilinks en HTML generado</value>
+  </data>
+  <data name="DescWikilinks" xml:space="preserve">
+    <value>Título, resumen y tipo de la página enlazada. El enlace a &lt;em&gt;Página sin resumen&lt;/em&gt; devuelve &lt;code&gt;null&lt;/code&gt;: no se muestra nada. &lt;em&gt;SplitPane&lt;/em&gt; tarda 1,5 s (retardo simulado); si te vas antes, la petición se cancela.</value>
+  </data>
+  <data name="TituloCarga" xml:space="preserve">
+    <value>Indicador de carga, caché y retardos</value>
+  </data>
+  <data name="DescCarga1" xml:space="preserve">
+    <value>Con &lt;code&gt;ShowLoading&lt;/code&gt; el panel se abre en cuanto se pide la vista previa, con un indicador hasta que llega el contenido; con &lt;code&gt;CacheContent&lt;/code&gt; cada página se pide una sola vez (peticiones hechas:</value>
+  </data>
+  <data name="DescCarga2" xml:space="preserve">
+    <value>). Retardos: 150 ms para abrir y 400 ms para cerrar; panel a la derecha.</value>
+  </data>
+  <data name="VaciarCache" xml:space="preserve">
+    <value>Vaciar la caché</value>
+  </data>
+  <data name="Popovers" xml:space="preserve">
+    <value>Popovers</value>
+  </data>
+  <data name="Prosa" xml:space="preserve">
+    <value>Prosa</value>
+  </data>
+  <data name="SplitPane" xml:space="preserve">
+    <value>SplitPane</value>
+  </data>
+  <data name="TituloLocalizacion" xml:space="preserve">
+    <value>Localización</value>
+  </data>
+  <data name="TituloIconos" xml:space="preserve">
+    <value>Iconos</value>
+  </data>
+  <data name="TipoComponente" xml:space="preserve">
+    <value>Componente</value>
+  </data>
+  <data name="TipoGuia" xml:space="preserve">
+    <value>Guía</value>
+  </data>
+  <data name="TipoReferencia" xml:space="preserve">
+    <value>Referencia</value>
+  </data>
+  <data name="ResumenPopovers" xml:space="preserve">
+    <value>Paneles flotantes que se abren con un clic junto al elemento, colocados con Floating UI y con flecha.</value>
+  </data>
+  <data name="ResumenProsa" xml:space="preserve">
+    <value>Estilos de lectura para HTML generado: ancho de línea, títulos con anclas, tablas y código.</value>
+  </data>
+  <data name="ResumenSplitPane" xml:space="preserve">
+    <value>Paneles redimensionables con arrastre, teclado y tamaños guardados en localStorage.</value>
+  </data>
+  <data name="ResumenLocalizacion" xml:space="preserve">
+    <value>Textos internos en castellano e inglés con recursos .resx y un selector de cultura local (Ph4Culture).</value>
+  </data>
+  <data name="ResumenIconos" xml:space="preserve">
+    <value>Catálogo de los juegos de iconos incluidos: Feather y Font Awesome.</value>
+  </data>
+</root>

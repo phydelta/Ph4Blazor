@@ -1,0 +1,64 @@
+@namespace Phydelta.Ph4Blazor.Integrations.Diagrams
+@inherits Ph4ComponentBase
+
+@if (IsStaticRendering)
+{
+  @* Static SSR: without JavaScript there is no Mermaid. The diagram text is shown. *@
+  <div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.MermaidDiagram(interactive: false))"
+       style="@CombineStyle((string?)null)">
+    <pre class="@StyleProvider.MermaidDiagramSource()" aria-label="@Label"><code>@Definition</code></pre>
+  </div>
+}
+else
+{
+  <div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.MermaidDiagram())"
+       style="@CombineStyle((string?)null)">
+    @if (ShowToolbar)
+    {
+      <div class="@StyleProvider.MermaidDiagramToolbar()" role="toolbar" aria-label="@GetText(Ph4TextKeys.MermaidDiagramToolbar)">
+        <button type="button" class="@StyleProvider.MermaidDiagramButton()" disabled="@(!IsReady)" @onclick="CopyAsync">
+          @(_copied ? GetText(Ph4TextKeys.MermaidDiagramCopied) : GetText(Ph4TextKeys.MermaidDiagramCopy))
+        </button>
+        <button type="button" class="@StyleProvider.MermaidDiagramButton()" disabled="@(!_rendered)"
+                @onclick="@(() => DownloadSvgAsync())">@GetText(Ph4TextKeys.MermaidDiagramDownloadSvg)</button>
+        <button type="button" class="@StyleProvider.MermaidDiagramButton()" disabled="@(!_rendered)"
+                @onclick="@(() => DownloadPngAsync())">@GetText(Ph4TextKeys.MermaidDiagramDownloadPng)</button>
+      </div>
+    }
+    @if (Zoomable)
+    {
+      <ZoomPanViewer Height="@Height" AriaLabel="@Label">
+        @Canvas
+      </ZoomPanViewer>
+    }
+    else
+    {
+      @Canvas
+    }
+    @if (!_rendered && !string.IsNullOrWhiteSpace(Definition))
+    {
+      @* Prerendering and module loading: the text, hidden from view, for screen readers and search engines. *@
+      <pre class="@StyleProvider.VisuallyHidden()">@Definition</pre>
+    }
+    @if (DescriptionText is not null)
+    {
+      <p id="@_descriptionId" class="@StyleProvider.VisuallyHidden()">@DescriptionText</p>
+    }
+    @if (ShowErrors && _error is not null)
+    {
+      <div class="@StyleProvider.MermaidDiagramError()" role="alert">
+        <strong>@ErrorTitle</strong>@(string.IsNullOrEmpty(_error.Message) ? "" : ": ")<span class="p4b-mermaid-error-message">@_error.Message</span>
+      </div>
+    }
+  </div>
+}
+
+@code {
+  // Mermaid draws inside this element: Blazor does not paint anything in it.
+  private RenderFragment Canvas => __builder =>
+  {
+    <div @ref="_host" class="@(StyleProvider.MermaidDiagramCanvas(placeholder: !_rendered) + (Clickable ? " p4b-mermaid-clickable" : ""))"
+         role="@(Clickable ? "group" : "img")" aria-label="@Label"
+         aria-describedby="@(DescriptionText is null ? null : _descriptionId)"></div>
+  };
+}

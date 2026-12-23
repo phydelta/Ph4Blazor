@@ -1,0 +1,126 @@
+@page "/componentes/popovers"
+@inject IStringLocalizer<Popovers> Localizador
+
+@* Without @rendermode: the mode is chosen by the header selector (App.razor). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion")</p>
+
+<Ejemplo Titulo="@T["EjemploBasico"]" Codigo="@CodigoBasico">
+  <div class="row g-1">
+    @foreach (var (lado, texto) in Lados)
+    {
+      <div class="col-auto">
+        <Popover Placement="lado" Text="@texto">
+          <Button Color="Color.Secondary" Class="m-1">@texto</Button>
+        </Popover>
+      </div>
+    }
+  </div>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploDescartable"]" Codigo="@CodigoDescartable">
+  <Descripcion>@T.Html("DescartableDescripcion")</Descripcion>
+  <ChildContent>
+    <Popover Trigger="TooltipTrigger.Focus" Title="@T["PopoverDescartable"]"
+             Text="@T["TextoDescartable"]">
+      <a class="btn btn-lg btn-danger" tabindex="0" role="button">@T["PopoverDescartable"]</a>
+    </Popover>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploMarcado"]" Codigo="@CodigoMarcado">
+  <Descripcion>@T.Html("MarcadoDescripcion", _ultimo ?? T["Ninguno"])</Descripcion>
+  <ChildContent>
+    <Popover Placement="Placement.Bottom">
+      <TitleContent><Icon Source='@FontAwesomeIcons.Solid("circle-info")' Class="me-1" />@T["PopoverConMarcado"]</TitleContent>
+      <Content>
+        <p class="mb-2">@T.Html("ContenidoConMarcado")</p>
+        <Button Size="Size.Small" OnClick="@(() => _ultimo = T["UltimoBotonDelPopover"])">@T["BotonDelPopover"]</Button>
+      </Content>
+      <ChildContent><Button Variant="ButtonVariant.Neutral" Color="Color.Primary" Class="m-1">@T["PopoverConMarcado"]</Button></ChildContent>
+    </Popover>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploManual"]" Codigo="@CodigoManual">
+  <Descripcion>@T.Html("ManualDescripcion", _abierto ? T["EstadoAbierto"] : T["EstadoCerrado"])</Descripcion>
+  <ChildContent>
+    <Popover Trigger="TooltipTrigger.Hover" Placement="Placement.Top" Title="@T["HoverTitulo"]" Text="@T["HoverTexto"]">
+      <Button Color="Color.Secondary" Class="m-1">@T["HoverPopover"]</Button>
+    </Popover>
+    <Popover Trigger="TooltipTrigger.Manual" Title="@T["ManualTitulo"]" Text="@T["ManualTexto"]" @bind-Open="_abierto">
+      <span class="badge text-bg-secondary m-1">@T["Destino"]</span>
+    </Popover>
+    <Button Variant="ButtonVariant.Neutral" Color="Color.Primary" Class="m-1" OnClick="@(() => _abierto = !_abierto)">
+      @(_abierto ? T["CerrarPopover"] : T["AbrirPopover"])
+    </Button>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Popover)" />
+
+@code {
+    private bool _abierto;
+    private string? _ultimo;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    // The order of the reference template: top, left, right, bottom.
+    private (Placement Lado, string Texto)[] Lados =>
+    [
+        (Placement.Top, T["LadoTop"]),
+        (Placement.Start, T["LadoStart"]),
+        (Placement.End, T["LadoEnd"]),
+        (Placement.Bottom, T["LadoBottom"]),
+    ];
+
+    private const string CodigoBasico = """
+        <Popover Placement="Placement.Top" Text="Top Popover">
+          <Button Color="Color.Secondary">Top Popover</Button>
+        </Popover>
+        """;
+
+    private const string CodigoDescartable = """
+        <Popover Trigger="TooltipTrigger.Focus" Title="Dismissible popover"
+                 Text="And here's some amazing content. It's very engaging. Right?">
+          <a class="btn btn-lg btn-danger" tabindex="0" role="button">Dismissible popover</a>
+        </Popover>
+        """;
+
+    private const string CodigoMarcado = """
+        <Popover Placement="Placement.Bottom">
+          <TitleContent><Icon Source='@FontAwesomeIcons.Solid("circle-info")' Class="me-1" />Popover with markup</TitleContent>
+          <Content>
+            <p class="mb-2">Content with <strong>bold</strong> and a button:</p>
+            <Button Size="Size.Small" OnClick="() => _clicks++">Popover button</Button>
+          </Content>
+          <ChildContent><Button Variant="ButtonVariant.Neutral" Color="Color.Primary" Class="m-1">Popover with markup</Button></ChildContent>
+        </Popover>
+        <p>Last click: @_clicks</p>
+
+        @code {
+            private int _clicks;
+        }
+        """;
+
+    private const string CodigoManual = """
+        <Popover Trigger="TooltipTrigger.Hover" Placement="Placement.Top" Title="Hover" Text="Opens when the pointer hovers over it.">
+          <Button Color="Color.Secondary" Class="m-1">Hover popover</Button>
+        </Popover>
+        <Popover Trigger="TooltipTrigger.Manual" Title="Manual" Text="Opened from code." @bind-Open="_open">
+          <span class="badge text-bg-secondary m-1">Target</span>
+        </Popover>
+        <Button Variant="ButtonVariant.Neutral" Color="Color.Primary" Class="m-1" OnClick="() => _open = !_open">
+          @(_open ? "Close" : "Open")
+        </Button>
+
+        @code {
+            private bool _open;
+        }
+        """;
+}

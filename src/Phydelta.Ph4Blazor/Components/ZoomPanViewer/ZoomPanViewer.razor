@@ -1,0 +1,54 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@implements IAsyncDisposable
+
+@* The keyboard is handled by C# in the container (also with focus on the buttons); the JS module only prevents the
+   page from scrolling with those keys, and takes care of the wheel, dragging and the transform. *@
+<div @ref="_element" @attributes="AdditionalAttributes" id="@Id" class="@ClassValue" style="@CombineStyle((string?)null)"
+     data-p4b-zoom-pan="" @onkeydown="OnKeyDownAsync">
+  @if (Interactive)
+  {
+    @if (Toolbar)
+    {
+      <div class="@StyleProvider.ZoomPanViewerToolbar()" role="toolbar" aria-label="@ToolbarText" aria-controls="@_viewportId">
+        <button type="button" class="@StyleProvider.ZoomPanViewerButton()" aria-label="@ZoomOutText" title="@ZoomOutText"
+                disabled="@AtMinimum" data-p4b-zoom-pan-command="zoom-out" @onclick="ZoomOutAsync">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </button>
+        <span class="@StyleProvider.ZoomPanViewerLevel()" aria-live="polite" aria-atomic="true" data-p4b-zoom-pan-level="">@Level</span>
+        <button type="button" class="@StyleProvider.ZoomPanViewerButton()" aria-label="@ZoomInText" title="@ZoomInText"
+                disabled="@AtMaximum" data-p4b-zoom-pan-command="zoom-in" @onclick="ZoomInAsync">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </button>
+        <button type="button" class="@StyleProvider.ZoomPanViewerButton()" aria-label="@FitText" title="@FitText"
+                data-p4b-zoom-pan-command="fit" @onclick="FitAsync">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><polyline points="21 15 21 21 15 21"></polyline><polyline points="3 9 3 3 9 3"></polyline></svg>
+        </button>
+        <button type="button" class="@StyleProvider.ZoomPanViewerButton()" aria-label="@ActualSizeText" title="@ActualSizeText"
+                data-p4b-zoom-pan-command="actual-size" @onclick="ActualSizeAsync">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"></rect><polyline points="8 10 9.5 9 9.5 15"></polyline><polyline points="14 10 15.5 9 15.5 15"></polyline><line x1="12" y1="11" x2="12" y2="11.01"></line><line x1="12" y1="14" x2="12" y2="14.01"></line></svg>
+        </button>
+        @if (AllowFullscreen)
+        {
+          <button type="button" class="@StyleProvider.ZoomPanViewerButton()" aria-label="@FullscreenText" title="@FullscreenText"
+                  aria-pressed="@(_fullscreen ? "true" : "false")" data-p4b-zoom-pan-command="fullscreen" @onclick="ToggleFullscreenAsync">
+            @if (_fullscreen)
+            {
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            }
+            else
+            {
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            }
+          </button>
+        }
+      </div>
+    }
+    <span id="@_hintId" class="@StyleProvider.VisuallyHidden()">@HintText</span>
+  }
+  <div @ref="_viewport" id="@_viewportId" class="@StyleProvider.ZoomPanViewerViewport()" data-p4b-zoom-pan-viewport=""
+       role="group" aria-label="@LabelText" tabindex="@(Interactive ? "0" : null)"
+       aria-describedby="@(Interactive ? _hintId : null)">
+    <div @ref="_content" class="@StyleProvider.ZoomPanViewerContent()" data-p4b-zoom-pan-content="">@ChildContent</div>
+  </div>
+</div>

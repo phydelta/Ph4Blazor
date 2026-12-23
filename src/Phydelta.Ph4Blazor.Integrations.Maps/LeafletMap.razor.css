@@ -1,0 +1,154 @@
+/* LeafletMap (#37). Own look on top of the Leaflet and Leaflet.markercluster styles, with the variables of the active
+   theme: the --p4b-theme-* ones (declared by the theme) and, if they are missing, the Bootstrap ones (--bs-*). They follow
+   dark mode and RTL with no extra work. Leaflet's element and what it creates inside do not carry the scope attribute:
+   they are reached with ::deep from the container (.p4b-leaflet-map, IStyleProvider.LeafletMap).
+
+   Customization: the rules read --p4b-leaflet-* variables that this package does NOT declare in any rule; it only uses
+   them with a fallback value. A theme defines them on .p4b-leaflet-map (or on an ancestor) and always wins, whether its
+   style sheet loads before or after this one: there is no cascade to decide. The rules carry the isolation b-xxxx
+   attribute and therefore beat the specificity of leaflet.css and MarkerCluster.Default.css (which the module links
+   dynamically) without !important.
+
+   Variables: --p4b-leaflet-map-min-height, -bg (controls), -bar-bg, -bar-disabled-bg, -popup-bg, -color, -border-color,
+   -shadow, -popup-shadow, -radius, -control-margin, -attribution-bg-rgb, -cluster-small-rgb, -cluster-medium-rgb,
+   -cluster-large-rgb and -cluster-color. The JS module also reads --p4b-leaflet-filter-dark and --p4b-leaflet-filter-light
+   (tile color filters, separated by spaces) to replace the MapColorFilters values.
+   The attribution is NOT hidden: OpenStreetMap requires it. */
+
+.p4b-leaflet-map {
+  position: relative;
+  /* Own stacking context: Leaflet's panes (z-index 400-1000) do not cover menus or modals. */
+  z-index: 0;
+  min-height: var(--p4b-leaflet-map-min-height, 300px);
+}
+
+/* Leaflet's container fills the outer element, which is the one that receives Class/Style (h-100, own height…). */
+.p4b-leaflet-map > div {
+  position: absolute;
+  inset: 0;
+  background-color: transparent;
+  font-family: inherit;
+}
+
+.p4b-leaflet-map ::deep .leaflet-container:focus-visible {
+  outline: 2px solid var(--p4b-theme-primary, var(--bs-primary));
+  outline-offset: -2px;
+}
+
+/* Controls (zoom and layers). */
+.p4b-leaflet-map ::deep .leaflet-bar,
+.p4b-leaflet-map ::deep .leaflet-touch .leaflet-bar,
+.p4b-leaflet-map ::deep .leaflet-control-layers,
+.p4b-leaflet-map ::deep .leaflet-touch .leaflet-control-layers {
+  border: 1px solid var(--p4b-leaflet-border-color, var(--p4b-theme-border-color, var(--bs-border-color)));
+  border-radius: var(--p4b-leaflet-radius, var(--p4b-theme-border-radius, var(--bs-border-radius)));
+  box-shadow: var(--p4b-leaflet-shadow, var(--p4b-theme-box-shadow-sm, var(--bs-box-shadow-sm)));
+}
+
+.p4b-leaflet-map ::deep .leaflet-bar a,
+.p4b-leaflet-map ::deep .leaflet-bar a:hover,
+.p4b-leaflet-map ::deep .leaflet-bar a:focus {
+  background-color: var(--p4b-leaflet-bar-bg, var(--p4b-leaflet-bg, var(--p4b-theme-body-bg, var(--bs-body-bg))));
+  color: var(--p4b-leaflet-color, var(--p4b-theme-body-color, var(--bs-body-color)));
+  border-bottom-color: var(--p4b-leaflet-border-color, var(--p4b-theme-border-color, var(--bs-border-color)));
+}
+
+.p4b-leaflet-map ::deep .leaflet-control-layers {
+  background-color: var(--p4b-leaflet-bg, var(--p4b-theme-body-bg, var(--bs-body-bg)));
+  color: var(--p4b-leaflet-color, var(--p4b-theme-body-color, var(--bs-body-color)));
+}
+
+.p4b-leaflet-map ::deep .leaflet-bar a.leaflet-disabled {
+  background-color: var(--p4b-leaflet-bar-disabled-bg, var(--p4b-theme-secondary-bg, var(--bs-secondary-bg)));
+  color: var(--p4b-theme-secondary-color, var(--bs-secondary-color));
+}
+
+/* Clusters: three tones by size (translucent ring and solid circle) instead of the green and yellow of MarkerCluster. */
+.p4b-leaflet-map ::deep .marker-cluster-small {
+  background-color: rgba(var(--p4b-leaflet-cluster-small-rgb, var(--p4b-theme-primary-rgb, var(--bs-primary-rgb))), 0.25);
+}
+
+.p4b-leaflet-map ::deep .marker-cluster-medium {
+  background-color: rgba(var(--p4b-leaflet-cluster-medium-rgb, var(--p4b-theme-warning-rgb, var(--bs-warning-rgb))), 0.25);
+}
+
+.p4b-leaflet-map ::deep .marker-cluster-large {
+  background-color: rgba(var(--p4b-leaflet-cluster-large-rgb, var(--p4b-theme-danger-rgb, var(--bs-danger-rgb))), 0.25);
+}
+
+.p4b-leaflet-map ::deep .marker-cluster-small div,
+.p4b-leaflet-map ::deep .marker-cluster-medium div,
+.p4b-leaflet-map ::deep .marker-cluster-large div {
+  margin: 5px;
+  color: var(--p4b-leaflet-cluster-color, #fff);
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.p4b-leaflet-map ::deep .marker-cluster-small div {
+  background-color: rgb(var(--p4b-leaflet-cluster-small-rgb, var(--p4b-theme-primary-rgb, var(--bs-primary-rgb))));
+}
+
+.p4b-leaflet-map ::deep .marker-cluster-medium div {
+  background-color: rgb(var(--p4b-leaflet-cluster-medium-rgb, var(--p4b-theme-warning-rgb, var(--bs-warning-rgb))));
+}
+
+.p4b-leaflet-map ::deep .marker-cluster-large div {
+  background-color: rgb(var(--p4b-leaflet-cluster-large-rgb, var(--p4b-theme-danger-rgb, var(--bs-danger-rgb))));
+}
+
+/* Popups. */
+.p4b-leaflet-map ::deep .leaflet-popup-content-wrapper,
+.p4b-leaflet-map ::deep .leaflet-popup-tip {
+  background-color: var(--p4b-leaflet-popup-bg, var(--p4b-leaflet-bg, var(--p4b-theme-body-bg, var(--bs-body-bg))));
+  color: var(--p4b-leaflet-color, var(--p4b-theme-body-color, var(--bs-body-color)));
+  box-shadow: var(--p4b-leaflet-popup-shadow, var(--p4b-theme-box-shadow, var(--bs-box-shadow)));
+}
+
+.p4b-leaflet-map ::deep .leaflet-popup-content-wrapper {
+  border-radius: var(--p4b-leaflet-radius, var(--p4b-theme-border-radius, var(--bs-border-radius)));
+}
+
+.p4b-leaflet-map ::deep .leaflet-popup-content {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.p4b-leaflet-map ::deep .leaflet-popup-close-button {
+  inset-inline-end: 3px;
+  top: 3px;
+  color: var(--p4b-theme-secondary-color, var(--bs-secondary-color));
+}
+
+/* Attribution: always visible (OpenStreetMap and most servers require it). */
+.p4b-leaflet-map ::deep .leaflet-control-attribution {
+  display: block;
+  background-color: rgba(var(--p4b-leaflet-attribution-bg-rgb, var(--p4b-theme-body-bg-rgb, var(--bs-body-bg-rgb))), 0.8);
+  color: var(--p4b-leaflet-color, var(--p4b-theme-body-color, var(--bs-body-color)));
+}
+
+.p4b-leaflet-map ::deep .leaflet-control-attribution a {
+  color: var(--p4b-theme-link-color, var(--bs-link-color));
+}
+
+/* Spacing of the controls from the edge of the map. */
+.p4b-leaflet-map ::deep .leaflet-left .leaflet-control {
+  margin-inline-start: var(--p4b-leaflet-control-margin, 0.75rem);
+}
+
+.p4b-leaflet-map ::deep .leaflet-right .leaflet-control {
+  margin-inline-end: var(--p4b-leaflet-control-margin, 0.75rem);
+}
+
+.p4b-leaflet-map ::deep .leaflet-top .leaflet-control {
+  margin-top: var(--p4b-leaflet-control-margin, 0.75rem);
+}
+
+.p4b-leaflet-map ::deep .leaflet-bottom .leaflet-control {
+  margin-bottom: var(--p4b-leaflet-control-margin, 0.75rem);
+}
+
+/* The attribution, flush with the corner as in Leaflet. */
+.p4b-leaflet-map ::deep .leaflet-bottom.leaflet-right .leaflet-control-attribution {
+  margin: 0;
+}

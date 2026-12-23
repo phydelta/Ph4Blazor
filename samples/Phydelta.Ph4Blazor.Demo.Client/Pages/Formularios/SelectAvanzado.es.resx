@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Select avanzado · Formularios · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Select avanzado</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Select&lt;/code&gt; y &lt;code&gt;MultiSelect&lt;/code&gt; sustituyen a Choices.js: búsqueda local o remota, grupos, plantillas, etiquetas nuevas, virtualización y el patrón &lt;em&gt;combobox&lt;/em&gt; de ARIA con teclado completo. En Static SSR se degradan a un &lt;code&gt;&amp;lt;select&amp;gt;&lt;/code&gt; nativo que se envía con el formulario. Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploMultiple" xml:space="preserve">
+    <value>Selección múltiple</value>
+  </data>
+  <data name="Multiple" xml:space="preserve">
+    <value>Múltiple</value>
+  </data>
+  <data name="EligeOrganizadores" xml:space="preserve">
+    <value>Elige organizadores…</value>
+  </data>
+  <data name="EjemploSencillo" xml:space="preserve">
+    <value>Selección sencilla</value>
+  </data>
+  <data name="Sencilla" xml:space="preserve">
+    <value>Sencilla</value>
+  </data>
+  <data name="EligeUnOrganizador" xml:space="preserve">
+    <value>Elige un organizador…</value>
+  </data>
+  <data name="EjemploEtiquetaFlotante" xml:space="preserve">
+    <value>Etiqueta flotante</value>
+  </data>
+  <data name="EjemploGrupos" xml:space="preserve">
+    <value>Grupos y plantillas</value>
+  </data>
+  <data name="EjemploGruposDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;ItemGroup&lt;/code&gt; agrupa las opciones (&lt;code&gt;&amp;lt;optgroup&amp;gt;&lt;/code&gt; en Static SSR), &lt;code&gt;ItemValue&lt;/code&gt; y &lt;code&gt;ItemText&lt;/code&gt; separan el valor del texto e &lt;code&gt;ItemTemplate&lt;/code&gt; pinta cada opción.</value>
+  </data>
+  <data name="Ciudad" xml:space="preserve">
+    <value>Ciudad</value>
+  </data>
+  <data name="EligeUnaCiudad" xml:space="preserve">
+    <value>Elige una ciudad…</value>
+  </data>
+  <data name="Habitantes" xml:space="preserve">
+    <value>{0:N0} hab.</value>
+  </data>
+  <data name="EjemploBusquedaRemota" xml:space="preserve">
+    <value>Búsqueda remota</value>
+  </data>
+  <data name="EjemploBusquedaRemotaDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Search&lt;/code&gt; recibe el texto y un &lt;code&gt;CancellationToken&lt;/code&gt;: espera 300 ms tras la última tecla (&lt;code&gt;Debounce&lt;/code&gt;), cancela la búsqueda anterior si se sigue escribiendo y descarta los resultados tardíos. El «servidor» de la demo tarda 400 ms. En Static SSR solo quedan las opciones de &lt;code&gt;Items&lt;/code&gt; (aquí, ninguna salvo la elegida).</value>
+  </data>
+  <data name="Pais" xml:space="preserve">
+    <value>País</value>
+  </data>
+  <data name="EscribeAlMenosDos" xml:space="preserve">
+    <value>Escribe al menos 2 letras.</value>
+  </data>
+  <data name="BuscaUnPais" xml:space="preserve">
+    <value>Busca un país…</value>
+  </data>
+  <data name="EjemploEtiquetasNuevas" xml:space="preserve">
+    <value>Etiquetas nuevas</value>
+  </data>
+  <data name="EjemploEtiquetasNuevasDescripcion" xml:space="preserve">
+    <value>Con &lt;code&gt;AllowCreate&lt;/code&gt; y &lt;code&gt;CreateItem&lt;/code&gt;, Intro añade el texto escrito como una etiqueta nueva (&lt;code&gt;OnItemCreated&lt;/code&gt; avisa para guardarla). Retroceso con la búsqueda vacía quita la última; como mucho cinco (&lt;code&gt;MaxItems&lt;/code&gt;).</value>
+  </data>
+  <data name="Etiquetas" xml:space="preserve">
+    <value>Etiquetas</value>
+  </data>
+  <data name="AnadeEtiquetas" xml:space="preserve">
+    <value>Añade etiquetas…</value>
+  </data>
+  <data name="EjemploListasLargas" xml:space="preserve">
+    <value>Listas largas</value>
+  </data>
+  <data name="EjemploListasLargasDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Virtualize&lt;/code&gt; pinta solo las opciones visibles de una lista de 5000 (con el teclado, la lista se desplaza hasta la activa).</value>
+  </data>
+  <data name="Elemento" xml:space="preserve">
+    <value>Elemento</value>
+  </data>
+  <data name="ElementoNumero" xml:space="preserve">
+    <value>Elemento {0:0000}</value>
+  </data>
+  <data name="EligeEntre5000" xml:space="preserve">
+    <value>Elige entre 5000…</value>
+  </data>
+  <data name="EjemploSinBusqueda" xml:space="preserve">
+    <value>Sin búsqueda, tamaños y deshabilitado</value>
+  </data>
+  <data name="TallaSinBusqueda" xml:space="preserve">
+    <value>Talla (Searchable="false")</value>
+  </data>
+  <data name="Deshabilitado" xml:space="preserve">
+    <value>Deshabilitado</value>
+  </data>
+  <data name="Pequeno" xml:space="preserve">
+    <value>Pequeño</value>
+  </data>
+  <data name="Grande" xml:space="preserve">
+    <value>Grande</value>
+  </data>
+  <data name="Enviar" xml:space="preserve">
+    <value>Enviar</value>
+  </data>
+  <data name="Enviado" xml:space="preserve">
+    <value>Enviado: {0} organizador(es), «{1}», ciudad {2}, país «{3}», etiquetas [{4}].</value>
+  </data>
+  <data name="Validacion" xml:space="preserve">
+    <value>Validación</value>
+  </data>
+  <data name="ValidacionDescripcion" xml:space="preserve">
+    <value>Como &lt;code&gt;needs-validation&lt;/code&gt;, con el &lt;code&gt;EditContext&lt;/code&gt; de Blazor: la caja toma &lt;code&gt;is-invalid&lt;/code&gt;/&lt;code&gt;is-valid&lt;/code&gt; y el mensaje sale debajo. &lt;code&gt;[Required]&lt;/code&gt; no falla con una lista vacía: el múltiple usa un atributo propio.</value>
+  </data>
+  <data name="FormularioValido" xml:space="preserve">
+    <value>Formulario válido.</value>
+  </data>
+  <data name="Ciudad1" xml:space="preserve">
+    <value>Madrid</value>
+  </data>
+  <data name="Ciudad2" xml:space="preserve">
+    <value>Barcelona</value>
+  </data>
+  <data name="Ciudad3" xml:space="preserve">
+    <value>Valencia</value>
+  </data>
+  <data name="Ciudad4" xml:space="preserve">
+    <value>Sevilla</value>
+  </data>
+  <data name="Ciudad5" xml:space="preserve">
+    <value>Lisboa</value>
+  </data>
+  <data name="Ciudad6" xml:space="preserve">
+    <value>Oporto</value>
+  </data>
+  <data name="Ciudad7" xml:space="preserve">
+    <value>París</value>
+  </data>
+  <data name="Ciudad8" xml:space="preserve">
+    <value>Lyon</value>
+  </data>
+  <data name="Ciudad9" xml:space="preserve">
+    <value>Marsella</value>
+  </data>
+  <data name="Ciudad10" xml:space="preserve">
+    <value>Roma</value>
+  </data>
+  <data name="Ciudad11" xml:space="preserve">
+    <value>Milán</value>
+  </data>
+  <data name="PaisEspana" xml:space="preserve">
+    <value>España</value>
+  </data>
+  <data name="PaisPortugal" xml:space="preserve">
+    <value>Portugal</value>
+  </data>
+  <data name="PaisFrancia" xml:space="preserve">
+    <value>Francia</value>
+  </data>
+  <data name="PaisItalia" xml:space="preserve">
+    <value>Italia</value>
+  </data>
+</root>

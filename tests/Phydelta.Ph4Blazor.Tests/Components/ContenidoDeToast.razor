@@ -1,0 +1,9 @@
+@* Component that ToastServiceTests shows with ToastService.Show<ContenidoDeToast>(...). *@
+<span class="texto">@Texto</span>
+<button id="cerrar-propio" type="button" @onclick="() => Toast!.Close()">Cerrar</button>
+
+@code {
+    [CascadingParameter] public ToastReference? Toast { get; set; }
+
+    [Parameter] public string Texto { get; set; } = "";
+}

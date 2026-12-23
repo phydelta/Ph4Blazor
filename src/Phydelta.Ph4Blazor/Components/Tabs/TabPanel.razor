@@ -1,0 +1,11 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+@implements IDisposable
+
+<div @attributes="AdditionalAttributes" id="@PanelId" class="@PaneClasses" style="@CombineStyle((string?)null)"
+     role="tabpanel" aria-labelledby="@TabId" tabindex="@(GetAdditionalAttribute("tabindex") ?? "0")">
+  @if (ShouldRenderContent)
+  {
+    @ChildContent
+  }
+</div>

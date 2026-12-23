@@ -1,0 +1,317 @@
+@inherits Ph4BlazorTestContext
+
+@code {
+    private readonly ModeloDePrueba _modelo = new();
+
+    [Fact]
+    public void Render_WithThemeControl_LabelLinkedToGeneratedId()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="Nombre"><FormInput @bind-Value="_modelo.Nombre" /></FormField>
+                          </EditForm>);
+
+        var campo = cut.Find("input");
+        var id = campo.GetAttribute("id");
+        Assert.StartsWith("p4b-field-", id, StringComparison.Ordinal);
+        var etiqueta = cut.Find("label");
+        etiqueta.ShouldHaveClasses("form-label");
+        Assert.Equal(id, etiqueta.GetAttribute("for"));
+        Assert.Equal("Nombre", etiqueta.TextContent);
+        cut.Find("form > div").ShouldHaveClasses("mb-3").ShouldHaveNoDuplicateClasses();
+        campo.ShouldNotHaveAria("describedby");
+    }
+
+    [Fact]
+    public void Render_WithHelp_FormTextLinkedWithAriaDescribedby()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="Email" InputId="email" Help="No lo compartiremos.">
+                              <FormInput Type="email" @bind-Value="_modelo.Email" />
+                            </FormField>
+                          </EditForm>);
+
+        var ayuda = cut.Find("div.form-text");
+        Assert.Equal("email-help", ayuda.Id);
+        Assert.Equal("No lo compartiremos.", ayuda.TextContent);
+        var campo = cut.Find("input#email");
+        campo.ShouldHaveAria("describedby", "email-help");
+        Assert.Equal("email", campo.GetAttribute("type"));
+    }
+
+    [Fact]
+    public void Submit_WithErrors_RendersMessageAndLinksItToControl()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormField Label="Email" InputId="email" Help="Ayuda">
+                              <FormInput @bind-Value="_modelo.Email" />
+                            </FormField>
+                          </EditForm>);
+
+        cut.Find("form").Submit();
+
+        var error = cut.Find("div.invalid-feedback");
+        error.ShouldHaveClasses("d-block");
+        Assert.Equal("email-error", error.Id);
+        Assert.Equal("Escribe el email.", error.TextContent);
+        var campo = cut.Find("input#email");
+        campo.ShouldHaveClasses("form-control", "is-invalid").ShouldHaveNoDuplicateClasses();
+        campo.ShouldHaveAria("invalid", "true").ShouldHaveAria("describedby", "email-help email-error");
+    }
+
+    [Fact]
+    public void Change_FixesError_RemovesMessageAndLink()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormField Label="Nombre" InputId="nombre"><FormInput @bind-Value="_modelo.Nombre" /></FormField>
+                          </EditForm>);
+        cut.Find("form").Submit();
+
+        cut.Find("input#nombre").Change("Mark");
+
+        Assert.Empty(cut.FindAll(".invalid-feedback"));
+        cut.Find("input#nombre").ShouldNotHaveClasses("is-invalid").ShouldNotHaveAria("describedby");
+        Assert.Equal("Mark", _modelo.Nombre);
+    }
+
+    [Fact]
+    public void Submit_WithSeveralErrors_SeparatesThemWithLineBreaks()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormField Label="Email"><FormInput @bind-Value="_modelo.Email" /></FormField>
+                          </EditForm>);
+        cut.Find("input").Change("no-es-un-email");
+        var store = new ValidationMessageStore(cut.FindComponent<EditForm>().Instance.EditContext!);
+        store.Add(new FieldIdentifier(_modelo, nameof(ModeloDePrueba.Email)), "Otro error.");
+
+        cut.Find("form").Submit();
+
+        var error = cut.Find(".invalid-feedback");
+        Assert.Single(error.QuerySelectorAll("br"));
+        Assert.Contains("Otro error.", error.TextContent, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Render_WithBlazorInputAndFor_RendersFieldMessages()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormField Label="Ciudad" InputId="ciudad" For="() => _modelo.Ciudad">
+                              <InputText id="ciudad" class="form-control" @bind-Value="_modelo.Ciudad" />
+                            </FormField>
+                          </EditForm>);
+
+        cut.Find("form").Submit();
+
+        Assert.Equal("Elige una ciudad.", cut.Find("#ciudad-error").TextContent);
+        // The FormField installs the theme provider: Blazor's InputText gets is-invalid, not "invalid".
+        cut.Find("input#ciudad").ShouldHaveClasses("form-control", "is-invalid").ShouldNotHaveClasses("invalid", "modified");
+        Assert.Equal("ciudad", cut.Find("label").GetAttribute("for"));
+    }
+
+    [Fact]
+    public void Render_Horizontal_RowWithLabelInColumn()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="Email" Horizontal="true" Size="Size.Small"><FormInput @bind-Value="_modelo.Email" /></FormField>
+                          </EditForm>);
+
+        cut.Find("form > div").ShouldHaveClasses("row", "mb-3");
+        cut.Find("label").ShouldHaveClasses("col-sm-2", "col-form-label", "col-form-label-sm").ShouldNotHaveClasses("form-label");
+        var columna = cut.Find("div.col-sm-10");
+        columna.QuerySelector("input")!.ShouldHaveClasses("form-control", "form-control-sm");
+    }
+
+    [Fact]
+    public void Render_HorizontalWithColumnsAndBreakpoint_UsesParameterValues()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="Email" Horizontal="true" LabelColumns="3" Breakpoint="Breakpoint.Large">
+                              <FormInput @bind-Value="_modelo.Email" />
+                            </FormField>
+                          </EditForm>);
+
+        cut.Find("label").ShouldHaveClasses("col-lg-3", "col-form-label");
+        Assert.NotNull(cut.Find("div.col-lg-9 > input"));
+    }
+
+    [Fact]
+    public void Render_Group_FieldsetWithLegend()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="Plan" Group="true" Horizontal="true">
+                              <FormRadioGroup @bind-Value="_modelo.Plan">
+                                <FormRadio Value="@("a")" Label="A" />
+                              </FormRadioGroup>
+                            </FormField>
+                          </EditForm>);
+
+        var grupo = cut.Find("fieldset");
+        grupo.ShouldHaveClasses("row", "mb-3");
+        cut.Find("fieldset > legend").ShouldHaveClasses("col-sm-2", "col-form-label", "pt-0");
+        Assert.Empty(cut.FindAll("label.form-label, label.col-form-label"));
+    }
+
+    [Fact]
+    public void Submit_GroupWithErrors_MessageLinkedFromFieldset()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormField Label="Plan" Group="true" InputId="plan">
+                              <FormRadioGroup @bind-Value="_modelo.Plan">
+                                <FormRadio Value="@("a")" Label="A" />
+                              </FormRadioGroup>
+                            </FormField>
+                          </EditForm>);
+
+        cut.Find("form").Submit();
+
+        cut.Find("fieldset").ShouldHaveAria("describedby", "plan-error");
+        Assert.Equal("Elige un plan.", cut.Find("#plan-error").TextContent);
+        cut.Find("legend").ShouldHaveClasses("form-label");
+    }
+
+    [Fact]
+    public void Render_WithIcon_ContainerAndDecorativeIcon()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="Email"><Icon><i>@@</i></Icon><ChildContent><FormInput @bind-Value="_modelo.Email" /></ChildContent></FormField>
+                          </EditForm>);
+
+        var contenedor = cut.Find("div.form-icon-container");
+        contenedor.QuerySelector("input")!.ShouldHaveClasses("form-control", "form-icon-input");
+        contenedor.QuerySelector("span.form-icon")!.ShouldHaveAria("hidden", "true");
+    }
+
+    [Fact]
+    public void Render_WithLabelContentAndHelpContent_TakePriority()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="No" Help="No">
+                              <LabelContent><b>Sí</b></LabelContent>
+                              <HelpContent><em>Ayuda</em></HelpContent>
+                              <ChildContent><FormInput @bind-Value="_modelo.Email" /></ChildContent>
+                            </FormField>
+                          </EditForm>);
+
+        Assert.Equal("Sí", cut.Find("label > b").TextContent);
+        Assert.Equal("Ayuda", cut.Find(".form-text > em").TextContent);
+    }
+
+    [Fact]
+    public void Render_ClassStyleAndAttributes_GoToContainer()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="Email" Class="col-md-6 mb-3" Style="color: red" BottomMargin="false" data-prueba="campo" Id="campo">
+                              <FormInput @bind-Value="_modelo.Email" />
+                            </FormField>
+                          </EditForm>);
+
+        var raiz = cut.Find("div#campo");
+        raiz.ShouldHaveClasses("col-md-6", "mb-3").ShouldHaveNoDuplicateClasses();
+        Assert.Equal("color: red", raiz.GetAttribute("style"));
+        Assert.Equal("campo", raiz.GetAttribute("data-prueba"));
+    }
+
+    [Fact]
+    public void Render_WithoutMargin_NoClasses()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <FormField Label="Email" BottomMargin="false"><FormInput @bind-Value="_modelo.Email" /></FormField>
+                          </EditForm>);
+
+        Assert.Null(cut.Find("form > div").GetAttribute("class"));
+    }
+
+    [Fact]
+    public void Submit_WithValidTextAndShowValid_RendersFieldValidMessage()
+    {
+        _modelo.Nombre = "Mark";
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FieldValidationClasses ShowValid="true" />
+                            <FormField Label="Nombre" ValidText="¡Bien!"><FormInput @bind-Value="_modelo.Nombre" /></FormField>
+                          </EditForm>);
+        Assert.Empty(cut.FindAll(".valid-feedback"));
+
+        cut.Find("form").Submit();
+
+        Assert.Equal("¡Bien!", cut.Find("div.valid-feedback.d-block").TextContent);
+        cut.Find("input").ShouldHaveClasses("form-control", "is-valid").ShouldHaveNoDuplicateClasses();
+    }
+
+    [Fact]
+    public void Submit_WithValidTextWithoutShowValid_DoesNotRenderValidMessage()
+    {
+        _modelo.Nombre = "Mark";
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormField Label="Nombre" ValidText="¡Bien!"><FormInput @bind-Value="_modelo.Nombre" /></FormField>
+                          </EditForm>);
+
+        cut.Find("form").Submit();
+
+        Assert.Empty(cut.FindAll(".valid-feedback"));
+        cut.Find("input").ShouldNotHaveClasses("is-valid");
+    }
+
+    [Fact]
+    public void Submit_AsTooltip_RelativeContainerAndInvalidTooltipMessage()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormField Label="Nombre" FeedbackTooltip="true"><FormInput @bind-Value="_modelo.Nombre" /></FormField>
+                          </EditForm>);
+
+        cut.Find("form").Submit();
+
+        cut.Find("form > div").ShouldHaveClasses("mb-3", "position-relative");
+        cut.Find("div.invalid-tooltip").ShouldHaveClasses("d-block");
+    }
+
+    [Fact]
+    public void Render_OutsideEditForm_OnlyMarkup()
+    {
+        var cut = Render(@<FormField Label="Suelto" InputId="suelto"><input id="suelto" /></FormField>);
+
+        Assert.Equal("suelto", cut.Find("label").GetAttribute("for"));
+        Assert.Empty(cut.FindAll(".invalid-feedback"));
+    }
+
+    [Fact]
+    public void Render_StaticSsr_SameMarkup()
+    {
+        UsarStaticSsr();
+
+        var cut = Render(@<EditForm Model="_modelo" FormName="prueba">
+                            <FormField Label="Nombre" InputId="nombre"><FormInput @bind-Value="_modelo.Nombre" /></FormField>
+                          </EditForm>);
+
+        var campo = cut.Find("input#nombre");
+        Assert.Equal("_modelo.Nombre", campo.GetAttribute("name"));
+        Assert.Equal("nombre", cut.Find("label").GetAttribute("for"));
+    }
+
+    [Fact]
+    public async Task Dispose_StopsListeningToValidation()
+    {
+        var mostrar = true;
+        var cut = Render<ContenedorDePrueba>(p => p.Add(x => x.ChildContent, @<EditForm Model="_modelo">
+            <DataAnnotationsValidator />
+            @if (mostrar)
+            {
+              <FormField Label="Nombre"><FormInput @bind-Value="_modelo.Nombre" /></FormField>
+            }
+          </EditForm>));
+        var contexto = cut.FindComponent<EditForm>().Instance.EditContext!;
+
+        mostrar = false;
+        cut.Render();
+        await contexto.ValidateAsync(Xunit.TestContext.Current.CancellationToken);
+
+        Assert.Empty(cut.FindComponents<FormField>());
+        Assert.Empty(cut.FindAll("input"));
+    }
+}

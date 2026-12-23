@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Paginación · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Paginación</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Pagination&lt;/code&gt; muestra una ventana de páginas alrededor de la actual, con elipsis, anterior/siguiente y, opcionalmente, primera/última. Se enlaza con &lt;code&gt;@bind-CurrentPage&lt;/code&gt; (botones, requiere interactividad) o genera enlaces con &lt;code&gt;PageHref&lt;/code&gt; (funciona en Static SSR). Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="Ejemplo" xml:space="preserve">
+    <value>Ejemplo</value>
+  </data>
+  <data name="PaginaDeCinco" xml:space="preserve">
+    <value>Página {0} de 5.</value>
+  </data>
+  <data name="VentanaDescripcion" xml:space="preserve">
+    <value>Ventana con &lt;code&gt;BoundaryCount&lt;/code&gt; páginas en cada extremo y &lt;code&gt;SiblingCount&lt;/code&gt; a cada lado de la actual; el número de elementos no cambia al moverse.</value>
+  </data>
+  <data name="PaginaDeCincuenta" xml:space="preserve">
+    <value>Página {0} de 50.</value>
+  </data>
+  <data name="MuchasPaginas" xml:space="preserve">
+    <value>Muchas páginas</value>
+  </data>
+  <data name="ModoEnlaces" xml:space="preserve">
+    <value>Modo enlaces (Static SSR)</value>
+  </data>
+  <data name="EnlacesDescripcion" xml:space="preserve">
+    <value>Con &lt;code&gt;PageHref&lt;/code&gt; cada página es un &lt;code&gt;&amp;lt;a href&amp;gt;&lt;/code&gt;; aquí la página destino lee &lt;code&gt;?pagina=&lt;/code&gt; con &lt;code&gt;[SupplyParameterFromQuery]&lt;/code&gt;.</value>
+  </data>
+  <data name="PaginaDeLaUrl" xml:space="preserve">
+    <value>Página de la URL: {0}.</value>
+  </data>
+  <data name="Tamanos" xml:space="preserve">
+    <value>Tamaños</value>
+  </data>
+  <data name="AlineacionYTexto" xml:space="preserve">
+    <value>Alineación y texto</value>
+  </data>
+  <data name="Anterior" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
+  <data name="Siguiente" xml:space="preserve">
+    <value>Siguiente</value>
+  </data>
+</root>

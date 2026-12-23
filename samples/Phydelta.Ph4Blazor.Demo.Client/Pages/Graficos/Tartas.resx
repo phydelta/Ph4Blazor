@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Pie charts · Charts · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Pie charts</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;pie&lt;/code&gt; series: pie, ring, rounded ring, several pies in one chart and labels aligned with the guide line or with the edge. Each slice's colors come from the theme with &lt;code&gt;ChartColors&lt;/code&gt;. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="Tarta" xml:space="preserve">
+    <value>Pie</value>
+  </data>
+  <data name="AriaTarta" xml:space="preserve">
+    <value>Visits by social network in a pie chart</value>
+  </data>
+  <data name="Anillo" xml:space="preserve">
+    <value>Ring</value>
+  </data>
+  <data name="AriaAnillo" xml:space="preserve">
+    <value>Visits by social network in a ring chart</value>
+  </data>
+  <data name="AnilloRedondeado" xml:space="preserve">
+    <value>Rounded ring</value>
+  </data>
+  <data name="AriaAnilloRedondeado" xml:space="preserve">
+    <value>Customers by plan in a rounded ring chart</value>
+  </data>
+  <data name="VariasTartas" xml:space="preserve">
+    <value>Several pies</value>
+  </data>
+  <data name="AriaVarias" xml:space="preserve">
+    <value>Customers by plan and visits by social network in two pie charts</value>
+  </data>
+  <data name="EtiquetasAlineadasLinea" xml:space="preserve">
+    <value>Labels aligned with the guide line</value>
+  </data>
+  <data name="AriaAlineadasLinea" xml:space="preserve">
+    <value>Customers by plan with labels aligned with the guide line</value>
+  </data>
+  <data name="EtiquetasAlineadasBorde" xml:space="preserve">
+    <value>Labels aligned with the edge</value>
+  </data>
+  <data name="AriaAlineadasBorde" xml:space="preserve">
+    <value>Customers by plan with labels aligned with the edge</value>
+  </data>
+  <data name="EtiquetasAlineadas" xml:space="preserve">
+    <value>Aligned labels</value>
+  </data>
+  <data name="EtiquetasEnElBorde" xml:space="preserve">
+    <value>Labels on the edge</value>
+  </data>
+  <data name="Visitas" xml:space="preserve">
+    <value>Visits</value>
+  </data>
+  <data name="Clientes" xml:space="preserve">
+    <value>Customers</value>
+  </data>
+  <data name="PlanInicial" xml:space="preserve">
+    <value>Starter</value>
+  </data>
+  <data name="PlanInicialPro" xml:space="preserve">
+    <value>Starter Pro</value>
+  </data>
+  <data name="PlanBasico" xml:space="preserve">
+    <value>Basic</value>
+  </data>
+  <data name="PlanOptimo" xml:space="preserve">
+    <value>Optimal</value>
+  </data>
+  <data name="PlanEmpresa" xml:space="preserve">
+    <value>Business</value>
+  </data>
+  <data name="PlanPremium" xml:space="preserve">
+    <value>Premium</value>
+  </data>
+  <data name="PlanPlatino" xml:space="preserve">
+    <value>Platinum</value>
+  </data>
+  <data name="PlanClasicoAmpliado" xml:space="preserve">
+    <value>Extended classic</value>
+  </data>
+  <data name="PlanPlatinoPro" xml:space="preserve">
+    <value>Platinum Pro</value>
+  </data>
+</root>

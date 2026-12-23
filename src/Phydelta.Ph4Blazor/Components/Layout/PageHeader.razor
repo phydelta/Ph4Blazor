@@ -1,0 +1,38 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@if (UpdateDocumentTitle && DocumentTitleText is { } documentTitle)
+{
+  <PageTitle>@documentTitle</PageTitle>
+}
+<header @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.PageHeader())"
+        style="@CombineStyle((string?)null)">
+  @if (BreadcrumbItems is not null)
+  {
+    <Breadcrumb Items="BreadcrumbItems" Class="@StyleProvider.PageHeaderBreadcrumb()" />
+  }
+  @Breadcrumb
+  <div class="@StyleProvider.PageHeaderRow()">
+    <div class="col-auto">
+      @switch (HeadingLevel)
+      {
+        case 1: <h1 class="@TitleClasses">@EffectiveTitle</h1> break;
+        case 3: <h3 class="@TitleClasses">@EffectiveTitle</h3> break;
+        default: <h2 class="@TitleClasses">@EffectiveTitle</h2> break;
+      }
+      @if (HasSubtitle)
+      {
+        <p class="@StyleProvider.PageHeaderSubtitle()">@if (SubtitleContent is not null) { @SubtitleContent } else { @Subtitle }</p>
+      }
+    </div>
+    @if (Actions is not null)
+    {
+      <div class="@StyleProvider.PageHeaderActions()">@Actions</div>
+    }
+  </div>
+  @ChildContent
+</header>
+
+@code {
+    private RenderFragment EffectiveTitle => TitleContent ?? (builder => builder.AddContent(0, Title));
+}

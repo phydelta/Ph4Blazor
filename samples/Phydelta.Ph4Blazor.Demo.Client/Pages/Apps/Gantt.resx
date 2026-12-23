@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Gantt · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Gantt chart</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>&lt;code&gt;GanttChart&lt;/code&gt; from the optional package &lt;code&gt;Phydelta.Ph4Blazor.Integrations.Gantt&lt;/code&gt;, built on DHTMLX Gantt Community Edition. Drag the bars and their progress, draw links between tasks, double-click a task to see its details and double-click a link to remove it. The data are fictitious and relative to today.</value>
+  </data>
+  <data name="TituloPrincipal" xml:space="preserve">
+    <value>Launch plan</value>
+  </data>
+  <data name="DescripcionPrincipal" xml:space="preserve">
+    <value>&lt;code&gt;@bind-Scale&lt;/code&gt; keeps the scale in sync with the toolbar. &lt;code&gt;OnTaskChange&lt;/code&gt; can cancel a change: here a task cannot start more than 30 days before today. Links can be drawn because there is an &lt;code&gt;OnLinkAdd&lt;/code&gt; handler; &lt;code&gt;OnLinkDoubleClick&lt;/code&gt; removes one and calls &lt;code&gt;RefreshAsync()&lt;/code&gt;. &lt;code&gt;OnTaskOpen&lt;/code&gt; (double click on a task) opens a &lt;code&gt;Modal&lt;/code&gt; with its details.</value>
+  </data>
+  <data name="UltimoCambio" xml:space="preserve">
+    <value>Last change: {0}</value>
+  </data>
+  <data name="Estado" xml:space="preserve">
+    <value>Links: {0} · Scale: {1}</value>
+  </data>
+  <data name="Movida" xml:space="preserve">
+    <value>moved</value>
+  </data>
+  <data name="Redimensionada" xml:space="preserve">
+    <value>resized</value>
+  </data>
+  <data name="ProgresoCambiado" xml:space="preserve">
+    <value>progress</value>
+  </data>
+  <data name="CambioDeTarea" xml:space="preserve">
+    <value>«{0}» {1}: {2}</value>
+  </data>
+  <data name="UltimoCancelado" xml:space="preserve">
+    <value>«{0}» can't start before {1}: cancelled</value>
+  </data>
+  <data name="EnlaceAnadido" xml:space="preserve">
+    <value>link added: «{0}» → «{1}»</value>
+  </data>
+  <data name="EnlaceQuitado" xml:space="preserve">
+    <value>link removed: «{0}» → «{1}»</value>
+  </data>
+  <data name="OtrosEjemplos" xml:space="preserve">
+    <value>Other examples</value>
+  </data>
+  <data name="TituloSoloLectura" xml:space="preserve">
+    <value>Read-only, without toolbar</value>
+  </data>
+  <data name="DescripcionSoloLectura" xml:space="preserve">
+    <value>&lt;code&gt;ReadOnly&lt;/code&gt; disables dragging, &lt;code&gt;ShowToolbar&lt;/code&gt; hides the toolbar, &lt;code&gt;ShowGrid&lt;/code&gt; hides the grid of names and &lt;code&gt;Scale&lt;/code&gt; sets the initial scale (here, months).</value>
+  </data>
+  <data name="TituloEscalas" xml:space="preserve">
+    <value>Limited scales</value>
+  </data>
+  <data name="DescripcionEscalas" xml:space="preserve">
+    <value>&lt;code&gt;Scales&lt;/code&gt; chooses which scales the toolbar offers and in which order: here only weeks and months.</value>
+  </data>
+  <data name="Notas" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="NotaDependencias" xml:space="preserve">
+    <value>Links are only drawn: the Community Edition does not reschedule the tasks when one of them moves, and &lt;code&gt;Lag&lt;/code&gt; is not applied.</value>
+  </data>
+  <data name="NotaCsp" xml:space="preserve">
+    <value>DHTMLX sets inline styles on its elements, so the Content Security Policy must allow &lt;code&gt;style-src-attr 'unsafe-inline'&lt;/code&gt; (see the Content Security Policy notes of the documentation).</value>
+  </data>
+  <data name="NotaStaticSsr" xml:space="preserve">
+    <value>Without interactivity (Static SSR) the chart does not start DHTMLX: it shows a table with the tasks in tree order.</value>
+  </data>
+  <data name="Inicio" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Fin" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Duracion" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="DuracionDias" xml:space="preserve">
+    <value>{0} days</value>
+  </data>
+  <data name="Progreso" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="Cerrar" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="EscalaDia" xml:space="preserve">
+    <value>day</value>
+  </data>
+  <data name="EscalaSemana" xml:space="preserve">
+    <value>week</value>
+  </data>
+  <data name="EscalaMes" xml:space="preserve">
+    <value>month</value>
+  </data>
+  <data name="EscalaTrimestre" xml:space="preserve">
+    <value>quarter</value>
+  </data>
+  <data name="EscalaAnio" xml:space="preserve">
+    <value>year</value>
+  </data>
+  <data name="TareaDiseno" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="TareaMaquetas" xml:space="preserve">
+    <value>Home mockups</value>
+  </data>
+  <data name="TareaSistemaDeDiseno" xml:space="preserve">
+    <value>Design system</value>
+  </data>
+  <data name="TareaAprobacionLegal" xml:space="preserve">
+    <value>Legal approval</value>
+  </data>
+  <data name="TareaDesarrollo" xml:space="preserve">
+    <value>Development</value>
+  </data>
+  <data name="TareaPlantillas" xml:space="preserve">
+    <value>Templates and components</value>
+  </data>
+  <data name="TareaFormulario" xml:space="preserve">
+    <value>Contact form</value>
+  </data>
+  <data name="TareaBlog" xml:space="preserve">
+    <value>Blog and news</value>
+  </data>
+  <data name="TareaLanzamiento" xml:space="preserve">
+    <value>Launch</value>
+  </data>
+  <data name="TareaAccesibilidad" xml:space="preserve">
+    <value>Accessibility tests</value>
+  </data>
+  <data name="TareaPublicacion" xml:space="preserve">
+    <value>Production publication</value>
+  </data>
+  <data name="TareaComunicacion" xml:space="preserve">
+    <value>Campaign communication</value>
+  </data>
+  <data name="HitoRevision" xml:space="preserve">
+    <value>Version for review</value>
+  </data>
+  <data name="HitoSalida" xml:space="preserve">
+    <value>Live release</value>
+  </data>
+</root>

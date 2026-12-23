@@ -1,0 +1,3 @@
+/* Rule that Cytoscape (Mermaid mindmap diagrams) would inject with a <style> in <head>: with this package <link>
+   (id __________cytoscape_stylesheet, set by MermaidDiagram.razor.js) it does not, and the strict CSP does not complain. */
+.__________cytoscape_container { position: relative; }

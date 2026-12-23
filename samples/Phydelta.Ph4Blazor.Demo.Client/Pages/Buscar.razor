@@ -1,0 +1,52 @@
+@page "/buscar"
+@inject IStringLocalizer<Buscar> Localizador
+@inject IStringLocalizer<TextosDelMenu> TextosDelMenu
+
+@* Search results page for the top bar search (#28): the destination of SearchBox's GET form (Action)
+   when there is no interactivity or when Enter is pressed without choosing a result. It works in all modes. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<form method="get" action="buscar" class="d-flex gap-2 mb-4" role="search" style="max-width: 32rem">
+  <input class="form-control" type="search" name="q" value="@Q" placeholder="@T["Marcador"]" aria-label="@T["BuscarPaginas"]" />
+  <Button Type="ButtonType.Submit">@T["Buscar"]</Button>
+</form>
+
+@if (string.IsNullOrWhiteSpace(Q))
+{
+  <p class="text-body-tertiary">@T["SinTexto"]</p>
+}
+else if (_resultados.Count == 0)
+{
+  <p id="resultados-busqueda">@T["SinResultados", Q]</p>
+}
+else
+{
+  <div id="resultados-busqueda">
+    <p>@T.Plural("Resultados", _resultados.Sum(g => g.Items.Count), Q)</p>
+    @foreach (var grupo in _resultados)
+    {
+      <h2 class="h5 mt-4">@grupo.Title</h2>
+      <ListGroup>
+        @foreach (var pagina in grupo.Items)
+        {
+          <ListGroupItem Href="@pagina.Href">@pagina.Title</ListGroupItem>
+        }
+      </ListGroup>
+    }
+  </div>
+}
+
+@code {
+    private IReadOnlyList<SearchResultGroup<NavMenuItem>> _resultados = [];
+
+    [SupplyParameterFromQuery] private string? Q { get; set; }
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    protected override void OnParametersSet() => _resultados = DemoBarraSuperior.BuscarPaginas(Q, TextosDelMenu);
+}

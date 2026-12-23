@@ -1,0 +1,288 @@
+@page "/componentes/confirmacion"
+@using System.Globalization
+@inject ConfirmService Confirmar
+@inject IStringLocalizer<Confirmacion> Localizador
+
+@* Confirmation dialog (#72). Without @rendermode: the page receives the mode from the demo selector. It requires
+   interactivity: in Static SSR and in the prerender the buttons are disabled and the service returns false. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<p id="resultado-confirmacion">@T.Html("UltimoResultado", _resultado ?? "—")</p>
+
+<Ejemplo Titulo="@T["EjemploSimple"]" Codigo="@CodigoSimple">
+  <Descripcion>@T.Html("SimpleDescripcion")</Descripcion>
+  <ChildContent>
+    <Button Id="confirmar-simple" OnClick="SimpleAsync">@T["BotonDescartar"]</Button>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploDanger"]" Codigo="@CodigoDanger">
+  <Descripcion>@T.Html("DangerDescripcion")</Descripcion>
+  <ChildContent>
+    <Button Id="confirmar-danger" Color="Color.Danger" Variant="ButtonVariant.Outline" OnClick="DangerAsync">@T["BotonVaciarPapelera"]</Button>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploExacta"]" Codigo="@CodigoExacta">
+  <Descripcion>@T.Html("ExactaDescripcion")</Descripcion>
+  <ChildContent>
+    <Button Id="confirmar-exacta" Color="Color.Danger" OnClick="BorrarPaginaAsync">@T["BotonBorrarExacta"] «<span translate="no">guia-de-estilo</span>»</Button>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploSinMayusculas"]" Codigo="@CodigoSinMayusculas">
+  <Descripcion>@T.Html("SinMayusculasDescripcion")</Descripcion>
+  <ChildContent>
+    <Button Id="confirmar-sin-mayusculas" Color="Color.Danger" OnClick="RetirarFuenteAsync">@T["BotonRetirarRuta", "Fuentes/Informe-2026.pdf"]</Button>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploFragmento"]" Codigo="@CodigoFragmento">
+  <Descripcion>@T.Html("FragmentoDescripcion")</Descripcion>
+  <ChildContent>
+    <Button Id="confirmar-fragmento" Color="Color.Warning" OnClick="FragmentoAsync">@T["BotonPublicar3"]</Button>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploIdioma"]" Codigo="@CodigoIdioma">
+  <Descripcion>@T.Html("IdiomaDescripcion")</Descripcion>
+  <ChildContent>
+    <Button Id="confirmar-ingles" Variant="ButtonVariant.Outline" OnClick="InglesAsync">@T["BotonIngles"]</Button>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(ConfirmDialog)" />
+<TablaDeParametros Tipo="typeof(ModalHost)" />
+
+@code {
+    private string? _resultado;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private void Mostrar(string accion, bool confirmado) =>
+        _resultado = $"{accion}: {(confirmado ? T["Confirmado"] : T["Cancelado"])}";
+
+    private async Task SimpleAsync() =>
+        Mostrar(T["AccionDescartar"], await Confirmar.ConfirmAsync(T["MensajeDescartar"]));
+
+    private async Task DangerAsync() =>
+        Mostrar(T["AccionVaciar"], await Confirmar.ConfirmAsync(new ConfirmOptions
+        {
+            Title = T["TituloVaciar"],
+            Message = T["MensajeVaciar"],
+            ConfirmText = T["BotonVaciar"],
+            CancelText = T["BotonMantener"],
+            Color = Color.Danger,
+        }));
+
+    private async Task BorrarPaginaAsync() =>
+        Mostrar(T["AccionBorrarPagina"], await Confirmar.ConfirmAsync(new ConfirmOptions
+        {
+            Title = T["TituloBorrarPagina"],
+            Message = T["MensajeBorrarPagina"],
+            ConfirmText = T["BotonBorrarPagina"],
+            Color = Color.Danger,
+            RequireTypedText = "guia-de-estilo",
+        }));
+
+    private async Task RetirarFuenteAsync() =>
+        Mostrar(T["AccionRetirarFuente"], await Confirmar.ConfirmAsync(new ConfirmOptions
+        {
+            Title = T["TituloRetirarFuente"],
+            Message = T["MensajeRetirarFuente"],
+            ConfirmText = T["BotonRetirar"],
+            Color = Color.Danger,
+            RequireTypedText = "Fuentes/Informe-2026.pdf",
+            TypedTextComparison = StringComparison.OrdinalIgnoreCase,
+            TypedTextLabel = T["EtiquetaRuta"],
+            TypedTextPlaceholder = "fuentes/…",
+        }));
+
+    private async Task FragmentoAsync() =>
+        Mostrar(T["AccionPublicar"], await Confirmar.ConfirmAsync(new ConfirmOptions
+        {
+            Title = T["TituloPublicar"],
+            MessageContent = @<div>
+                <p>@T.Html("MensajePublicar")</p>
+                <ul class="mb-0">
+                  <li>@T["PaginaGuia"]</li>
+                  <li>@T["PaginaGlosario"]</li>
+                  <li>@T["PaginaPreguntas"]</li>
+                </ul>
+              </div>,
+            ConfirmText = T["BotonPublicar"],
+            Color = Color.Warning,
+            Size = ModalSize.Large,
+        }));
+
+    private async Task InglesAsync() =>
+        Mostrar(T["AccionIngles"], await Confirmar.ConfirmAsync(new ConfirmOptions
+        {
+            // The whole dialog (library texts and own message) in the demo's other language (#81).
+            Message = new TextosLocales(Localizador, OtraCultura)["MensajeIngles"],
+            RequireTypedText = "delete",
+            Culture = OtraCultura,
+        }));
+
+    private static CultureInfo OtraCultura => CultureInfo.GetCultureInfo(IdiomasDeLaDemo.Actual == "en" ? "es" : "en");
+
+    private const string CodigoSimple = """
+        @inject ConfirmService Confirm
+
+        <Button OnClick="DiscardAsync">Discard changes</Button>
+
+        @code {
+            private async Task DiscardAsync()
+            {
+                if (await Confirm.ConfirmAsync("Unsaved changes will be lost."))
+                {
+                    // Discard the changes.
+                }
+            }
+        }
+        """;
+
+    private const string CodigoDanger = """
+        @inject ConfirmService Confirm
+
+        <Button Color="Color.Danger" Variant="ButtonVariant.Outline" OnClick="EmptyTrashAsync">Empty trash</Button>
+
+        @code {
+            private async Task EmptyTrashAsync()
+            {
+                var empty = await Confirm.ConfirmAsync(new ConfirmOptions
+                {
+                    Title = "Empty the trash",
+                    Message = "The 12 items in the trash will be deleted forever.",
+                    ConfirmText = "Empty",
+                    CancelText = "No, keep them",
+                    Color = Color.Danger,
+                });
+
+                if (empty)
+                {
+                    // Empty the trash.
+                }
+            }
+        }
+        """;
+
+    private const string CodigoExacta = """
+        @inject ConfirmService Confirm
+
+        <Button Color="Color.Danger" OnClick="DeletePageAsync">Delete the page</Button>
+
+        @code {
+            private readonly PageInfo page = new("Style guide", "style-guide");
+
+            private record PageInfo(string Title, string Slug);
+
+            private async Task DeletePageAsync()
+            {
+                var delete = await Confirm.ConfirmAsync(new ConfirmOptions
+                {
+                    Title = "Delete the page",
+                    Message = $"The page «{page.Title}», its history and its incoming links will be deleted.",
+                    ConfirmText = "Delete the page",
+                    Color = Color.Danger,
+                    RequireTypedText = page.Slug,   // exact comparison by default
+                });
+
+                if (delete)
+                {
+                    // Delete the page.
+                }
+            }
+        }
+        """;
+
+    private const string CodigoSinMayusculas = """
+        @inject ConfirmService Confirm
+
+        <Button Color="Color.Danger" OnClick="RemoveSourceAsync">Remove the source</Button>
+
+        @code {
+            private const string SourcePath = "Reports/Report-2026.pdf";
+
+            private async Task RemoveSourceAsync()
+            {
+                var remove = await Confirm.ConfirmAsync(new ConfirmOptions
+                {
+                    Title = "Remove the source",
+                    Message = "The pages that cite it will stop linking to it.",
+                    ConfirmText = "Remove",
+                    Color = Color.Danger,
+                    RequireTypedText = SourcePath,
+                    TypedTextComparison = StringComparison.OrdinalIgnoreCase,
+                    TypedTextLabel = "Type the path {0} (case-insensitive):",
+                });
+
+                if (remove)
+                {
+                    // Remove the source.
+                }
+            }
+        }
+        """;
+
+    private const string CodigoFragmento = """
+        @inject ConfirmService Confirm
+
+        <Button Color="Color.Warning" OnClick="PublishAsync">Publish the pages</Button>
+
+        @code {
+            private static readonly string[] Pages = ["Guide", "Glossary", "FAQ"];
+
+            private async Task PublishAsync()
+            {
+                var publish = await Confirm.ConfirmAsync(new ConfirmOptions
+                {
+                    Title = "Publish the pages",
+                    MessageContent = @<div>
+                        <p>These pages will be published and visible to <strong>all readers</strong>:</p>
+                        <ul class="mb-0">@foreach (var title in Pages) { <li>@title</li> }</ul>
+                      </div>,
+                    ConfirmText = "Publish",
+                    Color = Color.Warning,
+                    Size = ModalSize.Large,
+                });
+
+                if (publish)
+                {
+                    // Publish the pages.
+                }
+            }
+        }
+        """;
+
+    private const string CodigoIdioma = """
+        @using System.Globalization
+        @inject ConfirmService Confirm
+
+        <Button Variant="ButtonVariant.Outline" OnClick="ConfirmInEnglishAsync">Delete in English</Button>
+
+        @code {
+            private async Task ConfirmInEnglishAsync()
+            {
+                var delete = await Confirm.ConfirmAsync(new ConfirmOptions
+                {
+                    Message = "The default texts come from the library resources.",
+                    RequireTypedText = "delete",
+                    Culture = CultureInfo.GetCultureInfo("en"),
+                });
+
+                if (delete)
+                {
+                    // Delete the item.
+                }
+            }
+        }
+        """;
+}

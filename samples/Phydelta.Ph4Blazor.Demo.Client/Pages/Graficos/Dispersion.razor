@@ -1,0 +1,374 @@
+@page "/graficos/dispersion"
+@inject IStringLocalizer<Dispersion> Localizador
+
+@* Scatter charts (#34): the scatter and bubble examples of the reference template, in the same
+   order and with their options. Their functions (bubble size, country label, tooltip of the punched card) are
+   computed in C# per element and ECharts templates are used; the random data come from a Random with a seed
+   fixed. Without @rendermode: the mode is chosen by the header selector. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+
+<p>@T.Html("Introduccion", RendererInfo.Name)</p>
+
+<div class="row g-4">
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["DispersionBasica"]" Codigo="@CodigoBasica">
+      <EChart Options="_basica" Height="19rem" AriaLabel="@T["AriaBasica"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-xl-6">
+    <Ejemplo Titulo="@T["Burbujas"]" Codigo="@CodigoBurbujas">
+      <EChart Options="_burbujas" Height="19rem" AriaLabel="@T["AriaBurbujas"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-12">
+    <Ejemplo Titulo="@T["Cuarteto"]" Codigo="@CodigoCuarteto">
+      <EChart Options="_cuarteto" Height="32rem" AriaLabel="@T["AriaCuarteto"]" />
+    </Ejemplo>
+  </div>
+  <div class="col-12">
+    <Ejemplo Titulo="@T["DispersionSobreCategorias"]" Codigo="@CodigoTarjeta">
+      <EChart Options="_tarjeta" Height="31rem" AriaLabel="@T["AriaTarjeta"]" />
+    </Ejemplo>
+  </div>
+</div>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private static readonly double[][] Puntos =
+    [
+        [10.0, 8.04], [8.07, 6.95], [13.0, 7.58], [9.05, 8.81], [11.0, 8.33], [14.0, 7.66], [13.4, 6.81], [10.0, 6.33],
+        [14.0, 8.96], [12.5, 6.82], [9.15, 7.2], [11.5, 7.2], [3.03, 4.23], [12.2, 7.83], [2.02, 4.47], [1.05, 3.33],
+        [4.05, 4.96], [6.03, 7.24], [12.0, 6.26], [12.0, 8.84], [7.08, 5.82], [5.02, 5.68],
+    ];
+
+    private EChartOptions _basica = default!;
+    private EChartOptions _burbujas = default!;
+    private EChartOptions _cuarteto = default!;
+    private EChartOptions _tarjeta = default!;
+
+    protected override void OnInitialized()
+    {
+        _basica = Basica();
+        _burbujas = Burbujas();
+        _cuarteto = Cuarteto();
+        _tarjeta = Tarjeta();
+    }
+
+    // Value axes with a line and a continuous grid, as in the original example (the theme sets them dashed).
+    private static JsonObject EjeContinuo() => new()
+    {
+        ["axisLine"] = new JsonObject { ["show"] = true, ["lineStyle"] = new JsonObject { ["color"] = ChartColors.TertiaryBg } },
+        ["splitLine"] = new JsonObject { ["show"] = true, ["lineStyle"] = new JsonObject { ["type"] = "solid", ["color"] = ChartColors.SecondaryBg } },
+    };
+
+    // Text of a JSON string (with quotes and escapes), to embed it in the JSON of the examples.
+    private static string Json(string texto) => System.Text.Json.JsonSerializer.Serialize(texto);
+
+    private EChartOptions Basica() => new()
+    {
+        Tooltip = new() { Trigger = "item" },
+        Grid = new() { Right = "8", Left = "5", Bottom = "5", Top = "8", ContainLabel = true },
+        XAxis = [new() { Type = "value", Extra = EjeContinuo() }],
+        YAxis = [new() { Type = "value", Extra = EjeContinuo() }],
+        Series =
+        [
+            new()
+            {
+                Type = EChartSeriesType.Scatter,
+                Name = T["Puntos"],
+                Data = EChartData.From(Puntos),
+                ItemStyle = new() { ["color"] = ChartColors.Danger },
+            },
+        ],
+    };
+
+    // [GDP per capita, life expectancy, population]; the GDP is passed in thousands for the "… k" label of the axis.
+    // The key is the country name in the page's resource.
+    private static readonly (string Clave, double[] Y1990, double[] Y2015)[] Paises =
+    [
+        ("PaisAustralia", [28604, 77, 17096869], [44056, 81.8, 23968973]),
+        ("PaisCanada", [31163, 77.4, 27662440], [43294, 81.7, 35939927]),
+        ("PaisChina", [1516, 68, 1154605773], [13334, 76.9, 1376048943]),
+        ("PaisFinlandia", [28599, 75, 4986705], [38923, 80.8, 5503457]),
+        ("PaisFrancia", [29476, 77.1, 56943299], [37599, 81.9, 64395345]),
+        ("PaisAlemania", [31476, 75.4, 78958237], [44053, 81.1, 80688545]),
+        ("PaisIndia", [1777, 57.7, 870601776], [5903, 66.8, 1311050527]),
+        ("PaisJapon", [29550, 79.1, 122249285], [36162, 83.5, 126573481]),
+        ("PaisCoreaDelSur", [12087, 72, 42972254], [34644, 80.7, 50293439]),
+        ("PaisNuevaZelanda", [24021, 75.4, 3397534], [34186, 80.6, 4528526]),
+        ("PaisNoruega", [43296, 76.8, 4240375], [64304, 81.6, 5210967]),
+        ("PaisPolonia", [10088, 70.8, 38195258], [24787, 77.3, 38611794]),
+        ("PaisRusia", [19349, 69.6, 147568552], [23038, 73.13, 143456918]),
+        ("PaisReinoUnido", [26424, 75.7, 57110117], [38225, 81.4, 64715810]),
+        ("PaisEstadosUnidos", [37062, 75.4, 252847810], [53354, 79.1, 321773631]),
+    ];
+
+    private JsonArray Burbujas(Func<(string Clave, double[] Y1990, double[] Y2015), double[]> año, double divisor) =>
+        [.. Paises.Select(p =>
+        {
+            var d = año(p);
+            // symbolSize: value => Math.sqrt(value[2]) / divisor (the function of the original example, computed here by
+            // element).
+            return (JsonNode)new JsonObject
+            {
+                ["name"] = T[p.Clave],
+                ["value"] = new JsonArray(Math.Round(d[0] / 1000, 1), d[1], d[2]),
+                ["symbolSize"] = Math.Round(Math.Sqrt(d[2]) / divisor, 1),
+            };
+        })];
+
+    private static JsonObject EnfasisBurbuja(string color) => new()
+    {
+        ["focus"] = "series",
+        ["label"] = new JsonObject { ["show"] = true, ["formatter"] = "{b}", ["position"] = "top", ["color"] = color },
+    };
+
+    private EChartOptions Burbujas() => new()
+    {
+        Title = new()
+        {
+            Text = T["TituloBurbujas"],
+            Left = "0",
+            Top = "0",
+            Extra = new() { ["textStyle"] = new JsonObject { ["color"] = ChartColors.TertiaryColor, ["fontWeight"] = 600 } },
+        },
+        Legend = new() { Right = "0", Top = "10%", Data = ["1990", "2015"] },
+        Tooltip = new() { Trigger = "item", Formatter = "{b} ({a})<br/>" + T["PibPerCapita"] + ": {@[0]} k $<br/>" + T["EsperanzaDeVida"] + ": {@[1]} " + T["Anios"] },
+        Grid = new() { Left = "5", Right = "10", Bottom = "5", Top = "20%", ContainLabel = true },
+        XAxis = [new() { Type = "value", Extra = EjeConEtiqueta("{value} k") }],
+        YAxis = [new() { Type = "value", Scale = true, Extra = EjeContinuo() }],
+        Series =
+        [
+            new()
+            {
+                Type = EChartSeriesType.Scatter,
+                Name = "1990",
+                Data = Burbujas(p => p.Y1990, 500),
+                Emphasis = EnfasisBurbuja(ChartColors.TertiaryColor),
+                ItemStyle = new() { ["color"] = ChartColors.WithAlpha("primary", 0.7) },
+            },
+            new()
+            {
+                Type = EChartSeriesType.Scatter,
+                Name = "2015",
+                Data = Burbujas(p => p.Y2015, 700),
+                Emphasis = EnfasisBurbuja(ChartColors.QuaternaryColor),
+                ItemStyle = new() { ["color"] = ChartColors.WithAlpha("warning", 0.7) },
+            },
+        ],
+    };
+
+    private static JsonObject EjeConEtiqueta(string formato)
+    {
+        var eje = EjeContinuo();
+        eje["axisLabel"] = new JsonObject { ["formatter"] = formato };
+        return eje;
+    }
+
+    private EChartOptions Cuarteto()
+    {
+        double[][][] conjuntos =
+        [
+            [[10.0, 8.04], [8.0, 6.95], [13.0, 7.58], [9.0, 8.81], [11.0, 8.33], [14.0, 9.96], [6.0, 7.24], [4.0, 4.26], [12.0, 10.84], [7.0, 4.82], [5.0, 5.68]],
+            [[10.0, 9.14], [8.0, 8.14], [13.0, 8.74], [9.0, 8.77], [11.0, 9.26], [14.0, 8.1], [6.0, 6.13], [4.0, 3.1], [12.0, 9.13], [7.0, 7.26], [5.0, 4.74]],
+            [[10.0, 7.46], [8.0, 6.77], [13.0, 12.74], [9.0, 7.11], [11.0, 7.81], [14.0, 8.84], [6.0, 6.08], [4.0, 5.39], [12.0, 8.15], [7.0, 6.42], [5.0, 5.73]],
+            [[8.0, 6.58], [8.0, 5.76], [8.0, 7.71], [8.0, 8.84], [8.0, 8.47], [8.0, 7.04], [8.0, 5.25], [19.0, 12.5], [8.0, 5.56], [8.0, 7.91], [8.0, 6.89]],
+        ];
+        string[] nombres = ["I", "II", "III", "IV"];
+
+        // The regression line common to the four sets (markLine of the original example); a new object per
+        // series.
+        JsonNode Recta() => JsonNode.Parse($$"""
+            {
+              "animation": false,
+              "label": { "formatter": {{Json(T["Recta"])}}, "align": "right", "color": "var(--p4b-theme-tertiary-color, var(--bs-tertiary-color))", "fontWeight": 600 },
+              "lineStyle": { "type": "solid" },
+              "tooltip": { "formatter": {{Json(T["Recta"])}} },
+              "data": [[{ "coord": [0, 3], "symbol": "none" }, { "coord": [20, 13], "symbol": "none" }]]
+            }
+            """)!;
+
+        return new EChartOptions
+        {
+            Color = [ChartColors.Primary, ChartColors.Success, ChartColors.Warning, ChartColors.Danger],
+            Title = new()
+            {
+                Text = T["Cuarteto"],
+                Left = "center",
+                Top = "0",
+                Extra = new() { ["textStyle"] = new JsonObject { ["color"] = ChartColors.TertiaryColor } },
+            },
+            Tooltip = new() { Trigger = "item", Formatter = T["Grupo"] + " {a}: ({c})" },
+            XAxis = [.. Enumerable.Range(0, 4).Select(i => new EChartAxis { Type = "value", GridIndex = i, Min = 0, Max = 20, Extra = EjeContinuo() })],
+            YAxis = [.. Enumerable.Range(0, 4).Select(i => new EChartAxis { Type = "value", GridIndex = i, Min = 0, Max = 15, Extra = EjeContinuo() })],
+            Series =
+            [
+                .. Enumerable.Range(0, 4).Select(i => new EChartSeries
+                {
+                    Type = EChartSeriesType.Scatter,
+                    Name = nombres[i],
+                    XAxisIndex = i,
+                    YAxisIndex = i,
+                    Data = EChartData.From(conjuntos[i]),
+                    Extra = new() { ["markLine"] = Recta() },
+                }),
+            ],
+            // grid is a list of four grids: EChartOptions.Grid only types one, so it goes in Extra.
+            Extra = new()
+            {
+                ["grid"] = JsonNode.Parse("""
+                    [
+                      { "left": "7%", "top": "10%", "width": "38%", "height": "38%" },
+                      { "right": "7%", "top": "10%", "width": "38%", "height": "38%" },
+                      { "left": "7%", "bottom": "7%", "width": "38%", "height": "38%" },
+                      { "right": "7%", "bottom": "7%", "width": "38%", "height": "38%" }
+                    ]
+                    """),
+            },
+        };
+    }
+
+    private EChartOptions Tarjeta()
+    {
+        string[] horas = [.. Enumerable.Range(0, 24).Select(h => $"{h}:00")];
+        string[] dias = [T["Dia6"], T["Dia5"], T["Dia4"], T["Dia3"], T["Dia2"], T["Dia1"], T["Dia7"]];
+        var azar = new Random(34);
+        var datos = new JsonArray();
+        for (var d = 0; d < dias.Length; d++)
+        {
+            for (var h = 0; h < horas.Length; h++)
+            {
+                var valor = azar.Next(0, 11);
+                // The tooltip and the size (val[2] * 2) of the original example are functions: here, name and symbolSize by
+                // element.
+                datos.Add(new JsonObject
+                {
+                    ["name"] = $"{dias[d]}, {horas[h]}",
+                    ["value"] = new JsonArray(h, d, valor),
+                    ["symbolSize"] = valor * 2,
+                });
+            }
+        }
+
+        var ejeCategorias = new JsonObject
+        {
+            ["axisLine"] = new JsonObject { ["show"] = false },
+            ["axisTick"] = new JsonObject { ["show"] = true, ["lineStyle"] = new JsonObject { ["color"] = ChartColors.QuaternaryColor } },
+        };
+        var ejeX = (JsonObject)ejeCategorias.DeepClone();
+        ejeX["splitLine"] = new JsonObject { ["show"] = true, ["lineStyle"] = new JsonObject { ["type"] = "solid", ["color"] = ChartColors.SecondaryBg } };
+
+        return new EChartOptions
+        {
+            Tooltip = new() { Trigger = "item", Position = "top", Formatter = "{b}: {@[2]}" },
+            Grid = new() { Right = "12", Left = "5", Bottom = "5", Top = "5", ContainLabel = true },
+            XAxis = [new() { Type = "category", Data = horas, BoundaryGap = false, Extra = ejeX }],
+            YAxis = [new() { Type = "category", Data = dias, Extra = ejeCategorias }],
+            Series =
+            [
+                new()
+                {
+                    Type = EChartSeriesType.Scatter,
+                    Name = T["TarjetaPerforada"],
+                    Data = datos,
+                    ItemStyle = new() { ["color"] = ChartColors.Primary },
+                },
+            ],
+        };
+    }
+
+    private const string CodigoBasica = """
+        <EChart Options="_basic" Height="19rem" AriaLabel="Basic scatter plot" />
+
+        @code {
+            private static readonly double[][] Points = [[10, 8.04], [8, 6.95], [13, 7.58], [9, 8.81], [11, 8.33], [14, 9.96]];
+
+            private readonly EChartOptions _basic = new()
+            {
+                Tooltip = new() { Trigger = "item" },
+                XAxis = [new() { Type = "value" }],
+                YAxis = [new() { Type = "value" }],
+                Series = [new()
+                {
+                    Type = EChartSeriesType.Scatter,
+                    Data = EChartData.From(Points),          // double[][]: [[x, y], …]
+                    ItemStyle = new() { ["color"] = ChartColors.Danger },
+                }],
+            };
+        }
+        """;
+
+    private const string CodigoBurbujas = """
+        <EChart Options="_bubbles" Height="19rem" AriaLabel="Bubble chart: countries" />
+
+        @code {
+            // Each bubble is one country: [GDP per capita, life expectancy, population]. The size comes from the population.
+            private readonly EChartOptions _bubbles = new()
+            {
+                Tooltip = new() { Trigger = "item", Formatter = "{b} ({a})<br/>GDP per capita: {@[0]} k $" },
+                XAxis = [new() { Type = "value" }],
+                YAxis = [new() { Type = "value" }],
+                Series = [new()
+                {
+                    Type = EChartSeriesType.Scatter,
+                    Data = new JsonArray(new JsonObject
+                    {
+                        ["name"] = "Spain",
+                        ["value"] = new JsonArray(30.1, 83.1, 47.4),
+                        ["symbolSize"] = Math.Sqrt(47.4) / 5,
+                    }),
+                }],
+            };
+        }
+        """;
+
+    private const string CodigoCuarteto = """"
+        <EChart Options="_quartet" Height="32rem" AriaLabel="Four scatter plots, one per quadrant" />
+
+        @code {
+            // Four grids in one chart: each series points to its own pair of axes, so the options are JSON.
+            private readonly EChartOptions _quartet = EChartOptions.FromJson("""
+                {
+                  "grid": [
+                    { "left": "5%", "top": "8%", "width": "40%", "height": "38%" },
+                    { "left": "55%", "top": "8%", "width": "40%", "height": "38%" }
+                  ],
+                  "xAxis": [{ "gridIndex": 0, "type": "value" }, { "gridIndex": 1, "type": "value" }],
+                  "yAxis": [{ "gridIndex": 0, "type": "value" }, { "gridIndex": 1, "type": "value" }],
+                  "series": [
+                    { "type": "scatter", "xAxisIndex": 0, "yAxisIndex": 0, "data": [[1, 2], [3, 4]] },
+                    { "type": "scatter", "xAxisIndex": 1, "yAxisIndex": 1, "data": [[2, 5], [4, 1]] }
+                  ]
+                }
+                """);
+        }
+        """";
+
+    private const string CodigoTarjeta = """
+        <EChart Options="_card" Height="31rem" AriaLabel="Scatter plot over categories" />
+
+        @code {
+            private static readonly string[] Days = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+
+            // A category axis: the points sit on the categories, and each series is a column of values.
+            private readonly EChartOptions _card = new()
+            {
+                Tooltip = new() { Trigger = "item" },
+                XAxis = [new() { Type = "category", Data = Days }],
+                YAxis = [new() { Type = "value" }],
+                Series = [new()
+                {
+                    Type = EChartSeriesType.Scatter,
+                    Data = EChartData.From([[0, 120], [1, 200], [2, 150], [3, 80], [4, 70]]),
+                    ItemStyle = new() { ["color"] = ChartColors.Primary },
+                }],
+            };
+        }
+        """;
+}

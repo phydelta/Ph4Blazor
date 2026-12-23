@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Chat · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>&lt;code&gt;Chat&lt;/code&gt; is the layout of a messaging app: a side pane with the conversations and, beside it, the open conversation, with its header, the thread of messages and the composer. The page keeps the state: opening a conversation clears its unread count, and sending a message adds it to the thread. It requires interactivity: in Static SSR the conversations and the composer are disabled.</value>
+  </data>
+  <data name="TituloApp" xml:space="preserve">
+    <value>Conversations and composer</value>
+  </data>
+  <data name="DescApp" xml:space="preserve">
+    <value>Choose a conversation to open it. Write a message and send it with Enter or the button: it joins the open thread.</value>
+  </data>
+  <data name="TituloEmoji" xml:space="preserve">
+    <value>Emoji picker</value>
+  </data>
+  <data name="DescEmoji" xml:space="preserve">
+    <value>&lt;code&gt;EmojiPicker&lt;/code&gt; also works on its own: it raises &lt;code&gt;OnSelect&lt;/code&gt; with the chosen emoji. The composer includes one in front of its text box.</value>
+  </data>
+  <data name="EmojiElegido" xml:space="preserve">
+    <value>Chosen emoji: {0}</value>
+  </data>
+  <data name="NingunEmoji" xml:space="preserve">
+    <value>No emoji chosen yet.</value>
+  </data>
+  <data name="Hoy" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="GrupoProducto" xml:space="preserve">
+    <value>Product team</value>
+  </data>
+  <data name="EstadoActiva" xml:space="preserve">
+    <value>Active now</value>
+  </data>
+  <data name="EstadoAusente" xml:space="preserve">
+    <value>Away</value>
+  </data>
+  <data name="EstadoGrupo" xml:space="preserve">
+    <value>{0} members</value>
+  </data>
+  <data name="MsgLaura1" xml:space="preserve">
+    <value>Are you joining the five o'clock review?</value>
+  </data>
+  <data name="MsgLaura2" xml:space="preserve">
+    <value>I want to show you the new dashboard first.</value>
+  </data>
+  <data name="MsgIrene1" xml:space="preserve">
+    <value>The export file is ready to download.</value>
+  </data>
+  <data name="MsgYo1" xml:space="preserve">
+    <value>Great, thanks!</value>
+  </data>
+  <data name="MsgPablo1" xml:space="preserve">
+    <value>The release notes are in the shared folder.</value>
+  </data>
+  <data name="MsgLucia1" xml:space="preserve">
+    <value>I added the changes from Monday.</value>
+  </data>
+  <data name="MsgPablo2" xml:space="preserve">
+    <value>Perfect, we publish on Friday.</value>
+  </data>
+</root>

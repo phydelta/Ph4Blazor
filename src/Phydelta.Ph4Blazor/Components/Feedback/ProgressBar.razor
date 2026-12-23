@@ -1,0 +1,15 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+<div @attributes="AdditionalAttributes" id="@Id" class="@_class" style="@_style" role="progressbar"
+     aria-label="@(AriaLabel ?? GetAdditionalAttribute("aria-label"))" aria-valuenow="@Format(Value)"
+     aria-valuemin="@Format(Min)" aria-valuemax="@Format(Max)">
+  <div class="@_barClass" style="@_barStyle">@if (ChildContent is not null)
+    {
+      @ChildContent
+    }
+    else if (ShowValue)
+    {
+      @($"{Format(Percentage)}%")
+    }</div>
+</div>

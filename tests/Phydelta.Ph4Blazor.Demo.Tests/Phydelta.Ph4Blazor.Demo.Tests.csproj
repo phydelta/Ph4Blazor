@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Tests of the demo as a test bench for render modes (issue #60, docs/render-modes.md):
+       - Http/: integration with WebApplicationFactory (TestServer): each page in each mode, without a browser. Runs in CI.
+       - E2E/: Playwright against the demo on Kestrel: real interactivity on Server, WebAssembly and Auto. It is skipped only if
+         there is no browser (the CI's Alpine container does not have one). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <!-- Only the Playwright driver for the platform being built (not all of them). -->
+    <PlaywrightPlatform Condition="'$(PlaywrightPlatform)' == '' And $([MSBuild]::IsOSPlatform('Windows'))">win</PlaywrightPlatform>
+    <PlaywrightPlatform Condition="'$(PlaywrightPlatform)' == '' And $([MSBuild]::IsOSPlatform('OSX'))">osx</PlaywrightPlatform>
+    <PlaywrightPlatform Condition="'$(PlaywrightPlatform)' == ''">linux</PlaywrightPlatform>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="coverlet.MTP" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.Playwright" />
+    <PackageReference Include="AngleSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../samples/Phydelta.Ph4Blazor.Demo/Phydelta.Ph4Blazor.Demo.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

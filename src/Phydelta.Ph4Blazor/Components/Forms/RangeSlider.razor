@@ -1,0 +1,62 @@
+@namespace Phydelta.Ph4Blazor
+@typeparam TValue
+@inherits FormControlBase<TValue>
+
+@if (IsStaticRendering)
+{
+  @* Static SSR: one or two native <input type="range" class="form-range"> submitted with the form; the marks,
+     with a <datalist>. No colored span or tooltips (they would need JavaScript). *@
+  <div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.RangeSliderNative())" style="@CombineStyle((string?)null)">
+    @if (IsDual)
+    {
+      <label class="@StyleProvider.FormHelp()" for="@LowerId">@LowerLabelOrDefault</label>
+    }
+    @RenderLower(StyleProvider.FormRange())
+    @if (IsDual)
+    {
+      <label class="@StyleProvider.FormHelp()" for="@UpperId">@UpperLabelOrDefault</label>
+      @RenderUpper(StyleProvider.FormRange())
+    }
+    @if (MarkValues.Count > 0)
+    {
+      <datalist id="@MarksId">
+        @foreach (var marca in MarkValues)
+        {
+          <option value="@Invariant(marca)" label="@FormatValue(marca)"></option>
+        }
+      </datalist>
+    }
+  </div>
+}
+else
+{
+  <div @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.RangeSlider(Color, Track, Handle, SolidHandle, IsDual))"
+       style="@CombineStyle((string?)null)">
+    <div class="@StyleProvider.RangeSliderRail()" @ref="_track">
+      <div class="@StyleProvider.RangeSliderConnect()"></div>
+      @RenderLower(StyleProvider.RangeSliderInput(upper: false))
+      @if (Tooltips)
+      {
+        <span class="@StyleProvider.RangeSliderTooltip(upper: false)" aria-hidden="true">@FormatValue(ShownLower)</span>
+      }
+      @if (IsDual)
+      {
+        @RenderUpper(StyleProvider.RangeSliderInput(upper: true))
+        @if (Tooltips)
+        {
+          <span class="@StyleProvider.RangeSliderTooltip(upper: true)" aria-hidden="true">@FormatValue(ShownUpper)</span>
+        }
+      }
+    </div>
+    @if (MarkValues.Count > 0)
+    {
+      <div class="@StyleProvider.RangeSliderMarks()" aria-hidden="true">
+        @foreach (var marca in MarkValues)
+        {
+          <span class="@StyleProvider.RangeSliderMark()">@(MarkLabels ? FormatValue(marca) : null)</span>
+        }
+      </div>
+    }
+  </div>
+}
+

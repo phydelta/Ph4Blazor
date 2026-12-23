@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Indicadores · Gráficos · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Indicadores</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Series &lt;code&gt;gauge&lt;/code&gt;: indicador clásico con aguja, barra de progreso en semicírculo, anillo, anillos concéntricos, varios valores con su título en una misma esfera y escala por tramos de color. Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="IndicadorBasico" xml:space="preserve">
+    <value>Indicador básico</value>
+  </data>
+  <data name="AriaBasico" xml:space="preserve">
+    <value>Indicador de presión: 50</value>
+  </data>
+  <data name="IndicadorProgreso" xml:space="preserve">
+    <value>Indicador de progreso</value>
+  </data>
+  <data name="AriaProgreso" xml:space="preserve">
+    <value>Indicador de progreso: 70</value>
+  </data>
+  <data name="Anillo" xml:space="preserve">
+    <value>Anillo</value>
+  </data>
+  <data name="AriaAnillo" xml:space="preserve">
+    <value>Anillo de progreso: 80 %</value>
+  </data>
+  <data name="VariosAnillos" xml:space="preserve">
+    <value>Varios anillos</value>
+  </data>
+  <data name="AriaVariosAnillos" xml:space="preserve">
+    <value>Tres anillos concéntricos: 79, 85 y 70</value>
+  </data>
+  <data name="VariosTitulos" xml:space="preserve">
+    <value>Varios títulos</value>
+  </data>
+  <data name="AriaVariosTitulos" xml:space="preserve">
+    <value>Indicador con tres valores: perfecto 20 %, bueno 40 %, normal 60 %</value>
+  </data>
+  <data name="IndicadorPorTramos" xml:space="preserve">
+    <value>Indicador por tramos</value>
+  </data>
+  <data name="AriaTramos" xml:space="preserve">
+    <value>Indicador por tramos: nota 70 sobre 100</value>
+  </data>
+  <data name="Presion" xml:space="preserve">
+    <value>Presión</value>
+  </data>
+  <data name="Puntos" xml:space="preserve">
+    <value>PUNTOS</value>
+  </data>
+  <data name="Progreso" xml:space="preserve">
+    <value>Progreso</value>
+  </data>
+  <data name="Completado" xml:space="preserve">
+    <value>Completado</value>
+  </data>
+  <data name="Valoracion" xml:space="preserve">
+    <value>Valoración</value>
+  </data>
+  <data name="Perfecto" xml:space="preserve">
+    <value>Perfecto</value>
+  </data>
+  <data name="Bueno" xml:space="preserve">
+    <value>Bueno</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Nota" xml:space="preserve">
+    <value>Nota</value>
+  </data>
+  <data name="Malo" xml:space="preserve">
+    <value>Malo</value>
+  </data>
+  <data name="Regular" xml:space="preserve">
+    <value>Regular</value>
+  </data>
+  <data name="Excelente" xml:space="preserve">
+    <value>Excelente</value>
+  </data>
+</root>

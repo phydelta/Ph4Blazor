@@ -1,0 +1,78 @@
+@using Phydelta.Ph4Blazor.Demo.Client.ModosDeRender
+@using Phydelta.Ph4Blazor.Demo.ModosDeRender
+@using Phydelta.Ph4Blazor.Demo.Seguridad
+@using Phydelta.Ph4Blazor.Demo.Client.Textos
+@inject DemoThemeSelection TemaDemo
+<!DOCTYPE html>
+@* Language of the request (#81, UseIdiomaDeLaDemo): for screen readers and for WebAssembly, which starts with
+   this culture (Phydelta.Ph4Blazor.Demo.Client.lib.module.js). *@
+<html lang="@IdiomasDeLaDemo.Actual">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/" />
+  @* Without an icon the browser requests /favicon.ico (404 in the console). Provisional mark: the Phydelta symbol (the SVG
+     changes color with the system scheme; the PNG is the fallback for browsers without SVG favicon support). *@
+  <link rel="icon" type="image/svg+xml" href="@Assets["img/marca/favicon.svg"]" />
+  <link rel="icon" type="image/png" sizes="32x32" href="@Assets["img/marca/favicon-32.png"]" />
+  <link rel="apple-touch-icon" href="@Assets["img/marca/apple-touch-icon.png"]" />
+  <ResourcePreloader />
+  @* Chosen theme (p4b-demo-theme cookie or "Demo:Theme" from appsettings.json): each ThemeHead applies the theme
+     saved before the first paint (ThemeInitScript) and links its stylesheets (and the RTL version). It goes before the
+     other stylesheets so that they can override it. Both packages have a ThemeHead: full name. *@
+  @if (TemaDemo.Current == DemoTheme.Bootstrap)
+  {
+    <Phydelta.Ph4Blazor.Themes.Bootstrap.ThemeHead Nonce="@Nonce" />
+  }
+  else
+  {
+    <Phydelta.Ph4Blazor.Themes.Phoenix.ThemeHead Nonce="@Nonce" />
+  }
+  @* FontAwesome Free (optional) included in Phydelta.Ph4Blazor.Icons. *@
+  <link rel="stylesheet" href="@Assets[FontAwesomeIcons.StylesheetPath]" />
+  <link rel="stylesheet" href="@Assets["app.css"]" />
+  <link rel="stylesheet" href="@Assets["Phydelta.Ph4Blazor.Demo.styles.css"]" />
+  @* With the strict CSP mode (Demo__StrictCsp=true, docs/csp.md) the theme script and the import map
+     (inline scripts) carry the request's nonce. *@
+  <ImportMap nonce="@Nonce" />
+  @if (Nonce is not null)
+  {
+    @* CodeEditor (#68): CodeMirror injects its base styles with a <style>; it takes the nonce from here (style-src
+       authorizes it with the same nonce, see docs/csp.md). *@
+    <meta property="csp-nonce" nonce="@Nonce" />
+  }
+  <HeadOutlet @rendermode="ModoDeLaRaiz" />
+</head>
+
+<body>
+  @* Test bench for render modes (issue #60, docs/render-modes.md): the <Routes> root receives the mode
+     chosen (?modo=… or the selector's cookie), so layout and page are rendered in Static SSR, Server,
+     WebAssembly or Auto, with or without prerender. The pages do not set @rendermode (it could not be changed at runtime).
+     In the interactive modes Routes is the boundary: it only receives serializable parameters (the mode as a string). *@
+  @if (ModoDeLaRaiz is null)
+  {
+    <Routes Modo="@Modo.ValorDeCookie" AdditionalAssemblies="[typeof(App).Assembly]" />
+  }
+  else
+  {
+    <Routes @rendermode="ModoDeLaRaiz" Modo="@Modo.ValorDeCookie" />
+  }
+  <ReconnectModal />
+  <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+
+</html>
+
+@code {
+    [CascadingParameter] private HttpContext HttpContext { get; set; } = default!;
+
+    // Pages with [ExcludeFromInteractiveRouting] (Error) are always served in Static SSR.
+    private ModoDeRenderDemo Modo => HttpContext.AcceptsInteractiveRouting()
+        ? ModoDeRenderEndpoints.Resolver(HttpContext)
+        : new ModoDeRenderDemo(ModoDemo.Ssr);
+
+    private IComponentRenderMode? ModoDeLaRaiz => Modo.RenderMode;
+
+    private string? Nonce => DemoCsp.GetNonce(HttpContext);
+}

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Cards · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Cards</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;Card&lt;/code&gt; with &lt;code&gt;CardHeader&lt;/code&gt;, &lt;code&gt;CardBody&lt;/code&gt;, &lt;code&gt;CardFooter&lt;/code&gt;, &lt;code&gt;CardImage&lt;/code&gt; (top, bottom or background), &lt;code&gt;CardTitle&lt;/code&gt;, &lt;code&gt;CardText&lt;/code&gt; and &lt;code&gt;CardGroup&lt;/code&gt;. They work in Static SSR (this page is not interactive).</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Basic example</value>
+  </data>
+  <data name="ImagenSuperior" xml:space="preserve">
+    <value>Top image</value>
+  </data>
+  <data name="IlustracionDeEjemplo" xml:space="preserve">
+    <value>Example illustration</value>
+  </data>
+  <data name="TituloAqui" xml:space="preserve">
+    <value>The title goes here</value>
+  </data>
+  <data name="TextoEjemploBasico" xml:space="preserve">
+    <value>An example text to complete the card content under its title.</value>
+  </data>
+  <data name="IrAAlgunSitio" xml:space="preserve">
+    <value>Go somewhere</value>
+  </data>
+  <data name="Cabecera" xml:space="preserve">
+    <value>Header</value>
+  </data>
+  <data name="ConCabeceraYPie" xml:space="preserve">
+    <value>With header and footer</value>
+  </data>
+  <data name="SeccionesAceptan" xml:space="preserve">
+    <value>Sections accept &lt;code&gt;Class&lt;/code&gt;, &lt;code&gt;Style&lt;/code&gt; and additional attributes.</value>
+  </data>
+  <data name="ActualizadaHace3" xml:space="preserve">
+    <value>Updated 3 minutes ago</value>
+  </data>
+  <data name="ActualizadaHace45" xml:space="preserve">
+    <value>Updated 45 minutes ago</value>
+  </data>
+  <data name="ImagenAbajo" xml:space="preserve">
+    <value>Image below</value>
+  </data>
+  <data name="ImagenRedondea" xml:space="preserve">
+    <value>The image rounds the bottom corners.</value>
+  </data>
+  <data name="ImagenInferior" xml:space="preserve">
+    <value>Bottom image</value>
+  </data>
+  <data name="TarjetaConLista" xml:space="preserve">
+    <value>Card with list</value>
+  </data>
+  <data name="Cuenta" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="PasateAPro" xml:space="preserve">
+    <value>Upgrade to Pro</value>
+  </data>
+  <data name="Estado" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="PerfilYCuenta" xml:space="preserve">
+    <value>Profile and account</value>
+  </data>
+  <data name="Comentarios" xml:space="preserve">
+    <value>Comments</value>
+  </data>
+  <data name="Ajustes" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="CerrarSesion" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="ImagenDeFondo" xml:space="preserve">
+    <value>Background image</value>
+  </data>
+  <data name="TituloDeLaTarjeta" xml:space="preserve">
+    <value>Card title</value>
+  </data>
+  <data name="TarjetaMasAncha" xml:space="preserve">
+    <value>A wider card with supporting text over the image, which works as an introduction to the content.</value>
+  </data>
+  <data name="Horizontal" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="TarjetaHorizontal" xml:space="preserve">
+    <value>A horizontal card: the image and the body go in grid columns.</value>
+  </data>
+  <data name="GruposDeTarjetas" xml:space="preserve">
+    <value>Card groups</value>
+  </data>
+  <data name="Tarjeta" xml:space="preserve">
+    <value>Card {0}</value>
+  </data>
+  <data name="MismaAltura" xml:space="preserve">
+    <value>Cards in a group have the same height and join without a gap.</value>
+  </data>
+  <data name="FondosDeColor" xml:space="preserve">
+    <value>Background colors</value>
+  </data>
+  <data name="FondosDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;Background&lt;/code&gt; applies &lt;code&gt;text-bg-*&lt;/code&gt; (background and contrast text); &lt;code&gt;CardTitle&lt;/code&gt; inherits the card's text color.</value>
+  </data>
+  <data name="TextoEjemploTarjeta" xml:space="preserve">
+    <value>Example text to complete the card content.</value>
+  </data>
+  <data name="BordesDeColor" xml:space="preserve">
+    <value>Border colors</value>
+  </data>
+  <data name="Borde" xml:space="preserve">
+    <value>Border {0}</value>
+  </data>
+  <data name="ColorPrimario" xml:space="preserve">
+    <value>Primary</value>
+  </data>
+  <data name="ColorSecundario" xml:space="preserve">
+    <value>Secondary</value>
+  </data>
+  <data name="ColorExito" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="ColorPeligro" xml:space="preserve">
+    <value>Danger</value>
+  </data>
+  <data name="ColorAviso" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="ColorInformacion" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="ColorClaro" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="ColorOscuro" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+</root>

@@ -1,0 +1,147 @@
+@page "/componentes/carrusel"
+@inject IStringLocalizer<Carrusel> Localizador
+
+@* Without @rendermode: the mode is chosen by the header selector (App.razor).
+   The file name is not "Carousel" so it does not clash with the component. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion")</p>
+
+<Ejemplo Titulo="@T["EjemploBasico"]" Codigo="@CodigoBasico">
+  <Descripcion>@T.Html("EjemploBasicoDescripcion")</Descripcion>
+  <ChildContent>
+    <Carousel Id="carouselExampleControls" Ride="CarouselRide.OnLoad" Fade="true" InnerClass="rounded" AriaLabel="@T["EjemploBasico"]">
+      @foreach (var i in Enumerable.Range(0, 3))
+      {
+        <CarouselItem @key="i"><img class="d-block w-100" src="@Imagen(i)" alt="@Nombres[i]" /></CarouselItem>
+      }
+    </Carousel>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EjemploConEstilo"]" Codigo="@CodigoEstilo">
+  <Descripcion>@T.Html("EjemploConEstiloDescripcion")</Descripcion>
+  <ChildContent>
+    <Carousel Id="controlStyledExample" Variant="CarouselVariant.Styled" Fade="true" Class="text-center" InnerClass="rounded"
+              AriaLabel="@T["EjemploConEstilo"]">
+      <PreviousIcon><Icon Source='@FontAwesomeIcons.Solid("angle-left")' /></PreviousIcon>
+      <NextIcon><Icon Source='@FontAwesomeIcons.Solid("angle-right")' /></NextIcon>
+      <ChildContent>
+        @foreach (var i in Enumerable.Range(0, 3))
+        {
+          <CarouselItem @key="i"><img class="d-block w-100" src="@Imagen(i)" alt="@Nombres[i]" /></CarouselItem>
+        }
+      </ChildContent>
+    </Carousel>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["ConTextos"]" Codigo="@CodigoTextos">
+  <Carousel Id="carouselExampleCaptions" Fade="true" InnerClass="rounded-1" AriaLabel="@T["EjemploConTextos"]">
+    @foreach (var i in Enumerable.Range(0, 3))
+    {
+      var indice = i;
+      <CarouselItem @key="indice" CaptionClass="d-none d-md-block">
+        <ChildContent><img class="d-block w-100" src="@Imagen(indice + 3)" alt="@Nombres[indice]" /></ChildContent>
+        <Caption>
+          <h5 class="text-white">@Titulos[indice]</h5>
+          <p class="text-white">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        </Caption>
+      </CarouselItem>
+    }
+  </Carousel>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Fundido"]" Codigo="@CodigoFundido">
+  <Carousel Id="carouselExampleFade" Fade="true" Indicators="false" InnerClass="rounded" AriaLabel="@T["EjemploConFundido"]">
+    @foreach (var i in Enumerable.Range(0, 3).Reverse())
+    {
+      <CarouselItem @key="i"><img class="d-block w-100" src="@Imagen(i)" alt="@Nombres[2 - i]" /></CarouselItem>
+    }
+  </Carousel>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["EnlazadoYDesplazamiento"]" Codigo="@CodigoEnlace">
+  <Descripcion>@T.Html("EnlazadoDescripcion")</Descripcion>
+  <ChildContent>
+    <Carousel @ref="_enlazado" Id="carrusel-enlazado" @bind-ActiveIndex="_indice" Wrap="false" Dark="true" InnerClass="rounded"
+              AriaLabel="@T["CarruselEnlazado"]" OnSlid="i => _pasos++">
+      @foreach (var i in Enumerable.Range(0, 4))
+      {
+        <CarouselItem @key="i"><img class="d-block w-100" src="@Imagen(i + 6, claro: true)" alt="@T["DiapositivaClara", i + 1]" /></CarouselItem>
+      }
+    </Carousel>
+    <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+      @foreach (var i in Enumerable.Range(0, 4))
+      {
+        var indice = i;
+        <Button Size="Size.Small" Variant="indice == _indice ? ButtonVariant.Solid : ButtonVariant.Outline"
+                OnClick="() => _enlazado!.SlideToAsync(indice)">@(indice + 1)</Button>
+      }
+      <span id="indice-carrusel" class="ms-2">@T["IndiceDeDiapositiva", _indice + 1, _pasos]</span>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Carousel)" />
+<TablaDeParametros Tipo="typeof(CarouselItem)" />
+
+@code {
+    private Carousel? _enlazado;
+    private int _indice;
+    private int _pasos;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private string[] Nombres => [T["PrimeraDiapositiva"], T["SegundaDiapositiva"], T["TerceraDiapositiva"]];
+
+    private string[] Titulos => [T["TituloDiapositiva1"], T["TituloDiapositiva2"], T["TituloDiapositiva3"]];
+
+    private string Imagen(int indice, bool claro = false) =>
+        claro
+            ? ImagenDeEjemplo.Svg(indice, T["Diapositiva", indice - 5], alto: 500, claro: true)
+            : ImagenDeEjemplo.Svg(indice, T["Diapositiva", indice % 3 + 1], alto: 500);
+
+    private const string CodigoBasico = """
+        <Carousel Ride="CarouselRide.OnLoad" Fade="true" InnerClass="rounded">
+          <CarouselItem><img class="d-block w-100" src="6.jpg" alt="First slide" /></CarouselItem>
+          <CarouselItem><img class="d-block w-100" src="7.jpg" alt="Second slide" /></CarouselItem>
+          <CarouselItem><img class="d-block w-100" src="8.jpg" alt="Third slide" /></CarouselItem>
+        </Carousel>
+        """;
+
+    private const string CodigoEstilo = """
+        <Carousel Variant="CarouselVariant.Styled" Fade="true" Class="text-center" InnerClass="rounded">
+          <PreviousIcon><Icon Source='@FontAwesomeIcons.Solid("angle-left")' /></PreviousIcon>
+          <NextIcon><Icon Source='@FontAwesomeIcons.Solid("angle-right")' /></NextIcon>
+          <ChildContent>
+            <CarouselItem>…</CarouselItem>
+          </ChildContent>
+        </Carousel>
+        """;
+
+    private const string CodigoTextos = """
+        <Carousel Fade="true" InnerClass="rounded-1">
+          <CarouselItem CaptionClass="d-none d-md-block">
+            <ChildContent><img class="d-block w-100" src="5.jpg" alt="First slide" /></ChildContent>
+            <Caption>
+              <h5 class="text-white">First Slide Heading</h5>
+              <p class="text-white">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+            </Caption>
+          </CarouselItem>
+        </Carousel>
+        """;
+
+    private const string CodigoFundido = """
+        <Carousel Fade="true" Indicators="false" InnerClass="rounded">…</Carousel>
+        """;
+
+    private const string CodigoEnlace = """
+        <Carousel @ref="carousel" @bind-ActiveIndex="index" Wrap="false" Dark="true" OnSlid="i => steps++">…</Carousel>
+        <Button OnClick="() => carousel.SlideToAsync(2)">3</Button>
+        """;
+}

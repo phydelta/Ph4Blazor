@@ -1,0 +1,34 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@if (Href is not null)
+{
+  <a @attributes="AdditionalAttributes" id="@Id" class="@_class" style="@_style" role="button"
+     href="@(IsDisabled ? null : Href)" aria-disabled="@(IsDisabled ? "true" : null)"
+     tabindex="@(IsDisabled ? "-1" : GetAdditionalAttribute("tabindex"))" aria-busy="@(Loading ? "true" : null)"
+     @onclick="HandleClickAsync">@RenderContent()</a>
+}
+else
+{
+  <button @attributes="AdditionalAttributes" type="@TypeValue" id="@Id" class="@_class" style="@_style"
+          disabled="@IsDisabled" aria-busy="@(Loading ? "true" : null)" @onclick="HandleClickAsync">@RenderContent()</button>
+}
+
+@code {
+    private RenderFragment RenderContent() => __builder =>
+    {
+        if (Loading)
+        {
+            <span class="@_iconStartClass" aria-hidden="true"></span>
+        }
+        else if (IconStart is not null)
+        {
+            <span class="@_iconStartClass">@IconStart</span>
+        }
+        @ChildContent
+        if (IconEnd is not null)
+        {
+            <span class="@_iconEndClass">@IconEnd</span>
+        }
+    };
+}

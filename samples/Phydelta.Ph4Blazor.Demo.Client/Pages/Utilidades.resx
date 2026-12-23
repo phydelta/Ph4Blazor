@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Utilities · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Utilities</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>Utility classes from Bootstrap 5.3 and from the Phoenix theme. Each example applies the classes live and has a snippet you can copy; the classes that only exist in the Phoenix theme are marked. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="SoloTemaPhoenix" xml:space="preserve">
+    <value>Only with the Phoenix theme: &lt;code&gt;{0}&lt;/code&gt;. With the Bootstrap theme these classes have no effect.</value>
+  </data>
+  <data name="Fondos" xml:space="preserve">
+    <value>Backgrounds</value>
+  </data>
+  <data name="FondosDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;bg-*&lt;/code&gt; sets the background; &lt;code&gt;bg-gradient&lt;/code&gt; adds a gradient. The &lt;code&gt;bg-*-subtle&lt;/code&gt; tints suit boxes and alerts, and &lt;code&gt;bg-body*&lt;/code&gt; follows the page colors. On a subtle background, put the text in its &lt;code&gt;text-*-emphasis&lt;/code&gt; color.</value>
+  </data>
+  <data name="ColoresDeTexto" xml:space="preserve">
+    <value>Text colors</value>
+  </data>
+  <data name="TextoColorDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;text-*&lt;/code&gt; colors the text. On a light background, &lt;code&gt;info&lt;/code&gt;, &lt;code&gt;warning&lt;/code&gt; and &lt;code&gt;light&lt;/code&gt; are hard to read, so use their &lt;code&gt;-emphasis&lt;/code&gt; variants. &lt;code&gt;text-body*&lt;/code&gt; follows the page text colors.</value>
+  </data>
+  <data name="TextoColorTemaPhoenixClaro" xml:space="preserve">
+    <value>The Phoenix theme's &lt;code&gt;-light&lt;/code&gt; tones are meant for a dark background, as in the box below.</value>
+  </data>
+  <data name="Opacidad" xml:space="preserve">
+    <value>Opacity</value>
+  </data>
+  <data name="OpacidadDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;opacity-*&lt;/code&gt; changes the whole element; &lt;code&gt;bg-opacity-*&lt;/code&gt; and &lt;code&gt;text-opacity-*&lt;/code&gt; change only the background or the text color, and they need the color class too.</value>
+  </data>
+  <data name="Bordes" xml:space="preserve">
+    <value>Borders</value>
+  </data>
+  <data name="BordesDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;border&lt;/code&gt; adds a border; the sides, colors, widths and the &lt;code&gt;rounded-*&lt;/code&gt; radii complete it. &lt;code&gt;rounded-pill&lt;/code&gt; and &lt;code&gt;rounded-circle&lt;/code&gt; give the most rounded shapes.</value>
+  </data>
+  <data name="Sombras" xml:space="preserve">
+    <value>Shadows</value>
+  </data>
+  <data name="SombrasDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;shadow-sm&lt;/code&gt;, &lt;code&gt;shadow&lt;/code&gt; and &lt;code&gt;shadow-lg&lt;/code&gt; add elevation; &lt;code&gt;shadow-none&lt;/code&gt; removes it.</value>
+  </data>
+  <data name="Tipografia" xml:space="preserve">
+    <value>Typography</value>
+  </data>
+  <data name="TipografiaDescripcion" xml:space="preserve">
+    <value>Sizes &lt;code&gt;fs-1&lt;/code&gt; to &lt;code&gt;fs-6&lt;/code&gt;, weights &lt;code&gt;fw-*&lt;/code&gt;, &lt;code&gt;fst-italic&lt;/code&gt;, line height &lt;code&gt;lh-*&lt;/code&gt;, alignment, wrapping, case and decoration. &lt;code&gt;text-break&lt;/code&gt; breaks a long word. &lt;code&gt;fs-10&lt;/code&gt; and &lt;code&gt;fs-11&lt;/code&gt; are very small (0.64 and 0.512 rem): use them only for labels, never for body text.</value>
+  </data>
+  <data name="Tamanos" xml:space="preserve">
+    <value>Sizes</value>
+  </data>
+  <data name="Grosor" xml:space="preserve">
+    <value>Weights</value>
+  </data>
+  <data name="AlturaDeLinea" xml:space="preserve">
+    <value>Line height</value>
+  </data>
+  <data name="EspaciadoDeLetras" xml:space="preserve">
+    <value>Letter spacing</value>
+  </data>
+  <data name="Alineacion" xml:space="preserve">
+    <value>Alignment</value>
+  </data>
+  <data name="AjusteDeLineas" xml:space="preserve">
+    <value>Wrapping</value>
+  </data>
+  <data name="Mayusculas" xml:space="preserve">
+    <value>Case</value>
+  </data>
+  <data name="Decoracion" xml:space="preserve">
+    <value>Decoration</value>
+  </data>
+  <data name="DisplayYVisibilidad" xml:space="preserve">
+    <value>Display and visibility</value>
+  </data>
+  <data name="DisplayDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;d-*&lt;/code&gt; sets the display type, and &lt;code&gt;d-none&lt;/code&gt; removes the element from the page. A breakpoint infix (&lt;code&gt;d-md-block&lt;/code&gt;) applies from that screen width up, and &lt;code&gt;d-print-*&lt;/code&gt; applies when printing. &lt;code&gt;visible&lt;/code&gt; and &lt;code&gt;invisible&lt;/code&gt; keep the space; &lt;code&gt;visually-hidden&lt;/code&gt; hides an element on screen but keeps it for screen readers. Each example puts the class in a box with text before and after it: the block-level ones start a new line, and the inline ones stay on the same line.</value>
+  </data>
+  <data name="FlexYStacks" xml:space="preserve">
+    <value>Flex and stacks</value>
+  </data>
+  <data name="FlexDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;d-flex&lt;/code&gt; makes a flex container; the &lt;code&gt;justify-content-*&lt;/code&gt;, &lt;code&gt;align-items-*&lt;/code&gt;, &lt;code&gt;flex-*&lt;/code&gt; and &lt;code&gt;gap-*&lt;/code&gt; classes arrange its children. &lt;code&gt;flex-center&lt;/code&gt; and &lt;code&gt;flex-between-center&lt;/code&gt; only set the alignment, so they need &lt;code&gt;d-flex&lt;/code&gt; too, as in the snippet. &lt;code&gt;hstack&lt;/code&gt; and &lt;code&gt;vstack&lt;/code&gt; are ready-made flex stacks.</value>
+  </data>
+  <data name="RejillaYTamano" xml:space="preserve">
+    <value>Grid and sizing</value>
+  </data>
+  <data name="RejillaDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;row&lt;/code&gt; and &lt;code&gt;col&lt;/code&gt; make a grid. &lt;code&gt;w-*&lt;/code&gt; and &lt;code&gt;h-*&lt;/code&gt; set the size as a percentage of the parent, and &lt;code&gt;mw-100&lt;/code&gt; keeps an element inside its container. &lt;code&gt;vh-100&lt;/code&gt; (100 % of the viewport height) is not shown here, because it would fill the screen.</value>
+  </data>
+  <data name="Espaciado" xml:space="preserve">
+    <value>Spacing</value>
+  </data>
+  <data name="EspaciadoDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;m-*&lt;/code&gt; sets margins and &lt;code&gt;p-*&lt;/code&gt; padding, from 0 to 5 on the spacing scale; &lt;code&gt;m-auto&lt;/code&gt; and &lt;code&gt;mx-auto&lt;/code&gt; center. The letter after the prefix is the side: &lt;code&gt;t&lt;/code&gt; top, &lt;code&gt;b&lt;/code&gt; bottom, &lt;code&gt;s&lt;/code&gt; start, &lt;code&gt;e&lt;/code&gt; end, &lt;code&gt;x&lt;/code&gt; or &lt;code&gt;y&lt;/code&gt; both sides. &lt;code&gt;s&lt;/code&gt; and &lt;code&gt;e&lt;/code&gt; follow the text direction.</value>
+  </data>
+  <data name="Posicion" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="PosicionDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;position-*&lt;/code&gt; sets how an element is placed; &lt;code&gt;top-*&lt;/code&gt;, &lt;code&gt;start-*&lt;/code&gt; and &lt;code&gt;translate-middle&lt;/code&gt; move it. A badge like the one on the notifications button sits on the corner of another element. The fixed example stays inside its box.</value>
+  </data>
+  <data name="FlotarYOverflow" xml:space="preserve">
+    <value>Float, overflow, alignment and interactions</value>
+  </data>
+  <data name="FlotarDescripcion" xml:space="preserve">
+    <value>&lt;code&gt;float-*&lt;/code&gt; moves an element to one side of the text; &lt;code&gt;clearfix&lt;/code&gt; keeps its container around it. &lt;code&gt;overflow-*&lt;/code&gt; sets what happens to content that does not fit, &lt;code&gt;align-*&lt;/code&gt; aligns inline elements, &lt;code&gt;user-select-*&lt;/code&gt; allows or blocks selecting text, and &lt;code&gt;pe-*&lt;/code&gt; sets whether the pointer reaches an element.</value>
+  </data>
+  <data name="PeNoneNota" xml:space="preserve">
+    <value>&lt;code&gt;pe-none&lt;/code&gt; does not disable a control: the keyboard still reaches it, so use &lt;code&gt;disabled&lt;/code&gt; to block it.</value>
+  </data>
+  <data name="Muestra" xml:space="preserve">
+    <value>Sample text</value>
+  </data>
+  <data name="MuestraMinusculas" xml:space="preserve">
+    <value>sample text</value>
+  </data>
+  <data name="PalabraLarga" xml:space="preserve">
+    <value>Pneumonoultramicroscopicsilicovolcanoconiosis</value>
+  </data>
+  <data name="TextoLargo" xml:space="preserve">
+    <value>A paragraph of sample text that wraps over several lines, so the effect of line height, alignment and overflow is visible.</value>
+  </data>
+  <data name="Cerrar" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Notificaciones" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="NuevasNotificaciones" xml:space="preserve">
+    <value>unread notifications</value>
+  </data>
+  <data name="Visible" xml:space="preserve">
+    <value>Visible</value>
+  </data>
+  <data name="Invisible" xml:space="preserve">
+    <value>Invisible</value>
+  </data>
+  <data name="OcultoAlImprimir" xml:space="preserve">
+    <value>Hidden when printing</value>
+  </data>
+  <data name="SoloEnPantallaGrande" xml:space="preserve">
+    <value>Shown from 768 px wide</value>
+  </data>
+  <data name="SoloEnPantallaPequena" xml:space="preserve">
+    <value>Shown below 768 px wide</value>
+  </data>
+  <data name="BotonSinRaton" xml:space="preserve">
+    <value>Ignores the mouse</value>
+  </data>
+  <data name="BotonConRaton" xml:space="preserve">
+    <value>Still clickable</value>
+  </data>
+  <data name="CabeceraPegada" xml:space="preserve">
+    <value>Sticky heading</value>
+  </data>
+  <data name="TextoAntes" xml:space="preserve">
+    <value>Text before</value>
+  </data>
+  <data name="TextoDespues" xml:space="preserve">
+    <value>text after</value>
+  </data>
+  <data name="CajaConDesplazamiento" xml:space="preserve">
+    <value>Scrollable box, {0}</value>
+  </data>
+</root>

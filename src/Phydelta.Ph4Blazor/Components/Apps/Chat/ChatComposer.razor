@@ -1,0 +1,26 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@{
+    var deshabilitado = Disabled || IsStaticRendering;
+    var etiqueta = AriaLabel ?? GetText(Ph4TextKeys.ChatComposerLabel);
+    var enviar = SendLabel ?? GetText(Ph4TextKeys.ChatSend);
+}
+<form @attributes="AdditionalAttributes" id="@Id" class="@CombineClass(StyleProvider.ChatComposer())" style="@CombineStyle((string?)null)"
+      @onsubmit="SendAsync">
+  @if (ActionsContent is not null)
+  {
+    @ActionsContent
+  }
+  @if (ShowEmojiPicker)
+  {
+    <EmojiPicker Disabled="deshabilitado" OnSelect="InsertEmojiAsync" AriaLabel="@EmojiLabel" />
+  }
+  <input type="text" class="@StyleProvider.ChatComposerInput()" value="@_text" @oninput="OnInputAsync"
+         placeholder="@(Placeholder ?? GetText(Ph4TextKeys.ChatComposerPlaceholder))" aria-label="@etiqueta"
+         maxlength="@(MaxLength > 0 ? MaxLength.ToString(System.Globalization.CultureInfo.InvariantCulture) : null)"
+         autocomplete="off" disabled="@deshabilitado" />
+  <button type="submit" class="@StyleProvider.ChatComposerSend()" disabled="@(deshabilitado || string.IsNullOrWhiteSpace(_text))"
+          aria-label="@enviar" title="@enviar">@(SendIcon ?? AppIcons.Send)</button>
+</form>
+

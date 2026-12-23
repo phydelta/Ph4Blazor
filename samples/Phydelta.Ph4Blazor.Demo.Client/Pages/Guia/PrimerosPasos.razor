@@ -1,0 +1,98 @@
+@page "/guia/primeros-pasos"
+@inject IStringLocalizer<PrimerosPasos> Localizador
+
+@* Guide (#38): registration, header, usings and a first component. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T.Html("Introduccion")</p>
+
+<h2 class="h4 mt-5">@T["Paso1"]</h2>
+<p>@T.Html("Paso1Descripcion")</p>
+<BloqueDeCodigo Codigo="@CodigoServidor" />
+<p class="mt-3">@T.Html("Paso1Cliente")</p>
+<BloqueDeCodigo Codigo="@CodigoCliente" />
+
+<h2 class="h4 mt-5">@T["Paso2"]</h2>
+<p>@T.Html("Paso2Descripcion")</p>
+<BloqueDeCodigo Codigo="@CodigoApp" />
+
+<h2 class="h4 mt-5">@T["Paso3"]</h2>
+<p>@T.Html("Paso3Descripcion")</p>
+<BloqueDeCodigo Codigo="@CodigoImports" />
+
+<h2 class="h4 mt-5">@T["Paso4"]</h2>
+<Ejemplo Titulo="@T["PrimerComponente"]" Id="primer-componente" Codigo="@CodigoPrimerComponente">
+  <Descripcion>@T.Html("PrimerComponenteDescripcion")</Descripcion>
+  <ChildContent>
+    <Button Color="Color.Primary" OnClick="() => _pulsaciones++">@T["Pulsame"]</Button>
+    <Badge Variant="BadgeVariant.Subtle" Color="Color.Success" Class="ms-2">@_pulsaciones</Badge>
+  </ChildContent>
+</Ejemplo>
+
+<h2 class="h4 mt-5">@T["ModosDeRender"]</h2>
+<p>@T.Html("ModosDeRenderDescripcion")</p>
+
+<h2 class="h4 mt-5">@T["Siguiente"]</h2>
+<ul>
+  <li>@T.Html("SiguienteComponentes")</li>
+  <li>@T.Html("SiguienteLayout")</li>
+  <li>@T.Html("SiguienteEstilos")</li>
+</ul>
+
+@code {
+    private int _pulsaciones;
+
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private const string CodigoServidor = """
+        // Program.cs (server)
+        builder.Services.AddRazorComponents()
+            .AddInteractiveServerComponents()
+            .AddInteractiveWebAssemblyComponents();
+
+        builder.Services.AddHttpContextAccessor();
+        builder.Services.AddPh4Blazor()
+            .AddBootstrapTheme()
+            // Optional: the server reads the saved theme (light/dark, RTL…) from its cookie, so the
+            // prerender already comes out right.
+            .UseThemeCookie((sp, name) => sp.GetRequiredService<IHttpContextAccessor>().HttpContext?.Request.Cookies[name]);
+        """;
+
+    private const string CodigoCliente = """
+        // Program.cs (.Client project, WebAssembly)
+        builder.Services.AddPh4Blazor()
+            .AddBootstrapTheme();
+        """;
+
+    private const string CodigoApp = """
+        @* App.razor *@
+        <head>
+          <meta charset="utf-8" />
+          <base href="/" />
+          <ThemeHead />
+          <link rel="stylesheet" href="@Assets["app.css"]" />
+          <ImportMap />
+          <HeadOutlet />
+        </head>
+        """;
+
+    private const string CodigoImports = """
+        @* _Imports.razor *@
+        @using Phydelta.Ph4Blazor
+        @using Phydelta.Ph4Blazor.Themes.Bootstrap
+        @using Phydelta.Ph4Blazor.Icons
+        """;
+
+    private const string CodigoPrimerComponente = """
+        <Button Color="Color.Primary" OnClick="() => clicks++">Click me</Button>
+        <Badge Variant="BadgeVariant.Subtle" Color="Color.Success">@clicks</Badge>
+
+        @code {
+            private int clicks;
+        }
+        """;
+}

@@ -1,0 +1,82 @@
+@page "/componentes/lightbox"
+@inject IStringLocalizer<Galeria> Localizador
+
+@* The glightbox examples come from the galleries of the reference template (a[data-gallery] with thumbnails
+   img-fluid) and of the images of the posts of its social network. Without @rendermode: the mode is chosen by the selector of
+   the header. The file name is not "Lightbox" so it does not clash with the component. The images are generated SVG
+   of the demo (wwwroot/img/ejemplos), not of the template. *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>
+  @T.Html("Introduccion")
+</p>
+
+<Ejemplo Titulo="@T["GaleriaEnRejilla"]" Codigo="@CodigoRejilla">
+  <Descripcion>@T["GaleriaEnRejillaDescripcion"]</Descripcion>
+  <ChildContent>
+    <Lightbox Id="galeria-rejilla" Title="@T["GaleriaDeEjemplo"]" Class="row g-3">
+      @foreach (var i in Enumerable.Range(0, ClavesDeFotos.Length))
+      {
+        <LightboxItem @key="i" Class="col-sm-6 col-md-4 col-xl-3" Src="@Imagen(i)" Alt="@T[ClavesDeFotos[i]]" Caption="@T[ClavesDeFotos[i]]" />
+      }
+    </Lightbox>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["ImagenesEnUnaPublicacion"]" Codigo="@CodigoPublicacion">
+  <Descripcion>
+    @T.Html("PublicacionDescripcion")
+  </Descripcion>
+  <ChildContent>
+    <Lightbox Id="galeria-publicacion" Title="@T["FotosDeLaPublicacion"]" Wrap="false" Class="d-flex flex-wrap gap-2">
+      @foreach (var i in Enumerable.Range(4, 3))
+      {
+        <LightboxItem @key="i" Src="@Imagen(i)" Alt="@T[ClavesDeFotos[i]]">
+          <img class="rounded-2 object-fit-cover" src="@Imagen(i)" alt="@T[ClavesDeFotos[i]]" width="160" height="120" />
+        </LightboxItem>
+      }
+    </Lightbox>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["Video"]" Codigo="@CodigoVideo">
+  <Descripcion>
+    @T.Html("VideoDescripcion")
+  </Descripcion>
+</Ejemplo>
+
+<TablaDeParametros Tipo="typeof(Lightbox)" />
+<TablaDeParametros Tipo="typeof(LightboxItem)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    // Keys of the titles of the sample photos (in the page's .resx).
+    private static readonly string[] ClavesDeFotos =
+        ["FotoPerroSentado", "FotoArbolLago", "FotoMontanas", "FotoCiudadNoche", "FotoPlaya", "FotoBosque", "FotoDesierto", "FotoCascada"];
+
+    private static string Imagen(int indice) => $"img/ejemplos/galeria-{indice + 1}.svg";
+
+    private const string CodigoRejilla = """
+        <Lightbox Id="gallery-grid" Title="Example gallery" Class="row g-3">
+          <LightboxItem Class="col-sm-6 col-md-4 col-xl-3" Src="img/gallery-1.svg" Alt="Dog sitting" Caption="Dog sitting" />
+          <LightboxItem Class="col-sm-6 col-md-4 col-xl-3" Src="img/gallery-2.svg" Alt="Tree by the lake" Caption="Tree by the lake" />
+        </Lightbox>
+        """;
+
+    private const string CodigoPublicacion = """
+        <Lightbox Title="Post photos" Wrap="false" Class="d-flex flex-wrap gap-2">
+          <LightboxItem Src="img/beach-large.jpg" Alt="Beach">
+            <img class="rounded-2 object-fit-cover" src="img/beach.jpg" alt="Beach" width="160" height="120" />
+          </LightboxItem>
+        </Lightbox>
+        """;
+
+    private const string CodigoVideo = """
+        <LightboxItem Src="video/walk.mp4" Type="LightboxMediaType.Video" Thumbnail="video/walk.jpg" Alt="Walk" />
+        """;
+}

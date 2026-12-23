@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TituloDelDocumento" xml:space="preserve">
+    <value>Lists · Ph4Blazor</value>
+  </data>
+  <data name="Titulo" xml:space="preserve">
+    <value>Lists</value>
+  </data>
+  <data name="Introduccion" xml:space="preserve">
+    <value>&lt;code&gt;ListGroup&lt;/code&gt; and &lt;code&gt;ListGroupItem&lt;/code&gt;: an item with &lt;code&gt;Href&lt;/code&gt; is a link, with &lt;code&gt;OnClick&lt;/code&gt; a button (requires interactivity) and without an action an &lt;code&gt;&amp;lt;li&amp;gt;&lt;/code&gt;. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+  </data>
+  <data name="EjemploBasico" xml:space="preserve">
+    <value>Basic example</value>
+  </data>
+  <data name="Novedades" xml:space="preserve">
+    <value>News</value>
+  </data>
+  <data name="Mensajes" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="Eventos" xml:space="preserve">
+    <value>Events</value>
+  </data>
+  <data name="Grupos" xml:space="preserve">
+    <value>Groups</value>
+  </data>
+  <data name="Paginas" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="ElementoActivoYDeshabilitado" xml:space="preserve">
+    <value>Active and disabled item</value>
+  </data>
+  <data name="BotonesInteractivo" xml:space="preserve">
+    <value>Buttons (interactive)</value>
+  </data>
+  <data name="Seleccionada" xml:space="preserve">
+    <value>Selected: {0}</value>
+  </data>
+  <data name="SinBordesExteriores" xml:space="preserve">
+    <value>Without outer borders (flush)</value>
+  </data>
+  <data name="ConInsignias" xml:space="preserve">
+    <value>With badges</value>
+  </data>
+  <data name="Numerada" xml:space="preserve">
+    <value>Numbered</value>
+  </data>
+  <data name="PrepararElEntorno" xml:space="preserve">
+    <value>Set up the environment</value>
+  </data>
+  <data name="InstalarLosPaquetes" xml:space="preserve">
+    <value>Install the packages</value>
+  </data>
+  <data name="RegistrarElTema" xml:space="preserve">
+    <value>Register the theme</value>
+  </data>
+  <data name="Colores" xml:space="preserve">
+    <value>Colors</value>
+  </data>
+  <data name="EjemploConFondo" xml:space="preserve">
+    <value>Example with background</value>
+  </data>
+  <data name="ElementoDeColor" xml:space="preserve">
+    <value>A plain item in {0}</value>
+  </data>
+  <data name="ConContenido" xml:space="preserve">
+    <value>With content</value>
+  </data>
+  <data name="HaceTresDias" xml:space="preserve">
+    <value>3 days ago</value>
+  </data>
+  <data name="Horizontal" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="HorizontalSiempre" xml:space="preserve">
+    <value>Always</value>
+  </data>
+  <data name="HorizontalEn" xml:space="preserve">
+    <value>in</value>
+  </data>
+  <data name="HorizontalSolo" xml:space="preserve">
+    <value>horizontal</value>
+  </data>
+  <data name="HorizontalDesde" xml:space="preserve">
+    <value>from</value>
+  </data>
+  <data name="Articulo1Titulo" xml:space="preserve">
+    <value>Lists · Bootstrap</value>
+  </data>
+  <data name="Articulo1Texto" xml:space="preserve">
+    <value>The most basic list is an unordered list with items and the right classes.</value>
+  </data>
+  <data name="Articulo1Pie" xml:space="preserve">
+    <value>The most basic list</value>
+  </data>
+  <data name="Articulo2Titulo" xml:space="preserve">
+    <value>What is a list?</value>
+  </data>
+  <data name="Articulo2Texto" xml:space="preserve">
+    <value>Lists are a flexible component for showing series of items in an orderly way.</value>
+  </data>
+  <data name="Articulo2Pie" xml:space="preserve">
+    <value>Donec id elit non mi porta.</value>
+  </data>
+  <data name="Articulo3Titulo" xml:space="preserve">
+    <value>What is an ordered list?</value>
+  </data>
+  <data name="Articulo3Texto" xml:space="preserve">
+    <value>An ordered list is usually a numbered list of items.</value>
+  </data>
+  <data name="Articulo3Pie" xml:space="preserve">
+    <value>An ordered list</value>
+  </data>
+  <data name="ColorPrimario" xml:space="preserve">
+    <value>Primary</value>
+  </data>
+  <data name="ColorSecundario" xml:space="preserve">
+    <value>Secondary</value>
+  </data>
+  <data name="ColorExito" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="ColorPeligro" xml:space="preserve">
+    <value>Danger</value>
+  </data>
+  <data name="ColorAviso" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="ColorInformacion" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="ColorClaro" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="ColorOscuro" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+</root>

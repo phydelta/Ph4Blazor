@@ -1,0 +1,153 @@
+@page "/autenticacion"
+@using Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes
+@inject IStringLocalizer<Indice> Localizador
+
+@* Index of the authentication pages (simple, card and split variants) and of the error pages (#30). The pages use
+   AuthDemoLayout (@layout) and PantallaCompletaLayout. *@
+
+<PageHeader Title="@T["Titulo"]" DocumentTitle="@T["TituloDelDocumento"]" Subtitle="@T["Subtitulo"]" />
+
+<Ejemplo Titulo="@T["PaginasDeAutenticacion"]" Codigo="@CodigoLayout">
+  <Descripcion>@T.Html("PaginasDeAutenticacionDescripcion")</Descripcion>
+  <ChildContent>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-0">
+        <thead>
+          <tr>
+            <th scope="col">@T["Pantalla"]</th>
+            <th scope="col">@T["Componente"]</th>
+            @foreach (var variante in DemoAuth.Variantes)
+            {
+              <th scope="col">@T[variante.Nombre]</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @foreach (var pantalla in DemoAuth.Pantallas)
+          {
+            <tr>
+              <th scope="row">@T[pantalla.Nombre]</th>
+              <td><code>@pantalla.Componente</code></td>
+              @foreach (var variante in DemoAuth.Variantes)
+              {
+                <td><a href="@($"autenticacion/{variante.Segmento}/{pantalla.Segmento}")">@T[variante.Nombre]</a></td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["FormularioEnStaticSsr"]" Codigo="@CodigoFormulario">
+  <Descripcion>@T.Html("FormularioEnStaticSsrDescripcion")</Descripcion>
+  <ChildContent>
+    <div class="mx-auto" style="max-width: 25rem">
+      <ForgotPasswordForm Model="Olvido" OnValidSubmit="EnviarOlvido" FormName="indice-olvido" ModelName="Olvido"
+                          Message="@MensajeOlvido" MessageColor="Color.Success" />
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["CerrarSesion"]" Codigo="@CodigoCerrarSesion">
+  <Descripcion>@T.Html("CerrarSesionDescripcion")</Descripcion>
+  <ChildContent>
+    <div class="mx-auto" style="max-width: 25rem">
+      <SignOutForm Title="@T["TituloCerrarSesion"]" Text="@T["TextoCerrarSesion"]"
+                   Action="demo/cerrar-sesion" ReturnUrl="/" />
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<Ejemplo Titulo="@T["PaginasDeError"]" Codigo="@CodigoBotonesDeError">
+  <Descripcion>@T.Html("PaginasDeErrorDescripcion")</Descripcion>
+  <ChildContent>
+    <div class="d-flex flex-wrap gap-2">
+      <Button Href="errores/403" Variant="ButtonVariant.Neutral" Color="Color.Secondary">403</Button>
+      <Button Href="errores/404" Variant="ButtonVariant.Neutral" Color="Color.Secondary">404</Button>
+      <Button Href="errores/500" Variant="ButtonVariant.Neutral" Color="Color.Secondary">500</Button>
+      <Button Href="not-found" Variant="ButtonVariant.Neutral" Color="Color.Secondary">@T["Layout404"]</Button>
+    </div>
+  </ChildContent>
+</Ejemplo>
+
+<BloqueDeCodigo Codigo="@CodigoErrorPage" />
+
+<TablaDeParametros Tipo="typeof(AuthLayout)" />
+<TablaDeParametros Tipo="typeof(ErrorPage)" />
+<TablaDeParametros Tipo="typeof(SignOutForm)" />
+<TablaDeParametros Tipo="typeof(SignInForm)" />
+<TablaDeParametros Tipo="typeof(SignUpForm)" />
+<TablaDeParametros Tipo="typeof(ForgotPasswordForm)" />
+<TablaDeParametros Tipo="typeof(ResetPasswordForm)" />
+<TablaDeParametros Tipo="typeof(TwoFactorForm)" />
+<TablaDeParametros Tipo="typeof(LockScreenForm)" />
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    protected override void OnInitialized() => Olvido ??= new();
+
+    [SupplyParameterFromForm(FormName = "indice-olvido")]
+    private ForgotPasswordModel? Olvido { get; set; }
+
+    private string? MensajeOlvido { get; set; }
+
+    private void EnviarOlvido(ForgotPasswordModel datos) => MensajeOlvido = T["MensajeOlvido", datos.Email];
+
+    private const string CodigoLayout = """
+        @* Layout with its own variant, logo and images. *@
+        @inherits LayoutComponentBase
+        <AuthLayout Variant="AuthLayoutVariant.Card" LogoHref="" BackgroundImage="img/background.jpg"
+                    AsideBackgroundImage="img/aside.jpg">
+          <Logo><img src="img/logo.png" alt="Home" width="58" /></Logo>
+          <Aside><p class="fs-7 fw-bold">My application</p></Aside>
+          <ChildContent>@Body</ChildContent>
+        </AuthLayout>
+
+        @* Or directly, with the simple variant and no logo: *@
+        @layout AuthLayout
+        """;
+
+    private const string CodigoFormulario = """
+        @page "/account/forgot-password"
+
+        <ForgotPasswordForm Model="Input" FormName="forgot-password" OnValidSubmit="SendLinkAsync" Message="@message"
+                    MessageColor="Color.Success" />
+
+        @code {
+            [SupplyParameterFromForm(FormName = "forgot-password")]
+            private ForgotPasswordModel? Input { get; set; }
+
+            private string? message;
+
+            protected override void OnInitialized() => Input ??= new();
+
+            private void SendLinkAsync(ForgotPasswordModel model) =>
+                message = $"A link would be sent to {model.Email}.";
+        }
+        """;
+
+    private const string CodigoCerrarSesion = """
+        <SignOutForm Title="Do you want to sign out?" Text="You'll have to sign in again to get back in."
+                     Action="Account/Logout" ReturnUrl="/" />
+        """;
+
+    private const string CodigoBotonesDeError = """
+        <Button Href="errors/403" Variant="ButtonVariant.Neutral" Color="Color.Secondary">403</Button>
+        <Button Href="errors/404" Variant="ButtonVariant.Neutral" Color="Color.Secondary">404</Button>
+        <Button Href="errors/500" Variant="ButtonVariant.Neutral" Color="Color.Secondary">500</Button>
+        """;
+
+    private const string CodigoErrorPage = """
+        <ErrorPage StatusCode="404" ImageSrc="img/404.svg" DarkImageSrc="img/404-dark.svg"
+                   CodeImageSrc="img/404-code.svg" CodeImageDarkSrc="img/404-code-dark.svg" />
+
+        <ErrorPage StatusCode="403" Title="Access denied" Message="Ask your administrator for access." FullHeight="false">
+          <Actions><Button Href="">Back</Button></Actions>
+        </ErrorPage>
+        """;
+}

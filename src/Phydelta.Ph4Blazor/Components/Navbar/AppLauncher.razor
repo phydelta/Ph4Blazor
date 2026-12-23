@@ -1,0 +1,63 @@
+@namespace Phydelta.Ph4Blazor
+@inherits Ph4ComponentBase
+
+@if (Icons is not null)
+{
+  <li class="@StyleProvider.NavbarIconsItem(dropdown: true)">@RenderDropdown()</li>
+}
+else
+{
+  @RenderDropdown()
+}
+
+@code {
+    private RenderFragment RenderDropdown() => __builder =>
+    {
+        <Dropdown @attributes="AdditionalAttributes" Id="@Id" Class="@Class" Style="@Style" AutoClose="DropdownAutoClose.Outside"
+                  Open="Open" OpenChanged="OpenChanged">
+          <DropdownToggle Appearance="DropdownToggleAppearance.NavLink" Caret="false" Href="@Href" aria-label="@AriaLabelOrDefault" title="@AriaLabelOrDefault">
+            @(Icon ?? (IsSlim ? DotsSmallIcon : DotsIcon))
+          </DropdownToggle>
+          <DropdownMenu Alignment="Alignment.End" Class="@StyleProvider.AppLauncherMenu()" role="dialog" aria-label="@AriaLabelOrDefault">
+            <div class="@StyleProvider.NavbarDropdownCard(emphasis: true)">
+              <div class="@StyleProvider.AppLauncherBody()">
+                @if (ChildContent is not null)
+                {
+                  @ChildContent
+                }
+                else
+                {
+                  <div class="@StyleProvider.AppLauncherGrid()">
+                    @foreach (var app in _items)
+                    {
+                      var media = app.ImageSrc is not null || app.Icon is not null;
+                      <div class="@StyleProvider.AppLauncherColumn()" @key="app">
+                        <a class="@StyleProvider.AppLauncherItem()" href="@app.Href" target="@app.Target">
+                          @if (app.ImageSrc is not null)
+                          {
+                            <img src="@app.ImageSrc" alt="" width="@app.ImageWidth" />
+                          }
+                          else if (app.Icon is not null)
+                          {
+                            <span aria-hidden="true">@app.Icon</span>
+                          }
+                          <p class="@StyleProvider.AppLauncherItemTitle(media)">@app.Title</p>
+                        </a>
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          </DropdownMenu>
+        </Dropdown>
+    };
+
+    // Nine dots in SVG (16 px; 10 px in the narrow bar).
+    private static readonly RenderFragment DotsIcon = DotsFragment(16);
+
+    private static readonly RenderFragment DotsSmallIcon = DotsFragment(10);
+
+    private static RenderFragment DotsFragment(int size) =>
+        @<svg xmlns="http://www.w3.org/2000/svg" width="@size" height="@size" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><circle cx="2" cy="2" r="2" fill="currentColor"></circle><circle cx="2" cy="8" r="2" fill="currentColor"></circle><circle cx="2" cy="14" r="2" fill="currentColor"></circle><circle cx="8" cy="8" r="2" fill="currentColor"></circle><circle cx="8" cy="14" r="2" fill="currentColor"></circle><circle cx="14" cy="8" r="2" fill="currentColor"></circle><circle cx="14" cy="14" r="2" fill="currentColor"></circle><circle cx="8" cy="2" r="2" fill="currentColor"></circle><circle cx="14" cy="2" r="2" fill="currentColor"></circle></svg>;
+}

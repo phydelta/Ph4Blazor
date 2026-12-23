@@ -1,0 +1,423 @@
+@inherits Ph4BlazorTestContext
+
+@* FileDropZone (#23, sustituye a dropzone). *@
+
+@code {
+    private static readonly byte[] Png =
+        Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==");
+
+    private readonly ModeloAvanzado _modelo = new();
+    private readonly List<FileUploadEventArgs> _subidas = [];
+    private readonly List<IReadOnlyList<FileDropZoneItem>> _anadidos = [];
+    private readonly List<FileDropZoneItem> _quitados = [];
+
+    private static InputFileContent Texto(string nombre, string contenido = "hola") =>
+        InputFileContent.CreateFromText(contenido, nombre, contentType: "text/plain");
+
+    private static InputFileContent Imagen(string nombre = "foto.png") =>
+        InputFileContent.CreateFromBinary(Png, nombre, contentType: "image/png");
+
+    private Task Subir(FileUploadEventArgs e)
+    {
+        _subidas.Add(e);
+        return Task.CompletedTask;
+    }
+
+    [Fact]
+    public void Render_Default_BoxWithMessageAndTransparentInput()
+    {
+        var cut = Render(@<FileDropZone Id="adjuntos" Class="mb-3" Style="max-width: 30rem" data-prueba="1" />);
+
+        var raiz = cut.Find("div.p4b-dropzone");
+        raiz.ShouldHaveClasses("p4b-dropzone", "p4b-dropzone-list", "mb-3").ShouldHaveNoDuplicateClasses();
+        Assert.Equal("max-width: 30rem", raiz.GetAttribute("style"));
+        Assert.Equal("1", raiz.GetAttribute("data-prueba"));
+        var mensaje = cut.Find(".p4b-dropzone-message");
+        Assert.Contains("Suelta aquí tu fichero", mensaje.TextContent, StringComparison.Ordinal);
+        Assert.NotNull(mensaje.QuerySelector(".p4b-dropzone-icon svg"));
+
+        var input = cut.Find("input[type=file]");
+        Assert.Equal("adjuntos-input", input.Id);
+        input.ShouldHaveClasses("p4b-dropzone-input").ShouldHaveAria("label", "Suelta aquí tu fichero");
+        Assert.False(input.HasAttribute("multiple"));
+        Assert.Empty(cut.FindAll("ul"));
+    }
+
+    [Fact]
+    public void Render_MultipleAndAccept_MultipleInputWithPluralMessage()
+    {
+        var cut = Render(@<FileDropZone Multiple="true" Accept="image/*,.pdf" />);
+
+        var input = cut.Find("input[type=file]");
+        Assert.True(input.HasAttribute("multiple"));
+        Assert.Equal("image/*,.pdf", input.GetAttribute("accept"));
+        input.ShouldHaveAria("label", "Suelta aquí tus ficheros");
+    }
+
+    [Fact]
+    public void Render_OwnContentAndMessage_UsesThem()
+    {
+        var cut = Render(@<FileDropZone Message="Arrastra el contrato"><strong>Contrato</strong></FileDropZone>);
+
+        Assert.Equal("Contrato", cut.Find(".p4b-dropzone-message strong").TextContent);
+        Assert.Empty(cut.FindAll(".p4b-dropzone-icon"));
+        cut.Find("input[type=file]").ShouldHaveAria("label", "Arrastra el contrato");
+    }
+
+    [Fact]
+    public void DragEnter_AndDrop_MarksZoneWhileDragging()
+    {
+        var cut = Render(@<FileDropZone />);
+
+        cut.Find(".p4b-dropzone").DragEnter();
+        cut.Find(".p4b-dropzone").ShouldHaveClasses("p4b-dropzone-drag-over");
+
+        cut.Find(".p4b-dropzone").DragLeave();
+        cut.Find(".p4b-dropzone").ShouldNotHaveClasses("p4b-dropzone-drag-over");
+
+        cut.Find(".p4b-dropzone").DragEnter();
+        cut.Find(".p4b-dropzone").Drop();
+        cut.Find(".p4b-dropzone").ShouldNotHaveClasses("p4b-dropzone-drag-over");
+    }
+
+    [Fact]
+    public void Upload_Files_ListWithNameSizeAndUploadPerFile()
+    {
+        var cut = Render(@<FileDropZone Multiple="true" OnUpload="Subir" OnFilesAdded="l => _anadidos.Add(l)" />);
+
+        cut.FindComponent<InputFile>().UploadFiles(Texto("a.txt"), Texto("b.txt", new string('x', 2048)));
+
+        Assert.Equal(2, _subidas.Count);
+        Assert.Equal(new[] { "a.txt", "b.txt" }, _subidas.Select(s => s.File.Name));
+        Assert.Single(_anadidos);
+        Assert.Equal(2, _anadidos[0].Count);
+        var ficheros = cut.FindAll("li.p4b-dropzone-file");
+        Assert.Equal(2, ficheros.Count);
+        Assert.Equal("a.txt", ficheros[0].QuerySelector(".h6")!.TextContent);
+        Assert.Equal("4 B", ficheros[0].QuerySelector("p")!.TextContent);
+        Assert.Equal("2 KB", ficheros[1].QuerySelector("p")!.TextContent);
+        Assert.All(cut.FindComponent<FileDropZone>().Instance.Files, f => Assert.Equal(FileUploadStatus.Completed, f.Status));
+        Assert.Empty(cut.FindAll("progress"));
+        ficheros[0].QuerySelector("button")!.ShouldHaveAria("label", "Quitar a.txt");
+    }
+
+    [Fact]
+    public void Upload_UnsupportedType_RejectedWithReasonAndNotUploaded()
+    {
+        var cut = Render(@<FileDropZone Multiple="true" Accept=".pdf,image/*" OnUpload="Subir" />);
+
+        cut.FindComponent<InputFile>().UploadFiles(Texto("notas.txt"), Imagen(), InputFileContent.CreateFromText("%PDF", "doc.PDF", contentType: "application/pdf"));
+
+        var zona = cut.FindComponent<FileDropZone>().Instance;
+        Assert.Equal(FileUploadStatus.Rejected, zona.Files[0].Status);
+        Assert.Equal("Tipo de fichero no admitido.", zona.Files[0].Error);
+        Assert.Equal(new[] { "foto.png", "doc.PDF" }, _subidas.Select(s => s.File.Name));
+        var error = cut.Find("li.p4b-dropzone-file-error [role=alert]");
+        Assert.Equal("Tipo de fichero no admitido.", error.TextContent);
+        error.ShouldHaveClasses("text-danger");
+    }
+
+    [Fact]
+    public void Upload_TooLarge_IsRejected()
+    {
+        var cut = Render(@<FileDropZone MaxFileSize="1024" OnUpload="Subir" />);
+
+        cut.FindComponent<InputFile>().UploadFiles(Texto("grande.txt", new string('x', 2048)));
+
+        Assert.Empty(_subidas);
+        Assert.Equal("El fichero supera el tamaño máximo (1 KB).", cut.FindComponent<FileDropZone>().Instance.Files[0].Error);
+    }
+
+    [Fact]
+    public void Upload_MoreThanMaxFiles_RejectsExtras()
+    {
+        var cut = Render(@<FileDropZone Multiple="true" MaxFiles="2" OnUpload="Subir" />);
+
+        cut.FindComponent<InputFile>().UploadFiles(Texto("1.txt"), Texto("2.txt"), Texto("3.txt"));
+
+        var zona = cut.FindComponent<FileDropZone>().Instance;
+        Assert.Equal(2, _subidas.Count);
+        Assert.Equal(FileUploadStatus.Rejected, zona.Files[2].Status);
+        Assert.Equal("Solo se admiten 2 ficheros.", zona.Files[2].Error);
+    }
+
+    [Fact]
+    public void Upload_SingleFile_NewReplacesPrevious()
+    {
+        var cut = Render(@<FileDropZone OnFileRemoved="f => _quitados.Add(f)" />);
+        var input = cut.FindComponent<InputFile>();
+
+        input.UploadFiles(Texto("uno.txt"));
+        input.UploadFiles(Texto("dos.txt"));
+
+        var zona = cut.FindComponent<FileDropZone>().Instance;
+        Assert.Single(zona.Files);
+        Assert.Equal("dos.txt", zona.Files[0].Name);
+        Assert.Equal("uno.txt", Assert.Single(_quitados).Name);
+        Assert.Equal(FileUploadStatus.Pending, zona.Files[0].Status);
+    }
+
+    [Fact]
+    public void Upload_Image_ThumbnailWithDataUrl()
+    {
+        var cut = Render(@<FileDropZone />);
+
+        cut.FindComponent<InputFile>().UploadFiles(Imagen());
+
+        var miniatura = cut.Find("img.p4b-dropzone-thumbnail");
+        Assert.StartsWith("data:image/png;base64,", miniatura.GetAttribute("src"), StringComparison.Ordinal);
+        Assert.Equal("", miniatura.GetAttribute("alt"));
+    }
+
+    [Fact]
+    public void Upload_WithoutThumbnails_FileIcon()
+    {
+        var cut = Render(@<FileDropZone ShowPreviews="false" />);
+
+        cut.FindComponent<InputFile>().UploadFiles(Imagen());
+
+        Assert.Empty(cut.FindAll("img"));
+        Assert.NotNull(cut.Find("span.p4b-dropzone-thumbnail svg"));
+    }
+
+    [Fact]
+    public async Task Upload_InProgress_ProgressAndCancellation()
+    {
+        var espera = new TaskCompletionSource();
+        FileUploadEventArgs? subida = null;
+        async Task SubirLento(FileUploadEventArgs e)
+        {
+            subida = e;
+            e.ReportProgress(40);
+            await espera.Task.WaitAsync(e.CancellationToken);
+        }
+
+        var cut = Render(@<FileDropZone OnUpload="SubirLento" />);
+        cut.FindComponent<InputFile>().UploadFiles(Texto("lento.txt"));
+
+        var progreso = cut.Find("progress.p4b-dropzone-progress");
+        Assert.Equal("40", progreso.GetAttribute("value"));
+        Assert.Equal("100", progreso.GetAttribute("max"));
+        progreso.ShouldHaveAria("label", "Progreso de lento.txt");
+        var cancelar = cut.Find("li button").ShouldHaveAria("label", "Cancelar la subida de lento.txt");
+
+        await cut.InvokeAsync(() => cancelar.Click());
+
+        cut.WaitForAssertion(() => Assert.Equal(FileUploadStatus.Canceled, cut.FindComponent<FileDropZone>().Instance.Files[0].Status));
+        Assert.True(subida!.CancellationToken.IsCancellationRequested);
+        Assert.Equal("Subida cancelada.", cut.Find("[role=alert]").TextContent);
+        Assert.Empty(cut.FindAll("progress"));
+    }
+
+    [Fact]
+    public void Upload_FailingHandler_FailedFileWithGenericMessage()
+    {
+        Task Falla(FileUploadEventArgs e) => throw new IOException("ruta interna del servidor");
+
+        var cut = Render(@<FileDropZone OnUpload="Falla" />);
+        cut.FindComponent<InputFile>().UploadFiles(Texto("a.txt"));
+
+        var item = cut.FindComponent<FileDropZone>().Instance.Files[0];
+        Assert.Equal(FileUploadStatus.Failed, item.Status);
+        Assert.Equal("No se ha podido subir el fichero.", item.Error);
+        Assert.DoesNotContain("ruta interna", cut.Markup, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Upload_Fail_FailedFileWithGivenMessage()
+    {
+        Task Rechaza(FileUploadEventArgs e)
+        {
+            e.Fail("El servidor no lo acepta.");
+            return Task.CompletedTask;
+        }
+
+        var cut = Render(@<FileDropZone OnUpload="Rechaza" />);
+        cut.FindComponent<InputFile>().UploadFiles(Texto("a.txt"));
+
+        Assert.Equal("El servidor no lo acepta.", cut.Find("[role=alert]").TextContent);
+        Assert.Equal(FileUploadStatus.Failed, cut.FindComponent<FileDropZone>().Instance.Files[0].Status);
+    }
+
+    [Fact]
+    public async Task CopyToAsync_CopiesContentAndReportsProgress()
+    {
+        var destino = new MemoryStream();
+        async Task Copiar(FileUploadEventArgs e) => await e.CopyToAsync(destino, bufferSize: 1024);
+
+        var cut = Render(@<FileDropZone OnUpload="Copiar" />);
+        await cut.InvokeAsync(() => cut.FindComponent<InputFile>().UploadFiles(Texto("datos.txt", new string('z', 5000))));
+
+        cut.WaitForAssertion(() => Assert.Equal(FileUploadStatus.Completed, cut.FindComponent<FileDropZone>().Instance.Files[0].Status));
+        Assert.Equal(5000, destino.Length);
+        Assert.Equal(100, cut.FindComponent<FileDropZone>().Instance.Files[0].Progress);
+    }
+
+    [Fact]
+    public async Task WithoutAutoUpload_UploadsWithUploadAsync()
+    {
+        var cut = Render(@<FileDropZone Multiple="true" AutoUpload="false" OnUpload="Subir" />);
+        cut.FindComponent<InputFile>().UploadFiles(Texto("a.txt"), Texto("b.txt"));
+        Assert.Empty(_subidas);
+        var zona = cut.FindComponent<FileDropZone>().Instance;
+        Assert.All(zona.Files, f => Assert.Equal(FileUploadStatus.Pending, f.Status));
+
+        await cut.InvokeAsync(zona.UploadAsync);
+
+        Assert.Equal(2, _subidas.Count);
+        Assert.All(zona.Files, f => Assert.Equal(FileUploadStatus.Completed, f.Status));
+    }
+
+    [Fact]
+    public async Task Remove_ButtonAndClearAsync_RemoveFilesAndNotify()
+    {
+        var cut = Render(@<FileDropZone Multiple="true" OnFileRemoved="f => _quitados.Add(f)" />);
+        cut.FindComponent<InputFile>().UploadFiles(Texto("a.txt"), Texto("b.txt"), Texto("c.txt"));
+
+        cut.Find("button[aria-label='Quitar b.txt']").Click();
+
+        Assert.Equal(new[] { "a.txt", "c.txt" }, cut.FindAll("li .h6").Select(n => n.TextContent));
+        Assert.Equal("b.txt", Assert.Single(_quitados).Name);
+
+        await cut.InvokeAsync(cut.FindComponent<FileDropZone>().Instance.ClearAsync);
+
+        Assert.Empty(cut.FindAll("li"));
+        Assert.Equal(3, _quitados.Count);
+    }
+
+    [Fact]
+    public void Form_BindValue_AcceptedListAndValidation()
+    {
+        var cut = Render(@<EditForm Model="_modelo">
+                            <DataAnnotationsValidator />
+                            <FormField Label="Adjuntos" InputId="adjuntos" Help="PDF o imágenes.">
+                              <FileDropZone @bind-Value="_modelo.Adjuntos" Multiple="true" Accept=".txt" />
+                            </FormField>
+                          </EditForm>);
+
+        cut.Find("form").Submit();
+        Assert.Equal("Adjunta un fichero.", cut.Find("#adjuntos-error").TextContent);
+        var input = cut.Find("input#adjuntos");
+        input.ShouldHaveAria("invalid", "true").ShouldHaveAria("describedby", "adjuntos-help adjuntos-error");
+
+        cut.FindComponent<InputFile>().UploadFiles(Texto("a.txt"), Imagen());
+
+        Assert.Equal("a.txt", Assert.Single(_modelo.Adjuntos!).Name);
+        Assert.Empty(cut.FindAll("#adjuntos-error"));
+        Assert.Null(cut.Find("input#adjuntos").GetAttribute("aria-invalid"));
+    }
+
+    [Fact]
+    public void Render_ImageVariant_WithoutImageShowsMessage()
+    {
+        var cut = Render(@<FileDropZone Variant="FileDropZoneVariant.Image" Accept="image/*" />);
+
+        cut.Find(".p4b-dropzone").ShouldHaveClasses("p4b-dropzone-image");
+        Assert.NotNull(cut.Find(".p4b-dropzone-message input[type=file]"));
+        Assert.Empty(cut.FindAll("img"));
+    }
+
+    [Fact]
+    public void Upload_ImageVariant_ImageFillsZoneWithChangeAndRemove()
+    {
+        var cut = Render(@<FileDropZone Variant="FileDropZoneVariant.Image" Accept="image/*" OnFileRemoved="f => _quitados.Add(f)" />);
+
+        cut.FindComponent<InputFile>().UploadFiles(Imagen("perfil.png"));
+
+        Assert.Empty(cut.FindAll(".p4b-dropzone-message"));
+        Assert.Empty(cut.FindAll("ul"));
+        var marco = cut.Find(".p4b-dropzone-image-frame");
+        var imagen = marco.QuerySelector("img")!;
+        Assert.Equal("perfil.png", imagen.GetAttribute("alt"));
+        imagen.ShouldHaveClasses("object-fit-cover");
+        var cambiar = marco.QuerySelector("span.btn")!;
+        cambiar.ShouldHaveAria("hidden", "true").ShouldHaveClasses("start-0");
+        Assert.Contains("Cambiar imagen", cambiar.TextContent, StringComparison.Ordinal);
+        marco.QuerySelector("input[type=file]")!.ShouldHaveAria("label", "Cambiar imagen");
+
+        cut.Find("button[aria-label='Quitar perfil.png']").Click();
+
+        Assert.Single(_quitados);
+        Assert.NotNull(cut.Find(".p4b-dropzone-message"));
+    }
+
+    [Fact]
+    public void Render_Disabled_ZoneAndButtonsDisabled()
+    {
+        var cut = Render(@<FileDropZone Disabled="true" Multiple="true" />);
+
+        cut.Find(".p4b-dropzone").ShouldHaveClasses("p4b-dropzone-disabled");
+        Assert.True(cut.Find("input[type=file]").HasAttribute("disabled"));
+        cut.Find(".p4b-dropzone").DragEnter();
+        cut.Find(".p4b-dropzone").ShouldNotHaveClasses("p4b-dropzone-drag-over");
+    }
+
+    [Fact]
+    public void Render_StaticSsr_PlainInputFileWithName()
+    {
+        UsarStaticSsr();
+
+        var cut = Render(@<FileDropZone Name="adjuntos" Id="zona" Multiple="true" Accept=".pdf" Class="mb-2" />);
+
+        var input = cut.Find("input[type=file]");
+        Assert.Equal("adjuntos", input.GetAttribute("name"));
+        Assert.Equal("zona-input", input.Id);
+        Assert.True(input.HasAttribute("multiple"));
+        Assert.Equal(".pdf", input.GetAttribute("accept"));
+        input.ShouldHaveClasses("form-control", "mb-2").ShouldHaveNoDuplicateClasses();
+        Assert.Empty(cut.FindAll(".p4b-dropzone"));
+        Assert.Empty(JSInterop.Invocations);
+    }
+
+    [Fact]
+    public void Render_Prerender_ZoneAsInInteractive()
+    {
+        UsarPrerender();
+
+        var cut = Render<ContenedorDePrueba>(p => p
+            .SetAssignedRenderMode(RenderMode.InteractiveServer)
+            .Add(x => x.ChildContent, @<FileDropZone />));
+
+        Assert.NotNull(cut.Find(".p4b-dropzone .p4b-dropzone-message input[type=file]"));
+    }
+
+    [Fact]
+    public void Dispose_WithUploadInProgress_CancelsIt()
+    {
+        var token = CancellationToken.None;
+        async Task SubirLento(FileUploadEventArgs e)
+        {
+            token = e.CancellationToken;
+            await Task.Delay(Timeout.Infinite, e.CancellationToken);
+        }
+
+        var cut = Render<ContenedorDePrueba>(p => p.Add(x => x.ChildContent, @<FileDropZone OnUpload="SubirLento" />));
+        cut.FindComponent<InputFile>().UploadFiles(Texto("a.txt"));
+        Assert.False(token.IsCancellationRequested);
+
+        cut.Render(p => p.Add(x => x.ChildContent, (RenderFragment)(_ => { })));
+
+        Assert.True(token.IsCancellationRequested);
+    }
+
+    [Theory]
+    [InlineData("foto.png", "image/png", "image/*", true)]
+    [InlineData("foto.png", "image/png", ".jpg, .PNG", true)]
+    [InlineData("doc.pdf", "application/pdf", "application/pdf", true)]
+    [InlineData("doc.pdf", "application/pdf", "image/*,.txt", false)]
+    [InlineData("doc.pdf", "", "", true)]
+    public void IsAccepted_ByAccept(string nombre, string tipo, string accept, bool esperado)
+    {
+        var fichero = new FicheroDePrueba(nombre, tipo);
+        Assert.Equal(esperado, FileDropZone.IsAccepted(fichero, accept));
+    }
+
+    private sealed class FicheroDePrueba(string name, string contentType) : IBrowserFile
+    {
+        public string Name => name;
+        public DateTimeOffset LastModified => DateTimeOffset.MinValue;
+        public long Size => 1;
+        public string ContentType => contentType;
+        public Stream OpenReadStream(long maxAllowedSize = 512000, CancellationToken cancellationToken = default) => new MemoryStream([1]);
+    }
+}
