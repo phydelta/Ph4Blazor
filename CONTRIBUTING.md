@@ -56,8 +56,8 @@ In short:
    `chore/...`.
 2. Add or update tests and, when it applies, the demo page of the component.
 3. Make sure `sh ci/build-y-test.sh` passes.
-4. Open the pull request against `main` and fill in the template. The **CI** check must be green; pull requests are
-   merged with squash.
+4. Open the pull request against `main` and fill in the template. The **CI** and **CodeQL** checks must be green;
+   pull requests are merged with squash.
 
 Issues, commits and pull requests are written in English.
 

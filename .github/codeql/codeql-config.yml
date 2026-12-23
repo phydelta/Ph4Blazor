@@ -1,0 +1,11 @@
+# CodeQL configuration, used by .github/workflows/codeql.yml.
+name: Ph4Blazor
+
+queries:
+  - uses: security-and-quality
+
+# Third-party code copied unmodified (scripts/actualizar-*.mjs): its problems are fixed by updating the library, and
+# most of it is minified.
+paths-ignore:
+  - '**/wwwroot/vendor/**'
+  - 'samples/Phydelta.Ph4Blazor.Demo/wwwroot/lib/**'

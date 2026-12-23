@@ -1,80 +1,155 @@
 # Ph4Blazor
 
-Library of native **Blazor** components (Bootstrap 5.3) with **styling separated from behavior**: the components do not
-include CSS, and the look comes from an interchangeable theme package. There are two themes: the **Phoenix theme**
-(`Phydelta.Ph4Blazor.Themes.Phoenix`) and the **Bootstrap theme** (`Phydelta.Ph4Blazor.Themes.Bootstrap`).
+[![CI](https://github.com/phydelta/Ph4Blazor/actions/workflows/ci.yml/badge.svg)](https://github.com/phydelta/Ph4Blazor/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/phydelta/Ph4Blazor/actions/workflows/codeql.yml/badge.svg)](https://github.com/phydelta/Ph4Blazor/actions/workflows/codeql.yml)
+[![NuGet](https://img.shields.io/nuget/v/Phydelta.Ph4Blazor)](https://www.nuget.org/packages/Phydelta.Ph4Blazor)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.txt)
 
-See the [architecture decisions](docs/decisions/README.md) and the [CHANGELOG](CHANGELOG.md).
+Native **Blazor** components for **Bootstrap 5.3**, with the look kept apart from the behavior: the components ship no
+theme CSS, and an interchangeable theme package decides how they look.
 
-> **New names.** Since 1.0.0 the packages, assemblies and namespaces are called `Phydelta.Ph4Blazor[.X]`
-> ([ADR-015](docs/decisions/ADR-015-license-and-publishing.md)); before that, `Ph4Blazor[.X]`
-> ([ADR-014](docs/decisions/ADR-014-rebranding-ph4blazor.md)). The equivalences are listed in the [CHANGELOG](CHANGELOG.md).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.webp">
+  <img src="docs/images/dashboard-light.webp" alt="E-commerce dashboard of the demo, built with Ph4Blazor components">
+</picture>
 
-## Installation
+## Features
 
-The public packages are on [nuget.org](https://www.nuget.org/packages?q=Phydelta.Ph4Blazor) (MIT license):
+- **Every render mode.** Static SSR, Interactive Server, Interactive WebAssembly and Auto, with and without
+  prerendering. The components never set `@rendermode`, and what each one does without interactivity is
+  [documented](docs/render-modes.md).
+- **Two themes, or your own.** Plain Bootstrap or the Phoenix theme, both with light and dark mode and RTL. The CSS
+  classes come from an `IStyleProvider` that you can override.
+- **No `bootstrap.js`.** The behavior is written in C#, with small JavaScript modules loaded when they are needed.
+- **Strict CSP.** Works without `'unsafe-inline'` or `'unsafe-eval'` in `script-src` ([recommended policy](docs/csp.md)).
+- **Trimming and AOT.** The packages are marked as trimmable and AOT compatible.
+- **Localized.** Built-in texts in English and Spanish, replaceable by [your own](docs/localization.md).
+
+## Getting started
+
+> **nuget.org has version 1.x, and `main` holds the next major version**, which renames part of the public API. The
+> steps below work with both, but the rest of the documentation describes `main`. The [changelog](CHANGELOG.md) lists
+> the names that change.
+
+Requires .NET 11. Install the components and a theme:
 
 ```sh
 dotnet add package Phydelta.Ph4Blazor
 dotnet add package Phydelta.Ph4Blazor.Themes.Bootstrap
 ```
 
+Register them in `Program.cs` (also in the one of the WebAssembly client, if there is one):
+
+```csharp
+using Phydelta.Ph4Blazor;
+using Phydelta.Ph4Blazor.Themes.Bootstrap;
+
+builder.Services.AddPh4Blazor().AddBootstrapTheme();
+```
+
+Add the namespaces to `_Imports.razor`:
+
+```razor
+@using Phydelta.Ph4Blazor
+@using Phydelta.Ph4Blazor.Themes.Bootstrap
+```
+
+And the theme to the `<head>` of `App.razor`, before your own stylesheets:
+
+```razor
+<ThemeHead />
+```
+
+Then use the components:
+
+```razor
+@page "/people"
+@rendermode InteractiveServer
+
+<Alert Color="Color.Info">Clicked @_count times.</Alert>
+<Button Color="Color.Primary" OnClick="() => _count++">Click me</Button>
+
+<DataTable Items="_people" PageSize="10" ShowSearch="true" Hover="true" SortMode="DataTableSortMode.Single">
+  <PropertyColumn Property="p => p.Name" />
+  <PropertyColumn Property="p => p.Email" />
+</DataTable>
+
+@code {
+    private int _count;
+
+    private readonly Person[] _people =
+    [
+        new("Ada", "ada@example.com"),
+        new("Grace", "grace@example.com"),
+    ];
+
+    private sealed record Person(string Name, string Email);
+}
+```
+
+To keep the user's theme choice in the prerendered HTML, see the
+[Bootstrap theme](src/Phydelta.Ph4Blazor.Themes.Bootstrap/README.md).
+
 ## Packages
 
-| Package | Contents | Where |
-|---|---|---|
-| `Phydelta.Ph4Blazor` | Components, layout, forms, tables and services (no theme CSS) | nuget.org |
-| `Phydelta.Ph4Blazor.Icons` | `Icon` component, Feather (SVG) and FontAwesome (webfont) | nuget.org |
-| `Phydelta.Ph4Blazor.Themes.Phoenix` | Phoenix theme: compiled CSS (light/dark, RTL), `AddPhoenixTheme()`, `<ThemeHead />`, Nunito Sans font, logo and avatars | nuget.org (with the next version) |
-| `Phydelta.Ph4Blazor.Themes.Bootstrap` | Bootstrap 5.3 unmodified + compat layer | nuget.org |
-| `Phydelta.Ph4Blazor.Charts` | Charts with Apache ECharts | nuget.org |
-| `Phydelta.Ph4Blazor.Integrations.QuickGrid` | `QuickGrid` (Microsoft) and its pagination with the theme's look; sort and page in the URL, also in Static SSR | nuget.org |
-| `Phydelta.Ph4Blazor.Integrations.CodeEditor` | `CodeEditor`: text editor with highlighting (Markdown, YAML, JSON) on bundled CodeMirror 6, autocompletion from C# and diagnostics | nuget.org |
-| `Phydelta.Ph4Blazor.Integrations.Diagrams` | `MermaidDiagram`: Mermaid diagrams (flowchart, sequence, class, state, ER, Gantt…) from their text, with the light/dark theme and the strict CSP without nonce | nuget.org |
-| `Phydelta.Ph4Blazor.Integrations.Calendar` | `EventCalendar`: event calendar with FullCalendar 6 (included in the package) and the theme's look | nuget.org |
-| `Phydelta.Ph4Blazor.Integrations.Gantt` | `GanttChart`: Gantt chart with DHTMLX Gantt Community Edition (MIT, included in the package): hierarchy, milestones, dependencies, scales and drag with cancelable events | nuget.org (with the next version) |
-| `Phydelta.Ph4Blazor.Integrations.Editor` | `TinyMceEditor`: rich text editor with TinyMCE 8 (hosted by the application; GPL or commercial) | nuget.org |
-| `Phydelta.Ph4Blazor.Integrations.Maps` | `LeafletMap`: maps with Leaflet, clusters and a dark filter according to the theme | nuget.org |
+Install only the ones you use. They all share the same version.
 
-## Structure
+| Package | Contents |
+|---|---|
+| [`Phydelta.Ph4Blazor`](src/Phydelta.Ph4Blazor/README.md) | Components, layout, forms, tables and services |
+| [`Phydelta.Ph4Blazor.Themes.Bootstrap`](src/Phydelta.Ph4Blazor.Themes.Bootstrap/README.md) | Unmodified Bootstrap 5.3 plus a compatibility layer |
+| [`Phydelta.Ph4Blazor.Themes.Phoenix`](src/Phydelta.Ph4Blazor.Themes.Phoenix/README.md) * | The Phoenix theme: its own palette, font, logo and avatars |
+| [`Phydelta.Ph4Blazor.Icons`](src/Phydelta.Ph4Blazor.Icons/README.md) | `Icon`: Feather (SVG) and Font Awesome Free (webfont) |
+| [`Phydelta.Ph4Blazor.Charts`](src/Phydelta.Ph4Blazor.Charts/README.md) | `EChart`: charts with Apache ECharts |
+| [`Phydelta.Ph4Blazor.Integrations.Calendar`](src/Phydelta.Ph4Blazor.Integrations.Calendar/README.md) | `EventCalendar`: event calendar with FullCalendar |
+| [`Phydelta.Ph4Blazor.Integrations.CodeEditor`](src/Phydelta.Ph4Blazor.Integrations.CodeEditor/README.md) | `CodeEditor`: Markdown, YAML and JSON editor with CodeMirror |
+| [`Phydelta.Ph4Blazor.Integrations.Diagrams`](src/Phydelta.Ph4Blazor.Integrations.Diagrams/README.md) | `MermaidDiagram`: diagrams from Mermaid text |
+| [`Phydelta.Ph4Blazor.Integrations.Editor`](src/Phydelta.Ph4Blazor.Integrations.Editor/README.md) | `TinyMceEditor`: rich text with TinyMCE, which your application hosts (GPL or commercial license) |
+| [`Phydelta.Ph4Blazor.Integrations.Gantt`](src/Phydelta.Ph4Blazor.Integrations.Gantt/README.md) * | `GanttChart`: Gantt chart with DHTMLX Gantt Community Edition |
+| [`Phydelta.Ph4Blazor.Integrations.Maps`](src/Phydelta.Ph4Blazor.Integrations.Maps/README.md) | `LeafletMap`: maps with Leaflet |
+| [`Phydelta.Ph4Blazor.Integrations.QuickGrid`](src/Phydelta.Ph4Blazor.Integrations.QuickGrid/README.md) * | Microsoft's `QuickGrid` with the look of the theme |
 
-- `Ph4Blazor.slnx` — solution; `src/` (packable libraries), `tests/` and `samples/`.
-- `Directory.Build.props` — single version (`<Version>`) and common options (nullable, warnings as errors, XML
-  documentation, deterministic build); `src/Directory.Build.props` adds the NuGet metadata, the `.snupkg` and
-  `IsTrimmable`/`IsAotCompatible`.
-- `Directory.Packages.props` — centrally managed package versions. `global.json` pins the SDK to 11.0.x.
-- `docs/` — [work plan](docs/migration-plan.md), [architecture decisions](docs/decisions/README.md),
-  [workflow](docs/workflow.md), [DEV environment in Docker](docs/docker.md),
-  [Content Security Policy](docs/csp.md) and [migration guide from the Phoenix theme HTML](docs/migrating-from-phoenix.md).
-- `.github/workflows/` — CI (PR) and Release (`v*` tags → nuget.org with Trusted Publishing + GitHub release).
-- [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) — how to contribute and how to report vulnerabilities.
-- `ci/`, `scripts/` — scripts used by the workflows and for repository configuration.
-
-## Build
-
-Requires the .NET 11 SDK.
-
-```sh
-sh ci/build-y-test.sh   # restore, build, test and pack (packages in artifacts/nupkg)
-```
+\* Not on nuget.org yet: it will be published with the next version.
 
 ## Demo
 
-`samples/Phydelta.Ph4Blazor.Demo` (server) + `samples/Phydelta.Ph4Blazor.Demo.Client` (WebAssembly) is a Blazor Web
-App that serves as living documentation and as a test bench for the render modes: Static SSR by default, and a
-selector in the header that switches between Static SSR, Server, WebAssembly and Auto (no page sets `@rendermode`;
-see `docs/render-modes.md`).
-It references the library and theme projects (not the packages) and is not packed.
+The demo shows the components with their code, and lets you switch theme, language and render mode. It is not hosted
+online; run it with the .NET 11 SDK and Node.js, or with Docker:
 
 ```sh
-dotnet run --project samples/Phydelta.Ph4Blazor.Demo        # http://localhost:5041
-dotnet watch --project samples/Phydelta.Ph4Blazor.Demo      # with hot reload
-docker compose up -d --build                            # DEV environment in Docker Desktop → http://localhost:5080
+dotnet run --project samples/Phydelta.Ph4Blazor.Demo   # http://localhost:5041
+docker compose up -d --build                           # http://localhost:5080
 ```
 
-Manual tests are done in the Docker DEV environment: see [docs/docker.md](docs/docker.md).
+| Kanban board | Gantt chart |
+|---|---|
+| ![Kanban board with cards in four columns](docs/images/kanban.webp) | ![Gantt chart with dependencies between tasks](docs/images/gantt.webp) |
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [Render modes](docs/render-modes.md) | What each component does in each render mode |
+| [Theme](docs/theme.md) and [styles](docs/styles.md) | Light and dark mode, RTL, preferences and customization |
+| [Forms](docs/forms.md) and [tables](docs/tables.md) | Inputs, validation, `DataTable` and QuickGrid |
+| [Localization](docs/localization.md) | Languages and how to replace the texts |
+| [Content Security Policy](docs/csp.md) | Recommended policy and how to apply it |
+| [Migrating from the Phoenix theme HTML](docs/migrating-from-phoenix.md) | From the template's markup to components |
+| [Architecture decisions](docs/decisions/README.md) | Why the library is the way it is |
+| [Changelog](CHANGELOG.md) | Release history and migration guides |
+
+## Contributing
+
+Issues and pull requests are welcome: start with [CONTRIBUTING.md](CONTRIBUTING.md). To build, test and pack everything
+as CI does (.NET 11 SDK and Node.js):
+
+```sh
+sh ci/build-y-test.sh
+```
+
+Report vulnerabilities in private, as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
-[MIT](LICENSE.txt), Copyright (c) 2026 Phydelta LTD, including the Phoenix theme, rewritten from scratch in #119 (ADR-019).
-Each package lists the third-party material it includes in its `THIRD-PARTY-NOTICES.md`.
+[MIT](LICENSE.txt), Copyright (c) 2026 Phydelta LTD. Each package lists the third-party material it includes in its
+`THIRD-PARTY-NOTICES.md`.

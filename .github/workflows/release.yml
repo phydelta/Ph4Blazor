@@ -1,8 +1,10 @@
 # Release (docs/workflow.md). Pushing an annotated tag vX.Y.Z[-pre]:
 #   1. checks that it matches <Version> in Directory.Build.props and that its commit is on main;
 #   2. builds, tests and packs like CI and audits the public packages;
-#   3. publishes the packages listed in ci/paquetes-publicos.txt to nuget.org with Trusted Publishing (OIDC, no API key);
-#   4. creates (or updates) the GitHub release with the tag message as notes and the packages attached.
+#   3. attests the build provenance of the packages (gh attestation verify);
+#   4. publishes the packages listed in ci/paquetes-publicos.txt to nuget.org with Trusted Publishing (OIDC, no API key);
+#   5. creates (or updates) the GitHub release with the tag message as notes and the packages attached.
+# The "nuget.org" environment has a required reviewer: the job waits for approval before it starts.
 # It can be re-run: nuget.org pushes use --skip-duplicate and the release assets are replaced.
 #
 # Trusted Publishing: nuget.org needs a policy for this repository, workflow file release.yml and environment
@@ -16,6 +18,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -24,7 +30,8 @@ jobs:
     environment: nuget.org
     permissions:
       contents: write   # create the GitHub release
-      id-token: write   # OIDC token for NuGet Trusted Publishing
+      id-token: write   # OIDC token for NuGet Trusted Publishing and the attestation
+      attestations: write   # build provenance attestation
     env:
       DOTNET_NOLOGO: "1"
       DOTNET_CLI_TELEMETRY_OPTOUT: "1"
@@ -54,9 +61,17 @@ jobs:
       - name: Audit the public packages
         run: sh ci/auditar-paquetes.sh
 
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            artifacts/nupkg/*.nupkg
+            artifacts/nupkg/*.snupkg
+
       - name: Log in to nuget.org (Trusted Publishing)
         id: nuget-login
-        uses: NuGet/login@v1
+        # Third-party action that handles the publishing key: pinned to a commit (Dependabot updates it).
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
         with:
           user: ${{ vars.NUGET_USER }}
 

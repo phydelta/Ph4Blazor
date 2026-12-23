@@ -178,6 +178,9 @@ which had no effect since `phoenix-apps.css` stopped existing.
 
 ### Changed
 
+- Repository security: CodeQL analysis (C#, JavaScript and workflows), Dependabot, `CODEOWNERS`, protected release tags
+  and approval before publishing. From the next release, the packages attached to the GitHub release carry a build
+  provenance attestation. README rewritten.
 - GitHub Actions workflows on the Node.js 24 versions of the actions: `actions/checkout@v7` and
   `actions/upload-artifact@v7` (`NuGet/login@v1` already runs on Node.js 24).
 - **The repository moves to GitHub** (#121, ADR-021): `phydelta/Ph4Blazor` becomes the main repository (issues,

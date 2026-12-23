@@ -10,7 +10,7 @@ overrides it. The code and process rules are in `docs/` (start with `docs/workfl
 - **Language**: code, comments, docs, issues, commits and pull requests in English.
 - **Branches**: `feature/<issue>-<description>` (without `issue-`), `fix/<issue>-...`, `chore/...` and `docs/...`
   (`docs/workflow.md`). There are no `release/*` branches: versions are published with tags on `main`.
-- **Pull requests**: squash merge with the `build-and-test` check green and the template
+- **Pull requests**: squash merge with the `build-and-test` and CodeQL (`Analyze (...)`) checks green and the template
   `.github/pull_request_template.md`. `Closes #N` closes the issue on merge.
 - **Tests before the pull request**: `tests/Phydelta.Ph4Blazor.Tests` in full and the demo's `Http/` tests:
   `dotnet test --project tests/Phydelta.Ph4Blazor.Demo.Tests -- --filter-namespace Phydelta.Ph4Blazor.Demo.Tests.Http`.

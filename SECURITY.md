@@ -20,3 +20,13 @@ Report them privately through GitHub: open the repository's **Security** tab and
 You should receive an answer within a few working days. Once the problem is confirmed, a fix is prepared in a
 private advisory and published in a new release; the advisory is then made public and credits the reporter unless
 they prefer otherwise.
+
+## How the project is protected
+
+- CodeQL analyses the C#, JavaScript and workflow code on every pull request and weekly.
+- Dependabot watches the NuGet, npm and GitHub Actions dependencies, and secret scanning blocks pushes with secrets.
+  The JavaScript libraries bundled in the packages (listed in each `THIRD-PARTY-NOTICES.md`) are updated by hand: please
+  report it if one of them has a known vulnerability.
+- From the first release made on GitHub, packages are built by GitHub Actions and published on nuget.org with Trusted
+  Publishing (no stored API key), and the ones attached to the GitHub release carry a build provenance attestation:
+  `gh attestation verify <package>.nupkg --repo phydelta/Ph4Blazor`.
