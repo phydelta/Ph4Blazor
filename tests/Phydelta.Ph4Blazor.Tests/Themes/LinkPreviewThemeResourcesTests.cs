@@ -15,7 +15,7 @@ public class LinkPreviewThemeResourcesTests
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }
@@ -26,8 +26,8 @@ public class LinkPreviewThemeResourcesTests
 
     public static TheoryData<string, string> Hojas => new()
     {
-        { Path.Combine("src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "ph4blazor.css"), nameof(PhoenixStyleProvider) },
-        { Path.Combine("src", "Phydelta.Ph4Blazor.Themes.Bootstrap", "wwwroot", "css", "ph4blazor-compat.css"), nameof(Bootstrap5StyleProvider) },
+        { Path.Join("src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "ph4blazor.css"), nameof(PhoenixStyleProvider) },
+        { Path.Join("src", "Phydelta.Ph4Blazor.Themes.Bootstrap", "wwwroot", "css", "ph4blazor-compat.css"), nameof(Bootstrap5StyleProvider) },
     };
 
     [Theory]
@@ -35,7 +35,7 @@ public class LinkPreviewThemeResourcesTests
     public void Sheet_LinkPreviewRules_AreDefined(string hoja, string proveedor)
     {
         IStyleProvider p = proveedor == nameof(PhoenixStyleProvider) ? new PhoenixStyleProvider() : new Bootstrap5StyleProvider();
-        var css = File.ReadAllText(Path.Combine(Raiz, hoja));
+        var css = File.ReadAllText(Path.Join(Raiz, hoja));
         var inicio = css.IndexOf("LinkPreview (#107)", StringComparison.Ordinal);
         // Up to the section of the next component (its header comment carries "(#N)"), if there is one.
         var siguiente = System.Text.RegularExpressions.Regex.Match(css[(inicio + 1)..], @"/\*[^*]*?\(#\d+\)");

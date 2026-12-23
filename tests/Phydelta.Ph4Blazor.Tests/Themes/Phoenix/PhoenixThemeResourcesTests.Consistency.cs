@@ -11,7 +11,7 @@ namespace Phydelta.Ph4Blazor.Tests.Themes.Phoenix;
 /// </summary>
 public partial class PhoenixThemeResourcesTests
 {
-    private static string HojaCompiladaRtl => Path.Combine(Path.GetDirectoryName(HojaCompilada)!, "phoenix.rtl.css");
+    private static string HojaCompiladaRtl => Path.Join(Path.GetDirectoryName(HojaCompilada)!, "phoenix.rtl.css");
 
     // Hook classes that the provider emits without a rule in phoenix.css or ph4blazor.css. Each one with its reason.
     private static readonly HashSet<string> ClasesSinEstilo = new(StringComparer.Ordinal)
@@ -89,7 +89,7 @@ public partial class PhoenixThemeResourcesTests
         IEnumerable<object?[]> acumulado = [Array.Empty<object?>()];
         foreach (var opciones in valores)
         {
-            acumulado = acumulado.SelectMany(prefijo => opciones.Select(o => (object?[])[.. prefijo, o]));
+            acumulado = acumulado.SelectMany(prefijo => opciones.Select(o => prefijo.Append(o).ToArray()));
         }
 
         return acumulado;

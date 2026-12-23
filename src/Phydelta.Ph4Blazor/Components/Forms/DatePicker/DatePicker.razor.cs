@@ -187,9 +187,11 @@ public partial class DatePicker<TValue>
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (InvalidOperationException)
         {
+            // JavaScript is not available yet (prerendering).
         }
     }
 
@@ -292,7 +294,7 @@ public partial class DatePicker<TValue>
                 return true;
             }
 
-            validationErrorMessage = string.Format(Culture, ParsingErrorMessage ?? GetText(ParsingKey), nombre);
+            validationErrorMessage = FormatTextOr(ParsingErrorMessage, ParsingKey, nombre);
             return false;
         }
 
@@ -303,7 +305,7 @@ public partial class DatePicker<TValue>
             {
                 if (!TryParseDateTime(value, out var conFecha))
                 {
-                    validationErrorMessage = string.Format(Culture, ParsingErrorMessage ?? GetText(ParsingKey), nombre);
+                    validationErrorMessage = FormatTextOr(ParsingErrorMessage, ParsingKey, nombre);
                     return false;
                 }
 
@@ -316,7 +318,7 @@ public partial class DatePicker<TValue>
         {
             if (!TryParseDateTime(value, out fecha))
             {
-                validationErrorMessage = string.Format(Culture, ParsingErrorMessage ?? GetText(ParsingKey), nombre);
+                validationErrorMessage = FormatTextOr(ParsingErrorMessage, ParsingKey, nombre);
                 return false;
             }
 
@@ -327,7 +329,7 @@ public partial class DatePicker<TValue>
 
             if (IsUnavailable(DateOnly.FromDateTime(fecha)))
             {
-                validationErrorMessage = string.Format(Culture, UnavailableErrorMessage ?? GetText(Ph4TextKeys.ValidationDateUnavailable), nombre);
+                validationErrorMessage = FormatTextOr(UnavailableErrorMessage, Ph4TextKeys.ValidationDateUnavailable, nombre);
                 return false;
             }
         }

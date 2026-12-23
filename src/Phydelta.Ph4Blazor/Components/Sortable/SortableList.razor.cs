@@ -63,7 +63,7 @@ public partial class SortableList<TItem> : Ph4ComponentBase, ISortableList, IAsy
     private string? _announcement;
     private int? _focusIndex;
     private bool _focusGrabbed;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     [Inject] private IJSRuntime JS { get; set; } = default!;
 
@@ -531,9 +531,11 @@ public partial class SortableList<TItem> : Ph4ComponentBase, ISortableList, IAsy
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
@@ -554,12 +556,15 @@ public partial class SortableList<TItem> : Ph4ComponentBase, ISortableList, IAsy
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
+            // The browser rejected the call: the component keeps its state.
         }
     }
 
@@ -604,9 +609,11 @@ public partial class SortableList<TItem> : Ph4ComponentBase, ISortableList, IAsy
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
+            // The browser side is already gone: nothing to release.
         }
 
         _callbacks?.Dispose();

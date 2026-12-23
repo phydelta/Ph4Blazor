@@ -59,9 +59,11 @@ internal sealed class MotionJsModule(IJSRuntime js) : IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
     }
 }

@@ -18,7 +18,7 @@ public partial class DiffsResourcesTests
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }
@@ -27,7 +27,7 @@ public partial class DiffsResourcesTests
         throw new InvalidOperationException("No se encuentra la raíz del repositorio (Ph4Blazor.slnx).");
     }
 
-    private static string RecursoBootstrap(string ruta) => File.ReadAllText(Path.Combine(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Bootstrap",
+    private static string RecursoBootstrap(string ruta) => File.ReadAllText(Path.Join(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Bootstrap",
         "wwwroot", ruta[BootstrapThemeAssets.BasePath.Length..].Replace('/', Path.DirectorySeparatorChar)));
 
     private static string SinComentarios(string css) => Comentario().Replace(css, "");
@@ -94,7 +94,7 @@ public partial class DiffsResourcesTests
     [Fact]
     public void Phoenix_OwnClasses_AreInCompiledSheet()
     {
-        var css = Path.Combine(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "phoenix.css");
+        var css = Path.Join(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "phoenix.css");
         Assert.SkipUnless(File.Exists(css), "phoenix.css no está compilado.");
         var definidas = Definidas(File.ReadAllText(css));
 

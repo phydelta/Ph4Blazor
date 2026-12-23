@@ -67,8 +67,8 @@ public partial class TablasQuickGrid
     private Task RefrescarRemotoAsync() => gridRemoto?.RefreshDataAsync() ?? Task.CompletedTask;
 
     private static int Puesto(Medallero medallero) =>
-        DatosDeQuickGrid.Medalleros.Count(m => m.Oros > medallero.Oros
-            || (m.Oros == medallero.Oros && (m.Platas > medallero.Platas || (m.Platas == medallero.Platas && m.Bronces > medallero.Bronces)))) + 1;
+        DatosDeQuickGrid.Medalleros.Count(m =>
+            (m.Oros, m.Platas, m.Bronces).CompareTo((medallero.Oros, medallero.Platas, medallero.Bronces)) > 0) + 1;
 
     private static int Edad(DateOnly nacimiento)
     {

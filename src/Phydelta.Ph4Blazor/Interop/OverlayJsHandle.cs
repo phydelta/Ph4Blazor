@@ -14,7 +14,7 @@ internal sealed class OverlayJsHandle(IJSObjectReference reference) : IAsyncDisp
     internal const string UpdateFunction = "update";
     internal const string SetFunction = "set";
 
-    private bool _disposed;
+    private volatile bool _disposed;
 
     /// <summary>Recalculates the position with new options (only for handles of <see cref="OverlayJsModule.PositionAsync"/>).</summary>
     public async ValueTask UpdateAsync(FloatingOptions options)
@@ -31,9 +31,11 @@ internal sealed class OverlayJsHandle(IJSObjectReference reference) : IAsyncDisp
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
     }
 
@@ -55,9 +57,11 @@ internal sealed class OverlayJsHandle(IJSObjectReference reference) : IAsyncDisp
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
     }
 
@@ -81,9 +85,11 @@ internal sealed class OverlayJsHandle(IJSObjectReference reference) : IAsyncDisp
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
     }
 

@@ -62,7 +62,7 @@ public sealed partial class MermaidDiagram : Ph4ComponentBase, IAsyncDisposable
     private DotNetObjectReference<JsCallbacks>? _callbacks;
     private CancellationTokenSource? _debounce;
     private bool _attaching;
-    private bool _disposed;
+    private volatile bool _disposed;
     private bool _themeSubscribed;
     private bool _rendered;
     private bool _copied;
@@ -441,6 +441,7 @@ public sealed partial class MermaidDiagram : Ph4ComponentBase, IAsyncDisposable
         }
         catch (Exception ex) when (ex is JSDisconnectedException or OperationCanceledException or JSException)
         {
+            // There is no page left to talk to, or the browser rejected the call: nothing else to do.
         }
     }
 
@@ -489,6 +490,7 @@ public sealed partial class MermaidDiagram : Ph4ComponentBase, IAsyncDisposable
         }
         catch (Exception ex) when (ex is JSDisconnectedException or OperationCanceledException or JSException)
         {
+            // There is no page left to talk to, or the browser rejected the call: nothing else to do.
         }
     }
 
@@ -501,6 +503,7 @@ public sealed partial class MermaidDiagram : Ph4ComponentBase, IAsyncDisposable
         }
         catch (Exception ex) when (ex is JSDisconnectedException or OperationCanceledException or JSException)
         {
+            // There is no page left to talk to, or the browser rejected the call: nothing else to do.
         }
     }
 

@@ -155,7 +155,7 @@ public class OverlayJsModuleCarouselTests : Ph4BlazorTestContext
     [Fact]
     public void JsModule_InRepository_ExportsCarouselAndScrollspyFunctions()
     {
-        var modulo = File.ReadAllText(Path.Combine(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor", "wwwroot", "js", "overlay.js"));
+        var modulo = File.ReadAllText(Path.Join(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor", "wwwroot", "js", "overlay.js"));
 
         Assert.Contains($"export function {OverlayJsModule.CarouselFunction}(", modulo, StringComparison.Ordinal);
         Assert.Contains($"export function {OverlayJsModule.ScrollSpyFunction}(", modulo, StringComparison.Ordinal);
@@ -170,7 +170,7 @@ public class OverlayJsModuleCarouselTests : Ph4BlazorTestContext
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }

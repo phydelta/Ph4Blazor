@@ -78,7 +78,7 @@ public partial class LinkPreview : Ph4ComponentBase, IAsyncDisposable
     private IJSObjectReference? _module;
     private IJSObjectReference? _handle;
     private DotNetObjectReference<JsCallbacks>? _callbacks;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     [Inject] private IJSRuntime JS { get; set; } = default!;
 
@@ -279,7 +279,8 @@ public partial class LinkPreview : Ph4ComponentBase, IAsyncDisposable
         _state = ShowLoading ? PanelState.Loading : PanelState.Closed;
         StateHasChanged();
 
-        var cts = _pending = new CancellationTokenSource();
+        using var cts = new CancellationTokenSource();
+        _pending = cts;
         RenderFragment? contenido;
         try
         {
@@ -307,8 +308,6 @@ public partial class LinkPreview : Ph4ComponentBase, IAsyncDisposable
             {
                 _pending = null;
             }
-
-            cts.Dispose();
         }
 
         if (cts.IsCancellationRequested || sequence != _sequence || _disposed)
@@ -375,6 +374,7 @@ public partial class LinkPreview : Ph4ComponentBase, IAsyncDisposable
         }
         catch (Exception e) when (e is JSDisconnectedException or OperationCanceledException or JSException)
         {
+            // There is no page left to talk to, or the browser rejected the call: nothing else to do.
         }
     }
 

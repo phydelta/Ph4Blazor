@@ -38,7 +38,7 @@ public partial class TypedText : IAsyncDisposable
     private TypedTextPhase _phase;
     private bool _ready;
     private bool _reducedMotion;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     [Inject] private TimeProvider TimeProvider { get; set; } = default!;
 

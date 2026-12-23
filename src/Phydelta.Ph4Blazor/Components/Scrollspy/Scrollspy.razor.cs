@@ -47,7 +47,7 @@ public partial class Scrollspy : IAsyncDisposable
     private string? _spySignature;
     private string? _spyContainer;
     private bool _attaching;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     [Inject] private IJSRuntime JS { get; set; } = default!;
 

@@ -54,7 +54,7 @@ public partial class Modal : IAsyncDisposable
     private int _level;
     private bool _bouncing;
     private bool _bouncePending;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     private OverlayJsModule? _module;
     private DotNetObjectReference<OverlayCallbacks>? _callbacks;

@@ -116,7 +116,7 @@ public partial class NotificationDropdown
     private string ActionsLabelOrDefault => ActionsLabel ?? GetText(Ph4TextKeys.NotificationsActions);
 
     private string ToggleLabel => UnreadCount > 0
-        ? $"{AriaLabelOrDefault} ({string.Format(Culture, UnreadText ?? GetText(Ph4TextKeys.NotificationsUnread), UnreadCount)})"
+        ? $"{AriaLabelOrDefault} ({FormatTextOr(UnreadText, Ph4TextKeys.NotificationsUnread, UnreadCount)})"
         : AriaLabelOrDefault;
 
     /// <inheritdoc />

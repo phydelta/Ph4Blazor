@@ -50,7 +50,7 @@ public sealed class ValidadorDelRegistro : ComponentBase, IDisposable
 
     private void AlCambiar(object? sender, FieldChangedEventArgs e)
     {
-        if (_contexto!.Model is not Registro registro || e.FieldIdentifier.Model != registro)
+        if (_contexto!.Model is not Registro registro || !ReferenceEquals(e.FieldIdentifier.Model, registro))
         {
             return;
         }

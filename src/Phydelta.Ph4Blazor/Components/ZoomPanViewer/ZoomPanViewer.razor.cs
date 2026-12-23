@@ -67,7 +67,7 @@ public partial class ZoomPanViewer : Ph4ComponentBase, IAsyncDisposable
     private Options? _sent;
     private double _scale = 1;
     private bool _fullscreen;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     [Inject] private IJSRuntime JS { get; set; } = default!;
 
@@ -194,9 +194,11 @@ public partial class ZoomPanViewer : Ph4ComponentBase, IAsyncDisposable
             }
             catch (JSDisconnectedException)
             {
+                // The circuit is closed: there is no page left to talk to.
             }
             catch (OperationCanceledException)
             {
+                // The call was canceled (closing circuit or timeout): nothing else to do.
             }
             catch (JSException)
             {
@@ -238,22 +240,22 @@ public partial class ZoomPanViewer : Ph4ComponentBase, IAsyncDisposable
     /// <inheritdoc />
     protected override async Task OnParametersSetAsync()
     {
-        if (!(MinScale > 0) || double.IsInfinity(MinScale))
+        if (!double.IsFinite(MinScale) || MinScale <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(MinScale), MinScale, "MinScale must be greater than 0.");
         }
 
-        if (!(MaxScale >= MinScale) || double.IsInfinity(MaxScale))
+        if (!double.IsFinite(MaxScale) || MaxScale < MinScale)
         {
             throw new ArgumentOutOfRangeException(nameof(MaxScale), MaxScale, "MaxScale cannot be less than MinScale.");
         }
 
-        if (!(ZoomStep > 1) || double.IsInfinity(ZoomStep))
+        if (!double.IsFinite(ZoomStep) || ZoomStep <= 1)
         {
             throw new ArgumentOutOfRangeException(nameof(ZoomStep), ZoomStep, "ZoomStep must be greater than 1.");
         }
 
-        if (!(PanStep > 0) || double.IsInfinity(PanStep))
+        if (!double.IsFinite(PanStep) || PanStep <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(PanStep), PanStep, "PanStep must be greater than 0.");
         }
@@ -308,9 +310,11 @@ public partial class ZoomPanViewer : Ph4ComponentBase, IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
@@ -328,12 +332,15 @@ public partial class ZoomPanViewer : Ph4ComponentBase, IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
+            // The browser rejected the call: the component keeps its state.
         }
     }
 
@@ -351,12 +358,15 @@ public partial class ZoomPanViewer : Ph4ComponentBase, IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
+            // The browser rejected the call: the component keeps its state.
         }
     }
 
@@ -373,12 +383,15 @@ public partial class ZoomPanViewer : Ph4ComponentBase, IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
+            // The browser rejected the call: the component keeps its state.
         }
     }
 
@@ -446,9 +459,11 @@ public partial class ZoomPanViewer : Ph4ComponentBase, IAsyncDisposable
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
+            // The browser side is already gone: nothing to release.
         }
 
         _callbacks?.Dispose();

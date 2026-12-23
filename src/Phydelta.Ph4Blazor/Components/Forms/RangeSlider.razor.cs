@@ -55,7 +55,7 @@ public partial class RangeSlider<TValue> : IAsyncDisposable
     private IJSObjectReference? _module;
     private IJSObjectReference? _handle;
     private bool _dual;
-    private bool _disposed;
+    private volatile bool _disposed;
     private decimal? _liveLower;
     private decimal? _liveUpper;
     private (decimal?, decimal?) _positioned;
@@ -318,9 +318,11 @@ public partial class RangeSlider<TValue> : IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
@@ -357,9 +359,11 @@ public partial class RangeSlider<TValue> : IAsyncDisposable
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
+            // The browser side is already gone: nothing to release.
         }
 
         GC.SuppressFinalize(this);

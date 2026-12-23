@@ -96,7 +96,7 @@ internal static class ThemedColumnHeader
         var cultura = culture ?? CultureInfo.CurrentUICulture;
         var etiqueta = string.IsNullOrEmpty(column.Title)
             ? textos.Get(Ph4TextKeys.QuickGridColumnOptions, cultura)
-            : string.Format(culture ?? CultureInfo.CurrentCulture, textos.Get(Ph4TextKeys.QuickGridColumnOptionsFor, cultura), column.Title);
+            : textos.Format(cultura, Ph4TextKeys.QuickGridColumnOptionsFor, column.Title);
 
         builder.OpenElement(seq, "button");
         builder.AddAttribute(seq + 1, "type", "button");

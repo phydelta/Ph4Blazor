@@ -65,7 +65,7 @@ public partial class CommandPalette<TItem> : IAsyncDisposable
 
     private IJSObjectReference? _module;
     private IJSObjectReference? _keyboard;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     [Inject] private IJSRuntime JS { get; set; } = default!;
 
@@ -335,7 +335,7 @@ public partial class CommandPalette<TItem> : IAsyncDisposable
             return;
         }
 
-        var cts = new CancellationTokenSource();
+        using var cts = new CancellationTokenSource();
         _search = cts;
         try
         {
@@ -370,7 +370,6 @@ public partial class CommandPalette<TItem> : IAsyncDisposable
             {
                 _search = null;
             }
-            cts.Dispose();
         }
     }
 
@@ -404,12 +403,15 @@ public partial class CommandPalette<TItem> : IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (JSException)
         {
+            // The module could not be loaded: the component works without it.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
     }
 
@@ -432,12 +434,15 @@ public partial class CommandPalette<TItem> : IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (JSException)
         {
+            // The browser side is already gone: nothing to release.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
     }
 
@@ -460,6 +465,7 @@ public partial class CommandPalette<TItem> : IAsyncDisposable
             }
             catch (JSDisconnectedException)
             {
+                // The circuit is closed: there is no page left to talk to.
             }
             _module = null;
         }

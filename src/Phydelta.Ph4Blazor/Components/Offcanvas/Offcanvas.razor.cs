@@ -55,7 +55,7 @@ public partial class Offcanvas : IAsyncDisposable
     private OffcanvasTitle? _title;
     private bool _initialized;
     private bool _visibleParameter;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     private OverlayJsModule? _module;
     private DotNetObjectReference<OverlayCallbacks>? _callbacks;

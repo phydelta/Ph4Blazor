@@ -73,7 +73,7 @@ public partial class Dropdown : IAsyncDisposable
     private bool _focusTogglePending;
     private bool _syncing;
     private bool _resync;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     [Inject] private IJSRuntime JS { get; set; } = default!;
 
@@ -331,6 +331,7 @@ public partial class Dropdown : IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (InvalidOperationException)
         {

@@ -76,7 +76,7 @@ public partial class Carousel : IAsyncDisposable
     private DotNetObjectReference<OverlayCallbacks>? _callbacks;
     private OverlayJsHandle? _behavior;
     private (bool Keyboard, bool Touch, bool Autoplay, bool PauseOnHover)? _behaviorOptions;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     private enum SlidePhase
     {
@@ -344,12 +344,12 @@ public partial class Carousel : IAsyncDisposable
     }
 
     internal string SlideLabel(CarouselItem item) =>
-        string.Format(Culture, SlideLabelFormat ?? GetText(Ph4TextKeys.SlideLabel), _items.IndexOf(item) + 1, _items.Count);
+        FormatTextOr(SlideLabelFormat, Ph4TextKeys.SlideLabel, _items.IndexOf(item) + 1, _items.Count);
 
     internal string SlideRoleDescription => GetText(Ph4TextKeys.CarouselSlideRoleDescription);
 
     private string IndicatorLabel(int index) =>
-        string.Format(Culture, IndicatorLabelFormat ?? GetText(Ph4TextKeys.CarouselIndicatorLabel), index + 1);
+        FormatTextOr(IndicatorLabelFormat, Ph4TextKeys.CarouselIndicatorLabel, index + 1);
 
     private Task StepAsync(CarouselDirection direction) => StepCoreAsync(direction, fromUser: true);
 

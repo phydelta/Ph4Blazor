@@ -4,6 +4,14 @@ name: Ph4Blazor
 queries:
   - uses: security-and-quality
 
+# Style suggestions that are not followed here: a loop with an "if" or a local variable is not always clearer with
+# Where/Select (pattern variables, side effects in the condition).
+query-filters:
+  - exclude:
+      id:
+        - cs/linq/missed-where
+        - cs/linq/missed-select
+
 # Third-party code copied unmodified (scripts/actualizar-*.mjs): its problems are fixed by updating the library, and
 # most of it is minified.
 paths-ignore:

@@ -61,7 +61,7 @@ public partial class TreeView<TItem> : IAsyncDisposable
     private ElementReference _tree;
     private TreeViewJsModule? _module;
     private OverlayJsHandle? _keysHandle;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     [Inject] private IJSRuntime JS { get; set; } = default!;
 
@@ -177,12 +177,15 @@ public partial class TreeView<TItem> : IAsyncDisposable
                 }
                 catch (JSDisconnectedException)
                 {
+                    // The circuit is closed: there is no page left to talk to.
                 }
                 catch (JSException)
                 {
+                    // The element is no longer on the page.
                 }
                 catch (InvalidOperationException)
                 {
+                    // JavaScript is not available yet (prerendering).
                 }
             }
         }
@@ -257,12 +260,8 @@ public partial class TreeView<TItem> : IAsyncDisposable
         return Descendants(GetChildren(item)).Any(_checked.Contains) ? null : false;
     }
 
-    private static string CheckAttribute(bool? state) => state switch
-    {
-        true => "true",
-        false => "false",
-        null => "mixed",
-    };
+    private static string CheckAttribute(bool? state) =>
+        state is { } marcado ? (marcado ? "true" : "false") : "mixed";
 
     private IEnumerable<TItem> Descendants(IEnumerable<TItem> items)
     {

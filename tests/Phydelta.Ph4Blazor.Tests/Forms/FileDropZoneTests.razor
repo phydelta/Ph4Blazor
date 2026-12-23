@@ -242,7 +242,7 @@
     [Fact]
     public async Task CopyToAsync_CopiesContentAndReportsProgress()
     {
-        var destino = new MemoryStream();
+        using var destino = new MemoryStream();
         async Task Copiar(FileUploadEventArgs e) => await e.CopyToAsync(destino, bufferSize: 1024);
 
         var cut = Render(@<FileDropZone OnUpload="Copiar" />);

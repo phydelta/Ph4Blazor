@@ -29,7 +29,7 @@ public partial class Hotkey : ComponentBase, IAsyncDisposable
     private Signature? _registered;
     private bool _syncing;
     private bool _resync;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     [Inject] private HotkeyService Service { get; set; } = default!;
 

@@ -30,6 +30,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { versionDeNpm } from './version-npm.mjs';
+
 const VERSION_POR_DEFECTO = '12.4.1';
 
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -37,7 +39,7 @@ const destino = join(raiz, 'src', 'Phydelta.Ph4Blazor.Integrations.Diagrams', 'w
 
 const argumentos = process.argv.slice(2);
 const i = argumentos.indexOf('--version');
-const version = i >= 0 && argumentos[i + 1] ? argumentos[i + 1] : VERSION_POR_DEFECTO;
+const version = versionDeNpm(i >= 0 && argumentos[i + 1] ? argumentos[i + 1] : VERSION_POR_DEFECTO);
 
 // Relative imports of a minified module: `from"./x.mjs"`, `import"./x.mjs"` and `import("./x.mjs")`.
 const IMPORT = /(\bfrom\s*|\bimport\s*\(?\s*)(["'])\.\/([\w./-]+?)\.mjs\2/g;

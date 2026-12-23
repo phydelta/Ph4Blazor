@@ -116,7 +116,7 @@ public partial class CodeEditor : IAsyncDisposable
     private ThemeState? _themeState;
     private CancellationTokenSource? _completionCts;
     private bool _initStarted;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     // Value: the last Value received and the text the editor has (the one sent to ValueChanged or the last one set in it).
     // The editor text is only replaced when Value changes from outside.
@@ -310,9 +310,11 @@ public partial class CodeEditor : IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
@@ -508,9 +510,11 @@ public partial class CodeEditor : IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
     }
 
@@ -563,9 +567,11 @@ public partial class CodeEditor : IAsyncDisposable
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
+            // The browser side is already gone: nothing to release.
         }
 
         _callbacks?.Dispose();

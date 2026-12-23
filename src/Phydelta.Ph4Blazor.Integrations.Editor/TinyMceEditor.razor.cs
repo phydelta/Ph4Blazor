@@ -72,7 +72,7 @@ public partial class TinyMceEditor : IAsyncDisposable
     private IJSObjectReference? _module;
     private IJSObjectReference? _handle;
     private DotNetObjectReference<EditorCallbacks>? _callbacks;
-    private bool _disposed;
+    private volatile bool _disposed;
     private bool _busy;
     private string? _createdSignature;
     private string? _syncedValue;
@@ -262,9 +262,11 @@ public partial class TinyMceEditor : IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
@@ -425,6 +427,7 @@ public partial class TinyMceEditor : IAsyncDisposable
         }
 
         Dispose(disposing: true);
+        using var callbacks = _callbacks;
         try
         {
             if (_handle is not null)
@@ -444,15 +447,16 @@ public partial class TinyMceEditor : IAsyncDisposable
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
+            // The browser side is already gone: nothing to release.
         }
         finally
         {
             _handle = null;
             _module = null;
-            _callbacks?.Dispose();
             _callbacks = null;
         }
 

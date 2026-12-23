@@ -67,7 +67,7 @@ internal sealed record FloatingOptions
     internal Dictionary<string, object?> ToJs()
     {
         var js = ToJsBase();
-        if (ArrowPadding != 0)
+        if (ArrowPadding is not 0)
         {
             js["arrowPadding"] = ArrowPadding;
         }

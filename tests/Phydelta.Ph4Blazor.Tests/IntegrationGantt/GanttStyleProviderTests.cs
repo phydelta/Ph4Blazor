@@ -72,7 +72,7 @@ public class GanttStyleProviderTests
     [Fact]
     public void ClassesP4b_AreInPackageStylesheet()
     {
-        var css = File.ReadAllText(Path.Combine(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor.Integrations.Gantt", "wwwroot", "css", "gantt.css"));
+        var css = File.ReadAllText(Path.Join(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor.Integrations.Gantt", "wwwroot", "css", "gantt.css"));
         var marcadores = new HashSet<string>(StringComparer.Ordinal) { "p4b-gantt-static", "p4b-gantt-toolbar", "p4b-gantt-table" };
 
         var emitidas = new[]
@@ -100,7 +100,7 @@ public class GanttStyleProviderTests
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }

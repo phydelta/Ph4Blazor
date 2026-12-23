@@ -13,13 +13,13 @@ public partial class PhoenixThemeContractTests
     private static readonly string Raiz = RaizDelRepositorio();
 
     private static readonly string HojaCompilada =
-        Path.Combine(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "phoenix.css");
+        Path.Join(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "phoenix.css");
 
     private static string RaizDelRepositorio()
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }
@@ -29,7 +29,7 @@ public partial class PhoenixThemeContractTests
     }
 
     private static string[] Lista(string nombre) =>
-        File.ReadAllLines(Path.Combine(Raiz, "tests", "Phydelta.Ph4Blazor.Tests", "Themes", "Phoenix", $"ContratoDelTemaPhoenix.{nombre}.txt"))
+        File.ReadAllLines(Path.Join(Raiz, "tests", "Phydelta.Ph4Blazor.Tests", "Themes", "Phoenix", $"ContratoDelTemaPhoenix.{nombre}.txt"))
             .Select(l => l.Trim())
             .Where(l => l.Length > 0)
             .ToArray();
@@ -78,7 +78,7 @@ public partial class PhoenixThemeContractTests
     [Fact]
     public void OwnScss_WithoutPhysicalProperties()
     {
-        var estilos = Path.Combine(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Phoenix", "Styles");
+        var estilos = Path.Join(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Phoenix", "Styles");
         var ficheros = Directory.GetFiles(estilos, "*.scss", SearchOption.AllDirectories);
 
         Assert.NotEmpty(ficheros);

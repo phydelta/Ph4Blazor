@@ -30,7 +30,7 @@ public abstract class DatePickerBase<TValue> : Ph4InputBase<TValue>, IAsyncDispo
     private bool _attached;
     private bool _syncing;
     private bool _resync;
-    private bool _disposed;
+    private volatile bool _disposed;
     private FocusTarget _focusPending;
 
     private enum FocusTarget
@@ -157,8 +157,9 @@ public abstract class DatePickerBase<TValue> : Ph4InputBase<TValue>, IAsyncDispo
 
     /// <summary>Whether <paramref name="date"/> cannot be chosen (outside <see cref="Min"/>/<see cref="Max"/> or disabled).</summary>
     protected bool IsUnavailable(DateOnly date) =>
-        (Min is { } min && date < min) || (Max is { } max && date > max)
-        || (DisabledDates is not null && DisabledDates.Contains(date)) || (ItemDisabled?.Invoke(date) ?? false);
+        IsOutOfRange(date) || DisabledDates?.Contains(date) == true || (ItemDisabled?.Invoke(date) ?? false);
+
+    private bool IsOutOfRange(DateOnly date) => (Min is { } min && date < min) || (Max is { } max && date > max);
 
     /// <summary>Format of a date in the field: <see cref="Format"/> or <paramref name="defaultFormat"/>, with the component's culture.</summary>
     protected string FormatDate(DateTime value, string defaultFormat) => value.ToString(Format ?? defaultFormat, Culture);
@@ -342,9 +343,11 @@ public abstract class DatePickerBase<TValue> : Ph4InputBase<TValue>, IAsyncDispo
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (InvalidOperationException)
         {
+            // JavaScript is not available yet (prerendering).
         }
     }
 

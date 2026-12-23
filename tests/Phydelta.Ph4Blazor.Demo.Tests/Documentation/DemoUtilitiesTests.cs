@@ -56,7 +56,7 @@ public class DemoUtilitiesTests
 
     private static IEnumerable<FieldInfo> CamposDeClases()
     {
-        var pagina = EnsambladosDeLaLibreria.Demo.GetTypes().Single(t => t.FullName == "Phydelta.Ph4Blazor.Demo.Client.Pages.Utilidades");
+        var pagina = EnsambladosDeLaLibreria.Demo.GetType("Phydelta.Ph4Blazor.Demo.Client.Pages.Utilidades", throwOnError: true)!;
         return pagina.GetFields(BindingFlags.NonPublic | BindingFlags.Static)
             .Where(f => f.FieldType == typeof(string[]) && f.IsInitOnly)
             .OrderBy(f => f.Name, StringComparer.Ordinal);
@@ -66,13 +66,13 @@ public class DemoUtilitiesTests
         Regex.IsMatch(hoja, @"\." + Regex.Escape(clase) + @"(?![\w-])");
 
     private static string Leer(string proyecto, string hoja) =>
-        File.ReadAllText(Path.Combine(Raiz, "src", proyecto, "wwwroot", "css", hoja));
+        File.ReadAllText(Path.Join(Raiz, "src", proyecto, "wwwroot", "css", hoja));
 
     private static string RaizDelRepositorio()
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }

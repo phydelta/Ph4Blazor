@@ -99,7 +99,7 @@ public partial class DataTable<TItem> : IAsyncDisposable
     private bool _indeterminate;
     private bool _indeterminateApplied;
     private bool _listening;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     /// <summary>Creates the table.</summary>
     public DataTable() => _virtualProvider = ProvideVirtualItemsAsync;
@@ -519,9 +519,11 @@ public partial class DataTable<TItem> : IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
@@ -554,12 +556,15 @@ public partial class DataTable<TItem> : IAsyncDisposable
             }
             catch (JSDisconnectedException)
             {
+                // The circuit is closed: there is no page left to talk to.
             }
             catch (OperationCanceledException)
             {
+                // The call was canceled (closing circuit or timeout): nothing else to do.
             }
             catch (JSException)
             {
+                // The browser side is already gone: nothing to release.
             }
         }
 

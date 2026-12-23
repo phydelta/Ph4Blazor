@@ -59,7 +59,7 @@ public sealed class HotkeyService : IAsyncDisposable
     private DotNetObjectReference<JsCallbacks>? _callbacks;
     private bool _platformKnown;
     private long _nextId;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     /// <summary>Creates the service (dependency injection does it).</summary>
     public HotkeyService(IJSRuntime js)
@@ -136,6 +136,7 @@ public sealed class HotkeyService : IAsyncDisposable
         }
         catch (Exception e) when (IsJsUnavailable(e))
         {
+            // JavaScript is not available (prerendering, or the circuit is closed): nothing else to do.
         }
         finally
         {
@@ -277,6 +278,7 @@ public sealed class HotkeyService : IAsyncDisposable
         }
         catch (Exception e) when (IsJsUnavailable(e))
         {
+            // JavaScript is not available (prerendering, or the circuit is closed): nothing else to do.
         }
 
         _callbacks?.Dispose();

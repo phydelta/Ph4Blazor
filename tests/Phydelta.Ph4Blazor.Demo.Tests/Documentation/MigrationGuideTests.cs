@@ -198,12 +198,12 @@ public partial class MigrationGuideTests
             .SkipWhile(l => !l.StartsWith("## 3.", StringComparison.Ordinal))
             .Select(l => Fila().Match(l))
             .Where(m => m.Success)
-            .Select(m => (
+            .Select<Match, (string, IReadOnlyList<string>, string)>(m => (
                 m.Groups["clave"].Value,
-                (IReadOnlyList<string>)[.. Componente().Matches(m.Groups["ph4"].Value).Select(c => c.Groups[1].Value)],
+                [.. Componente().Matches(m.Groups["ph4"].Value).Select(c => c.Groups[1].Value)],
                 m.Groups["notas"].Value.Trim()));
 
-    private static string RutaDeLaGuia() => Path.Combine(Raiz, "docs", "migrating-from-phoenix.md");
+    private static string RutaDeLaGuia() => Path.Join(Raiz, "docs", "migrating-from-phoenix.md");
 
     [GeneratedRegex(@"^\| `(?<clave>[^`]+)` \| (?<ph4>[^|]*)\|(?<notas>.*)\|$")]
     private static partial Regex Fila();
@@ -222,7 +222,7 @@ public partial class MigrationGuideTests
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }

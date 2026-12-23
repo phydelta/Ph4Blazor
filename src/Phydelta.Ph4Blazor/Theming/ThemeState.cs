@@ -42,7 +42,7 @@ public sealed class ThemeState : IAsyncDisposable, IDisposable
     private IJSObjectReference? _module;
     private IJSObjectReference? _watcher;
     private DotNetObjectReference<ClientCallbacks>? _callbacks;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     /// <summary>Creates the state. Usually instantiated by the DI container.</summary>
     /// <param name="options">Ph4Blazor options (default values and storage key).</param>
@@ -232,6 +232,7 @@ public sealed class ThemeState : IAsyncDisposable, IDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
     }
 
@@ -248,6 +249,7 @@ public sealed class ThemeState : IAsyncDisposable, IDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
     }
 

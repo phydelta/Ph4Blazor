@@ -67,7 +67,7 @@ public partial class EventCalendar : Ph4ComponentBase, IAsyncDisposable
     private CalendarView? _lastViewParameter;
     private string? _sentOptions;
     private string _title = "";
-    private bool _disposed;
+    private volatile bool _disposed;
 
     [Inject] private IJSRuntime JS { get; set; } = default!;
 
@@ -274,9 +274,11 @@ public partial class EventCalendar : Ph4ComponentBase, IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
@@ -407,7 +409,7 @@ public partial class EventCalendar : Ph4ComponentBase, IAsyncDisposable
         await ViewChanged.InvokeAsync(view);
     }
 
-    private async Task RefreshStaticEventsAsync() => await InvokeHandleAsync(SetEventsFunction, (object)SerializeStaticEvents());
+    private async Task RefreshStaticEventsAsync() => await InvokeHandleAsync(SetEventsFunction, [SerializeStaticEvents()]);
 
     private async Task InvokeHandleAsync(string identifier, params object?[] args)
     {
@@ -422,12 +424,15 @@ public partial class EventCalendar : Ph4ComponentBase, IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
+            // The browser rejected the call: the component keeps its state.
         }
     }
 
@@ -577,9 +582,11 @@ public partial class EventCalendar : Ph4ComponentBase, IAsyncDisposable
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
         catch (JSException)
         {
+            // The browser side is already gone: nothing to release.
         }
         finally
         {

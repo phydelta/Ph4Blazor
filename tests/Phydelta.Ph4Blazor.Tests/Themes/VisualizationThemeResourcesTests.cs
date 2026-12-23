@@ -16,7 +16,7 @@ public partial class VisualizationThemeResourcesTests
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "Ph4Blazor.slnx")))
+            if (File.Exists(Path.Join(dir.FullName, "Ph4Blazor.slnx")))
             {
                 return dir.FullName;
             }
@@ -26,7 +26,7 @@ public partial class VisualizationThemeResourcesTests
     }
 
     private static string Leer(string proyecto, string basePath, string ruta) =>
-        Comentario().Replace(File.ReadAllText(Path.Combine(RaizDelRepositorio(), "src", proyecto, "wwwroot",
+        Comentario().Replace(File.ReadAllText(Path.Join(RaizDelRepositorio(), "src", proyecto, "wwwroot",
             ruta[basePath.Length..].Replace('/', Path.DirectorySeparatorChar))), "");
 
     private static string CssBootstrap() =>

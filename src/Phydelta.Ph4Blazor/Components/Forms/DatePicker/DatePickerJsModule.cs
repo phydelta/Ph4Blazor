@@ -20,7 +20,7 @@ internal sealed class DatePickerJsModule(IJSRuntime js) : IAsyncDisposable
     internal const string CycleFocusFunction = "cycleFocus";
 
     private Task<IJSObjectReference>? _module;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     /// <summary>Cancels the page scrolling with the navigation keys over the days of <paramref name="grid"/>.</summary>
     public ValueTask<OverlayJsHandle?> GridAsync(ElementReference grid) => CreateAsync(GridFunction, grid);
@@ -88,15 +88,19 @@ internal sealed class DatePickerJsModule(IJSRuntime js) : IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (JSException)
         {
+            // The browser side is already gone: nothing to release.
         }
         catch (InvalidOperationException)
         {
+            // JavaScript is not available yet (prerendering).
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
     }
 }

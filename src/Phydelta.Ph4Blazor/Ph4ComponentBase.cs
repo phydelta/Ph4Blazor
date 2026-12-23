@@ -109,6 +109,13 @@ public abstract class Ph4ComponentBase : ComponentBase
     protected string FormatText(string key, params object?[] args) => string.Format(Culture, GetText(key), args);
 
     /// <summary>
+    /// Text with composite formatting, filled in with <see cref="Culture"/>: <paramref name="format"/> (the component's text
+    /// parameter) or, without it, the internal text of <paramref name="key"/>.
+    /// </summary>
+    private protected string FormatTextOr(string? format, string key, params object?[] args) =>
+        string.Format(Culture, format ?? GetText(key), args);
+
+    /// <summary>
     /// Combines the component's classes with <see cref="Class"/> (without duplicates). Returns
     /// <see langword="null"/> if there are none, so as not to emit an empty <c>class</c>.
     /// </summary>

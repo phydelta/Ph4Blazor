@@ -18,7 +18,7 @@ internal sealed class TreeViewJsModule(IJSRuntime js) : IAsyncDisposable
     internal const string TreeFunction = "tree";
 
     private IJSObjectReference? _module;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     /// <summary>Cancels the page scrolling with the navigation keys over the nodes of <paramref name="tree"/>.</summary>
     public async ValueTask<OverlayJsHandle?> TreeAsync(ElementReference tree)
@@ -81,9 +81,11 @@ internal sealed class TreeViewJsModule(IJSRuntime js) : IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The circuit is closed: there is no page left to talk to.
         }
         catch (OperationCanceledException)
         {
+            // The call was canceled (closing circuit or timeout): nothing else to do.
         }
     }
 }

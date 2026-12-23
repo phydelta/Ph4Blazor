@@ -226,7 +226,7 @@ public class TextDiffTests
     [Fact]
     public void Compare_NullArguments_Throw()
     {
-        Assert.Throws<ArgumentNullException>(() => TextDiff.Compare(null!, (IReadOnlyList<string>)[]));
+        Assert.Throws<ArgumentNullException>(() => TextDiff.Compare(null!, Array.Empty<string>()));
         Assert.Throws<ArgumentNullException>(() => TextDiff.CompareWords(null!, ""));
     }
 

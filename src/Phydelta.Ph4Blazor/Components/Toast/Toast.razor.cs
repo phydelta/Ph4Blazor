@@ -52,7 +52,7 @@ public partial class Toast : IAsyncDisposable
     private bool _visibleParameter;
     private ITimer? _timer;
     private OverlayJsModule? _module;
-    private bool _disposed;
+    private volatile bool _disposed;
 
     /// <summary>Creates the notification.</summary>
     public Toast()
