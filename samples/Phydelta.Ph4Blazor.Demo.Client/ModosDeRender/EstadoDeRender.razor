@@ -2,7 +2,7 @@
 
 @* Current render state of the page (the layout shows it on all of them): requested mode, RendererInfo and
    AssignedRenderMode. The data-* attributes are read by the demo's tests (tests/Phydelta.Ph4Blazor.Demo.Tests). *@
-<p id="p4b-demo-render" class="small text-body-tertiary mb-0" role="status"
+<p id="p4b-demo-render" class="small text-body-tertiary mb-0" role="status" hidden="@Oculto"
    data-modo="@Solicitado.Token" data-prerender="@(Solicitado.Prerender ? "true" : "false")"
    data-renderer="@RendererInfo.Name" data-interactivo="@(RendererInfo.IsInteractive ? "true" : "false")"
    data-asignado="@ModoDeRenderDemo.NombreDe(AssignedRenderMode)">
@@ -12,6 +12,9 @@
 </p>
 
 @code {
+    /// <summary>Not shown: only the <c>data-*</c> attributes are left, for the tests.</summary>
+    [Parameter] public bool Oculto { get; set; }
+
     [CascadingParameter] private ModoDeRenderDemo Solicitado { get; set; } = ModoDeRenderDemo.PorDefecto;
 
     private TextosLocales T => new(Localizador);

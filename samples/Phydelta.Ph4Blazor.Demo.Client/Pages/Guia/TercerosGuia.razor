@@ -1,0 +1,66 @@
+@page "/guia/terceros"
+@inject IStringLocalizer<TercerosGuia> Localizador
+
+@* Guide: third-party projects the library is built on, with their official links (data in Terceros.cs). *@
+
+<PageTitle>@T["TituloDelDocumento"]</PageTitle>
+
+<h1>@T["Titulo"]</h1>
+<p>@T["Introduccion"]</p>
+
+<h2 class="h4 mt-5">@T["Incluidos"]</h2>
+<p>@T.Html("IncluidosDescripcion")</p>
+@Tabla(Terceros.Incluidos)
+
+<h2 class="h4 mt-5">@T["NoIncluidos"]</h2>
+<p>@T["NoIncluidosDescripcion"]</p>
+@Tabla(Terceros.NoIncluidos)
+
+<h2 class="h4 mt-5">@T["Avisos"]</h2>
+<p>@T.Html("AvisosDescripcion")</p>
+<p>@T["Marcas"]</p>
+
+@code {
+    [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
+
+    private TextosLocales T => new(Localizador, CulturaLocal);
+
+    private RenderFragment Tabla(IReadOnlyList<Tercero> terceros) =>
+        @<Table Small="true" Hover="true" Responsive="Breakpoint.ExtraSmall">
+          <thead>
+            <tr>
+              <th scope="col">@T["ColumnaProyecto"]</th>
+              <th scope="col">@T["ColumnaUso"]</th>
+              <th scope="col">@T["ColumnaLicencia"]</th>
+              <th scope="col">@T["ColumnaPaquetes"]</th>
+              <th scope="col">@T["ColumnaEnlaces"]</th>
+            </tr>
+          </thead>
+          <tbody>
+            @foreach (var t in terceros)
+            {
+              <tr>
+                <th scope="row" class="text-nowrap">
+                  <a href="@t.Web" target="_blank" rel="noopener">@t.Nombre</a>
+                  @if (t.Version is not null)
+                  {
+                    <span class="text-body-tertiary fw-normal ms-1">@t.Version</span>
+                  }
+                </th>
+                <td>@T[$"Uso{t.Id}"]</td>
+                <td translate="no">@t.Licencia</td>
+                <td>
+                  @foreach (var paquete in t.Paquetes)
+                  {
+                    <code class="d-block text-nowrap">@paquete</code>
+                  }
+                </td>
+                <td class="text-nowrap">
+                  <a class="me-3" href="@t.Repositorio" target="_blank" rel="noopener" aria-label="@T["CodigoDe", t.Nombre]">@T["CodigoFuente"]</a>
+                  <a href="@t.Pagina" aria-label="@T["DemoDe", t.Nombre]">@T["VerEnLaDemo"]</a>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </Table>;
+}

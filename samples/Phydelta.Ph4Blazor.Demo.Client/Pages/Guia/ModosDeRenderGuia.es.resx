@@ -40,7 +40,7 @@
     <value>Pruébalo</value>
   </data>
   <data name="RenderizadorActual" xml:space="preserve">
-    <value>Renderizador actual: &lt;strong&gt;{0}&lt;/strong&gt; ({1}). Cambia el modo con el selector de la cabecera: en Auto la primera visita usa Server mientras se descarga WebAssembly, y las siguientes, WebAssembly. En Static SSR el &lt;code&gt;Button&lt;/code&gt; con &lt;code&gt;OnClick&lt;/code&gt; sale deshabilitado.</value>
+    <value>Renderizador actual: &lt;strong&gt;{0}&lt;/strong&gt; ({1}). Para cambiar el modo, usa el selector que hay al principio de cualquier &lt;a href="componentes/botones"&gt;página de componente&lt;/a&gt;: en Auto la primera visita usa Server mientras se descarga WebAssembly, y las siguientes, WebAssembly. En Static SSR el &lt;code&gt;Button&lt;/code&gt; con &lt;code&gt;OnClick&lt;/code&gt; sale deshabilitado.</value>
   </data>
   <data name="Interactivo" xml:space="preserve">
     <value>interactivo</value>

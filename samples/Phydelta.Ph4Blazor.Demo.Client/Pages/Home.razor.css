@@ -1,0 +1,69 @@
+/* Landing page. Colors and radii from the theme (--p4b-theme-*, with fallback --bs-*): it works with both themes, in light
+   and dark mode. */
+.portada {
+  background:
+    radial-gradient(60rem 30rem at 100% 0, rgba(var(--p4b-theme-primary-rgb, var(--bs-primary-rgb)), 0.18), transparent 70%),
+    var(--p4b-theme-body-highlight-bg, var(--bs-tertiary-bg));
+  border: 1px solid var(--p4b-theme-border-color-translucent, var(--bs-border-color-translucent));
+  border-radius: 1.25rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.portada-titulo {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.portada-entradilla {
+  font-size: 1.15rem;
+  max-width: 38rem;
+}
+
+.panel-cifra {
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* The top bar is fixed: the anchor of the main button must not end up under it. */
+#instalar {
+  scroll-margin-top: 5rem;
+}
+
+.ventaja-icono {
+  align-items: center;
+  background: rgba(var(--p4b-theme-primary-rgb, var(--bs-primary-rgb)), 0.12);
+  border-radius: 0.75rem;
+  color: var(--p4b-theme-primary, var(--bs-primary));
+  display: inline-flex;
+  flex: none;
+  height: 2.75rem;
+  justify-content: center;
+  width: 2.75rem;
+}
+
+.explorar {
+  align-items: center;
+  border: 1px solid var(--p4b-theme-border-color-translucent, var(--bs-border-color-translucent));
+  border-radius: 0.75rem;
+  display: flex;
+  gap: 1rem;
+  height: 100%;
+  padding: 1rem;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.explorar:hover,
+.explorar:focus-visible {
+  border-color: var(--p4b-theme-primary, var(--bs-primary));
+}
+
+/* The code block has the same background as the hero: here it uses the page's. */
+.portada ::deep pre {
+  background: var(--p4b-theme-body-bg, var(--bs-body-bg));
+}

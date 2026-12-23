@@ -58,7 +58,7 @@
     <value>Render modes</value>
   </data>
   <data name="ModosDeRenderDescripcion" xml:space="preserve">
-    <value>The library does not set &lt;code&gt;@rendermode&lt;/code&gt;: the application chooses it. Every component renders in Static SSR, Server, WebAssembly and Auto; without interactivity, the controls that need events come out disabled or are replaced by links and forms. Try it with the mode selector in the top bar and on the &lt;a href="guia/modos-de-render"&gt;Render modes&lt;/a&gt; page, with the compatibility of every component.</value>
+    <value>The library does not set &lt;code&gt;@rendermode&lt;/code&gt;: the application chooses it. Every component renders in Static SSR, Server, WebAssembly and Auto; without interactivity, the controls that need events come out disabled or are replaced by links and forms. Try it with the mode selector at the top of any &lt;a href="componentes/botones"&gt;component page&lt;/a&gt;, and see the &lt;a href="guia/modos-de-render"&gt;Render modes&lt;/a&gt; page for the compatibility of every component.</value>
   </data>
   <data name="Siguiente" xml:space="preserve">
     <value>Next steps</value>
