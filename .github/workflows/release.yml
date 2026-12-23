@@ -64,7 +64,9 @@ jobs:
       - name: Attest build provenance
         uses: actions/attest-build-provenance@v4
         with:
-          subject-path: artifacts/nupkg/*.nupkg
+          subject-path: |
+            artifacts/nupkg/*.nupkg
+            artifacts/nupkg/*.snupkg
 
       - name: Log in to nuget.org (Trusted Publishing)
         id: nuget-login

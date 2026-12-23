@@ -27,6 +27,10 @@ theme CSS, and an interchangeable theme package decides how they look.
 
 ## Getting started
 
+> **nuget.org has version 1.x, and `main` holds the next major version**, which renames part of the public API. The
+> steps below work with both, but the rest of the documentation describes `main`. The [changelog](CHANGELOG.md) lists
+> the names that change.
+
 Requires .NET 11. Install the components and a theme:
 
 ```sh
@@ -106,9 +110,6 @@ Install only the ones you use. They all share the same version.
 | [`Phydelta.Ph4Blazor.Integrations.QuickGrid`](src/Phydelta.Ph4Blazor.Integrations.QuickGrid/README.md) * | Microsoft's `QuickGrid` with the look of the theme |
 
 \* Not on nuget.org yet: it will be published with the next version.
-
-> `main` holds the next major version, which renames part of the public API. If you use 1.x, read the migration guide
-> in the [changelog](CHANGELOG.md) before upgrading.
 
 ## Demo
 

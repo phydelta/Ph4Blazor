@@ -43,7 +43,7 @@ Steps 2–4 live in `ci/build-y-test.sh`, which can be run locally (`sh ci/build
   version.
 - **NuGet audit**: `dotnet restore` warns about vulnerable packages and warnings are errors, so CI fails.
 - **Secret scanning** with push protection, and private vulnerability reporting ([SECURITY.md](../SECURITY.md)).
-- `.github/CODEOWNERS` requests the review of the maintainer on every pull request.
+- `.github/CODEOWNERS` requests the maintainer's review on the pull requests opened by others.
 
 ## Tests
 
