@@ -5,7 +5,8 @@ namespace Phydelta.Ph4Blazor;
 /// <summary>
 /// Minimal inline script that applies the saved theme to <c>&lt;html&gt;</c> <b>before the first paint</b>
 /// (without depending on an external configuration script): <c>data-bs-theme</c>, <c>dir</c>,
-/// <c>data-navigation-type</c>, <c>data-navbar-horizontal-shape</c>, and the class
+/// <c>data-navigation-type</c>, <c>data-navbar-horizontal-shape</c>, <c>data-p4b-palette</c> and
+/// <c>data-p4b-typography</c> (only with one chosen), and the class
 /// <c>navbar-vertical-collapsed</c>. Place it in the <c>&lt;head&gt;</c> of <c>App.razor</c>, before the style sheets
 /// (the <c>&lt;ThemeHead /&gt;</c> of the theme packages includes it).
 /// </summary>
@@ -47,13 +48,20 @@ public partial class ThemeInitScript : ComponentBase
         builder.AddAttribute(1, "nonce", Nonce);
         builder.AddAttribute(2, "data-key", options.ThemeStorageKey);
         builder.AddAttribute(3, "data-defaults", ThemeSettingsSerializer.Serialize(options.DefaultTheme));
-        builder.AddMarkupContent(4, Script);
+        builder.AddAttribute(4, "data-palettes", Names(options.Palettes));
+        builder.AddAttribute(5, "data-typographies", Names(options.Typographies));
+        builder.AddMarkupContent(6, Script);
         builder.CloseElement();
     };
 
+    // Without variants, no attribute.
+    private static string? Names(IList<ThemeVariant> variants) =>
+        variants.Count == 0 ? null : string.Join(' ', variants.Select(v => v.Name));
+
     /// <summary>
     /// Script code (constant: its hash is used for a <em>Content Security Policy</em>). The key and the
-    /// default values go in the <c>data-key</c> and <c>data-defaults</c> attributes.
+    /// default values go in the <c>data-key</c> and <c>data-defaults</c> attributes, and the names of the registered variants in
+    /// <c>data-palettes</c> and <c>data-typographies</c>.
     /// </summary>
     public const string Script = """
 (function () {
@@ -62,7 +70,8 @@ public partial class ThemeInitScript : ComponentBase
   var key = script.getAttribute('data-key');
   var defaults = script.getAttribute('data-defaults') || '';
   var keys = ['color-scheme', 'rtl', 'navigation-type', 'vertical-navbar-appearance',
-    'horizontal-navbar-shape', 'horizontal-navbar-appearance', 'navbar-vertical-collapsed'];
+    'horizontal-navbar-shape', 'horizontal-navbar-appearance', 'navbar-vertical-collapsed', 'palette', 'typography'];
+  var variants = { palette: names('data-palettes'), typography: names('data-typographies') };
   var html = document.documentElement;
   var media = window.matchMedia('(prefers-color-scheme: dark)');
   var current = new URLSearchParams(defaults), wanted = {}, collapsed = false;
@@ -71,9 +80,12 @@ public partial class ThemeInitScript : ComponentBase
   var dir = null, targetDir = 'ltr', pendingSheets = 0;
   var SHEETS = 'link[data-p4b-href-ltr][data-p4b-href-rtl]';
 
+  function names(attribute) { return (script.getAttribute(attribute) || '').split(' ').filter(Boolean); }
   function merge(value) {
     var result = new URLSearchParams(defaults), parsed = new URLSearchParams(value || '');
     keys.forEach(function (k) { if (parsed.has(k)) result.set(k, parsed.get(k)); });
+    // A palette or typography that is not registered (removed since it was saved) counts as the default one.
+    for (var k in variants) if (variants[k].indexOf(result.get(k)) < 0) result.set(k, 'default');
     return result;
   }
   function readCookie() {
@@ -96,7 +108,10 @@ public partial class ThemeInitScript : ComponentBase
   }
   function isDark() { return wanted['data-bs-theme'] === 'dark'; }
   function enforce() {
-    for (var name in wanted) if (html.getAttribute(name) !== wanted[name]) html.setAttribute(name, wanted[name]);
+    for (var name in wanted) {
+      if (html.getAttribute(name) === wanted[name]) continue;
+      if (wanted[name] === null) html.removeAttribute(name); else html.setAttribute(name, wanted[name]);
+    }
     if (dir !== null && html.getAttribute('dir') !== dir) html.setAttribute('dir', dir);
     if (html.classList.contains('navbar-vertical-collapsed') !== collapsed) html.classList.toggle('navbar-vertical-collapsed', collapsed);
   }
@@ -248,6 +263,11 @@ public partial class ThemeInitScript : ComponentBase
     });
   }
   function syncLayout() { queueNavFit(); onScroll(); }
+  // Name of the chosen palette or typography, or null (no attribute) for the theme's own look.
+  function variant(name) {
+    var value = current.get(name);
+    return value === 'default' ? null : value;
+  }
   function apply(value) {
     current = merge(value);
     var scheme = current.get('color-scheme'), nav = current.get('navigation-type');
@@ -256,7 +276,9 @@ public partial class ThemeInitScript : ComponentBase
       'data-bs-theme': scheme === 'dark' || (scheme === 'auto' && media.matches) ? 'dark' : 'light',
       'data-navigation-type': nav === 'horizontal' || nav === 'combo' ? nav : nav === 'dual-nav' ? 'dual' : 'default',
       // The dual navbar has no narrow form (NavbarTop ignores it): the bar height must not change.
-      'data-navbar-horizontal-shape': current.get('horizontal-navbar-shape') === 'slim' && nav !== 'dual-nav' ? 'slim' : 'default'
+      'data-navbar-horizontal-shape': current.get('horizontal-navbar-shape') === 'slim' && nav !== 'dual-nav' ? 'slim' : 'default',
+      'data-p4b-palette': variant('palette'),
+      'data-p4b-typography': variant('typography')
     };
     collapsed = current.get('navbar-vertical-collapsed') === 'true';
     targetDir = current.get('rtl') === 'true' ? 'rtl' : 'ltr';
@@ -285,7 +307,8 @@ public partial class ThemeInitScript : ComponentBase
   window.ph4blazorTheme = { apply: apply };
   new MutationObserver(enforce).observe(html, {
     attributes: true,
-    attributeFilter: ['data-bs-theme', 'dir', 'class', 'data-navigation-type', 'data-navbar-horizontal-shape']
+    attributeFilter: ['data-bs-theme', 'dir', 'class', 'data-navigation-type', 'data-navbar-horizontal-shape',
+      'data-p4b-palette', 'data-p4b-typography']
   });
   // Stylesheets that did not exist yet (the script goes before the <link>s) or that Blazor's enhanced navigation
   // puts back with the server href. The callbacks are microtasks: they run before painting.
@@ -345,9 +368,9 @@ public partial class ThemeInitScript : ComponentBase
   new MutationObserver(function () {
     if (document.querySelector('[data-p4b-nav-overflow]')) queueNavFit();
   }).observe(html, { childList: true, subtree: true });
-  // Settings panel (SettingsPanel) without interactivity: color scheme and RTL are applied in place; everything
+  // Settings panel (SettingsPanel) without interactivity: these settings are applied in place; everything
   // else changes the layout the server composes from the cookie, so the page is reloaded.
-  var inPlace = ['color-scheme', 'rtl'];
+  var inPlace = ['color-scheme', 'rtl', 'palette', 'typography'];
   document.addEventListener('change', function (e) {
     if (!e.target.matches) return;
     if (e.target.matches('input[data-p4b-color-scheme]')) set('color-scheme', e.target.value);

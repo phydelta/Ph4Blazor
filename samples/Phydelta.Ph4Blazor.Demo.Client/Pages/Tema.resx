@@ -33,11 +33,35 @@
   <data name="EsquemaDeColor" xml:space="preserve">
     <value>Color scheme</value>
   </data>
+  <data name="PaletaYTipografia" xml:space="preserve">
+    <value>Palette and typography</value>
+  </data>
+  <data name="PaletaYTipografiaDescripcion" xml:space="preserve">
+    <value>Choose one of each: they change on their own and at once, on top of the same Bootstrap theme. Every palette has light and dark colors. The settings panel offers them too; to add yours, see &lt;a href="guia/personalizar-estilos"&gt;Customize styles&lt;/a&gt;.</value>
+  </data>
+  <data name="Paleta" xml:space="preserve">
+    <value>Color palette</value>
+  </data>
+  <data name="Tipografia" xml:space="preserve">
+    <value>Typography</value>
+  </data>
+  <data name="MuestraTitulo" xml:space="preserve">
+    <value>A clear heading</value>
+  </data>
+  <data name="MuestraTexto" xml:space="preserve">
+    <value>And the text you read below it, with numbers: 0123456789.</value>
+  </data>
+  <data name="PorDefecto" xml:space="preserve">
+    <value>Default (Bootstrap)</value>
+  </data>
+  <data name="ConPaletaYTipografia" xml:space="preserve">
+    <value>Amethyst palette and Editorial typography</value>
+  </data>
   <data name="OtrasPreferencias" xml:space="preserve">
     <value>Other preferences</value>
   </data>
   <data name="SinInteractividad" xml:space="preserve">
-    <value>In Static SSR only the toggle and the color scheme work (the &lt;code&gt;ThemeInitScript&lt;/code&gt; script handles them); these options need an interactive mode.</value>
+    <value>In Static SSR only the toggle, the color scheme, the palette and the typography work (the &lt;code&gt;ThemeInitScript&lt;/code&gt; script handles them); the following options need an interactive mode.</value>
   </data>
   <data name="DerechaAIzquierda" xml:space="preserve">
     <value>Right to left (RTL)</value>

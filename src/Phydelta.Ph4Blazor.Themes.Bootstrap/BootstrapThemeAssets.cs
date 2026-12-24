@@ -23,6 +23,12 @@ public static class BootstrapThemeAssets
     public const string CompatStylesheet = BasePath + "css/ph4blazor-compat.css";
 
     /// <summary>
+    /// Layer that applies the palettes and typographies (<see cref="Ph4BlazorOptions.Palettes"/>) to Bootstrap. It goes after
+    /// <see cref="CompatStylesheet"/> and has no effect without one chosen.
+    /// </summary>
+    public const string VariantsStylesheet = BasePath + "css/ph4blazor-variants.css";
+
+    /// <summary>
     /// Path of the Bootstrap stylesheet according to the direction and minification:
     /// <c>…/css/bootstrap[.rtl][.min].css</c>.
     /// </summary>

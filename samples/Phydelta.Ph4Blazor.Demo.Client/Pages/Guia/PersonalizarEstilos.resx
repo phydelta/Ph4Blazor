@@ -45,6 +45,15 @@
   <data name="VariablesCssDescripcion" xml:space="preserve">
     <value>Bootstrap 5.3 exposes its colours, fonts and radii as custom properties. Override them in a stylesheet linked &lt;strong&gt;after&lt;/strong&gt; &lt;code&gt;ThemeHead&lt;/code&gt;; for the dark mode, under &lt;code&gt;[data-bs-theme="dark"]&lt;/code&gt;. The components read their own variables (&lt;code&gt;--bs-btn-bg&lt;/code&gt;…), so a colour such as &lt;code&gt;--bs-primary&lt;/code&gt; does not change the buttons: override the component's variables.</value>
   </data>
+  <data name="PaletasYTipografias" xml:space="preserve">
+    <value>Palettes and typographies</value>
+  </data>
+  <data name="PaletasYTipografiasDescripcion" xml:space="preserve">
+    <value>The Bootstrap theme brings two palettes and two typographies that change independently. Try them in &lt;a href="tema"&gt;Theme&lt;/a&gt; or in the settings panel.</value>
+  </data>
+  <data name="PaletaPropia" xml:space="preserve">
+    <value>A palette of your own is a stylesheet that only declares &lt;code&gt;--p4b-theme-*&lt;/code&gt; variables, for light and dark. Each color also needs its &lt;code&gt;-rgb&lt;/code&gt; variable, because CSS cannot compute it. A typography works the same way with &lt;code&gt;data-p4b-typography&lt;/code&gt;.</value>
+  </data>
   <data name="CssPropio" xml:space="preserve">
     <value>Your own CSS for any theme</value>
   </data>

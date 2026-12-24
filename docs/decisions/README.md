@@ -28,5 +28,6 @@ old one's status is changed to "Superseded by ADR-00N".
 | [ADR-020](ADR-020-gantt-chart.md) | Gantt chart: optional `Integrations.Gantt` package on DHTMLX Gantt Community Edition 10 (MIT, verified in the package); requires `style-src-attr 'unsafe-inline'`; implemented in #152 | Accepted (2026-12-20) |
 | [ADR-021](ADR-021-github-repository.md) | Public repository `phydelta/Ph4Blazor` on GitHub with a new history, main repository (issues, pull requests, CI, releases); packages published with Trusted Publishing; documentation, issues and commits in English (modifies ADR-004 and ADR-015) | Accepted (2026-12-22) |
 | [ADR-022](ADR-022-single-theme.md) | The Bootstrap theme is the only one until there are new themes of our own design; naming rule (supersedes ADR-019, modifies ADR-014) | Accepted (2026-12-24) |
+| [ADR-023](ADR-023-theme-groups.md) | A theme is a base framework plus independent groups: palettes and typographies made only of `--p4b-theme-*` tokens, applied to Bootstrap by an opt-in layer | Accepted (2026-12-24) |
 
 Origin: issue #5.

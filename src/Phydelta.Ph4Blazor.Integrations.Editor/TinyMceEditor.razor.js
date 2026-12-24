@@ -119,6 +119,16 @@ export async function create(textarea, dotnet, config) {
       return;
     }
 
+    // Fonts of the typographies: the document of the editor does not inherit the @font-face rules of the page.
+    for (const link of document.querySelectorAll('link[data-p4b-typography-sheet]')) {
+      if (![...doc.querySelectorAll('link[rel="stylesheet"]')].some(other => other.href === link.href)) {
+        const copy = doc.createElement('link');
+        copy.rel = 'stylesheet';
+        copy.href = link.href;
+        doc.head.appendChild(copy);
+      }
+    }
+
     const style = getComputedStyle(wrapper ?? document.documentElement);
     const root = doc.documentElement.style;
     for (const [property, names] of CONTENT_VARIABLES) {
@@ -241,7 +251,10 @@ export async function create(textarea, dotnet, config) {
   editor = editors?.[0] ?? editor;
 
   observer = new MutationObserver(() => applyTheme());
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme', 'class', 'dir'] });
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-bs-theme', 'data-p4b-palette', 'data-p4b-typography', 'class', 'dir'],
+  });
 
   const handle = {
     /** Sets the content that arrives from .NET (without notifying back). */

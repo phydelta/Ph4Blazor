@@ -21,6 +21,12 @@
 <p>@T.Html("VariablesCssDescripcion")</p>
 <BloqueDeCodigo Codigo="@CodigoVariables" />
 
+<h2 class="h4 mt-5">@T["PaletasYTipografias"]</h2>
+<p>@T.Html("PaletasYTipografiasDescripcion")</p>
+<BloqueDeCodigo Codigo="@CodigoPaletas" />
+<p class="mt-3">@T.Html("PaletaPropia")</p>
+<BloqueDeCodigo Codigo="@CodigoPaletaPropia" />
+
 <h2 class="h4 mt-5">@T["CssPropio"]</h2>
 <p>@T.Html("CssPropioDescripcion")</p>
 <BloqueDeCodigo Codigo="@CodigoPuente" />
@@ -64,6 +70,43 @@
           --bs-btn-border-color: #6f42c1;
           --bs-btn-hover-bg: #59359a;
           --bs-btn-hover-border-color: #59359a;
+        }
+        """;
+
+    private const string CodigoPaletas = """
+        // Program.cs (server and WebAssembly client)
+        builder.Services.AddPh4Blazor(o =>
+        {
+            // The ones the user can choose from (SettingsPanel, ThemeState).
+            o.Palettes.Add(BootstrapPalettes.Amethyst);
+            o.Palettes.Add(BootstrapPalettes.Terracotta);
+            o.Typographies.Add(BootstrapTypographies.Editorial);
+
+            // Optional: the initial ones.
+            o.DefaultTheme = ThemeSettings.Default with { Palette = BootstrapPalettes.Amethyst.Name };
+        }).AddBootstrapTheme();
+        """;
+
+    private const string CodigoPaletaPropia = """
+        // Program.cs: o.Palettes.Add(new ThemeVariant("corporate", "Corporate", "css/corporate.css"));
+
+        /* wwwroot/css/corporate.css: the variables you leave out keep Bootstrap's value. */
+        [data-p4b-palette="corporate"],
+        :where([data-p4b-palette="corporate"]) [data-bs-theme="light"] {
+          --p4b-theme-primary: #0b7285;
+          --p4b-theme-primary-rgb: 11, 114, 133;
+          --p4b-theme-primary-contrast: #fff;
+          --p4b-theme-link-color: #0b7285;
+          --p4b-theme-link-color-rgb: 11, 114, 133;
+        }
+
+        :where([data-p4b-palette="corporate"])[data-bs-theme="dark"],
+        :where([data-p4b-palette="corporate"]) [data-bs-theme="dark"] {
+          --p4b-theme-primary: #66d9e8;
+          --p4b-theme-primary-rgb: 102, 217, 232;
+          --p4b-theme-primary-contrast: #000;
+          --p4b-theme-link-color: #66d9e8;
+          --p4b-theme-link-color-rgb: 102, 217, 232;
         }
         """;
 

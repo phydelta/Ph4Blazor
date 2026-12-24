@@ -514,7 +514,7 @@ function watchTheme() {
     return;
   }
   themeObserver = new MutationObserver(() => charts.forEach(chart => chart.refreshTheme()));
-  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme'] });
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme', 'data-p4b-palette', 'data-p4b-typography'] });
 }
 
 function unwatchTheme() {

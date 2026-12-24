@@ -45,6 +45,15 @@
   <data name="VariablesCssDescripcion" xml:space="preserve">
     <value>Bootstrap 5.3 expone sus colores, fuentes y radios como custom properties. Sobrescríbelas en una hoja enlazada &lt;strong&gt;después&lt;/strong&gt; de &lt;code&gt;ThemeHead&lt;/code&gt;; para el modo oscuro, bajo &lt;code&gt;[data-bs-theme="dark"]&lt;/code&gt;. Los componentes leen sus propias variables (&lt;code&gt;--bs-btn-bg&lt;/code&gt;…), así que un color como &lt;code&gt;--bs-primary&lt;/code&gt; no cambia los botones: sobrescribe las variables del componente.</value>
   </data>
+  <data name="PaletasYTipografias" xml:space="preserve">
+    <value>Paletas y tipografías</value>
+  </data>
+  <data name="PaletasYTipografiasDescripcion" xml:space="preserve">
+    <value>El tema Bootstrap trae dos paletas y dos tipografías que se cambian por separado. Pruébalas en &lt;a href="tema"&gt;Tema&lt;/a&gt; o en el panel de ajustes.</value>
+  </data>
+  <data name="PaletaPropia" xml:space="preserve">
+    <value>Una paleta propia es una hoja de estilos que solo declara variables &lt;code&gt;--p4b-theme-*&lt;/code&gt;, para claro y oscuro. Cada color necesita también su variable &lt;code&gt;-rgb&lt;/code&gt;, porque CSS no puede calcularla. Una tipografía funciona igual con &lt;code&gt;data-p4b-typography&lt;/code&gt;.</value>
+  </data>
   <data name="CssPropio" xml:space="preserve">
     <value>Tu CSS para cualquier tema</value>
   </data>

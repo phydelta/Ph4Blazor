@@ -5,9 +5,9 @@ namespace Phydelta.Ph4Blazor.Themes.Bootstrap;
 /// <para>They are used by <see cref="ThemeHead"/>, which is rendered on the server (<c>App.razor</c>): in a Blazor Web App
 /// it is enough to configure them in the server's <c>Program.cs</c>, although configuring them also in the WebAssembly
 /// client's does no harm.</para>
-/// <para>There is no font option: Bootstrap uses the system font stack (<c>system-ui</c>, "Segoe UI", Roboto…) and the
-/// package does not bring any font. For another font, link it in <c>App.razor</c> and change <c>--bs-body-font-family</c>
-/// in your CSS.</para>
+/// <para>By default, Bootstrap's colors and the system font stack (<c>system-ui</c>, "Segoe UI", Roboto…). For others,
+/// register <see cref="BootstrapPalettes"/> and <see cref="BootstrapTypographies"/>, or your own, in
+/// <see cref="Ph4BlazorOptions"/>.</para>
 /// </remarks>
 public sealed class BootstrapThemeOptions
 {

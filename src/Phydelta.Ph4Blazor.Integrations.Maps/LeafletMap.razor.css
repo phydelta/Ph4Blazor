@@ -80,7 +80,7 @@
 .p4b-leaflet-map ::deep .marker-cluster-medium div,
 .p4b-leaflet-map ::deep .marker-cluster-large div {
   margin: 5px;
-  color: var(--p4b-leaflet-cluster-color, #fff);
+  color: var(--p4b-leaflet-cluster-color, var(--p4b-theme-primary-contrast, #fff));
   font-family: inherit;
   font-weight: 600;
 }

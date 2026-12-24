@@ -20,6 +20,16 @@ public sealed class Ph4BlazorOptions
     public ThemeSettings DefaultTheme { get; set; } = ThemeSettings.Default;
 
     /// <summary>
+    /// Color palettes the user can choose from (<see cref="ThemeSettings.Palette"/>), empty by default. The
+    /// <c>&lt;ThemeHead /&gt;</c> of the theme links their stylesheets and <see cref="SettingsPanel"/> offers them. The initial
+    /// one is set in <see cref="DefaultTheme"/>.
+    /// </summary>
+    public IList<ThemeVariant> Palettes { get; } = [];
+
+    /// <summary>Typographies the user can choose from (<see cref="ThemeSettings.Typography"/>); like <see cref="Palettes"/>.</summary>
+    public IList<ThemeVariant> Typographies { get; } = [];
+
+    /// <summary>
     /// <c>localStorage</c> key and cookie name where the theme is saved. Default:
     /// <see cref="DefaultThemeStorageKey"/>. It must be a valid cookie name (letters, digits, <c>-</c>, <c>_</c>).
     /// </summary>

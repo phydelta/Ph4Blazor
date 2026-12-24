@@ -32,7 +32,7 @@ frame-ancestors 'none'
 | `style-src 'self'` | The theme stylesheets (`ThemeHead`), `ph4blazor-compat.css`, FontAwesome and the CSS isolation (`{App}.styles.css`) are files from the origin. No component emits `<style>`. |
 | `style-src-attr 'unsafe-inline'` | Allows `style` **attributes** (not `<style>` nor third-party stylesheets). It is needed for the `Style` parameter of any component and for the few continuous values that the library puts inline (table below). See [what fails without it](#without-style-src-attr). |
 | `img-src 'self' data:` | The Bootstrap theme draws icons with SVG in `data:` URLs from CSS (checkboxes, `form-select`, accordion, `btn-close`, `navbar-toggler`, the breadcrumb divider). Without `data:` they disappear. |
-| `font-src 'self'` | The FontAwesome fonts ship in the `Icons` package. |
+| `font-src 'self'` | The FontAwesome fonts ship in the `Icons` package, and those of the typographies in `Themes.Bootstrap`. |
 | `connect-src 'self'` | Interactive Server opens a WebSocket (SignalR) to the same origin (`'self'` includes `ws:`/`wss:` of the same host in CSP level 3); WebAssembly downloads `_framework/` with `fetch`. |
 | `form-action 'self'` | The authentication forms (`SignInForm`…, `SignOutForm`) and the searches (`SearchBox Action`) submit to the application's own origin. |
 | `frame-ancestors` | Blazor already adds its own `Content-Security-Policy: frame-ancestors 'self'` header in apps with Interactive Server (`ContentSecurityFrameAncestorsPolicy`); the browser applies both. |

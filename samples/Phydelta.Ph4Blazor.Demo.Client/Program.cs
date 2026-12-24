@@ -1,3 +1,4 @@
+using Phydelta.Ph4Blazor.Themes.Bootstrap;
 using System.Globalization;
 using Phydelta.Ph4Blazor.Demo.Client.Layout;
 using Phydelta.Ph4Blazor.Demo.Client.Textos;
@@ -7,7 +8,12 @@ using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 
 // Same registration as on the server (Phydelta.Ph4Blazor.Demo/Program.cs).
-builder.Services.AddPh4Blazor()
+builder.Services.AddPh4Blazor(o =>
+    {
+        // Palettes and typographies to choose from in the settings panel and in /tema (ADR-023).
+        foreach (var paleta in BootstrapPalettes.All) o.Palettes.Add(paleta);
+        foreach (var tipografia in BootstrapTypographies.All) o.Typographies.Add(tipografia);
+    })
     .AddBootstrapTheme()
     .UseNavMenu<DemoMenuProvider>()
     .AddDemoEditor()

@@ -4,8 +4,8 @@ using Phydelta.Ph4Blazor.Localization;
 namespace Phydelta.Ph4Blazor;
 
 /// <summary>
-/// Theme customization panel (<i>Theme Customizer</i>): an <see cref="Offcanvas"/> on the right with the color scheme,
-/// RTL direction, menu position, side menu appearance, and the shape and appearance of the top bar,
+/// Theme customization panel (<i>Theme Customizer</i>): an <see cref="Offcanvas"/> on the right with the color scheme, the color
+/// palette and the typography (if the application registers any: <see cref="Ph4BlazorOptions.Palettes"/>), RTL direction, menu position, side menu appearance, and the shape and appearance of the top bar,
 /// "Reset" (es: "Restablecer") button and, optionally, the floating button that opens it (<see cref="ShowToggle"/>).
 /// </summary>
 /// <remarks>
@@ -20,7 +20,7 @@ namespace Phydelta.Ph4Blazor;
 /// close (X) button is a link to <see cref="CloseHref"/> (or not painted), and the floating button is a link to
 /// <see cref="ToggleHref"/> (or not painted). Its controls do work without interactivity: they are handled by the script of
 /// <see cref="ThemeInitScript"/> (also in prerendering, until interactivity starts), which saves the change and,
-/// except for the color scheme and RTL (which it applies on the spot), reloads the page so the server recomposes the
+/// except for the color scheme, palette, typography and RTL (which it applies on the spot), reloads the page so the server recomposes the
 /// layout from the cookie. Changing the theme script changes its hash if it was in a CSP.</para>
 /// <para>Accessibility: the panel is a dialog named by its title; each block is a <c>role="radiogroup"</c>
 /// with its title (and the notice as description if disabled), RTL is a <c>role="switch"</c> with title and
@@ -79,6 +79,12 @@ public partial class SettingsPanel
     /// <summary>Automatic option (the system's). By default, <see cref="Ph4TextKeys.ColorSchemeAuto"/>.</summary>
     [Parameter] public string? AutoText { get; set; }
 
+    /// <summary>Title of the color palette block. By default, <see cref="Ph4TextKeys.SettingsPanelPalette"/>.</summary>
+    [Parameter] public string? PaletteText { get; set; }
+
+    /// <summary>Title of the typography block. By default, <see cref="Ph4TextKeys.SettingsPanelTypography"/>.</summary>
+    [Parameter] public string? TypographyText { get; set; }
+
     /// <summary>Title of the text direction block. By default, <see cref="Ph4TextKeys.SettingsPanelRtl"/>.</summary>
     [Parameter] public string? RtlText { get; set; }
 
@@ -109,7 +115,7 @@ public partial class SettingsPanel
     /// <summary>Title of the top bar appearance block. By default, <see cref="Ph4TextKeys.SettingsPanelTopNavbarAppearance"/>.</summary>
     [Parameter] public string? TopNavbarAppearanceText { get; set; }
 
-    /// <summary>Default appearance or shape. By default, <see cref="Ph4TextKeys.SettingsPanelDefaultOption"/>.</summary>
+    /// <summary>Default appearance, shape, palette or typography. By default, <see cref="Ph4TextKeys.SettingsPanelDefaultOption"/>.</summary>
     [Parameter] public string? DefaultOptionText { get; set; }
 
     /// <summary>Dark appearance. By default, <see cref="Ph4TextKeys.SettingsPanelDarker"/>.</summary>
@@ -146,6 +152,12 @@ public partial class SettingsPanel
 
     /// <summary>Shows the color scheme block (default: yes).</summary>
     [Parameter] public bool ShowColorScheme { get; set; } = true;
+
+    /// <summary>Shows the color palette block if there are <see cref="Ph4BlazorOptions.Palettes"/> (default: yes).</summary>
+    [Parameter] public bool ShowPalette { get; set; } = true;
+
+    /// <summary>Shows the typography block if there are <see cref="Ph4BlazorOptions.Typographies"/> (default: yes).</summary>
+    [Parameter] public bool ShowTypography { get; set; } = true;
 
     /// <summary>Shows the RTL switch (default: yes).</summary>
     [Parameter] public bool ShowRtl { get; set; } = true;
@@ -205,6 +217,8 @@ public partial class SettingsPanel
             Light = LightText,
             Dark = DarkText,
             Auto = AutoText,
+            Palette = PaletteText,
+            Typography = TypographyText,
             Rtl = RtlText,
             RtlDescription = RtlDescriptionText,
             NavigationType = NavigationTypeText,
@@ -301,6 +315,19 @@ public partial class SettingsPanel
 
     private SettingOption Option(NavbarTopShape value, string? text, NavbarTopShape current, Func<NavbarTopShape, Func<ThemeSettings, ThemeSettings>> update) =>
         CreateOption(ThemeSettingsSerializer.ToToken(value), text, value == current, update(value));
+
+    private List<SettingOption> VariantOptions(
+        IEnumerable<ThemeVariant> variants, string? current, Func<string?, Func<ThemeSettings, ThemeSettings>> update)
+    {
+        var known = variants.DistinctBy(v => v.Name).ToList();
+        // A saved name that is no longer registered looks like the default option.
+        var isDefault = !known.Exists(v => v.Name == current);
+        return
+        [
+            CreateOption(ThemeVariant.DefaultName, _labels.DefaultOption, isDefault, update(null)),
+            .. known.Select(v => CreateOption(v.Name, v.DisplayName, v.Name == current, update(v.Name))),
+        ];
+    }
 
     private SettingOption CreateOption(string token, string? text, bool isChecked, Func<ThemeSettings, ThemeSettings> update) =>
         new(token, text ?? string.Empty, isChecked, () => Theme.UpdateAsync(update));

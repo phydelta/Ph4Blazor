@@ -591,17 +591,19 @@ export function create(host, callbacks, options) {
     return { ok: true, diagramType: state.diagramType, title: state.title, description: state.description };
   });
 
-  // Switch between light and dark (in addition to the ThemeState notice from .NET).
-  let dark = isDark();
+  // Switch between light and dark, or of palette or typography (in addition to the ThemeState notice from .NET).
+  const look = () => ['data-bs-theme', 'data-p4b-palette', 'data-p4b-typography']
+    .map(name => document.documentElement.getAttribute(name)).join('|');
+  let currentLook = look();
   const themeObserver = new MutationObserver(() => {
-    if (isDark() !== dark) {
-      dark = isDark();
+    if (look() !== currentLook) {
+      currentLook = look();
       if ((state.options.theme ?? 'auto') === 'auto' && state.definition.trim()) {
         render(state.definition);
       }
     }
   });
-  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme', 'class', 'style'] });
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme', 'data-p4b-palette', 'data-p4b-typography'] });
 
   return {
     render,
@@ -610,7 +612,7 @@ export function create(host, callbacks, options) {
       markNodes();
     },
     refreshTheme() {
-      dark = isDark();
+      currentLook = look();
       return state.definition.trim() ? render(state.definition) : Promise.resolve({ ok: true });
     },
     svg() {

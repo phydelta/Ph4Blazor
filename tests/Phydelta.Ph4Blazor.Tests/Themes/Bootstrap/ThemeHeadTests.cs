@@ -117,6 +117,27 @@ public class ThemeHeadTests : Ph4BlazorTestContext
     }
 
     [Fact]
+    public void Render_WithVariants_LinksLayerAndTheirSheetsAfterCompat()
+    {
+        Services.Configure<Ph4BlazorOptions>(o =>
+        {
+            o.Palettes.Add(BootstrapPalettes.Amethyst);
+            o.Palettes.Add(new ThemeVariant("own", "Own", "css/own.css"));
+            o.Palettes.Add(new ThemeVariant("linked-by-the-app", "Linked by the app"));
+            o.Typographies.Add(BootstrapTypographies.Editorial);
+        });
+
+        var cut = Render<ThemeHead>();
+
+        Assert.Equal(
+            [
+                Css + "bootstrap.min.css", Css + "ph4blazor-compat.css", Css + "ph4blazor-variants.css",
+                Css + "palettes/amethyst.css", "css/own.css", Css + "typographies/editorial.css",
+            ],
+            cut.FindAll("link").Select(l => l.GetAttribute("href")));
+    }
+
+    [Fact]
     public void Render_WithNonce_PassesItToScript()
     {
         var cut = Render<ThemeHead>(p => p.Add(c => c.Nonce, "abc"));

@@ -58,6 +58,14 @@ function applyFallback(value) {
   const html = document.documentElement;
   html.setAttribute('data-bs-theme', scheme === 'dark' || (scheme === 'auto' && prefersDark()) ? 'dark' : 'light');
   html.setAttribute('dir', params.get('rtl') === 'true' ? 'rtl' : 'ltr');
+  for (const name of ['palette', 'typography']) {
+    const variant = params.get(name);
+    if (variant && variant !== 'default') {
+      html.setAttribute(`data-p4b-${name}`, variant);
+    } else {
+      html.removeAttribute(`data-p4b-${name}`);
+    }
+  }
   html.classList.toggle('navbar-vertical-collapsed', params.get('navbar-vertical-collapsed') === 'true');
 }
 
