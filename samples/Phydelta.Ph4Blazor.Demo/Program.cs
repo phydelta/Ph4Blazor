@@ -1,3 +1,4 @@
+using Phydelta.Ph4Blazor.Themes.Bootstrap;
 using Phydelta.Ph4Blazor.Demo.Autenticacion;
 using Phydelta.Ph4Blazor.Demo.Client.Layout;
 using Phydelta.Ph4Blazor.Demo.Components;
@@ -16,7 +17,12 @@ builder.Services.AddRazorComponents()
 // Server only: UseThemeCookie reads the theme cookie so that the prerender already comes out with the
 // user's theme (the core does not depend on ASP.NET Core; the application provides access to the request).
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddPh4Blazor()
+builder.Services.AddPh4Blazor(o =>
+    {
+        // Palettes and typographies to choose from in the settings panel and in /tema (ADR-023).
+        foreach (var paleta in BootstrapPalettes.All) o.Palettes.Add(paleta);
+        foreach (var tipografia in BootstrapTypographies.All) o.Typographies.Add(tipografia);
+    })
     .AddBootstrapTheme()
     .UseNavMenu<DemoMenuProvider>()
     .AddDemoEditor()

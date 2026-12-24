@@ -31,6 +31,30 @@ public class ThemeInitScriptTests : Ph4BlazorTestContext
     }
 
     [Fact]
+    public void Render_WithVariants_GivesTheirNamesToTheScript()
+    {
+        Services.Configure<Ph4BlazorOptions>(o =>
+        {
+            o.Palettes.Add(new ThemeVariant("one", "One"));
+            o.Palettes.Add(new ThemeVariant("two", "Two"));
+        });
+
+        var script = Render<ThemeInitScript>().Find("script");
+
+        Assert.Equal("one two", script.GetAttribute("data-palettes"));
+        Assert.False(script.HasAttribute("data-typographies"));
+    }
+
+    [Fact]
+    public void Script_PaletteAndTypography_AreRestoredAndAppliedInPlace()
+    {
+        Assert.Contains("'data-p4b-palette': variant('palette')", ThemeInitScript.Script, StringComparison.Ordinal);
+        Assert.Contains("'data-p4b-typography': variant('typography')", ThemeInitScript.Script, StringComparison.Ordinal);
+        Assert.Contains("'data-p4b-palette', 'data-p4b-typography']", ThemeInitScript.Script, StringComparison.Ordinal);
+        Assert.Contains("inPlace = ['color-scheme', 'rtl', 'palette', 'typography']", ThemeInitScript.Script, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Render_WithOptionsAndNonce_ReflectsThemInAttributes()
     {
         Services.Configure<Ph4BlazorOptions>(o =>
@@ -90,7 +114,7 @@ public class ThemeInitScriptTests : Ph4BlazorTestContext
     [Theory]
     [InlineData("input[data-p4b-theme-setting]")]
     [InlineData("el.type === 'checkbox' ? value === 'true' : el.value === value")]
-    [InlineData("var inPlace = ['color-scheme', 'rtl'];")]
+    [InlineData("var inPlace = ['color-scheme', 'rtl', 'palette', 'typography'];")]
     [InlineData("if (inPlace.indexOf(setting) < 0) location.reload();")]
     [InlineData("[data-p4b-theme-reset]")]
     public void Script_HandlesSettingsPanelWithoutInteractivity(string fragmento)

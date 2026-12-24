@@ -32,7 +32,7 @@
   --p4b-calendar-other-month-opacity: 0.6;
   --p4b-calendar-hover-bg: var(--p4b-theme-secondary-bg, var(--bs-secondary-bg));
   --p4b-calendar-primary: var(--p4b-theme-primary, var(--bs-primary));
-  --p4b-calendar-primary-contrast: #fff;
+  --p4b-calendar-primary-contrast: var(--p4b-theme-primary-contrast, #fff);
   --p4b-calendar-today-bg: rgba(var(--p4b-theme-primary-rgb, var(--bs-primary-rgb)), 0.08);
   --p4b-calendar-popover-bg: var(--p4b-theme-body-bg, var(--bs-body-bg));
   --p4b-calendar-radius: var(--p4b-theme-border-radius, var(--bs-border-radius, 0.375rem));

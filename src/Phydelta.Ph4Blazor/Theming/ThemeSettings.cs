@@ -16,6 +16,19 @@ public sealed record ThemeSettings
     /// <summary>Color scheme (<c>color-scheme</c>).</summary>
     public ColorScheme ColorScheme { get; init; } = ColorScheme.Light;
 
+    /// <summary>
+    /// Name of the color palette (<c>palette</c>, <c>data-p4b-palette</c> on <c>&lt;html&gt;</c>); <see langword="null"/> for
+    /// the theme's own colors. It is one of <see cref="Ph4BlazorOptions.Palettes"/>. Each palette has light and dark colors:
+    /// it does not depend on <see cref="ColorScheme"/>.
+    /// </summary>
+    public string? Palette { get; init; }
+
+    /// <summary>
+    /// Name of the typography (<c>typography</c>, <c>data-p4b-typography</c> on <c>&lt;html&gt;</c>); <see langword="null"/>
+    /// for the theme's own. It is one of <see cref="Ph4BlazorOptions.Typographies"/>.
+    /// </summary>
+    public string? Typography { get; init; }
+
     /// <summary>Right-to-left direction (<c>rtl</c>).</summary>
     public bool IsRtl { get; init; }
 

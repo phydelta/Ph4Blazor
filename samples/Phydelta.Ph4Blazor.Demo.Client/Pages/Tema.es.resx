@@ -33,6 +33,24 @@
   <data name="EsquemaDeColor" xml:space="preserve">
     <value>Esquema de color</value>
   </data>
+  <data name="PaletaYTipografia" xml:space="preserve">
+    <value>Paleta y tipografía</value>
+  </data>
+  <data name="PaletaYTipografiaDescripcion" xml:space="preserve">
+    <value>Cada una se cambia por separado, sobre el mismo tema Bootstrap. Todas las paletas tienen colores claros y oscuros. También están en el panel de ajustes; para añadir las tuyas, consulta &lt;a href="guia/personalizar-estilos"&gt;Personalizar estilos&lt;/a&gt;.</value>
+  </data>
+  <data name="Paleta" xml:space="preserve">
+    <value>Paleta de colores</value>
+  </data>
+  <data name="Tipografia" xml:space="preserve">
+    <value>Tipografía</value>
+  </data>
+  <data name="PorDefecto" xml:space="preserve">
+    <value>Por defecto (Bootstrap)</value>
+  </data>
+  <data name="ConPaletaYTipografia" xml:space="preserve">
+    <value>Paleta Amethyst y tipografía Editorial</value>
+  </data>
   <data name="OtrasPreferencias" xml:space="preserve">
     <value>Otras preferencias</value>
   </data>

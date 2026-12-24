@@ -243,6 +243,12 @@ public static class Ph4TextKeys
     /// <summary>"Color scheme" (es: "Esquema de color").</summary>
     public const string SettingsPanelColorScheme = nameof(SettingsPanelColorScheme);
 
+    /// <summary>"Color palette" (es: "Paleta de colores").</summary>
+    public const string SettingsPanelPalette = nameof(SettingsPanelPalette);
+
+    /// <summary>"Typography" (es: "Tipografía").</summary>
+    public const string SettingsPanelTypography = nameof(SettingsPanelTypography);
+
     /// <summary>"RTL" (es: "RTL").</summary>
     public const string SettingsPanelRtl = nameof(SettingsPanelRtl);
 

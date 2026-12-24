@@ -102,6 +102,56 @@ public class SettingsPanelTests : Ph4BlazorTestContext
     }
 
     [Fact]
+    public async Task Palettes_Registered_AreOfferedAndApplied()
+    {
+        Services.Configure<Ph4BlazorOptions>(o =>
+        {
+            o.Palettes.Add(new ThemeVariant("one", "One"));
+            o.Palettes.Add(new ThemeVariant("two", "Two"));
+            o.Typographies.Add(new ThemeVariant("serif", "Serif"));
+        });
+        ConfigurarTema("palette=two");
+
+        var cut = Render<SettingsPanel>();
+
+        cut.WaitForAssertion(() => Assert.True(Opcion(cut, "palette", "two").HasAttribute("checked")));
+        Assert.Equal(["default", "one", "two"], Seccion(cut, "palette").QuerySelectorAll("input").Select(i => i.GetAttribute("value")));
+        Assert.Equal("Paleta de colores", Seccion(cut, "palette").QuerySelector("h5")!.TextContent);
+        Assert.True(Opcion(cut, "typography", "default").HasAttribute("checked"));
+
+        var theme = Services.GetRequiredService<ThemeState>();
+        await Opcion(cut, "palette", "one").ChangeAsync(new ChangeEventArgs { Value = "one" });
+        await Opcion(cut, "typography", "serif").ChangeAsync(new ChangeEventArgs { Value = "serif" });
+        Assert.Equal(("one", "serif"), (theme.Settings.Palette, theme.Settings.Typography));
+
+        await Opcion(cut, "palette", "default").ChangeAsync(new ChangeEventArgs { Value = "default" });
+        Assert.Equal((null, "serif"), (theme.Settings.Palette, theme.Settings.Typography));
+    }
+
+    [Fact]
+    public void Palettes_SavedNameNotRegistered_ShowsDefaultOption()
+    {
+        Services.Configure<Ph4BlazorOptions>(o => o.Palettes.Add(new ThemeVariant("one", "One")));
+        ConfigurarTema("palette=removed");
+
+        var cut = Render<SettingsPanel>();
+
+        Assert.True(Opcion(cut, "palette", "default").HasAttribute("checked"));
+        Assert.False(Opcion(cut, "palette", "one").HasAttribute("checked"));
+    }
+
+    [Fact]
+    public void Palettes_ShowPaletteFalse_HidesBlock()
+    {
+        Services.Configure<Ph4BlazorOptions>(o => o.Palettes.Add(new ThemeVariant("one", "One")));
+        ConfigurarTema();
+
+        var cut = Render<SettingsPanel>(p => p.Add(c => c.ShowPalette, false));
+
+        Assert.Empty(cut.FindAll("[data-p4b-setting-section=palette]"));
+    }
+
+    [Fact]
     public void Render_PreviewImage_RendersThumbnailOfEachOption()
     {
         ConfigurarTema();
@@ -153,13 +203,18 @@ public class SettingsPanelTests : Ph4BlazorTestContext
     public void Render_AllTexts_ReplaceLocalizedOnes()
     {
         // #131: each text parameter reaches its place (with double navigation both notices are visible).
+        Services.Configure<Ph4BlazorOptions>(o =>
+        {
+            o.Palettes.Add(new ThemeVariant("one", "One"));
+            o.Typographies.Add(new ThemeVariant("serif", "Serif"));
+        });
         ConfigurarTema("navigation-type=dual");
         var textos = typeof(SettingsPanel).GetProperties()
             .Where(p => p.PropertyType == typeof(string) && p.GetCustomAttributes(typeof(ParameterAttribute), true).Length > 0
                 && (p.Name.EndsWith("Text", StringComparison.Ordinal) || p.Name.EndsWith("Label", StringComparison.Ordinal)
                     || p.Name is "Title" or "Subtitle"))
             .ToList();
-        Assert.Equal(25, textos.Count);
+        Assert.Equal(27, textos.Count);
 
         var cut = Render(b =>
         {

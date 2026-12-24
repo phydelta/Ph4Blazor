@@ -12,6 +12,8 @@ public class ThemeSettingsSerializerTests
         NavbarTopShape = NavbarTopShape.Slim,
         NavbarTopStyle = NavbarAppearance.Darker,
         IsNavbarVerticalCollapsed = true,
+        Palette = "amethyst",
+        Typography = "editorial",
     };
 
     [Fact]
@@ -19,7 +21,8 @@ public class ThemeSettingsSerializerTests
     {
         Assert.Equal(
             "color-scheme=light&rtl=false&navigation-type=vertical&vertical-navbar-appearance=default"
-            + "&horizontal-navbar-shape=default&horizontal-navbar-appearance=default&navbar-vertical-collapsed=false",
+            + "&horizontal-navbar-shape=default&horizontal-navbar-appearance=default&navbar-vertical-collapsed=false"
+            + "&palette=default&typography=default",
             ThemeSettingsSerializer.Serialize(ThemeSettings.Default));
     }
 
@@ -49,6 +52,39 @@ public class ThemeSettingsSerializerTests
         var defaults = ThemeSettings.Default with { NavbarPosition = NavbarPosition.Combo };
 
         Assert.Equal(defaults, ThemeSettingsSerializer.Deserialize(valor, defaults));
+    }
+
+    [Theory]
+    [InlineData("default", null)]
+    [InlineData("amethyst", "amethyst")]
+    [InlineData("my-palette-2", "my-palette-2")]
+    [InlineData("", "initial")]
+    [InlineData("a b", "initial")]
+    [InlineData("x\"onload", "initial")]
+    [InlineData("Amethyst", "initial")]
+    public void Deserialize_Palette_AcceptsOnlyValidNames(string token, string? expected)
+    {
+        var defaults = ThemeSettings.Default with { Palette = "initial" };
+
+        var result = ThemeSettingsSerializer.Deserialize($"color-scheme=dark&palette={Uri.EscapeDataString(token)}", defaults);
+
+        Assert.Equal(expected, result.Palette);
+    }
+
+    [Fact]
+    public void Deserialize_ValueSavedBeforePalettes_KeepsDefaultPalette()
+    {
+        var defaults = ThemeSettings.Default with { Palette = "amethyst", Typography = "inter" };
+
+        var result = ThemeSettingsSerializer.Deserialize("color-scheme=dark&rtl=false", defaults);
+
+        Assert.Equal(("amethyst", "inter"), (result.Palette, result.Typography));
+    }
+
+    [Fact]
+    public void Serialize_InvalidPalette_WritesDefault()
+    {
+        Assert.Contains("&palette=default&", ThemeSettingsSerializer.Serialize(ThemeSettings.Default with { Palette = "a&rtl=true" }), StringComparison.Ordinal);
     }
 
     [Fact]

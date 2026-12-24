@@ -29,7 +29,7 @@ public partial class BootstrapThemeResourcesTests
         Assert.Contains("Wizard (#24)", compat, StringComparison.Ordinal);
         Assert.Contains(".theme-wizard .nav-wizard .nav-link.done .nav-item-circle {", compat, StringComparison.Ordinal);
         Assert.Contains(".theme-wizard .nav-wizard .nav-item:not(:last-child) .nav-link.complete::before", compat, StringComparison.Ordinal);
-        Assert.Contains(".theme-wizard .nav-wizard-success { --p4b-wizard-complete-color: var(--bs-success); }", compat, StringComparison.Ordinal);
+        Assert.Contains(".theme-wizard .nav-wizard-success { --p4b-wizard-complete-color: var(--bs-success); --p4b-wizard-complete-contrast: var(--p4b-theme-success-contrast, #fff); }", compat, StringComparison.Ordinal);
         Assert.Contains(".theme-wizard .nav-wizard-vertical-xs { flex-direction: column; }", compat, StringComparison.Ordinal);
         Assert.Contains("@media (min-width: 768px) {\n  .theme-wizard .nav-wizard-vertical-md { flex-direction: column; }", compat.ReplaceLineEndings("\n"), StringComparison.Ordinal);
     }

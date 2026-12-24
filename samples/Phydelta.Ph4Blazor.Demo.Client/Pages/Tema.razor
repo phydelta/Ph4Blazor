@@ -3,6 +3,7 @@
 @using Phydelta.Ph4Blazor.Styling
 @inject ThemeState Theme
 @inject IStyleProvider Styles
+@inject Microsoft.Extensions.Options.IOptions<Ph4BlazorOptions> Opciones
 @inject IStringLocalizer<Tema> Localizador
 
 <PageTitle>@T["TituloDelDocumento"]</PageTitle>
@@ -18,6 +19,33 @@
 
 <h2>@T["EsquemaDeColor"]</h2>
 <InputColorScheme Id="esquema" />
+
+<h2>@T["PaletaYTipografia"]</h2>
+<p>@T.Html("PaletaYTipografiaDescripcion")</p>
+<div class="row g-3 mb-3">
+  <div class="col-sm-6 col-lg-4">
+    <label for="paleta" class="form-label">@T["Paleta"]</label>
+    <select id="paleta" class="form-select" disabled="@SinInteractividad" value="@(Theme.Settings.Palette ?? "")"
+            @onchange="e => Theme.UpdateAsync(s => s with { Palette = Nombre(e.Value) })">
+      <option value="">@T["PorDefecto"]</option>
+      @foreach (var paleta in Opciones.Value.Palettes)
+      {
+        <option value="@paleta.Name">@paleta.DisplayName</option>
+      }
+    </select>
+  </div>
+  <div class="col-sm-6 col-lg-4">
+    <label for="tipografia" class="form-label">@T["Tipografia"]</label>
+    <select id="tipografia" class="form-select" disabled="@SinInteractividad" value="@(Theme.Settings.Typography ?? "")"
+            @onchange="e => Theme.UpdateAsync(s => s with { Typography = Nombre(e.Value) })">
+      <option value="">@T["PorDefecto"]</option>
+      @foreach (var tipografia in Opciones.Value.Typographies)
+      {
+        <option value="@tipografia.Name">@tipografia.DisplayName</option>
+      }
+    </select>
+  </div>
+</div>
 
 <h2>@T["OtrasPreferencias"]</h2>
 @if (SinInteractividad)
@@ -113,6 +141,7 @@
 <ul>
   <li><a href="tema?theme-control=true&color-scheme=dark" data-enhance-nav="false">@T["Oscuro"]</a></li>
   <li><a href="tema?theme-control=true&color-scheme=auto" data-enhance-nav="false">@T["Automatico"]</a></li>
+  <li><a href="tema?theme-control=true&palette=amethyst&typography=editorial" data-enhance-nav="false">@T["ConPaletaYTipografia"]</a></li>
   <li><a href="tema?theme-control=true&navbar-vertical-collapsed=true" data-enhance-nav="false">@T["MenuColapsado"]</a></li>
 </ul>
 
@@ -127,6 +156,8 @@
 
     // Static SSR: without an assigned interactive mode or interactive renderer (the events would never arrive).
     private bool SinInteractividad => AssignedRenderMode is null && !RendererInfo.IsInteractive;
+
+    private static string? Nombre(object? valor) => valor is string { Length: > 0 } nombre ? nombre : null;
 
     private static readonly Color[] ColoresDeTema = [.. Enum.GetValues<Color>().Where(c => c.IsThemeColor())];
 

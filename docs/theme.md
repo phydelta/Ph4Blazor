@@ -36,7 +36,7 @@ await Theme.UpdateAsync(s => s with { IsRtl = true });
 
 | Part | What it does |
 |---|---|
-| `ThemeSettings` | Immutable record: `ColorScheme` (Light/Dark/Auto), `IsRtl`, `NavbarPosition` (Vertical/Horizontal/Combo/Dual), `NavbarVerticalStyle` and `NavbarTopStyle` (Default/Darker), `NavbarTopShape` (Default/Slim), `IsNavbarVerticalCollapsed`. Defaults: light, LTR, uncollapsed vertical menu; configurable in `Ph4BlazorOptions.DefaultTheme`. |
+| `ThemeSettings` | Immutable record: `ColorScheme` (Light/Dark/Auto), `Palette` and `Typography` ([below](#palettes-and-typographies)), `IsRtl`, `NavbarPosition` (Vertical/Horizontal/Combo/Dual), `NavbarVerticalStyle` and `NavbarTopStyle` (Default/Darker), `NavbarTopShape` (Default/Slim), `IsNavbarVerticalCollapsed`. Defaults: light, LTR, uncollapsed vertical menu; configurable in `Ph4BlazorOptions.DefaultTheme`. |
 | `ThemeState` | Scoped service with the `Changed` event, `SetAsync`/`UpdateAsync`/`SetColorSchemeAsync`/`ToggleColorSchemeAsync`/`ResetAsync`, `EffectiveColorScheme`/`IsDark`/`SystemPrefersDark` and `InitializeAsync` (syncs with the browser). |
 | `CascadingValueSource<ThemeSettings>` | Registered by `AddPh4Blazor()`: `[CascadingParameter] ThemeSettings` in any render mode. |
 | `IThemeSettingsSource` | Saved settings that the server reads during prerendering. `UseThemeCookie(...)` registers `CookieThemeSettingsSource`. |
@@ -53,8 +53,8 @@ New `IStyleProvider` classes: `FormCheck(inline)`, `FormCheckInput()`, `FormChec
 - Key `ph4blazor-theme` (configurable in `Ph4BlazorOptions.ThemeStorageKey`) in **`localStorage`** (the source of
   truth in the browser) and in a **cookie** with the same name (`path=/`, one year, `SameSite=Lax`, `Secure` over
   HTTPS) so the server can read it.
-- Value: `color-scheme=dark&rtl=false&navigation-type=vertical&vertical-navbar-appearance=default&horizontal-navbar-shape=default&horizontal-navbar-appearance=default&navbar-vertical-collapsed=false`,
-  with the same keys and values as the `theme-control` URL parameters (below), plus `rtl`.
+- Value: `color-scheme=dark&rtl=false&navigation-type=vertical&vertical-navbar-appearance=default&horizontal-navbar-shape=default&horizontal-navbar-appearance=default&navbar-vertical-collapsed=false&palette=default&typography=default`,
+  with the same keys and values as the `theme-control` URL parameters (below), plus `rtl`, `palette` and `typography`.
 - Query string: `?theme-control=true&color-scheme=dark&navigation-type=combo…` resets the values to the defaults,
   applies the ones given and saves them. After the first explicit change it is removed from the URL
   (`history.replaceState`).
@@ -132,14 +132,50 @@ Ph4Blazor extensions that the default provider emits (`btn-subtle-*`, `p4b-badge
 (`text-body-highlight`, `bg-body-quaternary`…) are covered by `ph4blazor-compat.css`; details in the
 [package README](../src/Phydelta.Ph4Blazor.Themes.Bootstrap/README.md).
 
+### Palettes and typographies
+
+They change independently of each other and of light/dark (ADR-023). The Bootstrap theme brings two of each:
+
+| Palette | | Typography | |
+|---|---|---|---|
+| `BootstrapPalettes.Amethyst` | Violet on cool neutrals | `BootstrapTypographies.Inter` | Inter for everything |
+| `BootstrapPalettes.Terracotta` | Burnt orange on warm neutrals | `BootstrapTypographies.Editorial` | Literata headings, Inter text |
+
+```csharp
+// Server and WebAssembly client
+builder.Services.AddPh4Blazor(o =>
+{
+    o.Palettes.Add(BootstrapPalettes.Amethyst);              // the ones the user can choose from
+    o.Typographies.Add(BootstrapTypographies.Editorial);
+    o.DefaultTheme = ThemeSettings.Default with { Palette = BootstrapPalettes.Amethyst.Name };   // optional: the initial one
+}).AddBootstrapTheme();
+```
+
+`<ThemeHead />` links the stylesheets of the registered ones, `SettingsPanel` offers them, and from code it is
+`Theme.UpdateAsync(s => s with { Palette = "amethyst" })` (`null` goes back to Bootstrap's). `<html>` gets
+`data-p4b-palette` and `data-p4b-typography`. Without any registered, nothing changes; a saved name that is no longer
+registered counts as the default one.
+
+**Your own**: `new ThemeVariant("corporate", "Corporate", "css/corporate.css")`, with a stylesheet that only declares
+tokens. `css/palettes/amethyst.css` of the package is a complete example; the tokens you leave out keep Bootstrap's value.
+
+- Colors: `--p4b-theme-{color}` and its `-rgb`, `-contrast` (text on it), `-hover`, `-active`, `-text-emphasis`,
+  `-bg-subtle` and `-border-subtle`; `body-*`, `secondary-*`, `tertiary-*`, `emphasis-color`, `link-*`, `border-color`…
+  Declare them for light and dark with the same selectors as the example.
+- Typography: `--p4b-theme-body-font-family`, `-body-font-weight`, `-body-line-height`, `-font-monospace`,
+  `-font-sans-serif` (integrations), `-heading-font-family`, `-heading-font-weight`, `-heading-line-height` and
+  `-heading-letter-spacing`. Sizes are not included.
+- With a palette chosen, override its `--p4b-theme-*` tokens rather than `--bs-*`: the integrations read the tokens first.
+- On a theme color, use `text-bg-*` or the `-contrast` token instead of `text-white`: in dark mode the text is black.
+
 ### CSS variables
 
 The Bootstrap theme uses Bootstrap's `--bs-*` variables; another theme may use its own prefix. So that CSS that does not
 belong to a theme works with any of them without naming it, there is a **variable bridge** (ADR-014):
 
 - Outside the theme (`Charts`, `Integrations.*`, the demo and your CSS) `var(--p4b-theme-x, var(--bs-x))` is always used,
-  for example `color: var(--p4b-theme-primary, var(--bs-primary))`. With the Bootstrap theme the first variable is not
-  defined and the `--bs-*` one is used.
+  for example `color: var(--p4b-theme-primary, var(--bs-primary))`. With the Bootstrap theme the first variable is
+  only defined if a palette or typography is chosen (ADR-023); otherwise the `--bs-*` one is used.
 - A theme that does not use the `bs-` prefix declares the `--p4b-theme-*` variables from its own ones, in `:root` and in
   each `[data-bs-theme]`, so that they follow the light/dark mode also in a container with its own `data-bs-theme`.
 - If the variable has no Bootstrap equivalent, use the closest `--bs-*` as the fallback, or a value

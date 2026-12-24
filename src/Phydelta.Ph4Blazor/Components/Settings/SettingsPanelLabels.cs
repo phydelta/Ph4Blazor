@@ -32,6 +32,12 @@ internal sealed record SettingsPanelLabels
     /// <summary>Automatic option (the system's). Without a value, <see cref="Ph4TextKeys.ColorSchemeAuto"/>.</summary>
     public string? Auto { get; init; }
 
+    /// <summary>Title of the color palette block. Without a value, <see cref="Ph4TextKeys.SettingsPanelPalette"/>.</summary>
+    public string? Palette { get; init; }
+
+    /// <summary>Title of the typography block. Without a value, <see cref="Ph4TextKeys.SettingsPanelTypography"/>.</summary>
+    public string? Typography { get; init; }
+
     /// <summary>Title of the text direction block. Without a value, <see cref="Ph4TextKeys.SettingsPanelRtl"/>.</summary>
     public string? Rtl { get; init; }
 
@@ -95,6 +101,8 @@ internal sealed record SettingsPanelLabels
             Light = Light ?? text(Ph4TextKeys.ColorSchemeLight),
             Dark = Dark ?? text(Ph4TextKeys.ColorSchemeDark),
             Auto = Auto ?? text(Ph4TextKeys.ColorSchemeAuto),
+            Palette = Palette ?? text(Ph4TextKeys.SettingsPanelPalette),
+            Typography = Typography ?? text(Ph4TextKeys.SettingsPanelTypography),
             Rtl = Rtl ?? text(Ph4TextKeys.SettingsPanelRtl),
             RtlDescription = RtlDescription ?? text(Ph4TextKeys.SettingsPanelRtlDescription),
             NavigationType = NavigationType ?? text(Ph4TextKeys.SettingsPanelNavigationType),

@@ -1,7 +1,9 @@
 @namespace Phydelta.Ph4Blazor
 @inherits Ph4ComponentBase
 @implements IDisposable
+@using Microsoft.Extensions.Options
 @inject ThemeState Theme
+@inject IOptions<Ph4BlazorOptions> Options
 
 <Offcanvas @attributes="AdditionalAttributes" Id="@PanelId" Class="@CombineClass(StyleProvider.SettingsPanel())" Style="@Style"
            Placement="Placement.End" Visible="_visible" VisibleChanged="OnOffcanvasVisibleChangedAsync">
@@ -49,6 +51,24 @@
                 Option(ColorScheme.Dark, _labels.Dark, settings.ColorScheme, v => s => s with { ColorScheme = v }),
                 Option(ColorScheme.Auto, _labels.Auto, settings.ColorScheme, v => s => s with { ColorScheme = v }),
             ]))
+      </div>
+      first = false;
+    }
+    @if (ShowPalette && Options.Value.Palettes.Count > 0)
+    {
+      <div class="@StyleProvider.SettingsPanelItem(first)" data-p4b-setting-section="@ThemeSettingsSerializer.PaletteKey">
+        <h5 class="@StyleProvider.SettingsPanelItemTitle()" id="@SectionId(ThemeSettingsSerializer.PaletteKey)">@_labels.Palette</h5>
+        @(RenderOptions(ThemeSettingsSerializer.PaletteKey, 3, disabled: false, hint: null,
+            VariantOptions(Options.Value.Palettes, settings.Palette, v => s => s with { Palette = v })))
+      </div>
+      first = false;
+    }
+    @if (ShowTypography && Options.Value.Typographies.Count > 0)
+    {
+      <div class="@StyleProvider.SettingsPanelItem(first)" data-p4b-setting-section="@ThemeSettingsSerializer.TypographyKey">
+        <h5 class="@StyleProvider.SettingsPanelItemTitle()" id="@SectionId(ThemeSettingsSerializer.TypographyKey)">@_labels.Typography</h5>
+        @(RenderOptions(ThemeSettingsSerializer.TypographyKey, 3, disabled: false, hint: null,
+            VariantOptions(Options.Value.Typographies, settings.Typography, v => s => s with { Typography = v })))
       </div>
       first = false;
     }

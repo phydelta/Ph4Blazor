@@ -232,6 +232,12 @@
   <data name="SettingsPanelColorScheme" xml:space="preserve">
     <value>Esquema de color</value>
   </data>
+  <data name="SettingsPanelPalette" xml:space="preserve">
+    <value>Paleta de colores</value>
+  </data>
+  <data name="SettingsPanelTypography" xml:space="preserve">
+    <value>Tipografía</value>
+  </data>
   <data name="SettingsPanelRtl" xml:space="preserve">
     <value>RTL</value>
   </data>

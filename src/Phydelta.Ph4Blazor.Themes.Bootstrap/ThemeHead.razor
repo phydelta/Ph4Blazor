@@ -7,3 +7,17 @@
   @* A single stylesheet for LTR and RTL (logical properties): it does not need the data-p4b-href-* attributes. *@
   <link rel="stylesheet" href="@Assets[BootstrapThemeAssets.CompatStylesheet]" />
 }
+@if (HasVariants)
+{
+  @* Before the variants, which only declare variables; the application's sheets go after <ThemeHead />. *@
+  <link rel="stylesheet" href="@Assets[BootstrapThemeAssets.VariantsStylesheet]" />
+  @foreach (var stylesheet in Stylesheets(CoreOptions.Value.Palettes))
+  {
+    <link rel="stylesheet" href="@Assets[stylesheet]" />
+  }
+  @foreach (var stylesheet in Stylesheets(CoreOptions.Value.Typographies))
+  {
+    @* The attribute lets the integrations with their own document (the editor) load the same fonts. *@
+    <link rel="stylesheet" href="@Assets[stylesheet]" data-p4b-typography-sheet />
+  }
+}

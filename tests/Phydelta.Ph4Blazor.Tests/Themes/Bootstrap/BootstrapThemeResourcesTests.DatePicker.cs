@@ -29,7 +29,7 @@ public partial class BootstrapThemeResourcesTests
         Assert.Contains("DatePicker (#22)", compat, StringComparison.Ordinal);
         Assert.Contains(".p4b-datepicker-popup {", compat, StringComparison.Ordinal);
         Assert.Contains("width: 322px;", compat, StringComparison.Ordinal);
-        Assert.Contains(".p4b-calendar-day-today { color: var(--bs-white); background-color: var(--bs-primary) !important;", compat, StringComparison.Ordinal);
+        Assert.Contains(".p4b-calendar-day-today { color: var(--p4b-theme-primary-contrast, var(--bs-white)); background-color: var(--bs-primary) !important;", compat, StringComparison.Ordinal);
     }
 
     private static IEnumerable<string> ClasesDelSelectorDeFechas(IStyleProvider p)

@@ -13,7 +13,8 @@ namespace Phydelta.Ph4Blazor;
 /// also via URL), <c>navigation-type</c>
 /// (<c>vertical</c>/<c>horizontal</c>/<c>combo</c>/<c>dual-nav</c>), <c>vertical-navbar-appearance</c>, and
 /// <c>horizontal-navbar-appearance</c> (<c>default</c>/<c>darker</c>), <c>horizontal-navbar-shape</c>
-/// (<c>default</c>/<c>slim</c>), and <c>navbar-vertical-collapsed</c> (<c>true</c>/<c>false</c>). Unknown keys and
+/// (<c>default</c>/<c>slim</c>), <c>navbar-vertical-collapsed</c> (<c>true</c>/<c>false</c>), and
+/// <c>palette</c> and <c>typography</c> (<c>default</c> or the name of a <see cref="ThemeVariant"/>). Unknown keys and
 /// invalid values are ignored.</para>
 /// </remarks>
 public static class ThemeSettingsSerializer
@@ -31,6 +32,8 @@ public static class ThemeSettingsSerializer
     internal const string TopShapeKey = "horizontal-navbar-shape";
     internal const string TopAppearanceKey = "horizontal-navbar-appearance";
     internal const string CollapsedKey = "navbar-vertical-collapsed";
+    internal const string PaletteKey = "palette";
+    internal const string TypographyKey = "typography";
 
     /// <summary>Converts the configuration to text (all keys, in fixed order).</summary>
     internal static string Serialize(ThemeSettings settings)
@@ -44,6 +47,8 @@ public static class ThemeSettingsSerializer
             .Append('&').Append(TopShapeKey).Append('=').Append(ToToken(settings.NavbarTopShape))
             .Append('&').Append(TopAppearanceKey).Append('=').Append(ToToken(settings.NavbarTopStyle))
             .Append('&').Append(CollapsedKey).Append('=').Append(ToToken(settings.IsNavbarVerticalCollapsed))
+            .Append('&').Append(PaletteKey).Append('=').Append(ToToken(settings.Palette))
+            .Append('&').Append(TypographyKey).Append('=').Append(ToToken(settings.Typography))
             .ToString();
     }
 
@@ -125,6 +130,8 @@ public static class ThemeSettingsSerializer
         TopShapeKey when TryParseShape(token, out var v) => settings with { NavbarTopShape = v },
         TopAppearanceKey when TryParseAppearance(token, out var v) => settings with { NavbarTopStyle = v },
         CollapsedKey when bool.TryParse(token, out var v) => settings with { IsNavbarVerticalCollapsed = v },
+        PaletteKey when TryParseVariant(token, out var v) => settings with { Palette = v },
+        TypographyKey when TryParseVariant(token, out var v) => settings with { Typography = v },
         _ => settings,
     };
 
@@ -148,6 +155,16 @@ public static class ThemeSettingsSerializer
     internal static string ToToken(NavbarAppearance value) => value == NavbarAppearance.Darker ? "darker" : "default";
 
     internal static string ToToken(NavbarTopShape value) => value == NavbarTopShape.Slim ? "slim" : "default";
+
+    internal static string ToToken(string? variant) =>
+        variant is not null && ThemeVariant.IsValidName(variant) ? variant : ThemeVariant.DefaultName;
+
+    // The name is not checked against the registered variants: with an unknown one the theme keeps its own look.
+    private static bool TryParseVariant(string token, out string? value)
+    {
+        value = token == ThemeVariant.DefaultName ? null : token;
+        return ThemeVariant.IsValidName(token);
+    }
 
     private static bool TryParseColorScheme(string token, out ColorScheme value)
     {

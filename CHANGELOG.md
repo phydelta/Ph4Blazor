@@ -18,6 +18,12 @@ before 1.0 use the current names of the library, its packages and its types, whi
   which still requires .NET 11. On .NET 10, `DataTable` with `Virtualize` does not pass `ItemComparer` to `Virtualize`,
   which does not have it.
 
+- **Palettes and typographies** (#14, ADR-023) that change independently, also at runtime: `ThemeSettings.Palette` and
+  `Typography`, `Ph4BlazorOptions.Palettes` and `Typographies`, `ThemeVariant` and two new blocks in `SettingsPanel`.
+  `Themes.Bootstrap` brings the palettes Amethyst and Terracotta (light and dark, contrast of 4.5:1) and the typographies
+  Inter and Editorial. Without registering any, the look does not change. The inline script of `ThemeInitScript` changes, so
+  **its hash changes** if you had it in a CSP.
+
 ### Removed
 
 - **Breaking** (#13, ADR-022): the second theme package that 2.0.0 published next to `Themes.Bootstrap`, with its style

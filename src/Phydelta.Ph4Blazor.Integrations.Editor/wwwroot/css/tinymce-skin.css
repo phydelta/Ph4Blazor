@@ -206,7 +206,7 @@
 .tox .tox-button:not(.tox-button--naked):not(.tox-button--secondary) {
   background-color: var(--p4b-theme-primary, var(--bs-primary)) !important;
   border-color: var(--p4b-theme-primary, var(--bs-primary)) !important;
-  color: #fff !important;
+  color: var(--p4b-theme-primary-contrast, #fff) !important;
   border-radius: var(--p4b-editor-radius, var(--p4b-theme-border-radius, var(--bs-border-radius))) !important;
 }
 

@@ -45,7 +45,9 @@ another theme package with its own `ThemeHead`, use the fully qualified name,
 4. `ph4blazor-compat.css` (unless `IncludeCompat = false`). A single stylesheet for LTR and RTL: it uses logical
    properties, so it does not carry the `data-p4b-href-*` attributes.
 
-It does not link any font: Bootstrap uses the system stack (`system-ui`, "Segoe UI", Roboto…). Parameter:
+5. If the application registers palettes or typographies, `ph4blazor-variants.css` and the stylesheet of each one.
+
+By default it does not link any font: Bootstrap uses the system stack (`system-ui`, "Segoe UI", Roboto…). Parameter:
 `Nonce` (for a *Content Security Policy*; it is passed to the script). Recommended policy in
 docs/csp.md.
 
@@ -55,6 +57,19 @@ docs/csp.md.
 |---|---|---|
 | `Minified` | `true` | `false` links the expanded `bootstrap.css` (for debugging styles). Does not affect the compatibility layer. |
 | `IncludeCompat` | `true` | `false` does not link `ph4blazor-compat.css` (if you provide your own version of those classes). |
+
+### Palettes and typographies
+
+```csharp
+builder.Services.AddPh4Blazor(o =>
+{
+    foreach (var palette in BootstrapPalettes.All) o.Palettes.Add(palette);                  // Amethyst, Terracotta
+    foreach (var typography in BootstrapTypographies.All) o.Typographies.Add(typography);    // Inter, Editorial
+}).AddBootstrapTheme();
+```
+
+The user chooses them in `SettingsPanel` (or your code, with `ThemeState`), independently of each other and of
+light/dark. The initial ones go in `DefaultTheme`. For your own, see docs/theme.md.
 
 ### Class provider
 
@@ -102,6 +117,9 @@ Everything is served under `_content/Phydelta.Ph4Blazor.Themes.Bootstrap/` (cons
 |---|---|
 | `css/bootstrap[.rtl][.min].css` | Unmodified Bootstrap 5.3.8 (light/dark with `data-bs-theme`). |
 | `css/ph4blazor-compat.css` | Compatibility layer. |
+| `css/ph4blazor-variants.css` | Applies the palettes and typographies to Bootstrap (generated). |
+| `css/palettes/*.css`, `css/typographies/*.css` | One stylesheet per palette and typography. |
+| `fonts/` | Inter and Literata (woff2, latin and latin-ext) and their licenses. Only downloaded with a typography that uses them. |
 | `css/bootstrap-LICENSE.txt` | Bootstrap MIT license. |
 
 `ThemeHead` resolves the stylesheets with `Assets["…"]`: with `app.MapStaticAssets()` and `MapRazorComponents<App>()`
@@ -131,7 +149,9 @@ The CSS is a versioned copy of the `bootstrap` npm package (there is no npm pipe
 ```sh
 # 1. Copy the CSS of that version to this package (npm in a temporary directory, --ignore-scripts)
 node scripts/actualizar-bootstrap.mjs --version 5.3.x
-# 2. Review the diff, build and test
+# 2. Regenerate the layer of the palettes, whose fallbacks come from bootstrap.css
+node scripts/generar-paletas.mjs
+# 3. Review the diff, build and test
 sh ci/build-y-test.sh
 ```
 
@@ -141,5 +161,5 @@ license. Update the version by hand in `THIRD-PARTY-NOTICES.md` and in this READ
 
 ## Licenses
 
-See `THIRD-PARTY-NOTICES.md`: Bootstrap (MIT). The compatibility layer belongs to
+See `THIRD-PARTY-NOTICES.md`: Bootstrap (MIT), Inter and Literata (SIL OFL 1.1). The compatibility layer and the palettes belong to
 Ph4Blazor (MIT).
