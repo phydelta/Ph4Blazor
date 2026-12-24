@@ -1,6 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
 
   <PropertyGroup>
+    <!-- The target frameworks of the packages (src/Directory.Build.props, #12). -->
+    <TargetFramework></TargetFramework>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <!-- xUnit v3: the test projects are executables. They run with dotnet test in
          Microsoft.Testing.Platform mode (global.json) or directly with dotnet run. -->
     <OutputType>Exe</OutputType>
@@ -8,6 +11,11 @@
     <!-- The test API is not documented. -->
     <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
+
+  <!-- StaticSsr/: a real server for the Static SSR POST, on each target framework. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="xunit.v3" />
@@ -19,7 +27,6 @@
     <ProjectReference Include="../../src/Phydelta.Ph4Blazor/Phydelta.Ph4Blazor.csproj" />
     <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Icons/Phydelta.Ph4Blazor.Icons.csproj" />
     <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Themes.Bootstrap/Phydelta.Ph4Blazor.Themes.Bootstrap.csproj" />
-    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.QuickGrid/Phydelta.Ph4Blazor.Integrations.QuickGrid.csproj" />
     <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.Editor/Phydelta.Ph4Blazor.Integrations.Editor.csproj" />
     <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.CodeEditor/Phydelta.Ph4Blazor.Integrations.CodeEditor.csproj" />
     <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.Diagrams/Phydelta.Ph4Blazor.Integrations.Diagrams.csproj" />
@@ -29,6 +36,15 @@
     <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.Calendar/Phydelta.Ph4Blazor.Integrations.Calendar.csproj" />
 
     <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Charts/Phydelta.Ph4Blazor.Charts.csproj" />
+  </ItemGroup>
+
+  <!-- Integrations.QuickGrid only supports .NET 11: neither the reference nor its tests in .NET 10. -->
+  <ItemGroup Condition="'$(TargetFramework)' != 'net10.0'">
+    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.QuickGrid/Phydelta.Ph4Blazor.Integrations.QuickGrid.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <Compile Remove="IntegrationQuickGrid/**;Styling/Bootstrap5StyleProviderQuickGridTests.cs;Themes/QuickGridThemeResourcesTests.cs" />
+    <Content Remove="IntegrationQuickGrid/**" />
   </ItemGroup>
 
   <ItemGroup>

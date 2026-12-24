@@ -139,8 +139,8 @@
           <tbody>
             @if (UsesVirtualize)
             {
-              <Virtualize @ref="_virtualize" TItem="TItem" ItemsProvider="_virtualProvider" ItemComparer="VirtualizeComparer" ItemSize="ItemSize"
-                          OverscanCount="OverscanCount" SpacerElement="tr" Context="fila">
+              <Virtualize @ref="_virtualize" TItem="TItem" ItemsProvider="_virtualProvider" ItemSize="ItemSize"
+                          OverscanCount="OverscanCount" SpacerElement="tr" Context="fila" @attributes="VirtualizeParameters">
                 <ItemContent>@Row(fila, null)</ItemContent>
                 <Placeholder>
                   <tr aria-hidden="true"><td colspan="@ColumnCount">&nbsp;</td></tr>

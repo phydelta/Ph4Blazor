@@ -36,8 +36,8 @@ jobs:
       DOTNET_NOLOGO: "1"
       DOTNET_CLI_TELEMETRY_OPTOUT: "1"
     steps:
-      - name: Prepare the environment (Node, git, ICU, grep, unzip, GitHub CLI)
-        run: apk add --no-cache git nodejs icu-libs grep unzip github-cli
+      - name: Prepare the environment (Node, git, bash, ICU, grep, unzip, GitHub CLI)
+        run: apk add --no-cache git bash nodejs icu-libs grep unzip github-cli
 
       - name: Checkout (full history and tags)
         uses: actions/checkout@v7
@@ -54,6 +54,10 @@ jobs:
 
       - name: Validate the tag
         run: sh ci/validar-etiqueta.sh
+
+      # The tests also run on .NET 10 (#12); the image only has .NET 11.
+      - name: Install the .NET 10 runtime
+        run: sh ci/instalar-runtime-net10.sh
 
       - name: Restore, build, test and pack
         run: sh ci/build-y-test.sh

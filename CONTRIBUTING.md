@@ -14,7 +14,7 @@ Thanks for your interest in Ph4Blazor. Issues and pull requests are welcome.
 
 Requirements:
 
-- .NET SDK 11 (see `global.json`).
+- .NET SDK 11 (see `global.json`) and the ASP.NET Core 10 runtime: the unit tests run on both versions.
 
 ```sh
 sh ci/build-y-test.sh          # restore, build, test and pack, like CI

@@ -33,7 +33,7 @@ theme CSS, and an interchangeable theme package decides how they look.
 > **Coming from 1.x?** Version 2.0 renames part of the public API: follow the
 > [migration guide](CHANGELOG.md#breaking-changes-migration-guide-from-1x-to-20-124-131).
 
-Requires .NET 11. Install the components and a theme:
+Requires .NET 10 (LTS) or .NET 11; the `Integrations.QuickGrid` package, only .NET 11. Install the components and a theme:
 
 ```sh
 dotnet add package Phydelta.Ph4Blazor
@@ -139,7 +139,7 @@ docker compose up -d --build                           # http://localhost:5080
 ## Contributing
 
 Issues and pull requests are welcome: start with [CONTRIBUTING.md](CONTRIBUTING.md). To build, test and pack everything
-as CI does (.NET 11 SDK):
+as CI does (.NET 11 SDK and, for the tests, the ASP.NET Core 10 runtime):
 
 ```sh
 sh ci/build-y-test.sh

@@ -1,8 +1,11 @@
 # Phydelta.Ph4Blazor.Integrations.QuickGrid
 
-Optional integration of `Phydelta.Ph4Blazor` with **QuickGrid** (`Microsoft.AspNetCore.Components.QuickGrid`, .NET 11):
+Optional integration of `Phydelta.Ph4Blazor` with **QuickGrid** (`Microsoft.AspNetCore.Components.QuickGrid`):
 `QuickGrid` and its pagination with the look of the active theme, without adding dependencies to the
 `Phydelta.Ph4Blazor` package.
+
+It requires **.NET 11**, unlike the other packages, which also support .NET 10: it exposes QuickGrid features that .NET 10
+does not have.
 
 ```sh
 dotnet add package Phydelta.Ph4Blazor.Integrations.QuickGrid

@@ -12,6 +12,12 @@ before 1.0 use the current names of the library, its packages and its types, whi
 
 ## [Unreleased]
 
+### Added
+
+- **.NET 10 (LTS)** (#12): the packages target `net10.0` and `net11.0`, except `Phydelta.Ph4Blazor.Integrations.QuickGrid`,
+  which still requires .NET 11. On .NET 10, `DataTable` with `Virtualize` does not pass `ItemComparer` to `Virtualize`,
+  which does not have it.
+
 ### Removed
 
 - **Breaking** (#13, ADR-022): the second theme package that 2.0.0 published next to `Themes.Bootstrap`, with its style

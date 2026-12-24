@@ -98,7 +98,7 @@ or searching. While there are selected rows, `BulkActions` (`context` = the sele
 **Revised decision (#88).** In #31 it was decided not to wrap `Microsoft.AspNetCore.Components.QuickGrid` (no selection or
 filters, dead controls in Static SSR, isolated CSS and its own JS module). `DataTable<TItem>` remains the library's data
 table, but QuickGrid now has an **optional integration** in a separate package,
-`Phydelta.Ph4Blazor.Integrations.QuickGrid` (the core does not depend on QuickGrid), for those who already use it or need
+`Phydelta.Ph4Blazor.Integrations.QuickGrid` (only .NET 11; the core does not depend on QuickGrid), for those who already use it or need
 its API (`ItemsProvider` with `GridItemsProviderRequest`, EF Core's `IAsyncQueryExecutor`, `ColumnOptions`, `Virtualize`,
 `OnRowClick`):
 

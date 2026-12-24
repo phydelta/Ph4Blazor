@@ -25,7 +25,7 @@
     <value>Requirements</value>
   </data>
   <data name="RequisitoNet" xml:space="preserve">
-    <value>&lt;strong&gt;.NET 11&lt;/strong&gt; SDK.</value>
+    <value>&lt;strong&gt;.NET 10&lt;/strong&gt; (LTS) or &lt;strong&gt;.NET 11&lt;/strong&gt; SDK.</value>
   </data>
   <data name="RequisitoProyecto" xml:space="preserve">
     <value>A &lt;strong&gt;Blazor Web App&lt;/strong&gt; (Static SSR, Server, WebAssembly or Auto) or a standalone Blazor WebAssembly app.</value>
@@ -61,7 +61,7 @@
     <value>Charts with Apache ECharts (&lt;code&gt;EChart&lt;/code&gt;).</value>
   </data>
   <data name="PaqueteQuickGrid" xml:space="preserve">
-    <value>Microsoft &lt;code&gt;QuickGrid&lt;/code&gt; with the theme's look; sorting and paging in the URL, also in Static SSR.</value>
+    <value>Microsoft &lt;code&gt;QuickGrid&lt;/code&gt; with the theme's look; sorting and paging in the URL, also in Static SSR. Only .NET 11.</value>
   </data>
   <data name="PaqueteEditorDeCodigo" xml:space="preserve">
     <value>&lt;code&gt;CodeEditor&lt;/code&gt;: CodeMirror 6 with highlighting, completions from C# and diagnostics.</value>

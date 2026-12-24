@@ -4,6 +4,9 @@
 
   <!-- Publishable libraries (RCL). Used from Static SSR, Server, WebAssembly (with trimming/AOT) and Auto. -->
   <PropertyGroup>
+    <!-- .NET 10 (LTS) and .NET 11 (#12). A package that only supports one of them overrides it in its .csproj. -->
+    <TargetFramework></TargetFramework>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <IsPackable>true</IsPackable>
     <IsTrimmable>true</IsTrimmable>
     <IsAotCompatible>true</IsAotCompatible>

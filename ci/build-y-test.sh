@@ -18,7 +18,9 @@ rm -rf TestResults
 dotnet restore "$SOLUCION"
 dotnet build "$SOLUCION" -c "$CONFIGURACION" --no-restore
 # Microsoft.Testing.Platform (global.json): .trx results and Cobertura coverage (coverlet) in TestResults/.
-dotnet test --solution "$SOLUCION" -c "$CONFIGURACION" --no-build --results-directory TestResults \
+# One test assembly at a time: with the unit tests on two target frameworks (#12), running them together takes the CPU of
+# the CI runner from the tests that measure time.
+dotnet test --solution "$SOLUCION" -c "$CONFIGURACION" --no-build --max-parallel-test-modules 1 --results-directory TestResults \
   --report-xunit-trx --coverlet --coverlet-output-format cobertura
 rm -rf "$SALIDA_PAQUETES"
 dotnet pack "$SOLUCION" -c "$CONFIGURACION" --no-build -o "$SALIDA_PAQUETES"

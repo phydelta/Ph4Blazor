@@ -1,0 +1,11 @@
+@using Microsoft.AspNetCore.Components.Routing
+@* Root component of the test server of StaticSsrFormTests. *@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8" /><title>Test</title></head>
+<body>
+  <Router AppAssembly="typeof(AppDePrueba).Assembly">
+    <Found Context="ruta"><RouteView RouteData="ruta" /></Found>
+  </Router>
+</body>
+</html>

@@ -1,0 +1,19 @@
+@page "/static-ssr/signin"
+@* The pattern of the account pages: the model comes from the form and the messages follow the local culture. *@
+<Ph4Culture Culture="en">
+  <SignInForm Model="Input" OnValidSubmit="Entrar" />
+</Ph4Culture>
+@if (_email is not null)
+{
+  <p id="resultado">@_email</p>
+}
+
+@code {
+    private string? _email;
+
+    [SupplyParameterFromForm(FormName = "signin")] private SignInModel? Input { get; set; }
+
+    protected override void OnInitialized() => Input ??= new();
+
+    private void Entrar(SignInModel modelo) => _email = modelo.Email;
+}

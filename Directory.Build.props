@@ -8,6 +8,8 @@
     <Version>2.0.0</Version>
   </PropertyGroup>
 
+  <!-- The samples and the demo tests target only the latest version; the packages (src/Directory.Build.props) and their
+       tests also target .NET 10 (LTS). -->
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <LangVersion>latest</LangVersion>

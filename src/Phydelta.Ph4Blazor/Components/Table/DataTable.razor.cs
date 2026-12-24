@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq.Expressions;
 using System.Web;
@@ -53,6 +54,7 @@ namespace Phydelta.Ph4Blazor;
 /// QuickGrid in <c>docs/tables.md</c>.</para>
 /// </remarks>
 [CascadingTypeParameter(nameof(TItem))]
+[SuppressMessage("Usage", "BL0011", Justification = "ItemComparer is set through VirtualizeParameters (only .NET 11 has it).")]
 public partial class DataTable<TItem> : IAsyncDisposable
 {
     internal const string ModulePath = "./_content/Phydelta.Ph4Blazor/Components/Table/DataTable.razor.js";
@@ -996,10 +998,16 @@ public partial class DataTable<TItem> : IAsyncDisposable
 
     private object? KeyOf(TItem item) => item is null ? null : ItemKey is null ? item : ItemKey(item);
 
-    // Virtualize (.NET 11, BL0011) identifies the rows with the same key as the selection (ItemKey or the row).
-    private IEqualityComparer<TItem> VirtualizeComparer => _virtualizeComparer ??= new RowKeyComparer(this);
+    // Parameters of Virtualize that not every target framework has: Razor does not check that a parameter exists, so in
+    // the markup it would compile in .NET 10 and fail at run time (#12).
+#if NET11_0_OR_GREATER
+    // ItemComparer (.NET 11, BL0011) identifies the rows with the same key as the selection (ItemKey or the row).
+    private Dictionary<string, object> VirtualizeParameters => _virtualizeParameters ??= new()
+    {
+        [nameof(Virtualize<TItem>.ItemComparer)] = new RowKeyComparer(this),
+    };
 
-    private IEqualityComparer<TItem>? _virtualizeComparer;
+    private Dictionary<string, object>? _virtualizeParameters;
 
     private sealed class RowKeyComparer(DataTable<TItem> table) : IEqualityComparer<TItem>
     {
@@ -1009,6 +1017,9 @@ public partial class DataTable<TItem> : IAsyncDisposable
 
         private object? Key(TItem? item) => item is null ? null : table.KeyOf(item);
     }
+#else
+    private static Dictionary<string, object>? VirtualizeParameters => null;
+#endif
 
     private bool IsSelected(TItem item) => KeyOf(item) is { } clave && _selectedKeys.Contains(clave);
 
