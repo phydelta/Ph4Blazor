@@ -75,6 +75,12 @@
   <data name="UsoFloatingUi" xml:space="preserve">
     <value>Posición de menús, tooltips y popovers</value>
   </data>
+  <data name="UsoInter" xml:space="preserve">
+    <value>Fuente de las tipografías Inter y Editorial</value>
+  </data>
+  <data name="UsoLiterata" xml:space="preserve">
+    <value>Fuente de los títulos de la tipografía Editorial</value>
+  </data>
   <data name="UsoFeather" xml:space="preserve">
     <value>Iconos SVG</value>
   </data>

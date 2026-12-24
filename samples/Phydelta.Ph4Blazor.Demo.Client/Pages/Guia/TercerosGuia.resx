@@ -75,6 +75,12 @@
   <data name="UsoFloatingUi" xml:space="preserve">
     <value>Position of menus, tooltips and popovers</value>
   </data>
+  <data name="UsoInter" xml:space="preserve">
+    <value>Font of the Inter and Editorial typographies</value>
+  </data>
+  <data name="UsoLiterata" xml:space="preserve">
+    <value>Heading font of the Editorial typography</value>
+  </data>
   <data name="UsoFeather" xml:space="preserve">
     <value>SVG icons</value>
   </data>

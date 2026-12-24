@@ -13,6 +13,10 @@ public static class Terceros
     [
         new("Bootstrap", "Bootstrap", "5.3.8", "MIT", "https://getbootstrap.com", "https://github.com/twbs/bootstrap",
             [Prefijo + ".Themes.Bootstrap"], "utilidades"),
+        new("Inter", "Inter", "5.3.2", "SIL OFL 1.1", "https://rsms.me/inter/", "https://github.com/rsms/inter",
+            [Prefijo + ".Themes.Bootstrap"], "tema"),
+        new("Literata", "Literata", "5.3.1", "SIL OFL 1.1", "https://fonts.google.com/specimen/Literata",
+            "https://github.com/googlefonts/literata", [Prefijo + ".Themes.Bootstrap"], "tema"),
         new("FloatingUi", "Floating UI", "1.8.0", "MIT", "https://floating-ui.com", "https://github.com/floating-ui/floating-ui",
             [Prefijo], "componentes/popovers"),
         new("Feather", "Feather", "4.29.2", "MIT", "https://feathericons.com", "https://github.com/feathericons/feather",

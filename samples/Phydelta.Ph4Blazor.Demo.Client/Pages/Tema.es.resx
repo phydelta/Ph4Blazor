@@ -37,13 +37,19 @@
     <value>Paleta y tipografía</value>
   </data>
   <data name="PaletaYTipografiaDescripcion" xml:space="preserve">
-    <value>Cada una se cambia por separado, sobre el mismo tema Bootstrap. Todas las paletas tienen colores claros y oscuros. También están en el panel de ajustes; para añadir las tuyas, consulta &lt;a href="guia/personalizar-estilos"&gt;Personalizar estilos&lt;/a&gt;.</value>
+    <value>Elige una de cada: se cambian por separado y al momento, sobre el mismo tema Bootstrap. Todas las paletas tienen colores claros y oscuros. También están en el panel de ajustes; para añadir las tuyas, consulta &lt;a href="guia/personalizar-estilos"&gt;Personalizar estilos&lt;/a&gt;.</value>
   </data>
   <data name="Paleta" xml:space="preserve">
     <value>Paleta de colores</value>
   </data>
   <data name="Tipografia" xml:space="preserve">
     <value>Tipografía</value>
+  </data>
+  <data name="MuestraTitulo" xml:space="preserve">
+    <value>Un título claro</value>
+  </data>
+  <data name="MuestraTexto" xml:space="preserve">
+    <value>Y el texto que se lee debajo, con números: 0123456789.</value>
   </data>
   <data name="PorDefecto" xml:space="preserve">
     <value>Por defecto (Bootstrap)</value>
@@ -55,7 +61,7 @@
     <value>Otras preferencias</value>
   </data>
   <data name="SinInteractividad" xml:space="preserve">
-    <value>En Static SSR solo funcionan el interruptor y el esquema de color (los maneja el script de &lt;code&gt;ThemeInitScript&lt;/code&gt;); estas opciones necesitan un modo interactivo.</value>
+    <value>En Static SSR solo funcionan el interruptor, el esquema de color, la paleta y la tipografía (los maneja el script de &lt;code&gt;ThemeInitScript&lt;/code&gt;); las opciones siguientes necesitan un modo interactivo.</value>
   </data>
   <data name="DerechaAIzquierda" xml:space="preserve">
     <value>Derecha a izquierda (RTL)</value>

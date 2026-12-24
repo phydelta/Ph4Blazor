@@ -14,38 +14,62 @@
   @T.Html("Renderizador", RendererInfo.Name, RendererInfo.IsInteractive ? T["Interactivo"] : SinInteractividad ? "Static SSR" : T["Prerender"], Ph4BlazorOptions.DefaultThemeStorageKey)
 </p>
 
+<h2>@T["PaletaYTipografia"]</h2>
+<p>@T.Html("PaletaYTipografiaDescripcion")</p>
+<fieldset class="mb-4">
+  <legend class="h5">@T["Paleta"]</legend>
+  <div class="row g-3">
+    @foreach (var (nombre, texto) in ConPorDefecto(Opciones.Value.Palettes))
+    {
+      <div class="col-sm-6 col-lg-4" @key="nombre">
+        <input type="radio" class="btn-check" name="paleta" id="paleta-@nombre" value="@nombre" checked="@((Theme.Settings.Palette ?? PorDefecto) == nombre)"
+               data-p4b-theme-setting="@(RendererInfo.IsInteractive ? null : "palette")"
+               @onchange="() => Theme.UpdateAsync(s => s with { Palette = nombre == PorDefecto ? null : nombre })" />
+        <label class="tema-opcion" for="paleta-@nombre">
+          <span class="tema-muestra tema-paleta-@nombre" aria-hidden="true">
+            @foreach (var modo in new[] { "claro", "oscuro" })
+            {
+              <span class="tema-modo tema-modo-@modo">
+                <span class="tema-texto">Aa</span>
+                <span class="tema-color tema-color-primary"></span>
+                <span class="tema-color tema-color-success"></span>
+                <span class="tema-color tema-color-warning"></span>
+                <span class="tema-color tema-color-danger"></span>
+              </span>
+            }
+          </span>
+          <span class="tema-nombre">@texto <span class="tema-marca" aria-hidden="true">✓</span></span>
+        </label>
+      </div>
+    }
+  </div>
+</fieldset>
+<fieldset class="mb-5">
+  <legend class="h5">@T["Tipografia"]</legend>
+  <div class="row g-3">
+    @foreach (var (nombre, texto) in ConPorDefecto(Opciones.Value.Typographies))
+    {
+      <div class="col-sm-6 col-lg-4" @key="nombre">
+        <input type="radio" class="btn-check" name="tipografia" id="tipografia-@nombre" value="@nombre" checked="@((Theme.Settings.Typography ?? PorDefecto) == nombre)"
+               data-p4b-theme-setting="@(RendererInfo.IsInteractive ? null : "typography")"
+               @onchange="() => Theme.UpdateAsync(s => s with { Typography = nombre == PorDefecto ? null : nombre })" />
+        <label class="tema-opcion" for="tipografia-@nombre">
+          <span class="tema-muestra tema-letra tema-tipografia-@nombre" aria-hidden="true">
+            <span class="tema-letra-titulo">@T["MuestraTitulo"]</span>
+            <span class="tema-letra-texto">@T["MuestraTexto"]</span>
+          </span>
+          <span class="tema-nombre">@texto <span class="tema-marca" aria-hidden="true">✓</span></span>
+        </label>
+      </div>
+    }
+  </div>
+</fieldset>
+
 <h2>@T["InterruptorClaroOscuro"]</h2>
 <ThemeToggle />
 
 <h2>@T["EsquemaDeColor"]</h2>
 <InputColorScheme Id="esquema" />
-
-<h2>@T["PaletaYTipografia"]</h2>
-<p>@T.Html("PaletaYTipografiaDescripcion")</p>
-<div class="row g-3 mb-3">
-  <div class="col-sm-6 col-lg-4">
-    <label for="paleta" class="form-label">@T["Paleta"]</label>
-    <select id="paleta" class="form-select" disabled="@SinInteractividad" value="@(Theme.Settings.Palette ?? "")"
-            @onchange="e => Theme.UpdateAsync(s => s with { Palette = Nombre(e.Value) })">
-      <option value="">@T["PorDefecto"]</option>
-      @foreach (var paleta in Opciones.Value.Palettes)
-      {
-        <option value="@paleta.Name">@paleta.DisplayName</option>
-      }
-    </select>
-  </div>
-  <div class="col-sm-6 col-lg-4">
-    <label for="tipografia" class="form-label">@T["Tipografia"]</label>
-    <select id="tipografia" class="form-select" disabled="@SinInteractividad" value="@(Theme.Settings.Typography ?? "")"
-            @onchange="e => Theme.UpdateAsync(s => s with { Typography = Nombre(e.Value) })">
-      <option value="">@T["PorDefecto"]</option>
-      @foreach (var tipografia in Opciones.Value.Typographies)
-      {
-        <option value="@tipografia.Name">@tipografia.DisplayName</option>
-      }
-    </select>
-  </div>
-</div>
 
 <h2>@T["OtrasPreferencias"]</h2>
 @if (SinInteractividad)
@@ -157,7 +181,11 @@
     // Static SSR: without an assigned interactive mode or interactive renderer (the events would never arrive).
     private bool SinInteractividad => AssignedRenderMode is null && !RendererInfo.IsInteractive;
 
-    private static string? Nombre(object? valor) => valor is string { Length: > 0 } nombre ? nombre : null;
+    // Value of the radio for "none", the same one that the ThemeInitScript script uses.
+    private const string PorDefecto = "default";
+
+    private IEnumerable<(string Nombre, string Texto)> ConPorDefecto(IEnumerable<ThemeVariant> variantes) =>
+        [(PorDefecto, T["PorDefecto"]), .. variantes.Select(v => (v.Name, v.DisplayName))];
 
     private static readonly Color[] ColoresDeTema = [.. Enum.GetValues<Color>().Where(c => c.IsThemeColor())];
 
