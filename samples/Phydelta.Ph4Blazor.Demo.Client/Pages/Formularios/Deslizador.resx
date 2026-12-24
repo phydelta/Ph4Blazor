@@ -25,7 +25,7 @@
     <value>Default</value>
   </data>
   <data name="EjemploPorDefectoDescripcion" xml:space="preserve">
-    <value>Like the noUiSlider of the reference template: from 0 to 100, step 1 and a tooltip when hovering, dragging or focusing.</value>
+    <value>The basic slider: from 0 to 100, step 1 and a tooltip when hovering, dragging or focusing.</value>
   </data>
   <data name="Volumen" xml:space="preserve">
     <value>Volume</value>

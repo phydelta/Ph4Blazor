@@ -138,23 +138,23 @@
   <data name="Imprescindible" xml:space="preserve">
     <value>Essential</value>
   </data>
-  <data name="BootCamp" xml:space="preserve">
-    <value>Boot Camp</value>
+  <data name="TallerDeBlazor" xml:space="preserve">
+    <value>Blazor workshop</value>
   </data>
-  <data name="BootCampDescripcion" xml:space="preserve">
-    <value>Boston Harbor Now, together with the Friends of Christopher Columbus Park, the Waterfront District Council and the City of Boston, announces the New Year's Eve fireworks in the harbor.</value>
+  <data name="TallerDeBlazorDescripcion" xml:space="preserve">
+    <value>Three days of practice with components, forms and render modes.</value>
   </data>
-  <data name="BostonLugar" xml:space="preserve">
-    <value>Boston Harborwalk, Christopher Columbus Park, Boston, MA 02109, United States</value>
+  <data name="AulaDeFormacion" xml:space="preserve">
+    <value>Training room, second floor</value>
   </data>
-  <data name="CrainsDescripcion" xml:space="preserve">
-    <value>Crain's Hall of Fame 2020. Sponsored content by Crain's Content Studio.</value>
+  <data name="BoletinDescripcion" xml:space="preserve">
+    <value>The monthly newsletter goes out to all subscribers.</value>
   </data>
   <data name="Conferencia" xml:space="preserve">
     <value>Conference</value>
   </data>
   <data name="ConferenciaDescripcion" xml:space="preserve">
-    <value>The Milken Institute global conference brought together the best minds in the world to tackle some of its most difficult challenges.</value>
+    <value>Annual team conference: talks, demos and time to share ideas.</value>
   </data>
   <data name="Acreditacion" xml:space="preserve">
     <value>Registration</value>
@@ -174,8 +174,8 @@
   <data name="ConcursoProgramacionDescripcion" xml:space="preserve">
     <value>Programming contest starts.</value>
   </data>
-  <data name="ConcursoPeaceXDescripcion" xml:space="preserve">
-    <value>PeaceX is an international organization for peace and friendship.</value>
+  <data name="DemoParaClienteDescripcion" xml:space="preserve">
+    <value>Presentation of the new features and collection of comments.</value>
   </data>
   <data name="Cena" xml:space="preserve">
     <value>Dinner</value>
@@ -183,11 +183,11 @@
   <data name="CenaDescripcion" xml:space="preserve">
     <value>Dinner for all attendees.</value>
   </data>
-  <data name="IctExpo" xml:space="preserve">
-    <value>ICT Expo {0} - Launch</value>
+  <data name="FeriaDeComponentes" xml:space="preserve">
+    <value>Components fair {0}</value>
   </data>
-  <data name="IctExpoDescripcion" xml:space="preserve">
-    <value>ICT Expo {0} is the largest private exhibition of IT products and services in Switzerland.</value>
+  <data name="FeriaDeComponentesDescripcion" xml:space="preserve">
+    <value>Three days with a stand at the {0} fair.</value>
   </data>
   <data name="ReunionDescripcion" xml:space="preserve">
     <value>Review of the year's projects and task allocation.</value>
@@ -198,11 +198,11 @@
   <data name="EventoConEnlaceDescripcion" xml:space="preserve">
     <value>Example of an event with a link: the details offer to open it.</value>
   </data>
-  <data name="Competicion" xml:space="preserve">
-    <value>Competition</value>
+  <data name="EntregaDeVersion" xml:space="preserve">
+    <value>Release day</value>
   </data>
-  <data name="CompeticionDescripcion" xml:space="preserve">
-    <value>The Future of Zambia – Top 30 Under 30 recognizes young entrepreneurs from Zambia.</value>
+  <data name="EntregaDeVersionDescripcion" xml:space="preserve">
+    <value>Publication of the packages and of the release notes.</value>
   </data>
   <data name="FiestaDeCumpleanos" xml:space="preserve">
     <value>Birthday party</value>
@@ -210,16 +210,25 @@
   <data name="FiestaDeCumpleanosDescripcion" xml:space="preserve">
     <value>Celebration with friends and family.</value>
   </data>
-  <data name="PremioDeEscritura" xml:space="preserve">
-    <value>Writing award</value>
+  <data name="DiaDeLaDocumentacion" xml:space="preserve">
+    <value>Documentation day</value>
   </data>
-  <data name="PremioDeEscrituraDescripcion" xml:space="preserve">
-    <value>Applications are open for the New Media Writing Prize.</value>
+  <data name="DiaDeLaDocumentacionDescripcion" xml:space="preserve">
+    <value>The whole team reviews and completes the guides.</value>
   </data>
   <data name="ReunionDiaria" xml:space="preserve">
     <value>Daily meeting</value>
   </data>
   <data name="RevisionDeCodigo" xml:space="preserve">
     <value>Code review</value>
+  </data>
+  <data name="EquipoDeFormacion" xml:space="preserve">
+    <value>Training team</value>
+  </data>
+  <data name="Boletin" xml:space="preserve">
+    <value>Newsletter</value>
+  </data>
+  <data name="DemoParaCliente" xml:space="preserve">
+    <value>Customer demo</value>
   </data>
 </root>

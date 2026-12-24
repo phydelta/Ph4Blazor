@@ -6,14 +6,14 @@ using Phydelta.Ph4Blazor.Charts;
 
 namespace Phydelta.Ph4Blazor.Demo.Client.Pages.Graficos;
 
-// Options of the bar-charts.pug examples. The series colors of the tooltip, the axes and the grid are set by the theme
+// Options of the bar chart examples. The series colors of the tooltip, the axes and the grid are set by the theme
 // of the component: only what is specific to each example goes here. The texts come from T (page resources), so the
 // options are built in OnInitialized, per language.
 public partial class Barras
 {
     private static readonly string[] LetrasDegradado = [.. Enumerable.Range('A', 20).Select(c => ((char)c).ToString())];
 
-    private static readonly double[] Mensuales = [1020, 1160, 1300, 958, 1240, 1020, 1409, 1200, 1051, 1120, 1240, 1054];
+    private static readonly double[] Mensuales = [840, 910, 1080, 1150, 1320, 1270, 990, 760, 1180, 1390, 1450, 1610];
 
     private string[] Meses => [.. Enumerable.Range(1, 12).Select(m => T[$"Mes{m}"])];
 
@@ -68,7 +68,7 @@ public partial class Barras
     {
         try
         {
-            // The first step, as soon as there is a chart (the original's setTimeout(run, 0)); after that, every 3 s.
+            // The first step, as soon as there is a chart; after that, every 3 s.
             do
             {
                 _valoresCarrera = [.. _valoresCarrera.Select(v => v + (_azar.NextDouble() > 0.9 ? _azar.Next(0, 2001) : _azar.Next(0, 201)))];
@@ -102,7 +102,7 @@ public partial class Barras
         }
     }
 
-    // Gradient bars: clicking a bar zooms to the 3 bars on each side (the original's chart.on('click')).
+    // Gradient bars: clicking a bar zooms to the 3 bars on each side.
     private async Task AcercarAsync(EChartEventArgs e)
     {
         if (_graficoDegradado is null || e.DataIndex is not int indice)
@@ -204,7 +204,7 @@ public partial class Barras
                 Stack = "total",
                 Label = new() { ["show"] = true, ["formatter"] = "{b}", ["color"] = "#fff" },
                 ItemStyle = new() { ["color"] = ChartColors.Primary },
-                Data = EChartData.From([-0.15, -0.45, 0.3, 0.55, -0.23, 0.09, -0.56, 0.47, -0.36, 0.32]),
+                Data = EChartData.From([-0.2, 0.35, -0.4, 0.15, 0.5, -0.1, 0.25, -0.55, 0.4, -0.3]),
             },
         ],
         Grid = new() { Top = "5", Bottom = "5", Left = "5", Right = "5" },
@@ -214,7 +214,7 @@ public partial class Barras
     {
         Color = [ChartColors.Primary, ChartColors.Info],
         Tooltip = TooltipDeEje(puntero: "shadow"),
-        // The original shows "131,7k" with a function; here, the number with thousands separators.
+        // The number with thousands separators.
         XAxis = [new() { Type = "value", Extra = new() { ["axisLabel"] = new JsonObject { ["formatter"] = ChartFunctions.Thousands }, ["axisLine"] = new JsonObject { ["show"] = true } } }],
         YAxis = [new() { Type = "category", Data = [T["PaisBrasil"], T["PaisIndonesia"], T["PaisEEUU"], T["PaisIndia"], T["PaisChina"]] }],
         Series =
@@ -227,7 +227,7 @@ public partial class Barras
 
     private EChartOptions Apiladas()
     {
-        // Random data from the original, with a fixed seed so that it is always the same.
+        // Random data, with a fixed seed so that it is always the same.
         var azar = new Random(10);
         string[] clases = [.. Enumerable.Range(1, 10).Select(i => T["Clase", i])];
         var datos = new double[4][];
@@ -286,11 +286,11 @@ public partial class Barras
     {
         (string Nombre, bool TextoBlanco, double[] Datos)[] canales =
         [
-            (T["CanalDirecto"], true, [400, 241, 451, 150, 321, 330, 142]),
-            (T["CanalCorreo"], false, [250, 200, 222, 240, 230, 230, 211]),
-            (T["CanalAfiliados"], true, [190, 182, 170, 195, 260, 333, 124]),
-            (T["CanalVideo"], true, [150, 212, 201, 154, 190, 330, 410]),
-            (T["CanalBuscadores"], false, [1000, 900, 700, 1100, 1200, 1300, 1350]),
+            (T["CanalDirecto"], true, [310, 280, 360, 240, 390, 210, 180]),
+            (T["CanalCorreo"], false, [190, 230, 210, 260, 240, 170, 150]),
+            (T["CanalAfiliados"], true, [140, 160, 220, 180, 250, 290, 200]),
+            (T["CanalVideo"], true, [120, 170, 190, 230, 280, 340, 370]),
+            (T["CanalBuscadores"], false, [880, 940, 1010, 970, 1120, 1240, 1180]),
         ];
 
         return new()
@@ -361,7 +361,7 @@ public partial class Barras
         },
     };
 
-    // The gradient of the original (echarts.graphic.LinearGradient) as a linear color object; theme colors.
+    // The gradient (echarts.graphic.LinearGradient) as a linear color object; theme colors.
     private EChartOptions Degradado() => EChartOptions.FromJson($$"""
         {
           "tooltip": { "trigger": "axis", "formatter": "p4b:tooltip", "axisPointer": { "type": "none" } },
@@ -399,7 +399,7 @@ public partial class Barras
                   ] }
                 }
               },
-              "data": [320, 190, 200, 210, 256, 451, 111, 150, 442, 321, 100, 451, 201, 232, 140, 124, 444, 333, 222, 111]
+              "data": [140, 180, 230, 270, 310, 280, 350, 390, 420, 380, 340, 400, 360, 300, 260, 290, 240, 200, 170, 130]
             }
           ],
           "grid": { "right": 5, "left": 5, "bottom": 5, "top": "10%", "containLabel": true }
@@ -575,7 +575,7 @@ public partial class Barras
                 ["axisLabel"] = new JsonObject { ["formatter"] = ChartFunctions.Abbreviate3 },
                 ["axisLine"] = new JsonObject { ["lineStyle"] = new JsonObject { ["color"] = ChartColors.QuaternaryColor } },
             }),
-            // The original shows "12k" with a function; here, the number with thousands separators.
+            // The number with thousands separators.
             ["yAxis"] = new JsonArray(new JsonObject
             {
                 ["type"] = "value",
@@ -608,7 +608,7 @@ public partial class Barras
 
         @code {
             private static readonly string[] Months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-            private static readonly double[] Values = [1020, 1160, 1300, 958, 1240, 1020, 1409, 1200, 1051, 1120, 1240, 1054];
+            private static readonly double[] Values = [840, 910, 1080, 1150, 1320, 1270, 990, 760, 1180, 1390, 1450, 1610];
 
             private readonly EChartOptions _basic = new()
             {

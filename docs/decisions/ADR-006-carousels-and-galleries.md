@@ -6,7 +6,7 @@
 
 ## Context
 
-The reference template (v1.23.0) uses three libraries for carousels and galleries, all initialized by `data-*`
+The reference template uses three libraries for carousels and galleries, all initialized by `data-*`
 attributes (`swiper.js`, `glightbox.js` and `bigPicture.js`):
 
 - **Swiper** (`[data-swiper]`): product carousels and card carousels with several slides in view (`slidesPerView` and

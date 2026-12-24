@@ -1,13 +1,13 @@
 # Tables (#31)
 
-`Table` and `DataTable<TItem>` replace the template's JavaScript table plugins:
+`Table` and `DataTable<TItem>` replace the usual JavaScript table plugins:
 
-| Template | Ph4Blazor |
+| JavaScript | Ph4Blazor |
 |---|---|
 | `.table` and modifiers | `Table` |
 | List.js (`data-list`: sorting, search, filter, pagination, "View all") | `DataTable<TItem>` with `Items` |
-| `advance-ajax-table.js` (remote data) | `DataTable<TItem>` with `ItemsProvider` |
-| `bulk-select.js` (checkboxes and bulk actions) | `DataTable<TItem>` with `Selectable` and `BulkActions` |
+| Ajax tables (remote data) | `DataTable<TItem>` with `ItemsProvider` |
+| Multiple selection (checkboxes and bulk actions) | `DataTable<TItem>` with `Selectable` and `BulkActions` |
 
 Examples in the demo: `/tablas`.
 

@@ -21,26 +21,26 @@
   <data name="Introduccion" xml:space="preserve">
     <value>&lt;code&gt;LeafletMap&lt;/code&gt;, from the optional package &lt;code&gt;Phydelta.Ph4Blazor.Integrations.Maps&lt;/code&gt;: &lt;a href="https://leafletjs.com"&gt;Leaflet&lt;/a&gt; maps with OpenStreetMap tiles, clustered markers, Blazor popups and a color filter that follows light/dark mode (change it in the top bar). Leaflet and its plugins come with the package and are loaded from the same origin. It needs interactivity; in Static SSR the fallback content is shown. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
   </data>
-  <data name="DashboardEcommerce" xml:space="preserve">
-    <value>E-commerce dashboard</value>
-  </data>
-  <data name="DashboardEcommerceDescripcion" xml:space="preserve">
-    <value>The e-commerce dashboard map: the 163 points of &lt;code&gt;leaftletPoints&lt;/code&gt; clustered (&lt;code&gt;leaflet.markercluster&lt;/code&gt;), a custom pin and a popup with the name and address. The dark filter (&lt;code&gt;MapColorFilters.Dark&lt;/code&gt;) is applied to the tiles in dark mode.</value>
-  </data>
-  <data name="AriaDashboard" xml:space="preserve">
+  <data name="ClientesPorRegion" xml:space="preserve">
     <value>Customers by region</value>
   </data>
-  <data name="StaticDashboard" xml:space="preserve">
-    <value>The customer map needs interactivity (163 points in Europe and North America).</value>
+  <data name="ClientesPorRegionDescripcion" xml:space="preserve">
+    <value>160 invented customers clustered (&lt;code&gt;leaflet.markercluster&lt;/code&gt;), a custom pin and a popup with the name and address. The dark filter (&lt;code&gt;MapColorFilters.Dark&lt;/code&gt;) is applied to the tiles in dark mode.</value>
   </data>
-  <data name="CompararHoteles" xml:space="preserve">
-    <value>Compare hotels</value>
+  <data name="AriaClientes" xml:space="preserve">
+    <value>Customers by region</value>
   </data>
-  <data name="CompararHotelesDescripcion" xml:space="preserve">
-    <value>The one on the compare hotels page: shorter (220 px) and inside a box with a border and rounded corners. The height is changed with the &lt;code&gt;--p4b-leaflet-map-min-height&lt;/code&gt; variable or with a class.</value>
+  <data name="StaticClientes" xml:space="preserve">
+    <value>The customer map needs interactivity (160 points around the world).</value>
   </data>
-  <data name="AriaHoteles" xml:space="preserve">
-    <value>Hotels</value>
+  <data name="MapaCompacto" xml:space="preserve">
+    <value>Compact map</value>
+  </data>
+  <data name="MapaCompactoDescripcion" xml:space="preserve">
+    <value>The same map, shorter (220 px) and inside a box with a border and rounded corners. The height is changed with the &lt;code&gt;--p4b-leaflet-map-min-height&lt;/code&gt; variable or with a class.</value>
+  </data>
+  <data name="AriaMapaCompacto" xml:space="preserve">
+    <value>Customers (compact map)</value>
   </data>
   <data name="AriaOficinas" xml:space="preserve">
     <value>Offices</value>

@@ -84,7 +84,7 @@
         Assert.Equal(4, _seleccion.Count);
         Assert.False(cut.Find("thead input[type=checkbox]").HasAttribute("checked"));
 
-        // Indeterminate: one click deselects all those on the page (as bulk-select.js does).
+        // Indeterminate: one click deselects all those on the page.
         cut.Find("thead input[type=checkbox]").Change(true);
         Assert.Empty(_seleccion);
         var ultima = modulo.Invocations[DataTable<PersonaDePrueba>.CheckStateFunction][^1];

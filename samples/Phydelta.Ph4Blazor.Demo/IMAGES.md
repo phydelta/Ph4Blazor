@@ -1,6 +1,6 @@
 # Demo images: origin and license
 
-None of the demo images comes from the reference template or from other third parties (#120). All of them are
+None of the demo images comes from third parties (#120). All of them are
 distributed under the repository's MIT license (`LICENSE.txt`).
 
 | Folder (`wwwroot/img/`) | Contents | Source |

@@ -25,7 +25,7 @@
     <value>Galería en rejilla</value>
   </data>
   <data name="GaleriaEnRejillaDescripcion" xml:space="preserve">
-    <value>Como la galería en rejilla de la plantilla de referencia: una rejilla de miniaturas que forman una sola galería.</value>
+    <value>Galería en rejilla: una rejilla de miniaturas que forman una sola galería.</value>
   </data>
   <data name="GaleriaDeEjemplo" xml:space="preserve">
     <value>Galería de ejemplo</value>

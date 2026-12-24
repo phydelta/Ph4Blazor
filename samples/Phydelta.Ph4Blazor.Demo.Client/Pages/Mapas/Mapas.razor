@@ -5,8 +5,8 @@
 @using Phydelta.Ph4Blazor.Integrations.Maps
 
 @* LeafletMap (#37). Without @rendermode: the page receives the mode from the demo selector (docs/render-modes.md). In
-   Static SSR the maps show only their fallback content; with interactivity, Leaflet. Examples of the map of the
-   e-commerce dashboard and the hotel comparison one of the reference template, plus Blazor popups, events and
+   Static SSR the maps show only their fallback content; with interactivity, Leaflet. Examples of a customer
+   map with clusters, the same one in a small box, Blazor popups, events and
    layers. *@
 
 <PageTitle>@T["TituloDelDocumento"]</PageTitle>
@@ -15,34 +15,31 @@
 
 <p>@T.Html("Introduccion", RendererInfo.Name)</p>
 
-<Ejemplo Titulo="@T["DashboardEcommerce"]" Codigo="@CodigoDashboard">
-  <Descripcion>@T.Html("DashboardEcommerceDescripcion")</Descripcion>
+<Ejemplo Titulo="@T["ClientesPorRegion"]" Codigo="@CodigoClientes">
+  <Descripcion>@T.Html("ClientesPorRegionDescripcion")</Descripcion>
   <ChildContent>
     <LeafletMap Markers="DatosDeMapas.Marcadores" MarkerIcon="DatosDeMapas.IconoAlfiler" Cluster="true"
-                ClusterOptions="_clusterDashboard" Center="new LatLng(25.659195, 30.182691)" Zoom="0.6" MinZoom="1.4"
-                PopupMinWidth="180" AriaLabel="@T["AriaDashboard"]">
+                ClusterOptions="_clusterClientes" Center="new LatLng(30, 0)" Zoom="2" MinZoom="1"
+                PopupMinWidth="180" AriaLabel="@T["AriaClientes"]">
       <PopupTemplate>
         @{ var punto = (DatosDeMapas.Punto)context.Data!; }
         <h6 class="mb-1">@punto.Nombre</h6>
-        @if (punto.Calle is not null)
-        {
-          <p class="m-0 text-body-quaternary">@punto.Calle, @punto.Localidad</p>
-        }
+        <p class="m-0 text-body-quaternary">@punto.Calle, @punto.Localidad</p>
       </PopupTemplate>
       <StaticContent>
-        <span>@T["StaticDashboard"]</span>
+        <span>@T["StaticClientes"]</span>
       </StaticContent>
     </LeafletMap>
   </ChildContent>
 </Ejemplo>
 
-<Ejemplo Titulo="@T["CompararHoteles"]" Codigo="@CodigoHoteles">
-  <Descripcion>@T.Html("CompararHotelesDescripcion")</Descripcion>
+<Ejemplo Titulo="@T["MapaCompacto"]" Codigo="@CodigoCompacto">
+  <Descripcion>@T.Html("MapaCompactoDescripcion")</Descripcion>
   <ChildContent>
     <div class="border rounded-3 overflow-hidden">
       <LeafletMap Markers="DatosDeMapas.Marcadores" MarkerIcon="DatosDeMapas.IconoAlfiler" Cluster="true"
-                  ClusterOptions="_clusterDashboard" Center="new LatLng(25.659195, 30.182691)" Zoom="0.6" MinZoom="1.4"
-                  PopupMinWidth="180" Style="--p4b-leaflet-map-min-height: 220px" AriaLabel="@T["AriaHoteles"]" />
+                  ClusterOptions="_clusterClientes" Center="new LatLng(30, 0)" Zoom="2" MinZoom="1"
+                  PopupMinWidth="180" Style="--p4b-leaflet-map-min-height: 220px" AriaLabel="@T["AriaMapaCompacto"]" />
     </div>
   </ChildContent>
 </Ejemplo>
@@ -106,7 +103,7 @@
 
     private TextosLocales T => new(Localizador, CulturaLocal);
 
-    private static readonly MapClusterOptions _clusterDashboard = new() { SpiderfyOnMaxZoom = false };
+    private static readonly MapClusterOptions _clusterClientes = new() { SpiderfyOnMaxZoom = false };
 
     private MapMarker[] _oficinas = [];
     private MapTileLayer[] _capas = [];
@@ -180,10 +177,10 @@
         _ultimoEvento = T["MarcadoresQuitados"];
     }
 
-    private const string CodigoDashboard = """
+    private const string CodigoClientes = """
         <LeafletMap Markers="markers" MarkerIcon="pin" Cluster="true"
                     ClusterOptions="new() { SpiderfyOnMaxZoom = false }"
-                    Center="new LatLng(25.659195, 30.182691)" Zoom="0.6" MinZoom="1.4" PopupMinWidth="180"
+                    Center="new LatLng(30, 0)" Zoom="2" MinZoom="1" PopupMinWidth="180"
                     AriaLabel="Customers by region">
           <PopupTemplate>
             <h6 class="mb-1">@context.Title</h6>
@@ -193,16 +190,16 @@
         </LeafletMap>
 
         @code {
-            MapMarkerIcon pin = new("data:image/png;base64,…", 25, 41);
+            MapMarkerIcon pin = new("data:image/svg+xml;base64,…", 25, 41);
             IReadOnlyList<MapMarker> markers = points.Select((p, i) =>
                 new MapMarker($"point-{i}", new LatLng(p.Lat, p.Lng)) { Title = p.Name, Popup = p.Address }).ToList();
         }
         """;
 
-    private const string CodigoHoteles = """
+    private const string CodigoCompacto = """
         <div class="border rounded-3 overflow-hidden">
           <LeafletMap Markers="markers" MarkerIcon="pin" Cluster="true"
-                      Style="--p4b-leaflet-map-min-height: 220px" AriaLabel="Hotels" />
+                      Style="--p4b-leaflet-map-min-height: 220px" AriaLabel="Customers (compact map)" />
         </div>
         """;
 

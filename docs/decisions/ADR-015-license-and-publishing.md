@@ -20,7 +20,7 @@ the packages, and the current license does not allow redistributing them either.
 #109 proposed opening the whole project on GitHub, but today that is not possible:
 
 1. The second theme package contains the copy of the SCSS of the commercial template
-   (`Styles/theme/` and derived partials in `Styles/ph4blazor/`), its compiled CSS and its images. ThemeWagon's license
+   (`Styles/theme/` and derived partials in `Styles/ph4blazor/`), its compiled CSS and its images. Its license
    does not allow redistributing it. Changing the name (ADR-014) does not change the origin of the material.
 2. The demo uses images from the template (`samples/Ph4Blazor.Demo/wwwroot/img/ph/`). Resolved in #120: own SVG images
    (`samples/Phydelta.Ph4Blazor.Demo/IMAGES.md`).
@@ -34,7 +34,7 @@ The rest of the packages have not contained template material since R7 (#97); #1
 
 - **MIT**, holder **Phydelta LTD**: `Copyright (c) 2026 Phydelta LTD`.
 - It applies to all the code in the repository **except** the folder of the second theme, which keeps its own
-  license: private to Phydelta LTD, with the ThemeWagon material under its commercial license.
+  license: private to Phydelta LTD, with the template material under its commercial license.
 - MIT is compatible with the dependencies included in the packages: Bootstrap, Feather, Font Awesome Free (icons
   CC BY 4.0, fonts OFL, code MIT), Floating UI, CodeMirror and FullCalendar (MIT), Apache ECharts (Apache-2.0) and
   Leaflet (BSD-2-Clause). TinyMCE (GPLv2+ or commercial) is **not** included: the application hosts it and chooses its

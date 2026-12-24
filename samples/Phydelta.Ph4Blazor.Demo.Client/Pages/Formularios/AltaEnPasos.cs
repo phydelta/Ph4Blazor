@@ -27,7 +27,7 @@ public sealed class AltaEnPasos
     [Required(ErrorMessageResourceType = typeof(MensajesDeValidacion), ErrorMessageResourceName = nameof(MensajesDeValidacion.RepiteContrasena))]
     public string? ConfirmarClave { get; set; }
 
-    // Unchecked initially (in the reference template it is checked): in Static SSR an unchecked box is not
+    // Unchecked initially: in Static SSR an unchecked box is not
     // sent and the model's default value would remain.
     public bool Acepto { get; set; }
 
@@ -69,7 +69,7 @@ public sealed class AltaEnPasos
     /// <summary>Proper names that are the same in both languages: they are not translated (they go with <c>translate="no"</c>).</summary>
     public static bool EsNombrePropio(string pais) => pais == "El Salvador";
 
-    /// <summary>Countries in the billing list (those of the original example).</summary>
+    /// <summary>Countries in the billing list.</summary>
     public static readonly string[] Paises =
     [
         "Afghanistan", "Albania", "Algeria", "American Samoa", "Andorra", "Angola", "Anguilla", "Antarctica",

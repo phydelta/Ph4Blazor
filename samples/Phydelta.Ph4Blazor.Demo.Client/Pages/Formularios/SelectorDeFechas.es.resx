@@ -115,7 +115,7 @@
     <value>Validación</value>
   </data>
   <data name="EjemploValidacionDescripcion" xml:space="preserve">
-    <value>Con &lt;code&gt;DataAnnotationsValidator&lt;/code&gt; (en el ejemplo original, &lt;code&gt;allowInput: true&lt;/code&gt; y &lt;code&gt;required&lt;/code&gt;): los mensajes van en el &lt;code&gt;FormField&lt;/code&gt; y el control se marca con &lt;code&gt;is-invalid&lt;/code&gt;.</value>
+    <value>Con &lt;code&gt;DataAnnotationsValidator&lt;/code&gt;: los mensajes van en el &lt;code&gt;FormField&lt;/code&gt; y el control se marca con &lt;code&gt;is-invalid&lt;/code&gt;.</value>
   </data>
   <data name="Fecha" xml:space="preserve">
     <value>Fecha</value>

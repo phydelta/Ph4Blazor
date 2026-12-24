@@ -31,10 +31,10 @@ public sealed class TablesHttpTests(DemoFactory factory) : IClassFixture<DemoFac
     [Fact]
     public async Task Advanced_SearchInUrl_FiltersOnServer()
     {
-        var html = await Get("/tablas/avanzadas?modo=ssr&t-q=sawyer");
+        var html = await Get("/tablas/avanzadas?modo=ssr&t-q=popa");
 
         Assert.Contains("1 a 1 de 1 elementos", html, StringComparison.Ordinal);
-        Assert.Contains("whitney@example.com", html, StringComparison.Ordinal);
+        Assert.Contains("diana.popa@example.com", html, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -43,9 +43,9 @@ public sealed class TablesHttpTests(DemoFactory factory) : IClassFixture<DemoFac
         var html = await Get("/tablas/avanzadas?modo=ssr&pago=Bloqueado");
 
         Assert.Contains("<option value=\"Bloqueado\" selected>", html, StringComparison.Ordinal);
-        Assert.Contains("Edgar Allan Poe", html, StringComparison.Ordinal);
-        Assert.Contains("Emily Dickinson", html, StringComparison.Ordinal);
-        Assert.DoesNotContain("Sylvia Plath", html, StringComparison.Ordinal);
+        Assert.Contains("Solaris Lab", html, StringComparison.Ordinal);
+        Assert.Contains("Vertex Media", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("Lumen Studio", html, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -54,7 +54,7 @@ public sealed class TablesHttpTests(DemoFactory factory) : IClassFixture<DemoFac
         var html = await Get("/tablas/seleccion-multiple?modo=ssr");
 
         Assert.Contains("aria-label=\"Seleccionar todas las filas de la página\" disabled", html, StringComparison.Ordinal);
-        Assert.Contains("aria-label=\"Seleccionar la fila Anna\" disabled", html, StringComparison.Ordinal);
+        Assert.Contains("aria-label=\"Seleccionar la fila Alba Moreno\" disabled", html, StringComparison.Ordinal);
         Assert.Contains("1 a 5 de 34 elementos", html, StringComparison.Ordinal);
     }
 }

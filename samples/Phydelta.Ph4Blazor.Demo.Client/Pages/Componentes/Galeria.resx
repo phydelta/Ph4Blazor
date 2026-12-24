@@ -25,7 +25,7 @@
     <value>Gallery grid</value>
   </data>
   <data name="GaleriaEnRejillaDescripcion" xml:space="preserve">
-    <value>Like the reference template's grid gallery: a grid of thumbnails that form a single gallery.</value>
+    <value>A grid gallery: a grid of thumbnails that form a single gallery.</value>
   </data>
   <data name="GaleriaDeEjemplo" xml:space="preserve">
     <value>Example gallery</value>

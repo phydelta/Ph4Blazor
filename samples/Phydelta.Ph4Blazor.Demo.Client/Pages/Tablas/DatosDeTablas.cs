@@ -5,7 +5,7 @@ namespace Phydelta.Ph4Blazor.Demo.Client.Pages.Tablas;
 /// <summary>Row of the advanced table and multiple selection examples.</summary>
 public sealed record Persona(string Nombre, string Email, int Edad);
 
-/// <summary>Payment status of <see cref="Compra"/> (the <c>badges</c> of the "Filter Example").</summary>
+/// <summary>Payment status of <see cref="Compra"/> (the filter example).</summary>
 public enum EstadoDePago
 {
     Pagado,
@@ -13,10 +13,10 @@ public enum EstadoDePago
     Pendiente,
 }
 
-/// <summary>Row of the "Filter Example" of the advanced tables.</summary>
+/// <summary>Row of the filter example of the advanced tables.</summary>
 public sealed record Compra(string Cliente, string Email, string Producto, EstadoDePago Estado);
 
-/// <summary>Status of <see cref="Pedido"/> (the "Ajax Table" example).</summary>
+/// <summary>Status of <see cref="Pedido"/> (the remote data example).</summary>
 public enum EstadoDelPedido
 {
     Completado,
@@ -25,88 +25,88 @@ public enum EstadoDelPedido
     Pendiente,
 }
 
-/// <summary>Row of the "Ajax Table" example of the advanced tables.</summary>
+/// <summary>Row of the remote data example of the advanced tables.</summary>
 public sealed record Pedido(string Numero, string Cliente, DateOnly Fecha, string Direccion, string Envio, EstadoDelPedido Estado, decimal Importe);
 
-/// <summary>Data for the table pages, copied from the examples of the reference template.</summary>
+/// <summary>Data for the table pages, invented for the demo.</summary>
 public static class DatosDeTablas
 {
     public static IReadOnlyList<Persona> Personas { get; } =
     [
-        new("Anna", "anna@example.com", 18),
-        new("Homer", "homer@example.com", 35),
-        new("Oscar", "oscar@example.com", 52),
-        new("Emily", "emily@example.com", 30),
-        new("Jara", "jara@example.com", 25),
-        new("Clark", "clark@example.com", 39),
-        new("Jennifer", "jennifer@example.com", 52),
-        new("Tony", "tony@example.com", 30),
-        new("Tom", "tom@example.com", 25),
-        new("Michael", "michael@example.com", 39),
-        new("Antony", "antony@example.com", 39),
-        new("Raymond", "raymond@example.com", 52),
-        new("Marie", "marie@example.com", 30),
-        new("Cohen", "cohen@example.com", 25),
-        new("Rowen", "rowen@example.com", 39),
-        new("John", "john@example.com", 25),
-        new("Alice", "alice@example.com", 42),
-        new("David", "david@example.com", 29),
-        new("Sullivan Benton", "sullivan@example.com", 23),
-        new("Uriah Nunez", "uriah@example.com", 32),
-        new("Terry Lynch", "terry@example.com", 45),
-        new("Lailah Green", "lailah@example.com", 25),
-        new("Phillip Mack", "phillip@example.com", 21),
-        new("Whitney Sawyer", "whitney@example.com", 12),
-        new("Jaliyah Ritter", "jaliyah@example.com", 12),
-        new("Clayton Arnold", "clayton@example.com", 52),
-        new("Jett Donovan", "jett@example.com", 31),
-        new("Javion Christensen", "javion@example.com", 25),
-        new("Brittany Griffin", "brittany@example.com", 41),
-        new("Dustin Middleton", "dustin@example.com", 45),
-        new("Janessa Mann", "janessa@example.com", 65),
-        new("Evangeline Santos", "evangeline@example.com", 32),
-        new("Parker Todd", "parker@example.com", 41),
-        new("Jaxson Gill", "jaxson@example.com", 33),
+        new("Alba Moreno", "alba.moreno@example.com", 34),
+        new("Bruno Salas", "bruno.salas@example.com", 47),
+        new("Carla Nunez", "carla.nunez@example.com", 29),
+        new("Daniel Ferrer", "daniel.ferrer@example.com", 52),
+        new("Eva Santos", "eva.santos@example.com", 38),
+        new("Felix Romero", "felix.romero@example.com", 61),
+        new("Gloria Pardo", "gloria.pardo@example.com", 26),
+        new("Hector Lara", "hector.lara@example.com", 44),
+        new("Ines Cano", "ines.cano@example.com", 31),
+        new("Jorge Medina", "jorge.medina@example.com", 57),
+        new("Karen Blake", "karen.blake@example.com", 36),
+        new("Leo Fischer", "leo.fischer@example.com", 23),
+        new("Marina Costa", "marina.costa@example.com", 41),
+        new("Nadia Haddad", "nadia.haddad@example.com", 33),
+        new("Oscar Prieto", "oscar.prieto@example.com", 49),
+        new("Paula Rivas", "paula.rivas@example.com", 28),
+        new("Quique Soler", "quique.soler@example.com", 55),
+        new("Rosa Marin", "rosa.marin@example.com", 63),
+        new("Samuel Ortiz", "samuel.ortiz@example.com", 37),
+        new("Teresa Gil", "teresa.gil@example.com", 45),
+        new("Unai Etxeberria", "unai.etxeberria@example.com", 30),
+        new("Valeria Rossi", "valeria.rossi@example.com", 27),
+        new("Walter Klein", "walter.klein@example.com", 58),
+        new("Ximena Rojas", "ximena.rojas@example.com", 35),
+        new("Yago Castro", "yago.castro@example.com", 42),
+        new("Zoe Martin", "zoe.martin@example.com", 24),
+        new("Adrian Vega", "adrian.vega@example.com", 39),
+        new("Beatriz Leon", "beatriz.leon@example.com", 51),
+        new("Cesar Molina", "cesar.molina@example.com", 46),
+        new("Diana Popa", "diana.popa@example.com", 32),
+        new("Emilio Reyes", "emilio.reyes@example.com", 64),
+        new("Fatima Benali", "fatima.benali@example.com", 40),
+        new("Gael Dupont", "gael.dupont@example.com", 22),
+        new("Helena Novak", "helena.novak@example.com", 48),
     ];
 
     public static IReadOnlyList<Compra> Compras { get; } =
     [
-        new("Sylvia Plath", "john@gmail.com", "Slick - Drag & Drop Bootstrap Generator", EstadoDePago.Pagado),
-        new("Homer", "sylvia@mail.ru", "Bose SoundSport Wireless Headphones", EstadoDePago.Pendiente),
-        new("Edgar Allan Poe", "edgar@yahoo.com", "All-New Fire HD 8 Kids Edition Tablet", EstadoDePago.Bloqueado),
-        new("William Butler Yeats", "william@gmail.com", "Apple iPhone XR (64GB)", EstadoDePago.Pagado),
-        new("Rabindranath Tagore", "tagore@twitter.com", "ASUS Chromebook C202SA-YS02 11.6\"", EstadoDePago.Pendiente),
-        new("Emily Dickinson", "emily@gmail.com", "Mirari OK to Wake! Alarm Clock & Night-Light", EstadoDePago.Bloqueado),
-        new("Giovanni Boccaccio", "giovanni@outlook.com", "Summer Infant Contoured Changing Pad", EstadoDePago.Pendiente),
-        new("Oscar Wilde", "oscar@hotmail.com", "Munchkin 6 Piece Fork and Spoon Set", EstadoDePago.Pagado),
-        new("John Doe", "doe@gmail.com", "Falcon - Responsive Dashboard Template", EstadoDePago.Pagado),
-        new("Emma Watson", "emma@gmail.com", "Apple iPhone XR (64GB)", EstadoDePago.Pendiente),
+        new("Lumen Studio", "lumen.studio@example.com", "Wireless keyboard", EstadoDePago.Pagado),
+        new("Nordwind", "nordwind@example.com", "27-inch monitor", EstadoDePago.Pendiente),
+        new("Solaris Lab", "solaris.lab@example.com", "Desk lamp", EstadoDePago.Bloqueado),
+        new("Kappa Design", "kappa.design@example.com", "USB-C dock", EstadoDePago.Pagado),
+        new("Orbita", "orbita@example.com", "Office chair", EstadoDePago.Pendiente),
+        new("Vertex Media", "vertex.media@example.com", "Noise-cancelling headset", EstadoDePago.Bloqueado),
+        new("Delta Foods", "delta.foods@example.com", "Laptop stand", EstadoDePago.Pendiente),
+        new("Mosaic", "mosaic@example.com", "Webcam", EstadoDePago.Pagado),
+        new("Atlas Travel", "atlas.travel@example.com", "External drive (1 TB)", EstadoDePago.Pagado),
+        new("Quanta", "quanta@example.com", "Standing desk", EstadoDePago.Pendiente),
     ];
 
     public static IReadOnlyList<Pedido> Pedidos { get; } =
     [
-        P("#2181", "Carry Anna", "10/03/2023", "Carry Anna, 2392 Main Avenue, Penasauka, New Jersey 02149", "EnvioContraReembolso", EstadoDelPedido.Completado, 99),
-        P("#2182", "Milind Mikuja", "10/03/2023", "Milind Mikuja, 1 Hollywood Blvd,Beverly Hills, California 90210", "EnvioContraReembolso", EstadoDelPedido.EnCurso, 120),
-        P("#2183", "Stanly Drinkwater", "30/04/2023", "Stanly Drinkwater, 1 Infinite Loop, Cupertino, California 90210", "EnvioLocal", EstadoDelPedido.Retenido, 70),
-        P("#2184", "Bucky Robert", "30/04/2023", "Bucky Robert, 1 Infinite Loop, Cupertino, California 90210", "EnvioGratuito", EstadoDelPedido.Pendiente, 92),
-        P("#2185", "Josef Stravinsky", "30/04/2023", "Josef Stravinsky, 1 Infinite Loop, Cupertino, California 90210", "EnvioViaLibre", EstadoDelPedido.Retenido, 120),
-        P("#2186", "Igor Borvibson", "30/04/2023", "Igor Borvibson, 1 Infinite Loop, Cupertino, California 90210", "EnvioGratuito", EstadoDelPedido.EnCurso, 145),
-        P("#2187", "Katerina Karenin", "30/04/2023", "Katerina Karenin, 1 Infinite Loop, Cupertino, California 90210", "EnvioTarifaPlana", EstadoDelPedido.Completado, 55),
-        P("#2188", "Roy Anderson", "29/04/2023", "Roy Anderson, 1 Infinite Loop, Cupertino, California 90210", "EnvioLocal", EstadoDelPedido.Retenido, 90),
-        P("#2189", "Thomas Stephenson", "29/04/2023", "Thomas Stephenson, 116 Ballifeary Road, Bamff", "EnvioTarifaPlana", EstadoDelPedido.EnCurso, 52),
-        P("#2190", "Evie Singh", "29/04/2023", "Evie Singh, 54 Castledore Road, Tunstead", "EnvioTarifaPlana", EstadoDelPedido.Completado, 90),
-        P("#2191", "David Peters", "29/04/2023", "David Peters, Rhyd Y Groes, Rhosgoch, LL66 0AT", "EnvioLocal", EstadoDelPedido.Completado, 69),
-        P("#2192", "Jennifer Johnson", "28/04/2023", "Jennifer Johnson, Rhyd Y Groes, Rhosgoch, LL66 0AT", "EnvioTarifaPlana", EstadoDelPedido.EnCurso, 112),
-        P("#2193", "Demarcus Okuneva", "28/04/2023", "Demarcus Okuneva, 90555 Upton Drive Jeffreyview, UT 08771", "EnvioTarifaPlana", EstadoDelPedido.Completado, 99),
-        P("#2194", "Lavon Haley", "27/04/2023", "Lavon Haley, 30998 Adonis Locks McGlynnside, ID 27241", "EnvioGratuito", EstadoDelPedido.Pendiente, 70),
-        P("#2196", "Trace Farrell", "26/04/2023", "Trace Farrell, 431 Steuber Mews Apt. 252 Germanland, AK 25882", "EnvioGratuito", EstadoDelPedido.Completado, 70),
-        P("#2199", "Estell Nienow", "26/04/2023", "Estell Nienow, 4167 Laverna Manor Marysemouth, NV 74590", "EnvioGratuito", EstadoDelPedido.Completado, 59),
-        P("#2200", "Miles Haley", "24/04/2023", "Miles Haley, 53150 Thad Squares Apt. 263 Archibaldfort, MO 00837", "EnvioTarifaPlana", EstadoDelPedido.Completado, 55),
-        P("#2202", "Garry Brainstrow", "23/04/2023", "Garry Brainstrow, 13572 Kurt Mews South Merritt, IA 52491", "EnvioGratuito", EstadoDelPedido.Completado, 139),
-        P("#2205", "Estell Pollich", "23/04/2023", "Estell Pollich, 13572 Kurt Mews South Merritt, IA 52491", "EnvioGratuito", EstadoDelPedido.Retenido, 49),
-        P("#2206", "Ara Mueller", "23/04/2023", "Ara Mueller, 91979 Kohler Place Waelchiborough, CT 41291", "EnvioTarifaPlana", EstadoDelPedido.Retenido, 19),
-        P("#2207", "Laverne Haag", "22/04/2023", "Laverne Haag, 2327 Kaylee Mill East Citlalli, AZ 89582-3143", "EnvioTarifaPlana", EstadoDelPedido.Retenido, 49),
-        P("#2209", "Dimitri Boehm", "23/04/2023", "Dimitri Boehm, 71603 Wolff Plains Apt. 885 Johnstonton, MI 01581", "EnvioTarifaPlana", EstadoDelPedido.Retenido, 111),
+        P("#1001", "Alba Moreno", "28/09/2026", "Demo Street 3, Madrid", "EnvioLocal", EstadoDelPedido.Completado, 25),
+        P("#1002", "Felix Romero", "27/09/2026", "Demo Street 10, Barcelona", "EnvioContraReembolso", EstadoDelPedido.Completado, 62),
+        P("#1003", "Karen Blake", "26/09/2026", "Demo Street 17, Valencia", "EnvioGratuito", EstadoDelPedido.Pendiente, 99),
+        P("#1004", "Paula Rivas", "25/09/2026", "Demo Street 24, Sevilla", "EnvioViaLibre", EstadoDelPedido.EnCurso, 136),
+        P("#1005", "Unai Etxeberria", "24/09/2026", "Demo Street 31, Bilbao", "EnvioTarifaPlana", EstadoDelPedido.EnCurso, 173),
+        P("#1006", "Zoe Martin", "23/09/2026", "Demo Street 38, Zaragoza", "EnvioLocal", EstadoDelPedido.Retenido, 50),
+        P("#1007", "Emilio Reyes", "22/09/2026", "Demo Street 5, Madrid", "EnvioContraReembolso", EstadoDelPedido.Completado, 87),
+        P("#1008", "Bruno Salas", "21/09/2026", "Demo Street 12, Barcelona", "EnvioGratuito", EstadoDelPedido.Completado, 124),
+        P("#1009", "Gloria Pardo", "20/09/2026", "Demo Street 19, Valencia", "EnvioViaLibre", EstadoDelPedido.Completado, 161),
+        P("#1010", "Leo Fischer", "19/09/2026", "Demo Street 26, Sevilla", "EnvioTarifaPlana", EstadoDelPedido.Pendiente, 38),
+        P("#1011", "Quique Soler", "18/09/2026", "Demo Street 33, Bilbao", "EnvioLocal", EstadoDelPedido.EnCurso, 75),
+        P("#1012", "Valeria Rossi", "17/09/2026", "Demo Street 40, Zaragoza", "EnvioContraReembolso", EstadoDelPedido.EnCurso, 112),
+        P("#1013", "Adrian Vega", "16/09/2026", "Demo Street 7, Madrid", "EnvioGratuito", EstadoDelPedido.Retenido, 149),
+        P("#1014", "Fatima Benali", "15/09/2026", "Demo Street 14, Barcelona", "EnvioViaLibre", EstadoDelPedido.Completado, 26),
+        P("#1015", "Carla Nunez", "14/09/2026", "Demo Street 21, Valencia", "EnvioTarifaPlana", EstadoDelPedido.Completado, 63),
+        P("#1016", "Hector Lara", "13/09/2026", "Demo Street 28, Sevilla", "EnvioLocal", EstadoDelPedido.Completado, 100),
+        P("#1017", "Marina Costa", "12/09/2026", "Demo Street 35, Bilbao", "EnvioContraReembolso", EstadoDelPedido.Pendiente, 137),
+        P("#1018", "Rosa Marin", "11/09/2026", "Demo Street 42, Zaragoza", "EnvioGratuito", EstadoDelPedido.EnCurso, 174),
+        P("#1019", "Walter Klein", "10/09/2026", "Demo Street 9, Madrid", "EnvioViaLibre", EstadoDelPedido.EnCurso, 51),
+        P("#1020", "Beatriz Leon", "09/09/2026", "Demo Street 16, Barcelona", "EnvioTarifaPlana", EstadoDelPedido.Retenido, 88),
+        P("#1021", "Gael Dupont", "08/09/2026", "Demo Street 23, Valencia", "EnvioLocal", EstadoDelPedido.Completado, 125),
+        P("#1022", "Daniel Ferrer", "07/09/2026", "Demo Street 30, Sevilla", "EnvioContraReembolso", EstadoDelPedido.Completado, 162),
     ];
 
     /// <summary>Many generated rows for the virtualization example.</summary>
@@ -118,7 +118,7 @@ public static class DatosDeTablas
         })];
 
     /// <summary>
-    /// Simulates a remote API (the JSON of the "Ajax Table" example): it waits a bit, searches, sorts with the
+    /// Simulates a remote API (the remote data example): it waits a bit, searches, sorts with the
     /// expressions of the columns (<see cref="DataTableItemsProviderRequest{TItem}.ApplySorting(IQueryable{TItem})"/>)
     /// and returns only the requested page. With EF Core it would be the same query on the <c>DbSet</c>.
     /// </summary>

@@ -1,8 +1,8 @@
 @page "/graficos/indicadores"
 @inject IStringLocalizer<Indicadores> Localizador
 
-@* Gauge charts (#34): the gauge examples of the reference template, in the same order and with their options.
-   Its own HTML tooltip goes to ChartFunctions.TooltipItem; in the range gauge, the label and value functions
+@* Gauge charts (#34): the gauge types of Apache ECharts with the theme colors.
+   The HTML tooltip goes to ChartFunctions.TooltipItem; in the range gauge, the label and value functions
    are replaced by a 0-100 scale and a second series that only paints the range names. Without
    @rendermode: the mode is chosen by the header selector. *@
 
@@ -289,7 +289,7 @@
             }
             """);
 
-        // The original example paints the names of the ranges with an axisLabel formatter (a function). Here, a
+        // ECharts would paint the names of the ranges with an axisLabel formatter (a function). Here, a
         // second gauge series without axes or pointer whose items only show their title, placed at the middle of each
         // range.
         string[] nombres = [T["Malo"], T["Regular"], T["Bueno"], T["Excelente"]];

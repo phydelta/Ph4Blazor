@@ -10,8 +10,7 @@ GeoJSON outlines used by the maps page (`/graficos/mapas`) with `EChartMap.FromU
 Downloaded from <https://github.com/nvkelso/natural-earth-vector> (`geojson` folder).
 
 **License:** public domain. Natural Earth (<https://www.naturalearthdata.com/>) publishes its data without restrictions
-of use or attribution requirements; it is credited as a courtesy. They are not the outlines of the reference template
-(commercial material).
+of use or attribution requirements; it is credited as a courtesy.
 
 **How they were generated:** with a custom Node script (not included) that:
 

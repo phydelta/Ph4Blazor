@@ -19,7 +19,7 @@
     <value>Components</value>
   </data>
   <data name="Introduccion" xml:space="preserve">
-    <value>Each page reproduces the examples from the documentation of the reference template with the components of &lt;code&gt;Ph4Blazor&lt;/code&gt;. All of them can be seen in any render mode (Static SSR, Server, WebAssembly or Auto, with or without prerender) with the selector below the header; in parentheses, the mode in which each one is best learned (Static SSR: without events; Auto: with events). Compatibility per component in &lt;code&gt;docs/render-modes.md&lt;/code&gt;.</value>
+    <value>Each page shows examples of use of the components of &lt;code&gt;Ph4Blazor&lt;/code&gt;. All of them can be seen in any render mode (Static SSR, Server, WebAssembly or Auto, with or without prerender) with the selector below the header; in parentheses, the mode in which each one is best learned (Static SSR: without events; Auto: with events). Compatibility per component in &lt;code&gt;docs/render-modes.md&lt;/code&gt;.</value>
   </data>
   <data name="Botones" xml:space="preserve">
     <value>&lt;a href="componentes/botones"&gt;Buttons&lt;/a&gt;: &lt;code&gt;Button&lt;/code&gt;, &lt;code&gt;ButtonGroup&lt;/code&gt;, &lt;code&gt;ButtonToolbar&lt;/code&gt;, &lt;code&gt;CloseButton&lt;/code&gt; (Auto).</value>

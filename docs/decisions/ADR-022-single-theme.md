@@ -21,6 +21,10 @@ Renaming the theme was considered: it would have kept the look and the SCSS pipe
 5. **Naming rule.** The name of the removed theme does not appear in the contents or names of the versioned files.
    `ci/comprobar-marca.sh` checks it in CI, and `ci/auditar-paquetes.sh` in the packages. The only exceptions are those
    two scripts and the Font Awesome icons with that name.
+6. **Indirect mentions** (#20). Neither the author nor the version of the original template is written down, and the
+   code, the demo and the guides do not mention the template; `ci/comprobar-marca.sh` checks it too. The generic wording
+   ("reference template", "second theme") is kept only in the decision records and in the changelog, because it
+   explains why past decisions were made.
 
 ## Consequences
 

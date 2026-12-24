@@ -34,6 +34,8 @@ before 1.0 use the current names of the library, its packages and its types, whi
 
 ### Changed
 
+- Demo (#20): the sample data of the tables, the maps and the calendar, and the map pin, are now our own, and the texts no
+  longer compare the examples with an HTML template.
 - **Breaking** (#13): `Bootstrap5StyleProvider` no longer emits classes that the Bootstrap theme does not define, and
   two classes get a neutral name (see the migration guide).
 - The build no longer needs Node.js or npm.

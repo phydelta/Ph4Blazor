@@ -13,7 +13,7 @@ to decide:
 
 1. **Which FullCalendar.** Third-party Blazor wrappers exist (paid or unmaintained) that fix their own API and their
    own copy of the library. Branch 7 (`latest` on npm since 2026) changes the API and ships CSS separately;
-   the reference template (v1.23.0) is built on 6.
+   the reference template is built on 6.
 2. **How to load it without npm in the build and under the strict CSP** of `docs/csp.md`. Version 6 is published as ESM
    with bare specifiers (`@fullcalendar/core`, `preact`) or as a global *bundle* (`var FullCalendar=…`), and it
    **injects its styles from JS** into a `<style>` (with `style-src 'self'` this is blocked and the browser logs it as

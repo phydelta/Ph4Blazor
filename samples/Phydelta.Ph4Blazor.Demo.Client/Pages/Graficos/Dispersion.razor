@@ -1,8 +1,8 @@
 @page "/graficos/dispersion"
 @inject IStringLocalizer<Dispersion> Localizador
 
-@* Scatter charts (#34): the scatter and bubble examples of the reference template, in the same
-   order and with their options. Their functions (bubble size, country label, tooltip of the punched card) are
+@* Scatter charts (#34): scatter and bubble examples, with the data of the public Apache ECharts
+   examples (Apache-2.0). Their functions (bubble size, country label, tooltip of the punched card) are
    computed in C# per element and ECharts templates are used; the random data come from a Random with a seed
    fixed. Without @rendermode: the mode is chosen by the header selector. *@
 
@@ -60,7 +60,7 @@
         _tarjeta = Tarjeta();
     }
 
-    // Value axes with a line and a continuous grid, as in the original example (the theme sets them dashed).
+    // Value axes with a line and a continuous grid (the theme sets them dashed).
     private static JsonObject EjeContinuo() => new()
     {
         ["axisLine"] = new JsonObject { ["show"] = true, ["lineStyle"] = new JsonObject { ["color"] = ChartColors.TertiaryBg } },
@@ -113,7 +113,7 @@
         [.. Paises.Select(p =>
         {
             var d = año(p);
-            // symbolSize: value => Math.sqrt(value[2]) / divisor (the function of the original example, computed here by
+            // symbolSize: value => Math.sqrt(value[2]) / divisor (a function in the ECharts example, computed here by
             // element).
             return (JsonNode)new JsonObject
             {
@@ -182,7 +182,7 @@
         ];
         string[] nombres = ["I", "II", "III", "IV"];
 
-        // The regression line common to the four sets (markLine of the original example); a new object per
+        // The regression line common to the four sets (markLine of the ECharts example); a new object per
         // series.
         JsonNode Recta() => JsonNode.Parse($$"""
             {
@@ -245,7 +245,7 @@
             for (var h = 0; h < horas.Length; h++)
             {
                 var valor = azar.Next(0, 11);
-                // The tooltip and the size (val[2] * 2) of the original example are functions: here, name and symbolSize by
+                // The tooltip and the size (val[2] * 2) of the ECharts example are functions: here, name and symbolSize by
                 // element.
                 datos.Add(new JsonObject
                 {

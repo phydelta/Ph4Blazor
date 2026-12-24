@@ -32,7 +32,7 @@
           }
         </text>;
 
-    // Top bar: search, own content and bulk actions (bulk-select).
+    // Top bar: search, own content and bulk actions.
     private RenderFragment? Toolbar => !ShowSearch && ToolbarContent is null && BulkActions is null ? null :
         @<div class="@StyleProvider.DataTableToolbar()">
           @if (ShowSearch)

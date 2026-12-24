@@ -19,7 +19,7 @@
     <value>Componentes</value>
   </data>
   <data name="Introduccion" xml:space="preserve">
-    <value>Cada página reproduce los ejemplos de la documentación de la plantilla de referencia con los componentes de &lt;code&gt;Ph4Blazor&lt;/code&gt;. Todas se pueden ver en cualquier modo de render (Static SSR, Server, WebAssembly o Auto, con o sin prerender) con el selector de debajo de la cabecera; entre paréntesis, el modo en que más se aprende de cada una (Static SSR: sin eventos; Auto: con eventos). Compatibilidad por componente en &lt;code&gt;docs/render-modes.md&lt;/code&gt;.</value>
+    <value>Cada página muestra ejemplos de uso de los componentes de &lt;code&gt;Ph4Blazor&lt;/code&gt;. Todas se pueden ver en cualquier modo de render (Static SSR, Server, WebAssembly o Auto, con o sin prerender) con el selector de debajo de la cabecera; entre paréntesis, el modo en que más se aprende de cada una (Static SSR: sin eventos; Auto: con eventos). Compatibilidad por componente en &lt;code&gt;docs/render-modes.md&lt;/code&gt;.</value>
   </data>
   <data name="Botones" xml:space="preserve">
     <value>&lt;a href="componentes/botones"&gt;Botones&lt;/a&gt;: &lt;code&gt;Button&lt;/code&gt;, &lt;code&gt;ButtonGroup&lt;/code&gt;, &lt;code&gt;ButtonToolbar&lt;/code&gt;, &lt;code&gt;CloseButton&lt;/code&gt; (Auto).</value>

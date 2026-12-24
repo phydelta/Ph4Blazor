@@ -19,7 +19,7 @@
     <value>Forms</value>
   </data>
   <data name="Introduccion" xml:space="preserve">
-    <value>Theme controls over Blazor's &lt;code&gt;Input*&lt;/code&gt; and validation with the theme's classes. Each page reproduces the form examples of the reference template. All forms work in Static SSR (they are sent with a POST and the errors come back in the response) and with interactivity (each field is validated when it changes). Guide in &lt;code&gt;docs/forms.md&lt;/code&gt;.</value>
+    <value>Theme controls over Blazor's &lt;code&gt;Input*&lt;/code&gt; and validation with the theme's classes. Each page shows examples of one type of control. All forms work in Static SSR (they are sent with a POST and the errors come back in the response) and with interactivity (each field is validated when it changes). Guide in &lt;code&gt;docs/forms.md&lt;/code&gt;.</value>
   </data>
   <data name="Controles" xml:space="preserve">
     <value>Controls</value>

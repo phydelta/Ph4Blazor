@@ -25,7 +25,7 @@
     <value>Example</value>
   </data>
   <data name="EjemploSencilloDescripcion" xml:space="preserve">
-    <value>As in the reference template: no menu or status bar, with the undo, format, alignment, lists and link toolbar, and 50vh high.</value>
+    <value>The default setup: no menu or status bar, with the undo, format, alignment, lists and link toolbar, and 50vh high.</value>
   </data>
   <data name="AriaContenido" xml:space="preserve">
     <value>Content</value>

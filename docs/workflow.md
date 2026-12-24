@@ -104,7 +104,7 @@ Steps 2–4 live in `ci/build-y-test.sh`, which can be run locally (`sh ci/build
 - Only the packages in `ci/paquetes-publicos.txt` (explicit list).
 - `ci/auditar-paquetes.sh` (CI and Release) checks each `.nupkg`/`.snupkg` in that list: MIT license in the
   `.nuspec`, the GitHub repository as the only URL, no internal addresses, no local Windows paths and no material
-  from third-party commercial templates (list in the script).
+  under a commercial license (list in the script).
   PDB paths are only normalized in a CI build (`ContinuousIntegrationBuild`): locally,
   `dotnet pack -p:ContinuousIntegrationBuild=true`.
 - `ci/publicar-nugetorg.sh` audits again and runs `dotnet nuget push` (with the `.snupkg`) with `--skip-duplicate`.

@@ -2517,8 +2517,8 @@ public interface IStyleProvider
     /// <summary>Cursor of <see cref="TypedText"/>: <c>p4b-typed-cursor</c> (blinks unless <c>prefers-reduced-motion</c> is set).</summary>
     string TypedTextCursor();
 
-    // Tables (#31): Table (Bootstrap HTML tables) and DataTable<TItem>, which replaces list.js, bulk-select.js and
-    // advance-ajax-table.js. The p4b-data-table-* classes are defined by each theme (ph4blazor-compat.css in the
+    // Tables (#31): Table (Bootstrap HTML tables) and DataTable<TItem>, which replaces list.js and the
+    // scripts for bulk selection and remote data. The p4b-data-table-* classes are defined by each theme (ph4blazor-compat.css in the
     // Bootstrap.
     // ---------------------------------------------------------------------------------------------------
 
@@ -2570,7 +2570,7 @@ public interface IStyleProvider
     /// <summary>Bar above the table (search, actions and bulk actions): <c>d-flex flex-wrap align-items-center gap-2 mb-3</c>.</summary>
     string DataTableToolbar();
 
-    /// <summary>Bulk actions, visible with rows selected (the <c>#bulk-select-actions</c> of bulk-select.js): <c>d-flex align-items-center gap-2 ms-auto</c>.</summary>
+    /// <summary>Bulk actions, visible with rows selected: <c>d-flex align-items-center gap-2 ms-auto</c>.</summary>
     string DataTableBulkActions();
 
     /// <summary>

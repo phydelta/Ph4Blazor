@@ -32,7 +32,7 @@
 
     private string Pantalla => DemoAuth.Pantalla(Navigation);
 
-    // As in the reference template: a wide column in the simple variant for the verification and the
+    // A wide column in the simple variant for the verification and the
     // passwords; no logo on the lock screen and on the signed-out page.
     private bool Ancha => Pantalla is "verificacion" or "olvido" or "restablecer";
 

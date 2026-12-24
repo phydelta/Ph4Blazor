@@ -115,7 +115,7 @@ public sealed class CalendarE2ETests(NavegadorFixture fixture) : IClassFixture<N
         await using var sesion = await AbrirAsync("apps/calendario?modo=ssr");
         var pagina = sesion.Pagina;
 
-        await Assertions.Expect(pagina.Locator($"{App} li", new() { HasText = "Campamento intensivo" })).ToHaveCountAsync(1);
+        await Assertions.Expect(pagina.Locator($"{App} li", new() { HasText = "Taller de Blazor" })).ToHaveCountAsync(1);
         Assert.Equal(0, await pagina.Locator(".fc").CountAsync());
         Assert.Equal(0, await pagina.Locator($"{App} button").CountAsync());
         await Assertions.Expect(pagina.Locator("#calendario-nuevo")).ToBeDisabledAsync();
