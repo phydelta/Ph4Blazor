@@ -1,8 +1,8 @@
 @page "/graficos/mapas"
 @inject IStringLocalizer<Mapas> Localizador
 
-@* Maps (#34): ports the ECharts maps of the reference template (sessions by country and United States), each one
-   with its reset-zoom button. The outlines are NOT the template's: they are GeoJSON from Natural Earth (public
+@* Maps (#34): world and United States populations, each one
+   with its reset-zoom button. The outlines are GeoJSON from Natural Earth (public
    domain) reduced in wwwroot/datos (see its README.md); that is why some country names differ compared with the
    original data. Without @rendermode: the mode is chosen by the header selector. *@
 
@@ -51,7 +51,7 @@
 
     private TextosLocales T => new(Localizador, CulturaLocal);
 
-    // Total with which the original example computes the percentage of sessions of each country.
+    // Total used to compute the percentage of each country.
     private const double TotalSesiones = 6961500;
 
     // Sessions by country, with the Natural Earth names (NAME_LONG): "Russia" → "Russian Federation",
@@ -143,7 +143,7 @@
 
     private EChartOptions Mundo()
     {
-        // The original example's formatter computes the percentage in JS: here it is computed in C# and goes in the tooltip of
+        // The percentage is computed in C# and goes in the tooltip of
         // each country.
         var es = T.CulturaDeLosFormatos;
         var datos = new JsonArray([.. SesionesPorPais.Select(p => (JsonNode)new JsonObject
@@ -250,7 +250,7 @@
                 ["text"] = new JsonArray(T["Alta"], T["Baja"]),
                 ["calculable"] = true,
                 ["textStyle"] = new JsonObject { ["color"] = ChartColors.QuaternaryColor },
-                // Original example: value => `${value / 1000}k`; here, thousands separators.
+                // Thousands separators.
                 ["formatter"] = ChartFunctions.Thousands,
             },
         },

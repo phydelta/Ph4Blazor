@@ -19,8 +19,8 @@ namespace Phydelta.Ph4Blazor;
 /// <c>[SupplyParameterFromForm]</c> converts into <see cref="TwoFactorModel.Digits"/>.</para>
 /// <para><b>Render modes.</b> In Static SSR the input boxes are normal single-character fields (<c>maxlength="1"</c>,
 /// <c>inputmode="numeric"</c>): you move from one to the next with Tab, the button is always enabled, and the server
-/// validates the code. With interactivity (and already in prerendering, with the same markup) it behaves like
-/// <c>2fa-verification.js</c>: typing a digit jumps to the next box, a pasted code is spread across the boxes,
+/// validates the code. With interactivity (and already in prerendering, with the same markup), typing a
+/// digit jumps to the next box, a pasted code is spread across the boxes,
 /// Backspace in an empty box goes back to the previous one, the arrow keys move the focus, and
 /// "Verify" (es: "Verificar") is disabled until the code is complete. Focus uses Blazor's
 /// <c>ElementReference.FocusAsync()</c>; there is no custom JS.</para>
@@ -97,7 +97,7 @@ public partial class TwoFactorForm
 
     /// <summary>
     /// A digit typed (or a pasted code) in the input box <paramref name="index"/>: spreads the digits from that box
-    /// and moves the focus to the next free one, like <c>2fa-verification.js</c>.
+    /// and moves the focus to the next free one.
     /// </summary>
     private async Task SetDigitAsync(int index, string? value)
     {

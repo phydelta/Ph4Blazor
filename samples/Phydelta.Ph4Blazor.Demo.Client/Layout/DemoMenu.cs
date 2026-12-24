@@ -281,7 +281,7 @@ public static class DemoMenu
 
     /// <summary>
     /// Top navbar menu: the components in a <i>mega menu</i>, the rest of the library in a dropdown with
-    /// submenus, like the <c>sitemap</c> of the reference template, and the examples in another one.
+    /// submenus, and the examples in another one.
     /// </summary>
     public static NavMenu TopMenu { get; } = new(
         new NavMenuSection([Inicio, Guia]),

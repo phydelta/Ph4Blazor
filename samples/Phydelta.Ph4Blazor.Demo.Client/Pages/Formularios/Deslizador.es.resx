@@ -25,7 +25,7 @@
     <value>Por defecto</value>
   </data>
   <data name="EjemploPorDefectoDescripcion" xml:space="preserve">
-    <value>Como el noUiSlider de la plantilla de referencia: de 0 a 100, paso 1 y tooltip al pasar el puntero, arrastrar o con el foco.</value>
+    <value>El deslizador básico: de 0 a 100, paso 1 y tooltip al pasar el puntero, arrastrar o con el foco.</value>
   </data>
   <data name="Volumen" xml:space="preserve">
     <value>Volumen</value>

@@ -1,7 +1,7 @@
 @page "/graficos"
 @inject IStringLocalizer<Indice> Localizador
 
-@* Charts with Apache ECharts (#34): the "How to use" of the reference template and the index of the
+@* Charts with Apache ECharts (#34): how to use them and the index of the
    example pages. Without @rendermode: the mode is chosen by the header selector. The charts need
    interactivity; in Static SSR the empty space or the fallback content is seen. *@
 
@@ -85,7 +85,7 @@
 
     private string[] Meses => [.. Enumerable.Range(1, 12).Select(m => T[$"Mes{m}"])];
 
-    private readonly double[] _ventas = [1000, 1500, 1250, 1010, 1045, 2000, 1200, 1330, 1000, 1200, 1410, 1200];
+    private readonly double[] _ventas = [930, 1080, 1220, 1170, 1390, 1540, 1610, 1280, 1460, 1720, 1850, 1980];
     private readonly Random _azar = new(7);
     private EChartOptions _basico = default!;
     private EChartOptions _opcionesActualizables = default!;
@@ -179,7 +179,7 @@
 
         @code {
             private static readonly string[] Months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-            private static readonly double[] Sales = [1000, 1500, 1250, 1010, 1045, 2000, 1200, 1330, 1000, 1200, 1410, 1200];
+            private static readonly double[] Sales = [930, 1080, 1220, 1170, 1390, 1540, 1610, 1280, 1460, 1720, 1850, 1980];
             private string? _lastClick;
 
             private readonly EChartOptions _basic = new()

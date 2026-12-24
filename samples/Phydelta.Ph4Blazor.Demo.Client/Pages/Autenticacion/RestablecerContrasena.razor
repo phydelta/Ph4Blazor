@@ -4,7 +4,7 @@
 @layout AuthDemoLayout
 @inject IStringLocalizer<RestablecerContrasena> Localizador
 
-@* reset-password.pug (#30). The link code from the email would arrive in the query (?code=…) and travels in a hidden field. *@
+@* Password reset (#30). The link code from the email would arrive in the query (?code=…) and travels in a hidden field. *@
 <PageTitle>@T["TituloDelDocumento"]</PageTitle>
 
 <ResetPasswordForm Model="Input" OnValidSubmit="Enviar" Message="@Mensaje" MessageColor="Color.Success" />

@@ -45,16 +45,16 @@ Theme controls over Blazor's `Input*` components (#19) and validation with the t
 | `FormRadioGroup<T>`, `FormRadio<T>` | `form-check` + `form-check-input` | Wrap `InputRadioGroup`/`InputRadio`; `role="radiogroup"` |
 | `FormFile` | `form-control` | Wraps `InputFile` (`OnChange` only with interactivity) |
 | `InputGroup`, `InputGroupText` | `input-group`, `input-group-text` | `Size`, `Wrap`, `HasValidation` |
-| `InputQuantity<T>` | `input-group` + buttons + `input-spin-none` | Replaces `quantity.js`; no buttons in Static SSR |
+| `InputQuantity<T>` | `input-group` + buttons + `input-spin-none` | No buttons in Static SSR |
 | `FormRange<T>` | `form-range` | `Min`/`Max`/`Step`, `Immediate` (updates while dragging) |
 | `Select<TItem,TValue>`, `MultiSelect<TItem,TValue>` | `form-select` + `p4b-select-*` dropdown | Replace Choices.js; see [Select and MultiSelect](#select-and-multiselect-21) |
 | `InputPassword` | `password-field` | Moved from `Components/Auth`; now with `Size` and inside `FormField` |
 | `FieldValidationClasses` | — | Installs `ThemeFieldCssClassProvider` (`ShowValid`, `Provider`) |
 | `FormValidationMessage<T>` | `invalid-feedback`/`invalid-tooltip` | For Blazor `Input*` outside a `FormField` |
 | `FormValidationSummary` | `Alert` + `<ul>` | `Title`, `Model`, `Color`, `Variant` |
-| `FileDropZone` | `dropzone` (`forms/advance/file-uploader`) | Replaces DropzoneJS ([see below](#filedropzone-rating-and-rangeslider-23)) |
-| `Rating<T>` | `data-rater` (`forms/advance/rating`) | Replaces rater-js |
-| `RangeSlider<T>` | `data-nouislider` (`forms/advance/range`) | Single or double; replaces noUiSlider |
+| `FileDropZone` | `dropzone` | Replaces DropzoneJS ([see below](#filedropzone-rating-and-rangeslider-23)) |
+| `Rating<T>` | stars | Replaces rater-js |
+| `RangeSlider<T>` | slider | Single or double; replaces noUiSlider |
 
 `Class`, `Style`, `Id` and the other attributes: on the **controls** they go to the form element (as in Blazor) and are
 added to the theme classes; on `FormField`, `FormCheck` (except `Standalone`) and `InputGroup`, they go to the container
@@ -266,7 +266,7 @@ When adding classes to `IStyleProvider`, add a block of its own at the end of th
 
 ## Multi-step form (Wizard, #24)
 
-It replaces the template's `wizard.js`. It lives in `src/Phydelta.Ph4Blazor/Components/Wizard`; examples in
+It lives in `src/Phydelta.Ph4Blazor/Components/Wizard`; examples in
 **Forms › Wizard** (`/formularios/asistente`).
 
 ```razor
@@ -311,7 +311,7 @@ It replaces the template's `wizard.js`. It lives in `src/Phydelta.Ph4Blazor/Comp
   `ResetAsync`.
 - **Indicator.** Ordered list with a name (`AriaLabel`); each step is a button with "Paso 2 de 4: Perfil, completado"
   (localizable texts), `aria-current="step"` on the current one and `aria-controls` pointing to its panel (`role="group"`).
-  You can go back to any visited step; the following ones are disabled. Classes `done`/`complete`, as in `wizard.js`.
+  You can go back to any visited step; the following ones are disabled. Classes `done`/`complete`.
 - **Focus and keyboard.** With interactivity, focus moves to the new panel; "Next" is the only submit button, so Enter
   in a field advances.
 - **Static SSR.** With `FormName`, one POST per step: the current step, the furthest one, the skipped ones and whether it has

@@ -144,7 +144,7 @@ public partial class Lineas
         Extra = lineasContinuas ? new() { ["splitLine"] = new JsonObject { ["lineStyle"] = new JsonObject { ["type"] = "solid" } } } : null,
     };
 
-    // Hollow point with a border in the series color (the style of the lines of the original example).
+    // Hollow point with a border in the series color.
     private static JsonObject Punto(string color) =>
         new() { ["color"] = ChartColors.BodyHighlightBg, ["borderColor"] = color, ["borderWidth"] = 2 };
 
@@ -164,14 +164,14 @@ public partial class Lineas
         LineStyle = Trazo(color),
     };
 
-    // "5 jun" (the 'MMM DD' of the original example's dayjs), computed here: the options cannot carry functions.
+    // "5 jun", computed here: the options cannot carry functions.
     private string FechaCorta(DateOnly fecha) => T["FechaCorta", fecha.Day, T[$"MesCorto{fecha.Month}"]];
 
     // --- Examples ---
 
     private EChartOptions Basica()
     {
-        var serie = Linea(T["Total"], [1000, 1500, 1250, 1010, 1045, 2000, 1200, 1330, 1000, 1200, 1410, 1200], ChartColors.Primary);
+        var serie = Linea(T["Total"], [930, 1080, 1220, 1170, 1390, 1540, 1610, 1280, 1460, 1720, 1850, 1980], ChartColors.Primary);
         serie.ShowSymbol = false;
         return new()
         {
@@ -185,7 +185,7 @@ public partial class Lineas
 
     private EChartOptions Area()
     {
-        var serie = Linea(T["Total"], [1020, 1160, 1300, 958, 1240, 1020, 1409, 1200, 1051, 1120, 1240, 1054], ChartColors.Primary);
+        var serie = Linea(T["Total"], [840, 910, 1080, 1150, 1320, 1270, 990, 760, 1180, 1390, 1450, 1610], ChartColors.Primary);
         serie.ShowSymbol = false;
         serie.AreaStyle = new()
         {
@@ -295,7 +295,7 @@ public partial class Lineas
         }
         """);
 
-    // The original's dates (from 10 to 18 October 2019) are already formatted as categories.
+    // The dates (from 10 to 18 October 2019) are already formatted as categories.
     private EChartOptions Tramos()
     {
         var fechas = string.Join(", ", Enumerable.Range(10, 9).Select(d => Json(T["FechaCorta", d, T["MesCorto10"]])));
@@ -323,7 +323,7 @@ public partial class Lineas
                 "data": [{ "xAxis": 1 }, { "xAxis": 3 }, { "xAxis": 5 }, { "xAxis": 7 }]
               },
               "areaStyle": {},
-              "data": [100, 300, 450, 300, 250, 750, 650, 550, 200]
+              "data": [120, 260, 410, 340, 280, 690, 610, 520, 230]
             }
           ],
           "grid": { "right": 20, "left": 5, "bottom": 5, "top": 8, "containLabel": true }
@@ -443,8 +443,7 @@ public partial class Lineas
             YAxis = [new() { Type = "log", Extra = new() { ["splitLine"] = new JsonObject { ["lineStyle"] = new JsonObject { ["type"] = "solid" } } } }],
             Series =
             [
-                // The original uses 247, 741, 2223 and 6669 instead of the exact powers of 3.
-                Linea(T["Potencias3"], [1, 3, 9, 27, 81, 247, 741, 2223, 6669], ChartColors.Danger, 7),
+                Linea(T["Potencias3"], [1, 3, 9, 27, 81, 243, 729, 2187, 6561], ChartColors.Danger, 7),
                 Linea(T["Potencias2"], Potencias(2), ChartColors.Success, 7),
                 Linea(T["PotenciasMedio"], Potencias(0.5), ChartColors.Info, 7),
             ],
@@ -500,7 +499,7 @@ public partial class Lineas
 
         @code {
             private static readonly string[] Months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-            private static readonly double[] Values = [1000, 1500, 1250, 1010, 1045, 2000, 1200, 1330, 1000, 1200, 1410, 1200];
+            private static readonly double[] Values = [930, 1080, 1220, 1170, 1390, 1540, 1610, 1280, 1460, 1720, 1850, 1980];
 
             private readonly EChartOptions _basic = new()
             {
@@ -524,7 +523,7 @@ public partial class Lineas
 
         @code {
             private static readonly string[] Months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-            private static readonly double[] Values = [1020, 1160, 1300, 958, 1240, 1020, 1409, 1200, 1051, 1120, 1240, 1054];
+            private static readonly double[] Values = [840, 910, 1080, 1150, 1320, 1270, 990, 760, 1180, 1390, 1450, 1610];
 
             private readonly EChartOptions _area = new()
             {
@@ -635,7 +634,7 @@ public partial class Lineas
                   "series": [
                     { "type": "line", "name": "Total", "smooth": 0.6, "symbol": "none",
                       "lineStyle": { "color": "var(--p4b-theme-primary, var(--bs-primary))", "width": 5 },
-                      "areaStyle": {}, "data": [100, 300, 450, 300, 250, 750, 650, 550, 200] }
+                      "areaStyle": {}, "data": [120, 260, 410, 340, 280, 690, 610, 520, 230] }
                   ]
                 }
                 """);

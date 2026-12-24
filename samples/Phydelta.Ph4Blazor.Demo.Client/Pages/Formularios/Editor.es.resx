@@ -25,7 +25,7 @@
     <value>Ejemplo</value>
   </data>
   <data name="EjemploSencilloDescripcion" xml:space="preserve">
-    <value>Como en la plantilla de referencia: sin menú ni barra de estado, la barra de deshacer, formato, alineación, listas y enlace, y 50vh de alto.</value>
+    <value>La configuración por defecto: sin menú ni barra de estado, la barra de deshacer, formato, alineación, listas y enlace, y 50vh de alto.</value>
   </data>
   <data name="AriaContenido" xml:space="preserve">
     <value>Contenido</value>

@@ -19,7 +19,7 @@
     <value>Tablas</value>
   </data>
   <data name="Introduccion" xml:space="preserve">
-    <value>&lt;code&gt;Table&lt;/code&gt; y &lt;code&gt;DataTable&amp;lt;TItem&amp;gt;&lt;/code&gt; sustituyen a List.js y a los scripts de selección múltiple y de tabla Ajax. Cada página reproduce los ejemplos de tablas de la plantilla de referencia. Guía en &lt;code&gt;docs/tables.md&lt;/code&gt;.</value>
+    <value>&lt;code&gt;Table&lt;/code&gt; y &lt;code&gt;DataTable&amp;lt;TItem&amp;gt;&lt;/code&gt; sustituyen a List.js y a los scripts de selección múltiple y de tabla Ajax. Guía en &lt;code&gt;docs/tables.md&lt;/code&gt;.</value>
   </data>
   <data name="TablasBasicas" xml:space="preserve">
     <value>&lt;a href="tablas/basicas"&gt;Tablas básicas&lt;/a&gt;: &lt;code&gt;Table&lt;/code&gt; con variantes, filas alternas, hover, bordes, compactas y responsive (Static SSR).</value>

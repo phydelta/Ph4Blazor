@@ -37,7 +37,7 @@
     <value>Shell and navigation</value>
   </data>
   <data name="DescripcionLayout" xml:space="preserve">
-    <value>It reproduces the structure of the reference template: &lt;code&gt;&amp;lt;main class="main" id="top"&amp;gt;&lt;/code&gt; with the side menu, the top navbar and the content area (&lt;code&gt;.content&lt;/code&gt;) with the page and the footer. It composes the navbars according to the theme's menu position (&lt;code&gt;ThemeSettings.NavbarPosition&lt;/code&gt;, the cookie in Static SSR): the side one only in &lt;em&gt;vertical&lt;/em&gt; and &lt;em&gt;combo&lt;/em&gt;. It cascades a &lt;code&gt;Ph4LayoutContext&lt;/code&gt; with the position, the menu and the active route.</value>
+    <value>The structure of the page: &lt;code&gt;&amp;lt;main class="main" id="top"&amp;gt;&lt;/code&gt; with the side menu, the top navbar and the content area (&lt;code&gt;.content&lt;/code&gt;) with the page and the footer. It composes the navbars according to the theme's menu position (&lt;code&gt;ThemeSettings.NavbarPosition&lt;/code&gt;, the cookie in Static SSR): the side one only in &lt;em&gt;vertical&lt;/em&gt; and &lt;em&gt;combo&lt;/em&gt;. It cascades a &lt;code&gt;Ph4LayoutContext&lt;/code&gt; with the position, the menu and the active route.</value>
   </data>
   <data name="PosicionDelMenuTema" xml:space="preserve">
     <value>Menu position (theme)</value>

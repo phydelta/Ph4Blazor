@@ -1,9 +1,9 @@
 @page "/graficos/velas"
 @inject IStringLocalizer<Velas> Localizador
 
-@* Candlestick charts (#34): ports the candlestick charts of the reference template (the basic and the mixed one). The dates
-   of dayjs/getPastDates are computed in C# with fixed dates. Without @rendermode: the mode is chosen by the selector of the
-   header. *@
+@* Candlestick charts (#34): a basic and a mixed one, with the series of the public Apache ECharts examples
+   (candlestick-sh and stock-DJI, Apache-2.0). The dates are computed in C# with fixed dates. Without @rendermode:
+   the mode is chosen by the header selector. *@
 
 <PageTitle>@T["TituloDelDocumento"]</PageTitle>
 
@@ -274,7 +274,7 @@
         return opciones;
     }
 
-    // calculateMA of the original example: average of the closes of the last "dias" days ("-" while there is no
+    // calculateMA of the ECharts example: average of the closes of the last "dias" days ("-" while there is no
     // enough data).
     private static JsonArray MediaMovil(int dias, double[][] sesiones)
     {

@@ -10,8 +10,8 @@ public class LeafletMapTests : Ph4BlazorTestContext
 {
     private static readonly MapMarker[] Marcadores =
     [
-        new("york", new LatLng(53.958332, -1.080278)) { Title = "Diana Meyer", Popup = "Slude Strand 27" },
-        new("leeds", new LatLng(53.8008, -1.5491)) { Title = "Anke Schroder", Popup = "Industrivej 54" },
+        new("york", new LatLng(53.96, -1.08)) { Title = "Alba Moreno", Popup = "Calle de la Prueba 1" },
+        new("leeds", new LatLng(53.8008, -1.5491)) { Title = "Bruno Salas", Popup = "Calle de la Prueba 2" },
     ];
 
     private LeafletJs ConfigurarJs(ColorScheme esquema = ColorScheme.Light, bool sistemaOscuro = false) =>
@@ -92,7 +92,7 @@ public class LeafletMapTests : Ph4BlazorTestContext
         var huecos = cut.FindAll("div[hidden] > [data-p4b-popup]");
         Assert.Equal(["york", "leeds"], huecos.Select(h => h.GetAttribute("data-p4b-popup")));
         Assert.All(huecos, h => Assert.Single(h.Children));
-        Assert.Equal("Diana Meyer", huecos[0].QuerySelector("h6")!.TextContent);
+        Assert.Equal("Alba Moreno", huecos[0].QuerySelector("h6")!.TextContent);
     }
 
     [Fact]
@@ -128,12 +128,12 @@ public class LeafletMapTests : Ph4BlazorTestContext
             .Add(x => x.Class, "h-100")
             .Add(x => x.Markers, Marcadores)
             .Add(x => x.PopupTemplate, m => $"<b>{m.Title}</b>")
-            .Add(x => x.StaticContent, "<address>Slude Strand 27</address>"));
+            .Add(x => x.StaticContent, "<address>Calle de la Prueba 1</address>"));
 
         var region = cut.Find("[role=region]");
         region.ShouldHaveClasses("p4b-leaflet-map", "p4b-leaflet-map-static", "d-flex", "h-100").ShouldHaveNoDuplicateClasses()
             .ShouldHaveAria("label", "Mapa");
-        Assert.Equal("Slude Strand 27", region.QuerySelector("address")!.TextContent);
+        Assert.Equal("Calle de la Prueba 1", region.QuerySelector("address")!.TextContent);
         Assert.Empty(cut.FindAll("div[hidden]"));
         Assert.Empty(cut.FindAll("button, a, [tabindex]"));
         Assert.Empty(JSInterop.Invocations);
@@ -230,9 +230,9 @@ public class LeafletMapTests : Ph4BlazorTestContext
         var datos = (Dictionary<string, object?>[])js.OpcionesDeCreate["markers"]!;
         Assert.Equal(2, datos.Length);
         Assert.Equal("york", datos[0]["id"]);
-        Assert.Equal(53.958332, datos[0]["latitude"]);
-        Assert.Equal("Diana Meyer", datos[0]["title"]);
-        Assert.Equal("Slude Strand 27", datos[0]["popup"]);
+        Assert.Equal(53.96, datos[0]["latitude"]);
+        Assert.Equal("Alba Moreno", datos[0]["title"]);
+        Assert.Equal("Calle de la Prueba 1", datos[0]["popup"]);
         Assert.Equal(false, datos[0]["template"]);
         Assert.False(datos[0].ContainsKey("data"));
     }

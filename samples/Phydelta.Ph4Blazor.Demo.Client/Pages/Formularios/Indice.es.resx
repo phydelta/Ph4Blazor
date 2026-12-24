@@ -19,7 +19,7 @@
     <value>Formularios</value>
   </data>
   <data name="Introduccion" xml:space="preserve">
-    <value>Controles del tema sobre los &lt;code&gt;Input*&lt;/code&gt; de Blazor y validación con las clases del tema. Cada página reproduce los ejemplos de formularios de la plantilla de referencia. Todos los formularios funcionan en Static SSR (se envían con un POST y los errores vienen en la respuesta) y con interactividad (se validan al cambiar cada campo). Guía en &lt;code&gt;docs/forms.md&lt;/code&gt;.</value>
+    <value>Controles del tema sobre los &lt;code&gt;Input*&lt;/code&gt; de Blazor y validación con las clases del tema. Cada página muestra ejemplos de un tipo de control. Todos los formularios funcionan en Static SSR (se envían con un POST y los errores vienen en la respuesta) y con interactividad (se validan al cambiar cada campo). Guía en &lt;code&gt;docs/forms.md&lt;/code&gt;.</value>
   </data>
   <data name="Controles" xml:space="preserve">
     <value>Controles</value>

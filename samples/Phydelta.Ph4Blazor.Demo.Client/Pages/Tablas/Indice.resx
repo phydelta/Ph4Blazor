@@ -19,7 +19,7 @@
     <value>Tables</value>
   </data>
   <data name="Introduccion" xml:space="preserve">
-    <value>&lt;code&gt;Table&lt;/code&gt; and &lt;code&gt;DataTable&amp;lt;TItem&amp;gt;&lt;/code&gt; replace List.js and the multiple-selection and Ajax table scripts. Each page reproduces the table examples of the reference template. Guide in &lt;code&gt;docs/tables.md&lt;/code&gt;.</value>
+    <value>&lt;code&gt;Table&lt;/code&gt; and &lt;code&gt;DataTable&amp;lt;TItem&amp;gt;&lt;/code&gt; replace List.js and the multiple-selection and Ajax table scripts. Guide in &lt;code&gt;docs/tables.md&lt;/code&gt;.</value>
   </data>
   <data name="TablasBasicas" xml:space="preserve">
     <value>&lt;a href="tablas/basicas"&gt;Basic tables&lt;/a&gt;: &lt;code&gt;Table&lt;/code&gt; with variants, striped rows, hover, borders, compact and responsive (Static SSR).</value>

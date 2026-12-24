@@ -6,7 +6,7 @@ using Phydelta.Ph4Blazor.Icons;
 namespace Phydelta.Ph4Blazor.Demo.Client.Layout;
 
 /// <summary>
-/// Sample data for the top bar widgets (#28), the same as the top bar of the reference template
+/// Sample data for the top bar widgets (#28)
 /// (notifications, applications and user menu), and the demo's search, which looks through the pages
 /// of the menu.
 /// </summary>
@@ -62,7 +62,7 @@ public static class DemoBarraSuperior
     private static DateTimeOffset Momento(int dia, int hora, int minuto) => new(2021, 8, dia, hora, minuto, 0, TimeSpan.FromHours(2));
 
     /// <summary>
-    /// Applications of the <i>app launcher</i> (the reference template's ones, with Feather icons instead of
+    /// Applications of the <i>app launcher</i> (with Feather icons instead of
     /// logos). The titles that start with <c>App</c> are keys of <see cref="TextosDeLaBarraSuperior"/>: they are
     /// painted with <see cref="Traducir(IEnumerable{AppLauncherItem}, TextosLocales)"/>.
     /// </summary>

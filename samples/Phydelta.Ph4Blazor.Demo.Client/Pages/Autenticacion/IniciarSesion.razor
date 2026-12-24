@@ -5,8 +5,8 @@
 @inject NavigationManager Navigation
 @inject IStringLocalizer<IniciarSesion> Localizador
 
-@* sign-in.pug (#30). En Static SSR es un formulario HTML normal: [SupplyParameterFromForm] rellena Input al enviarlo
-   y SignInForm llama a OnValidSubmit en la misma petición POST. La demo no tiene lógica de autenticación. *@
+@* Sign-in (#30). In Static SSR it is a normal HTML form: [SupplyParameterFromForm] fills Input when it is sent
+   and SignInForm calls OnValidSubmit in the same POST request. The demo has no authentication logic. *@
 <PageTitle>@T["TituloDelDocumento"]</PageTitle>
 
 <SignInForm Model="Input" OnValidSubmit="Enviar" Message="@Mensaje" MessageColor="Color.Success"

@@ -151,7 +151,7 @@ public sealed class DatosDeFechas
     public DateOnly? Pequena { get; set; }
 }
 
-/// <summary>Validation of the date picker: the fields are required (as in the original example).</summary>
+/// <summary>Validation of the date picker: the fields are required.</summary>
 public sealed class FechasObligatorias
 {
     [Required(ErrorMessageResourceType = typeof(MensajesDeValidacion), ErrorMessageResourceName = nameof(MensajesDeValidacion.CampoObligatorio))]

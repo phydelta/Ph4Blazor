@@ -1,8 +1,8 @@
 @page "/graficos/mapas-de-calor"
 @inject IStringLocalizer<MapasDeCalor> Localizador
 
-@* Heatmaps (#34): ports the heatmaps of the reference template (the basic one and the single-series one). The
-   random values from getRandomNumber come from a Random with a fixed seed. Without
+@* Heatmaps (#34): a basic one and a single-series one. The
+   random values come from a Random with a fixed seed. Without
    @rendermode: the mode is chosen by the header selector. *@
 
 <PageTitle>@T["TituloDelDocumento"]</PageTitle>
@@ -78,7 +78,7 @@
     private EChartOptions Basico() => new()
     {
         Tooltip = new() { Position = "top" },
-        Grid = new() { Right = "5", Left = "5", Top = "5", Bottom = "60", ContainLabel = true }, // Original example: 15 %; with 60 px the scale does not cover the hours
+        Grid = new() { Right = "5", Left = "5", Top = "5", Bottom = "60", ContainLabel = true }, // With 60 px the scale does not cover the hours
         XAxis = [Eje(Horas, abreviar: false, marcas: true)],
         YAxis = [Eje(Dias, abreviar: true, marcas: true)],
         Series =

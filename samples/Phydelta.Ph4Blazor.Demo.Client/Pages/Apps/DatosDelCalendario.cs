@@ -38,7 +38,7 @@ public sealed class AltaDeEvento
 }
 
 /// <summary>
-/// Sample events of the reference template, relative to the current month. The texts are keys of the resources of
+/// Sample events invented for the demo, relative to the current month. The texts are keys of the resources of
 /// <c>Calendario</c> (ADR-018): they are translated when created, with the <see cref="TextosLocales"/> of the page.
 /// </summary>
 public static class DatosDelCalendario
@@ -69,22 +69,22 @@ public static class DatosDelCalendario
         {
             new EventoDeDemo
             {
-                Id = "boot-camp",
-                Title = t["BootCamp"],
+                Id = "taller",
+                Title = t["TallerDeBlazor"],
                 Start = Dia(1, 10),
                 End = Dia(3, 16),
                 Color = Color.Success,
-                Descripcion = t["BootCampDescripcion"],
-                Lugar = t["BostonLugar"],
-                Organizador = "Boston Harbor Now",
+                Descripcion = t["TallerDeBlazorDescripcion"],
+                Lugar = t["AulaDeFormacion"],
+                Organizador = t["EquipoDeFormacion"],
             },
             new EventoDeDemo
             {
-                Title = "Crain's New York Business",
+                Title = t["Boletin"],
                 Start = Dia(11),
                 AllDay = true,
                 Color = Color.Primary,
-                Descripcion = t["CrainsDescripcion"],
+                Descripcion = t["BoletinDescripcion"],
             },
             new EventoDeDemo
             {
@@ -102,12 +102,12 @@ public static class DatosDelCalendario
             new EventoDeDemo { Title = t["Cena"], Start = hoyConHora.AddHours(22), Color = Color.Success, Descripcion = t["CenaDescripcion"] },
             new EventoDeDemo
             {
-                Title = t["IctExpo", hoy.Year],
+                Title = t["FeriaDeComponentes", hoy.Year],
                 Start = Dia(16),
                 End = Dia(19),
                 AllDay = true,
                 Color = Color.Warning,
-                Descripcion = t["IctExpoDescripcion", hoy.Year],
+                Descripcion = t["FeriaDeComponentesDescripcion", hoy.Year],
             },
             new EventoDeDemo
             {
@@ -118,10 +118,10 @@ public static class DatosDelCalendario
             },
             new EventoDeDemo
             {
-                Title = t["Concurso"],
+                Title = t["DemoParaCliente"],
                 Start = Dia(14, 10),
                 Color = Color.Info,
-                Descripcion = t["ConcursoPeaceXDescripcion"],
+                Descripcion = t["DemoParaClienteDescripcion"],
             },
             new EventoDeDemo
             {
@@ -134,11 +134,11 @@ public static class DatosDelCalendario
             },
             new EventoDeDemo
             {
-                Title = t["Competicion"],
+                Title = t["EntregaDeVersion"],
                 Start = Dia(26),
                 AllDay = true,
                 Color = Color.Danger,
-                Descripcion = t["CompeticionDescripcion"],
+                Descripcion = t["EntregaDeVersionDescripcion"],
             },
             new EventoDeDemo
             {
@@ -150,12 +150,12 @@ public static class DatosDelCalendario
             },
             new EventoDeDemo
             {
-                Title = t["PremioDeEscritura"],
+                Title = t["DiaDeLaDocumentacion"],
                 Start = Dia(10, 0, mes.AddMonths(-1)),
                 AllDay = true,
                 Color = Color.Primary,
                 Url = "https://fullcalendar.io/docs",
-                Descripcion = t["PremioDeEscrituraDescripcion"],
+                Descripcion = t["DiaDeLaDocumentacionDescripcion"],
             },
         };
         return eventos;

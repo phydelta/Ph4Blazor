@@ -1,7 +1,7 @@
 @page "/graficos/tartas"
 @inject IStringLocalizer<Tartas> Localizador
 
-@* Pie charts (#34): the pie examples of the reference template, in the same order and with their options.
+@* Pie charts (#34): pie examples, based on the public Apache ECharts examples (Apache-2.0).
    Responsive sizes (responsiveOptions depending on the window width) are fixed at the desktop ones. Without
    @rendermode: the mode is chosen by the header selector. *@
 
@@ -206,15 +206,15 @@
         serie["label"]![margen] = valor;
         serie["data"] = EChartData.From(
         [
-            Porcion(T["PlanInicial"], 850, ChartColors.WithAlpha("primary", 0.5)),
-            Porcion(T["PlanInicialPro"], 750, ChartColors.Danger),
-            Porcion(T["PlanBasico"], 457, ChartColors.Primary),
-            Porcion(T["PlanOptimo"], 654, ChartColors.Secondary),
-            Porcion(T["PlanEmpresa"], 447, ChartColors.Warning),
-            Porcion(T["PlanClasicoAmpliado"], 682, ChartColors.WithAlpha("warning", 0.8)),
-            Porcion(T["PlanPremium"], 471, ChartColors.Success),
-            Porcion(T["PlanPlatino"], 524, ChartColors.Info),
-            Porcion(T["PlanPlatinoPro"], 200, ChartColors.WithAlpha("primary", 0.5)),
+            Porcion(T["PlanInicial"], 790, ChartColors.WithAlpha("primary", 0.5)),
+            Porcion(T["PlanInicialPro"], 680, ChartColors.Danger),
+            Porcion(T["PlanBasico"], 520, ChartColors.Primary),
+            Porcion(T["PlanOptimo"], 610, ChartColors.Secondary),
+            Porcion(T["PlanEmpresa"], 390, ChartColors.Warning),
+            Porcion(T["PlanClasicoAmpliado"], 570, ChartColors.WithAlpha("warning", 0.8)),
+            Porcion(T["PlanPremium"], 430, ChartColors.Success),
+            Porcion(T["PlanPlatino"], 360, ChartColors.Info),
+            Porcion(T["PlanPlatinoPro"], 240, ChartColors.WithAlpha("primary", 0.5)),
         ]);
         return opciones;
     }

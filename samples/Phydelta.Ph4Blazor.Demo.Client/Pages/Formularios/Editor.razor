@@ -3,7 +3,7 @@
 @using Phydelta.Ph4Blazor.Integrations.Editor
 @inject IStringLocalizer<Editor> Localizador
 
-@* TinyMCE with the options of the reference template, plus validation, the configurable toolbar and the read-only
+@* TinyMCE without menu or status bar, plus validation, the configurable toolbar and the read-only
    mode of issue #35. Without @rendermode: the mode is chosen by the header selector (App.razor). In Static SSR each
    editor is a <textarea> with the HTML that is sent with the form. TinyMCE is in
    Phydelta.Ph4Blazor.Demo/wwwroot/lib/tinymce (no CDN). *@
