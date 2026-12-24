@@ -583,6 +583,23 @@
         cut.WaitForAssertion(() => Assert.Equal("1 a 11 de 11 elementos", cut.Find("p[role=status]").TextContent.Trim()));
     }
 
+#if NET11_0_OR_GREATER
+    // ItemComparer only exists in .NET 11 (#12): the rows are identified by ItemKey, like the selection.
+    [Fact]
+    public void Virtualize_ItemComparer_IdentifiesRowsByItemKey()
+    {
+        var cut = Render(@<DataTable Items="PersonaDePrueba.Lista()" Virtualize="true" ItemSize="37" ItemKey="p => p.Id">
+                           <PropertyColumn Property="p => p.Nombre" />
+                         </DataTable>);
+
+        var comparador = cut.FindComponent<Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<PersonaDePrueba>>().Instance.ItemComparer;
+
+        Assert.NotNull(comparador);
+        Assert.True(comparador.Equals(new(1, "Anna", "a@example.com", 18), new(1, "Otra", "b@example.com", 40)));
+        Assert.False(comparador.Equals(new(1, "Anna", "a@example.com", 18), new(2, "Anna", "a@example.com", 18)));
+    }
+#endif
+
     // ---------------------------------------------------------------------------------------------------
     // CSP and theme
     // ---------------------------------------------------------------------------------------------------

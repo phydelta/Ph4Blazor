@@ -13,7 +13,10 @@ public sealed partial class ObsoleteAliasesTests
         typeof(Ph4ComponentBase), typeof(global::Phydelta.Ph4Blazor.Charts.EChart), typeof(global::Phydelta.Ph4Blazor.Icons.Icon),
         typeof(Integrations.Calendar.EventCalendar), typeof(Integrations.CodeEditor.CodeEditor),
         typeof(Integrations.Diagrams.MermaidDiagram), typeof(Integrations.Editor.TinyMceEditor),
-        typeof(Integrations.Maps.LeafletMap), typeof(Integrations.QuickGrid.ThemedQuickGrid<>),
+        typeof(Integrations.Maps.LeafletMap),
+#if NET11_0_OR_GREATER
+        typeof(Integrations.QuickGrid.ThemedQuickGrid<>),
+#endif
         typeof(global::Phydelta.Ph4Blazor.Themes.Bootstrap.BootstrapThemeOptions),
     }.Select(t => t.Assembly).ToArray();
 

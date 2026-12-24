@@ -25,7 +25,7 @@
     <value>Requisitos</value>
   </data>
   <data name="RequisitoNet" xml:space="preserve">
-    <value>SDK de &lt;strong&gt;.NET 11&lt;/strong&gt;.</value>
+    <value>SDK de &lt;strong&gt;.NET 10&lt;/strong&gt; (LTS) o &lt;strong&gt;.NET 11&lt;/strong&gt;.</value>
   </data>
   <data name="RequisitoProyecto" xml:space="preserve">
     <value>Una &lt;strong&gt;Blazor Web App&lt;/strong&gt; (Static SSR, Server, WebAssembly o Auto) o una aplicación Blazor WebAssembly independiente.</value>
@@ -61,7 +61,7 @@
     <value>Gráficos con Apache ECharts (&lt;code&gt;EChart&lt;/code&gt;).</value>
   </data>
   <data name="PaqueteQuickGrid" xml:space="preserve">
-    <value>&lt;code&gt;QuickGrid&lt;/code&gt; de Microsoft con el aspecto del tema; orden y página en la URL, también en Static SSR.</value>
+    <value>&lt;code&gt;QuickGrid&lt;/code&gt; de Microsoft con el aspecto del tema; orden y página en la URL, también en Static SSR. Solo .NET 11.</value>
   </data>
   <data name="PaqueteEditorDeCodigo" xml:space="preserve">
     <value>&lt;code&gt;CodeEditor&lt;/code&gt;: CodeMirror 6 con resaltado, sugerencias desde C# y diagnósticos.</value>

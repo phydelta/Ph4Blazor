@@ -13,9 +13,9 @@ namespace Phydelta.Ph4Blazor;
 /// </summary>
 /// <remarks>
 /// The <see cref="EditContext"/> notifies subscribers in the order they subscribed, which is the render order of the
-/// siblings. In a synchronous validation (<c>Validate</c>) the validator validates inside the notification. Since
-/// .NET 11, <see cref="EditForm"/> (also in the Static SSR POST) uses <see cref="EditContext.ValidateAsync"/>: the
-/// validator only registers its work (<see cref="ValidationRequestedEventArgs.AddAsyncValidator"/>), and the
+/// siblings. In a synchronous validation (<c>Validate</c>, the only one in .NET 10) the validator validates inside the
+/// notification. Since .NET 11, <see cref="EditForm"/> (also in the Static SSR POST) uses <c>ValidateAsync</c>: the
+/// validator only registers its work (<c>ValidationRequestedEventArgs.AddAsyncValidator</c>), and the
 /// <see cref="EditContext"/> starts it after the notifications, in registration order. That is why each scope also
 /// registers a synchronous step: the one before starts before the validator (which keeps the culture when it starts),
 /// and the one after removes it.
@@ -50,6 +50,7 @@ internal sealed class ValidationCultureScope : ComponentBase, IDisposable
     private void OnValidationRequested(object? sender, ValidationRequestedEventArgs e)
     {
         Apply();
+#if NET11_0_OR_GREATER
         try
         {
             // Not async: the AsyncLocal change still applies in ValidateAsync for the validators registered later.
@@ -63,6 +64,7 @@ internal sealed class ValidationCultureScope : ComponentBase, IDisposable
         {
             // Synchronous validation (Validate, obsolete in .NET 11): they already validate within the notice.
         }
+#endif
     }
 
     private void OnFieldChanged(object? sender, FieldChangedEventArgs e) => Apply();

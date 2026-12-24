@@ -51,7 +51,9 @@ public abstract partial class AuthFormBase<TModel>
         builder.OpenComponent<ValidationCultureScope>(0);
         builder.CloseComponent();
         builder.OpenComponent<DataAnnotationsValidator>(1);
+#if NET11_0_OR_GREATER
         builder.AddComponentParameter(2, nameof(DataAnnotationsValidator.DisableClientValidation), true);
+#endif
         builder.CloseComponent();
         builder.OpenComponent<ValidationCultureScope>(3);
         builder.AddComponentParameter(4, nameof(ValidationCultureScope.End), true);

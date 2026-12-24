@@ -22,7 +22,8 @@ commits and pull requests are written in English.
 It runs on every pull request and on every push to `main`, on `ubuntu-latest` inside
 `mcr.microsoft.com/dotnet/sdk:11.0-alpine`:
 
-1. `ci/comprobar-marca.sh`: the ADR-022 naming rule.
+1. `ci/comprobar-marca.sh`: the ADR-022 naming rule. `ci/instalar-runtime-net10.sh`: the .NET 10
+   runtime for the tests.
 2. `dotnet restore` / `build -c Release` (warnings are errors, `Directory.Build.props`).
 3. `dotnet test` (Microsoft.Testing.Platform) with `.trx` results and coverlet Cobertura coverage
    (artifact `test-results`, folder `TestResults/`).
@@ -46,9 +47,19 @@ Steps 2–4 live in `ci/build-y-test.sh`, which can be run locally (`sh ci/build
 - **Secret scanning** with push protection, and private vulnerability reporting ([SECURITY.md](../SECURITY.md)).
 - `.github/CODEOWNERS` requests the maintainer's review on the pull requests opened by others.
 
+## Target frameworks
+
+- The packages target **`net10.0` (LTS) and `net11.0`** (`src/Directory.Build.props`, #12), and
+  `tests/Phydelta.Ph4Blazor.Tests` runs on both. `Integrations.QuickGrid` only targets `net11.0`, like the demo and its
+  tests. Everything is built with the .NET 11 SDK.
+- API that only exists in .NET 11 goes inside `#if NET11_0_OR_GREATER`. The compiler finds the uses in C#, but **not the
+  component parameters in Razor markup**: one that does not exist in .NET 10 compiles and fails at run time (see
+  `VirtualizeParameters` in `DataTable`).
+- The ASP.NET Core versions are set per target framework in `Directory.Packages.props`.
+
 ## Tests
 
-- `tests/Phydelta.Ph4Blazor.Tests`: **xUnit v3 + bUnit**. The tests run on **Microsoft.Testing.Platform**
+- `tests/Phydelta.Ph4Blazor.Tests`: **xUnit v3 + bUnit**, on .NET 10 and .NET 11 (only one: `-f net10.0`). The tests run on **Microsoft.Testing.Platform**
   (`global.json` → `"test": { "runner": "Microsoft.Testing.Platform" }`): `dotnet test` or
   `dotnet run --project tests/Phydelta.Ph4Blazor.Tests`. Local coverage:
   `dotnet test --coverlet --coverlet-output-format cobertura`.

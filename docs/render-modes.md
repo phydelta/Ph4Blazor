@@ -1,9 +1,19 @@
 # Render modes
 
-How Ph4Blazor components behave in each Blazor render mode (.NET 11) and how to verify it. The background decision is in [ADR-002](decisions/ADR-002-render-modes.md); the audit is in issue #60.
+How Ph4Blazor components behave in each Blazor render mode and how to verify it. The background decision is in [ADR-002](decisions/ADR-002-render-modes.md); the audit is in issue #60.
 
 References: [Render modes](https://learn.microsoft.com/aspnet/core/blazor/components/render-modes?view=aspnetcore-11.0)
 and [Prerender](https://learn.microsoft.com/aspnet/core/blazor/components/prerender?view=aspnetcore-11.0).
+
+## .NET versions
+
+The behavior is the same on .NET 10 and .NET 11 (#12), with these differences:
+
+- `Integrations.QuickGrid` (`ThemedQuickGrid`, `ThemedPaginator`…) only supports .NET 11.
+- The authentication forms validate with `EditContext.Validate` on .NET 10 and with `ValidateAsync` on .NET 11, also in
+  the Static SSR POST. The result is the same: messages in the culture of the `Ph4Culture`.
+- `DataTable` with `Virtualize` identifies the rows by `ItemKey` for `Virtualize.ItemComparer` only on .NET 11: .NET 10
+  does not have that parameter.
 
 ## Summary
 

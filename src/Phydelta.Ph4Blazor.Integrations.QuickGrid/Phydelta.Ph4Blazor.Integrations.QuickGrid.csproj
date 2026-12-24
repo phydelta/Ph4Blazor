@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
 
   <PropertyGroup>
+    <!-- Only .NET 11 (#12): its API exposes QuickGrid features that .NET 10 does not have (sorting and paging in the URL). -->
+    <TargetFrameworks>net11.0</TargetFrameworks>
     <Description>Optional Ph4Blazor integration with QuickGrid (Microsoft.AspNetCore.Components.QuickGrid): QuickGrid and Paginator with the look of the theme.</Description>
     <PackageTags>$(PackageTags);quickgrid;datagrid;table</PackageTags>
   </PropertyGroup>
