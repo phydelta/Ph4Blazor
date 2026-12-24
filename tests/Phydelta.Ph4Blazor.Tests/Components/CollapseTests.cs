@@ -1,5 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
-
 namespace Phydelta.Ph4Blazor.Tests.Components;
 
 public class CollapseTests : Ph4BlazorTestContext
@@ -62,16 +60,6 @@ public class CollapseTests : Ph4BlazorTestContext
         div.ShouldHaveClasses("collapse", "show", "multi-collapse").ShouldHaveNoDuplicateClasses();
         Assert.Equal("color: red", div.GetAttribute("style"));
         Assert.Equal("1", div.GetAttribute("data-prueba"));
-    }
-
-    [Fact]
-    public void Render_PhoenixTheme_UsesSameClasses()
-    {
-        Services.AddPh4Blazor().AddPhoenixTheme();
-
-        var cut = Render<Collapse>(p => p.Add(c => c.Expanded, true).Add(c => c.Horizontal, true));
-
-        cut.Find("div").ShouldHaveClasses("collapse", "collapse-horizontal", "show");
     }
 
     [Fact]

@@ -17,7 +17,7 @@ public class AppLauncherTests : Ph4BlazorTestContext
 
     private static IElement Toggle(IRenderedComponent<AppLauncher> cut) => cut.Find(".dropdown > .nav-link");
 
-    private static IElement Menu(IRenderedComponent<AppLauncher> cut) => cut.Find(".dropdown-nine-dots");
+    private static IElement Menu(IRenderedComponent<AppLauncher> cut) => cut.Find(".p4b-app-launcher-menu");
 
     [Fact]
     public void Render_WithApps_RendersNineDotsAndClosedGrid()
@@ -29,8 +29,8 @@ public class AppLauncherTests : Ph4BlazorTestContext
         Assert.Equal("16", toggle.QuerySelector("svg")!.GetAttribute("width"));
         var menu = Menu(cut);
         menu.ShouldHaveRole("dialog").ShouldHaveAria("label", "Aplicaciones").ShouldNotHaveClasses("show");
-        cut.Find(".dropdown-nine-dots .card.bg-body-emphasis .card-body.p4b-dropdown-scroll");
-        Assert.Equal(4, cut.FindAll(".dropdown-nine-dots .row > div > a").Count);
+        cut.Find(".p4b-app-launcher-menu .card.bg-body-emphasis .card-body.p4b-dropdown-scroll");
+        Assert.Equal(4, cut.FindAll(".p4b-app-launcher-menu .row > div > a").Count);
         Assert.Empty(JSInterop.Invocations);
     }
 
@@ -39,7 +39,7 @@ public class AppLauncherTests : Ph4BlazorTestContext
     {
         var cut = Render<AppLauncher>(p => p.Add(c => c.Items, Apps));
 
-        var enlaces = cut.FindAll(".dropdown-nine-dots .row > div > a");
+        var enlaces = cut.FindAll(".p4b-app-launcher-menu .row > div > a");
         Assert.Equal("/correo", enlaces[0].GetAttribute("href"));
         var img = enlaces[0].QuerySelector("img")!;
         Assert.Equal("/img/correo.webp", img.GetAttribute("src"));
@@ -60,8 +60,8 @@ public class AppLauncherTests : Ph4BlazorTestContext
             .Add(c => c.Items, Apps)
             .Add(c => c.ChildContent, (RenderFragment)(b => b.AddMarkupContent(0, "<p id=\"propio\">Mis apps</p>"))));
 
-        cut.Find(".dropdown-nine-dots #propio");
-        Assert.Empty(cut.FindAll(".dropdown-nine-dots .row"));
+        cut.Find(".p4b-app-launcher-menu #propio");
+        Assert.Empty(cut.FindAll(".p4b-app-launcher-menu .row"));
     }
 
     [Fact]

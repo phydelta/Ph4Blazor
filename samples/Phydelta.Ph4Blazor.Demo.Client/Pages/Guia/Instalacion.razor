@@ -38,10 +38,6 @@
   </tbody>
 </Table>
 
-<h2 class="h4 mt-5">@T["TemaPhoenix"]</h2>
-<p>@T.Html("TemaPhoenixDescripcion")</p>
-<BloqueDeCodigo Codigo="@CodigoTemaPhoenix" />
-
 <h2 class="h4 mt-5">@T["Siguiente"]</h2>
 <p>@T.Html("SiguienteDescripcion")</p>
 
@@ -55,7 +51,6 @@
     [
         ("Phydelta.Ph4Blazor", "PaqueteNucleo"),
         ("Phydelta.Ph4Blazor.Themes.Bootstrap", "PaqueteBootstrap"),
-        ("Phydelta.Ph4Blazor.Themes.Phoenix", "PaqueteTemaPhoenix"),
         ("Phydelta.Ph4Blazor.Icons", "PaqueteIconos"),
         ("Phydelta.Ph4Blazor.Charts", "PaqueteGraficos"),
         ("Phydelta.Ph4Blazor.Integrations.QuickGrid", "PaqueteQuickGrid"),
@@ -71,6 +66,4 @@
         dotnet add package Phydelta.Ph4Blazor
         dotnet add package Phydelta.Ph4Blazor.Themes.Bootstrap
         """;
-
-    private const string CodigoTemaPhoenix = "dotnet add package Phydelta.Ph4Blazor.Themes.Phoenix";
 }

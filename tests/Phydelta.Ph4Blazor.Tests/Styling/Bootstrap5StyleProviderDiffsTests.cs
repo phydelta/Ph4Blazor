@@ -1,5 +1,4 @@
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Styling;
 
@@ -67,18 +66,6 @@ public class Bootstrap5StyleProviderDiffsTests
         Assert.Equal("p4b-merge-result", _proveedor.MergeResult());
         Assert.Equal("p4b-merge-result-title fw-semibold", _proveedor.MergeResultTitle());
         Assert.Equal("p4b-merge-result-code", _proveedor.MergeResultCode());
-    }
-
-    [Fact]
-    public void PhoenixStyleProvider_Differences_PhoenixScaleInHeaderAndEmptyMessage()
-    {
-        IStyleProvider phoenix = new PhoenixStyleProvider();
-
-        Assert.Equal("p4b-diff-header-meta fs-9 text-body-tertiary", phoenix.DiffHeaderMeta());
-        Assert.Equal("p4b-diff-empty text-body-tertiary", phoenix.DiffEmpty());
-        Assert.Equal(_proveedor.DiffView(DiffViewMode.Unified, false), phoenix.DiffView(DiffViewMode.Unified, false));
-        Assert.Equal(_proveedor.DiffCode(DiffCellKind.Conflict), phoenix.DiffCode(DiffCellKind.Conflict));
-        Assert.Equal(_proveedor.MergeToolbar(true), phoenix.MergeToolbar(true));
     }
 
     [Fact]

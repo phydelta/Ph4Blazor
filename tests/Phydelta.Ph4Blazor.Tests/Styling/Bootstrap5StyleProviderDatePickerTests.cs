@@ -1,5 +1,4 @@
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Styling;
 
@@ -8,7 +7,6 @@ namespace Phydelta.Ph4Blazor.Tests.Styling;
 public class Bootstrap5StyleProviderDatePickerTests
 {
     private readonly Bootstrap5StyleProvider _proveedor = new();
-    private readonly PhoenixStyleProvider _phoenix = new();
 
     [Fact]
     public void PickerClasses_AreOwnPlusBootstrap()
@@ -57,14 +55,5 @@ public class Bootstrap5StyleProviderDatePickerTests
     public void DateCalendarDay_ByState_OneClassPerState(DateCalendarDayState estado, string esperado)
     {
         Assert.Equal(esperado, _proveedor.DateCalendarDay(estado));
-    }
-
-    [Fact]
-    public void Phoenix_SameClasses_WithThemeLinkButton()
-    {
-        Assert.Equal(_proveedor.DatePicker(), _phoenix.DatePicker());
-        Assert.Equal(_proveedor.DatePickerPopup(), _phoenix.DatePickerPopup());
-        Assert.Equal(_proveedor.DateCalendarDay(DateCalendarDayState.Today), _phoenix.DateCalendarDay(DateCalendarDayState.Today));
-        Assert.Equal("btn btn-link text-primary btn-sm", _phoenix.DatePickerFooterButton());
     }
 }

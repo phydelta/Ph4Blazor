@@ -22,7 +22,7 @@ public class Ph4LayoutTests : Ph4BlazorTestContext
         });
 
     [Fact]
-    public void Render_Default_MainWithNavbarsContentAndFooterInPhoenixOrder()
+    public void Render_Default_MainWithNavbarsContentAndFooterInExpectedOrder()
     {
         var cut = RenderLayout();
 

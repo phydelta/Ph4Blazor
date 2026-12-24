@@ -14,8 +14,7 @@ Thanks for your interest in Ph4Blazor. Issues and pull requests are welcome.
 
 Requirements:
 
-- .NET SDK 11 (see `global.json`);
-- Node.js and npm (the SCSS pipeline of `Phydelta.Ph4Blazor.Themes.Phoenix`).
+- .NET SDK 11 (see `global.json`).
 
 ```sh
 sh ci/build-y-test.sh          # restore, build, test and pack, like CI

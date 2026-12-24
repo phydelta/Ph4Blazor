@@ -1,7 +1,7 @@
 /* Own layout of the page; colors, borders and controls are set by the theme (variables --p4b-theme-*, which declares
    the theme, with --bs-* fallback). */
 section {
-  /* The Phoenix theme gives section the padding of the landing pages (2.5rem top and bottom). */
+  /* No vertical padding of its own, whatever the theme gives to section. */
   padding-bottom: 0;
   padding-top: 0;
   margin-bottom: 2.5rem;

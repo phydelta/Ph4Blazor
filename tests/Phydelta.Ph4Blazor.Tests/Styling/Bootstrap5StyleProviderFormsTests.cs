@@ -1,5 +1,4 @@
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Styling;
 
@@ -8,7 +7,6 @@ namespace Phydelta.Ph4Blazor.Tests.Styling;
 public class Bootstrap5StyleProviderFormsTests
 {
     private readonly Bootstrap5StyleProvider _proveedor = new();
-    private readonly PhoenixStyleProvider _phoenix = new();
 
     [Theory]
     [InlineData(Size.Medium, false, "form-control")]
@@ -18,13 +16,6 @@ public class Bootstrap5StyleProviderFormsTests
     public void FormInput_BySizeAndReadOnly_ReturnsClasses(Size tamano, bool plano, string esperado)
     {
         Assert.Equal(esperado, _proveedor.FormInput(tamano, plano));
-    }
-
-    [Fact]
-    public void FormInput_FlatInPhoenix_WithoutOutline()
-    {
-        Assert.Equal("form-control-plaintext outline-none", _phoenix.FormInput(plaintext: true));
-        Assert.Equal("form-control form-control-sm", _phoenix.FormInput(Size.Small));
     }
 
     [Theory]
@@ -115,11 +106,5 @@ public class Bootstrap5StyleProviderFormsTests
         Assert.Contains("btn", boton);
         Assert.Contains("btn-sm", boton);
         Assert.Contains("px-3", boton);
-    }
-
-    [Fact]
-    public void Quantity_ButtonInPhoenix_IsSecondaryPhoenixButton()
-    {
-        Assert.Equal("btn btn-phoenix-secondary px-3", _phoenix.QuantityButton(Size.Medium));
     }
 }

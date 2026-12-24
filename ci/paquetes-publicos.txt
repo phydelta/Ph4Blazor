@@ -4,7 +4,6 @@ Phydelta.Ph4Blazor
 Phydelta.Ph4Blazor.Icons
 Phydelta.Ph4Blazor.Charts
 Phydelta.Ph4Blazor.Themes.Bootstrap
-Phydelta.Ph4Blazor.Themes.Phoenix
 Phydelta.Ph4Blazor.Integrations.Calendar
 Phydelta.Ph4Blazor.Integrations.CodeEditor
 Phydelta.Ph4Blazor.Integrations.Diagrams

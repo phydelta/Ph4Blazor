@@ -65,14 +65,19 @@ public class LeafletMapTests : Ph4BlazorTestContext
     }
 
     [Fact]
-    public void Render_PhoenixTheme_PhoenixMapBackground()
+    public void Render_DerivedProvider_UsesItsMapClasses()
     {
-        Services.AddSingleton<Phydelta.Ph4Blazor.Styling.IStyleProvider, Phydelta.Ph4Blazor.Themes.Phoenix.PhoenixStyleProvider>();
+        Services.AddSingleton<Phydelta.Ph4Blazor.Styling.IStyleProvider, ProveedorDeMapa>();
         ConfigurarJs();
 
         var cut = Render<LeafletMap>();
 
-        cut.Find("[role=region]").ShouldHaveClasses("p4b-leaflet-map", "bg-body-emphasis");
+        cut.Find("[role=region]").ShouldHaveClasses("p4b-leaflet-map", "bg-custom-map");
+    }
+
+    private sealed class ProveedorDeMapa : Phydelta.Ph4Blazor.Styling.Bootstrap5StyleProvider
+    {
+        public override string LeafletMap() => base.LeafletMap() + " bg-custom-map";
     }
 
     [Fact]
@@ -342,7 +347,7 @@ public class LeafletMapTests : Ph4BlazorTestContext
     // ---------------------------------------------------------------------------------------------------
 
     [Fact]
-    public void Theme_Dark_PhoenixDarkFilter()
+    public void Theme_Dark_AppliesDarkFilter()
     {
         var js = ConfigurarJs(ColorScheme.Dark);
 

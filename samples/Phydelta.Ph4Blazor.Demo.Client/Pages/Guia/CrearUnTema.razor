@@ -1,7 +1,6 @@
 @page "/guia/crear-un-tema"
 @using Phydelta.Ph4Blazor.Styling
 @inject IStyleProvider Styles
-@inject DemoThemeSelection TemaDemo
 @inject IStringLocalizer<CrearUnTema> Localizador
 
 @* Guide (#38): a theme is an IStyleProvider (ADR-001) plus its style sheets. *@
@@ -12,7 +11,7 @@
 <p>@T.Html("Introduccion")</p>
 
 <h2 class="h4 mt-5">@T["ComoFunciona"]</h2>
-<p>@T.Html("ComoFuncionaDescripcion", TemaDemo.Current)</p>
+<p>@T.Html("ComoFuncionaDescripcion")</p>
 <Table Small="true" Responsive="Breakpoint.ExtraSmall">
   <thead>
     <tr>
@@ -60,7 +59,7 @@
 
     private TextosLocales T => new(Localizador, CulturaLocal);
 
-    // What the active theme's provider answers: it changes with the theme selector.
+    // What the active theme's provider answers.
     private IEnumerable<(string Llamada, string Clases)> Llamadas =>
     [
         ("Button(ButtonVariant.Solid, Color.Primary)", Styles.Button(ButtonVariant.Solid, Color.Primary)),

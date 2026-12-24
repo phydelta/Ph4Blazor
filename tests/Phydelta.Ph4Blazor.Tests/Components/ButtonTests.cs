@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace Phydelta.Ph4Blazor.Tests.Components;
 
@@ -28,16 +27,6 @@ public class ButtonTests : Ph4BlazorTestContext
         var cut = Render<Button>(p => p.Add(c => c.Variant, variante).Add(c => c.Color, color).Add(c => c.Size, tamano));
 
         Assert.Equal(esperado, cut.Find("button").GetAttribute("class"));
-    }
-
-    [Fact]
-    public void Render_WithPhoenixTheme_UsesBtnPhoenix()
-    {
-        Services.AddPh4Blazor().AddPhoenixTheme();
-
-        var cut = Render<Button>(p => p.Add(c => c.Variant, ButtonVariant.Neutral).Add(c => c.Color, Color.Secondary));
-
-        cut.Find("button").ShouldHaveClasses("btn", "btn-phoenix-secondary");
     }
 
     [Fact]

@@ -1,6 +1,6 @@
 @inherits Ph4BlazorTestContext
 
-@* DataTable<TItem> (#31): columns, sorting, search, filters, pagination and states (list.js of the Phoenix theme). *@
+@* DataTable<TItem> (#31): columns, sorting, search, filters, pagination and states. *@
 
 @code {
     private readonly List<PersonaDePrueba> _personas = PersonaDePrueba.Lista();
@@ -598,19 +598,29 @@
     }
 
     [Fact]
-    public void Render_PhoenixTheme_PhoenixUtilities()
+    public void Render_DerivedProvider_UsesItsTableClasses()
     {
-        Services.AddPh4Blazor().AddPhoenixTheme();
+        Services.AddPh4Blazor().UseStyleProvider<ProveedorDeTabla>();
 
         var cut = Render(@<DataTable Items="_personas" Selectable="true" ShowViewAll="true">
                            <PropertyColumn Property="p => p.Nombre" />
                          </DataTable>);
 
-        cut.Find("table").ShouldHaveClasses("table", "table-sm", "fs-9", "mb-0");
-        cut.Find("table").ParentElement!.ShouldHaveClasses("table-responsive", "scrollbar");
-        cut.FindAll("thead th")[1].ShouldHaveClasses("align-middle", "white-space-nowrap");
-        cut.Find("thead th").ShouldHaveClasses("p4b-data-table-check", "fs-9", "ps-0");
-        cut.Find("thead .form-check").ShouldHaveClasses("form-check", "mb-0", "fs-8");
-        cut.Find("p[role=status]").ShouldHaveClasses("mb-0", "fs-9");
+        cut.Find("table").ShouldHaveClasses("table", "table-sm", "custom-table", "mb-0");
+        cut.Find("table").ParentElement!.ShouldHaveClasses("table-responsive", "custom-scroll");
+        cut.FindAll("thead th")[1].ShouldHaveClasses("align-middle", "custom-header");
+        cut.Find("thead th").ShouldHaveClasses("p4b-data-table-check", "custom-check-cell", "ps-0");
+        cut.Find("thead .form-check").ShouldHaveClasses("form-check", "mb-0", "custom-check");
+        cut.Find("p[role=status]").ShouldHaveClasses("mb-0", "custom-info");
+    }
+
+    private sealed class ProveedorDeTabla : Bootstrap5StyleProvider
+    {
+        public override string TableResponsive(Breakpoint breakpoint = Breakpoint.ExtraSmall) => base.TableResponsive(breakpoint) + " custom-scroll";
+        public override string DataTableTable() => "custom-table mb-0";
+        public override string DataTableHeaderCell(Alignment alignment = Alignment.Start) => "align-middle custom-header";
+        public override string DataTableCheckCell() => "p4b-data-table-check custom-check-cell ps-0";
+        public override string DataTableCheck() => "form-check mb-0 custom-check";
+        public override string DataTableInfo() => "mb-0 custom-info";
     }
 }

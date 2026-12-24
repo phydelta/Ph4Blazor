@@ -1,5 +1,4 @@
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Styling;
 
@@ -7,7 +6,6 @@ namespace Phydelta.Ph4Blazor.Tests.Styling;
 public class Bootstrap5StyleProviderAdvancedFormsTests
 {
     private readonly Bootstrap5StyleProvider _proveedor = new();
-    private readonly PhoenixStyleProvider _phoenix = new();
 
     [Theory]
     [InlineData(FileDropZoneVariant.List, false, false, "p4b-dropzone p4b-dropzone-list")]
@@ -51,17 +49,6 @@ public class Bootstrap5StyleProviderAdvancedFormsTests
         Assert.Equal("rounded-2 w-100 h-100 object-fit-cover", _proveedor.FileDropZoneImagePreview());
         Assert.Equal("btn border-0 position-absolute top-0 end-0 me-3 z-3 bg-black bg-opacity-50 text-white mt-3 px-3", _proveedor.FileDropZoneImageButton(end: true));
         Assert.Equal("btn border-0 position-absolute top-0 start-0 ms-3 z-3 bg-black bg-opacity-50 text-white mt-3 px-3", _proveedor.FileDropZoneImageButton(end: false));
-    }
-
-    [Fact]
-    public void FileDropZone_InPhoenix_FileUploaderUtilities()
-    {
-        Assert.Contains("border-bottom border-translucent", _phoenix.FileDropZoneFile(FileUploadStatus.Pending), StringComparison.Ordinal);
-        Assert.Equal("mb-0 fs-9 text-body-quaternary lh-1", _phoenix.FileDropZoneFileSize());
-        Assert.Equal("d-block fs-10 text-danger", _phoenix.FileDropZoneError());
-        Assert.Equal("btn btn-link btn-sm text-body-quaternary", _phoenix.FileDropZoneFileButton());
-        Assert.Contains(" z-5 ", _phoenix.FileDropZoneImageButton(end: true), StringComparison.Ordinal);
-        Assert.Equal(_proveedor.FileDropZone(FileDropZoneVariant.Image, true), _phoenix.FileDropZone(FileDropZoneVariant.Image, true));
     }
 
     [Theory]

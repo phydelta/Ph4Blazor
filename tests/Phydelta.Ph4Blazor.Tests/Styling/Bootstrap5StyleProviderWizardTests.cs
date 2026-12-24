@@ -1,5 +1,4 @@
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Styling;
 
@@ -7,10 +6,9 @@ namespace Phydelta.Ph4Blazor.Tests.Styling;
 public class Bootstrap5StyleProviderWizardTests
 {
     private readonly Bootstrap5StyleProvider _proveedor = new();
-    private readonly PhoenixStyleProvider _phoenix = new();
 
     [Fact]
-    public void SimpleClasses_AreWizardPug()
+    public void SimpleClasses_AreExpected()
     {
         Assert.Equal("card theme-wizard", _proveedor.Wizard());
         Assert.Equal("card-header bg-body-highlight pt-3 pb-2 border-bottom-0", _proveedor.WizardHeader());
@@ -76,15 +74,9 @@ public class Bootstrap5StyleProviderWizardTests
     }
 
     [Fact]
-    public void BootstrapWithoutPhoenixUtilities_PhoenixWithWizardPugOnes()
+    public void PagerAndNextButton_ByDefault_PlainBootstrapUtilities()
     {
         Assert.Equal("d-flex list-inline mb-0", _proveedor.WizardPager());
         Assert.Equal("btn btn-primary px-5", _proveedor.WizardNextButton());
-
-        Assert.Equal("d-flex pager wizard list-inline mb-0", _phoenix.WizardPager());
-        Assert.Equal("btn btn-primary px-6 px-sm-6", _phoenix.WizardNextButton());
-        Assert.Equal("nav-item-title fs-9 fs-xl-8", _phoenix.WizardStepTitle(vertical: true, Breakpoint.Medium));
-        Assert.Equal("d-none d-md-block mt-1 fs-9", _phoenix.WizardStepTitle(vertical: false, Breakpoint.Medium));
-        Assert.Equal(_proveedor.WizardNav(true, Breakpoint.Medium, true), _phoenix.WizardNav(true, Breakpoint.Medium, true));
     }
 }

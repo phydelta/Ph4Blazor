@@ -8,7 +8,7 @@
 ## Context
 
 S-Brain needs a plain-text editor (Markdown with preview, YAML headers), with highlighting, autocompletion of
-`[[enlaces]]`/`[@citas]` served from C#, and errors per line. The Phoenix theme template has nothing similar (its
+`[[enlaces]]`/`[@citas]` served from C#, and errors per line. The reference template has nothing similar (its
 editor is TinyMCE, WYSIWYG). The issue fixes CodeMirror 6 (MIT), with no CDN and no npm step in the build. Three
 problems:
 

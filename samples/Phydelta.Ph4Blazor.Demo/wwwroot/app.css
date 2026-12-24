@@ -1,5 +1,5 @@
-/* The demo's own styles: the theme (colors, typography, background, dark mode and RTL) is provided by the ThemeHead of the
-   chosen theme (Phoenix theme or Bootstrap). The --p4b-theme-* variables (the theme declares them) have a --bs-* fallback. */
+/* The demo's own styles: the theme (colors, typography, background, dark mode and RTL) is provided by ThemeHead.
+   The --p4b-theme-* variables (the theme declares them) have a --bs-* fallback. */
 
 h1:focus {
     outline: none;

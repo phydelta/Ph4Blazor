@@ -3,10 +3,10 @@ using System.Linq.Expressions;
 
 namespace Phydelta.Ph4Blazor.Tests.Tables;
 
-/// <summary>Test row of the tables (#31): the data of <c>advance-tables.pug</c>.</summary>
+/// <summary>Test row of the tables (#31): sample people.</summary>
 public sealed record PersonaDePrueba(int Id, string Nombre, string Email, int Edad, decimal Saldo = 0m)
 {
-    /// <summary>The first 12 rows of <c>advance-tables.pug</c> (with a name that has an accent).</summary>
+    /// <summary>The 12 sample rows (with a name that has an accent).</summary>
     public static List<PersonaDePrueba> Lista() =>
     [
         new(1, "Anna", "anna@example.com", 18, 1234.5m),

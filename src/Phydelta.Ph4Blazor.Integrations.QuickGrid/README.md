@@ -15,7 +15,7 @@ dotnet add package Phydelta.Ph4Blazor.Integrations.QuickGrid
 ```
 
 Nothing needs to be registered and no CSS needs to be linked: the styles (`p4b-quickgrid*`) are in the stylesheets of
-both themes, which `<ThemeHead />` already links.
+the Bootstrap theme, which `<ThemeHead />` already links.
 
 ## Usage
 

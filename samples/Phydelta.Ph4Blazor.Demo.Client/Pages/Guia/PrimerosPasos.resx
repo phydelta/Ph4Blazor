@@ -19,7 +19,7 @@
     <value>Getting started</value>
   </data>
   <data name="Introduccion" xml:space="preserve">
-    <value>Four steps after &lt;a href="guia/instalacion"&gt;installing the packages&lt;/a&gt;: register the services, put the theme in the &lt;code&gt;&amp;lt;head&amp;gt;&lt;/code&gt;, add the namespaces and use a component. The examples use the Bootstrap theme; with the Phoenix theme, change &lt;code&gt;AddBootstrapTheme&lt;/code&gt; for &lt;code&gt;AddPhoenixTheme&lt;/code&gt; and the namespace &lt;code&gt;Themes.Bootstrap&lt;/code&gt; for &lt;code&gt;Themes.Phoenix&lt;/code&gt;.</value>
+    <value>Four steps after &lt;a href="guia/instalacion"&gt;installing the packages&lt;/a&gt;: register the services, put the theme in the &lt;code&gt;&amp;lt;head&amp;gt;&lt;/code&gt;, add the namespaces and use a component.</value>
   </data>
   <data name="Paso1" xml:space="preserve">
     <value>1. Register the services</value>

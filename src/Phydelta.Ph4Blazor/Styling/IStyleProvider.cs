@@ -615,7 +615,7 @@ public interface IStyleProvider
 
     /// <summary>
     /// Button to pause or resume a carousel that advances on its own (WCAG 2.2.2): <c>p4b-carousel-pause</c>, a custom
-    /// extension defined by both themes.
+    /// extension defined by the theme.
     /// </summary>
     string CarouselPauseButton();
 
@@ -633,7 +633,7 @@ public interface IStyleProvider
 
     /// <summary>
     /// Enlarged image or video of a <see cref="Lightbox"/>: <c>d-block mx-auto mw-100 p4b-lightbox-media</c> (the
-    /// custom extension limits the height to the window; both themes define it).
+    /// custom extension limits the height to the window; the theme defines it).
     /// </summary>
     string LightboxMedia();
 
@@ -678,7 +678,7 @@ public interface IStyleProvider
     /// <summary>Row with the title and the actions of the header: <c>row g-3 justify-content-between align-items-end</c>.</summary>
     string PageHeaderRow();
 
-    /// <summary>Page title: <c>text-bold text-body-emphasis</c>, with <c>mb-2</c> if it has a subtitle or <c>mb-0</c>.</summary>
+    /// <summary>Page title: <c>text-body-emphasis</c>, with <c>mb-2</c> if it has a subtitle or <c>mb-0</c>.</summary>
     /// <param name="hasSubtitle">Whether a subtitle goes below it.</param>
     string PageHeaderTitle(bool hasSubtitle);
 
@@ -797,7 +797,7 @@ public interface IStyleProvider
     string NavbarVerticalFooter();
 
     /// <summary>
-    /// Button to collapse or expand the sidebar: <c>btn navbar-vertical-toggle border-0 fw-semibold w-100 white-space-nowrap d-flex align-items-center</c>.
+    /// Button to collapse or expand the sidebar: <c>btn navbar-vertical-toggle border-0 fw-semibold w-100 text-nowrap d-flex align-items-center</c>.
     /// </summary>
     string NavbarVerticalToggle();
 
@@ -807,7 +807,7 @@ public interface IStyleProvider
     string NavbarVerticalToggleText();
 
     /// <summary>
-    /// Hamburger button that expands the menu on small screens (<see cref="NavbarToggler"/>): <c>btn navbar-toggler navbar-toggler-humburger-icon hover-bg-transparent</c>.
+    /// Hamburger button that expands the menu on small screens (<see cref="NavbarToggler"/>): <c>btn navbar-toggler p4b-navbar-toggler</c>.
     /// </summary>
     string NavbarToggler();
 
@@ -940,7 +940,7 @@ public interface IStyleProvider
     string NavbarTopMegaMenuScroll();
 
     /// <summary>
-    /// Body of the <i>mega menu</i>: <c>px-3 pt-4 pb-3 img-dropdown</c>.
+    /// Body of the <i>mega menu</i>: <c>px-3 pt-4 pb-3</c>.
     /// </summary>
     string NavbarTopMegaMenuBody();
 
@@ -985,8 +985,8 @@ public interface IStyleProvider
     string NavbarComboLine();
 
     // ---------------------------------------------------------------------------------------------------
-    // SplitPane (#70), keyboard shortcuts (#71) and prose (#73). Own p4b-* classes that define the two themes
-    // (ph4blazor.css and ph4blazor-compat.css). The sizes of the panels are set by the component through CSSOM.
+    // SplitPane (#70), keyboard shortcuts (#71) and prose (#73). Own p4b-* classes that the theme defines
+    // (ph4blazor-compat.css). The sizes of the panels are set by the component through CSSOM.
     // ---------------------------------------------------------------------------------------------------
 
     /// <summary>
@@ -1042,7 +1042,7 @@ public interface IStyleProvider
     // ---------------------------------------------------------------------------------------------------
 
     /// <summary>
-    /// Container of <see cref="AuthLayout"/>: <c>container</c> (simple), <c>container-fluid bg-body-tertiary dark__bg-gray-1200</c> (card) or <c>container-fluid px-0</c> (split).
+    /// Container of <see cref="AuthLayout"/>: <c>container</c> (simple), <c>container-fluid bg-body-tertiary</c> (card) or <c>container-fluid px-0</c> (split).
     /// </summary>
     string AuthContainer(AuthLayoutVariant variant);
 
@@ -1071,7 +1071,7 @@ public interface IStyleProvider
     string AuthCardRow();
 
     /// <summary>
-    /// Aside of <see cref="AuthLayout"/>: in the card, the title box (<c>col-auto bg-body-highlight dark__bg-gray-1100 rounded-3 position-relative overflow-hidden auth-title-box</c>); in the split, the image half (<c>col-lg-6 position-relative d-none d-lg-block</c>).
+    /// Aside of <see cref="AuthLayout"/>: in the card, the title box (<c>col-auto bg-body-highlight rounded-3 position-relative overflow-hidden auth-title-box</c>); in the split, the image half (<c>col-lg-6 position-relative d-none d-lg-block</c>).
     /// </summary>
     string AuthAside(AuthLayoutVariant variant);
 
@@ -1184,7 +1184,7 @@ public interface IStyleProvider
     /// <summary>Button of the inline form: the solid primary button with <c>ms-2</c>.</summary>
     string AuthInlineSubmit();
 
-    /// <summary>Two-step verification form (<c>verification-form</c> from <c>_auth-card.scss</c>).</summary>
+    /// <summary>Two-step verification form (<c>verification-form</c>).</summary>
     string TwoFactorForm();
 
     /// <summary>Row of the code boxes: <c>d-flex align-items-center gap-2 mb-3</c>.</summary>
@@ -1285,7 +1285,7 @@ public interface IStyleProvider
     string UserDropdownMenu();
 
     /// <summary>
-    /// Classes added to the app launcher menu (<i>app launcher</i>): <c>navbar-dropdown-caret py-0 dropdown-nine-dots shadow border</c>.
+    /// Classes added to the app launcher menu (<i>app launcher</i>): <c>navbar-dropdown-caret py-0 p4b-app-launcher-menu shadow border</c>.
     /// </summary>
     string AppLauncherMenu();
 
@@ -2574,7 +2574,7 @@ public interface IStyleProvider
     string DataTableBulkActions();
 
     /// <summary>
-    /// Header cell of a column: <c>align-middle text-nowrap</c> (a theme may use <c>white-space-nowrap</c>) plus
+    /// Header cell of a column: <c>align-middle text-nowrap</c> plus
     /// <c>text-center</c>/<c>text-end</c>.
     /// </summary>
     string DataTableHeaderCell(Alignment alignment = Alignment.Start);
@@ -2828,7 +2828,7 @@ public interface IStyleProvider
     string TableOfContentsLink(bool active = false);
 
     // CommandPalette (#105): modal command palette. The p4b-command-palette* rules go in the theme style sheets
-    // (ph4blazor.css and ph4blazor-compat.css).
+    // (ph4blazor-compat.css).
     // -------------------------------------------------------------------------------------------------------
 
     /// <summary>
@@ -2886,7 +2886,7 @@ public interface IStyleProvider
     string CommandPaletteStatus();
 
     // LinkPreview (#107): preview of links in generated HTML. The panel is a popover without an arrow with its own class
-    // (p4b-link-preview) defined by the style sheets of both themes.
+    // (p4b-link-preview) defined by the stylesheet of the theme.
     // -------------------------------------------------------------------------------------------------------
 
     /// <summary>Container of a <c>LinkPreview</c> (the one that listens to the links): <c>p4b-link-preview-host</c>.</summary>
@@ -2908,8 +2908,8 @@ public interface IStyleProvider
     string LinkPreviewLoading();
 
     // -------------------------------------------------------------------------------------------------------
-    // ZoomPanViewer (#108). Own p4b-zoom-pan* classes defined by both themes (ph4blazor.css and
-    // ph4blazor-compat.css). The transform and the height are set by the component through CSSOM.
+    // ZoomPanViewer (#108). Own p4b-zoom-pan* classes defined by the theme
+    // (ph4blazor-compat.css). The transform and the height are set by the component through CSSOM.
     // -------------------------------------------------------------------------------------------------------
 
     /// <summary>

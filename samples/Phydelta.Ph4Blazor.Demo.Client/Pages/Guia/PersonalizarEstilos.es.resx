@@ -19,7 +19,7 @@
     <value>Personalizar los estilos</value>
   </data>
   <data name="Introduccion" xml:space="preserve">
-    <value>De menor a mayor alcance: un componente, las variables CSS del tema, tu propio CSS que funcione con cualquier tema y recompilar el SCSS del tema. Para cambiar las clases que emiten los componentes, &lt;a href="guia/crear-un-tema"&gt;crea un tema&lt;/a&gt;.</value>
+    <value>De menor a mayor alcance: un componente, las variables CSS del tema, tu propio CSS que funcione con cualquier tema y compilar tu propio Bootstrap. Para cambiar las clases que emiten los componentes, &lt;a href="guia/crear-un-tema"&gt;crea un tema&lt;/a&gt;.</value>
   </data>
   <data name="EnUnComponente" xml:space="preserve">
     <value>En un componente</value>
@@ -45,26 +45,20 @@
   <data name="VariablesCssDescripcion" xml:space="preserve">
     <value>Bootstrap 5.3 expone sus colores, fuentes y radios como custom properties. Sobrescríbelas en una hoja enlazada &lt;strong&gt;después&lt;/strong&gt; de &lt;code&gt;ThemeHead&lt;/code&gt;; para el modo oscuro, bajo &lt;code&gt;[data-bs-theme="dark"]&lt;/code&gt;. Los componentes leen sus propias variables (&lt;code&gt;--bs-btn-bg&lt;/code&gt;…), así que un color como &lt;code&gt;--bs-primary&lt;/code&gt; no cambia los botones: sobrescribe las variables del componente.</value>
   </data>
-  <data name="VariablesTemaPhoenix" xml:space="preserve">
-    <value>El tema Phoenix compila Bootstrap con el prefijo &lt;code&gt;phoenix-&lt;/code&gt;: las mismas variables se llaman &lt;code&gt;--phoenix-*&lt;/code&gt; (&lt;code&gt;--phoenix-btn-bg&lt;/code&gt;, &lt;code&gt;--phoenix-body-font-family&lt;/code&gt;…).</value>
-  </data>
   <data name="CssPropio" xml:space="preserve">
     <value>Tu CSS para cualquier tema</value>
   </data>
   <data name="CssPropioDescripcion" xml:space="preserve">
-    <value>Para escribir CSS que funcione con todos los temas sin nombrar ninguno, usa el &lt;strong&gt;puente de variables&lt;/strong&gt;: &lt;code&gt;var(--p4b-theme-x, var(--bs-x))&lt;/code&gt;. El tema Phoenix declara las variables &lt;code&gt;--p4b-theme-*&lt;/code&gt; a partir de las suyas (también en modo oscuro); con el tema Bootstrap no existen y se usa el respaldo &lt;code&gt;--bs-*&lt;/code&gt;.</value>
+    <value>Para escribir CSS que funcione con todos los temas sin nombrar ninguno, usa el &lt;strong&gt;puente de variables&lt;/strong&gt;: &lt;code&gt;var(--p4b-theme-x, var(--bs-x))&lt;/code&gt;. Un tema con variables propias declara las &lt;code&gt;--p4b-theme-*&lt;/code&gt; a partir de ellas (también en modo oscuro); con el tema Bootstrap no existen y se usa el respaldo &lt;code&gt;--bs-*&lt;/code&gt;.</value>
   </data>
   <data name="Scss" xml:space="preserve">
     <value>Recompilar el SCSS</value>
   </data>
   <data name="ScssBootstrap" xml:space="preserve">
-    <value>Para cambiar las variables SCSS (colores, tipografía, radios, puntos de ruptura…) compila tu propio Bootstrap 5.3 con ellas. Con el tema Bootstrap:</value>
+    <value>Para cambiar las variables SCSS (colores, tipografía, radios, puntos de ruptura…) compila tu propio Bootstrap 5.3 con ellas:</value>
   </data>
   <data name="ScssBootstrapHead" xml:space="preserve">
     <value>Después enlaza tu hoja en lugar de la del paquete, conservando el script del tema (aplica claro/oscuro y RTL antes del primer pintado) y la capa de compatibilidad con las extensiones de Ph4Blazor. Para RTL, pasa el resultado por &lt;a href="https://rtlcss.com/"&gt;rtlcss&lt;/a&gt;.</value>
-  </data>
-  <data name="ScssTemaPhoenix" xml:space="preserve">
-    <value>El paquete del tema Phoenix incluye su SCSS fuente en la carpeta &lt;code&gt;scss/&lt;/code&gt;: tus variables van después de &lt;code&gt;theme/functions&lt;/code&gt; y antes de &lt;code&gt;phoenix&lt;/code&gt;. Los pasos están en el README del paquete.</value>
   </data>
   <data name="OtrasClases" xml:space="preserve">
     <value>Otras clases</value>

@@ -29,10 +29,10 @@ frame-ancestors 'none'
 |---|---|
 | `script-src 'self' 'nonce-…'` | The library's scripts are files from the origin (`_content/Phydelta.Ph4Blazor/js/overlay.js`, the `.razor.js` files, Floating UI copied into the package) except **one inline script**: `ThemeInitScript` (included by `ThemeHead`), which has to run before the first paint. Pass it the nonce (`<ThemeHead Nonce="@nonce" />` or `<ThemeInitScript Nonce="@nonce" />`). If you use `<ImportMap />`, which is also an inline script, pass it the nonce too: `<ImportMap nonce="@nonce" />`. |
 | `'wasm-unsafe-eval'` | Only for Interactive WebAssembly and Auto: the .NET runtime compiles WebAssembly. An app with only Server or Static SSR can remove it. `'unsafe-eval'` is never needed. |
-| `style-src 'self'` | The theme stylesheets (`ThemeHead`), `ph4blazor[-compat].css`, FontAwesome and the CSS isolation (`{App}.styles.css`) are files from the origin. No component emits `<style>`. |
+| `style-src 'self'` | The theme stylesheets (`ThemeHead`), `ph4blazor-compat.css`, FontAwesome and the CSS isolation (`{App}.styles.css`) are files from the origin. No component emits `<style>`. |
 | `style-src-attr 'unsafe-inline'` | Allows `style` **attributes** (not `<style>` nor third-party stylesheets). It is needed for the `Style` parameter of any component and for the few continuous values that the library puts inline (table below). See [what fails without it](#without-style-src-attr). |
-| `img-src 'self' data:` | The Bootstrap and Phoenix themes draw icons with SVG in `data:` URLs from CSS (checkboxes, `form-select`, accordion, `btn-close`, `navbar-toggler`, the breadcrumb divider). Without `data:` they disappear. |
-| `font-src 'self'` | The Nunito Sans font of the Phoenix theme (`PhoenixFont.SelfHosted`, the default) and the FontAwesome fonts ship in the packages. |
+| `img-src 'self' data:` | The Bootstrap theme draws icons with SVG in `data:` URLs from CSS (checkboxes, `form-select`, accordion, `btn-close`, `navbar-toggler`, the breadcrumb divider). Without `data:` they disappear. |
+| `font-src 'self'` | The FontAwesome fonts ship in the `Icons` package. |
 | `connect-src 'self'` | Interactive Server opens a WebSocket (SignalR) to the same origin (`'self'` includes `ws:`/`wss:` of the same host in CSP level 3); WebAssembly downloads `_framework/` with `fetch`. |
 | `form-action 'self'` | The authentication forms (`SignInForm`…, `SignOutForm`) and the searches (`SearchBox Action`) submit to the application's own origin. |
 | `frame-ancestors` | Blazor already adds its own `Content-Security-Policy: frame-ancestors 'self'` header in apps with Interactive Server (`ContentSecurityFrameAncestorsPolicy`); the browser applies both. |
@@ -98,7 +98,7 @@ In interactive mode Blazor applies the attributes with `setAttribute('style', �
 `element.style.setProperty(…)`) are allowed. That is why the components:
 
 - **Do not generate their own `style` attributes** with their default values: they use classes (Bootstrap utilities or
-  `p4b-*` classes from the provider, defined in both themes).
+  `p4b-*` classes from the provider, defined in the theme).
 - Values that change in the browser are set by their **JavaScript through CSSOM**: the position of the popups (Floating UI
   in `overlay.js`), the sizes of `SplitPane`, the height of the `Collapse` animation, the scroll lock of the `body`,
   `--p4b-scroll-progress` (theme script), the position of the `RangeSlider` track and tooltips
@@ -107,7 +107,7 @@ In interactive mode Blazor applies the attributes with `setAttribute('style', �
   `position()` from `overlay.js`, #107). The progress of `FileDropZone` is a native `<progress>` (no `style`), and its
   thumbnails are `data:` URLs (`img-src 'self' data:`).
 
-Audit (#75), across all packages (`Phydelta.Ph4Blazor`, `Icons`, `Themes.Phoenix`, `Themes.Bootstrap`, `Charts`):
+Audit (#75), across all packages (`Phydelta.Ph4Blazor`, `Icons`, `Themes.Bootstrap`, `Charts`):
 
 | Component | Used to generate | Now |
 |---|---|---|
@@ -128,7 +128,7 @@ consumer values:
 | Any | `Style` parameter (or `style` in the attributes) | own classes in your CSS |
 | `ProgressBar` | always: the width is any percentage; also `Height` | — (or the utilities `w-25`, `w-50`… in `BarClass` with a fixed width) |
 | `Progress` | `Height` | a class with the height |
-| `Breadcrumb` | `Divider` / `DividerCss` | the property from `IStyleProvider.BreadcrumbDividerProperty()` in your stylesheet (`--bs-breadcrumb-divider`; with the Phoenix theme, `--phoenix-breadcrumb-divider`) |
+| `Breadcrumb` | `Divider` / `DividerCss` | the property from `IStyleProvider.BreadcrumbDividerProperty()` in your stylesheet (`--bs-breadcrumb-divider` with the Bootstrap theme) |
 | `AuthLayout` | `BackgroundImage` / `AsideBackgroundImage` (`background-image`) | no image; or the image in your stylesheet over the background class |
 | `Modal` | more than `ModalLevels` (5) modals stacked on top of the first one: `z-index` | — |
 | `Select`, `MultiSelect` | `Virtualize`: the spacers of Blazor's `Virtualize` carry `style="height: …px"` | without `Virtualize` (short lists, or `Search` with few results) |
@@ -160,7 +160,6 @@ No package loads anything from outside the origin **by default**:
 
 | Resource | Default | Optional |
 |---|---|---|
-| Nunito Sans (`Themes.Phoenix`) | in the package (`PhoenixFont.SelfHosted`) | `PhoenixFont.GoogleFonts` (adds `https://fonts.googleapis.com` to `style-src` and `https://fonts.gstatic.com` to `font-src`) or `PhoenixFont.None` |
 | FontAwesome Free (`Icons`) | in the package (`FontAwesomeIcons.StylesheetPath`) | — |
 | Feather (`Icons`) | inline SVG in the markup | — |
 | Unicons (`Icons`) | **not** included: `UniconsIcons.CdnStylesheet` is only a constant with the CDN URL, which the app can link | if you link it, add `https://unicons.iconscout.com` to `style-src` and `font-src` |
@@ -286,13 +285,11 @@ the own origin, `script-src 'self'` is enough; if it comes from another one, it 
 are images from another origin:
 
 - **`img-src`** must allow the server of each layer: `img-src 'self' data: https://tile.openstreetmap.org` with the default
-  layer (OpenStreetMap). With subdomains, the wildcard: `https://*.basemaps.cartocdn.com` (CARTO, the one used by the
-  Phoenix theme's template). Without it, the map is gray (with its controls and markers) and the console logs a violation
+  layer (OpenStreetMap). With subdomains, the wildcard: `https://*.basemaps.cartocdn.com` (CARTO). Without it, the map is gray (with its controls and markers) and the console logs a violation
   per tile.
 - **Mandatory attribution.** The ODbL license of OpenStreetMap and its
   [tile usage policy](https://operations.osmfoundation.org/policies/tiles/) require showing "© OpenStreetMap contributors"
-  with a link to <https://www.openstreetmap.org/copyright>. `LeafletMap` always shows it (the Phoenix theme hid
-  `.leaflet-control-attribution`; the package's CSS shows it again), and each `MapTileLayer` carries its own. The
+  with a link to <https://www.openstreetmap.org/copyright>. `LeafletMap` always shows it, and each `MapTileLayer` carries its own. The
   `tile.openstreetmap.org` server does not allow heavy traffic: in production, use your own server or a provider (and its
   host in `img-src`).
 - Scripts and sheets: Leaflet, its plugins and its CSS are served from `_content/Phydelta.Ph4Blazor.Integrations.Maps/vendor/`;
@@ -340,7 +337,7 @@ Community Edition, which **needs `style-src-attr 'unsafe-inline'`** (included in
 ## For new components
 
 - Do not generate `style` attributes with fixed values or from a small set: ask the provider for a class (`p4b-*` in
-  `ph4blazor.css` and `ph4blazor-compat.css`, see [components.md](components.md#3-if-the-component-needs-new-classes-extend-the-provider)).
+  `ph4blazor-compat.css`, see [components.md](components.md#3-if-the-component-needs-new-classes-extend-the-provider)).
 - Values that the browser computes (positions, sizes, animations): by CSSOM from the component's JS module.
 - Continuous values that come from a parameter (percentages, URLs): `style` attribute, documented in `<remarks>` and in this
   document's table.

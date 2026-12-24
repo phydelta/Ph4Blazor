@@ -70,7 +70,7 @@ public class NavbarTopTests : Ph4BlazorTestContext
     }
 
     [Fact]
-    public void Render_NarrowVerticalPosition_NoSearchAndPhoenixId()
+    public void Render_NarrowVerticalPosition_NoSearchAndExpectedId()
     {
         var cut = RenderEnLayout(NavbarPosition.Vertical, p => p.Add(x => x.Shape, NavbarTopShape.Slim));
 
@@ -82,7 +82,7 @@ public class NavbarTopTests : Ph4BlazorTestContext
     }
 
     [Fact]
-    public void Render_HorizontalPosition_LogoMenuIconsWithPhoenixPanel()
+    public void Render_HorizontalPosition_LogoMenuIconsWithPanel()
     {
         var cut = RenderEnLayout(NavbarPosition.Horizontal);
 

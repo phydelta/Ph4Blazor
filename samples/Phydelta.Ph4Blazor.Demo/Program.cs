@@ -1,11 +1,9 @@
 using Phydelta.Ph4Blazor.Demo.Autenticacion;
 using Phydelta.Ph4Blazor.Demo.Client.Layout;
-using Phydelta.Ph4Blazor.Demo.Client.Temas;
 using Phydelta.Ph4Blazor.Demo.Components;
 using Phydelta.Ph4Blazor.Demo.Idiomas;
 using Phydelta.Ph4Blazor.Demo.ModosDeRender;
 using Phydelta.Ph4Blazor.Demo.Seguridad;
-using Phydelta.Ph4Blazor.Demo.Temas;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,12 +15,9 @@ builder.Services.AddRazorComponents()
 // Same registration as in Phydelta.Ph4Blazor.Demo.Client/Program.cs: the prerender and the Server mode need it.
 // Server only: UseThemeCookie reads the theme cookie so that the prerender already comes out with the
 // user's theme (the core does not depend on ASP.NET Core; the application provides access to the request).
-// AddDemoThemes registers the two themes (the Phoenix theme and Bootstrap) and a class provider that picks according to
-// DemoThemeSelection: the p4b-demo-theme cookie or, if there is none, "Demo:Theme" from appsettings.json (Demo__Theme).
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddScoped<IDemoThemeSource, CookieDemoThemeSource>();
 builder.Services.AddPh4Blazor()
-    .AddDemoThemes()
+    .AddBootstrapTheme()
     .UseNavMenu<DemoMenuProvider>()
     .AddDemoEditor()
     .AddDemoDiagrams()
@@ -51,7 +46,6 @@ app.UseIdiomaDeLaDemo();
 app.UseAntiforgery();
 
 app.MapStaticAssets();
-app.MapDemoThemeEndpoints();
 app.MapIdiomaEndpoints();
 app.MapModoDeRenderEndpoints();
 app.MapDemoAuthEndpoints();

@@ -14,7 +14,7 @@ namespace Phydelta.Ph4Blazor.Integrations.QuickGrid;
 /// <para>The package's components (and the extensions of <see cref="QuickGridStyleProviderExtensions"/>, for a
 /// <c>QuickGrid</c> that is not wrapped) use this interface if the registered <see cref="IStyleProvider"/> implements it and,
 /// if not, the default values computed with it. The <c>p4b-quickgrid*</c> classes (and QuickGrid's own ones under them:
-/// <c>col-title</c>, <c>sort-indicator</c>, <c>col-options</c>…) are defined by each theme's SCSS (<c>ph4blazor-compat.css</c>
+/// <c>col-title</c>, <c>sort-indicator</c>, <c>col-options</c>…) are defined by each theme's stylesheet (<c>ph4blazor-compat.css</c>
 /// in Bootstrap).</para>
 /// <para>As with <see cref="IStyleProvider"/>, new members are added with a default implementation.</para>
 /// </remarks>

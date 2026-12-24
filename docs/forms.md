@@ -119,8 +119,7 @@ Replaces flatpickr with C# components (no JS dependencies except a minimal modul
 - **Today**: `TimeProvider` is registered (`AddPh4Blazor` adds `TimeProvider.System` if there is none), in its local time
   zone; tests register a fixed one to be deterministic.
 - **Look**: `p4b-datepicker*` and `p4b-calendar*` classes from the "DatePicker (#22)" block of `IStyleProvider`.
-  The Phoenix theme defines them in `Styles/ph4blazor/_datepicker.scss` with its `--phoenix-flatpickr-*` variables, and
-  the Bootstrap theme in the "DatePicker (#22)" section of `ph4blazor-compat.css`.
+  The Bootstrap theme defines them in the "DatePicker (#22)" section of `ph4blazor-compat.css`.
 - **Limitations**: not yet integrated as a `FloatingLabel` control or inside an `InputGroup` (the button goes inside the
   field); no selection of several loose dates (flatpickr's `mode: "multiple"`).
 
@@ -176,9 +175,8 @@ while dragging and the value on release), `LowerLabel`/`UpperLabel`. The coloure
 prevents the handles from crossing while dragging; it loads on the first interactive render and is released in
 `DisposeAsync`.
 
-**Styles.** `p4b-*` classes from the provider (block "FileDropZone, Rating and RangeSlider (#23)"), with the measurements
-of the original plugins: in the Phoenix theme, `Styles/ph4blazor/_forms-advance.scss` (Phoenix theme variables, colours
-with `$theme-colors`); in the Bootstrap theme, its section of `ph4blazor-compat.css`. The `RecursosDelTema*` tests check
+**Styles.** `p4b-*` classes from the provider (block "FileDropZone, Rating and RangeSlider (#23)"), defined in their section of
+`ph4blazor-compat.css`. The `RecursosDelTema*` tests check
 that they exist.
 
 ## Bases for new components (#21–#24, #72)
@@ -248,7 +246,7 @@ They replace Choices.js without third-party JavaScript. Both inherit from `Selec
   it.
 - **Multiple.** `HideSelected` (removes the chosen items from the list), `RemoveButtons` (a × on each tag), `MaxItems` and
   `RemoveLabel`. **Single:** `Clearable` and `ClearLabel`.
-- **Long lists.** `Virtualize` with `ItemSize` (height of an option in px; 28 with both themes).
+- **Long lists.** `Virtualize` with `ItemSize` (height of an option in px; 28 with the Bootstrap theme).
 - **Keyboard** (ARIA *combobox* pattern with `aria-activedescendant`): arrows, PageUp/PageDown, Home/End (without search),
   Enter picks (or creates) without submitting the form, Escape closes, Tab leaves, and Backspace with an empty search
   removes the last tag. `OpenAsync`/`CloseAsync` and `IsOpen` from code.
@@ -260,11 +258,11 @@ They replace Choices.js without third-party JavaScript. Both inherit from `Selec
   `SelectMaxItems`, `SelectRemoveItem`, `SelectClear` and `ValidationSelect`.
 - **Styles.** "Select and MultiSelect (#21)" block of `IStyleProvider` (`Select`, `SelectControl`, `SelectSearch`,
   `SelectTag`, `SelectTagRemove`, `SelectClear`, `SelectMenu`, `SelectList`, `SelectGroup`, `SelectGroupHeader`,
-  `SelectOption`, `SelectStatus`): classes `p4b-select-*` in `Styles/ph4blazor/_select.scss` (Phoenix theme) and in the
+  `SelectOption`, `SelectStatus`): classes `p4b-select-*` in the
   "Select (#21)" section of `ph4blazor-compat.css` (Bootstrap).
 
 When adding classes to `IStyleProvider`, add a block of its own at the end of the interface (see
-[components.md](components.md)) and check that they exist in the CSS of both themes (`RecursosDelTema*` tests).
+[components.md](components.md)) and check that they exist in the CSS of the theme (`BootstrapThemeResourcesTests`).
 
 ## Multi-step form (Wizard, #24)
 

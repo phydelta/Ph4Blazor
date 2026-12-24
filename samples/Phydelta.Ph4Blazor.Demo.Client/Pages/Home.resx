@@ -70,10 +70,7 @@
     <value>Up and running in four steps</value>
   </data>
   <data name="InstalarDescripcion" xml:space="preserve">
-    <value>Choose a theme and copy the code into your Blazor project.</value>
-  </data>
-  <data name="ElegirTema" xml:space="preserve">
-    <value>Theme of the code</value>
+    <value>Copy the code into your Blazor project.</value>
   </data>
   <data name="Paso1" xml:space="preserve">
     <value>1. Add the packages</value>
@@ -100,10 +97,10 @@
     <value>Static SSR, Server, WebAssembly and Auto, with &lt;a href="guia/modos-de-render"&gt;documented behavior&lt;/a&gt; in each one.</value>
   </data>
   <data name="VentajaTemas" xml:space="preserve">
-    <value>Two themes, or your own</value>
+    <value>Bootstrap theme, or your own</value>
   </data>
   <data name="VentajaTemasTexto" xml:space="preserve">
-    <value>Both have light and dark mode and RTL. You can also &lt;a href="guia/crear-un-tema"&gt;create a theme&lt;/a&gt;.</value>
+    <value>Unmodified Bootstrap 5.3, with light and dark mode and RTL. You can also &lt;a href="guia/crear-un-tema"&gt;create a theme&lt;/a&gt;.</value>
   </data>
   <data name="VentajaSinJs" xml:space="preserve">
     <value>No bootstrap.js</value>

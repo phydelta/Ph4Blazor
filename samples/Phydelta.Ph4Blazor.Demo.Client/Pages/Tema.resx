@@ -57,20 +57,11 @@
   <data name="EsquemaEfectivo" xml:space="preserve">
     <value>Effective scheme: &lt;strong&gt;{0}&lt;/strong&gt; (dark system: {1}).</value>
   </data>
-  <data name="TemaDeLaDemo" xml:space="preserve">
-    <value>Demo theme</value>
-  </data>
-  <data name="TemaActivo" xml:space="preserve">
-    <value>Active theme: &lt;strong id="tema-activo"&gt;{0}&lt;/strong&gt;. By default it comes from &lt;code&gt;"Demo:Theme"&lt;/code&gt; in &lt;code&gt;appsettings.json&lt;/code&gt; (or the environment variable &lt;code&gt;Demo__Theme&lt;/code&gt;); the header selector changes it for this browser (cookie &lt;code&gt;p4b-demo-theme&lt;/code&gt;) and reloads the page.</value>
-  </data>
-  <data name="UsarElDeLaConfiguracion" xml:space="preserve">
-    <value>Use the configured one</value>
-  </data>
   <data name="ProveedorDeClases" xml:space="preserve">
     <value>Class provider</value>
   </data>
   <data name="ProveedorActivo" xml:space="preserve">
-    <value>&lt;code&gt;{0}&lt;/code&gt; (via the demo switch, &lt;code&gt;DemoStyleProvider&lt;/code&gt;): the classes the components request from &lt;code&gt;IStyleProvider&lt;/code&gt;.</value>
+    <value>&lt;code&gt;{0}&lt;/code&gt;: the classes the components request from &lt;code&gt;IStyleProvider&lt;/code&gt;.</value>
   </data>
   <data name="Alerta" xml:space="preserve">
     <value>Alert: &lt;code&gt;{0}&lt;/code&gt;</value>
@@ -79,7 +70,7 @@
     <value>Ph4Blazor extensions</value>
   </data>
   <data name="ExtensionesDescripcion" xml:space="preserve">
-    <value>Classes from the library's own contract that the components use. With the Bootstrap theme they are covered by &lt;code&gt;ph4blazor-compat.css&lt;/code&gt;.</value>
+    <value>Classes from the library's own contract that the components use. They are styled by &lt;code&gt;ph4blazor-compat.css&lt;/code&gt;.</value>
   </data>
   <data name="ParametrosThemeControl" xml:space="preserve">
     <value>&lt;code&gt;theme-control&lt;/code&gt; parameters</value>

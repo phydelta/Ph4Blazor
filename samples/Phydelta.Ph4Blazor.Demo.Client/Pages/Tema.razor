@@ -3,7 +3,6 @@
 @using Phydelta.Ph4Blazor.Styling
 @inject ThemeState Theme
 @inject IStyleProvider Styles
-@inject DemoThemeSelection TemaDemo
 @inject IStringLocalizer<Tema> Localizador
 
 <PageTitle>@T["TituloDelDocumento"]</PageTitle>
@@ -48,25 +47,9 @@
   <li>@T.Html("EsquemaEfectivo", Theme.EffectiveColorScheme, Theme.SystemPrefersDark)</li>
 </ul>
 
-<h2>@T["TemaDeLaDemo"]</h2>
-<p>
-  @T.Html("TemaActivo", TemaDemo.Current)
-</p>
-<div class="@Styles.ButtonGroup() mb-3" role="group" aria-label="@T["TemaDeLaDemo"]">
-  @foreach (var tema in Enum.GetValues<DemoTheme>())
-  {
-    var activo = tema == TemaDemo.Current;
-    @* Full reload: the <head> style sheets and the class provider change (also the WebAssembly one). *@
-    <a class="@Styles.Button(activo ? ButtonVariant.Solid : ButtonVariant.Outline, Color.Primary)"
-       href="@($"demo/tema/{tema}?volver=/tema")" data-enhance-nav="false" aria-current="@(activo ? "true" : null)">@tema</a>
-  }
-  <a class="@Styles.Button(ButtonVariant.Link, Color.Secondary)" href="demo/tema/config?volver=/tema"
-     data-enhance-nav="false">@T["UsarElDeLaConfiguracion"]</a>
-</div>
-
 <h2>@T["ProveedorDeClases"]</h2>
 <p>
-  @T.Html("ProveedorActivo", ProveedorActivo)
+  @T.Html("ProveedorActivo", Styles.GetType().Name)
 </p>
 <div class="d-flex flex-wrap gap-2 mb-3">
   @foreach (var variante in Enum.GetValues<ButtonVariant>())
@@ -146,8 +129,6 @@
     private bool SinInteractividad => AssignedRenderMode is null && !RendererInfo.IsInteractive;
 
     private static readonly Color[] ColoresDeTema = [.. Enum.GetValues<Color>().Where(c => c.IsThemeColor())];
-
-    private string ProveedorActivo => (Styles is DemoStyleProvider demo ? demo.Current : Styles).GetType().Name;
 
     protected override void OnInitialized() => Theme.Changed += OnThemeChanged;
 

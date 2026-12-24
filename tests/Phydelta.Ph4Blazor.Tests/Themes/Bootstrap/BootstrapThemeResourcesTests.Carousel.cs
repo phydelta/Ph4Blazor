@@ -35,7 +35,7 @@ public partial class BootstrapThemeResourcesTests
     }
 
     [Fact]
-    public void CompatLayer_Carousel_DefinesPhoenixControlsPauseAndReducedMotion()
+    public void CompatLayer_Carousel_DefinesStyledControlsPauseAndReducedMotion()
     {
         var compat = File.ReadAllText(Recurso(BootstrapThemeAssets.CompatStylesheet));
 

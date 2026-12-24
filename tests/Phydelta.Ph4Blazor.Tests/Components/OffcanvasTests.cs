@@ -127,7 +127,7 @@ public class OffcanvasTests : Ph4BlazorTestContext
     // -----------------------------------------------------------------------------------------------------
 
     [Fact]
-    public void Render_ClosedPhoenixVariant_AlwaysRendersPanelAndBackdrop()
+    public void Render_ClosedContainedVariant_AlwaysRendersPanelAndBackdrop()
     {
         var cut = Render<OffcanvasDePrueba>(p => p
             .Add(c => c.Variant, OffcanvasVariant.Contained)
@@ -140,7 +140,7 @@ public class OffcanvasTests : Ph4BlazorTestContext
     }
 
     [Fact]
-    public async Task ShowAsync_PhoenixVariant_AddsShowAndUsesOwnBackdrop()
+    public async Task ShowAsync_ContainedVariant_AddsShowAndUsesOwnBackdrop()
     {
         var js = SuperposicionJs.Configurar(JSInterop);
         var cut = Render<OffcanvasDePrueba>(p => p.Add(c => c.Variant, OffcanvasVariant.Contained).Add(c => c.Placement, Placement.End));

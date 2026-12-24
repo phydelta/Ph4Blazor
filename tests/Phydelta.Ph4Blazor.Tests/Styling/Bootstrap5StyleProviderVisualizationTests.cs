@@ -1,5 +1,4 @@
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Styling;
 
@@ -8,7 +7,6 @@ namespace Phydelta.Ph4Blazor.Tests.Styling;
 public class Bootstrap5StyleProviderVisualizationTests
 {
     private readonly Bootstrap5StyleProvider _bootstrap = new();
-    private readonly PhoenixStyleProvider _phoenix = new();
 
     [Fact]
     public void Timeline_Bootstrap_OwnClassesAndUtilities()
@@ -32,20 +30,6 @@ public class Bootstrap5StyleProviderVisualizationTests
         Assert.Equal("fs-9 text-body-secondary mb-5 p4b-timeline-content", _bootstrap.TimelineContent());
     }
 
-    [Fact]
-    public void Timeline_Phoenix_TimelinePugClasses()
-    {
-        Assert.Equal("timeline-basic p4b-timeline", _phoenix.Timeline());
-        Assert.Equal("timeline-item", _phoenix.TimelineItem());
-        Assert.Equal("timeline-item-bar position-relative", _phoenix.TimelineMarker());
-        Assert.Equal("icon-item icon-item-md border border-translucent", _phoenix.TimelineIcon());
-        Assert.Equal("timeline-bar border-end border-dashed", _phoenix.TimelineBar());
-        Assert.Equal("lh-sm mb-0 me-2 text-body-secondary timeline-item-title", _phoenix.TimelineTitle());
-        Assert.Equal("text-body-quaternary fs-9 mb-0 text-nowrap timeline-time", _phoenix.TimelineTime());
-        Assert.Equal("fs-9 text-body-secondary w-sm-60 mb-5 p4b-timeline-content", _phoenix.TimelineContent());
-        Assert.Equal(_bootstrap.TimelineByline(), _phoenix.TimelineByline());
-    }
-
     [Theory]
     [InlineData(false, false, false, "p4b-treeview-row")]
     [InlineData(true, false, false, "p4b-treeview-row p4b-treeview-toggle")]
@@ -55,11 +39,10 @@ public class Bootstrap5StyleProviderVisualizationTests
     public void TreeViewRow_ByState_ReturnsClasses(bool desplegable, bool desplegado, bool elegido, string esperado)
     {
         Assert.Equal(esperado, _bootstrap.TreeViewRow(desplegable, desplegado, elegido));
-        Assert.Equal(desplegable ? esperado : $"treeview-item {esperado}", _phoenix.TreeViewRow(desplegable, desplegado, elegido));
     }
 
     [Fact]
-    public void TreeView_BootstrapAndPhoenixClasses()
+    public void TreeView_ByDefault_ReturnsExpectedClasses()
     {
         Assert.Equal("p4b-treeview", _bootstrap.TreeView());
         Assert.Equal("p4b-treeview-group", _bootstrap.TreeViewGroup());
@@ -70,16 +53,6 @@ public class Bootstrap5StyleProviderVisualizationTests
         Assert.Equal("form-check-input p4b-treeview-check", _bootstrap.TreeViewCheckbox());
         Assert.Equal("p4b-treeview-badge", _bootstrap.TreeViewBadge());
         Assert.Equal("p4b-treeview-dot bg-danger", _bootstrap.TreeViewDot(Color.Danger));
-
-        Assert.Equal("treeview p4b-treeview", _phoenix.TreeView());
-        Assert.Equal("treeview-list treeview-border p4b-treeview-group", _phoenix.TreeViewGroup());
-        Assert.Equal("treeview-list-item p4b-treeview-item", _phoenix.TreeViewItem());
-        Assert.Equal("treeview-text text-nowrap", _phoenix.TreeViewText());
-        Assert.Equal("treeview-icon", _phoenix.TreeViewIcon());
-        Assert.Equal("treeview-badge", _phoenix.TreeViewBadge());
-        Assert.Equal("treeview-dot bg-success", _phoenix.TreeViewDot(Color.Success));
-        Assert.Equal(_bootstrap.TreeViewSummary(), _phoenix.TreeViewSummary());
-        Assert.Equal(_bootstrap.TreeViewCheckbox(), _phoenix.TreeViewCheckbox());
     }
 
     [Theory]
@@ -94,7 +67,6 @@ public class Bootstrap5StyleProviderVisualizationTests
         Assert.Equal(titulo, _bootstrap.StatCardTitle(disposicion));
         Assert.Equal(valor, _bootstrap.StatCardValue(disposicion));
         Assert.Equal(subtitulo, _bootstrap.StatCardSubtitle(disposicion));
-        Assert.Equal(_bootstrap.StatCard(disposicion), _phoenix.StatCard(disposicion));
     }
 
     [Fact]
@@ -127,7 +99,6 @@ public class Bootstrap5StyleProviderVisualizationTests
 
         Assert.Equal("d-flex", _bootstrap.SectionTitle());
         Assert.Equal("me-2", _bootstrap.SectionTitleIcon());
-        Assert.Equal("me-2 ms-n1", _phoenix.SectionTitleIcon());
         Assert.Equal("col", _bootstrap.SectionTitleBody());
         Assert.Equal("mb-0 text-info position-relative fw-bold", _bootstrap.SectionTitleHeading(Color.Info));
         Assert.Equal("bg-body pe-2", _bootstrap.SectionTitleText());
@@ -141,6 +112,5 @@ public class Bootstrap5StyleProviderVisualizationTests
         Assert.Equal("p4b-count-up", _bootstrap.CountUp());
         Assert.Equal("p4b-typed-text", _bootstrap.TypedText());
         Assert.Equal("p4b-typed-cursor", _bootstrap.TypedTextCursor());
-        Assert.Equal(_bootstrap.CountUp(), _phoenix.CountUp());
     }
 }

@@ -22,8 +22,7 @@ theme CSS, and an interchangeable theme package decides how they look.
 - **Every render mode.** Static SSR, Interactive Server, Interactive WebAssembly and Auto, with and without
   prerendering. The components never set `@rendermode`, and what each one does without interactivity is
   [documented](docs/render-modes.md).
-- **Two themes, or your own.** Plain Bootstrap or the Phoenix theme, both with light and dark mode and RTL. The CSS
-  classes come from an `IStyleProvider` that you can override.
+- **Bootstrap theme, or your own.** Unmodified Bootstrap 5.3, with light and dark mode and RTL. The CSS classes come from an `IStyleProvider` that you can override.
 - **No `bootstrap.js`.** The behavior is written in C#, with small JavaScript modules loaded when they are needed.
 - **Strict CSP.** Works without `'unsafe-inline'` or `'unsafe-eval'` in `script-src` ([recommended policy](docs/csp.md)).
 - **Trimming and AOT.** The packages are marked as trimmable and AOT compatible.
@@ -101,7 +100,6 @@ Install only the ones you use. They all share the same version.
 |---|---|
 | [`Phydelta.Ph4Blazor`](src/Phydelta.Ph4Blazor/README.md) | Components, layout, forms, tables and services |
 | [`Phydelta.Ph4Blazor.Themes.Bootstrap`](src/Phydelta.Ph4Blazor.Themes.Bootstrap/README.md) | Unmodified Bootstrap 5.3 plus a compatibility layer |
-| [`Phydelta.Ph4Blazor.Themes.Phoenix`](src/Phydelta.Ph4Blazor.Themes.Phoenix/README.md) | The Phoenix theme: its own palette, font, logo and avatars |
 | [`Phydelta.Ph4Blazor.Icons`](src/Phydelta.Ph4Blazor.Icons/README.md) | `Icon`: Feather (SVG) and Font Awesome Free (webfont) |
 | [`Phydelta.Ph4Blazor.Charts`](src/Phydelta.Ph4Blazor.Charts/README.md) | `EChart`: charts with Apache ECharts |
 | [`Phydelta.Ph4Blazor.Integrations.Calendar`](src/Phydelta.Ph4Blazor.Integrations.Calendar/README.md) | `EventCalendar`: event calendar with FullCalendar |
@@ -114,8 +112,8 @@ Install only the ones you use. They all share the same version.
 
 ## Demo
 
-The demo shows the components with their code, and lets you switch theme, language and render mode. Try it at
-[ph4blazor.phydelta.net](https://ph4blazor.phydelta.net), or run it with the .NET 11 SDK and Node.js, or with Docker:
+The demo shows the components with their code, and lets you switch language, light and dark mode, and render mode. Try it at
+[ph4blazor.phydelta.net](https://ph4blazor.phydelta.net), or run it with the .NET 11 SDK, or with Docker:
 
 ```sh
 dotnet run --project samples/Phydelta.Ph4Blazor.Demo   # http://localhost:5041
@@ -135,14 +133,13 @@ docker compose up -d --build                           # http://localhost:5080
 | [Forms](docs/forms.md) and [tables](docs/tables.md) | Inputs, validation, `DataTable` and QuickGrid |
 | [Localization](docs/localization.md) | Languages and how to replace the texts |
 | [Content Security Policy](docs/csp.md) | Recommended policy and how to apply it |
-| [Migrating from the Phoenix theme HTML](docs/migrating-from-phoenix.md) | From the template's markup to components |
 | [Architecture decisions](docs/decisions/README.md) | Why the library is the way it is |
 | [Changelog](CHANGELOG.md) | Release history and migration guides |
 
 ## Contributing
 
 Issues and pull requests are welcome: start with [CONTRIBUTING.md](CONTRIBUTING.md). To build, test and pack everything
-as CI does (.NET 11 SDK and Node.js):
+as CI does (.NET 11 SDK):
 
 ```sh
 sh ci/build-y-test.sh

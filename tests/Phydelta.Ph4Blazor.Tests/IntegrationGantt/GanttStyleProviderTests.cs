@@ -1,6 +1,5 @@
 using Phydelta.Ph4Blazor.Integrations.Gantt;
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.IntegrationGantt;
 
@@ -13,7 +12,7 @@ public class GanttStyleProviderTests
     [Fact]
     public void Values_By_Default_With_Any_Provider()
     {
-        foreach (IStyleProvider proveedor in new IStyleProvider[] { _bootstrap, new PhoenixStyleProvider() })
+        foreach (IStyleProvider proveedor in new IStyleProvider[] { _bootstrap, new TemaConBotonPropio() })
         {
             Assert.Equal("p4b-gantt", proveedor.GanttChart());
             Assert.Equal("p4b-gantt p4b-gantt-static", proveedor.GanttChart(interactive: false));
@@ -107,6 +106,11 @@ public class GanttStyleProviderTests
         }
 
         throw new InvalidOperationException("No se encuentra la raíz del repositorio (Ph4Blazor.slnx).");
+    }
+
+    private sealed class TemaConBotonPropio : Bootstrap5StyleProvider
+    {
+        protected override string ButtonNeutralVariant(Color color) => $"btn-custom-{color.ToCssName()}";
     }
 
     private sealed class TemaConGantt : Bootstrap5StyleProvider, IGanttStyleProvider

@@ -1,5 +1,4 @@
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Styling;
 
@@ -8,7 +7,6 @@ namespace Phydelta.Ph4Blazor.Tests.Styling;
 public class Bootstrap5StyleProviderSelectTests
 {
     private readonly Bootstrap5StyleProvider _proveedor = new();
-    private readonly PhoenixStyleProvider _phoenix = new();
 
     [Theory]
     [InlineData(false, false, false, "p4b-select")]
@@ -18,7 +16,6 @@ public class Bootstrap5StyleProviderSelectTests
     public void Select_ByState_ReturnsClasses(bool multiple, bool abierto, bool deshabilitado, string esperado)
     {
         Assert.Equal(esperado, _proveedor.Select(multiple, abierto, deshabilitado));
-        Assert.Equal(esperado, _phoenix.Select(multiple, abierto, deshabilitado));
     }
 
     [Theory]
@@ -28,7 +25,6 @@ public class Bootstrap5StyleProviderSelectTests
     public void SelectControl_BySize_BoxWithFormSelectClasses(Size tamano, string esperado)
     {
         Assert.Equal(esperado, _proveedor.SelectControl(tamano));
-        Assert.Equal(esperado, _phoenix.SelectControl(tamano));
     }
 
     [Theory]

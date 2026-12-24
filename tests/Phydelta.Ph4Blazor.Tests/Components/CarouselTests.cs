@@ -77,7 +77,7 @@ public class CarouselTests : Ph4BlazorTestContext
     }
 
     [Fact]
-    public void Render_FadeDarkAndPhoenixVariant_AddsTheirClasses()
+    public void Render_FadeDarkAndStyledVariant_AddsTheirClasses()
     {
         CarruselJs.Configurar(JSInterop);
 

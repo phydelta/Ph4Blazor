@@ -19,7 +19,7 @@
     <value>QuickGrid</value>
   </data>
   <data name="Introduccion" xml:space="preserve">
-    <value>&lt;code&gt;ThemedQuickGrid&lt;/code&gt;, &lt;code&gt;ThemedPropertyColumn&lt;/code&gt;, &lt;code&gt;ThemedTemplateColumn&lt;/code&gt; y &lt;code&gt;ThemedPaginator&lt;/code&gt; (paquete &lt;code&gt;Phydelta.Ph4Blazor.Integrations.QuickGrid&lt;/code&gt;) dan a &lt;code&gt;QuickGrid&lt;/code&gt; el aspecto de &lt;code&gt;Table&lt;/code&gt; y &lt;code&gt;DataTable&lt;/code&gt; en los dos temas. Son los ejemplos de la &lt;a href="https://aspnet.github.io/quickgridsamples/"&gt;demo oficial de QuickGrid&lt;/a&gt;. Guía en &lt;code&gt;docs/tables.md&lt;/code&gt;. Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;{1}.</value>
+    <value>&lt;code&gt;ThemedQuickGrid&lt;/code&gt;, &lt;code&gt;ThemedPropertyColumn&lt;/code&gt;, &lt;code&gt;ThemedTemplateColumn&lt;/code&gt; y &lt;code&gt;ThemedPaginator&lt;/code&gt; (paquete &lt;code&gt;Phydelta.Ph4Blazor.Integrations.QuickGrid&lt;/code&gt;) dan a &lt;code&gt;QuickGrid&lt;/code&gt; el aspecto de &lt;code&gt;Table&lt;/code&gt; y &lt;code&gt;DataTable&lt;/code&gt; con el tema Bootstrap. Son los ejemplos de la &lt;a href="https://aspnet.github.io/quickgridsamples/"&gt;demo oficial de QuickGrid&lt;/a&gt;. Guía en &lt;code&gt;docs/tables.md&lt;/code&gt;. Renderizador: &lt;strong&gt;{0}&lt;/strong&gt;{1}.</value>
   </data>
   <data name="AvisoEstatico" xml:space="preserve">
     <value> (ordenar y paginar funcionan con enlaces; las opciones de columna necesitan interactividad)</value>

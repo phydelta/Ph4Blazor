@@ -5,14 +5,14 @@
 # For each package in ci/paquetes-publicos.txt, checks in the already generated .nupkg and .snupkg that:
 #   - they exist (the list and the projects are not out of sync);
 #   - the .nuspec declares the MIT license and its project and repository URLs are the GitHub ones (#121);
-#   - no file contains material from the commercial template (themewagon, phoenix-v1, v1.23.0 and the SVG paths that
-#     were replaced in #114), internal addresses (192.168.) or local Windows paths.
+#   - no file contains the name of the theme removed in #13 or material from a commercial template (themewagon, v1.23.0 and
+#     the SVG paths that were replaced in #114), internal addresses (192.168.) or local Windows paths.
 # Usage: sh ci/auditar-paquetes.sh [packages folder] (default artifacts/nupkg). Requires unzip.
 set -eu
 
 PAQUETES="${1:-${SALIDA_PAQUETES:-artifacts/nupkg}}"
 LISTA="$(dirname "$0")/paquetes-publicos.txt"
-PROHIBIDO='themewagon|phoenix-v1|v1\.23\.0|192\.168\.|M3\.149 0\.646768|M19\.7369 12\.3941|[A-Za-z]:\\(git|Users|src)\\'
+PROHIBIDO='themewagon|v1\.23\.0|192\.168\.|M3\.149 0\.646768|M19\.7369 12\.3941|[A-Za-z]:\\(git|Users|src)\\'
 URL_PUBLICA="https://github.com/phydelta/Ph4Blazor"
 VERSION="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props | head -n 1)"
 TMP="$(mktemp -d)"
@@ -44,6 +44,9 @@ for id in $(grep -v -E '^\s*(#|$)' "$LISTA"); do
       fallo "$id: forbidden content in ${f#"$dir"/}: $(grep -a -o -i -E "$PROHIBIDO" "$f" | sort -u | tr '\n' ' ')"
     done
   fi
+  # Font Awesome has icons with that name.
+  nombres="$(grep -r -a -l -i 'phoenix' "$dir" | grep -v '/fontawesome/' || true)"
+  [ -z "$nombres" ] || fallo "$id: name of the removed theme in $(printf '%s' "$nombres" | tr '\n' ' ')"
   echo "Audited $id $VERSION"
 done
 

@@ -67,10 +67,8 @@ No Bootstrap class literals or loose theme classes in the component: the theme d
    `Integrations.QuickGrid`, which its components use if the registered provider implements it and, if not, their
    default values).
 2. Implement it as `virtual` in `Bootstrap5StyleProvider`, using the Bootstrap 5.3 vocabulary.
-3. If the Phoenix theme uses an extension (`btn-phoenix-*`, `badge-phoenix`…), override it in its
-   `PhoenixStyleProvider` (`Themes.Phoenix`) and, if Bootstrap has no equivalent, decide its fallback in the
-   Bootstrap one or cover it in `ph4blazor-compat.css` with a neutral `p4b-*` class (such as `p4b-badge-soft`, which
-   the Phoenix theme replaces with `badge-phoenix`). The list of extensions is part of the contract: adding one is an
+3. If Bootstrap has no equivalent, decide its fallback or cover it in `ph4blazor-compat.css` with a neutral `p4b-*`
+   class (such as `p4b-badge-soft`). The list of extensions is part of the contract: adding one is an
    API change (CHANGELOG).
 4. Tests for the method in `Bootstrap5StyleProviderTests` (and in the theme's tests if it overrides it).
 5. **No own `style` attributes** (strict CSP, [csp.md](csp.md)): a fixed value or one from a small set is a provider
@@ -78,13 +76,11 @@ No Bootstrap class literals or loose theme classes in the component: the theme d
 6. **The core has no CSS** (no `.razor.css` either; ADR-001). If a component needs rules that are not in
    Bootstrap or in the theme's sheet (for example, the fallback of the accordion to `<details>`), create an own class
    with the `p4b-` prefix, which comes from a provider method (`AccordionSummary()` →
-   `accordion-header p4b-accordion-summary`), and write the rules in both themes: `ph4blazor-compat.css` (Bootstrap,
-   `--bs-*` variables) and `ph4blazor.css` (Phoenix theme, `--phoenix-*` variables), with logical properties. The
-   tests `BootstrapThemeResourcesTests` and those of the Phoenix theme (`PhoenixThemeResourcesTests`) check that they
-   are defined.
+   `accordion-header p4b-accordion-summary`), and write the rules in
+   `ph4blazor-compat.css` (Bootstrap theme, `--bs-*` variables), with logical properties. The tests
+   `BootstrapThemeResourcesTests` check that they are defined.
 7. **Theme variables outside the themes.** If the CSS of a package that is not a theme (charts, integrations) or of
-   the demo needs a theme variable, use `var(--p4b-theme-x, var(--bs-x))`, never the theme's own variable by its name,
-   and add `--p4b-theme-x` to the variable bridge of the Phoenix theme (see [theme.md](theme.md#css-variables)).
+   the demo needs a theme variable, use `var(--p4b-theme-x, var(--bs-x))`, never the theme's own variable by its name (see [theme.md](theme.md#css-variables)).
 
 Providers are registered as **singletons**: stateless and thread-safe.
 
@@ -294,7 +290,7 @@ Three pieces of M3 with their own rules, which serve as a model for similar comp
   `RendererInfo.IsInteractive` and unregister in `DisposeAsync`. Combinations are in `HotkeyCombination` (`Mod` =
   Cmd/Ctrl, labels per system). Tests: `Infrastructure/AtajosJs` configures the module and returns the entries of the
   last `update`.
-- **CSS only** (`Prose`): a provider method (`Prose(size, fullWidth)`) and rules with `:where()` in both themes, so that
+- **CSS only** (`Prose`): a provider method (`Prose(size, fullWidth)`) and rules with `:where()` in the theme, so that
   the specificity is that of the container class and the content's classes (highlighters, utilities) take precedence.
 
 Internal texts (ARIA labels, help titles, empty text) as `string?` parameters with the localized text used when they are
@@ -389,8 +385,7 @@ methods in the block "Visualization (#32)"; the enumerations `TreeViewSelectionM
   first interactive render paint the final value (or the first phrase), so there is no flicker; after the first render
   `prefers-reduced-motion` is checked (`js/motion.js`) and only then is it animated. While it runs, the animated text is
   `aria-hidden` and the final value goes in a `visually-hidden` element. Numbers are formatted with `Culture`.
-- **CSS**: rules `p4b-timeline*`, `p4b-treeview*`, `p4b-typed-*`… in `ph4blazor.css` (variables of the Phoenix theme) and
-  in `ph4blazor-compat.css` (`--bs-*` variables), with logical properties, the tree arrow mirrored in RTL and
+- **CSS**: rules `p4b-timeline*`, `p4b-treeview*`, `p4b-typed-*`… in `ph4blazor-compat.css` (`--bs-*` variables), with logical properties, the tree arrow mirrored in RTL and
   `prefers-reduced-motion` for the cursor.
 
 Texts: `TreeViewLabel` (default accessible name of the tree) and `EmptyStateTitle`.
@@ -399,14 +394,14 @@ Texts: `TreeViewLabel` (default accessible name of the tree) and `EmptyStateTitl
 
 ```csharp
 builder.Services.AddPh4Blazor()      // Bootstrap5StyleProvider by default
-    .AddPhoenixTheme();                   // Phoenix theme; or .AddBootstrapTheme(), or .UseStyleProvider<MiProveedor>()
+    .AddBootstrapTheme();                 // or .UseStyleProvider<MyProvider>()
 ```
 
 `AddPh4Blazor()` uses `TryAdd`: calling it after registering a theme does not undo it.
 
 ## Differences: DiffView and MergeView (#69)
 
-Components with no equivalent in the Phoenix theme template, which serve as a model for other "calculation" components:
+Components that serve as a model for other "calculation" components:
 
 - **The calculation is public API without an interface** (`Phydelta.Ph4Blazor.Diffing`): `TextDiff.Compare` (Myers in
   linear space by lines and, within each pair of changed lines, by words; `GetHunks`, `ToUnifiedDiff`) and
@@ -423,9 +418,8 @@ Components with no equivalent in the Phoenix theme template, which serve as a mo
 - **Not only color**: each changed line carries a visible mark (`+`, `-`, `!`, `×`) with `aria-hidden` and a localized
   hidden text ("Added:", "In conflict:"…); the changed words go in `<ins>`/`<del>` (and in high-contrast mode they are
   underlined or struck through).
-- **Styles**: `Diff*`/`Merge*` methods of the provider (state of each cell with `DiffCellKind`) and an own layer in both
-  themes with the theme variables (`--bs-*` in `ph4blazor-compat.css`, `--#{$prefix}*` in
-  `Styles/ph4blazor/_diff.scss`), customizable with `--p4b-diff-*`. Each row is a CSS grid, so long lines wrap without
+- **Styles**: `Diff*`/`Merge*` methods of the provider (state of each cell with `DiffCellKind`) and an own layer in
+  `ph4blazor-compat.css` with the theme variables (`--bs-*`), customizable with `--p4b-diff-*`. Each row is a CSS grid, so long lines wrap without
   misaligning the columns.
 
 ## Tables (#31)
@@ -442,7 +436,7 @@ depend on QuickGrid): `ThemedQuickGrid<TGridItem>` wraps `QuickGrid` (it passes 
 to `Items`/`ItemsProvider` to know the total and paint the empty state), `ThemedPropertyColumn`/`ThemedTemplateColumn`
 inherit from QuickGrid's columns and change only the header (link with the sort in the URL, as in QuickGrid 11), and
 `ThemedPaginator` uses the core's `Pagination` in link mode. Classes in the block "QuickGrid (#88)" of the provider; CSS in
-both themes (see [tables.md](tables.md#quickgrid)).
+the theme (see [tables.md](tables.md#quickgrid)).
 
 ## Drag and drop (Sortable, #33)
 
@@ -483,7 +477,7 @@ included in the package**:
   changes, the editor is destroyed and created again. Those that allow live changes (`ReadOnly`, `Disabled`, validation)
   are applied with individual calls.
 - **Styles in the package**, not in the themes: a sheet with `--p4b-theme-*` variables with a fallback to `--bs-*` (works
-  for both themes and dark mode), which the module links, and, for the content iframe, `--p4b-editor-*` properties set
+  for any theme and dark mode), which the module links, and, for the content iframe, `--p4b-editor-*` properties set
   through CSSOM instead of `<style>` (CSP, see [csp.md](csp.md#editor-tinymce)).
 - Tests: `IntegrationEditor/TinyMceEditorTests.razor` simulates the module with bUnit's strict JSInterop (configuration,
   callbacks with the captured `DotNetObjectReference`, recreation, `ThemeState`, validation and dispose).
@@ -540,7 +534,7 @@ serve other integrations with third-party JS libraries:
 - **Parameter changes**: send to the JS only what changes after each render (collection reference, options compared by
   value) and do not send back the view that the map itself has just reported.
 - **Library styles in isolated CSS** with `::deep` and the `--p4b-theme-*` variables with a `--bs-*` fallback, instead of
-  in the theme sheets: it follows both themes and dark mode without touching them.
+  in the theme sheets: it follows the theme and dark mode without touching them.
 - Tests: `LeafletJs` configures the module and the object returned by `create` in strict mode; the `[JSInvokable]`
   (`On…FromJs`) are called from bUnit. What Leaflet does (clusters, popups with Blazor events, keyboard) is tested in
   `MapsE2ETests` (Playwright, with the tiles served locally).
@@ -554,7 +548,7 @@ serve other integrations with third-party JS libraries:
   `scripts/actualizar-fullcalendar.mjs` (branch 6 only). It is not edited by hand: the script is run again.
 - **The toolbar is Blazor's** (`headerToolbar: false`): `IStyleProvider.Calendar*` classes (block "Calendar (#36)"),
   `Ph4TextKeys.Calendar*` texts, `role="toolbar"`, an `aria-live` title and `aria-pressed` on the views. The rest is painted
-  by FullCalendar (`fc-*`) with the package's `css/calendar.css` sheet, which uses the variables of both themes.
+  by FullCalendar (`fc-*`) with the package's `css/calendar.css` sheet, which uses the variables of the theme.
 - **JS only keeps keys**: events travel as DTOs with an internal `id`, and the handlers receive the `CalendarEvent`
   instance that the app passed. Dragging and resizing wait for .NET's response to call `revert()` if canceled; otherwise,
   the component copies the new dates into the event.
@@ -583,7 +577,7 @@ serve other integrations with third-party JS libraries:
 - **The toolbar is Blazor's**: classes from `IGanttStyleProvider` (package interface with default values, like
   `IMermaidStyleProvider`), `Ph4TextKeys.Gantt*` texts, `role="toolbar"` and `aria-pressed` on the scales. The rest is
   painted by DHTMLX with the package's `css/gantt.css` sheet, which redefines its `--dhx-gantt-*` variables (the base ones
-  and the derived ones, which DHTMLX resolves in `:root`) with those of both themes.
+  and the derived ones, which DHTMLX resolves in `:root`) with those of the theme.
 - **JS only keeps keys**: tasks travel as DTOs with their `Id`, and the handlers receive the `GanttTask`/`GanttLink`
   instance that the app passed. Dragging and linking wait for .NET's response to undo the change if it is canceled;
   otherwise, the component copies the new dates and progress into the task.
@@ -623,7 +617,7 @@ of its own:
 
 Texts: `ChartLabel` (default accessible name) and `ChartLoading`.
 
-When porting examples from the Phoenix theme template (ECharts 5): in ECharts 6 the legend goes **at the bottom** by
+When porting examples from ECharts 5: in ECharts 6 the legend goes **at the bottom** by
 default; set `Top = "0"` to keep it at the top, as in those examples. The functions of the examples are replaced by
 `ChartFunctions` (`Tooltip`, `TooltipPosition`, `Abbreviate3`, `Thousands`…), ECharts templates (`"{b}: {c}"`) or values
 calculated in C#.
@@ -701,8 +695,8 @@ section. A model for a component that **composes another one with JS behavior** 
   `aria-hidden="true"`) and decodes the entities with `WebUtility.HtmlDecode`. With broken markup it does not fail: it
   skips the heading.
 - **Styles**: `IStyleProvider.TableOfContents(sticky)`, `TableOfContentsTitle()`, `TableOfContentsList(depth)`,
-  `TableOfContentsItem()` and `TableOfContentsLink(active)` (classes `p4b-toc*`); rules in `ph4blazor.css` (Phoenix theme)
-  and `ph4blazor-compat.css` (Bootstrap theme), with logical properties. The fixed variant (`Sticky`) is placed at
+  `TableOfContentsItem()` and `TableOfContentsLink(active)` (classes `p4b-toc*`); rules in `ph4blazor-compat.css`
+  (Bootstrap theme), with logical properties. The fixed variant (`Sticky`) is placed at
   `--p4b-toc-sticky-top` from the top edge (by default, `--p4b-navbar-top-height` + 1rem) and scrolls on its own if it
   does not fit. No generated `style`: compatible with a strict CSP.
 - Text: `TableOfContentsLabel` (accessible name of the `<nav>`, replaceable with `AriaLabel`).
@@ -729,8 +723,7 @@ existing ones:
 - **Highlighting**: `CommandHighlight` (`Text`, `Query`; without `Query` it takes the palette's through a named cascading
   value) splits the text with `CompareInfo.IndexOf`, ignoring the culture's case and accents, word by word, and marks the
   matches with `<mark>` (`IStyleProvider.CommandPaletteMark()`).
-- Styles: `CommandPalette*` methods of the provider and `p4b-command-palette*` rules in `ph4blazor.css` and
-  `ph4blazor-compat.css` (width with the `modal-width` variable of each theme, maximum height of the list, active item
+- Styles: `CommandPalette*` methods of the provider and `p4b-command-palette*` rules in `ph4blazor-compat.css` (width with the `modal-width` variable of each theme, maximum height of the list, active item
   with `primary-bg-subtle`). Texts: `CommandPalette*` keys.
 - Render modes: interactive only; in Static SSR nothing is rendered (not even the shortcut).
 - Tests: `CommandPaletteTests` configures `SuperposicionJs`, `AtajosJs` and its own module; it opens the palette with
@@ -772,7 +765,7 @@ existing ones:
   preview) and stays open while the pointer or the focus is in it.
 - **Classes**: `IStyleProvider.LinkPreview()` (container, `p4b-link-preview-host`), `LinkPreviewPanel()`
   (`p4b-link-preview popover`), `LinkPreviewBody()` (`popover-body`) and `LinkPreviewLoading()`; the component adds
-  `FloatingInitial()`, `fade` and `show`. Rules in `ph4blazor.css` and `ph4blazor-compat.css` (wider than the popover,
+  `FloatingInitial()`, `fade` and `show`. Rules in `ph4blazor-compat.css` (wider than the popover,
   no transition with `prefers-reduced-motion`).
 - **Render modes**: in Static SSR and in prerendering only the container is rendered; the links work without preview. On
   touch, the tap follows the link (it does not open with a `pointerenter` of type `touch`).
@@ -803,8 +796,7 @@ it (use case: the diagrams of the S-Brain pages). It follows the `SplitPane` mod
   API does not exist or is rejected. It does not use `Modal`: the content is not duplicated (an SVG with internal `id`s,
   such as the arrow markers, cannot be present twice on the page).
 - **Classes** of the provider (`ZoomPanViewer(interactive, fullscreen)`, `ZoomPanViewerToolbar`, `ZoomPanViewerButton`,
-  `ZoomPanViewerLevel`, `ZoomPanViewerViewport`, `ZoomPanViewerContent`) with rules in `ph4blazor.css` and
-  `ph4blazor-compat.css`; default height 24rem with the variable `--p4b-zoom-pan-height` (`Height` sets it through CSSOM).
+  `ZoomPanViewerLevel`, `ZoomPanViewerViewport`, `ZoomPanViewerContent`) with rules in `ph4blazor-compat.css`; default height 24rem with the variable `--p4b-zoom-pan-height` (`Height` sets it through CSSOM).
   Command animation with `[data-p4b-animate]`, removed with `prefers-reduced-motion`.
 - Tests: `Components/ZoomPanViewerTests` (module simulated with `SetupModule`; the `[JSInvokable]` are called directly)
   and those of the theme sheets.
@@ -838,7 +830,7 @@ ones and bring no dependencies (ADR-005 left them for after 1.0). Common rules:
   (`DateFormatter` replaces it); `FileManager` and `EmailAttachment` format the bytes in binary B/KB/MB/GB ("2.4 MB").
 - Styles: `Kanban*`, `Chat*`, `EmojiPicker*`, `Email*` and `FileManager*` methods of the provider; the rules
   `p4b-kanban*`, `p4b-chat*`, `p4b-emoji-picker*`, `p4b-email*` and `p4b-file*` are in the shared layer
-  `ph4blazor-compat.css`, which the Phoenix theme includes when compiling (ADR-019). Variables to adjust sizes:
+  `ph4blazor-compat.css`. Variables to adjust sizes:
   `--p4b-kanban-column-width`, `--p4b-kanban-height`, `--p4b-chat-height`, `--p4b-chat-sidebar-width`,
   `--p4b-email-sender-width` and `--p4b-file-tile-width`.
 - Demo: `/apps/kanban`, `/apps/chat`, `/apps/correo` and `/apps/archivos`. The Gantt chart assessment is in

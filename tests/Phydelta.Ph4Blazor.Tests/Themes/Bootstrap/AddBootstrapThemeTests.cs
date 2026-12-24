@@ -2,7 +2,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Phydelta.Ph4Blazor.Styling;
 using Phydelta.Ph4Blazor.Themes.Bootstrap;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Themes.Bootstrap;
 
@@ -23,11 +22,11 @@ public class AddBootstrapThemeTests
     }
 
     [Fact]
-    public void AddBootstrapTheme_AfterAddPhoenixTheme_ReplacesPhoenixProvider()
+    public void AddBootstrapTheme_AfterOtherProvider_ReplacesIt()
     {
         var services = new ServiceCollection();
 
-        services.AddPh4Blazor().AddPhoenixTheme().AddBootstrapTheme();
+        services.AddPh4Blazor().UseStyleProvider<ProveedorPropio>().AddBootstrapTheme();
 
         using var proveedor = services.BuildServiceProvider();
         Assert.IsType<Bootstrap5StyleProvider>(proveedor.GetRequiredService<IStyleProvider>());
@@ -35,22 +34,11 @@ public class AddBootstrapThemeTests
     }
 
     [Fact]
-    public void AddPhoenixTheme_AfterAddBootstrapTheme_ReplacesBootstrapProvider()
-    {
-        var services = new ServiceCollection();
-
-        services.AddPh4Blazor().AddBootstrapTheme().AddPhoenixTheme();
-
-        using var proveedor = services.BuildServiceProvider();
-        Assert.IsType<PhoenixStyleProvider>(proveedor.GetRequiredService<IStyleProvider>());
-    }
-
-    [Fact]
     public void AddBootstrapTheme_AddPh4BlazorAfter_DoesNotUndoTheme()
     {
         var services = new ServiceCollection();
 
-        services.AddPh4Blazor().AddPhoenixTheme().AddBootstrapTheme();
+        services.AddPh4Blazor().UseStyleProvider<ProveedorPropio>().AddBootstrapTheme();
         services.AddPh4Blazor();
 
         using var proveedor = services.BuildServiceProvider();

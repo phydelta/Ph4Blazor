@@ -4,7 +4,7 @@
 @using Phydelta.Ph4Blazor.Tests.Infrastructure
 @inherits Ph4BlazorTestContext
 
-@* TreeView (#32, replaces theme/treeview.js of the Phoenix theme). *@
+@* TreeView (#32). *@
 
 @code {
     private const string Focus = "Blazor._internal.domWrapper.focus";
@@ -19,8 +19,8 @@
     private static readonly Nodo Ilustraciones = new("Illustrations", Read, Error);
     private static readonly Nodo Pages = new("Pages.zip");
     private static readonly Nodo Diseno = new("UI Design", Pages);
-    private static readonly Nodo Phoenix = new("Phoenix.html");
-    private static readonly Nodo Drive = new("My Drive", Ilustraciones, Diseno, Phoenix);
+    private static readonly Nodo Poster = new("Poster.html");
+    private static readonly Nodo Drive = new("My Drive", Ilustraciones, Diseno, Poster);
     private static readonly Nodo Recent = new("Recent");
     private static readonly Nodo[] Raices = [Drive, Recent];
 
@@ -87,7 +87,7 @@
         grupos[0].ShouldHaveClasses("p4b-treeview-group");
         Nodo_(cut, "My Drive").ShouldHaveAria("expanded", "true").QuerySelector(".p4b-treeview-row")!.ShouldHaveClasses("p4b-treeview-expanded");
         Nodo_(cut, "Read.txt").ShouldHaveAria("level", "3").ShouldHaveAria("setsize", "2").ShouldHaveAria("posinset", "1");
-        Nodo_(cut, "Phoenix.html").ShouldHaveAria("level", "2").ShouldHaveAria("posinset", "3");
+        Nodo_(cut, "Poster.html").ShouldHaveAria("level", "2").ShouldHaveAria("posinset", "3");
         Assert.Equal(7, Nodos(cut).Count);
     }
 
@@ -126,7 +126,7 @@
         Tecla(cut, "ArrowDown");
         Assert.Equal("Recent", Enfocado(cut));
         Tecla(cut, "ArrowUp");
-        Assert.Equal("Phoenix.html", Enfocado(cut));
+        Assert.Equal("Poster.html", Enfocado(cut));
         Tecla(cut, "Home");
         Assert.Equal("My Drive", Enfocado(cut));
         Assert.Contains(JSInterop.Invocations, i => i.Identifier == Focus);
@@ -172,9 +172,9 @@
         Tecla(cut, "p");
         Assert.Equal("Pages.zip", Enfocado(cut));
         Tecla(cut, "P");
-        Assert.Equal("Phoenix.html", Enfocado(cut));
+        Assert.Equal("Poster.html", Enfocado(cut));
         Tecla(cut, "x");
-        Assert.Equal("Phoenix.html", Enfocado(cut));
+        Assert.Equal("Poster.html", Enfocado(cut));
     }
 
     [Fact]
@@ -263,7 +263,7 @@
 
         Nodo_(cut, "Read.txt").QuerySelector(".p4b-treeview-row")!.Click();
         Nodo_(cut, "UI Design").QuerySelector("input")!.Click();
-        Nodo_(cut, "Phoenix.html").QuerySelector("input")!.Click();
+        Nodo_(cut, "Poster.html").QuerySelector("input")!.Click();
         Assert.Contains(Drive, marcados);
         Nodo_(cut, "My Drive").ShouldHaveAria("checked", "true");
     }

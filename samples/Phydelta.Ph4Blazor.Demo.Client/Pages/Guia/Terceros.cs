@@ -12,15 +12,13 @@ public static class Terceros
     public static IReadOnlyList<Tercero> Incluidos { get; } =
     [
         new("Bootstrap", "Bootstrap", "5.3.8", "MIT", "https://getbootstrap.com", "https://github.com/twbs/bootstrap",
-            [Prefijo + ".Themes.Bootstrap", Prefijo + ".Themes.Phoenix"], "utilidades"),
+            [Prefijo + ".Themes.Bootstrap"], "utilidades"),
         new("FloatingUi", "Floating UI", "1.8.0", "MIT", "https://floating-ui.com", "https://github.com/floating-ui/floating-ui",
             [Prefijo], "componentes/popovers"),
         new("Feather", "Feather", "4.29.2", "MIT", "https://feathericons.com", "https://github.com/feathericons/feather",
-            [Prefijo + ".Icons", Prefijo, Prefijo + ".Themes.Bootstrap", Prefijo + ".Themes.Phoenix"], "iconos"),
+            [Prefijo + ".Icons", Prefijo, Prefijo + ".Themes.Bootstrap"], "iconos"),
         new("FontAwesome", "Font Awesome Free", "7.3.1", "CC BY 4.0 · SIL OFL 1.1 · MIT", "https://fontawesome.com",
             "https://github.com/FortAwesome/Font-Awesome", [Prefijo + ".Icons"], "iconos"),
-        new("NunitoSans", "Nunito Sans", "5.3.0", "SIL OFL 1.1", "https://fonts.google.com/specimen/Nunito+Sans",
-            "https://github.com/Fonthausen/NunitoSans", [Prefijo + ".Themes.Phoenix"], "tema"),
         new("ECharts", "Apache ECharts", "6.1.0", "Apache-2.0", "https://echarts.apache.org", "https://github.com/apache/echarts",
             [Prefijo + ".Charts"], "graficos"),
         new("FullCalendar", "FullCalendar", "6.1.22", "MIT", "https://fullcalendar.io", "https://github.com/fullcalendar/fullcalendar",

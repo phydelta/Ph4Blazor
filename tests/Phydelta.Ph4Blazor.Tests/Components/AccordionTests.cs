@@ -1,3 +1,4 @@
+using Phydelta.Ph4Blazor.Styling;
 using AngleSharp.Dom;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
@@ -304,22 +305,30 @@ public class AccordionTests : Ph4BlazorTestContext
     }
 }
 
-// With the Phoenix theme: it must be registered before SetRendererInfo, which initializes the services.
-public class AccordionPhoenixThemeTests : Ph4BlazorTestContext
+// With a derived provider: it must be registered before SetRendererInfo, which initializes the services.
+public class AccordionCustomProviderTests : Ph4BlazorTestContext
 {
-    public AccordionPhoenixThemeTests()
+    public AccordionCustomProviderTests()
     {
-        Services.AddPh4Blazor().AddPhoenixTheme();
+        Services.AddPh4Blazor().UseStyleProvider<ProveedorDeAcordeon>();
         SetRendererInfo(Interactivo);
     }
 
     [Fact]
-    public void Render_PhoenixTheme_ArrowIconAndBodyWithoutTopPadding()
+    public void Render_DerivedProvider_UsesOverriddenIconAndBodyClasses()
     {
         var cut = Render<Accordion>(p => p.Add(a => a.IconStyle, AccordionIcon.Arrow)
             .AddChildContent<AccordionItem>(i => i.Add(x => x.Title, "A")));
 
-        cut.Find("div").ShouldHaveClasses("accordion", "accordion-button-arrow-icon");
+        cut.Find("div").ShouldHaveClasses("accordion", "accordion-button-custom-icon");
         Assert.Equal("accordion-body pt-0", cut.Find(".accordion-body").GetAttribute("class"));
+    }
+
+    private sealed class ProveedorDeAcordeon : Bootstrap5StyleProvider
+    {
+        protected override string? AccordionIconClass(AccordionIcon icon) =>
+            icon == AccordionIcon.Arrow ? "accordion-button-custom-icon" : base.AccordionIconClass(icon);
+
+        public override string AccordionBody() => "accordion-body pt-0";
     }
 }

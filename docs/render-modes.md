@@ -28,7 +28,7 @@ arrives before interactivity).
 
 | Component | Static SSR | Prerender (Server/WASM/Auto) | Server · WASM · Auto |
 |---|---|---|---|
-| `ThemeInitScript` / `ThemeHead` (Phoenix and Bootstrap themes) | ✔ (inline script: theme applied before the first paint, survives enhanced navigation) | ✔ | ✔ |
+| `ThemeInitScript` / `ThemeHead` (Bootstrap theme) | ✔ (inline script: theme applied before the first paint, survives enhanced navigation) | ✔ | ✔ |
 | `ThemeToggle` | ✔ handled by the `ThemeInitScript` script | ✔ handled by the script until there is interactivity | ✔ (`ThemeState`) |
 | `InputColorScheme` bound to `ThemeState` | ✔ handled by the script | ✔ script until interactivity | ✔ |
 | `InputColorScheme` controlled (`@bind-Value`) | degrades: radios **disabled** | ✔ (enabled) | ✔ |

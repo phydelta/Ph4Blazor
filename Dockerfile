@@ -12,21 +12,14 @@ FROM mcr.microsoft.com/dotnet/sdk:11.0-alpine AS build
 ENV DOTNET_NOLOGO=1 \
     DOTNET_CLI_TELEMETRY_OPTOUT=1
 # git: SourceLink for the src/ projects (without .git in the context it only warns).
-# nodejs/npm: SCSS pipeline of the Phoenix theme (Phydelta.Ph4Blazor.Themes.Phoenix, docs/styles.md); same as in CI.
-RUN apk add --no-cache git nodejs npm icu-libs
+RUN apk add --no-cache git icu-libs
 WORKDIR /src
-
-# npm dependencies of the SCSS pipeline in their own layer (only changes with package-lock.json). The build sees
-# node_modules up to date and does not repeat `npm ci`.
-COPY src/Phydelta.Ph4Blazor.Themes.Phoenix/package.json src/Phydelta.Ph4Blazor.Themes.Phoenix/package-lock.json src/Phydelta.Ph4Blazor.Themes.Phoenix/
-RUN cd src/Phydelta.Ph4Blazor.Themes.Phoenix && npm ci --no-audit --no-fund
 
 # Restore first, only the project files, to take advantage of the layer cache.
 COPY global.json Directory.Build.props Directory.Packages.props ./
 COPY src/Directory.Build.props src/
 COPY src/Phydelta.Ph4Blazor/Phydelta.Ph4Blazor.csproj src/Phydelta.Ph4Blazor/
 COPY src/Phydelta.Ph4Blazor.Icons/Phydelta.Ph4Blazor.Icons.csproj src/Phydelta.Ph4Blazor.Icons/
-COPY src/Phydelta.Ph4Blazor.Themes.Phoenix/Phydelta.Ph4Blazor.Themes.Phoenix.csproj src/Phydelta.Ph4Blazor.Themes.Phoenix/Phydelta.Ph4Blazor.Themes.Phoenix.Scss.targets src/Phydelta.Ph4Blazor.Themes.Phoenix/
 COPY src/Phydelta.Ph4Blazor.Themes.Bootstrap/Phydelta.Ph4Blazor.Themes.Bootstrap.csproj src/Phydelta.Ph4Blazor.Themes.Bootstrap/
 COPY src/Phydelta.Ph4Blazor.Integrations.Editor/Phydelta.Ph4Blazor.Integrations.Editor.csproj src/Phydelta.Ph4Blazor.Integrations.Editor/
 COPY src/Phydelta.Ph4Blazor.Integrations.CodeEditor/Phydelta.Ph4Blazor.Integrations.CodeEditor.csproj src/Phydelta.Ph4Blazor.Integrations.CodeEditor/

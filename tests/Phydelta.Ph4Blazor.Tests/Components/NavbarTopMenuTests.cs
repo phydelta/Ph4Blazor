@@ -49,7 +49,7 @@ public class NavbarTopMenuTests : Ph4BlazorTestContext
             .Single(b => b.TextContent.Contains(titulo, StringComparison.Ordinal));
 
     [Fact]
-    public void Render_WithMenu_RendersPhoenixListWithScriptAttributes()
+    public void Render_WithMenu_RendersListWithScriptAttributes()
     {
         var cut = RenderSolo();
 
@@ -181,7 +181,7 @@ public class NavbarTopMenuTests : Ph4BlazorTestContext
         var mega = cut.Find("#" + boton.GetAttribute("aria-controls"));
         Assert.Equal("DIV", mega.TagName);
         mega.ShouldHaveClasses("dropdown-menu", "navbar-dropdown-caret", "dropdown-menu-card", "py-0");
-        cut.Find(".dropdown-menu-card > .border-0.scrollbar > .img-dropdown > .row.gx-4.gy-5");
+        cut.Find(".dropdown-menu-card > .border-0.scrollbar > .px-3.pt-4.pb-3 > .row.gx-4.gy-5");
         var columnas = cut.FindAll(".dropdown-menu-card .row > .col-12.col-sm-6.col-md-4");
         Assert.Equal(2, columnas.Count);
         // Loose links in the first column, with the dropdown title.

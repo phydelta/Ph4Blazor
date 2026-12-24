@@ -19,7 +19,7 @@
   top: 0.5rem;
 }
 
-/* Size of the name next to the logo (fs-7 of the Phoenix theme; Bootstrap has no such scale). */
+/* Size of the name next to the logo (Bootstrap has no such step in its scale). */
 .demo-marca {
   font-size: 1.25rem;
 }

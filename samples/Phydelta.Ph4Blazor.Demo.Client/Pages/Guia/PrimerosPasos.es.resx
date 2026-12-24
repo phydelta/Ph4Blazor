@@ -19,7 +19,7 @@
     <value>Primeros pasos</value>
   </data>
   <data name="Introduccion" xml:space="preserve">
-    <value>Cuatro pasos tras &lt;a href="guia/instalacion"&gt;instalar los paquetes&lt;/a&gt;: registrar los servicios, poner el tema en el &lt;code&gt;&amp;lt;head&amp;gt;&lt;/code&gt;, añadir los espacios de nombres y usar un componente. Los ejemplos usan el tema Bootstrap; con el tema Phoenix, cambia &lt;code&gt;AddBootstrapTheme&lt;/code&gt; por &lt;code&gt;AddPhoenixTheme&lt;/code&gt; y el espacio de nombres &lt;code&gt;Themes.Bootstrap&lt;/code&gt; por &lt;code&gt;Themes.Phoenix&lt;/code&gt;.</value>
+    <value>Cuatro pasos tras &lt;a href="guia/instalacion"&gt;instalar los paquetes&lt;/a&gt;: registrar los servicios, poner el tema en el &lt;code&gt;&amp;lt;head&amp;gt;&lt;/code&gt;, añadir los espacios de nombres y usar un componente.</value>
   </data>
   <data name="Paso1" xml:space="preserve">
     <value>1. Registrar los servicios</value>

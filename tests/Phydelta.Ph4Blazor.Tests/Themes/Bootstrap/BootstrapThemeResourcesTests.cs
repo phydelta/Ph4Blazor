@@ -1,4 +1,3 @@
-using System.Text.Json;
 using System.Text.RegularExpressions;
 using Phydelta.Ph4Blazor.Styling;
 using Phydelta.Ph4Blazor.Themes.Bootstrap;
@@ -7,7 +6,7 @@ namespace Phydelta.Ph4Blazor.Tests.Themes.Bootstrap;
 
 /// <summary>
 /// Checks the package files in the repository (src/Phydelta.Ph4Blazor.Themes.Bootstrap): that it carries no
-/// JavaScript, that the Bootstrap copy is complete and aligned with the one in the Phoenix theme, and that the
+/// JavaScript, that the Bootstrap copy is complete and all its variants carry the same version, and that the
 /// compat layer covers all the classes emitted by <see cref="Bootstrap5StyleProvider"/>.
 /// </summary>
 public partial class BootstrapThemeResourcesTests
@@ -61,19 +60,16 @@ public partial class BootstrapThemeResourcesTests
     }
 
     [Fact]
-    public void Bootstrap_VersionedCopy_IsSameVersionAsPhoenixTheme()
+    public void Bootstrap_VersionedCopy_AllVariantsHaveSameVersion()
     {
-        using var lockPhoenix = JsonDocument.Parse(File.ReadAllText(
-            Path.Join(RaizDelRepositorio(), "src", "Phydelta.Ph4Blazor.Themes.Phoenix", "package-lock.json")));
-        var esperada = lockPhoenix.RootElement.GetProperty("packages").GetProperty("node_modules/bootstrap")
-            .GetProperty("version").GetString();
+        var versiones = new[] { (false, false), (false, true), (true, false), (true, true) }
+            .Select(v => File.ReadAllText(Recurso(BootstrapThemeAssets.StylesheetPath(v.Item1, v.Item2)))[..400])
+            .Select(cabecera => VersionDeBootstrap().Match(cabecera).Groups[1].Value)
+            .ToArray();
 
-        foreach (var (rtl, minificada) in new[] { (false, false), (false, true), (true, false), (true, true) })
-        {
-            var cabecera = File.ReadAllText(Recurso(BootstrapThemeAssets.StylesheetPath(rtl, minificada)))[..400];
-            Assert.Equal(esperada, VersionDeBootstrap().Match(cabecera).Groups[1].Value);
-        }
-
+        var esperada = versiones[0];
+        Assert.NotEmpty(esperada);
+        Assert.All(versiones, v => Assert.Equal(esperada, v));
         Assert.Contains($"Bootstrap {esperada}", File.ReadAllText(Path.Join(Proyecto, "THIRD-PARTY-NOTICES.md")), StringComparison.Ordinal);
     }
 

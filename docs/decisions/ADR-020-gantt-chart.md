@@ -7,8 +7,8 @@
 
 ## Context
 
-The Phoenix theme template used **dhtmlx-gantt 9**, which at that time was only offered under a GPL or commercial license.
-That is why the migration plan (section 3.3) left it out and asked to evaluate another license option compatible with MIT.
+The reference template used **dhtmlx-gantt 9**, which at that time was only offered under a GPL or commercial license.
+That is why the initial plan left it out and asked to evaluate another license option compatible with MIT.
 Issue #42 collects it as a task: "Evaluate `GanttChart` with a license-compatible library".
 
 What a Ph4Blazor `GanttChart` would need: tasks with start, end and progress, hierarchy (phases), dependencies with arrows,

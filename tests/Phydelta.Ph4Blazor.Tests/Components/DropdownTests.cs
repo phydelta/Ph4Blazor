@@ -1,3 +1,4 @@
+using Phydelta.Ph4Blazor.Styling;
 using AngleSharp.Dom;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
@@ -345,15 +346,20 @@ public class DropdownTests : Ph4BlazorTestContext
     }
 
     [Fact]
-    public void Click_WithPhoenixTheme_ReadsAlignmentFromPhoenixVariable()
+    public void Click_DerivedProvider_ReadsAlignmentFromItsVariable()
     {
-        Services.AddPh4Blazor().AddPhoenixTheme();
+        Services.AddPh4Blazor().UseStyleProvider<ProveedorDeMenu>();
         var js = ConfigurarModulo();
         var cut = Render<DropdownDePrueba>();
 
         Boton(cut).Click();
 
-        Assert.Equal("--phoenix-position", js.OpcionesDePosicion()["alignProperty"]);
+        Assert.Equal("--custom-position", js.OpcionesDePosicion()["alignProperty"]);
+    }
+
+    private sealed class ProveedorDeMenu : Bootstrap5StyleProvider
+    {
+        public override string DropdownPositionProperty() => "--custom-position";
     }
 
     [Fact]

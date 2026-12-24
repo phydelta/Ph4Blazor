@@ -1,6 +1,5 @@
 using Phydelta.Ph4Blazor.Integrations.Maps;
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.IntegrationMaps;
 
@@ -47,10 +46,8 @@ public class MapTypesTests
     public void Providers_LeafletMap()
     {
         Assert.Equal("p4b-leaflet-map", new Bootstrap5StyleProvider().LeafletMap());
-        Assert.Equal("p4b-leaflet-map bg-body-emphasis", new PhoenixStyleProvider().LeafletMap());
         Assert.Equal("p4b-leaflet-map-static d-flex align-items-center justify-content-center text-center p-3 text-body-secondary",
             new Bootstrap5StyleProvider().LeafletMapStatic());
-        Assert.EndsWith("text-body-tertiary", new PhoenixStyleProvider().LeafletMapStatic(), StringComparison.Ordinal);
     }
 
     [Fact]

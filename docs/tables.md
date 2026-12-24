@@ -14,8 +14,7 @@ Examples in the demo: `/tablas`.
 ## `Table`
 
 Markup only: a `<table>` with the classes of `IStyleProvider.Table(...)` and, with `Responsive` (a `Breakpoint?`), the
-`table-responsive[-{bp}]` container (`Breakpoint.ExtraSmall`: at all widths; in the Phoenix theme, with the theme's
-scrollbar). Rows and cells are normal markup; to colour them, use `StyleProvider.TableVariant(Color)` and `TableActive()`.
+`table-responsive[-{bp}]` container (`Breakpoint.ExtraSmall`: at all widths). Rows and cells are normal markup; to colour them, use `StyleProvider.TableVariant(Color)` and `TableActive()`.
 
 ```razor
 <Table Striped="true" Hover="true" Small="true" Responsive="Breakpoint.ExtraSmall">
@@ -117,8 +116,8 @@ its API (`ItemsProvider` with `GridItemsProviderRequest`, EF Core's `IAsyncQuery
 <ThemedPaginator State="paginacion" />
 ```
 
-The styles (`p4b-quickgrid*`) are in the stylesheets of both themes (`Styles/ph4blazor/_quickgrid.scss` and the "QuickGrid
-(#88)" section of `ph4blazor-compat.css`), not in the package: that way they use each theme's variables, go through its
+The styles (`p4b-quickgrid*`) are in the stylesheet of the theme ("QuickGrid (#88)" section of
+`ph4blazor-compat.css`), not in the package: that way they use each theme's variables, go through its
 RTL support, and `<ThemeHead />` already links them. Each selector starts with `table.p4b-quickgrid.quickgrid` and copies
 the structure of QuickGrid's scoped rule, so it always wins over `[b-xxxx]` and over `.quickgrid[theme=default]` without
 `!important`. `ThemedQuickGrid` passes `Theme="null"` so that the default theme is not loaded. Sort and options icons are
@@ -128,7 +127,7 @@ unwrapped `QuickGrid` also takes on the look with `Class="@Styles.QuickGrid()"` 
 
 The classes come from `IQuickGridStyleProvider`, an interface of the package itself that derives from `IStyleProvider`
 (the core contract has no QuickGrid members). All its methods have default implementations built from the `Table` and
-`DataTable*` classes of the theme, so a theme that already adapts `DataTable` (such as the Phoenix theme) has nothing to
+`DataTable*` classes of the theme, so a theme that already adapts `DataTable` has nothing to
 do; to change only the QuickGrid classes, its provider also implements `IQuickGridStyleProvider` and defines those
 methods. The `Styles.QuickGrid()`, `Styles.QuickGridNativePaginator()`… extensions (`QuickGridStyleProviderExtensions`)
 work with any `IStyleProvider`.
@@ -157,8 +156,7 @@ end-aligned columns, ellipsis, a link or button without a border).
 
 The classes come from the "Tables (#31)" block of `IStyleProvider` (`Table`, `TableResponsive`, `TableVariant`,
 `TableActive`, `TableCaptionTop`, `DataTable*`). The library's own ones (`p4b-data-table*`: List.js sort arrows, the sort
-number, the checkbox column and dimming while loading) are in `Styles/ph4blazor/_table.scss` (Phoenix theme) and in
-`ph4blazor-compat.css` (Bootstrap theme).
+number, the checkbox column and dimming while loading) are in `ph4blazor-compat.css` (Bootstrap theme).
 
 ## Texts
 

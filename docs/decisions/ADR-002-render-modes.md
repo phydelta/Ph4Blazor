@@ -2,12 +2,11 @@
 
 - **Status:** Accepted (2026-11-01, issue #5)
 - **Names:** updated by [ADR-014](ADR-014-rebranding-ph4blazor.md).
-- **Plan:** sections 2 (goal 2), 3 and 5; risks in section 7
 
 ## Context
 
 The libraries must serve any Blazor Web App: Static SSR, Interactive Server, Interactive WebAssembly and Auto. The
-Phoenix theme template stores the theme (light/dark), RTL and the menu state in `localStorage`, which causes a
+reference template stores the theme (light/dark), RTL and the menu state in `localStorage`, which causes a
 visual *flash* if they are applied after prerendering.
 
 ## Decision

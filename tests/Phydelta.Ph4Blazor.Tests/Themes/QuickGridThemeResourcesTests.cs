@@ -1,15 +1,14 @@
 using System.Text.RegularExpressions;
 using Phydelta.Ph4Blazor.Integrations.QuickGrid;
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Themes;
 
 /// <summary>
-/// Styles of QuickGrid (#88) in both themes: the classes emitted by <see cref="IStyleProvider"/> exist (in
-/// <c>bootstrap.css</c> + <c>ph4blazor-compat.css</c> and in <c>phoenix.css</c>, which includes the same compat layer), QuickGrid's own classes that are styled are in both sheets, and each
-/// rule of the compat layer wins over QuickGrid's isolated CSS by specificity (it starts with <c>table.p4b-quickgrid.quickgrid</c> or with the
-/// pager container) without <c>!important</c> or physical properties.
+/// Styles of QuickGrid (#88): the classes emitted by <see cref="IStyleProvider"/> exist (in <c>bootstrap.css</c> +
+/// <c>ph4blazor-compat.css</c>), QuickGrid's own classes that are styled are in the compat section, and each rule of the compat
+/// layer wins over QuickGrid's isolated CSS by specificity (it starts with <c>table.p4b-quickgrid.quickgrid</c> or with the pager
+/// container) without <c>!important</c> or physical properties.
 /// </summary>
 public partial class QuickGridThemeResourcesTests
 {
@@ -73,26 +72,14 @@ public partial class QuickGridThemeResourcesTests
     }
 
     [Fact]
-    public void PhoenixTheme_ProviderClasses_AreInCompiledSheet()
+    public void CompatSection_OwnAndQuickGridClasses_AreDefined()
     {
-        var definidas = DefinidasEnPhoenix();
-
-        var faltan = ClasesDelProveedor(new PhoenixStyleProvider()).Where(c => !definidas.Contains(c)).Order(StringComparer.Ordinal).ToArray();
-
-        Assert.Empty(faltan);
-    }
-
-    [Fact]
-    public void TwoThemes_OwnAndQuickGridClasses_DefinedInSectionAndCompiledSheet()
-    {
-        var propias = ClasesDelProveedor(new PhoenixStyleProvider()).Where(c => c.StartsWith("p4b-", StringComparison.Ordinal)).ToArray();
+        var propias = ClasesDelProveedor(new Bootstrap5StyleProvider()).Where(c => c.StartsWith("p4b-", StringComparison.Ordinal)).ToArray();
         var esperadas = propias.Concat(ClasesDeQuickGrid).ToArray();
 
         Assert.Equal(["p4b-quickgrid", "p4b-quickgrid-resizable", "p4b-quickgrid-empty", "p4b-quickgrid-paginator"], propias);
         var compat = Definidas(SeccionCompat());
-        var phoenix = DefinidasEnPhoenix();
         Assert.All(esperadas, c => Assert.Contains(c, compat));
-        Assert.All(esperadas, c => Assert.Contains(c, phoenix));
     }
 
     [Fact]
@@ -115,20 +102,11 @@ public partial class QuickGridThemeResourcesTests
         var seccion = SeccionCompat();
 
         Assert.Contains("var(--bs-", seccion, StringComparison.Ordinal);
-        Assert.DoesNotContain("--phoenix-", seccion, StringComparison.Ordinal);
-    }
-
-    // The Phoenix theme CSS is generated at build time (not versioned); without Node (PhoenixSkipScss) it may not exist.
-    private static HashSet<string> DefinidasEnPhoenix()
-    {
-        var hoja = Path.Join(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "phoenix.css");
-        Assert.SkipUnless(File.Exists(hoja), "phoenix.css no está compilado.");
-        return Definidas(Leer("src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "phoenix.css"));
     }
 
     // Selectors of each rule (what comes before each "{", separated by commas), without @media or @-rules.
     private static string[] Selectores(string css) =>
-        [.. Regla().Matches(css.Replace("#{$prefix}", "phoenix-", StringComparison.Ordinal))
+        [.. Regla().Matches(css)
             .Select(m => m.Groups[1].Value.Trim())
             .Where(s => !s.StartsWith('@'))
             .SelectMany(s => s.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))];

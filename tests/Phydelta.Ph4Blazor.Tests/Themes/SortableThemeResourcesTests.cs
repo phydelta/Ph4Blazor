@@ -1,19 +1,16 @@
 using System.Text.RegularExpressions;
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Themes;
 
 /// <summary>
-/// The <c>p4b-sortable-*</c> classes of SortableList (#33) are defined in both themes: in the Phoenix theme SCSS
-/// (compiled sheet <c>phoenix.css</c>, which includes the compat layer) and in <c>ph4blazor-compat.css</c> of the Bootstrap theme,
-/// with logical properties.
+/// The <c>p4b-sortable-*</c> classes of SortableList (#33) are defined in <c>ph4blazor-compat.css</c> of the Bootstrap
+/// theme, with logical properties.
 /// </summary>
 public partial class SortableThemeResourcesTests
 {
     private static readonly string Raiz = RaizDelRepositorio();
 
-    private static readonly string HojaCompilada = Path.Join(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "phoenix.css");
 
     private static readonly string Compat = Path.Join(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Bootstrap", "wwwroot", "css", "ph4blazor-compat.css");
 
@@ -52,29 +49,16 @@ public partial class SortableThemeResourcesTests
         SelectorDeClase().Matches(Comentario().Replace(css, "")).Select(m => m.Groups[1].Value).ToHashSet(StringComparer.Ordinal);
 
     [Fact]
-    public void CompiledSheet_SortableClasses_AreAll()
-    {
-        // The CSS is generated at build time (not versioned); without Node (PhoenixSkipScss) it may not exist.
-        Assert.SkipUnless(File.Exists(HojaCompilada), "phoenix.css no está compilado.");
-
-        var definidas = Definidas(File.ReadAllText(HojaCompilada));
-
-        var propias = Clases(new PhoenixStyleProvider());
-        var faltan = propias.Where(c => !definidas.Contains(c)).ToArray();
-        Assert.Equal(13, propias.Length);
-        Assert.Empty(faltan);
-    }
-
-    [Fact]
     public void Compat_SortableClasses_AreDefinedWithBootstrapVariables()
     {
         var css = File.ReadAllText(Compat);
         var bloque = css[css.IndexOf("Sortable (#33)", StringComparison.Ordinal)..];
 
-        var faltan = Clases(new Bootstrap5StyleProvider()).Where(c => !Definidas(css).Contains(c)).ToArray();
+        var propias = Clases(new Bootstrap5StyleProvider());
+        var faltan = propias.Where(c => !Definidas(css).Contains(c)).ToArray();
+        Assert.Equal(13, propias.Length);
         Assert.Empty(faltan);
         Assert.Contains("var(--bs-tertiary-bg)", bloque, StringComparison.Ordinal);
-        Assert.DoesNotContain("--phoenix-", bloque, StringComparison.Ordinal);
         Assert.DoesNotMatch(PropiedadFisica(), Comentario().Replace(bloque, ""));
     }
 

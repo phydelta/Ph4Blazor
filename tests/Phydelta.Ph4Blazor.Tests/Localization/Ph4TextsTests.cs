@@ -146,7 +146,7 @@ public partial class Ph4TextsTests : Ph4BlazorTestContext
     }
 
     [Fact]
-    public void Components_WithoutIPhoenixTextsRegistered_UseLibraryResources()
+    public void Components_WithoutIPh4TextsRegistered_UseLibraryResources()
     {
         using var _ = new CulturaDePrueba("en-US");
         var registro = Services.Single(d => d.ServiceType == typeof(IPh4Texts));

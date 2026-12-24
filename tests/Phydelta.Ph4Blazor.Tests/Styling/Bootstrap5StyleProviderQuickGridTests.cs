@@ -1,21 +1,18 @@
 using Phydelta.Ph4Blazor.Integrations.QuickGrid;
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Styling;
 
-// Classes of QuickGrid (#88): IQuickGridStyleProvider (package Integrations.QuickGrid) with both providers, which do not
+// Classes of QuickGrid (#88): IQuickGridStyleProvider (package Integrations.QuickGrid) with providers that do not
 // implement it and receive the default values computed with their Table and DataTable classes.
 public class Bootstrap5StyleProviderQuickGridTests
 {
     private readonly Bootstrap5StyleProvider _bootstrap = new();
-    private readonly PhoenixStyleProvider _phoenix = new();
 
     [Fact]
     public void QuickGrid_ByDefault_TablePlusP4bQuickGrid()
     {
         Assert.Equal("table p4b-quickgrid mb-0", _bootstrap.QuickGrid());
-        Assert.Equal("table p4b-quickgrid fs-9 mb-0", _phoenix.QuickGrid());
     }
 
     [Fact]
@@ -31,30 +28,33 @@ public class Bootstrap5StyleProviderQuickGridTests
     {
         Assert.Equal(_bootstrap.DataTableFooter(), _bootstrap.QuickGridPaginator());
         Assert.Equal("mb-0 small", _bootstrap.QuickGridPaginatorSummary());
-        Assert.Equal("mb-0 fs-9", _phoenix.QuickGridPaginatorSummary());
         Assert.Equal("mb-0", _bootstrap.QuickGridPaginatorPagination());
-        Assert.Equal("p4b-quickgrid-paginator", _phoenix.QuickGridNativePaginator());
     }
 
     [Fact]
     public void QuickGridEmpty_LikeDataTableState()
     {
         Assert.Equal("text-center text-body-secondary py-4", _bootstrap.QuickGridEmpty());
-        Assert.Equal("text-center text-body-tertiary py-5", _phoenix.QuickGridEmpty());
     }
 
     [Fact]
     public void IQuickGridStyleProvider_DefaultImplementations_SameAsNotImplementingIt()
     {
+        IStyleProvider sinImplementar = new TemaDeTabla();
         IQuickGridStyleProvider propio = new TemaConQuickGrid();
 
-        Assert.Equal(_phoenix.QuickGrid(Color.Dark, hover: true, small: true, empty: true),
+        Assert.Equal("table p4b-quickgrid custom-table mb-0", sinImplementar.QuickGrid());
+        Assert.Equal("mb-0 custom-summary", sinImplementar.QuickGridPaginatorSummary());
+        Assert.Equal("p4b-quickgrid-paginator", sinImplementar.QuickGridNativePaginator());
+        Assert.Equal("text-center custom-status", sinImplementar.QuickGridEmpty());
+
+        Assert.Equal(sinImplementar.QuickGrid(Color.Dark, hover: true, small: true, empty: true),
             propio.QuickGrid(Color.Dark, hover: true, small: true, empty: true));
-        Assert.Equal(_phoenix.QuickGridEmpty(), propio.QuickGridEmpty());
-        Assert.Equal(_phoenix.QuickGridPaginator(), propio.QuickGridPaginator());
-        Assert.Equal(_phoenix.QuickGridPaginatorSummary(), propio.QuickGridPaginatorSummary());
-        Assert.Equal(_phoenix.QuickGridPaginatorPagination(), propio.QuickGridPaginatorPagination());
-        Assert.Equal(_phoenix.QuickGridNativePaginator(), propio.QuickGridNativePaginator());
+        Assert.Equal(sinImplementar.QuickGridEmpty(), propio.QuickGridEmpty());
+        Assert.Equal(sinImplementar.QuickGridPaginator(), propio.QuickGridPaginator());
+        Assert.Equal(sinImplementar.QuickGridPaginatorSummary(), propio.QuickGridPaginatorSummary());
+        Assert.Equal(sinImplementar.QuickGridPaginatorPagination(), propio.QuickGridPaginatorPagination());
+        Assert.Equal(sinImplementar.QuickGridNativePaginator(), propio.QuickGridNativePaginator());
     }
 
     [Fact]
@@ -66,7 +66,14 @@ public class Bootstrap5StyleProviderQuickGridTests
         Assert.Equal(_bootstrap.QuickGridEmpty(), propio.QuickGridEmpty());
     }
 
-    private sealed class TemaConQuickGrid : PhoenixStyleProvider, IQuickGridStyleProvider;
+    private class TemaDeTabla : Bootstrap5StyleProvider
+    {
+        public override string DataTableTable() => "custom-table mb-0";
+        public override string DataTableInfo() => "mb-0 custom-summary";
+        public override string DataTableStatus() => "text-center custom-status";
+    }
+
+    private sealed class TemaConQuickGrid : TemaDeTabla, IQuickGridStyleProvider;
 
     private sealed class TemaConPaginadorPropio : Bootstrap5StyleProvider, IQuickGridStyleProvider
     {

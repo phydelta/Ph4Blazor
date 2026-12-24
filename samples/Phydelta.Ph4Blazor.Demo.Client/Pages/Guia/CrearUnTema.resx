@@ -25,7 +25,7 @@
     <value>How it works</value>
   </data>
   <data name="ComoFuncionaDescripcion" xml:space="preserve">
-    <value>Each component calls a method of &lt;code&gt;IStyleProvider&lt;/code&gt; with the meaning of its parameters (variant, colour, size) and gets the classes. These are the answers of the current theme (&lt;strong&gt;{0}&lt;/strong&gt;); change it in the top bar and compare:</value>
+    <value>Each component calls a method of &lt;code&gt;IStyleProvider&lt;/code&gt; with the meaning of its parameters (variant, colour, size) and gets the classes. These are the answers of the Bootstrap theme:</value>
   </data>
   <data name="Llamada" xml:space="preserve">
     <value>Call</value>

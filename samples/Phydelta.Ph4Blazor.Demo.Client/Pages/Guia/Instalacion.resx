@@ -54,9 +54,6 @@
   <data name="PaqueteBootstrap" xml:space="preserve">
     <value>&lt;strong&gt;Bootstrap theme&lt;/strong&gt;: unmodified Bootstrap 5.3 plus a compatibility layer for the Ph4Blazor extensions.</value>
   </data>
-  <data name="PaqueteTemaPhoenix" xml:space="preserve">
-    <value>&lt;strong&gt;Phoenix theme&lt;/strong&gt;: compiled CSS (light/dark, RTL), Nunito Sans font and brand images.</value>
-  </data>
   <data name="PaqueteIconos" xml:space="preserve">
     <value>&lt;code&gt;Icon&lt;/code&gt; component, Feather (SVG) and FontAwesome (webfont).</value>
   </data>
@@ -80,12 +77,6 @@
   </data>
   <data name="PaqueteMapas" xml:space="preserve">
     <value>&lt;code&gt;LeafletMap&lt;/code&gt;: maps with Leaflet, clusters and a dark filter that follows the theme.</value>
-  </data>
-  <data name="TemaPhoenix" xml:space="preserve">
-    <value>Phoenix theme</value>
-  </data>
-  <data name="TemaPhoenixDescripcion" xml:space="preserve">
-    <value>To use the Phoenix theme instead of the Bootstrap theme, install its package. It is also on nuget.org under the MIT license:</value>
   </data>
   <data name="Siguiente" xml:space="preserve">
     <value>Next step</value>

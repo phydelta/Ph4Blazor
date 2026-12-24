@@ -3,7 +3,7 @@ namespace Phydelta.Ph4Blazor.Tests.Components;
 public class ErrorPageTests : Ph4BlazorTestContext
 {
     [Fact]
-    public void Render_404WithImages_PhoenixStructure()
+    public void Render_404WithImages_ExpectedStructure()
     {
         var cut = Render<ErrorPage>(p => p
             .Add(x => x.StatusCode, 404)

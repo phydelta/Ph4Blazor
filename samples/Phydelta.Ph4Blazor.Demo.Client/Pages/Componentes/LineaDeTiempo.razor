@@ -14,8 +14,8 @@
 <Ejemplo Titulo="@T["EventosPorDia"]" Codigo="@Codigo">
   @foreach (var dia in Dias)
   {
-    <h3 class="h4 py-3 border-y mb-5 ms-8">@T[dia.Fecha]</h3>
-    <Timeline Class="mb-9">
+    <h3 class="h4 py-3 border-top border-bottom mb-5 ms-5">@T[dia.Fecha]</h3>
+    <Timeline Class="mb-5">
       <TimeIcon><Icon Source='@FontAwesomeIcons.Regular("clock")' /></TimeIcon>
       <ChildContent>
         @foreach (var evento in dia.Eventos)

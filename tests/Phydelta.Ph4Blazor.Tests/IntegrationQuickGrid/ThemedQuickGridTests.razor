@@ -73,13 +73,18 @@
     }
 
     [Fact]
-    public void Render_PhoenixTheme_PhoenixProviderClasses()
+    public void Render_DerivedProvider_UsesItsTableClasses()
     {
-        Services.AddSingleton<IStyleProvider>(new PhoenixStyleProvider());
+        Services.AddSingleton<IStyleProvider>(new ProveedorDeTabla());
 
         var cut = Render(Grid());
 
-        cut.Find("table").ShouldHaveClasses("table", "p4b-quickgrid", "fs-9", "mb-0");
+        cut.Find("table").ShouldHaveClasses("table", "p4b-quickgrid", "custom-table", "mb-0");
+    }
+
+    private sealed class ProveedorDeTabla : Bootstrap5StyleProvider
+    {
+        public override string DataTableTable() => "custom-table mb-0";
     }
 
     [Fact]

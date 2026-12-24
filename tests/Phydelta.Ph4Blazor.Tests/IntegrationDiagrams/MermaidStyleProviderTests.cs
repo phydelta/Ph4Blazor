@@ -1,6 +1,5 @@
 using Phydelta.Ph4Blazor.Integrations.Diagrams;
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.IntegrationDiagrams;
 
@@ -24,8 +23,8 @@ public class MermaidStyleProviderTests
     [Fact]
     public void Error_And_Button_Are_Built_With_The_Alert_And_Button_Of_The_Theme()
     {
-        var phoenix = new PhoenixStyleProvider();
-        foreach (IStyleProvider proveedor in new IStyleProvider[] { _bootstrap, phoenix })
+        var propio = new TemaConVariantesPropias();
+        foreach (IStyleProvider proveedor in new IStyleProvider[] { _bootstrap, propio })
         {
             Assert.Equal(proveedor.Alert(AlertVariant.Subtle, Color.Danger) + " p4b-mermaid-error small py-2 mt-2 mb-0", proveedor.MermaidDiagramError());
             Assert.Equal(proveedor.Button(ButtonVariant.Neutral, Color.Secondary, Size.Small) + " p4b-mermaid-button", proveedor.MermaidDiagramButton());
@@ -46,6 +45,13 @@ public class MermaidStyleProviderTests
     [Fact]
     public void Extensions_Reject_A_Null_Provider() =>
         Assert.Throws<ArgumentNullException>(() => MermaidStyleProviderExtensions.MermaidDiagram(null!));
+
+    private sealed class TemaConVariantesPropias : Bootstrap5StyleProvider
+    {
+        protected override string ButtonNeutralVariant(Color color) => $"btn-custom-{color.ToCssName()}";
+
+        protected override string AlertVariantClass(AlertVariant variant, Color color) => $"alert-custom-{color.ToCssName()}";
+    }
 
     private sealed class TemaConDiagramas : Bootstrap5StyleProvider, IMermaidStyleProvider
     {

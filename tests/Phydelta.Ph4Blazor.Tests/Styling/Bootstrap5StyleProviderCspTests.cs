@@ -1,5 +1,4 @@
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Styling;
 
@@ -44,16 +43,5 @@ public class Bootstrap5StyleProviderCspTests
     public void FloatingInitial_ReturnsOwnClass()
     {
         Assert.Equal("p4b-floating", _proveedor.FloatingInitial());
-    }
-
-    [Fact]
-    public void Phoenix_InheritsCspClasses()
-    {
-        var phoenix = new PhoenixStyleProvider();
-
-        Assert.Equal("d-block", phoenix.ModalOpen());
-        Assert.Equal("p4b-modal-level-2", phoenix.ModalLevel(2));
-        Assert.Equal("p4b-floating", phoenix.FloatingInitial());
-        Assert.Equal("border-0 scrollbar p4b-navbar-mega-menu-scroll", phoenix.NavbarTopMegaMenuScroll());
     }
 }

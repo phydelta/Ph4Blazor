@@ -30,7 +30,7 @@
     <Button Id="abrir-estatico" OnClick="() => _estatico = true">@T["AbrirFondoEstatico"]</Button>
     <Modal Id="modal-estatico" @bind-Visible="_estatico" Backdrop="OverlayBackdrop.Static">
       <ModalHeader Class="justify-content-between bg-primary" CloseWhite="true">
-        <ModalTitle Class="text-white dark__text-gray-1100">@T["TituloModal"]</ModalTitle>
+        <ModalTitle Class="text-white">@T["TituloModal"]</ModalTitle>
       </ModalHeader>
       <ModalBody><p class="text-body-tertiary lh-lg mb-0">@TextoCorto</p></ModalBody>
       <ModalFooter>

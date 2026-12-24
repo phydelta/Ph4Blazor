@@ -7,13 +7,13 @@
 
 ## Context
 
-The Calendar app in the Phoenix theme template uses FullCalendar 6, loaded as a global script from `vendors/`, with
+The Calendar app in the reference template uses FullCalendar 6, loaded as a global script from `vendors/`, with
 its own header (`headerToolbar: false` and `data-event`/`data-fc-view` buttons) and its own styles. For Blazor we had
 to decide:
 
 1. **Which FullCalendar.** Third-party Blazor wrappers exist (paid or unmaintained) that fix their own API and their
    own copy of the library. Branch 7 (`latest` on npm since 2026) changes the API and ships CSS separately;
-   the Phoenix theme template (v1.23.0) is built on 6.
+   the reference template (v1.23.0) is built on 6.
 2. **How to load it without npm in the build and under the strict CSP** of `docs/csp.md`. Version 6 is published as ESM
    with bare specifiers (`@fullcalendar/core`, `preact`) or as a global *bundle* (`var FullCalendar=…`), and it
    **injects its styles from JS** into a `<style>` (with `style-src 'self'` this is blocked and the browser logs it as
@@ -22,7 +22,7 @@ to decide:
 
 ## Decision
 
-- **Our own wrapper** (`EventCalendar`) over **FullCalendar 6.1.x standard (MIT)**, the same version the Phoenix theme
+- **Our own wrapper** (`EventCalendar`) over **FullCalendar 6.1.x standard (MIT)**, the same version the second theme
   template uses. No premium plugins (resource/timeline) and no new NuGet dependencies.
 - **Versioned copy in the package** with `scripts/actualizar-fullcalendar.mjs` (same pattern as Floating UI): the
   minified global bundle is turned into an ES module by adding `export default FullCalendar;` (and the locales, which
@@ -31,8 +31,8 @@ to decide:
   pattern appears exactly once: if a version changes that code, the script fails. The component's module
   (`EventCalendar.razor.js`) imports FullCalendar with a relative path and links the two style sheets if the page does
   not have them. Result: no CDN, no `eval`, no `<style>` and no `data:`; the strict CSP needs no exceptions.
-- **Toolbar in Blazor** (`headerToolbar: false`, as in the Phoenix theme template) with classes from
-  `IStyleProvider.Calendar*` and texts from `IPh4Texts`: the look follows the theme (Phoenix or Bootstrap) and it is
+- **Toolbar in Blazor** (`headerToolbar: false`, as in the reference template) with classes from
+  `IStyleProvider.Calendar*` and texts from `IPh4Texts`: the look follows the theme (whichever it is) and it is
   accessible (`role="toolbar"`, `aria-live` title, `aria-pressed` on the views). The calendar itself is drawn by
   FullCalendar with its `fc-*` classes; the package's style sheet `css/calendar.css` gives them the theme's look
   (derived from third-party styles, see THIRD-PARTY-NOTICES.md; with `var(--p4b-theme-…, var(--bs-…))`), instead of

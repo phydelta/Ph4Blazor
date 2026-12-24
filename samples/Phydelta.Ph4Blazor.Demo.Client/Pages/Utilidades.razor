@@ -1,10 +1,8 @@
 @page "/utilidades"
 @inject IStringLocalizer<Utilidades> Localizador
 
-@* Bootstrap 5.3 utility classes and those of the Phoenix theme (#38). Each example applies them live; those that exist only in
-   the Phoenix theme say so in their description (the Bootstrap theme, with ph4blazor-compat.css, includes the rest). The samples
-   of color are empty boxes with a border: the class name goes alongside, in <code>, so that it does not depend on the color.
-   The arrays with the TemaPhoenix suffix are the only ones whose classes do not exist in the Bootstrap theme. *@
+@* Bootstrap 5.3 utility classes and those that ph4blazor-compat.css adds (#38). Each example applies them live. The samples
+   of color are empty boxes with a border: the class name goes alongside, in <code>, so that it does not depend on the color. *@
 
 <PageTitle>@T["TituloDelDocumento"]</PageTitle>
 
@@ -12,7 +10,7 @@
 <p>@T.Html("Introduccion", RendererInfo.Name)</p>
 
 <Ejemplo Id="fondos" Titulo="@T["Fondos"]" Codigo="@CodigoFondos">
-  <Descripcion>@T.Html("FondosDescripcion") @T.Html("SoloTemaPhoenix", "bg-gray-50 … bg-gray-1100")</Descripcion>
+  <Descripcion>@T.Html("FondosDescripcion")</Descripcion>
   <ChildContent>
     <div class="utilidades-fila">
       @foreach (var clase in FondosDeColor)
@@ -53,19 +51,12 @@
           <figcaption><code>@clase</code></figcaption>
         </figure>
       }
-      @foreach (var clase in GrisesTemaPhoenix)
-      {
-        <figure class="utilidades-figura">
-          <span class="utilidades-muestra border rounded @clase" aria-hidden="true"></span>
-          <figcaption><code>@clase</code></figcaption>
-        </figure>
-      }
     </div>
   </ChildContent>
 </Ejemplo>
 
 <Ejemplo Id="texto-color" Titulo="@T["ColoresDeTexto"]" Codigo="@CodigoTextoColor">
-  <Descripcion>@T.Html("TextoColorDescripcion") @T.Html("TextoColorTemaPhoenixClaro") @T.Html("SoloTemaPhoenix", "text-primary-dark, text-danger-dark, text-success-dark, text-primary-light, text-success-light")</Descripcion>
+  <Descripcion>@T.Html("TextoColorDescripcion")</Descripcion>
   <ChildContent>
     <ul class="utilidades-lista">
       @foreach (var clase in TextoDeColor)
@@ -84,19 +75,7 @@
       {
         <li><span class="@clase">@T["Muestra"]</span> <code>@clase</code></li>
       }
-      @foreach (var clase in TextoTemaPhoenix)
-      {
-        <li><span class="@clase">@T["Muestra"]</span> <code>@clase</code></li>
-      }
     </ul>
-    <div class="bg-dark text-white rounded p-3">
-      <ul class="utilidades-lista mb-0">
-        @foreach (var clase in TextoTemaPhoenixClaro)
-        {
-          <li><span class="@clase">@T["Muestra"]</span> <code class="text-white">@clase</code></li>
-        }
-      </ul>
-    </div>
   </ChildContent>
 </Ejemplo>
 
@@ -131,7 +110,7 @@
 </Ejemplo>
 
 <Ejemplo Id="bordes" Titulo="@T["Bordes"]" Codigo="@CodigoBordes">
-  <Descripcion>@T.Html("BordesDescripcion") @T.Html("SoloTemaPhoenix", "border-dashed, border-x, border-y")</Descripcion>
+  <Descripcion>@T.Html("BordesDescripcion")</Descripcion>
   <ChildContent>
     <div class="utilidades-fila">
       @foreach (var clase in BordesDeLado)
@@ -180,21 +159,6 @@
           <figcaption><code>@clase</code></figcaption>
         </figure>
       }
-      @foreach (var clase in BordesTemaPhoenix)
-      {
-        <figure class="utilidades-figura">
-          <span class="utilidades-muestra border border-2 border-primary @clase" aria-hidden="true"></span>
-          <figcaption><code>@clase</code></figcaption>
-        </figure>
-      }
-      @* border-x and border-y already set both sides: without "border" or "border-2", which do not change their thickness. *@
-      @foreach (var clase in BordesDeLadoTemaPhoenix)
-      {
-        <figure class="utilidades-figura">
-          <span class="utilidades-muestra border-primary @clase" aria-hidden="true"></span>
-          <figcaption><code>@clase</code></figcaption>
-        </figure>
-      }
     </div>
   </ChildContent>
 </Ejemplo>
@@ -215,7 +179,7 @@
 </Ejemplo>
 
 <Ejemplo Id="tipografia" Titulo="@T["Tipografia"]" Codigo="@CodigoTipografia">
-  <Descripcion>@T.Html("TipografiaDescripcion") @T.Html("SoloTemaPhoenix", "fs-11, fw-thin, fw-black, ls-2, ls-3")</Descripcion>
+  <Descripcion>@T.Html("TipografiaDescripcion")</Descripcion>
   <ChildContent>
     <h3 class="h6">@T["Tamanos"]</h3>
     <ul class="utilidades-lista">
@@ -227,18 +191,10 @@
       {
         <li><span class="@clase">@T["Muestra"]</span> <code>@clase</code></li>
       }
-      @foreach (var clase in TamanosDeFuenteTemaPhoenix)
-      {
-        <li><span class="@clase">@T["Muestra"]</span> <code>@clase</code></li>
-      }
     </ul>
     <h3 class="h6">@T["Grosor"]</h3>
     <ul class="utilidades-lista">
       @foreach (var clase in PesosDeFuente)
-      {
-        <li><span class="@clase">@T["Muestra"]</span> <code>@clase</code></li>
-      }
-      @foreach (var clase in PesosDeFuenteTemaPhoenix)
       {
         <li><span class="@clase">@T["Muestra"]</span> <code>@clase</code></li>
       }
@@ -252,13 +208,6 @@
         <p class="@clase border rounded p-2">@T["TextoLargo"]</p>
       </figure>
     }
-    <h3 class="h6">@T["EspaciadoDeLetras"]</h3>
-    <ul class="utilidades-lista">
-      @foreach (var clase in EspaciadosDeLetraTemaPhoenix)
-      {
-        <li><span class="@clase">@T["Muestra"]</span> <code>@clase</code></li>
-      }
-    </ul>
     <h3 class="h6">@T["Alineacion"]</h3>
     <div class="utilidades-fila-ancha">
       @foreach (var clase in AlineacionDeTexto)
@@ -420,7 +369,7 @@
 </Ejemplo>
 
 <Ejemplo Id="rejilla" Titulo="@T["RejillaYTamano"]" Codigo="@CodigoRejilla">
-  <Descripcion>@T.Html("RejillaDescripcion") @T.Html("SoloTemaPhoenix", "w-30, w-60, w-70")</Descripcion>
+  <Descripcion>@T.Html("RejillaDescripcion")</Descripcion>
   <ChildContent>
     <figure class="utilidades-figura-ancha">
       <figcaption><code>row</code> / <code>col</code></figcaption>
@@ -432,10 +381,6 @@
     </figure>
     <ul class="utilidades-lista">
       @foreach (var clase in Anchos)
-      {
-        <li><span class="@clase bg-primary-subtle text-primary-emphasis rounded p-2">@T["Muestra"]</span> <code>@clase</code></li>
-      }
-      @foreach (var clase in AnchosTemaPhoenix)
       {
         <li><span class="@clase bg-primary-subtle text-primary-emphasis rounded p-2">@T["Muestra"]</span> <code>@clase</code></li>
       }
@@ -618,8 +563,7 @@
 
     private TextosLocales T => new(Localizador, CulturaLocal);
 
-    // The classes of each array exist in both themes (Phoenix theme and Bootstrap theme with ph4blazor-compat.css), except the
-    // arrays with the TemaPhoenix suffix, which exist only in the Phoenix theme.
+    // The classes of each array exist in Bootstrap or in ph4blazor-compat.css (DemoUtilitiesTests).
 
     private static readonly string[] FondosDeColor =
         ["bg-primary", "bg-secondary", "bg-success", "bg-info", "bg-warning", "bg-danger", "bg-light", "bg-dark"];
@@ -634,12 +578,6 @@
 
     private static readonly string[] FondosDeNivel = ["bg-body-highlight", "bg-body-emphasis", "bg-body-quaternary"];
 
-    private static readonly string[] GrisesTemaPhoenix =
-    [
-        "bg-gray-50", "bg-gray-100", "bg-gray-200", "bg-gray-300", "bg-gray-400", "bg-gray-500",
-        "bg-gray-600", "bg-gray-700", "bg-gray-800", "bg-gray-900", "bg-gray-1000", "bg-gray-1100",
-    ];
-
     private static readonly string[] TextoDeColor =
         ["text-primary", "text-secondary", "text-success", "text-danger", "text-dark"];
 
@@ -653,10 +591,6 @@
         ["text-body", "text-body-secondary", "text-body-tertiary", "text-body-emphasis"];
 
     private static readonly string[] TextoDeNivel = ["text-body-highlight", "text-body-quaternary"];
-
-    private static readonly string[] TextoTemaPhoenix = ["text-primary-dark", "text-danger-dark", "text-success-dark"];
-
-    private static readonly string[] TextoTemaPhoenixClaro = ["text-primary-light", "text-success-light"];
 
     private static readonly string[] OpacidadDelElemento = ["opacity-0", "opacity-25", "opacity-50", "opacity-75", "opacity-100"];
 
@@ -677,25 +611,15 @@
 
     private static readonly string[] BordeTranslucido = ["border-translucent"];
 
-    private static readonly string[] BordesTemaPhoenix = ["border-dashed"];
-
-    private static readonly string[] BordesDeLadoTemaPhoenix = ["border-x", "border-y"];
-
     private static readonly string[] Sombras = ["shadow-none", "shadow-sm", "shadow", "shadow-lg"];
 
     private static readonly string[] TamanosDeFuente = ["fs-1", "fs-2", "fs-3", "fs-4", "fs-5", "fs-6"];
 
     private static readonly string[] TamanosDeFuenteExtra = ["fs-7", "fs-8", "fs-9", "fs-10"];
 
-    private static readonly string[] TamanosDeFuenteTemaPhoenix = ["fs-11"];
-
     private static readonly string[] PesosDeFuente = ["fw-light", "fw-normal", "fw-semibold", "fw-bold"];
 
-    private static readonly string[] PesosDeFuenteTemaPhoenix = ["fw-thin", "fw-black"];
-
     private static readonly string[] AlturasDeLinea = ["lh-1", "lh-sm", "lh-base", "lh-lg"];
-
-    private static readonly string[] EspaciadosDeLetraTemaPhoenix = ["ls-2", "ls-3"];
 
     private static readonly string[] AlineacionDeTexto = ["text-start", "text-center", "text-end"];
 
@@ -714,8 +638,6 @@
     private static readonly string[] Espacios = ["gap-1", "gap-3", "gap-5"];
 
     private static readonly string[] Anchos = ["w-25", "w-50", "w-75", "w-100", "w-auto"];
-
-    private static readonly string[] AnchosTemaPhoenix = ["w-30", "w-60", "w-70"];
 
     private static readonly string[] RellenoEscala = ["p-0", "p-1", "p-2", "p-3", "p-4", "p-5"];
 

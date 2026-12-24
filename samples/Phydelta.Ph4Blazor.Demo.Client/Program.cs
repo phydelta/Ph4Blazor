@@ -6,10 +6,9 @@ using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 
-// Same registration as on the server (Phydelta.Ph4Blazor.Demo/Program.cs): the two themes and the switching provider. The
-// chosen theme comes from the prerender (DemoThemeSelection).
+// Same registration as on the server (Phydelta.Ph4Blazor.Demo/Program.cs).
 builder.Services.AddPh4Blazor()
-    .AddDemoThemes()
+    .AddBootstrapTheme()
     .UseNavMenu<DemoMenuProvider>()
     .AddDemoEditor()
     .AddDemoDiagrams();

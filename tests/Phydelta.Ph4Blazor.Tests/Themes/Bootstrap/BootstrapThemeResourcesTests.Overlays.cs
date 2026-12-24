@@ -29,7 +29,7 @@ public partial class BootstrapThemeResourcesTests
     }
 
     [Fact]
-    public void CompatLayer_PhoenixOffcanvas_DefinesPanelBackgroundAndReducedMotion()
+    public void CompatLayer_ContainedOffcanvas_DefinesPanelBackgroundAndReducedMotion()
     {
         var compat = File.ReadAllText(Recurso(BootstrapThemeAssets.CompatStylesheet));
 

@@ -177,7 +177,7 @@ public class CountUpTests : Ph4BlazorTestContext
     }
 
     [Fact]
-    public void Render_PhoenixCulture_UsesItsCulture()
+    public void Render_Ph4Culture_UsesItsCulture()
     {
         using var _ = new CulturaDePrueba("en-US");
 

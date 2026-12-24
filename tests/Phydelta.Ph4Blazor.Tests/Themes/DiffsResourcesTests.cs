@@ -1,14 +1,12 @@
 using System.Text.RegularExpressions;
 using Phydelta.Ph4Blazor.Styling;
 using Phydelta.Ph4Blazor.Themes.Bootstrap;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Themes;
 
 /// <summary>
-/// Styles of DiffView and MergeView (#69) in both themes: the Phoenix theme has no diff, so the p4b-diff-* and
-/// p4b-merge-* classes go in their own layer (ph4blazor-compat.css, which the Phoenix theme includes in the compiled sheet) with the
-/// variables of each theme. Own class so as not to touch the partials of each theme's resources.
+/// Styles of DiffView and MergeView (#69): the p4b-diff-* and p4b-merge-* classes go in the compat layer
+/// (ph4blazor-compat.css) with the theme variables. Own class so as not to touch the partials of the theme's resources.
 /// </summary>
 public partial class DiffsResourcesTests
 {
@@ -88,22 +86,6 @@ public partial class DiffsResourcesTests
         Assert.Contains("details[open] > .p4b-diff-gap-toggle::before", seccion, StringComparison.Ordinal);
         Assert.Contains("@media (forced-colors: active)", seccion, StringComparison.Ordinal);
         Assert.DoesNotMatch(PropiedadFisica(), seccion);
-        Assert.DoesNotContain("--phoenix-", seccion, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void Phoenix_OwnClasses_AreInCompiledSheet()
-    {
-        var css = Path.Join(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "phoenix.css");
-        Assert.SkipUnless(File.Exists(css), "phoenix.css no está compilado.");
-        var definidas = Definidas(File.ReadAllText(css));
-
-        var faltan = ClasesDeDiferencias(new PhoenixStyleProvider())
-            .Where(c => c.StartsWith("p4b-", StringComparison.Ordinal) && !definidas.Contains(c))
-            .Order(StringComparer.Ordinal)
-            .ToArray();
-
-        Assert.Empty(faltan);
     }
 
     // .class followed by something that cannot be part of the name (space, {, :, ., [, comma, >…).
