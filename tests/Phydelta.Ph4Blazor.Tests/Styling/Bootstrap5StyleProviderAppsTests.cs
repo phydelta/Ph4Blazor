@@ -1,5 +1,4 @@
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Styling;
 
@@ -7,7 +6,6 @@ namespace Phydelta.Ph4Blazor.Tests.Styling;
 public class Bootstrap5StyleProviderAppsTests
 {
     private readonly Bootstrap5StyleProvider _bootstrap = new();
-    private readonly PhoenixStyleProvider _phoenix = new();
 
     [Fact]
     public void Kanban_Parts_OwnClasses()
@@ -101,14 +99,5 @@ public class Bootstrap5StyleProviderAppsTests
         Assert.Equal("p4b-file-sort active", _bootstrap.FileManagerSortButton(active: true));
         Assert.Contains("text-warning", _bootstrap.FileManagerTileIcon(folder: true), StringComparison.Ordinal);
         Assert.DoesNotContain("text-warning", _bootstrap.FileManagerTileIcon(), StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void Phoenix_InheritsAppsClasses()
-    {
-        Assert.Equal(_bootstrap.Kanban(), _phoenix.Kanban());
-        Assert.Equal(_bootstrap.ChatMessageBubble(own: true), _phoenix.ChatMessageBubble(own: true));
-        Assert.Equal(_bootstrap.EmailListItem(true, true), _phoenix.EmailListItem(true, true));
-        Assert.Equal(_bootstrap.FileManagerTile(true), _phoenix.FileManagerTile(true));
     }
 }

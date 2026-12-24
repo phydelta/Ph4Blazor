@@ -2,11 +2,10 @@
 
 - **Status:** Accepted (2026-11-01, issue #5)
 - **Names:** updated by [ADR-014](ADR-014-rebranding-ph4blazor.md).
-- **Plan:** section 3.1
 
 ## Context
 
-The Phoenix theme template adds its own classes to Bootstrap 5.3 (`btn-phoenix-*`, `badge-phoenix`, `avatar`,
+The reference template adds its own classes to Bootstrap 5.3 (`avatar`,
 `navbar-vertical`…). We want components not to include CSS and the appearance to come from an interchangeable theme
 package, without rewriting components for each theme.
 
@@ -14,8 +13,8 @@ package, without rewriting components for each theme.
 
 1. The contract between components and themes is the **Bootstrap 5.3 class vocabulary** plus a small, explicit set
    of **Ph4Blazor extensions** (variants `btn-subtle-*`, `avatar`, `navbar-vertical`, `navbar-top`, own `p4b-*`
-   classes such as `p4b-badge-soft` or `p4b-offcanvas`…). The equivalent classes of the Phoenix theme are emitted by
-   its `IStyleProvider` (Phoenix theme: `btn-phoenix-*`, `badge-phoenix`, `phoenix-offcanvas`…).
+   classes such as `p4b-badge-soft` or `p4b-offcanvas`…). The equivalent classes of the second theme are emitted by
+   its `IStyleProvider` with its own names.
 2. Components do not write loose class literals: they ask an **`IStyleProvider`** registered in DI, with semantic
    methods (`Button(variant, size, outline)`, `Badge(...)`, `Alert(...)`…). The default implementation returns
    Bootstrap 5.3.

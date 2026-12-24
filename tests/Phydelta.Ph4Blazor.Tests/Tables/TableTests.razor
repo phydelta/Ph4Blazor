@@ -1,6 +1,6 @@
 @inherits Ph4BlazorTestContext
 
-@* Table (#31): HTML tables from basic-tables.pug. *@
+@* Table (#31): HTML tables. *@
 
 @code {
     private static readonly RenderFragment Titulo = @<text>Usuarios</text>;
@@ -69,13 +69,18 @@
     }
 
     [Fact]
-    public void Render_PhoenixTheme_WrapperWithScrollbar()
+    public void Render_DerivedProvider_UsesItsWrapperClasses()
     {
-        Services.AddPh4Blazor().AddPhoenixTheme();
+        Services.AddPh4Blazor().UseStyleProvider<ProveedorDeTabla>();
 
         var cut = Render(@<Table Responsive="Breakpoint.ExtraSmall" />);
 
-        cut.Find("table").ParentElement!.ShouldHaveClasses("table-responsive", "scrollbar");
+        cut.Find("table").ParentElement!.ShouldHaveClasses("table-responsive", "custom-scroll");
+    }
+
+    private sealed class ProveedorDeTabla : Bootstrap5StyleProvider
+    {
+        public override string TableResponsive(Breakpoint breakpoint = Breakpoint.ExtraSmall) => base.TableResponsive(breakpoint) + " custom-scroll";
     }
 
     [Fact]

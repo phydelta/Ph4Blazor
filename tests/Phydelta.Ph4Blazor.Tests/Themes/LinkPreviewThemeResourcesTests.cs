@@ -1,11 +1,10 @@
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Themes;
 
 /// <summary>
-/// The LinkPreview rules (#107) are in the hand-written sheets of both themes (<c>ph4blazor.css</c> of the Phoenix theme
-/// and <c>ph4blazor-compat.css</c> of Bootstrap), with logical properties and respecting <c>prefers-reduced-motion</c>.
+/// The LinkPreview rules (#107) are in the hand-written sheet of the Bootstrap theme (<c>ph4blazor-compat.css</c>), with
+/// logical properties and respecting <c>prefers-reduced-motion</c>.
 /// </summary>
 public class LinkPreviewThemeResourcesTests
 {
@@ -24,18 +23,11 @@ public class LinkPreviewThemeResourcesTests
         throw new InvalidOperationException("No se encuentra la raíz del repositorio (Ph4Blazor.slnx).");
     }
 
-    public static TheoryData<string, string> Hojas => new()
+    [Fact]
+    public void Sheet_LinkPreviewRules_AreDefined()
     {
-        { Path.Join("src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "ph4blazor.css"), nameof(PhoenixStyleProvider) },
-        { Path.Join("src", "Phydelta.Ph4Blazor.Themes.Bootstrap", "wwwroot", "css", "ph4blazor-compat.css"), nameof(Bootstrap5StyleProvider) },
-    };
-
-    [Theory]
-    [MemberData(nameof(Hojas))]
-    public void Sheet_LinkPreviewRules_AreDefined(string hoja, string proveedor)
-    {
-        IStyleProvider p = proveedor == nameof(PhoenixStyleProvider) ? new PhoenixStyleProvider() : new Bootstrap5StyleProvider();
-        var css = File.ReadAllText(Path.Join(Raiz, hoja));
+        var p = new Bootstrap5StyleProvider();
+        var css = File.ReadAllText(Path.Join(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Bootstrap", "wwwroot", "css", "ph4blazor-compat.css"));
         var inicio = css.IndexOf("LinkPreview (#107)", StringComparison.Ordinal);
         // Up to the section of the next component (its header comment carries "(#N)"), if there is one.
         var siguiente = System.Text.RegularExpressions.Regex.Match(css[(inicio + 1)..], @"/\*[^*]*?\(#\d+\)");

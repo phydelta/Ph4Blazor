@@ -1,10 +1,9 @@
 @page "/"
 @using Phydelta.Ph4Blazor.Styling
-@inject DemoThemeSelection TemaDemo
 @inject IStringLocalizer<Home> Localizador
 
 @* Landing page: what the library is, a live panel made with its components, how to install it (three steps that can be
-   copied, for either theme) and where to go next. In Static SSR everything is readable; the buttons with OnClick are disabled. *@
+   copied, for the Bootstrap theme) and where to go next. In Static SSR everything is readable; the buttons with OnClick are disabled. *@
 
 <PageTitle>@T["TituloDelDocumento"]</PageTitle>
 
@@ -95,26 +94,19 @@
       <h2 class="mb-1" id="instalar-titulo">@T["InstalarTitulo"]</h2>
       <p class="text-body-secondary mb-0">@T["InstalarDescripcion"]</p>
     </div>
-    <div class="btn-group" role="group" aria-label="@T["ElegirTema"]">
-      @foreach (var tema in Enum.GetValues<DemoTheme>())
-      {
-        <Button Variant="@(tema == Tema ? ButtonVariant.Solid : ButtonVariant.Outline)" Color="Color.Primary" Size="Size.Small"
-                OnClick="() => _tema = tema" aria-pressed="@(tema == Tema ? "true" : "false")">@tema</Button>
-      }
-    </div>
   </div>
   <div class="row g-4">
     <div class="col-12 col-xl-6">
       <h3 class="h5">@T["Paso1"]</h3>
-      <BloqueDeCodigo Codigo="@CodigoDelTema.Paquetes" />
+      <BloqueDeCodigo Codigo="@CodigoPaquetes" />
     </div>
     <div class="col-12 col-xl-6">
       <h3 class="h5">@T["Paso2"]</h3>
-      <BloqueDeCodigo Codigo="@CodigoDelTema.Servicios" />
+      <BloqueDeCodigo Codigo="@CodigoServicios" />
     </div>
     <div class="col-12 col-xl-6">
       <h3 class="h5">@T["Paso3"]</h3>
-      <BloqueDeCodigo Codigo="@CodigoDelTema.Tema" />
+      <BloqueDeCodigo Codigo="@CodigoTema" />
     </div>
     <div class="col-12 col-xl-6">
       <h3 class="h5">@T["Paso4"]</h3>
@@ -211,18 +203,9 @@
 
     private readonly List<Pedido> _pedidos = [new(1041, 120, true), new(1042, 85, false), new(1043, 240, true)];
 
-    private DemoTheme? _tema;
-
     [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
 
     private TextosLocales T => new(Localizador, CulturaLocal);
-
-    // The snippets start with the theme the demo is being seen with.
-    private DemoTheme Tema => _tema ?? TemaDemo.Current;
-
-    private (string Paquetes, string Servicios, string Tema) CodigoDelTema => Tema == DemoTheme.Bootstrap
-        ? (CodigoPaquetesBootstrap, CodigoServiciosBootstrap, CodigoTemaBootstrap)
-        : (CodigoPaquetesPhoenix, CodigoServiciosPhoenix, CodigoTemaPhoenix); // Themes.Phoenix
 
     private int Total => VentasPrevias + _pedidos.Sum(p => p.Importe);
 
@@ -238,14 +221,10 @@
 
     private const string CodigoInstalarNucleo = "dotnet add package Phydelta.Ph4Blazor";
 
-    // The code of the first three steps, per theme (constants: the tests check them).
-    private const string CodigoPaquetesBootstrap = "dotnet add package Phydelta.Ph4Blazor\ndotnet add package Phydelta.Ph4Blazor.Themes.Bootstrap";
-    private const string CodigoServiciosBootstrap = "// Program.cs\nbuilder.Services.AddPh4Blazor().AddBootstrapTheme();";
-    private const string CodigoTemaBootstrap = "@* _Imports.razor *@\n@using Phydelta.Ph4Blazor\n@using Phydelta.Ph4Blazor.Themes.Bootstrap\n\n@* App.razor, in the <head> *@\n<ThemeHead />";
-
-    private const string CodigoPaquetesPhoenix = "dotnet add package Phydelta.Ph4Blazor\ndotnet add package Phydelta.Ph4Blazor.Themes.Phoenix";
-    private const string CodigoServiciosPhoenix = "// Program.cs\nbuilder.Services.AddPh4Blazor().AddPhoenixTheme();";
-    private const string CodigoTemaPhoenix = "@* _Imports.razor *@\n@using Phydelta.Ph4Blazor\n@using Phydelta.Ph4Blazor.Themes.Phoenix\n\n@* App.razor, in the <head> *@\n<ThemeHead />";
+    // The code of the first three steps (constants: the tests check them).
+    private const string CodigoPaquetes = "dotnet add package Phydelta.Ph4Blazor\ndotnet add package Phydelta.Ph4Blazor.Themes.Bootstrap";
+    private const string CodigoServicios = "// Program.cs\nbuilder.Services.AddPh4Blazor().AddBootstrapTheme();";
+    private const string CodigoTema = "@* _Imports.razor *@\n@using Phydelta.Ph4Blazor\n@using Phydelta.Ph4Blazor.Themes.Bootstrap\n\n@* App.razor, in the <head> *@\n<ThemeHead />";
 
     private const string CodigoPrimerComponente = """
         @rendermode InteractiveServer

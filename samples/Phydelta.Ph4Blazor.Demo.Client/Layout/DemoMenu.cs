@@ -173,7 +173,7 @@ public static class DemoMenu
     private static readonly NavMenuItem Iconos =
         new() { Title = "Iconos", Href = "iconos", Icon = Icono(FeatherIcons.Feather) };
 
-    // Bootstrap 5.3 utility classes and the Phoenix theme, on a single page (#38).
+    // Bootstrap 5.3 and compat layer utility classes, on a single page (#38).
     private static readonly NavMenuItem Utilidades =
         new() { Title = "Utilidades", Href = "utilidades", Icon = Icono(FeatherIcons.Tool) };
 

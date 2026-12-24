@@ -1,6 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Components;
 
@@ -91,13 +90,13 @@ public class BreadcrumbTests : Ph4BlazorTestContext
     }
 
     [Fact]
-    public void Render_PhoenixTheme_UsesVariableWithPhoenixPrefix()
+    public void Render_DerivedProvider_UsesItsDividerVariable()
     {
-        Services.AddSingleton<IStyleProvider, PhoenixStyleProvider>();
+        Services.AddSingleton<IStyleProvider, ProveedorDeRuta>();
 
         var cut = Render<Breadcrumb>(p => p.Add(b => b.Divider, "/"));
 
-        Assert.Equal("--phoenix-breadcrumb-divider: '/'", cut.Find("nav").GetAttribute("style"));
+        Assert.Equal("--custom-breadcrumb-divider: '/'", cut.Find("nav").GetAttribute("style"));
     }
 
     [Theory]
@@ -115,5 +114,10 @@ public class BreadcrumbTests : Ph4BlazorTestContext
         var cut = Render<BreadcrumbItem>(p => p.AddChildContent("Texto").Add(i => i.Class, "breadcrumb-item fw-bold"));
 
         cut.MarkupMatches("<li class=\"breadcrumb-item fw-bold\">Texto</li>");
+    }
+
+    private sealed class ProveedorDeRuta : Bootstrap5StyleProvider
+    {
+        public override string BreadcrumbDividerProperty() => "--custom-breadcrumb-divider";
     }
 }

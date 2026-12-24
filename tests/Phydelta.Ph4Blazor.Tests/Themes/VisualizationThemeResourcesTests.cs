@@ -1,14 +1,12 @@
 using System.Text.RegularExpressions;
 using Phydelta.Ph4Blazor.Styling;
 using Phydelta.Ph4Blazor.Themes.Bootstrap;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Themes;
 
 /// <summary>
-/// Classes of the visualization components (#32) in the hand-written sheets of both themes: all those emitted
-/// <see cref="Bootstrap5StyleProvider"/> are in <c>bootstrap.css</c> or in <c>ph4blazor-compat.css</c>, and the
-/// <c>p4b-*</c> of <see cref="PhoenixStyleProvider"/> in <c>ph4blazor.css</c>.
+/// Classes of the visualization components (#32) in the Bootstrap theme: all those emitted by
+/// <see cref="Bootstrap5StyleProvider"/> are in <c>bootstrap.css</c> or in <c>ph4blazor-compat.css</c>.
 /// </summary>
 public partial class VisualizationThemeResourcesTests
 {
@@ -35,9 +33,6 @@ public partial class VisualizationThemeResourcesTests
 
     private static string CssCompat() =>
         Leer("Phydelta.Ph4Blazor.Themes.Bootstrap", BootstrapThemeAssets.BasePath, BootstrapThemeAssets.CompatStylesheet);
-
-    private static string CssPhoenix() =>
-        Leer("Phydelta.Ph4Blazor.Themes.Phoenix", PhoenixThemeAssets.BasePath, PhoenixThemeAssets.ComponentsStylesheet);
 
     private static IEnumerable<string> Clases(IStyleProvider p)
     {
@@ -83,18 +78,6 @@ public partial class VisualizationThemeResourcesTests
         Assert.Empty(faltan);
     }
 
-    [Fact]
-    public void PhoenixStyleProvider_OwnVisualizationClasses_AreInComponentSheet()
-    {
-        var definidas = Definidas(CssPhoenix());
-
-        var propias = Clases(new PhoenixStyleProvider()).Where(c => c.StartsWith("p4b-", StringComparison.Ordinal)).ToArray();
-
-        Assert.Contains("p4b-timeline", propias);
-        Assert.Contains("p4b-treeview-summary", propias);
-        Assert.All(propias, c => Assert.Contains(c, definidas));
-    }
-
     [Theory]
     [InlineData(".p4b-timeline > :last-child")]
     [InlineData("details[open] > .p4b-treeview-summary::after")]
@@ -105,18 +88,11 @@ public partial class VisualizationThemeResourcesTests
     public void Stylesheets_Visualization_CoverLastItemRtlArrowAndReducedMotion(string regla)
     {
         Assert.Contains(regla, CssCompat(), StringComparison.Ordinal);
-        Assert.Contains(regla, CssPhoenix(), StringComparison.Ordinal);
     }
 
     [Fact]
-    public void Sheets_Visualization_UseTheirThemeVariables()
+    public void Sheets_Visualization_UseBootstrapVariables()
     {
-        var phoenix = CssPhoenix();
-        var inicio = phoenix.IndexOf(".p4b-timeline > :last-child", StringComparison.Ordinal);
-        var visualizacion = phoenix[inicio..];
-
-        Assert.Contains("var(--phoenix-primary)", visualizacion, StringComparison.Ordinal);
-        Assert.DoesNotContain("--bs-", visualizacion, StringComparison.Ordinal);
         Assert.Contains("var(--bs-border-color)", CssCompat(), StringComparison.Ordinal);
     }
 

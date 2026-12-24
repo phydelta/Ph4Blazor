@@ -8,7 +8,7 @@
 
 ## Context
 
-The Phoenix theme template sets up TinyMCE 7 on `textarea[data-tinymce]`: no menu or status bar, a fixed bar (undo,
+The reference template sets up TinyMCE 7 on `textarea[data-tinymce]`: no menu or status bar, a fixed bar (undo,
 format, alignment, lists, link), `content_style` with the theme colors and a listener that re-injects styles when
 switching to dark; the look is adjusted by `plugins/_tinymce.scss`. The issue asks for TinyMCE 8 with a configurable
 `license_key`, `@bind-Value`, `EditForm` validation with the theme classes, read-only mode, a configurable bar, the theme

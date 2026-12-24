@@ -6,7 +6,7 @@ namespace Phydelta.Ph4Blazor.Tests.Themes.Bootstrap;
 // Coverage of the top bar widget and customization panel classes (#28, #29).
 public partial class BootstrapThemeResourcesTests
 {
-    // Phoenix theme classes that only mark the element (its JS or SCSS uses them for something else): they need no rules.
+    // Classes that only mark the element (scripts or other styles use them for something else): they need no rules.
     private static readonly string[] Marcadores = ["navbar-dropdown-caret", "read", "unread", "list"];
 
     [Fact]

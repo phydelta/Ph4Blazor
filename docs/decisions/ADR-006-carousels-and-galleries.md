@@ -6,7 +6,7 @@
 
 ## Context
 
-The Phoenix theme template (v1.23.0) uses three libraries for carousels and galleries, all initialized by `data-*`
+The reference template (v1.23.0) uses three libraries for carousels and galleries, all initialized by `data-*`
 attributes (`swiper.js`, `glightbox.js` and `bigPicture.js`):
 
 - **Swiper** (`[data-swiper]`): product carousels and card carousels with several slides in view (`slidesPerView` and
@@ -59,6 +59,6 @@ GLightbox and BigPicture create their own overlay outside the Blazor tree) and k
 - The three components work in all render modes: in Static SSR the carousel shows the active slide without controls or
   autoplay, the scrollspy leaves the normal anchors, and the lightbox thumbnails are links to the image (see
   [render-modes.md](../render-modes.md)).
-- The Phoenix theme template pages that use the uncovered cases (product carousels, thumbnail strips, marquees, PDFs
+- The reference template pages that use the uncovered cases (product carousels, thumbnail strips, marquees, PDFs
   in the gallery) will be adapted when they are ported (M7 or later) using the patterns in the table.
 - If a 1.0 page needs any of those cases, it will be added in a new ADR that extends this one.

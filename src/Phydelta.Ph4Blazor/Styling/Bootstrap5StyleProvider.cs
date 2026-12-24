@@ -113,7 +113,7 @@ public class Bootstrap5StyleProvider : IStyleProvider
     public virtual string AlertWithIcon() => "d-flex align-items-center";
 
     /// <inheritdoc />
-    /// <remarks><c>fs-3</c> (1.75rem) in Bootstrap: the card title size that the Phoenix theme uses with its own scale.</remarks>
+    /// <remarks><c>fs-3</c> (1.75rem) in Bootstrap.</remarks>
     public virtual string AlertIcon() => "fs-3 me-3 flex-shrink-0";
 
     /// <inheritdoc />
@@ -765,7 +765,7 @@ public class Bootstrap5StyleProvider : IStyleProvider
     public virtual string PageHeaderRow() => "row g-3 justify-content-between align-items-end";
 
     /// <inheritdoc />
-    public virtual string PageHeaderTitle(bool hasSubtitle) => hasSubtitle ? "text-bold text-body-emphasis mb-2" : "text-bold text-body-emphasis mb-0";
+    public virtual string PageHeaderTitle(bool hasSubtitle) => hasSubtitle ? "text-body-emphasis mb-2" : "text-body-emphasis mb-0";
 
     /// <inheritdoc />
     public virtual string PageHeaderSubtitle() => "text-body-tertiary mb-0";
@@ -831,13 +831,13 @@ public class Bootstrap5StyleProvider : IStyleProvider
     public virtual string NavbarVerticalFooter() => "navbar-vertical-footer";
 
     /// <inheritdoc />
-    public virtual string NavbarVerticalToggle() => "btn navbar-vertical-toggle border-0 fw-semibold w-100 white-space-nowrap d-flex align-items-center";
+    public virtual string NavbarVerticalToggle() => "btn navbar-vertical-toggle border-0 fw-semibold w-100 text-nowrap d-flex align-items-center";
 
     /// <inheritdoc />
     public virtual string NavbarVerticalToggleText() => "navbar-vertical-footer-text ms-2";
 
     /// <inheritdoc />
-    public virtual string NavbarToggler() => "btn navbar-toggler navbar-toggler-humburger-icon hover-bg-transparent";
+    public virtual string NavbarToggler() => "btn navbar-toggler p4b-navbar-toggler";
 
     /// <inheritdoc />
     public virtual string NavbarToggleIcon() => "navbar-toggle-icon";
@@ -943,7 +943,7 @@ public class Bootstrap5StyleProvider : IStyleProvider
 
     /// <inheritdoc />
     public virtual string NavbarTopMegaMenuBody() =>
-        "px-3 pt-4 pb-3 img-dropdown";
+        "px-3 pt-4 pb-3";
 
     /// <inheritdoc />
     public virtual string NavbarTopMegaMenuRow() =>
@@ -1042,7 +1042,7 @@ public class Bootstrap5StyleProvider : IStyleProvider
     public virtual string AuthContainer(AuthLayoutVariant variant) => variant switch
     {
         AuthLayoutVariant.Simple => "container",
-        AuthLayoutVariant.Card => "container-fluid bg-body-tertiary dark__bg-gray-1200",
+        AuthLayoutVariant.Card => "container-fluid bg-body-tertiary",
         AuthLayoutVariant.Split => "container-fluid px-0",
         _ => throw new ArgumentOutOfRangeException(nameof(variant), variant, null),
     };
@@ -1080,7 +1080,7 @@ public class Bootstrap5StyleProvider : IStyleProvider
 
     /// <inheritdoc />
     public virtual string AuthAside(AuthLayoutVariant variant) => variant == AuthLayoutVariant.Card
-        ? "col-auto bg-body-highlight dark__bg-gray-1100 rounded-3 position-relative overflow-hidden auth-title-box"
+        ? "col-auto bg-body-highlight rounded-3 position-relative overflow-hidden auth-title-box"
         : "col-lg-6 position-relative d-none d-lg-block";
 
     /// <inheritdoc />
@@ -1291,7 +1291,7 @@ public class Bootstrap5StyleProvider : IStyleProvider
 
     /// <inheritdoc />
     public virtual string AppLauncherMenu() =>
-        "navbar-dropdown-caret py-0 dropdown-nine-dots shadow border";
+        "navbar-dropdown-caret py-0 p4b-app-launcher-menu shadow border";
 
     /// <inheritdoc />
     public virtual string NavbarDropdownCard(bool emphasis = false) =>
@@ -1944,7 +1944,7 @@ public class Bootstrap5StyleProvider : IStyleProvider
     /// <inheritdoc />
     public virtual string RangeSliderNative() => "p4b-range-slider-native";
 
-    // The eight theme colors (those with a slider variant in both themes).
+    // The eight theme colors (those with a slider variant).
     private static bool IsThemeColor(Color color) => color is Color.Primary or Color.Secondary or Color.Success
         or Color.Info or Color.Warning or Color.Danger or Color.Light or Color.Dark;
 

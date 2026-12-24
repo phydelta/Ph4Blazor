@@ -4,15 +4,12 @@ using System.Text.RegularExpressions;
 namespace Phydelta.Ph4Blazor.Demo.Tests.Documentation;
 
 /// <summary>
-/// The demo's utilities page (#38) shows classes that exist: the common lists, in both themes (the Bootstrap theme
-/// with its <c>ph4blazor-compat.css</c> layer); those with <c>TemaPhoenix</c> in the name, only in the Phoenix theme, as
-/// the page's note says.
+/// The classes that the demo's utilities page (#38) shows exist in the Bootstrap theme (with its <c>ph4blazor-compat.css</c>
+/// layer).
 /// </summary>
 public class DemoUtilitiesTests
 {
     private static readonly string Raiz = RaizDelRepositorio();
-
-    private static readonly string HojaDelTemaPhoenix = Leer("Phydelta.Ph4Blazor.Themes.Phoenix", "phoenix.min.css");
 
     private static readonly string HojasDelTemaBootstrap =
         Leer("Phydelta.Ph4Blazor.Themes.Bootstrap", "bootstrap.min.css") + Leer("Phydelta.Ph4Blazor.Themes.Bootstrap", "ph4blazor-compat.css");
@@ -31,27 +28,22 @@ public class DemoUtilitiesTests
     }
 
     [Fact]
-    public void Page_HasCommonAndPhoenixThemeLists()
+    public void Page_HasClassLists()
     {
-        var nombres = CamposDeClases().Select(c => c.Name).ToList();
-
-        Assert.True(nombres.Count(n => n.Contains("TemaPhoenix", StringComparison.Ordinal)) >= 5, string.Join(", ", nombres));
-        Assert.True(nombres.Count(n => !n.Contains("TemaPhoenix", StringComparison.Ordinal)) >= 20, string.Join(", ", nombres));
+        Assert.True(CamposDeClases().Count() >= 20);
     }
 
     [Theory]
     [MemberData(nameof(Listas))]
-    public void List_ItsClassesExistInTheThemesItNames(string lista)
+    public void List_ItsClassesExistInTheTheme(string lista)
     {
-        var soloPhoenix = lista.Contains("TemaPhoenix", StringComparison.Ordinal);
         var clases = (string[])CamposDeClases().Single(c => c.Name == lista).GetValue(null)!;
 
         var mal = clases
-            .Where(c => !Existe(HojaDelTemaPhoenix, c) || Existe(HojasDelTemaBootstrap, c) == soloPhoenix)
-            .Select(c => $"{c} (tema Phoenix: {Existe(HojaDelTemaPhoenix, c)}, tema Bootstrap: {Existe(HojasDelTemaBootstrap, c)})")
+            .Where(c => !Existe(HojasDelTemaBootstrap, c))
             .ToList();
 
-        Assert.True(mal.Count == 0, $"{lista} ({(soloPhoenix ? "solo tema Phoenix" : "común")}):\n{string.Join('\n', mal)}");
+        Assert.True(mal.Count == 0, $"{lista}:\n{string.Join('\n', mal)}");
     }
 
     private static IEnumerable<FieldInfo> CamposDeClases()

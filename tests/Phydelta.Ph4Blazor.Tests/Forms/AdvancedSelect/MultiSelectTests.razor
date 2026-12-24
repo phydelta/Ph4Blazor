@@ -175,13 +175,13 @@
     {
         var cut = Lista1(@<MultiSelect Items="@(new[] { "blazor", "dotnet" })" @bind-Value="_modelo.Etiquetas" AllowCreate="true" CreateItem="t => t.ToLowerInvariant()" />);
 
-        Campo(cut).Input("Phoenix");
+        Campo(cut).Input("Custom");
         Campo(cut).KeyDown(Key.Enter);
         Campo(cut).Input("Blazor");
         Campo(cut).KeyDown(Key.Enter);
 
-        Assert.Equal(["phoenix", "blazor"], _modelo.Etiquetas);
-        Assert.Equal(["PHOENIX", "BLAZOR"], Etiquetas(cut).Select(e => e.TextContent.Trim().ToUpperInvariant()));
+        Assert.Equal(["custom", "blazor"], _modelo.Etiquetas);
+        Assert.Equal(["CUSTOM", "BLAZOR"], Etiquetas(cut).Select(e => e.TextContent.Trim().ToUpperInvariant()));
         Campo(cut).ShouldHaveAria("expanded", "true");
         Assert.Equal(2, cut.FindAll("input[type=hidden]").Count);
     }

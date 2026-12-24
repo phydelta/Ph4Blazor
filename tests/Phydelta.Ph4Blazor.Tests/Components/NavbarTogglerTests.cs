@@ -9,7 +9,7 @@ public class NavbarTogglerTests : Ph4BlazorTestContext
         var cut = Render<NavbarToggler>();
 
         cut.MarkupMatches("""
-            <button type="button" class="btn navbar-toggler navbar-toggler-humburger-icon hover-bg-transparent"
+            <button type="button" class="btn navbar-toggler p4b-navbar-toggler"
                     aria-controls="navbarVerticalCollapse" aria-expanded="false" aria-label="Mostrar u ocultar el menú">
               <span class="navbar-toggle-icon"><span class="toggle-line"></span></span>
             </button>

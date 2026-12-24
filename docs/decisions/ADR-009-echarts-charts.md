@@ -2,14 +2,13 @@
 
 - **Status:** Proposed (2026-11-12, issue #34)
 - **Names:** updated by [ADR-014](ADR-014-rebranding-ph4blazor.md).
-- **Plan:** section 3.3 (the "echarts" row) and [ADR-003](ADR-003-javascript-replacement.md) (wrapped by interop)
 
 ## Context
 
 ADR-003 decided to wrap ECharts 6 via interop in the optional package `Ph4Blazor.Charts`. What remained to be decided was
 how: use a third-party NuGet package (Blazor-ApexCharts, Plotly.Blazor, BlazorECharts…) or write the wrapper; how to
 bring ECharts to the application; how to express the options (ECharts has hundreds) in C#, and how to apply the colors of
-the active theme (which in the Phoenix theme template come from `getColor()` with the CSS variables at each
+the active theme (which in the reference template come from `getColor()` with the CSS variables at each
 initialization).
 
 ## Decision

@@ -66,17 +66,6 @@
         Assert.Throws<ArgumentNullException>(() => ThemeFieldCssClassProvider.Install(null!, new Bootstrap5StyleProvider()));
     }
 
-    [Fact]
-    public void Provider_WithPhoenixTheme_UsesItsClasses()
-    {
-        var contexto = new EditContext(_modelo);
-        ThemeFieldCssClassProvider.Install(contexto, new Phydelta.Ph4Blazor.Themes.Phoenix.PhoenixStyleProvider());
-        var store = new ValidationMessageStore(contexto);
-        store.Add(contexto.Field(nameof(ModeloDePrueba.Nombre)), "Mal");
-
-        Assert.Equal("is-invalid", contexto.FieldCssClass(contexto.Field(nameof(ModeloDePrueba.Nombre))));
-    }
-
     // FieldValidationClasses ------------------------------------------------------------------------------
 
     [Fact]

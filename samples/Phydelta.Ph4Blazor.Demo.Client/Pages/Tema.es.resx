@@ -57,20 +57,11 @@
   <data name="EsquemaEfectivo" xml:space="preserve">
     <value>Esquema efectivo: &lt;strong&gt;{0}&lt;/strong&gt; (sistema oscuro: {1}).</value>
   </data>
-  <data name="TemaDeLaDemo" xml:space="preserve">
-    <value>Tema de la demo</value>
-  </data>
-  <data name="TemaActivo" xml:space="preserve">
-    <value>Tema activo: &lt;strong id="tema-activo"&gt;{0}&lt;/strong&gt;. Por defecto sale de &lt;code&gt;"Demo:Theme"&lt;/code&gt; en &lt;code&gt;appsettings.json&lt;/code&gt; (o la variable de entorno &lt;code&gt;Demo__Theme&lt;/code&gt;); el selector de la cabecera lo cambia para este navegador (cookie &lt;code&gt;p4b-demo-theme&lt;/code&gt;) y recarga la página.</value>
-  </data>
-  <data name="UsarElDeLaConfiguracion" xml:space="preserve">
-    <value>Usar el de la configuración</value>
-  </data>
   <data name="ProveedorDeClases" xml:space="preserve">
     <value>Proveedor de clases</value>
   </data>
   <data name="ProveedorActivo" xml:space="preserve">
-    <value>&lt;code&gt;{0}&lt;/code&gt; (vía el conmutador de la demo, &lt;code&gt;DemoStyleProvider&lt;/code&gt;): las clases que piden los componentes al &lt;code&gt;IStyleProvider&lt;/code&gt;.</value>
+    <value>&lt;code&gt;{0}&lt;/code&gt;: las clases que piden los componentes al &lt;code&gt;IStyleProvider&lt;/code&gt;.</value>
   </data>
   <data name="Alerta" xml:space="preserve">
     <value>Alerta: &lt;code&gt;{0}&lt;/code&gt;</value>

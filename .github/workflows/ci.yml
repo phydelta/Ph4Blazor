@@ -27,9 +27,8 @@ jobs:
       NUGET_PACKAGES: /root/.nuget/packages
     steps:
       # Node must be installed BEFORE actions/checkout (JavaScript actions run inside the container).
-      # npm is also needed by the SCSS pipeline of Phydelta.Ph4Blazor.Themes.Phoenix.
-      - name: Prepare the environment (Node, npm, git, ICU, grep, unzip)
-        run: apk add --no-cache git nodejs npm icu-libs grep unzip
+      - name: Prepare the environment (Node, git, ICU, grep, unzip)
+        run: apk add --no-cache git nodejs icu-libs grep unzip
 
       - name: Checkout
         uses: actions/checkout@v7
@@ -37,7 +36,7 @@ jobs:
       - name: Mark the workspace as safe for git
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
-      # ADR-014: "Phoenix" only in the Phoenix theme and the allowed files (ci/comprobar-marca.sh).
+      # ADR-022: the name of the removed theme does not come back (ci/comprobar-marca.sh).
       - name: Check branding
         run: sh ci/comprobar-marca.sh
 

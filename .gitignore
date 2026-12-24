@@ -8,12 +8,8 @@ TestResults/
 .vs/
 *.DotSettings.user
 
-# Node (theme SCSS pipeline)
+# Node
 node_modules/
-# CSS generated on each build by the SCSS pipeline of the Phoenix theme (Phydelta.Ph4Blazor.Themes.Phoenix, docs/styles.md),
-# except ph4blazor.css, which is written by hand (the components' own styles).
-src/Phydelta.Ph4Blazor.Themes.Phoenix/wwwroot/css/*
-!src/Phydelta.Ph4Blazor.Themes.Phoenix/wwwroot/css/ph4blazor.css
 
 # Claude Code (local settings and worktrees)
 .claude/settings.local.json

@@ -15,7 +15,6 @@ public sealed partial class ObsoleteAliasesTests
         typeof(Integrations.Diagrams.MermaidDiagram), typeof(Integrations.Editor.TinyMceEditor),
         typeof(Integrations.Maps.LeafletMap), typeof(Integrations.QuickGrid.ThemedQuickGrid<>),
         typeof(global::Phydelta.Ph4Blazor.Themes.Bootstrap.BootstrapThemeOptions),
-        typeof(global::Phydelta.Ph4Blazor.Themes.Phoenix.PhoenixThemeOptions),
     }.Select(t => t.Assembly).ToArray();
 
     [GeneratedRegex(@"^Use (?<nuevo>\w+)\. This alias will be removed in (?<mayor>\d+)\.0\.$")]

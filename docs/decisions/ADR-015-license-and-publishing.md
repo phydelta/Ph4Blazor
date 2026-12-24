@@ -1,12 +1,12 @@
 # ADR-015 · MIT license and publishing the packages on nuget.org
 
-- **Status:** Accepted (2026-12-06, issue #112). **Modified by [ADR-019](ADR-019-own-phoenix-theme.md)**: the Phoenix
+- **Status:** Accepted (2026-12-06, issue #112). **Modified by [ADR-019](ADR-019-own-theme.md)**: the second
   theme is rewritten without template material, moves to the MIT license and is published on nuget.org. **And by
   [ADR-021](ADR-021-github-repository.md)**: the code is public on GitHub and the packages are published with Trusted
   Publishing.
 - **Modifies:** [ADR-004](ADR-004-packaging.md) in its distribution (private feed → nuget.org for the public packages)
   and in the package names; the split into packages does not change.
-- **Related:** [ADR-014](ADR-014-rebranding-ph4blazor.md) (names, membership rule for "Phoenix").
+- **Related:** [ADR-014](ADR-014-rebranding-ph4blazor.md) (names, naming rule).
 - **Execution:** #113 (names), #114 (audit), #115 (license and metadata), #116 (demo), #117 (release), #118 (1.0.0).
   Postponed to v-next: #119, #120, #121, #122.
 
@@ -19,12 +19,12 @@ the packages, and the current license does not allow redistributing them either.
 
 #109 proposed opening the whole project on GitHub, but today that is not possible:
 
-1. `Ph4Blazor.Themes.Phoenix` contains the copy of the SCSS of the commercial Phoenix v1.23.0 template from ThemeWagon
+1. The second theme package contains the copy of the SCSS of the commercial template
    (`Styles/theme/` and derived partials in `Styles/ph4blazor/`), its compiled CSS and its images. ThemeWagon's license
    does not allow redistributing it. Changing the name (ADR-014) does not change the origin of the material.
 2. The demo uses images from the template (`samples/Ph4Blazor.Demo/wwwroot/img/ph/`). Resolved in #120: own SVG images
    (`samples/Phydelta.Ph4Blazor.Demo/IMAGES.md`).
-3. The git history contains the complete template (`vendor/phoenix-v1.23.0/`, removed in #97) and internal addresses.
+3. The git history contains the complete template (removed in #97) and internal addresses.
 
 The rest of the packages have not contained template material since R7 (#97); #114 verifies it before publishing.
 
@@ -33,7 +33,7 @@ The rest of the packages have not contained template material since R7 (#97); #1
 ### License
 
 - **MIT**, holder **Phydelta LTD**: `Copyright (c) 2026 Phydelta LTD`.
-- It applies to all the code in the repository **except** `src/Phydelta.Ph4Blazor.Themes.Phoenix/`, which keeps its own
+- It applies to all the code in the repository **except** the folder of the second theme, which keeps its own
   license: private to Phydelta LTD, with the ThemeWagon material under its commercial license.
 - MIT is compatible with the dependencies included in the packages: Bootstrap, Feather, Font Awesome Free (icons
   CC BY 4.0, fonts OFL, code MIT), Floating UI, CodeMirror and FullCalendar (MIT), Apache ECharts (Apache-2.0) and
@@ -49,12 +49,12 @@ The rest of the packages have not contained template material since R7 (#97); #1
 | `Phydelta.Ph4Blazor.Charts` | Yes | Yes |
 | `Phydelta.Ph4Blazor.Themes.Bootstrap` | Yes | Yes |
 | `Phydelta.Ph4Blazor.Integrations.Calendar` / `.CodeEditor` / `.Diagrams` / `.Editor` / `.Maps` / `.QuickGrid` | Yes | Yes |
-| `Phydelta.Ph4Blazor.Themes.Phoenix` | **No** (until #119) | Yes |
+| The second theme package | **No** (until #119) | Yes |
 
 - The list of nuget.org packages is **explicit** in the release script: a new package is not published outside until
   it is added to the list.
 - The source code stays in the private Gitea. The public GitHub repository, with a new history, is postponed until the
-  Phoenix theme and the demo images are rewritten (#119, #120, #121).
+  second theme and the demo images are rewritten (#119, #120, #121).
 - While the code is not public, the packages do **not** carry `RepositoryUrl`, `PackageProjectUrl` or SourceLink (today
   they point to the internal Gitea). The build stays deterministic and the `.snupkg` files are published without local
   paths.
@@ -80,7 +80,7 @@ This way the package name, the assembly name and the `@using` are the same, as i
 cost is another breaking change after ADR-014 (`@using`, `_content/…` paths), acceptable before the first public
 release. The types do not change: the `Ph4` prefix is already our own.
 
-The Phoenix theme is also renamed (`Phydelta.Ph4Blazor.Themes.Phoenix`), even though it stays only on the private feed,
+The second theme is also renamed (the second theme package), even though it stays only on the private feed,
 so that all projects follow the same rule.
 
 ### Publishing
@@ -92,7 +92,7 @@ so that all projects follow the same rule.
   nuget.org, *Trusted Publishing*, requires GitHub Actions OIDC, which Gitea does not offer: it will be adopted when we
   move to GitHub (#121).
 - Before the *push*, the CI checks the content of the public `.nupkg` files (#114): no template material
-  (`themewagon`, `phoenix-v1`) and no internal addresses (`192.168.`). On nuget.org a version cannot be deleted, only
+  (list in the script) and no internal addresses (`192.168.`). On nuget.org a version cannot be deleted, only
   unlisted.
 
 ### Version
@@ -105,7 +105,7 @@ private feed.
 - Applications that used the private feed change `PackageReference`, `@using`/`using` and the `_content/…` paths from
   `Ph4Blazor.X` to `Phydelta.Ph4Blazor.X`, and no longer need `allowInsecureConnections` for the public packages. Types
   and methods do not change. The CHANGELOG records it as a migration guide.
-- Whoever uses the Phoenix theme still needs the private feed, now for a single package, which depends on
+- Whoever uses the second theme still needs the private feed, now for a single package, which depends on
   `Phydelta.Ph4Blazor` 1.0.0.
 - `LICENSE.txt`, the metadata (`PackageLicenseExpression`), the README files of the packages and the
   `THIRD-PARTY-NOTICES.md` files are adjusted to this license (#115).

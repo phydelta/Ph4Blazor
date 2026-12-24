@@ -1,3 +1,4 @@
+using Phydelta.Ph4Blazor.Styling;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -16,13 +17,13 @@ public class AlertTests : Ph4BlazorTestContext
     }
 
     [Theory]
-    [InlineData(AlertVariant.Subtle, "alert-subtle-warning")]
-    [InlineData(AlertVariant.Solid, "alert-warning")]
-    [InlineData(AlertVariant.Outline, "alert-outline-warning")]
-    [InlineData(AlertVariant.Neutral, "alert-phoenix-warning")]
-    public void Render_WithPhoenixTheme_TranslatesVariant(AlertVariant variante, string clase)
+    [InlineData(AlertVariant.Subtle, "alert-custom-subtle-warning")]
+    [InlineData(AlertVariant.Solid, "alert-custom-solid-warning")]
+    [InlineData(AlertVariant.Outline, "alert-custom-outline-warning")]
+    [InlineData(AlertVariant.Neutral, "alert-custom-neutral-warning")]
+    public void Render_DerivedProvider_UsesItsVariantClasses(AlertVariant variante, string clase)
     {
-        Services.AddPh4Blazor().AddPhoenixTheme();
+        Services.AddPh4Blazor().UseStyleProvider<ProveedorDeAlertas>();
 
         var cut = Render<Alert>(p => p.Add(c => c.Variant, variante).Add(c => c.Color, Color.Warning));
 
@@ -118,5 +119,11 @@ public class AlertTests : Ph4BlazorTestContext
         Assert.Equal("aviso", alerta.Id);
         Assert.Equal("max-width: 30rem", alerta.GetAttribute("style"));
         Assert.Equal("1", alerta.GetAttribute("data-prueba"));
+    }
+
+    private sealed class ProveedorDeAlertas : Bootstrap5StyleProvider
+    {
+        protected override string AlertVariantClass(AlertVariant variant, Color color) =>
+            $"alert-custom-{variant.ToString().ToLowerInvariant()}-{color.ToCssName()}";
     }
 }

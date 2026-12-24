@@ -2,16 +2,15 @@
 
 - **Status:** Accepted (2026-11-01, issue #5); the *sortable* point, modified by [ADR-008](ADR-008-drag-and-drop.md)
 - **Names:** updated by [ADR-014](ADR-014-rebranding-ph4blazor.md).
-- **Plan:** section 3.3 (complete table per library)
 
 ## Context
 
-The Phoenix theme template runs its behavior with ~70 initializers that look for `data-*` attributes in the DOM, and
+The reference template runs its behavior with ~70 initializers that look for `data-*` attributes in the DOM, and
 with about 40 third-party libraries. A script that modifies the DOM managed by Blazor breaks its *diffing*.
 
 ## Decision
 
-For each piece of JavaScript of the Phoenix theme, one of three solutions is applied (details in table 3.3 of the plan):
+For each piece of JavaScript of the second theme, one of three solutions is applied:
 
 1. **Native in C#** (default): all of `bootstrap.js` (collapse, accordion, tabs, alert, carousel, modal, offcanvas,
    toast, dropdown, tooltip, popover), theme/layout (`config.js`, `theme-control.js`, `navbar-*.js`), tables

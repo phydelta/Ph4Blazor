@@ -19,7 +19,7 @@
     <value>Alerts</value>
   </data>
   <data name="Introduccion" xml:space="preserve">
-    <value>Component &lt;code&gt;Alert&lt;/code&gt; with &lt;code&gt;AlertVariant&lt;/code&gt;: the same look with the Phoenix theme and with Bootstrap. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
+    <value>Component &lt;code&gt;Alert&lt;/code&gt; with &lt;code&gt;AlertVariant&lt;/code&gt;. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
   </data>
   <data name="ColorPrimary" xml:space="preserve">
     <value>primary</value>

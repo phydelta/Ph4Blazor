@@ -92,9 +92,7 @@ Custom variables (`:root`): `--p4b-navbar-top-height` (4rem), `--p4b-navbar-vert
 `--p4b-navbar-vertical-collapsed-width` (4rem), `--p4b-content-padding-x` (2.5rem).
 
 Out of scope: horizontal, *combo* and *dual* navbars, `navbar-top-slim`, `darker`
-appearances, the vertical navbar footer and the rest of the components of the `Themes.Phoenix` theme (neutral
-buttons with their look, tables, cards…). Neither is the `Themes.Phoenix` `fs-7`…`fs-10` type scale: it is a different
-scale, not an extension.
+appearances and the vertical navbar footer.
 
 ## Static assets and fingerprints (`MapStaticAssets`)
 
@@ -128,21 +126,18 @@ of the package's and keep using only `CompatStylesheet`.
 
 ## Updating Bootstrap
 
-The CSS is a versioned copy of the `bootstrap` npm package (there is no npm pipeline in the build). It always uses
-the same version that `Themes.Phoenix` compiles (its `package-lock.json`):
+The CSS is a versioned copy of the `bootstrap` npm package (there is no npm pipeline in the build).
 
 ```sh
-# 1. Bump Bootstrap in Themes.Phoenix (if needed)
-cd src/Phydelta.Ph4Blazor.Themes.Phoenix && npm install --save-dev bootstrap@5.3.x && cd ../..
-# 2. Copy the CSS of that version to this package (npm in a temporary directory, --ignore-scripts)
-node scripts/actualizar-bootstrap.mjs            # or --version 5.3.x
-# 3. Review the diff, build and test
+# 1. Copy the CSS of that version to this package (npm in a temporary directory, --ignore-scripts)
+node scripts/actualizar-bootstrap.mjs --version 5.3.x
+# 2. Review the diff, build and test
 sh ci/build-y-test.sh
 ```
 
 The script copies `dist/css/bootstrap{,.rtl}{,.min}.css` (removing only the `sourceMappingURL` comment) and the
-license. Update the version by hand in `THIRD-PARTY-NOTICES.md` and in this README;
-the `Bootstrap_VersionedCopy_IsSameVersionAsPhoenixTheme` test fails if it gets out of sync with the Phoenix theme.
+license. Update the version by hand in `THIRD-PARTY-NOTICES.md` and in this README, and
+`VERSION_POR_DEFECTO` in the script.
 
 ## Licenses
 

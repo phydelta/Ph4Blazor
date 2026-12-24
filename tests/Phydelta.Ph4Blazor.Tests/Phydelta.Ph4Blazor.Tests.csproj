@@ -18,7 +18,6 @@
   <ItemGroup>
     <ProjectReference Include="../../src/Phydelta.Ph4Blazor/Phydelta.Ph4Blazor.csproj" />
     <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Icons/Phydelta.Ph4Blazor.Icons.csproj" />
-    <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Themes.Phoenix/Phydelta.Ph4Blazor.Themes.Phoenix.csproj" />
     <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Themes.Bootstrap/Phydelta.Ph4Blazor.Themes.Bootstrap.csproj" />
     <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.QuickGrid/Phydelta.Ph4Blazor.Integrations.QuickGrid.csproj" />
     <ProjectReference Include="../../src/Phydelta.Ph4Blazor.Integrations.Editor/Phydelta.Ph4Blazor.Integrations.Editor.csproj" />

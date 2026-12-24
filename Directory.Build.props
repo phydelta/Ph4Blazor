@@ -27,8 +27,7 @@
   </PropertyGroup>
 
   <!-- Common NuGet metadata (ADR-015). The code is published on GitHub (#121): RepositoryUrl and PackageProjectUrl
-       point there; SourceLink is enabled in src/Directory.Build.props. All packages, including the
-       Phoenix theme (Themes.Phoenix) since #119, are MIT. -->
+       point there; SourceLink is enabled in src/Directory.Build.props. All packages are MIT. -->
   <PropertyGroup>
     <Authors>Phydelta LTD</Authors>
     <Company>Phydelta LTD</Company>

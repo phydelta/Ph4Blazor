@@ -158,16 +158,21 @@
     }
 
     [Fact]
-    public void Summary_PhoenixThemeAndEnglish()
+    public void Summary_DerivedProviderAndEnglish()
     {
-        Services.AddSingleton<IStyleProvider>(new PhoenixStyleProvider());
+        Services.AddSingleton<IStyleProvider>(new ProveedorDeResumen());
 
         var cut = Render(@<Ph4Culture Culture="en">@GridYPaginador(PaginadorSimple)</Ph4Culture>);
 
         var resumen = cut.Find("p[role=status]");
-        resumen.ShouldHaveClasses("mb-0", "fs-9");
+        resumen.ShouldHaveClasses("mb-0", "custom-summary");
         Assert.Equal("1 to 5 of 12 items", resumen.TextContent.Trim());
         Assert.Equal("Pagination", cut.Find("nav").GetAttribute("aria-label"));
+    }
+
+    private sealed class ProveedorDeResumen : Bootstrap5StyleProvider
+    {
+        public override string DataTableInfo() => "mb-0 custom-summary";
     }
 
     [Fact]

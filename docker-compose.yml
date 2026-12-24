@@ -14,8 +14,6 @@ services:
     container_name: ph4blazor-dev-demo
     environment:
       ASPNETCORE_ENVIRONMENT: Development
-      # Default theme of the demo: Phoenix or Bootstrap (docs/theme.md). DEMO_THEME=Bootstrap docker compose up -d
-      Demo__Theme: ${DEMO_THEME:-Phoenix}
       # Strict Content-Security-Policy with a per-request nonce (docs/csp.md). DEMO_STRICT_CSP=true docker compose up -d
       Demo__StrictCsp: ${DEMO_STRICT_CSP:-false}
     ports:

@@ -11,9 +11,6 @@ docker compose down                         # stops and removes the container
 ```
 
 - Port: `5080` by default (`8080` is used by another project). To change it: `DEMO_PORT=5090 docker compose up -d`.
-- Default theme: the Phoenix theme. To start with Bootstrap: `DEMO_THEME=Bootstrap docker compose up -d` (container
-  variable `Demo__Theme`). The selector in the header changes it for your browser (cookie); see
-  [theme.md](theme.md#choosing-the-theme-at-runtime-the-demo).
 - Strict CSP: `DEMO_STRICT_CSP=true docker compose up -d` (variable `Demo__StrictCsp`) adds the recommended
   `Content-Security-Policy` with a per-request nonce; see [csp.md](csp.md#trying-it-with-the-demo).
 - Image `ph4blazor-demo:dev`, container `ph4blazor-dev-demo`, Compose project `ph4blazor-dev`.

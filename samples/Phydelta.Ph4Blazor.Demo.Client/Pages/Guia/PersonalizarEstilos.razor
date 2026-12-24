@@ -20,7 +20,6 @@
 <h2 class="h4 mt-5">@T["VariablesCss"]</h2>
 <p>@T.Html("VariablesCssDescripcion")</p>
 <BloqueDeCodigo Codigo="@CodigoVariables" />
-<p class="mt-3">@T.Html("VariablesTemaPhoenix")</p>
 
 <h2 class="h4 mt-5">@T["CssPropio"]</h2>
 <p>@T.Html("CssPropioDescripcion")</p>
@@ -31,13 +30,11 @@
 <BloqueDeCodigo Codigo="@CodigoScssBootstrap" />
 <p class="mt-3">@T.Html("ScssBootstrapHead")</p>
 <BloqueDeCodigo Codigo="@CodigoHeadBootstrap" />
-<p class="mt-3">@T.Html("ScssTemaPhoenix")</p>
 
 <h2 class="h4 mt-5">@T["OtrasClases"]</h2>
 <p>@T.Html("OtrasClasesDescripcion")</p>
 
 <TablaDeParametros Tipo="typeof(Phydelta.Ph4Blazor.Themes.Bootstrap.ThemeHead)" Id="parametros-themehead-bootstrap" />
-<TablaDeParametros Tipo="typeof(Phydelta.Ph4Blazor.Themes.Phoenix.ThemeHead)" Id="parametros-themehead-phoenix" />
 
 @code {
     [CascadingParameter(Name = Ph4Culture.CascadingValueName)] private CultureInfo? CulturaLocal { get; set; }
@@ -71,7 +68,7 @@
         """;
 
     private const string CodigoPuente = """
-        /* Works with the Bootstrap theme (--bs-*) and with the Phoenix theme (--p4b-theme-*). */
+        /* Works with the Bootstrap theme (--bs-*) and with any theme that declares --p4b-theme-*. */
         .my-card-header {
           color: var(--p4b-theme-primary, var(--bs-primary));
           border-bottom: 1px solid var(--p4b-theme-border-color, var(--bs-border-color));

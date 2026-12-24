@@ -112,20 +112,6 @@ public sealed class InteractivityE2ETests(NavegadorFixture fixture) : IClassFixt
     }
 
     [Theory]
-    [InlineData("modo=server&prerender=false")]
-    [InlineData("modo=wasm&prerender=false")]
-    [InlineData("modo=wasm")]
-    [InlineData("modo=auto&prerender=false")]
-    public async Task DemoTheme_InteractiveMode_UsesChosenEvenWithoutPrerender(string query)
-    {
-        await using var sesion = await AbrirAsync("demo/tema/Bootstrap?volver=%2Ftema%3F" + Uri.EscapeDataString(query));
-        await EsperarInteractivoAsync(sesion.Pagina);
-
-        await Assertions.Expect(sesion.Pagina.Locator("#tema-activo")).ToHaveTextAsync("Bootstrap");
-        sesion.SinErroresDeConsola();
-    }
-
-    [Theory]
     [InlineData("modo=server")]
     [InlineData("modo=wasm&prerender=false")]
     [InlineData("modo=auto")]

@@ -897,8 +897,8 @@
 /* Hamburger button (NavbarToggler): three lines with a single element. */
 /* Bootstrap hides .navbar-toggler inside .navbar-expand; the top bar's one is visible up to the breakpoint
    of the side menu (from there on it is hidden by the navbar-vertical.navbar-expand-lg / -xl rules). */
-.navbar-top .navbar-toggler.navbar-toggler-humburger-icon,
-.navbar-toggler-humburger-icon {
+.navbar-top .navbar-toggler.p4b-navbar-toggler,
+.p4b-navbar-toggler {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -907,7 +907,7 @@
   padding: 0;
   border: 0;
 }
-.navbar-toggler-humburger-icon:focus {
+.p4b-navbar-toggler:focus {
   box-shadow: none;
 }
 .navbar-toggle-icon {
@@ -1304,7 +1304,7 @@
 .navbar-top.navbar-slim .navbar-logo {
   height: var(--p4b-navbar-top-height);
 }
-.navbar-top.navbar-slim .navbar-toggler.navbar-toggler-humburger-icon {
+.navbar-top.navbar-slim .navbar-toggler.p4b-navbar-toggler {
   height: 1rem;
 }
 .navbar-top.navbar-slim .navbar-brand {
@@ -1447,7 +1447,7 @@
   .navbar-top.navbar-expand-lg {
     padding-inline: var(--p4b-content-padding-x);
   }
-  .navbar-top.navbar-expand-lg .navbar-toggler.navbar-toggler-humburger-icon {
+  .navbar-top.navbar-expand-lg .navbar-toggler.p4b-navbar-toggler {
     display: none;
   }
   .navbar-top.navbar-expand-lg ~ .content {
@@ -1515,7 +1515,7 @@
   .navbar-top.navbar-expand-xl {
     padding-inline: var(--p4b-content-padding-x);
   }
-  .navbar-top.navbar-expand-xl .navbar-toggler.navbar-toggler-humburger-icon {
+  .navbar-top.navbar-expand-xl .navbar-toggler.p4b-navbar-toggler {
     display: none;
   }
   .navbar-top.navbar-expand-xl ~ .content {
@@ -1889,7 +1889,7 @@
 .p4b-prose :where(h1, h2, h3, h4, h5, h6)[id] {
   scroll-margin-block-start: 5rem;
 }
-/* The + goes outside :where(): Dart Sass 2 loses it inside when the Phoenix theme is compiled (Bootstrap extends h2…h6). */
+/* The + goes outside :where(): Dart Sass 2 loses it inside if this sheet is compiled together with Bootstrap (which extends h2…h6). */
 .p4b-prose :where(h2, h3, h4, h5, h6) + * {
   margin-block-start: 0;
 }
@@ -2282,11 +2282,11 @@
   min-width: 18rem;
   padding: 0;
 }
-.dropdown-nine-dots {
+.p4b-app-launcher-menu {
   min-width: 18rem;
   padding: 0;
 }
-.dropdown-nine-dots .img-prototype {
+.p4b-app-launcher-menu .img-prototype {
   display: block;
   margin-inline: auto;
 }
@@ -4428,7 +4428,7 @@ table.p4b-quickgrid-empty.quickgrid > tbody > tr:not([aria-rowindex]) {
 }
 
 /* Apps (#42): Kanban, Chat, EmojiPicker, EmailList/EmailView and FileManager. Own rules, written over the variables
-   of Bootstrap (the Phoenix theme receives its own when compiled) and with logical properties for RTL. */
+   of Bootstrap and with logical properties for RTL. */
 
 /* Kanban: columns in a row with horizontal scrolling; each column's list is a SortableList. */
 .p4b-kanban {

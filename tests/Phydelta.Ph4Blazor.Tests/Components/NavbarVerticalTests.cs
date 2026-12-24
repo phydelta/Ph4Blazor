@@ -64,7 +64,7 @@ public class NavbarVerticalTests : Ph4BlazorTestContext
         cut.FindAll("button.dropdown-indicator").Single(b => b.TextContent.Contains(titulo, StringComparison.Ordinal));
 
     [Fact]
-    public void Render_WithMenu_RendersPhoenixStructure()
+    public void Render_WithMenu_RendersExpectedStructure()
     {
         var cut = RenderSolo();
 
@@ -175,7 +175,7 @@ public class NavbarVerticalTests : Ph4BlazorTestContext
     }
 
     [Fact]
-    public void Render_WithBadge_UsesPhoenixBadge()
+    public void Render_WithBadge_UsesThemeBadge()
     {
         var cut = RenderEnLayout(url: "comercio/ventas/pedidos");
 

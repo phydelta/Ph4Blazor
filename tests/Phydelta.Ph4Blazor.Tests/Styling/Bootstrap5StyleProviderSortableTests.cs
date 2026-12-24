@@ -1,5 +1,4 @@
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Styling;
 
@@ -36,18 +35,5 @@ public class Bootstrap5StyleProviderSortableTests
         Assert.Equal("p4b-sortable-handle p4b-sortable-handle-static text-body-tertiary", _proveedor.SortableHandle(interactive: false));
         Assert.Equal("p4b-sortable-mirror", _proveedor.SortableMirror());
         Assert.Equal("p4b-sortable-dragging", _proveedor.SortableDragging());
-    }
-
-    [Fact]
-    public void Phoenix_Handle_UsesPhoenixGrayAndSameForRest()
-    {
-        var phoenix = new PhoenixStyleProvider();
-
-        Assert.Equal("p4b-sortable-handle text-body-quaternary", phoenix.SortableHandle());
-        Assert.Equal("p4b-sortable-handle p4b-sortable-handle-static text-body-quaternary", phoenix.SortableHandle(interactive: false));
-        Assert.Equal(_proveedor.SortableList(Orientation.Horizontal, true), phoenix.SortableList(Orientation.Horizontal, true));
-        Assert.Equal(_proveedor.SortableItem(SortableItemState.Ghost, true), phoenix.SortableItem(SortableItemState.Ghost, true));
-        Assert.Equal(_proveedor.SortableMirror(), phoenix.SortableMirror());
-        Assert.Equal(_proveedor.SortableDragging(), phoenix.SortableDragging());
     }
 }

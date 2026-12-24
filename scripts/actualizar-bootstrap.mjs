@@ -2,12 +2,8 @@
 // Updates the Bootstrap CSS of Phydelta.Ph4Blazor.Themes.Bootstrap from npm (issue #10). See
 // src/Phydelta.Ph4Blazor.Themes.Bootstrap/README.md.
 //
-//   node scripts/actualizar-bootstrap.mjs            # the bootstrap version in the package-lock.json of the Phoenix theme (Themes.Phoenix)
+//   node scripts/actualizar-bootstrap.mjs            # the version pinned in VERSION_POR_DEFECTO
 //   node scripts/actualizar-bootstrap.mjs --version 5.3.8
-//
-// By default it uses the same version the Phoenix theme builds with (src/Phydelta.Ph4Blazor.Themes.Phoenix/package-lock.json):
-// so both themes always start from the same Bootstrap. To upgrade, first update the Phoenix theme's copy
-// (`npm install --save-dev bootstrap@5.3.x` in its folder) and then run this script without arguments.
 //
 // What it does:
 //   1. Downloads `bootstrap` with `npm install` into a temporary directory (--ignore-scripts: it does not run the
@@ -30,20 +26,11 @@ import { versionDeNpm } from './version-npm.mjs';
 
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const destino = join(raiz, 'src', 'Phydelta.Ph4Blazor.Themes.Bootstrap', 'wwwroot', 'css');
-const lockPhoenix = join(raiz, 'src', 'Phydelta.Ph4Blazor.Themes.Phoenix', 'package-lock.json');
+const VERSION_POR_DEFECTO = '5.3.8';
 
 const argumentos = process.argv.slice(2);
 const i = argumentos.indexOf('--version');
-const version = versionDeNpm(i >= 0 && argumentos[i + 1] ? argumentos[i + 1] : versionDePhoenix());
-
-function versionDePhoenix() {
-  const lock = JSON.parse(readFileSync(lockPhoenix, 'utf8'));
-  const v = lock.packages?.['node_modules/bootstrap']?.version;
-  if (!v) {
-    throw new Error(`bootstrap not found in ${lockPhoenix}: pass --version.`);
-  }
-  return v;
-}
+const version = versionDeNpm(i >= 0 && argumentos[i + 1] ? argumentos[i + 1] : VERSION_POR_DEFECTO);
 
 const temporal = mkdtempSync(join(tmpdir(), 'p4b-bootstrap-'));
 try {

@@ -41,7 +41,6 @@ body:
       label: Theme
       options:
         - Bootstrap theme
-        - Phoenix theme
         - Custom IStyleProvider
   - type: input
     id: environment

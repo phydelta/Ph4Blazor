@@ -19,7 +19,7 @@ public class Ph4CultureTests : Ph4BlazorTestContext
     [InlineData("es-ES", "en", "Loading...")]
     [InlineData("en-US", "es", "Cargando...")]
     [InlineData("es-ES", "en-GB", "Loading...")]
-    public void Spinner_InsidePhoenixCulture_UsesItsCulture(string actual, string local, string esperado)
+    public void Spinner_InsidePh4Culture_UsesItsCulture(string actual, string local, string esperado)
     {
         using var _ = new CulturaDePrueba(actual);
 
@@ -179,7 +179,7 @@ public class Ph4CultureTests : Ph4BlazorTestContext
     }
 
     [Fact]
-    public void SignInForm_OutsidePhoenixCulture_ValidatesInCurrentCulture()
+    public void SignInForm_OutsidePh4Culture_ValidatesInCurrentCulture()
     {
         using var _ = new CulturaDePrueba("es-ES");
         var dentro = Render<Ph4Culture>(p => p.Add(x => x.Culture, "en").AddChildContent<SignInForm>());

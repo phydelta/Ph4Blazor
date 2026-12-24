@@ -1,19 +1,56 @@
 # Changelog
 
-All relevant changes to the Ph4Blazor packages (formerly Phoenix4Blazor, see ADR-014) are documented here.
+All relevant changes to the Ph4Blazor packages are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/). All packages share the same version (`<Version>` in `Directory.Build.props`).
 
 The public GitHub repository starts with a new history (#121): earlier versions have no tag there. The 1.x versions link
-to their nuget.org page; the pre-releases (0.x) were only published to a private NuGet feed.
+to their nuget.org page; the pre-releases (0.x) were only published to a private NuGet feed. The entries of versions
+before 1.0 use the current names of the library, its packages and its types, which were different then (ADR-014).
+"Second theme" is the one that was removed after 2.0.0 (ADR-022).
 
 ## [Unreleased]
+
+### Removed
+
+- **Breaking** (#13, ADR-022): the second theme package that 2.0.0 published next to `Themes.Bootstrap`, with its style
+  provider, options, stylesheets, fonts and images. `Phydelta.Ph4Blazor.Themes.Bootstrap` is the only theme for now; new
+  themes, with their own design, will come from #15.
+- The guide and the tables that compared the components with an HTML template.
+- Demo: the theme selector, the `Demo:Theme` setting and the `DEMO_THEME` variable.
+
+### Changed
+
+- **Breaking** (#13): `Bootstrap5StyleProvider` no longer emits classes that the Bootstrap theme does not define, and
+  two classes get a neutral name (see the migration guide).
+- The build no longer needs Node.js or npm.
+
+### Migration guide from 2.0.0
+
+If you used the second theme:
+
+| Before | Now |
+|---|---|
+| Its `PackageReference` and `@using` | `Phydelta.Ph4Blazor.Themes.Bootstrap` |
+| Its registration method in `AddPh4Blazor()` | `.AddBootstrapTheme()` |
+| `<ThemeHead />` | The same, from `Themes.Bootstrap` |
+| Its own custom properties | `--bs-*`, or `var(--p4b-theme-x, var(--bs-x))` |
+| Its own classes in your markup | Bootstrap classes and those of `ph4blazor-compat.css` |
+
+If your CSS or your style provider names these classes:
+
+| Before | Now |
+|---|---|
+| `navbar-toggler-humburger-icon` | `p4b-navbar-toggler` |
+| `dropdown-nine-dots` | `p4b-app-launcher-menu` |
+| `dark__bg-gray-1100`, `dark__bg-gray-1200`, `hover-bg-transparent`, `img-dropdown`, `text-bold` | Removed: they had no rules |
+| `white-space-nowrap` | `text-nowrap` |
 
 ## [2.0.0] - 2026-12-23
 
 Major version: it unifies the public API and **breaks the 1.x names** (see the migration guide below). It is the first
-version published from GitHub, and it brings three packages that were not on nuget.org: `Themes.Phoenix` (now MIT),
+version published from GitHub, and it brings three packages that were not on nuget.org: a second theme,
 `Integrations.Gantt` and `Integrations.QuickGrid`. It includes the work planned for 1.2.0, which was never published.
 
 ### Added
@@ -38,15 +75,8 @@ version published from GitHub, and it brings three packages that were not on nug
   - New methods in `IStyleProvider` (`Kanban*`, `Chat*`, `EmojiPicker*`, `Email*`, `FileManager*`) and their `p4b-*`
     rules in the shared layer of the two themes; internal texts in English and Spanish. Demo pages at `/apps/kanban`,
     `/apps/chat`, `/apps/correo` and `/apps/archivos`.
-- **Migration guide from the Phoenix theme HTML** (#122): `docs/migrating-from-phoenix.md` maps the template's reusable
-  *mixins*, layouts and `data-*` scripts to Ph4Blazor components, without reproducing template code.
-  `MigrationGuideTests` checks that the tables are complete and that the components and demo routes cited exist.
-- **Own, public Phoenix theme** (#119, ADR-019). `Phydelta.Ph4Blazor.Themes.Phoenix` has been rewritten from scratch,
-  without material from the commercial template, and moves to the **MIT license** and to **nuget.org**. It is
-  Bootstrap 5.3 with its own design tokens (light and dark palette, grays 50–1100, Nunito Sans) plus the
-  `ph4blazor-compat.css` layer, shared with the Bootstrap theme, and the theme's own classes. The look belongs to the
-  same family as the previous one, with small differences. The class and variable contract is checked by
-  `PhoenixThemeContractTests`. The logo and the default avatars are original artwork.
+- **Second theme** (#119, ADR-019), written from scratch and published on nuget.org under the MIT license: Bootstrap 5.3 with
+  its own design tokens plus the `ph4blazor-compat.css` layer, shared with the Bootstrap theme.
 
 - **`MermaidDiagram`: global configuration and ELK hosted by the application** (#132, #137, ADR-017). Optional
   registration `AddPh4Blazor().AddMermaidDiagrams(o => …)` with `MermaidDiagramOptions`:
@@ -178,17 +208,14 @@ compiler does not recognize `@ontransitionend` if the class is internal.
 **Immutable ECharts events.** The properties of `EChartEventArgs` and `EChartLegendSelectChangedEventArgs` become
 `init`, and `EChartLegendSelectChangedEventArgs.Selected` becomes `IReadOnlyDictionary<string, bool>`.
 
-**Removed.** `PhoenixThemeOptions.IncludeApps`, `PhoenixThemeAssets.AppsStylesheet` and `AppsStylesheetRtl` (#119),
-which had no effect since `phoenix-apps.css` stopped existing.
+**Removed.** The options of the second theme for its example-page stylesheet (#119), which no longer had any effect.
 
 ### Changed
 
 - Repository security: CodeQL analysis (C#, JavaScript and workflows), Dependabot, `CODEOWNERS`, protected release tags
   and approval before publishing. From this version, the packages attached to the GitHub release carry a build
   provenance attestation. README rewritten.
-- `Phydelta.Ph4Blazor.Themes.Phoenix` is compiled with **Dart Sass 2**. Bootstrap 5.3 does not support it by itself: the
-  new `scss/_compat-sass-2.scss` defines the color functions it needs. The look does not change. Whoever recompiles the
-  theme needs Dart Sass 1.79 or later.
+- The second theme is compiled with **Dart Sass 2**. The look does not change.
 - GitHub Actions workflows on the Node.js 24 versions of the actions: `actions/checkout@v7` and
   `actions/upload-artifact@v7` (`NuGet/login@v1` already runs on Node.js 24).
 - **The repository moves to GitHub** (#121, ADR-021): `phydelta/Ph4Blazor` becomes the main repository (issues,
@@ -214,15 +241,11 @@ which had no effect since `phoenix-apps.css` stopped existing.
   each public component has its row). The page `/interactividad` disappears: its counter moves to the new page. Menu
   reorganized: Guide (with Render modes and Localization), Library, Layout, Integrations (also Calendar and Gantt) and
   Examples (dashboards, apps and authentication).
-- `Phydelta.Ph4Blazor.Themes.Phoenix` (#119): `phoenix.css` changes internally, because it is now Bootstrap with tokens
-  plus the compatibility layer. The classes and the `--phoenix-*` custom properties used by the components and the demo
-  are kept; those of the template that nobody used (about 3,000) disappear. The package ships `scss/` with the new SCSS
-  to recompile with your own variables.
 - **Demo: own images instead of the template's** (#120). The backgrounds, the illustrations (sign-in, signed-out,
   sign-up completed, and the 403, 404 and 500 error pages, with a dark variant) and the avatars are our own SVGs in
   `wwwroot/img/demo/`, generated with `scripts/generar-imagenes-demo.py` (origin and license in
   `samples/Phydelta.Ph4Blazor.Demo/IMAGES.md`). `img/ph/` is deleted (1.4 MB). The demo no longer uses the avatars of
-  `PhoenixThemeAssets`, the error pages show the code as text, and the sample names inherited from the template in the
+  the theme, the error pages show the code as text, and the sample names inherited from the template in the
   top bar, the notifications and sign-up are replaced by invented names (emails at `example.com`).
 - **`MermaidDiagram`: the configuration written in the diagram can no longer relax the rendering** (#137, ADR-017). A
   `%%{init}%%` directive or the `config` in the front matter no longer changes `htmlLabels` (nor
@@ -270,7 +293,7 @@ move to 1.1.0; those that do not change ship as they were in 1.0.0.
 ## [1.0.0] - 2026-12-06
 
 First stable version and first published on **nuget.org** (ADR-015): **MIT** license (Phydelta LTD), `Phydelta.Ph4Blazor.*`
-packages and a reviewed public API. The Phoenix theme (`Phydelta.Ph4Blazor.Themes.Phoenix`) is still only on the private
+packages and a reviewed public API. The second theme is still only on the private
 Gitea package feed. Breaking changes from 0.6.0-beta.1: see the "Migration guide".
 
 ### Added
@@ -284,7 +307,7 @@ Gitea package feed. Breaking changes from 0.6.0-beta.1: see the "Migration guide
 
 ### Changed
 
-- **MIT license** (#115); the Phoenix theme keeps its own license. The packages no longer link to the (private)
+- **MIT license** (#115); the second theme keeps its own license. The packages no longer link to the (private)
   repository and no longer carry SourceLink.
 - **Breaking** (ADR-015, #113): packages, assemblies, projects and namespaces change from `Ph4Blazor[.X]` to
   `Phydelta.Ph4Blazor[.X]`, and static assets from `_content/Ph4Blazor[.X]/` to `_content/Phydelta.Ph4Blazor[.X]/`. The
@@ -300,7 +323,7 @@ Gitea package feed. Breaking changes from 0.6.0-beta.1: see the "Migration guide
 - `SortableList.Items`/`ItemTemplate`, `TableOfContents.Entries`, `LinkPreview.ContentProvider` and `CommandPalette.Search`
   become non-nullable (they were already `[EditorRequired]`).
 - Descriptions and README of the public packages in English (#118).
-- Bootstrap theme: the "Customize" button is a vertical tab attached to the edge, as in the Phoenix theme.
+- Bootstrap theme: the "Customize" button is a vertical tab attached to the edge.
 - Demo: no references to milestones (#116).
 
 ### Removed
@@ -313,7 +336,7 @@ Gitea package feed. Breaking changes from 0.6.0-beta.1: see the "Migration guide
 
 | Before | Now |
 |---|---|
-| `<PackageReference Include="Ph4Blazor[.X]" />` (Gitea feed) | `<PackageReference Include="Phydelta.Ph4Blazor[.X]" />` (nuget.org; the Phoenix theme stays on Gitea) |
+| `<PackageReference Include="Ph4Blazor[.X]" />` (Gitea feed) | `<PackageReference Include="Phydelta.Ph4Blazor[.X]" />` (nuget.org) |
 | `@using Ph4Blazor[.X]` / `using Ph4Blazor[.X];` | `@using Phydelta.Ph4Blazor[.X]` / `using Phydelta.Ph4Blazor[.X];` |
 | `_content/Ph4Blazor[.X]/…` | `_content/Phydelta.Ph4Blazor[.X]/…` |
 | `<RangeSlider @bind-Min="a" @bind-Max="b" Minimum="0" Maximum="100" />` | `<RangeSlider @bind-Lower="a" @bind-Upper="b" Min="0" Max="100" />` |
@@ -368,9 +391,8 @@ inherit from `Bootstrap5StyleProvider` must add the new members.
 
 Data (M5), integrations (M6), the rebranding to **Ph4Blazor** and the migration to **.NET 11**. `Table`, `DataTable`,
 `Timeline`, `TreeView`, `SortableList` and `DiffView` arrive, along with the optional packages for charts (ECharts), rich
-text editor (TinyMCE), calendar (FullCalendar), maps (Leaflet) and code editor (CodeMirror), with their own look and the
-Phoenix look in the theme. Breaking changes from 0.4: the library, its packages and its public API change name
-(`Phoenix4Blazor` → `Ph4Blazor`, prefix `Ph4`; see the migration table) and all packages move to `net11.0`. The QuickGrid
+text editor (TinyMCE), calendar (FullCalendar), maps (Leaflet) and code editor (CodeMirror), with their own look. Breaking changes from 0.4: the library, its packages and its public API change name
+(it is now `Ph4Blazor`, with the `Ph4` prefix) and all packages move to `net11.0`. The QuickGrid
 integration (#88) is postponed and is not published.
 
 ### Changed (breaking): .NET 11
@@ -386,51 +408,23 @@ integration (#88) is postponed and is not published.
 
 ### Changed (breaking): rebranding to Ph4Blazor
 
-The library is renamed **Ph4Blazor**, and "Phoenix" remains only as the name of one of its themes
-([ADR-014](docs/decisions/ADR-014-rebranding-ph4blazor.md), #91–#96). It is a clean break: there are no aliases or
-obsolete types with the old names. Migration guide:
-
-| Before | Now |
-|---|---|
-| Packages and namespaces `Phoenix4Blazor`, `Phoenix4Blazor.*` | `Ph4Blazor`, `Ph4Blazor.*` (the theme: `Ph4Blazor.Themes.Phoenix`) |
-| Routes `_content/Phoenix4Blazor*/…` | `_content/Ph4Blazor*/…` |
-| `AddPhoenix4Blazor()`, `Phoenix4BlazorOptions`, `IPhoenix4BlazorBuilder` | `AddPh4Blazor()`, `Ph4BlazorOptions`, `IPh4BlazorBuilder` |
-| `PhoenixComponentBase`, `PhoenixInputBase` | `Ph4ComponentBase`, `Ph4InputBase` |
-| `PhoenixLayout`, `PhoenixFooter`, `PhoenixLayoutContext` | `Ph4Layout`, `Ph4Footer`, `Ph4LayoutContext` |
-| `PhoenixTexts`, `IPhoenixTexts`, `PhoenixTextKeys`, `PhoenixCulture`, `PhoenixValidationMessages` | `Ph4Texts`, `IPh4Texts`, `Ph4TextKeys`, `Ph4Culture`, `Ph4ValidationMessages` |
-| `ButtonVariant.Phoenix` | `ButtonVariant.Neutral` |
-| `BadgeVariant.Phoenix` | `BadgeVariant.Soft` |
-| `AlertVariant.Phoenix` | `AlertVariant.Neutral` |
-| `CarouselVariant.Phoenix` | `CarouselVariant.Styled` |
-| `NavVariant.PhoenixPills` | `NavVariant.Segmented` |
-| `OffcanvasVariant.Phoenix` | `OffcanvasVariant.Contained` |
-| `IStyleProvider.PhoenixOffcanvas`, `PhoenixOffcanvasBackdrop`, `PhoenixOffcanvasContainer` | `ContainedOffcanvas`, `ContainedOffcanvasBackdrop`, `ContainedOffcanvasContainer` |
-| `MapColorFilters.PhoenixDark`, `PhoenixLight` | `MapColorFilters.Dark`, `Light` |
-| Stylesheet `phoenix4blazor-compat.css` (Bootstrap theme) | `ph4blazor-compat.css` |
-| Stylesheet `phoenix4blazor.css` (Phoenix theme) | `ph4blazor.css` |
-| Stylesheet `tinymce-phoenix.css` (Integrations.Editor) | `tinymce-skin.css` |
-| Cookie and `localStorage` of the theme `phoenix4blazor-theme` | `ph4blazor-theme` (the saved preference is reset once) |
+The library is renamed **Ph4Blazor** ([ADR-014](docs/decisions/ADR-014-rebranding-ph4blazor.md), #91–#96). It is a clean
+break, without aliases: packages, namespaces, `_content/` routes, public types (`Ph4` prefix), variants of the
+enumerations (`Neutral`, `Soft`, `Styled`, `Segmented`, `Contained`), stylesheets and the theme cookie (`ph4blazor-theme`)
+change. These versions were only on a private feed.
 
 - With the default provider (`Bootstrap5StyleProvider`), the previous variants emit neutral classes (`p4b-badge-soft`,
   `p4b-alert-neutral-*`, `p4b-nav-segmented`, `p4b-offcanvas*`) that the compat layer of the Bootstrap theme covers.
-  `PhoenixStyleProvider` still emits those of the Phoenix theme (`badge-phoenix`, `alert-phoenix-*`, `nav-phoenix-pills`,
-  `phoenix-offcanvas*`). Custom providers that derive from `Bootstrap5StyleProvider` can override `BadgeSoftClass` and
+  Custom providers that derive from `Bootstrap5StyleProvider` can override `BadgeSoftClass` and
   `NavSegmentedClass`.
-- Outside the Phoenix theme, the styles read `--p4b-theme-*` variables with a `--bs-*` fallback (previously `--phoenix-*`);
-  the Phoenix theme declares them from its own. `ChartColors.Theme`/`WithAlpha` generate `var(--p4b-theme-…, var(--bs-…))`.
-- The template sources move to `vendor/phoenix-v1.23.0/` (first step to decouple the repository from it).
-- The CI checks that "Phoenix" does not appear outside the theme and the allowed files (`ci/comprobar-marca.sh`).
+- Outside the themes, the styles read `--p4b-theme-*` variables with a `--bs-*` fallback. `ChartColors.Theme`/`WithAlpha` generate `var(--p4b-theme-…, var(--bs-…))`.
 - No template material outside the theme (#97): `Integrations.Calendar`, `Integrations.Editor`, `Integrations.Maps` and
-  `Charts` have a **own**, neutral look (it works with any theme via `--p4b-theme-*` / `--bs-*`), and the Phoenix look moves
-  to the Phoenix theme, which redefines the new variables of each package (`--p4b-calendar-*`, `--p4b-editor-*`,
-  `--p4b-leaflet-*`, `--p4b-chart-*`; documented in each package's README). With the Phoenix theme the look is kept; with
-  the Bootstrap theme or others it changes. Value changes (no API changes): `MapColorFilters.Dark`/`Light` have their own
-  values (with the Phoenix theme, the Phoenix ones are used); `ChartColors.Palette` now goes primary, success, warning,
+  `Charts` have a **own**, neutral look (it works with any theme via `--p4b-theme-*` / `--bs-*`). New variables of each package (`--p4b-calendar-*`, `--p4b-editor-*`,
+  `--p4b-leaflet-*`, `--p4b-chart-*`; documented in each package's README). Value changes (no API changes): `MapColorFilters.Dark`/`Light` have their own
+  values; `ChartColors.Palette` now goes primary, success, warning,
   danger, info and secondary; the tooltips of `ChartFunctions.Tooltip`/`TooltipItem` show rows with the value right-aligned
   and dates in medium format, and `TooltipPosition` places the tooltip next to the pointer, inside the chart. The demo
   images move to `img/ph/`.
-- The copy of the template (`vendor/phoenix-v1.23.0/`) leaves the repository (#97): the build did not use it; it remains
-  in the git history.
 
 ### Added
 
@@ -479,12 +473,12 @@ obsolete types with the old names. Migration guide:
   (mouse, pen and touch with long press; ADR-008) and accessible keyboard support (Space, arrows, Escape) with announcements
   in `aria-live`. New `IStyleProvider` methods in the block "Sortable (#33)" (classes `p4b-sortable-*` in both themes), enums
   `SortableOrientation` and `SortableItemState`, `Sortable*` texts and an internal service registered by `AddPh4Blazor()`.
-  Requires interactivity (in Static SSR, the list is fixed). Page `/componentes/sortable` in the demo with the Phoenix examples
+  Requires interactivity (in Static SSR, the list is fixed). Page `/componentes/sortable` in the demo with the reference template examples
   and a kanban board.
 - Rich text editor (#35): optional package `Ph4Blazor.Integrations.Editor` with `TinyMceEditor` (TinyMCE 8): `@bind-Value`
   with the HTML (`Immediate` to update while typing), `EditForm` validation with the theme classes and `FormField`,
   `ReadOnly`/`Disabled`, `Toolbar`, `Plugins`, `ShowMenuBar`/`MenuBar`, `ShowStatusBar`, `Height`, `Placeholder`, `Language`,
-  `Options` and `OnReady`, with the Phoenix look (the package stylesheet with the theme variables, also for the Bootstrap
+  `Options` and `OnReady`, with the look of the theme (the package stylesheet with the theme variables, also for the Bootstrap
   theme) and light/dark according to `ThemeState`. **It does not include TinyMCE** (GPLv2+ or commercial): the application
   hosts it and registers it with `AddTinyMceEditor(o => …)` (`ScriptPath`, `LicenseKey` with no default value, `Languages`);
   `scripts/actualizar-tinymce.mjs` copies it without a CDN (ADR-010). In Static SSR, a `<textarea>` with a `name` that is
@@ -510,12 +504,12 @@ obsolete types with the old names. Migration guide:
   `/integraciones/editor-de-codigo` in the demo (Markdown note with preview and autocompletion of `[[enlaces]]`, `[@citas]`
   and `#etiquetas`, YAML with diagnostics, form and keyboard shortcuts).
 
-- Maps (#37): optional package `Ph4Blazor.Integrations.Maps` with `LeafletMap`, the Leaflet map of the Phoenix dashboards:
+- Maps (#37): optional package `Ph4Blazor.Integrations.Maps` with `LeafletMap`, the Leaflet map of the reference template dashboards:
   tile layers (`MapTileLayer`, OpenStreetMap by default, with its attribution always visible; several layers with a control),
   markers (`MapMarker` with `Id`, `Position`, `Title`, `Popup` as text, `Icon`, `Data`), popups rendered by Blazor
   (`PopupTemplate`, moved into the Leaflet popup without breaking *diffing*), clustering (`Cluster`, `MapClusterOptions`),
   a tile color filter tied to the dark mode of `ThemeState` (`DarkColorFilter`/`LightColorFilter`,
-  `MapColorFilters.Dark`/`PhoenixLight`), events `OnClick`, `OnMarkerClick`, `OnMoveEnd`/`OnZoomEnd` (center, zoom and bounds:
+  `MapColorFilters.Dark`/`Light`), events `OnClick`, `OnMarkerClick`, `OnMoveEnd`/`OnZoomEnd` (center, zoom and bounds:
   `MapViewEventArgs`, `LatLng`, `LatLngBounds`) and `OnReady`, and methods `SetViewAsync`, `FitBoundsAsync` and
   `InvalidateSizeAsync`. Leaflet 1.9.4 (BSD-2-Clause), Leaflet.markercluster 1.5.3 and Leaflet.TileLayer.ColorFilter 2.0.0
   (MIT) are copied into the package (`scripts/actualizar-leaflet.mjs`) and loaded once by injecting `<script>`/`<link>` from
@@ -523,7 +517,7 @@ obsolete types with the old names. Migration guide:
   Static SSR, `StaticContent`). New methods `LeafletMap()`/`LeafletMapStatic()` of `IStyleProvider` (block "Maps (#37)";
   providers that implement the whole interface must add them) and texts `MapLabel`, `MapZoomIn`, `MapZoomOut`. The CSP
   `img-src` must allow the tile server (`docs/csp.md`). Page `/mapas` in the demo with the maps of the e-commerce dashboard
-  and of comparing hotels from Phoenix, Blazor popups, events and layers.
+  and of comparing hotels from the reference template, Blazor popups, events and layers.
 
 - Calendar (#36): optional package `Ph4Blazor.Integrations.Calendar` with `EventCalendar`, a wrapper of FullCalendar 6.1
   (MIT, copied into the package as an ES module, no CDN or npm): month, week, day and agenda views (`CalendarView`,
@@ -531,9 +525,9 @@ obsolete types with the old names. Migration guide:
   for all-day events), drag and resize with the cancelable `OnEventDrop`/`OnEventResize`, `OnEventClick`, `OnDateClick`,
   `OnSelect`, `OnDatesSet` and navigation methods. Toolbar rendered by Blazor (accessible, localized texts) with the new
   `Calendar*` methods of `IStyleProvider` (block "Calendar (#36)"; providers that implement the whole interface must add
-  them), `Calendar*` texts, stylesheet `css/calendar.css` with the Phoenix look for both themes and dark mode, and the
+  them), `Calendar*` texts, stylesheet `css/calendar.css` with the look of the theme for both themes and dark mode, and the
   FullCalendar language taken from the culture. Compatible with the strict CSP (style injection disabled). In Static SSR, an
-  event list. Page `/apps/calendario` in the demo (Phoenix's Calendar app with event creation and detail). Script
+  event list. Page `/apps/calendario` in the demo (the reference template's Calendar app with event creation and detail). Script
   `scripts/actualizar-fullcalendar.mjs` and ADR-011 (proposed).
 
 - Charts (#34): package `Ph4Blazor.Charts` with the `EChart` component, an own *wrapper* of **Apache ECharts 6.1.0** (copied
@@ -544,12 +538,12 @@ obsolete types with the old names. Migration guide:
   merging by `Id`, `NotMerge`, `replaceMerge`), `ResizeObserver`, `Loading`, `DispatchActionAsync`, events `OnClick`,
   `OnLegendSelectChanged` and `Events`/`OnEvent` with `EChartEventArgs` (data of the clicked node in a graph), GeoJSON maps
   (`Maps`, `EChartMap`, `RegisterMapAsync`) and accessible description (`AriaLabel`, `AutoDescription`, fallback content in
-  `ChildContent`). An ECharts theme with the Phoenix colors that follows `ThemeState` (light/dark without recreating the
+  `ChildContent`). An ECharts theme with the theme colors that follows `ThemeState` (light/dark without recreating the
   chart), theme colors in the options with `ChartColors` (`var(--…)` resolved in the browser), and the formatters of
   `echarts-utils.js` as named functions (`ChartFunctions`, `p4b:…`; the application can register its own). Requires
   interactivity: in Static SSR, an empty slot or the fallback content. New `Chart`/`ChartCanvas` methods of `IStyleProvider`
   (block "Charts (#34)"; providers that implement the whole interface must add them; CSS in the package itself) and texts
-  `ChartLabel`/`ChartLoading`. Pages `/graficos/*` in the demo with the examples from Phoenix's `modules/echarts` and a link
+  `ChartLabel`/`ChartLoading`. Pages `/graficos/*` in the demo with the examples from the reference template and a link
   graph of up to 2,000 nodes (S-Brain use case).
 
 ## 0.4.0-beta.1 - 2026-11-11
@@ -566,14 +560,14 @@ implement the whole interface without inheriting from `Bootstrap5StyleProvider` 
 - Theme form controls (#19): `FormField` (label, help, messages, horizontal layout, groups with `<fieldset>`, icon) and
   `FloatingLabel`; `FormInput`, `FormTextArea`, `FormNumber`, `FormDate`, `FormSelect`, `FormCheck`/`InputSwitch`,
   `FormRadioGroup`/`FormRadio`, `FormFile` over the Blazor `Input*` components; `InputGroup`, `InputGroupText`,
-  `InputQuantity` (replaces `quantity.js`) and `InputRange`. Bases `FormControlBase<TValue>` and `PhoenixInputBase<TValue>`
+  `InputQuantity` (replaces `quantity.js`) and `InputRange`. Bases `FormControlBase<TValue>` and `Ph4InputBase<TValue>`
   for the controls of the following issues. New `IStyleProvider` methods in the block "Forms (#19, #20)" and texts
   `QuantityDecrease`, `QuantityIncrease` and `ValidationNumber`.
 - Validation with the theme classes (#20): `ThemeFieldCssClassProvider` (installed automatically; `is-invalid` and, with
   `ShowValid`, `is-valid`), `FieldValidationClasses`, `FormValidationMessage` and `FormValidationSummary`; forms in Static SSR
   with `FormName`. "Forms" pages in the demo and a guide in `docs/forms.md`.
 - Confirmation dialog (#72): `ConfirmService.ConfirmAsync(ConfirmOptions)` (and `ConfirmAsync(message, title)`) returns
-  `Task<bool>` over `ModalService` (rendered by the same `ModalHost`; registered as scoped by `AddPhoenix4Blazor()`).
+  `Task<bool>` over `ModalService` (rendered by the same `ModalHost`; registered as scoped by `AddPh4Blazor()`).
   `ConfirmOptions`: title, message as text or `RenderFragment` (`MessageContent`), button texts, variant (`Color`, e.g.
   `Color.Danger`), typed confirmation (`RequireTypedText` with `TypedTextComparison` exact or case-insensitive,
   `TypedTextLabel`, `TypedTextPlaceholder`), `Culture`, size, centering, backdrop, `Class`, `Style` and
@@ -601,12 +595,12 @@ implement the whole interface without inheriting from `Bootstrap5StyleProvider` 
   upload with progress and per-file cancellation (`OnUpload`, `FileUploadEventArgs`, `FileDropZoneItem`), list and image
   variants, and `@bind-Value` with the accepted files; in Static SSR, `<input type="file">`. `Rating`: whole or half stars with
   radios (native keyboard), read-only, own icons and `AllowClear`; in Static SSR, native radios. `RangeSlider`: single
-  (`@bind-Value`) or double (`@bind-Min`/`@bind-Max`) over `<input type="range">`, tooltips, marks, colors and Phoenix styles
+  (`@bind-Value`) or double (`@bind-Min`/`@bind-Max`) over `<input type="range">`, tooltips, marks, colors and styles
   (track and tooltips via CSSOM, module `RangeSlider.razor.js`); in Static SSR, native `form-range`. Enums
   `FileDropZoneVariant`, `FileUploadStatus`, `RatingStarFill`, `RangeSliderTrack` and `RangeSliderHandle`; `IStyleProvider`
   methods in the block "FileDropZone, Rating and RangeSlider (#23)"; texts `FileDropZone*`, `RatingValue`, `RatingSummary`,
-  `RangeSliderLower` and `RangeSliderUpper`. The Phoenix theme compiles its styles from
-  `Styles/phoenix4blazor/_forms-advance.scss` and the Bootstrap one carries them in the compat layer. Demo: "File upload",
+  `RangeSliderLower` and `RangeSliderUpper`. The second theme compiles its styles from
+  `Styles/ph4blazor/_forms-advance.scss` and the Bootstrap one carries them in the compat layer. Demo: "File upload",
   "Rating" and "Slider" under Forms.
 - `Select<TItem,TValue>` and `MultiSelect<TItem,TValue>` (#21), instead of Choices.js: local search (`FilterFunc`) or remote
   (`SearchFunc` with debounce and cancellation), groups, disabled options, templates, new labels (`AllowCreate`), `MaxItems`,
@@ -617,7 +611,7 @@ implement the whole interface without inheriting from `Bootstrap5StyleProvider` 
 
 ### Changed
 
-- `InputPassword` moves to `Components/Forms` and inherits from `PhoenixInputBase<string?>` (same namespace and parameters;
+- `InputPassword` moves to `Components/Forms` and inherits from `Ph4InputBase<string?>` (same namespace and parameters;
   it now takes its id, help and size from a `FormField`).
 - `IStyleProvider` gains `ConfirmField()`: a provider that implements the whole interface (without inheriting from
   `Bootstrap5StyleProvider`) must add it.
@@ -636,24 +630,24 @@ parameters become `string?` (#74) and `TooltipBase.FloatingInitialStyle` is remo
 
 ### Added
 
-- Application shell and navigation model (#25): `PhoenixLayout` (`main` / navbars / `.content` / Phoenix footer
-  structure, composes the navbars according to `ThemeSettings.NavbarPosition` and cascades a `PhoenixLayoutContext`
+- Application shell and navigation model (#25): `Ph4Layout` (`main` / navbars / `.content` / footer
+  structure, composes the navbars according to `ThemeSettings.NavbarPosition` and cascades a `Ph4LayoutContext`
   with the position, the menu and the active route), hierarchical `NavMenu` / `NavMenuSection` / `NavMenuItem` model
   (title, icon, `Href`, `Match`, badge, `Children`) with `FindActivePath`, `INavMenuProvider` and `AddNavMenu(...)`,
-  `PhoenixFooter` and `PageHeader` (breadcrumbs, title, subtitle, actions and document title with
-  `Phoenix4BlazorOptions.DocumentTitleFormat`). New `IStyleProvider` methods: `LayoutMain`, `LayoutContent`,
+  `Ph4Footer` and `PageHeader` (breadcrumbs, title, subtitle, actions and document title with
+  `Ph4BlazorOptions.DocumentTitleFormat`). New `IStyleProvider` methods: `LayoutMain`, `LayoutContent`,
   `Footer*` and `PageHeader*`. `/layout` page in the demo.
-- `NavbarVertical` (#26): Phoenix side menu built from the `NavMenu` of the layout, with collapsible groups (active
+- `NavbarVertical` (#26): side menu built from the `NavMenu` of the layout, with collapsible groups (active
   route open, accordion at the first level), section labels, badges, disabled items, `Default`/`Darker` appearance
   (`ThemeSettings.NavbarVerticalStyle` or parameter), configurable breakpoint and a collapse button that saves
   `IsNavbarVerticalCollapsed` (when collapsed, each item shows a floating panel with its title and children on
   hover). Menu text and icons at the same scale as the rest of the page, configurable with
   `--p4b-navbar-vertical-font-size`, `--p4b-navbar-vertical-label-font-size` and `--p4b-navbar-vertical-icon-size`.
   `NavbarToggler` (hamburger button) opens the menu on small screens and closes it when navigating
-  (`PhoenixLayoutContext.IsVerticalNavOpen`). In Static SSR and in the prerender, `ThemeInitScript` handles the
+  (`Ph4LayoutContext.IsVerticalNavOpen`). In Static SSR and in the prerender, `ThemeInitScript` handles the
   groups, the hamburger and the collapse button (`data-p4b-collapse`, `data-p4b-navbar-vertical-toggle`). New
-  `NavbarVertical*` and `NavbarToggler*` methods of `IStyleProvider` and rules in `phoenix4blazor-compat.css`. The
-  demo already uses `PhoenixLayout` with `NavbarVertical`.
+  `NavbarVertical*` and `NavbarToggler*` methods of `IStyleProvider` and rules in `ph4blazor-compat.css`. The
+  demo already uses `Ph4Layout` with `NavbarVertical`.
 - `NavbarTop` and `NavbarTopMenu` (#27): top navbar that takes the shape of the menu position (vertical, horizontal,
   combo and dual; `Default`/`Slim` shape and `Default`/`Darker` appearance from `ThemeSettings` or by parameter), with
   slots for the brand, the search and the icons, and a scroll effect (`NavbarScrollEffect.Shadow` and `Soft`).
@@ -661,10 +655,10 @@ parameters become `string?` (#74) and `TooltipBase.FloatingInitialStyle` is remo
   submenus, *mega menu* in columns (`NavMenuSection.MegaMenu`, `NavMenuItem.MegaMenu`, `NavMenuSection.Icon`) and
   "More" with whatever does not fit; `ThemeInitScript` handles it in all render modes (click, hover in horizontal,
   Escape, click outside). In combo, `NavbarVertical` adds a copy of the top menu on small screens (`ShowComboMenu`).
-  `PhoenixLayout.TopMenu` and `PhoenixLayoutContext.TopMenu`, `TopActivePath`, `IsTopNavOpen`/`SetTopNavOpenAsync`;
+  `Ph4Layout.TopMenu` and `Ph4LayoutContext.TopMenu`, `TopActivePath`, `IsTopNavOpen`/`SetTopNavOpenAsync`;
   `NavbarToggler` opens the `navbarTopCollapse` panel in horizontal and dual. New `NavbarTop*`, `NavbarDual*`,
   `NavbarCombo*`, `NavbarLogo`, `NavbarBrand`, `NavbarScrollShadow` and `NavbarSoftOnScroll` methods of
-  `IStyleProvider` and rules in `phoenix4blazor-compat.css` (Bootstrap theme) and `phoenix4blazor.css` (Phoenix
+  `IStyleProvider` and rules in `ph4blazor-compat.css` (Bootstrap theme) and `ph4blazor.css` (second
   theme). The demo uses `NavbarTop`, and its `/layout` page changes the position, shape and appearance.
 - `SplitPane` and `SplitPanel` (#70): resizable panels, horizontal or vertical, with initial, minimum and maximum
   size per panel in pixels or percentage, collapsible panels (`Collapsed`/`CollapsedChanged`, toggled with Enter
@@ -674,7 +668,7 @@ parameters become `string?` (#74) and `TooltipBase.FloatingInitialStyle` is remo
   `style` attributes: compatible with a strict CSP); `StorageKey` saves them in `localStorage`; `StackBelow` stacks
   the panels below a breakpoint (CSS only). In Static SSR the separators are decorative. New `SplitOrientation`
   enum.
-- Keyboard shortcuts (#71): `HotkeyService` (scoped, registered by `AddPhoenix4Blazor()`) with `RegisterAsync`
+- Keyboard shortcuts (#71): `HotkeyService` (scoped, registered by `AddPh4Blazor()`) with `RegisterAsync`
   (`HotkeyCombination` combinations such as `Mod+K`, `Ctrl+Shift+S` or `?`; `Mod` = Cmd on Mac and Ctrl on PC),
   `HotkeyOptions` (description, group, `PreventDefault`, `AllowInInputs`, scope, `ShowInHelp`) and
   `HotkeyRegistration` (removed with `DisposeAsync`); a single `keydown` listener in `Hotkey.razor.js`. Components
@@ -688,11 +682,11 @@ parameters become `string?` (#74) and `TooltipBase.FloatingInitialStyle` is remo
   themes. No JavaScript.
 - New `IStyleProvider` methods (#70, #71, #73): `SplitPane`, `SplitPanePanel`, `SplitPaneSeparator`, `HotkeyScope`,
   `KeyboardShortcut`, `KeyboardShortcutKey`, `KeyboardShortcutSeparator`, `HotkeysHelpTable`, `HotkeysHelpGroup`,
-  `HotkeysHelpKeys` and `Prose`, with their `p4b-*` classes in `phoenix4blazor.css` (Phoenix theme) and
-  `phoenix4blazor-compat.css` (Bootstrap theme). Demo pages `/componentes/split-pane`,
+  `HotkeysHelpKeys` and `Prose`, with their `p4b-*` classes in `ph4blazor.css` (second theme) and
+  `ph4blazor-compat.css` (Bootstrap theme). Demo pages `/componentes/split-pane`,
   `/componentes/atajos-de-teclado` and `/componentes/prosa` (in the "Advanced" group of the menu).
 
-- Authentication and error pages (#30): `AuthLayout` (`Simple`, `Card` and `Split` variants of Phoenix, as a wrapper
+- Authentication and error pages (#30): `AuthLayout` (`Simple`, `Card` and `Split` variants, as a wrapper
   or as `@layout`, with logo, background image, side panel and footer) and the forms `SignInForm`, `SignUpForm`,
   `ForgotPasswordForm`, `ResetPasswordForm`, `TwoFactorForm`, `LockScreenForm` and `SignOutForm`, with no
   authentication logic (the app decides: Identity, OIDC...): `EditForm` with `FormName` that works in Static SSR
@@ -701,7 +695,7 @@ parameters become `string?` (#74) and `TooltipBase.FloatingInitialStyle` is remo
   slots for external providers, messages and footer. `InputPassword` (password field with an accessible
   show/hide button) and `ErrorPage` (403, 404, 500 or any other code, with built-in texts, a clear and a dark
   illustration, actions). New `Auth*`, `Form*`, `Password*`, `TwoFactor*`, `ColorSchemeImage` and `ErrorPage*`
-  methods of `IStyleProvider` and rules in `phoenix4blazor-compat.css`. Pages `/autenticacion` and
+  methods of `IStyleProvider` and rules in `ph4blazor-compat.css`. Pages `/autenticacion` and
   `/errores/{403|404|500}` in the demo; the not-found page uses `ErrorPage`.
 - Top bar widgets (#28): `NavbarIcons` (the icon list, which cascades the narrow variant according to the shape of
   the bar), `NotificationDropdown` (card of read/unread notifications with `NotificationItem`, "Mark all as read",
@@ -712,7 +706,7 @@ parameters become `string?` (#74) and `TooltipBase.FloatingInitialStyle` is remo
   form to `Action` without interactivity). `ThemeToggle` has a narrow variant (`Slim`, `SlimLightText`,
   `SlimDarkText`) and is wrapped in its `<li>` inside `NavbarIcons`. `DropdownToggle.Appearance`
   (`DropdownToggleAppearance.Button`, `NavLink`, `Bare`).
-- `SettingsPanel` (#29): the Phoenix personalization panel (`Offcanvas` on the right) with color scheme, RTL,
+- `SettingsPanel` (#29): the personalization panel (`Offcanvas` on the right) with color scheme, RTL,
   navigation type, side menu appearance and top bar shape and appearance, bound to `ThemeState`; "Reset", options
   disabled with a notice when they do not apply, texts in `SettingsPanelLabels`, optional sections (`Show*`),
   thumbnails (`PreviewImage`) and floating button (`ShowToggle`). Without interactivity it opens with links
@@ -720,8 +714,8 @@ parameters become `string?` (#74) and `TooltipBase.FloatingInitialStyle` is remo
   changes); **the script changes, so its hash changes** if anyone had it in a CSP.
 - New `IStyleProvider` methods for the widgets and the panel (`NavbarIcons*`, `DropdownToggleButton`,
   `NavbarUserToggle`, `NavbarDropdown*`, `Notification*`, `UserDropdown*`, `AppLauncher*`, `SearchBox*`,
-  `ThemeToggleSlim*`, `SettingsPanel*`, `SettingsToggle*`) and rules in `phoenix4blazor-compat.css` (Bootstrap theme)
-  and `phoenix4blazor.css` (Phoenix theme). The demo uses the widgets and the panel in its top bar, with the pages
+  `ThemeToggleSlim*`, `SettingsPanel*`, `SettingsToggle*`) and rules in `ph4blazor-compat.css` (Bootstrap theme)
+  and `ph4blazor.css` (second theme). The demo uses the widgets and the panel in its top bar, with the pages
   `/layout/barra-superior`, `/layout/personalizacion` and `/buscar` (search results).
 - Compatibility with a strict *Content Security Policy* (#75, [docs/csp.md](docs/csp.md)): components no longer
   generate their own `style` attributes with their default values. `Modal` uses classes for `display` and stacking
@@ -729,34 +723,34 @@ parameters become `string?` (#74) and `TooltipBase.FloatingInitialStyle` is remo
   `FloatingInitial()` (`p4b-floating`) instead of `style="position: fixed; …"` (the protected constant
   `TooltipBase.FloatingInitialStyle` is removed), `Collapse` sets the animation height through CSSOM from
   `Collapse.razor.js` (third argument of `measure`), and the *mega menu* of `NavbarTopMenu` limits its height with
-  `p4b-navbar-mega-menu-scroll` (inside `NavbarTopMegaMenuScroll()`). Rules in `phoenix4blazor.css` and
-  `phoenix4blazor-compat.css`. Continuous values remain inline and documented: `ProgressBar`, `Progress.Height`,
+  `p4b-navbar-mega-menu-scroll` (inside `NavbarTopMegaMenuScroll()`). Rules in `ph4blazor.css` and
+  `ph4blazor-compat.css`. Continuous values remain inline and documented: `ProgressBar`, `Progress.Height`,
   `Breadcrumb.Divider` and the images of `AuthLayout`; the recommended policy includes
   `style-src-attr 'unsafe-inline'`. `Demo__StrictCsp=true` mode in the demo (header with a per-request nonce), and
   HTTP and E2E tests with no violations.
 
 - Localizable internal texts (#74, [ADR-007](docs/decisions/ADR-007-localization.md),
   [docs/localization.md](docs/localization.md)): resources in Spanish and English according to
-  `CultureInfo.CurrentUICulture`, replaceable service `IPhoenixTexts` (`PhoenixTexts`, `UseTexts<T>()`), keys in
-  `PhoenixTextKeys` and validation messages of the authentication forms (`PhoenixValidationMessages`).
-  `PhoenixCulture` changes the culture only for the components inside it (texts, formats, dates and validation);
-  `PhoenixComponentBase` exposes `Culture` and `UICulture`, and `IPhoenixTexts` gains `Get(key, culture)` (with a
+  `CultureInfo.CurrentUICulture`, replaceable service `IPh4Texts` (`Ph4Texts`, `UseTexts<T>()`), keys in
+  `Ph4TextKeys` and validation messages of the authentication forms (`Ph4ValidationMessages`).
+  `Ph4Culture` changes the culture only for the components inside it (texts, formats, dates and validation);
+  `Ph4ComponentBase` exposes `Culture` and `UICulture`, and `IPh4Texts` gains `Get(key, culture)` (with a
   default implementation). **Breaking change**: text parameters become `string?` with no default value (in the
   optional ones, `""` removes the text). The demo is still in Spanish and shows both languages in `/localizacion`.
 
 ### Fixed
 
-- `PhoenixLayout`: with an empty menu and the vertical position, the first cascaded context did not have the panel
+- `Ph4Layout`: with an empty menu and the vertical position, the first cascaded context did not have the panel
   callbacks, and the `NavbarToggler` did not open the side menu.
 - `ThemeInitScript`: with the dual position it no longer applies `data-navbar-horizontal-shape="slim"` (dual has no
   narrow shape and the bar had the wrong height). The script changes, so **its hash changes** if anyone had it in a
   CSP.
-- Phoenix theme: the collapsed side menu (`NavbarVertical`) no longer scrolls with the page; it stays fixed like the
-  expanded one (Phoenix sets it to `position: absolute`).
+- Second theme: the collapsed side menu (`NavbarVertical`) no longer scrolls with the page; it stays fixed like the
+  expanded one (the theme sets it to `position: absolute`).
 - Loose `NavbarTopMenu`, outside the top bar: the dropdowns, submenus and the *mega menu* (which came out narrow and
   with the columns stacked on top of each other) now have the bar's style in both themes.
 - `ThemeInitScript` accepts `navigation-type=dual` as an alias of `dual-nav`, as the server does.
-- Phoenix theme: `phoenix4blazor.css` was missing a closing brace after the `@media (prefers-reduced-motion)` of
+- Second theme: `ph4blazor.css` was missing a closing brace after the `@media (prefers-reduced-motion)` of
   `Prose`, so `.p4b-dropdown-scroll` (maximum height of the bar's dropdowns) only applied with reduced motion.
 
 ## 0.2.0-alpha.1 - 2026-11-01
@@ -771,49 +765,48 @@ Static SSR, Interactive Server, Interactive WebAssembly and Auto (with and witho
 - `CssBuilder` and `StyleBuilder` to combine classes and conditional styles without duplicates.
 - Common enums `Color`, `Size`, `ButtonVariant`, `BadgeVariant`, `Breakpoint` and `Placement`, with their translation
   to classes (`StyleTokens`).
-- `PhoenixComponentBase` with `Id`, `Class`, `Style` and `AdditionalAttributes`.
-- `UseStyleProvider<T>()` in the builder of `AddPhoenix4Blazor()` to replace the provider.
+- `Ph4ComponentBase` with `Id`, `Class`, `Style` and `AdditionalAttributes`.
+- `UseStyleProvider<T>()` in the builder of `AddPh4Blazor()` to replace the provider.
 - Guide `docs/components.md` for adding components.
-- `Phoenix4Blazor.Icons`: `Icon` component without JavaScript (inline SVG or CSS classes, accessible with `Title`),
+- `Ph4Blazor.Icons`: `Icon` component without JavaScript (inline SVG or CSS classes, accessible with `Title`),
   `FeatherIcons` set (feather-icons 4.29.2, trimmable by the IL trimmer) with `FeatherIconCatalog` for searches,
   `FontAwesomeIcons` with FontAwesome Free 7.3.1 as an optional static set, and `UniconsIcons` via CDN. Script
   `scripts/actualizar-iconos.mjs` and `/iconos` page in the demo.
-- `Phoenix4Blazor.Themes.Phoenix`: the Phoenix v1.23.0 SCSS is compiled at build time (incremental MSBuild target
-  with `npm ci` + Dart Sass + autoprefixer + rtlcss) and generates `css/phoenix(.rtl)(.min).css` and
-  `css/phoenix-apps(.rtl)(.min).css` with sourcemaps. Plugin styles are emitted in the main sheet. The package
-  includes the source SCSS (`scss/`) to recompile with your own variables. `-p:PhoenixSkipScss=true` to compile
+- Second theme: its SCSS is compiled at build time (incremental MSBuild target
+  with `npm ci` + Dart Sass + autoprefixer + rtlcss) and generates its stylesheets with sourcemaps. Plugin styles are emitted in the main sheet. The package
+  includes the source SCSS (`scss/`) to recompile with your own variables. An MSBuild property to compile
   without Node. See `docs/styles.md`.
-- `ThemeState` (scoped, with a cascaded `ThemeSettings` value): light/dark/auto mode, RTL and Phoenix navbar
+- `ThemeState` (scoped, with a cascaded `ThemeSettings` value): light/dark/auto mode, RTL and navbar
   preferences, persisted in `localStorage` + cookie and compatible with the `theme-control` parameters of the
   original. `<ThemeInitScript />` applies the theme before the first paint (no flash in SSR, Server, WASM and Auto,
   and after enhanced navigation). Components `ThemeToggle` and `InputColorScheme` (they also work in Static SSR).
   `ReadThemeCookie(...)` so that the server prerender can read the cookie. `/tema` page in the demo and guide
   `docs/theme.md`.
-- `Phoenix4Blazor.Themes.Phoenix`: `AddPhoenixTheme(o => …)` with `PhoenixThemeOptions` (`IncludeApps`, `Font`,
-  `Minified`) and `PhoenixStyleProvider` (`btn-phoenix-*`, `alert-subtle-*`...). `<ThemeHead />` emits
+- The second theme package: `AddXxxTheme(o => …)` with its options (`IncludeApps`, `Font`,
+  `Minified`) and the provider of the second theme (`alert-subtle-*`...). `<ThemeHead />` emits
   `meta color-scheme`, `<ThemeInitScript />`, the Nunito Sans font (self-hosted by default, or Google Fonts) and the
   LTR/RTL sheet with fingerprinted URLs (`MapStaticAssets`); switching to RTL on the fly does not produce a flash.
-  Minimal brand images (logo, avatars) and `PhoenixThemeAssets` with their paths. The package contains no JS. The
-  demo already uses the Phoenix theme.
-- `Phoenix4Blazor.Themes.Bootstrap`: Bootstrap 5.3.8 unmodified (versioned copy, LTR/RTL, script
-  `scripts/actualizar-bootstrap.mjs`) plus `phoenix4blazor-compat.css` for the Phoenix extensions (`btn-subtle-*`,
-  `badge-phoenix`, `alert-subtle-*`, avatars, basic `navbar-vertical`/`navbar-top`, `phoenix-offcanvas`, theme
+  Minimal brand images (logo, avatars) and a class with their paths. The package contains no JS. The
+  demo already uses the second theme.
+- `Ph4Blazor.Themes.Bootstrap`: Bootstrap 5.3.8 unmodified (versioned copy, LTR/RTL, script
+  `scripts/actualizar-bootstrap.mjs`) plus `ph4blazor-compat.css` for the Ph4Blazor extensions (`btn-subtle-*`,
+  `p4b-badge-soft`, `alert-subtle-*`, avatars, basic `navbar-vertical`/`navbar-top`, `p4b-offcanvas`, theme
   switch, `body-highlight`/`body-quaternary` utilities). `AddBootstrapTheme(o => …)` with `BootstrapThemeOptions`
   and its own `<ThemeHead />`. No JS.
 - Base components (M2, #12), without JavaScript and compatible with Static SSR (what needs events says so in its
   documentation): `Button` (variants, color, size, `Pill`, `Block`, `Href` → `<a role="button">`, `Disabled`,
   `Loading` with `aria-busy`, `IconStart`/`IconEnd`, `Type`, `OnClick`), `ButtonGroup`, `ButtonToolbar`,
-  `CloseButton` (`aria-label` "Close", `White`), `Badge` (Solid/Subtle/Phoenix, pill, icon, link), `Alert`
+  `CloseButton` (`aria-label` "Close", `White`), `Badge` (Solid/Subtle/Soft, pill, icon, link), `Alert`
   (variants, icon, `alert-heading` title, native dismiss with `OnDismiss`), `Spinner`, `ProgressBar` and `Progress`
   (Bootstrap 5.3 markup, stacked with `progress-stacked`), `Placeholder` and `PlaceholderGroup`.
 - Enums `AlertVariant`, `SpinnerType`, `PlaceholderSize`, `PlaceholderAnimation` and `ButtonType`.
 - `IStyleProvider`: `ButtonPill`, `ButtonBlock`, `ButtonIcon`, `ButtonToolbar`, `CloseButton`, `BadgeLabel`,
   `BadgeIcon`, `AlertWithIcon`, `AlertIcon`, `AlertBody`, `AlertHeading`, `Spinner`, `Progress`, `ProgressStacked`,
-  `ProgressBar`, `Placeholder`, `PlaceholderGroup` and `VisuallyHidden`. `PhoenixComponentBase.GetAdditionalAttribute`.
-- `phoenix4blazor-compat.css`: `alert-outline-*`, `alert-phoenix-*` and solid alerts (`alert-*` + `text-bg-*`). New
-  Phoenix extensions in the contract (ADR-001): `alert-outline-*`, `alert-phoenix-*`, `badge-label`.
+  `ProgressBar`, `Placeholder`, `PlaceholderGroup` and `VisuallyHidden`. `Ph4ComponentBase.GetAdditionalAttribute`.
+- `ph4blazor-compat.css`: `alert-outline-*`, `p4b-alert-neutral-*` and solid alerts (`alert-*` + `text-bg-*`). New
+  Ph4Blazor extensions in the contract (ADR-001): `alert-outline-*`, `p4b-alert-neutral-*`, `badge-label`.
 - Demo: `/componentes` index with the pages for buttons, badges, alerts, spinners, progress and placeholders.
-- Demo: choice of the Phoenix or Bootstrap theme by configuration (`Demo:Theme`, `DEMO_THEME` in Docker) and on the
+- Demo: choice of the theme by configuration (`Demo:Theme`, `DEMO_THEME` in Docker) and on the
   fly from the header or `/tema`.
 - Content components (#13): `Card` with `CardHeader`, `CardBody`, `CardFooter`, `CardTitle`, `CardText`, `CardImage`
   (top, bottom or background with overlaid content) and `CardGroup`; `ListGroup`/`ListGroupItem` (link with `Href`,
@@ -822,11 +815,11 @@ Static SSR, Interactive Server, Interactive WebAssembly and Auto (with and witho
   `aria-current="page"`; `Pagination` with `@bind-CurrentPage`, a page window with ellipses, first/last/previous/next,
   sizes, alignment and links mode (`PageHref`) for Static SSR; `Avatar` (image, initials, text, emoji or icon; status,
   `AvatarSize` sizes from 24 to 150 px, shape and border), `AvatarGroup` (dense and a "+N" counter) and `Indicator`
-  (Phoenix `icon-indicator`, with an optional number). Enums `CardImagePosition`, `PaginationAlignment`, `AvatarSize`,
+  (`icon-indicator`, with an optional number). Enums `CardImagePosition`, `PaginationAlignment`, `AvatarSize`,
   `AvatarStatus` and `AvatarShape` (`ContentStyleTokens`). New methods in `IStyleProvider` (`Card*`, `ListGroup*`,
-  `Breadcrumb*`, `Pagination`, `PageItem`, `PageLink`, `Avatar*`, `Indicator*`, `VisuallyHidden`); `PhoenixStyleProvider`
-  uses `--phoenix-breadcrumb-divider`. The `icon-indicator` extension becomes part of the contract and is covered by
-  `phoenix4blazor-compat.css`. Pages `/componentes/tarjetas`, `/componentes/listas`, `/componentes/migas`,
+  `Breadcrumb*`, `Pagination`, `PageItem`, `PageLink`, `Avatar*`, `Indicator*`, `VisuallyHidden`); the provider of the second theme
+  uses its own variable. The `icon-indicator` extension becomes part of the contract and is covered by
+  `ph4blazor-compat.css`. Pages `/componentes/tarjetas`, `/componentes/listas`, `/componentes/migas`,
   `/componentes/paginacion` and `/componentes/avatares` in the demo.
 - Dropdown menus (#15): `Dropdown` (`Placement` for `dropup`/`dropstart`/`dropend`, `Group` for a split button,
   `@bind-Open`, `AutoClose` `Any`/`Inside`/`Outside`/`Manual`, `OpenOnHover` with `HoverBreakpoint`, `Offset`,
@@ -838,17 +831,17 @@ Static SSR, Interactive Server, Interactive WebAssembly and Auto (with and witho
   `wwwroot/vendor/floating-ui`, `scripts/actualizar-floating-ui.mjs`) to position, close, navigate with the keyboard,
   open on hover, *focus trap*, scroll lock and `ResizeObserver`, loaded lazily and released in `DisposeAsync`. Enums
   `DropdownAlignment` and `DropdownAutoClose`. New `IStyleProvider` methods (`Dropdown*`, `DropdownPositionProperty`,
-  `BreakpointMinWidth`); `PhoenixStyleProvider` uses `--phoenix-position` and `xxl` at 1540 px. The
-  `dropdown-caret-none` extension becomes part of the contract and is covered by `phoenix4blazor-compat.css`. In
+  `BreakpointMinWidth`); the provider of the second theme uses its own variable and `xxl` at 1540 px. The
+  `dropdown-caret-none` extension becomes part of the contract and is covered by `ph4blazor-compat.css`. In
   Static SSR (#60) the button without `Href` and the menu buttons are disabled and have no
   `aria-haspopup`/`aria-expanded`; the prerender has the interactive markup and does not call JavaScript. Page
   `/componentes/dropdowns` in the demo (without `@rendermode`), with tests in the render modes and E2E.
-- Render modes (#60): `PhoenixComponentBase.IsStaticRendering` and `IsPrerendering`, a common criterion to degrade in
+- Render modes (#60): `Ph4ComponentBase.IsStaticRendering` and `IsPrerendering`, a common criterion to degrade in
   Static SSR without changing the prerender markup. Guide `docs/render-modes.md` with the compatibility table per
   component, the render mode boundary pattern and the checklist for new components.
 - Demo as a test bench for render modes: each page is seen in Static SSR, Server, WebAssembly or Auto, with or without
   prerendering (header selector or `?modo=ssr|server|wasm|auto&prerender=false`), with the renderer and mode assigned
-  to the view. Tests in `tests/Phoenix4Blazor.Demo.Tests`: each page in each mode over HTTP (`WebApplicationFactory`,
+  to the view. Tests in `tests/Ph4Blazor.Demo.Tests`: each page in each mode over HTTP (`WebApplicationFactory`,
   in CI) and E2E with Playwright (skipped without a browser).
 - Collapse, Accordion and Nav/Tabs (#14), with the state in C# instead of `bootstrap.js`: `Collapse` (`@bind-Expanded`,
   `ShowAsync`/`HideAsync`/`ToggleAsync`, `OnShown`/`OnHidden`, `Horizontal`, `Animated`) animates the height or width
@@ -863,17 +856,17 @@ Static SSR, Interactive Server, Interactive WebAssembly and Auto (with and witho
   vertical, `Fill`, `Fade`, `Lazy` and `KeepAlive`). In Static SSR (#60) they leave no dead controls: inactive tabs
   and `NavItem`s with `OnClick` but no `Href` render disabled, and `Collapse` stays in its initial state without JS;
   in the prerender the markup is the interactive one. Enums `NavVariant`, `NavFill` and `AccordionIcon`.
-  `Phoenix4Blazor.Events.EventHandlers` declares `@ontransitionend` (the Razor compiler requires that name; it has its
+  `Ph4Blazor.Events.EventHandlers` declares `@ontransitionend` (the Razor compiler requires that name; it has its
   own namespace so it does not clash with `Microsoft.AspNetCore.Components.Web.EventHandlers`). New methods of
   `IStyleProvider` (`Collapse`, `Collapsing`, `Accordion*` with `AccordionSummary`, `Nav`, `NavItem`, `NavLink`,
-  `TabContent`, `TabPane`, `TabsVertical`, `TabsVerticalNav`); `PhoenixStyleProvider` uses `accordion-button-arrow-icon`
-  and `accordion-body pt-0`. New Phoenix extensions in the contract (ADR-001): `nav-phoenix-pills` (covered by
-  `phoenix4blazor-compat.css`) and `accordion-button-arrow-icon` (Phoenix theme only; in Bootstrap the arrow is the
-  default icon); own extension `p4b-accordion-summary`, covered by `phoenix4blazor-compat.css` (Bootstrap) and by the
-  new `phoenix4blazor.css` sheet of the Phoenix theme (`PhoenixThemeAssets.ComponentsStylesheet`, which `ThemeHead`
+  `TabContent`, `TabPane`, `TabsVertical`, `TabsVerticalNav`); the provider of the second theme uses `accordion-button-arrow-icon`
+  and `accordion-body pt-0`. New Ph4Blazor extensions in the contract (ADR-001): `p4b-nav-segmented` (covered by
+  `ph4blazor-compat.css`) and `accordion-button-arrow-icon` (second theme only; in Bootstrap the arrow is the
+  default icon); own extension `p4b-accordion-summary`, covered by `ph4blazor-compat.css` (Bootstrap) and by the
+  new `ph4blazor.css` sheet of the second theme (its own constant, which `ThemeHead`
   links after the theme). Pages `/componentes/collapse`, `/componentes/acordeon` and `/componentes/navs-y-tabs` in the
   demo, without `@rendermode` (walked by the HTTP tests in the 7 modes and by E2E cases).
-- Tooltip and Popover (#16): `Tooltip` (`Text` or `Content`, `Light` with Phoenix `tooltip-light`, `TooltipClass`) and
+- Tooltip and Popover (#16): `Tooltip` (`Text` or `Content`, `Light` with `tooltip-light`, `TooltipClass`) and
   `Popover` (`Title`/`TitleContent`, `Text`/`Content`, `PopoverClass`), with a common base `TooltipBase`: they wrap the
   element that opens them; `Placement` (default top / end), `Trigger` (`TooltipTrigger` `Hover`/`Focus`/`Click`/`Manual`,
   combinable), `Delay`/`HideDelay`, `Offset`, `Disabled`, `@bind-Open` and `ShowAsync`/`HideAsync`/`ToggleAsync`. The
@@ -882,7 +875,7 @@ Static SSR, Interactive Server, Interactive WebAssembly and Auto (with and witho
   element. The JS module is extended additively: arrow, the `data-popper-placement` attribute, waiting for the first
   placement, and `annotate`. Enum `TooltipTrigger`. New methods of `IStyleProvider` (`TooltipTrigger`, `Tooltip`,
   `TooltipArrow`, `TooltipInner`, `Popover*`, `TooltipPlacementAttribute`); the `tooltip-light` extension becomes part of
-  the contract and is covered by `phoenix4blazor-compat.css`. In Static SSR they do not open and the text moves to the
+  the contract and is covered by `ph4blazor-compat.css`. In Static SSR they do not open and the text moves to the
   native `title`; the prerender has the interactive markup and does not call JavaScript. Pages `/componentes/tooltips`
   and `/componentes/popovers` in the demo, with tests in the render modes and E2E.
 - Modal, Offcanvas and native Toast (#17), without `bootstrap.js`. `Modal` with `ModalHeader`, `ModalTitle`,
@@ -893,20 +886,20 @@ Static SSR, Interactive Server, Interactive WebAssembly and Auto (with and witho
   component with parameters and returns `Task<ModalResult>` (`ModalReference.Close`/`Cancel`); it is rendered by
   `<ModalHost />`. `Offcanvas` with `OffcanvasHeader`, `OffcanvasTitle` and `OffcanvasBody`: start/end/top/bottom
   positions, `Responsive` (`offcanvas-lg`..., closes when it reaches the breakpoint), backdrop, `BodyScroll` and the
-  `phoenix-offcanvas` variant (`OffcanvasVariant.Phoenix`, `PhoenixOffcanvasContainer` in `IStyleProvider`). `Toast` and
+  `p4b-offcanvas` variant (`OffcanvasVariant.Contained`, `ContainedOffcanvasContainer` in `IStyleProvider`). `Toast` and
   `ToastContainer` (`ToastPosition`): colors, auto-hide with a `TimeProvider` timer that pauses on pointer or focus,
   `role="status"`/`alert` with `aria-live`; `ToastService.Show(...)` with `<ToastHost />`. Scoped services (per circuit
-  in Server, per tab in WebAssembly) registered by `AddPhoenix4Blazor()` with `TryAdd`, as with `TimeProvider.System`.
+  in Server, per tab in WebAssembly) registered by `AddPh4Blazor()` with `TryAdd`, as with `TimeProvider.System`.
   In Static SSR a `Visible="true"` is painted statically (with `CloseHref` as the close link) and the services do
   nothing; the prerender has the interactive markup. New methods of `IStyleProvider` (`Modal*`, `Offcanvas*`,
-  `PhoenixOffcanvas*`, `Toast*`), with their CSS in `phoenix4blazor-compat.css` for the Bootstrap theme. `overlay.js`:
+  `ContainedOffcanvas*`, `Toast*`), with their CSS in `ph4blazor-compat.css` for the Bootstrap theme. `overlay.js`:
   `layer`, `reflow`, `waitForTransition` and a *focus trap* that stacks with `autofocus`. Pages `/componentes/modales`,
   `/componentes/offcanvas` and `/componentes/toasts` in the demo (without `@rendermode`), with tests in the render modes
   and E2E.
 - Carousel, Scrollspy and native Lightbox (#18), without `bootstrap.js`, Swiper, GLightbox or BigPicture (cases not
   covered in ADR-006). `Carousel` and `CarouselItem`: slide or crossfade (`Fade`) until `transitionend`, indicators,
   controls (own icons with `PreviousIcon`/`NextIcon`), captions (`Caption`), `Dark`, the `theme-slider` variant
-  (`CarouselVariant.Phoenix`), `@bind-ActiveIndex`, `OnSlid`, `Ride` (`CarouselRide`), per-slide `Interval` with
+  (`CarouselVariant.Styled`), `@bind-ActiveIndex`, `OnSlid`, `Ride` (`CarouselRide`), per-slide `Interval` with
   `TimeProvider`, pause on pointer, focus, `prefers-reduced-motion` and a pause button (WCAG 2.2.2), `Wrap`, keyboard
   arrows and touch gestures; region with `aria-roledescription="carousel"` and slides "N of M". `Scrollspy`: marks
   `active` and `aria-current` on the anchor `NavItem` and `ListGroupItem` that point to the visible section
@@ -914,15 +907,15 @@ Static SSR, Interactive Server, Interactive WebAssembly and Auto (with and witho
   `LightboxItem`: image and video gallery over a full-screen `Modal` with a `Carousel`, counter, image captions, Escape,
   and `OpenAsync`/`CloseAsync`. In Static SSR the carousel shows the active slide without controls, the scrollspy leaves
   normal anchors, and the thumbnails are links to the image; the prerender has the interactive markup with no JS or
-  timers. New methods of `IStyleProvider` (`Carousel*`, `Lightbox*`) with their CSS in `phoenix4blazor-compat.css` and
-  `phoenix4blazor.css`; `overlay.js`: `carousel` and `scrollSpy`. Pages `/componentes/carrusel`,
+  timers. New methods of `IStyleProvider` (`Carousel*`, `Lightbox*`) with their CSS in `ph4blazor-compat.css` and
+  `ph4blazor.css`; `overlay.js`: `carousel` and `scrollSpy`. Pages `/componentes/carrusel`,
   `/componentes/scrollspy` and `/componentes/lightbox` in the demo, with tests in the render modes and E2E.
 
 ### Changed
 
 - `IStyleProvider.Alert(Color, bool)` becomes `Alert(AlertVariant, Color, bool)` (breaking change for anyone who
   implements or calls the interface): Subtle is the default variant and looks the same with both themes
-  (`alert-subtle-*` in Phoenix, `alert-*` in Bootstrap). Themes that inherit from `Bootstrap5StyleProvider` can
+  (`alert-subtle-*` in the second theme, `alert-*` in Bootstrap). Themes that inherit from `Bootstrap5StyleProvider` can
   override only `AlertVariantClass`.
 - In **Static SSR** (with no interactive mode assigned) there are no longer controls that do nothing (#60): `Alert`
   `Dismissible` does not render the close button (nor `alert-dismissible`); `Button` of type `button` without `Href`,
@@ -937,10 +930,10 @@ not contain components yet.
 
 ### Added
 
-- Solution `Phoenix4Blazor.slnx` with the packages `Phoenix4Blazor`, `Phoenix4Blazor.Icons`,
-  `Phoenix4Blazor.Themes.Phoenix`, `Phoenix4Blazor.Themes.Bootstrap` and `Phoenix4Blazor.Charts` (net10.0), with NuGet
+- Solution `Ph4Blazor.slnx` with the packages `Ph4Blazor`, `Ph4Blazor.Icons`,
+  the second theme package, `Ph4Blazor.Themes.Bootstrap` and `Ph4Blazor.Charts` (net10.0), with NuGet
   metadata, SourceLink and symbol packages (`.snupkg`).
-- `AddPhoenix4Blazor()` to register the library in the dependency container.
+- `AddPh4Blazor()` to register the library in the dependency container.
 - Test project (xUnit v3 + bUnit) with a base context and common helpers.
 - Blazor Web App demo with Auto interactivity per page.
 

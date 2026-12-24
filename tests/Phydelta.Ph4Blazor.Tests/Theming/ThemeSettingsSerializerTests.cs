@@ -15,7 +15,7 @@ public class ThemeSettingsSerializerTests
     };
 
     [Fact]
-    public void Serialize_DefaultValues_UsesPhoenixKeysAndValues()
+    public void Serialize_DefaultValues_UsesExpectedKeysAndValues()
     {
         Assert.Equal(
             "color-scheme=light&rtl=false&navigation-type=vertical&vertical-navbar-appearance=default"

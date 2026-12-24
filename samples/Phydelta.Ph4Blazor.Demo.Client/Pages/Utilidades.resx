@@ -19,10 +19,7 @@
     <value>Utilities</value>
   </data>
   <data name="Introduccion" xml:space="preserve">
-    <value>Utility classes from Bootstrap 5.3 and from the Phoenix theme. Each example applies the classes live and has a snippet you can copy; the classes that only exist in the Phoenix theme are marked. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
-  </data>
-  <data name="SoloTemaPhoenix" xml:space="preserve">
-    <value>Only with the Phoenix theme: &lt;code&gt;{0}&lt;/code&gt;. With the Bootstrap theme these classes have no effect.</value>
+    <value>Utility classes from Bootstrap 5.3 and from the Ph4Blazor compatibility layer. Each example applies the classes live and has a snippet you can copy. Renderer: &lt;strong&gt;{0}&lt;/strong&gt;.</value>
   </data>
   <data name="Fondos" xml:space="preserve">
     <value>Backgrounds</value>
@@ -35,9 +32,6 @@
   </data>
   <data name="TextoColorDescripcion" xml:space="preserve">
     <value>&lt;code&gt;text-*&lt;/code&gt; colors the text. On a light background, &lt;code&gt;info&lt;/code&gt;, &lt;code&gt;warning&lt;/code&gt; and &lt;code&gt;light&lt;/code&gt; are hard to read, so use their &lt;code&gt;-emphasis&lt;/code&gt; variants. &lt;code&gt;text-body*&lt;/code&gt; follows the page text colors.</value>
-  </data>
-  <data name="TextoColorTemaPhoenixClaro" xml:space="preserve">
-    <value>The Phoenix theme's &lt;code&gt;-light&lt;/code&gt; tones are meant for a dark background, as in the box below.</value>
   </data>
   <data name="Opacidad" xml:space="preserve">
     <value>Opacity</value>
@@ -71,9 +65,6 @@
   </data>
   <data name="AlturaDeLinea" xml:space="preserve">
     <value>Line height</value>
-  </data>
-  <data name="EspaciadoDeLetras" xml:space="preserve">
-    <value>Letter spacing</value>
   </data>
   <data name="Alineacion" xml:space="preserve">
     <value>Alignment</value>

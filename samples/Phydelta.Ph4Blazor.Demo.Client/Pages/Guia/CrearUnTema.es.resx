@@ -25,7 +25,7 @@
     <value>Cómo funciona</value>
   </data>
   <data name="ComoFuncionaDescripcion" xml:space="preserve">
-    <value>Cada componente llama a un método de &lt;code&gt;IStyleProvider&lt;/code&gt; con el significado de sus parámetros (variante, color, tamaño) y recibe las clases. Estas son las respuestas del tema actual (&lt;strong&gt;{0}&lt;/strong&gt;); cámbialo en la barra superior y compara:</value>
+    <value>Cada componente llama a un método de &lt;code&gt;IStyleProvider&lt;/code&gt; con el significado de sus parámetros (variante, color, tamaño) y recibe las clases. Estas son las respuestas del tema Bootstrap:</value>
   </data>
   <data name="Llamada" xml:space="preserve">
     <value>Llamada</value>

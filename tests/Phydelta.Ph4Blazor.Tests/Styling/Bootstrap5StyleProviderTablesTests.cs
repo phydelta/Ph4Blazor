@@ -1,5 +1,4 @@
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Styling;
 
@@ -8,13 +7,11 @@ namespace Phydelta.Ph4Blazor.Tests.Styling;
 public class Bootstrap5StyleProviderTablesTests
 {
     private readonly Bootstrap5StyleProvider _proveedor = new();
-    private readonly PhoenixStyleProvider _phoenix = new();
 
     [Fact]
     public void Table_ByDefault_OnlyTable()
     {
         Assert.Equal("table", _proveedor.Table());
-        Assert.Equal("table", _phoenix.Table());
     }
 
     [Fact]
@@ -39,10 +36,9 @@ public class Bootstrap5StyleProviderTablesTests
     [InlineData(Breakpoint.ExtraSmall, "table-responsive")]
     [InlineData(Breakpoint.Small, "table-responsive-sm")]
     [InlineData(Breakpoint.ExtraLarge2, "table-responsive-xxl")]
-    public void TableResponsive_ByBreakpoint_WithSuffixAndScrollbarInPhoenix(Breakpoint punto, string esperado)
+    public void TableResponsive_ByBreakpoint_WithSuffix(Breakpoint punto, string esperado)
     {
         Assert.Equal(esperado, _proveedor.TableResponsive(punto));
-        Assert.Equal($"{esperado} scrollbar", _phoenix.TableResponsive(punto));
     }
 
     [Fact]
@@ -59,7 +55,6 @@ public class Bootstrap5StyleProviderTablesTests
     public void DataTableSortButton_ByDirection_OwnClasses(DataTableSortDirection? direccion, string esperado)
     {
         Assert.Equal(esperado, _proveedor.DataTableSortButton(direccion));
-        Assert.Equal(esperado, _phoenix.DataTableSortButton(direccion));
     }
 
     [Theory]
@@ -70,7 +65,6 @@ public class Bootstrap5StyleProviderTablesTests
     {
         Assert.Equal(esperado, _proveedor.DataTableCell(alineacion));
         Assert.Equal(esperado.Replace("align-middle", "align-middle text-nowrap", StringComparison.Ordinal), _proveedor.DataTableHeaderCell(alineacion));
-        Assert.Equal(esperado.Replace("align-middle", "align-middle white-space-nowrap", StringComparison.Ordinal), _phoenix.DataTableHeaderCell(alineacion));
     }
 
     [Fact]
@@ -81,14 +75,9 @@ public class Bootstrap5StyleProviderTablesTests
     }
 
     [Fact]
-    public void DataTable_PhoenixTheme_PugUtilities()
+    public void DataTableTable_ByDefault_OnlyMarginUtility()
     {
         Assert.Equal("mb-0", _proveedor.DataTableTable());
-        Assert.Equal("fs-9 mb-0", _phoenix.DataTableTable());
-        Assert.Equal("p4b-data-table-check fs-9 align-middle ps-0", _phoenix.DataTableCheckCell());
-        Assert.Equal("form-check mb-0 fs-8", _phoenix.DataTableCheck());
-        Assert.Equal("mb-0 fs-9", _phoenix.DataTableInfo());
-        Assert.Equal("text-center text-body-tertiary py-5", _phoenix.DataTableStatus());
     }
 
     [Fact]
@@ -102,13 +91,10 @@ public class Bootstrap5StyleProviderTablesTests
         Assert.Equal(19, metodos.Length);
         Assert.All(metodos, m =>
         {
-            foreach (var proveedor in new IStyleProvider[] { _proveedor, _phoenix })
-            {
-                var argumentos = m.GetParameters().Select(p => p.DefaultValue).ToArray();
-                var clases = ((string)m.Invoke(proveedor, argumentos)!).Split(' ', StringSplitOptions.RemoveEmptyEntries);
-                Assert.NotEmpty(clases);
-                Assert.Equal(clases.Length, clases.Distinct(StringComparer.Ordinal).Count());
-            }
+            var argumentos = m.GetParameters().Select(p => p.DefaultValue).ToArray();
+            var clases = ((string)m.Invoke(_proveedor, argumentos)!).Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            Assert.NotEmpty(clases);
+            Assert.Equal(clases.Length, clases.Distinct(StringComparer.Ordinal).Count());
         });
     }
 }

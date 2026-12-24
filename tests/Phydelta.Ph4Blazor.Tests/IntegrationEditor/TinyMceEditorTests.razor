@@ -75,17 +75,6 @@
     }
 
     [Fact]
-    public void Render_WithPhoenixTheme_SameProviderClasses()
-    {
-        ConfigurarJs();
-        Services.AddPh4Blazor().AddPhoenixTheme();
-        var cut = Render(@<EditForm Model="_modelo"><TinyMceEditor @bind-Value="_modelo.Cuerpo" Size="Size.Small" /></EditForm>);
-
-        cut.Find("div").ShouldHaveClasses("p4b-editor");
-        cut.Find("textarea").ShouldHaveClasses("form-control", "form-control-sm");
-    }
-
-    [Fact]
     public void StaticSsr_TextareaWithNameAndNoJs()
     {
         // Strict JSInterop with nothing configured: any JS call would make the test fail.
@@ -341,6 +330,5 @@
     public void Providers_ContainerClass()
     {
         Assert.Equal("p4b-editor", new Phydelta.Ph4Blazor.Styling.Bootstrap5StyleProvider().RichTextEditor());
-        Assert.Equal("p4b-editor", new Phydelta.Ph4Blazor.Themes.Phoenix.PhoenixStyleProvider().RichTextEditor());
     }
 }

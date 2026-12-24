@@ -70,7 +70,7 @@
     <value>Los nombres y las marcas pertenecen a sus propietarios. Ph4Blazor no está afiliado a estos proyectos ni cuenta con su respaldo.</value>
   </data>
   <data name="UsoBootstrap" xml:space="preserve">
-    <value>Base CSS de los dos temas</value>
+    <value>Base CSS del tema Bootstrap</value>
   </data>
   <data name="UsoFloatingUi" xml:space="preserve">
     <value>Posición de menús, tooltips y popovers</value>
@@ -80,9 +80,6 @@
   </data>
   <data name="UsoFontAwesome" xml:space="preserve">
     <value>Iconos como fuente web</value>
-  </data>
-  <data name="UsoNunitoSans" xml:space="preserve">
-    <value>Fuente del tema Phoenix</value>
   </data>
   <data name="UsoECharts" xml:space="preserve">
     <value>Gráficos</value>

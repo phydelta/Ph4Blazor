@@ -7,7 +7,7 @@ namespace Phydelta.Ph4Blazor.Tests.Components;
 public class PageHeaderTests : Ph4BlazorTestContext
 {
     [Fact]
-    public void Render_WithTitle_RendersH2WithPhoenixClasses()
+    public void Render_WithTitle_RendersH2WithExpectedClasses()
     {
         var cut = Render<PageHeader>(p => p.Add(x => x.Title, "Pedidos"));
 
@@ -15,7 +15,7 @@ public class PageHeaderTests : Ph4BlazorTestContext
             <header class="mb-5">
               <div class="row g-3 justify-content-between align-items-end">
                 <div class="col-auto">
-                  <h2 class="text-bold text-body-emphasis mb-0">Pedidos</h2>
+                  <h2 class="text-body-emphasis mb-0">Pedidos</h2>
                 </div>
               </div>
             </header>

@@ -1,12 +1,10 @@
 using System.Text.RegularExpressions;
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Themes;
 
 /// <summary>
-/// The Table and DataTable classes (#31) exist in both themes: in Bootstrap, in <c>bootstrap.css</c> or in the layer
-/// <c>ph4blazor-compat.css</c>; in the Phoenix theme, in the compiled sheet (<c>phoenix.css</c>), which includes the shared compat layer with the <c>p4b-*</c> ones.
+/// The Table and DataTable classes (#31) exist in <c>bootstrap.css</c> or in the layer <c>ph4blazor-compat.css</c>.
 /// </summary>
 public partial class TablesThemeResourcesTests
 {
@@ -57,28 +55,6 @@ public partial class TablesThemeResourcesTests
         var faltan = ClasesDeTablas(new Bootstrap5StyleProvider()).Where(c => !definidas.Contains(c)).Order(StringComparer.Ordinal).ToArray();
 
         Assert.Empty(faltan);
-    }
-
-    [Fact]
-    public void PhoenixTheme_TableClasses_AreInCompiledSheet()
-    {
-        var definidas = Definidas(Leer("src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "phoenix.css"));
-
-        var faltan = ClasesDeTablas(new PhoenixStyleProvider()).Where(c => !definidas.Contains(c)).Order(StringComparer.Ordinal).ToArray();
-
-        Assert.Empty(faltan);
-    }
-
-    [Fact]
-    public void PhoenixTheme_OwnTableClasses_AreInCompiledSheet()
-    {
-        var hoja = Path.Join(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "phoenix.css");
-        Assert.SkipUnless(File.Exists(hoja), "phoenix.css no está compilado.");
-        var propias = ClasesDeTablas(new PhoenixStyleProvider()).Where(c => c.StartsWith("p4b-", StringComparison.Ordinal)).ToArray();
-        var definidas = Definidas(Leer("src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "phoenix.css"));
-
-        Assert.Equal(7, propias.Length);
-        Assert.All(propias, c => Assert.Contains(c, definidas));
     }
 
     [Fact]

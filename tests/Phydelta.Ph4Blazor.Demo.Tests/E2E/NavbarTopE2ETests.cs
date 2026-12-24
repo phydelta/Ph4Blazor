@@ -5,7 +5,7 @@ namespace Phydelta.Ph4Blazor.Demo.Tests.E2E;
 /// <summary>
 /// Top navbar menu (#27) in a browser: dropdowns, submenus, Escape, click outside, opening when hovering the
 /// mouse, "Más" and the hamburger. The theme's script handles it, so it must work the same in Static SSR and with
-/// interactivity. The horizontal position is set with the <c>theme-control</c> parameters of the Phoenix theme (which the script
+/// interactivity. The horizontal position is set with the <c>theme-control</c> parameters (which the script
 /// stores in the cookie) and a second load. Also the loose menu with the vertical position and the collapsed side. Skipped if there is no browser (see <see cref="NavegadorFixture"/>).
 /// </summary>
 public sealed class NavbarTopE2ETests(NavegadorFixture fixture) : IClassFixture<NavegadorFixture>
@@ -129,7 +129,7 @@ public sealed class NavbarTopE2ETests(NavegadorFixture fixture) : IClassFixture<
     [Fact]
     public async Task StandaloneMenu_VerticalMenu_MegaMenuHasColumnsInRow()
     {
-        // The Phoenix theme styles the top menu only inside .navbar-top in horizontal, combo or dual: the NavbarTopMenu
+        // The theme styles the top menu only inside .navbar-top in horizontal, combo or dual: the NavbarTopMenu
         // loose one in /layout (with the vertical menu) came out narrow and with the columns one on top of another.
         await using var sesion = await AbrirAsync("modo=ssr", 1440, Vertical, "nav.navbar-vertical");
         var pagina = sesion.Pagina;
@@ -150,7 +150,7 @@ public sealed class NavbarTopE2ETests(NavegadorFixture fixture) : IClassFixture<
     [Fact]
     public async Task SideMenuCollapsed_WhenScrollingPage_StaysFixed()
     {
-        // The Phoenix theme sets the collapsed menu to position: absolute and it moved with the scrolling.
+        // The collapsed menu must stay fixed: with position: absolute it moved with the scrolling.
         await using var sesion = await AbrirAsync("modo=ssr", 1440, VerticalContraido, "nav.navbar-vertical");
         var pagina = sesion.Pagina;
 

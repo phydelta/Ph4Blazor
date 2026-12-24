@@ -1,5 +1,4 @@
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Styling;
 
@@ -49,15 +48,5 @@ public class Bootstrap5StyleProviderSplitPaneShortcutsProseTests
     public void Prose_BySizeAndWidth_ReturnsClasses(Size tamano, bool completo, string esperado)
     {
         Assert.Equal(esperado, _proveedor.Prose(tamano, completo));
-    }
-
-    [Fact]
-    public void PhoenixStyleProvider_NewClasses_AreBootstrap()
-    {
-        IStyleProvider phoenix = new PhoenixStyleProvider();
-
-        Assert.Equal(_proveedor.SplitPane(Orientation.Vertical, Breakpoint.Large), phoenix.SplitPane(Orientation.Vertical, Breakpoint.Large));
-        Assert.Equal(_proveedor.HotkeysHelpTable(), phoenix.HotkeysHelpTable());
-        Assert.Equal(_proveedor.Prose(Size.Large, true), phoenix.Prose(Size.Large, true));
     }
 }

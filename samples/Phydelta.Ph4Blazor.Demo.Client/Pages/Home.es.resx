@@ -70,10 +70,7 @@
     <value>En marcha en cuatro pasos</value>
   </data>
   <data name="InstalarDescripcion" xml:space="preserve">
-    <value>Elige un tema y copia el código en tu proyecto Blazor.</value>
-  </data>
-  <data name="ElegirTema" xml:space="preserve">
-    <value>Tema del código</value>
+    <value>Copia el código en tu proyecto Blazor.</value>
   </data>
   <data name="Paso1" xml:space="preserve">
     <value>1. Añade los paquetes</value>
@@ -100,10 +97,10 @@
     <value>Static SSR, Server, WebAssembly y Auto, con el &lt;a href="guia/modos-de-render"&gt;comportamiento documentado&lt;/a&gt; en cada uno.</value>
   </data>
   <data name="VentajaTemas" xml:space="preserve">
-    <value>Dos temas, o el tuyo</value>
+    <value>Tema Bootstrap, o el tuyo</value>
   </data>
   <data name="VentajaTemasTexto" xml:space="preserve">
-    <value>Ambos con modo claro y oscuro y RTL. También puedes &lt;a href="guia/crear-un-tema"&gt;crear un tema&lt;/a&gt;.</value>
+    <value>Bootstrap 5.3 sin modificar, con modo claro y oscuro y RTL. También puedes &lt;a href="guia/crear-un-tema"&gt;crear un tema&lt;/a&gt;.</value>
   </data>
   <data name="VentajaSinJs" xml:space="preserve">
     <value>Sin bootstrap.js</value>

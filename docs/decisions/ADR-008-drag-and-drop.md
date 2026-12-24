@@ -7,7 +7,7 @@
 
 ## Context
 
-The Phoenix theme template uses **SortableJS** (`[data-sortable]`, `sortable.js`) for the sortable lists
+The reference template uses **SortableJS** (`[data-sortable]`, `sortable.js`) for the sortable lists
 (`modules/components/sortable.pug`) and the kanban (`apps/kanban`, `crm/deals`), with `forceFallback: true` (ignores
 HTML5 drag and drop and simulates dragging with mouse and touch events), `delay: 100` for touch only, shared groups and
 the classes `sortable-ghost`, `sortable-drag` and `sortable-dragging` (`theme/_sortable.scss`). ADR-003 foresaw

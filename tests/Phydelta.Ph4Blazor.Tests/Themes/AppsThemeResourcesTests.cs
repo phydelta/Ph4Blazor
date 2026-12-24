@@ -1,20 +1,17 @@
 using System.Reflection;
 using System.Text.RegularExpressions;
 using Phydelta.Ph4Blazor.Styling;
-using Phydelta.Ph4Blazor.Themes.Phoenix;
 
 namespace Phydelta.Ph4Blazor.Tests.Themes;
 
 /// <summary>
 /// The <c>p4b-*</c> classes of the app components (#42: Kanban, Chat, EmojiPicker, Email*, FileManager) are
-/// defined in both themes: in <c>ph4blazor-compat.css</c> of the Bootstrap theme and in the compiled sheet
-/// <c>phoenix.css</c>; the "Apps (#42)" block uses the Bootstrap variables and logical properties.
+/// defined in <c>ph4blazor-compat.css</c> of the Bootstrap theme; the "Apps (#42)" block uses the Bootstrap variables and logical properties.
 /// </summary>
 public partial class AppsThemeResourcesTests
 {
     private static readonly string Raiz = RaizDelRepositorio();
 
-    private static readonly string HojaCompilada = Path.Join(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Phoenix", "wwwroot", "css", "phoenix.css");
 
     private static readonly string Compat = Path.Join(Raiz, "src", "Phydelta.Ph4Blazor.Themes.Bootstrap", "wwwroot", "css", "ph4blazor-compat.css");
 
@@ -68,19 +65,6 @@ public partial class AppsThemeResourcesTests
         Assert.Contains("p4b-email-item-unread", clases);
         Assert.Contains("p4b-file-tile-selected", clases);
         Assert.True(clases.Length > 40);
-        Assert.Equal(clases, Clases(new PhoenixStyleProvider()));
-    }
-
-    [Fact]
-    public void CompiledSheet_AppsClasses_AreAll()
-    {
-        // The CSS is generated at build time (not versioned); without Node (PhoenixSkipScss) it may not exist.
-        Assert.SkipUnless(File.Exists(HojaCompilada), "phoenix.css no está compilado.");
-
-        var definidas = Definidas(File.ReadAllText(HojaCompilada));
-
-        var faltan = Clases(new PhoenixStyleProvider()).Where(c => !definidas.Contains(c)).ToArray();
-        Assert.Empty(faltan);
     }
 
     [Fact]
@@ -101,7 +85,6 @@ public partial class AppsThemeResourcesTests
         var bloque = css[inicio..];
 
         Assert.Contains("var(--bs-", bloque, StringComparison.Ordinal);
-        Assert.DoesNotContain("--phoenix-", bloque, StringComparison.Ordinal);
         Assert.DoesNotMatch(PropiedadFisica(), Comentario().Replace(bloque, ""));
     }
 

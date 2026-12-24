@@ -60,14 +60,14 @@ public class AuthLayoutTests : Ph4BlazorTestContext
 
         cut.MarkupMatches("""
             <main id="top" class="main">
-              <div class="container-fluid bg-body-tertiary dark__bg-gray-1200">
+              <div class="container-fluid bg-body-tertiary">
                 <div class="bg-holder bg-auth-card-overlay" style="background-image: url('img/fondo.jpg')"></div>
                 <div class="row flex-center position-relative min-vh-100 g-0 py-5">
                   <div class="col-11 col-sm-10 col-xl-8">
                     <div class="card border border-translucent auth-card">
                       <div class="card-body pe-md-0">
                         <div class="row align-items-center gx-0 gy-7">
-                          <div class="col-auto bg-body-highlight dark__bg-gray-1100 rounded-3 position-relative overflow-hidden auth-title-box">
+                          <div class="col-auto bg-body-highlight rounded-3 position-relative overflow-hidden auth-title-box">
                             <div class="bg-holder" style="background-image: url('img/lateral.jpg')"></div>
                             <div class="position-relative px-4 px-lg-7 pt-7 pb-7 pb-sm-5 text-center text-md-start pb-lg-7"><p>Título</p></div>
                             <div class="position-relative z-n1 mb-6 d-none d-md-block text-center mt-md-15"><img src="auth.png" alt="" /></div>

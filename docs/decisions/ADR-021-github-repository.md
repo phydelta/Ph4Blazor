@@ -4,13 +4,13 @@
 - **Modifies:** [ADR-015](ADR-015-license-and-publishing.md) in where the code lives and in how the packages are
   published (temporary API key → Trusted Publishing), and [ADR-004](ADR-004-packaging.md) in the distribution (there
   is no private feed any more).
-- **Related:** [ADR-014](ADR-014-rebranding-ph4blazor.md) (branding rule) and the own Phoenix theme
-  ([ADR-019 · own Phoenix theme](ADR-019-own-phoenix-theme.md)), which removed the last reason to keep the code private.
+- **Related:** [ADR-014](ADR-014-rebranding-ph4blazor.md) (branding rule) and the own second theme
+  ([ADR-019 · own second theme](ADR-019-own-theme.md)), which removed the last reason to keep the code private.
 
 ## Context
 
 ADR-015 published the packages on nuget.org under the MIT license but kept the code in a private repository until the
-Phoenix theme and the demo images were rewritten without material from the commercial template. That happened in
+second theme and the demo images were rewritten without material from the commercial template. That happened in
 #119 (ADR-019) and #120. The packages were published with a temporary API key because nuget.org Trusted Publishing
 requires the OIDC tokens of GitHub Actions.
 
@@ -21,7 +21,7 @@ requires the OIDC tokens of GitHub Actions.
   commercial template that was removed in #114, #119 and #120).
 - GitHub becomes the **main repository**: issues, pull requests, CI and releases. The private repository is archived
   as a read-only history. Open issues are migrated to GitHub.
-- **Everything is included**, the Phoenix theme too (MIT since ADR-019).
+- **Everything is included**, the second theme too (MIT since ADR-019).
 - **English** for the documentation, issues, commits and pull requests (code and comments were already in English,
   ADR-016).
 - Packages are published from the `Release` workflow of GitHub Actions with **Trusted Publishing** (`NuGet/login`):

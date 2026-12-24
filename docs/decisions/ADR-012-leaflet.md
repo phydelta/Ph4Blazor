@@ -7,7 +7,7 @@
 
 ## Context
 
-The Phoenix theme template draws its maps (the e-commerce dashboard and the compare-hotels page) with Leaflet 1.9,
+The reference template draws its maps (the e-commerce dashboard and the compare-hotels page) with Leaflet 1.9,
 `leaflet.markercluster` and `leaflet.tilelayer.colorfilter`, loaded as global `<script>` tags. For
 `Ph4Blazor.Integrations.Maps` we have to decide:
 
@@ -49,7 +49,7 @@ The Phoenix theme template draws its maps (the e-commerce dashboard and the comp
    `tabindex` and children); `Class`, `Style` and the consumer's attributes go on the outside (`role="region"`).
 4. **Styles in the package's isolated CSS** (`LeafletMap.razor.css`, `::deep`), derived from third-party styles (see
    THIRD-PARTY-NOTICES.md), with the `--p4b-theme-*` variables and, as a fallback, `--bs-*`: they work with both themes
-   and follow dark mode. Unlike the Phoenix theme template, **the attribution is not hidden** (OpenStreetMap requires
+   and follow dark mode. Unlike the reference template, **the attribution is not hidden** (OpenStreetMap requires
    it). `IStyleProvider` only provides `LeafletMap()` and `LeafletMapStatic()`.
 5. **Theme**: the tile color filter is decided by .NET with `ThemeState.IsDark` (`Changed` event) and applied with
    `updateColorFilter` (CSSOM).

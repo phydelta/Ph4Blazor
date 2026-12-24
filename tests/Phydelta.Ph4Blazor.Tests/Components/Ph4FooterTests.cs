@@ -3,7 +3,7 @@ namespace Phydelta.Ph4Blazor.Tests.Components;
 public class Ph4FooterTests : Ph4BlazorTestContext
 {
     [Fact]
-    public void Render_WithStartAndEnd_RendersPhoenixTwoColumns()
+    public void Render_WithStartAndEnd_RendersTwoColumns()
     {
         var cut = Render<Ph4Footer>(p => p
             .AddChildContent("Gracias por usar Ph4Blazor")

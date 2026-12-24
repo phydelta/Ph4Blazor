@@ -145,7 +145,7 @@ public class Bootstrap5StyleProviderTests
     }
 
     [Fact]
-    public void ThemeToggle_ByDefault_UsesPhoenixExtensions()
+    public void ThemeToggle_ByDefault_UsesOwnExtensions()
     {
         Assert.Equal("theme-control-toggle", _proveedor.ThemeToggle());
         Assert.Equal("theme-control-toggle-label border-0", _proveedor.ThemeToggleButton());
@@ -154,15 +154,37 @@ public class Bootstrap5StyleProviderTests
     [Fact]
     public void Button_DerivedProvider_OnlyChangesOverridden()
     {
-        var derivado = new ProveedorPhoenixDePrueba();
+        var derivado = new ProveedorDerivadoDePrueba();
 
-        Assert.Equal("btn btn-phoenix-primary btn-sm", derivado.Button(ButtonVariant.Neutral, Color.Primary, Size.Small));
+        Assert.Equal("btn btn-custom-primary btn-sm", derivado.Button(ButtonVariant.Neutral, Color.Primary, Size.Small));
         Assert.Equal("btn btn-primary", derivado.Button(ButtonVariant.Solid, Color.Primary));
     }
 
-    private sealed class ProveedorPhoenixDePrueba : Bootstrap5StyleProvider
+    [Fact]
+    public void DerivedProvider_OverriddenHooks_AreUsedByPublicMethods()
     {
-        protected override string ButtonNeutralVariant(Color color) => $"btn-phoenix-{color.ToCssName()}";
+        IStyleProvider derivado = new ProveedorDerivadoDePrueba();
+
+        Assert.Contains("badge-custom-primary", derivado.Badge(BadgeVariant.Soft, Color.Primary), StringComparison.Ordinal);
+        Assert.Contains("nav-custom-pills", derivado.Nav(NavVariant.Segmented), StringComparison.Ordinal);
+        Assert.Contains("btn-close-white", derivado.ToastCloseButton(header: false, Color.Warning), StringComparison.Ordinal);
+        Assert.DoesNotContain("btn-close-white", _proveedor.ToastCloseButton(header: false, Color.Warning), StringComparison.Ordinal);
+        Assert.Equal(1540, derivado.BreakpointMinWidth(Breakpoint.ExtraLarge2));
+        Assert.Equal(1200, derivado.BreakpointMinWidth(Breakpoint.ExtraLarge));
+    }
+
+    private sealed class ProveedorDerivadoDePrueba : Bootstrap5StyleProvider
+    {
+        protected override string ButtonNeutralVariant(Color color) => $"btn-custom-{color.ToCssName()}";
+
+        protected override string BadgeSoftClass(Color color) => $"badge-custom-{color.ToCssName()}";
+
+        protected override string NavSegmentedClass() => "nav-custom-pills";
+
+        protected override bool HasLightToastText(Color color) => true;
+
+        public override int BreakpointMinWidth(Breakpoint breakpoint) =>
+            breakpoint == Breakpoint.ExtraLarge2 ? 1540 : base.BreakpointMinWidth(breakpoint);
     }
 
     // Content components (M2, issue #13).
@@ -246,7 +268,7 @@ public class Bootstrap5StyleProviderTests
     [InlineData(AvatarSize.Medium, AvatarStatus.None, false, "avatar avatar-m")]
     [InlineData(AvatarSize.ExtraLarge4, AvatarStatus.DoNotDisturb, true, "avatar avatar-4xl status-do-not-disturb avatar-bordered")]
     [InlineData(AvatarSize.Small, AvatarStatus.Online, false, "avatar avatar-s status-online")]
-    public void Avatar_BySizeStatusAndBorder_ReturnsPhoenixClasses(AvatarSize tamano, AvatarStatus estado, bool borde, string esperado)
+    public void Avatar_BySizeStatusAndBorder_ReturnsExpectedClasses(AvatarSize tamano, AvatarStatus estado, bool borde, string esperado)
     {
         Assert.Equal(esperado, _proveedor.Avatar(tamano, estado, borde));
     }
@@ -262,7 +284,7 @@ public class Bootstrap5StyleProviderTests
     }
 
     [Fact]
-    public void Indicator_ByColorAndSize_ReturnsPhoenixClasses()
+    public void Indicator_ByColorAndSize_ReturnsExpectedClasses()
     {
         Assert.Equal("icon-indicator icon-indicator-primary", _proveedor.Indicator(Color.Primary));
         Assert.Equal("icon-indicator icon-indicator-danger icon-indicator-sm", _proveedor.Indicator(Color.Danger, small: true));
@@ -588,7 +610,7 @@ public class Bootstrap5StyleProviderTests
     // Layout (#25)
 
     [Fact]
-    public void ShellParts_ReturnPhoenixClasses()
+    public void ShellParts_ReturnExpectedClasses()
     {
         Assert.Equal("main", _proveedor.LayoutMain());
         Assert.Equal("content", _proveedor.LayoutContent());
@@ -605,8 +627,8 @@ public class Bootstrap5StyleProviderTests
         Assert.Equal("mb-5", _proveedor.PageHeader());
         Assert.Equal("mb-3", _proveedor.PageHeaderBreadcrumb());
         Assert.Equal("row g-3 justify-content-between align-items-end", _proveedor.PageHeaderRow());
-        Assert.Equal("text-bold text-body-emphasis mb-0", _proveedor.PageHeaderTitle(hasSubtitle: false));
-        Assert.Equal("text-bold text-body-emphasis mb-2", _proveedor.PageHeaderTitle(hasSubtitle: true));
+        Assert.Equal("text-body-emphasis mb-0", _proveedor.PageHeaderTitle(hasSubtitle: false));
+        Assert.Equal("text-body-emphasis mb-2", _proveedor.PageHeaderTitle(hasSubtitle: true));
         Assert.Equal("text-body-tertiary mb-0", _proveedor.PageHeaderSubtitle());
         Assert.Equal("col-auto d-flex flex-wrap gap-2", _proveedor.PageHeaderActions());
     }
@@ -634,7 +656,7 @@ public class Bootstrap5StyleProviderTests
     }
 
     [Fact]
-    public void NavbarVerticalParts_ReturnPhoenixClasses()
+    public void NavbarVerticalParts_ReturnExpectedClasses()
     {
         Assert.Equal("collapse navbar-collapse", _proveedor.NavbarVerticalCollapse());
         Assert.Equal("navbar-vertical-content", _proveedor.NavbarVerticalContent());
@@ -655,13 +677,13 @@ public class Bootstrap5StyleProviderTests
         Assert.Equal("navbar-vertical-footer", _proveedor.NavbarVerticalFooter());
         Assert.Equal("navbar-vertical-footer-text ms-2", _proveedor.NavbarVerticalToggleText());
         Assert.Contains("navbar-vertical-toggle", _proveedor.NavbarVerticalToggle(), StringComparison.Ordinal);
-        Assert.Equal("btn navbar-toggler navbar-toggler-humburger-icon hover-bg-transparent", _proveedor.NavbarToggler());
+        Assert.Equal("btn navbar-toggler p4b-navbar-toggler", _proveedor.NavbarToggler());
         Assert.Equal("navbar-toggle-icon", _proveedor.NavbarToggleIcon());
         Assert.Equal("toggle-line", _proveedor.NavbarToggleLine());
     }
 
     [Fact]
-    public void NavbarVerticalBadge_IsPhoenixBadgeWithMargin()
+    public void NavbarVerticalBadge_IsBadgeWithMargin()
     {
         Assert.Equal("badge p4b-badge-soft p4b-badge-soft-warning ms-2 nav-link-badge", _proveedor.NavbarVerticalBadge(Color.Warning, topLevel: true));
         Assert.Equal("badge p4b-badge-soft p4b-badge-soft-info ms-2", _proveedor.NavbarVerticalBadge(Color.Info, topLevel: false));
@@ -702,7 +724,7 @@ public class Bootstrap5StyleProviderTests
     }
 
     [Fact]
-    public void NavbarTopParts_ReturnPhoenixClasses()
+    public void NavbarTopParts_ReturnExpectedClasses()
     {
         Assert.Equal("collapse navbar-collapse justify-content-between", _proveedor.NavbarTopBar());
         Assert.Equal("navbar-logo", _proveedor.NavbarLogo());
@@ -729,7 +751,7 @@ public class Bootstrap5StyleProviderTests
         Assert.Equal("badge p4b-badge-soft p4b-badge-soft-info ms-2", _proveedor.NavbarTopBadge(Color.Info));
         Assert.Equal("dropdown-menu navbar-dropdown-caret dropdown-menu-card py-0", _proveedor.NavbarTopMegaMenu());
         Assert.Equal("border-0 scrollbar p4b-navbar-mega-menu-scroll", _proveedor.NavbarTopMegaMenuScroll());
-        Assert.Equal("px-3 pt-4 pb-3 img-dropdown", _proveedor.NavbarTopMegaMenuBody());
+        Assert.Equal("px-3 pt-4 pb-3", _proveedor.NavbarTopMegaMenuBody());
         Assert.Equal("row gx-4 gy-5", _proveedor.NavbarTopMegaMenuRow());
         Assert.Equal("col-12 col-sm-6 col-md-4", _proveedor.NavbarTopMegaMenuColumn());
         Assert.Equal("dropdown-item-group", _proveedor.NavbarTopMegaMenuGroup());
@@ -754,9 +776,9 @@ public class Bootstrap5StyleProviderTests
 
     [Theory]
     [InlineData(AuthLayoutVariant.Simple, "container", "row flex-center min-vh-100 py-5", "col-sm-10 col-md-8 col-lg-5 col-xl-5 col-xxl-3", "")]
-    [InlineData(AuthLayoutVariant.Card, "container-fluid bg-body-tertiary dark__bg-gray-1200", "row flex-center position-relative min-vh-100 g-0 py-5", "col-11 col-sm-10 col-xl-8", "auth-form-box")]
+    [InlineData(AuthLayoutVariant.Card, "container-fluid bg-body-tertiary", "row flex-center position-relative min-vh-100 g-0 py-5", "col-11 col-sm-10 col-xl-8", "auth-form-box")]
     [InlineData(AuthLayoutVariant.Split, "container-fluid px-0", "row vh-100 g-0", "col-lg-6", "col col-sm-6 col-lg-7 col-xl-6")]
-    public void AuthLayout_ByVariant_ReturnsPhoenixClasses(AuthLayoutVariant variante, string contenedor, string fila, string columna, string caja)
+    public void AuthLayout_ByVariant_ReturnsExpectedClasses(AuthLayoutVariant variante, string contenedor, string fila, string columna, string caja)
     {
         Assert.Equal(contenedor, _proveedor.AuthContainer(variante));
         Assert.Equal(fila, _proveedor.AuthRow(variante));
@@ -774,7 +796,7 @@ public class Bootstrap5StyleProviderTests
     }
 
     [Fact]
-    public void AuthLayoutParts_ReturnPhoenixClasses()
+    public void AuthLayoutParts_ReturnExpectedClasses()
     {
         Assert.Equal("col-sm-10 col-md-8 col-lg-5 col-xxl-4", _proveedor.AuthColumn(AuthLayoutVariant.Simple, wide: true));
         Assert.Equal("bg-holder", _proveedor.AuthBackground());
@@ -782,7 +804,7 @@ public class Bootstrap5StyleProviderTests
         Assert.Equal("card border border-translucent auth-card", _proveedor.AuthCard());
         Assert.Equal("card-body pe-md-0", _proveedor.AuthCardBody());
         Assert.Equal("row align-items-center gx-0 gy-7", _proveedor.AuthCardRow());
-        Assert.Equal("col-auto bg-body-highlight dark__bg-gray-1100 rounded-3 position-relative overflow-hidden auth-title-box", _proveedor.AuthAside(AuthLayoutVariant.Card));
+        Assert.Equal("col-auto bg-body-highlight rounded-3 position-relative overflow-hidden auth-title-box", _proveedor.AuthAside(AuthLayoutVariant.Card));
         Assert.Equal("col-lg-6 position-relative d-none d-lg-block", _proveedor.AuthAside(AuthLayoutVariant.Split));
         Assert.Equal("position-relative px-4 px-lg-7 pt-7 pb-7 pb-sm-5 text-center text-md-start pb-lg-7", _proveedor.AuthAsideContent());
         Assert.Equal("position-relative z-n1 mb-6 d-none d-md-block text-center mt-md-15", _proveedor.AuthAsideFooter());
@@ -792,7 +814,7 @@ public class Bootstrap5StyleProviderTests
     }
 
     [Fact]
-    public void AuthenticationFormsParts_ReturnPhoenixClasses()
+    public void AuthenticationFormsParts_ReturnExpectedClasses()
     {
         Assert.Equal("text-center mb-7", _proveedor.AuthHeader());
         Assert.Equal("h3 text-body-highlight", _proveedor.AuthTitle());
@@ -837,7 +859,7 @@ public class Bootstrap5StyleProviderTests
     }
 
     [Fact]
-    public void ErrorPageParts_ReturnPhoenixClasses()
+    public void ErrorPageParts_ReturnExpectedClasses()
     {
         Assert.Equal("px-3", _proveedor.ErrorPage());
         Assert.Equal("row min-vh-100 flex-center p-5", _proveedor.ErrorPageRow());
@@ -877,7 +899,7 @@ public class Bootstrap5StyleProviderTests
     }
 
     [Fact]
-    public void TopBar_ClassesWithParameters_ReturnPhoenixOnes()
+    public void TopBar_ClassesWithParameters_ReturnExpectedOnes()
     {
         Assert.Equal("navbar-nav navbar-nav-icons flex-row", _proveedor.NavbarIcons());
         Assert.Equal("nav-item", _proveedor.NavbarIconsItem());
@@ -901,7 +923,7 @@ public class Bootstrap5StyleProviderTests
     }
 
     [Fact]
-    public void CustomizationPanel_ClassesWithParameters_ReturnPhoenixOnes()
+    public void CustomizationPanel_ClassesWithParameters_ReturnExpectedOnes()
     {
         Assert.Equal("settings-panel border-0", _proveedor.SettingsPanel());
         Assert.Equal("setting-panel-item", _proveedor.SettingsPanelItem());

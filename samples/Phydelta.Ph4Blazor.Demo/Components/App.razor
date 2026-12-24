@@ -2,7 +2,6 @@
 @using Phydelta.Ph4Blazor.Demo.ModosDeRender
 @using Phydelta.Ph4Blazor.Demo.Seguridad
 @using Phydelta.Ph4Blazor.Demo.Client.Textos
-@inject DemoThemeSelection TemaDemo
 <!DOCTYPE html>
 @* Language of the request (#81, UseIdiomaDeLaDemo): for screen readers and for WebAssembly, which starts with
    this culture (Phydelta.Ph4Blazor.Demo.Client.lib.module.js). *@
@@ -18,17 +17,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="@Assets["img/marca/favicon-32.png"]" />
   <link rel="apple-touch-icon" href="@Assets["img/marca/apple-touch-icon.png"]" />
   <ResourcePreloader />
-  @* Chosen theme (p4b-demo-theme cookie or "Demo:Theme" from appsettings.json): each ThemeHead applies the theme
-     saved before the first paint (ThemeInitScript) and links its stylesheets (and the RTL version). It goes before the
-     other stylesheets so that they can override it. Both packages have a ThemeHead: full name. *@
-  @if (TemaDemo.Current == DemoTheme.Bootstrap)
-  {
-    <Phydelta.Ph4Blazor.Themes.Bootstrap.ThemeHead Nonce="@Nonce" />
-  }
-  else
-  {
-    <Phydelta.Ph4Blazor.Themes.Phoenix.ThemeHead Nonce="@Nonce" />
-  }
+  @* It applies the theme saved before the first paint (ThemeInitScript) and links its stylesheets (and the RTL version).
+     It goes before the other stylesheets so that they can override it. *@
+  <ThemeHead Nonce="@Nonce" />
   @* FontAwesome Free (optional) included in Phydelta.Ph4Blazor.Icons. *@
   <link rel="stylesheet" href="@Assets[FontAwesomeIcons.StylesheetPath]" />
   <link rel="stylesheet" href="@Assets["app.css"]" />

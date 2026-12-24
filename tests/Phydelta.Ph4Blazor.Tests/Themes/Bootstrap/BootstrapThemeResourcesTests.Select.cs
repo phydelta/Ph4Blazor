@@ -32,7 +32,7 @@ public partial class BootstrapThemeResourcesTests
         Assert.Contains(".form-floating > .p4b-select ~ label", compat, StringComparison.Ordinal);
     }
 
-    /// <summary>All the Select and MultiSelect classes a provider can return (also for the Phoenix theme).</summary>
+    /// <summary>All the Select and MultiSelect classes a provider can return.</summary>
     internal static IEnumerable<string> ClasesDeSelect(IStyleProvider p)
     {
         var cadenas = new List<string>

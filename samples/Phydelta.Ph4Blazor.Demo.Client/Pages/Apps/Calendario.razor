@@ -11,9 +11,9 @@
 
 <div class="row g-0 mb-4 align-items-center">
   <div class="col-5 col-md-6">
-    <h1 class="h4 mb-0 text-body-emphasis fw-bold fs-md-6">
+    <h1 class="h4 mb-0 text-body-emphasis fw-bold">
       <span class="d-block d-md-inline mb-1 text-capitalize">@Hoy.ToString("dddd", Cultura)</span>
-      <span class="px-3 fw-thin text-body-quaternary d-none d-md-inline" aria-hidden="true">|</span>
+      <span class="px-3 fw-light text-body-quaternary d-none d-md-inline" aria-hidden="true">|</span>
       <span>@Hoy.ToString("d MMM, yyyy", Cultura)</span>
     </h1>
   </div>
@@ -33,7 +33,7 @@
 
 <FormCheck @bind-Value="_bloquearFinDeSemana" Label="@T["NoPermitirFinDeSemana"]" />
 
-<h2 class="h4 mt-6">@T["OtrosEjemplos"]</h2>
+<h2 class="h4 mt-5">@T["OtrosEjemplos"]</h2>
 
 <Ejemplo Titulo="@T["EventosPorRango"]" Codigo="@CodigoProveedor">
   <Descripcion>@T.Html("DescripcionRango", RendererInfo.Name)</Descripcion>

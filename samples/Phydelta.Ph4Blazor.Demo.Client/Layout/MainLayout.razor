@@ -1,7 +1,6 @@
 @inherits LayoutComponentBase
 @using Phydelta.Ph4Blazor.Styling
 @inject IStyleProvider Styles
-@inject DemoThemeSelection TemaDemo
 @inject NavigationManager Navigation
 @inject IStringLocalizer<TextosDeLaBarraSuperior> TextosDeLaBarra
 @inject IStringLocalizer<TextosDelMenu> TextosDelMenu
@@ -38,19 +37,6 @@
           <li class="nav-item d-none d-md-block me-2">
             @* Demo language (#81): the browser's one until another is chosen here (cookie). *@
             <SelectorDeIdioma Ruta="@RutaActual" />
-          </li>
-          <li class="nav-item d-none d-md-block me-2">
-            @* Demo theme switch: link to the /demo/tema/{tema} endpoint, which saves the cookie and returns here with
-               a full reload (the <head> stylesheets change). It works without interactivity. *@
-            <div class="@Styles.ButtonGroup(Size.Small)" role="group" aria-label="@T["TemaDeLaDemo"]">
-              @foreach (var tema in Enum.GetValues<DemoTheme>())
-              {
-                var activo = tema == TemaDemo.Current;
-                <a class="@Styles.Button(activo ? ButtonVariant.Solid : ButtonVariant.Outline, Color.Secondary, Size.Small)"
-                   href="@($"demo/tema/{tema}?volver={Uri.EscapeDataString(RutaActual)}")" data-enhance-nav="false"
-                   aria-current="@(activo ? "true" : null)">@tema</a>
-              }
-            </div>
           </li>
           @* In Static SSR (and in prerendering) the switch works thanks to the <ThemeInitScript /> script. *@
           <ThemeToggle Class="px-2" />
@@ -139,6 +125,6 @@
     private void MarcarTodasLeidas() =>
         _notificaciones = _notificaciones.Select(n => n with { IsRead = true }).ToList();
 
-    // Path relative to the base, with the query, to return here after changing theme or language.
+    // Path relative to the base, with the query, to return here after changing language.
     private string RutaActual => "/" + Navigation.ToBaseRelativePath(Navigation.Uri);
 }

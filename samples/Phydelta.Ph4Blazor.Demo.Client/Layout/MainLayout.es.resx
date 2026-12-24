@@ -18,9 +18,6 @@
   <data name="BuscarPaginas" xml:space="preserve">
     <value>Buscar páginas…</value>
   </data>
-  <data name="TemaDeLaDemo" xml:space="preserve">
-    <value>Tema de la demo</value>
-  </data>
   <data name="ActualizaTuEstado" xml:space="preserve">
     <value>Actualiza tu estado</value>
   </data>

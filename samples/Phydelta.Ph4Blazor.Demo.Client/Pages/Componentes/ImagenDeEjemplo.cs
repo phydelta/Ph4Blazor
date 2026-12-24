@@ -1,8 +1,7 @@
 namespace Phydelta.Ph4Blazor.Demo.Client.Pages.Componentes;
 
 /// <summary>
-/// Sample images for the carousel and lightbox pages: SVG gradients as data URIs (the demo does not copy images from the
-/// Phoenix theme to the Bootstrap theme or to the core; as in <c>Tarjetas.razor</c>).
+/// Sample images for the carousel and lightbox pages: SVG gradients as data URIs, as in <c>Tarjetas.razor</c>.
 /// </summary>
 internal static class ImagenDeEjemplo
 {

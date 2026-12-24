@@ -15,7 +15,6 @@
     <Project Path="src/Phydelta.Ph4Blazor.Integrations.Calendar/Phydelta.Ph4Blazor.Integrations.Calendar.csproj" />
     <Project Path="src/Phydelta.Ph4Blazor.Integrations.QuickGrid/Phydelta.Ph4Blazor.Integrations.QuickGrid.csproj" />
     <Project Path="src/Phydelta.Ph4Blazor.Themes.Bootstrap/Phydelta.Ph4Blazor.Themes.Bootstrap.csproj" />
-    <Project Path="src/Phydelta.Ph4Blazor.Themes.Phoenix/Phydelta.Ph4Blazor.Themes.Phoenix.csproj" />
     <Project Path="src/Phydelta.Ph4Blazor/Phydelta.Ph4Blazor.csproj" />
   </Folder>
   <Folder Name="/tests/">

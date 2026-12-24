@@ -11,7 +11,7 @@ public class Ph4ComponentBaseTests : Ph4BlazorTestContext
         var cut = Render<BotonDePrueba>(p => p.Add(c => c.Variant, ButtonVariant.Neutral).AddChildContent("Hola"));
 
         Assert.IsType<Bootstrap5StyleProvider>(Services.GetRequiredService<IStyleProvider>());
-        cut.Find("button").ShouldHaveClasses("btn", "btn-outline-primary").ShouldNotHaveClasses("btn-phoenix-primary");
+        cut.Find("button").ShouldHaveClasses("btn", "btn-outline-primary").ShouldNotHaveClasses("btn-custom-primary");
     }
 
     [Fact]
@@ -41,7 +41,7 @@ public class Ph4ComponentBaseTests : Ph4BlazorTestContext
         var cut = Render<BotonDePrueba>(p => p.Add(c => c.Variant, ButtonVariant.Neutral).Add(c => c.Size, Size.Small));
 
         cut.Find("button")
-            .ShouldHaveClasses("btn", "btn-phoenix-primary", "btn-sm")
+            .ShouldHaveClasses("btn", "btn-custom-primary", "btn-sm")
             .ShouldNotHaveClasses("btn-outline-primary");
     }
 
@@ -60,6 +60,6 @@ public class Ph4ComponentBaseTests : Ph4BlazorTestContext
 
     private sealed class ProveedorDePrueba : Bootstrap5StyleProvider
     {
-        protected override string ButtonNeutralVariant(Color color) => $"btn-phoenix-{color.ToCssName()}";
+        protected override string ButtonNeutralVariant(Color color) => $"btn-custom-{color.ToCssName()}";
     }
 }

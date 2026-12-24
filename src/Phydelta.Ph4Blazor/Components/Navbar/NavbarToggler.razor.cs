@@ -5,7 +5,7 @@ namespace Phydelta.Ph4Blazor;
 
 /// <summary>
 /// "Hamburger" button of the top bar that opens and closes the side menu on small screens
-/// (<c>navbar-toggler-humburger-icon</c>). It is placed in the top navbar, inside a
+/// (<c>p4b-navbar-toggler</c>). It is placed in the top navbar, inside a
 /// <see cref="Ph4Layout"/>.
 /// </summary>
 /// <remarks>

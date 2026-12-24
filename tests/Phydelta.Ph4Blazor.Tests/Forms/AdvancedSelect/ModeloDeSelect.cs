@@ -24,7 +24,7 @@ public sealed class ModeloDeSelect
     public static ValidationResult? AlMenosUno(IReadOnlyList<int>? valores, ValidationContext contexto) =>
         valores is { Count: > 0 } ? ValidationResult.Success : new ValidationResult("Elige al menos uno.", [contexto.MemberName!]);
 
-    /// <summary>Those from the Phoenix theme demo (<c>advance-select.pug</c>).</summary>
+    /// <summary>Test organizers of the selects.</summary>
     public static readonly Organizador[] Lista =
     [
         new(1, "Massachusetts Institute of Technology", "Estados Unidos"),

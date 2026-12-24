@@ -36,8 +36,8 @@ jobs:
       DOTNET_NOLOGO: "1"
       DOTNET_CLI_TELEMETRY_OPTOUT: "1"
     steps:
-      - name: Prepare the environment (Node, npm, git, ICU, grep, unzip, GitHub CLI)
-        run: apk add --no-cache git nodejs npm icu-libs grep unzip github-cli
+      - name: Prepare the environment (Node, git, ICU, grep, unzip, GitHub CLI)
+        run: apk add --no-cache git nodejs icu-libs grep unzip github-cli
 
       - name: Checkout (full history and tags)
         uses: actions/checkout@v7
