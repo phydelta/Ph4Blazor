@@ -96,6 +96,8 @@ public sealed class NavbarTopE2ETests(NavegadorFixture fixture) : IClassFixture<
         await using var sesion = await AbrirHorizontalAsync("modo=ssr", 1000);
         var pagina = sesion.Pagina;
         var mas = pagina.Locator("#navbarTopCollapse [data-p4b-nav-more]");
+        // Takes room from the row, so that the test does not depend on how much the demo puts in the bar.
+        await pagina.Locator("#navbarTopCollapse").EvaluateAsync("e => { e.parentElement.style.paddingInlineEnd = '250px'; }");
 
         await Assertions.Expect(mas).ToBeVisibleAsync();
         await Assertions.Expect(pagina.Locator("#navbarTopCollapse > ul > li[data-p4b-nav-item]:has-text('Recursos')")).ToBeHiddenAsync();

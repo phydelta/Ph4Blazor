@@ -30,8 +30,9 @@ theme CSS, and an interchangeable theme package decides how they look.
 
 ## Getting started
 
-> **Coming from 1.x?** Version 2.0 renames part of the public API: follow the
-> [migration guide](CHANGELOG.md#breaking-changes-migration-guide-from-1x-to-20-124-131).
+> **Coming from an earlier version?** Version 3.0 removes the second theme
+> ([migration guide from 2.0](CHANGELOG.md#migration-guide-from-200)), and version 2.0 renamed part of the public API
+> ([migration guide from 1.x](CHANGELOG.md#breaking-changes-migration-guide-from-1x-to-20-124-131)).
 
 Requires .NET 10 (LTS) or .NET 11; the `Integrations.QuickGrid` package, only .NET 11. Install the components and a theme:
 

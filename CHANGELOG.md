@@ -12,6 +12,11 @@ before 1.0 use the current names of the library, its packages and its types, whi
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-25
+
+Major version: it **removes the second theme** and some class names that the Bootstrap theme did not define (see the
+migration guide below). It adds .NET 10 (LTS), and palettes and typographies that can be changed at runtime.
+
 ### Added
 
 - **.NET 10 (LTS)** (#12): the packages target `net10.0` and `net11.0`, except `Phydelta.Ph4Blazor.Integrations.QuickGrid`,
@@ -951,7 +956,8 @@ not contain components yet.
 - Test project (xUnit v3 + bUnit) with a base context and common helpers.
 - Blazor Web App demo with Auto interactivity per page.
 
-[Unreleased]: https://github.com/phydelta/Ph4Blazor/compare/v2.0.0...main
+[Unreleased]: https://github.com/phydelta/Ph4Blazor/compare/v3.0.0...main
+[3.0.0]: https://github.com/phydelta/Ph4Blazor/compare/v2.0.0...v3.0.0
 [2.0.0]: https://www.nuget.org/packages/Phydelta.Ph4Blazor/2.0.0
 [1.1.0]: https://www.nuget.org/packages/Phydelta.Ph4Blazor/1.1.0
 [1.0.0]: https://www.nuget.org/packages/Phydelta.Ph4Blazor/1.0.0
