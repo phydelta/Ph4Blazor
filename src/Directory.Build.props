@@ -29,8 +29,8 @@
 
   <!-- Package validation (#124): the public API cannot break the one of the last version published on nuget.org.
        On pack, ApiCompat compares against the package of PackageValidationBaselineVersion; bump it on each release.
-       No baseline while 2.0 (#131) is being prepared, which breaks the 1.x API on purpose: after publishing
-       2.0.0, set PackageValidationBaselineVersion = 2.0.0 again for the published packages. -->
+       No baseline in 3.0.0, which breaks the 2.0 API on purpose (#13): after publishing it, set
+       PackageValidationBaselineVersion = 3.0.0 for the published packages. -->
   <PropertyGroup>
     <EnablePackageValidation>true</EnablePackageValidation>
   </PropertyGroup>
