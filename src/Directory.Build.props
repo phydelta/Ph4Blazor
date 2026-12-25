@@ -28,11 +28,11 @@
   </PropertyGroup>
 
   <!-- Package validation (#124): the public API cannot break the one of the last version published on nuget.org.
-       On pack, ApiCompat compares against the package of PackageValidationBaselineVersion; bump it on each release.
-       No baseline in 3.0.0, which breaks the 2.0 API on purpose (#13): after publishing it, set
-       PackageValidationBaselineVersion = 3.0.0 for the published packages. -->
+       On pack, ApiCompat compares against the package of PackageValidationBaselineVersion; bump it on each release
+       (docs/workflow.md). A new package has no baseline until its first version is published: empty it in its .csproj. -->
   <PropertyGroup>
     <EnablePackageValidation>true</EnablePackageValidation>
+    <PackageValidationBaselineVersion>3.0.0</PackageValidationBaselineVersion>
   </PropertyGroup>
 
   <ItemGroup>
