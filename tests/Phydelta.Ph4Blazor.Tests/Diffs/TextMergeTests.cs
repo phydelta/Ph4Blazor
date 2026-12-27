@@ -4,6 +4,7 @@ using Phydelta.Ph4Blazor.Diffing;
 namespace Phydelta.Ph4Blazor.Tests.Diffs;
 
 /// <summary>Three-way merge (#69), without UI.</summary>
+[Collection(TimedTests.Name)]
 public class TextMergeTests
 {
     private const string Base = "uno\ndos\ntres\ncuatro\ncinco\n";

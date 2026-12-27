@@ -7,6 +7,7 @@ using Phydelta.Ph4Blazor.Diffing;
 
 namespace Phydelta.Ph4Blazor.Tests.Diffs;
 
+[Collection(TimedTests.Name)]
 public class DiffViewTests : Ph4BlazorTestContext
 {
     private const string Antes = "uno\ndos\ntres";
