@@ -4,6 +4,7 @@ using Phydelta.Ph4Blazor.Diffing;
 namespace Phydelta.Ph4Blazor.Tests.Diffs;
 
 /// <summary>Line and word diff algorithm (#69), without UI.</summary>
+[Collection(TimedTests.Name)]
 public class TextDiffTests
 {
     [Theory]
