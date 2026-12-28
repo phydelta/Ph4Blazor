@@ -28,13 +28,13 @@
   <!-- Tests with Microsoft.Testing.Platform (global.json): xUnit v3 brings its MTP runner and the TRX report. -->
   <ItemGroup Label="Tests">
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
-    <PackageVersion Include="bunit" Version="2.15.2" />
+    <PackageVersion Include="bunit" Version="2.16.3" />
     <PackageVersion Include="coverlet.MTP" Version="10.1.1" />
     <!-- Demo tests (issue #60): HTTP integration with WebApplicationFactory and E2E with Playwright. -->
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />
     <PackageVersion Include="Microsoft.Playwright" Version="1.66.1" />
     <!-- Untranslated demo texts (#81): each page's HTML, without the sample code. The bunit version. -->
-    <PackageVersion Include="AngleSharp" Version="1.11.3" />
+    <PackageVersion Include="AngleSharp" Version="1.11.4" />
   </ItemGroup>
 
   <ItemGroup Label="Build">
