@@ -16,6 +16,8 @@ before 1.0 use the current names of the library, its packages and its types, whi
 
 - **Literata italic** (#26) in the Editorial typography of `Themes.Bootstrap`: italic text in Literata uses its own italic
   face instead of a slanted upright one. The browser only downloads it if the page has italic text in that font.
+- `CodeCompletionItem.CursorOffset` (#24): cursor position after choosing a suggestion of the `CodeEditor`, from the start
+  of the inserted text. It allows the cursor to stay before the closer that `InsertText` adds (`[[my-note|]]`).
 
 ## [3.0.0] - 2026-12-25
 

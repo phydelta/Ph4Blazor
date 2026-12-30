@@ -131,6 +131,24 @@ Write the body of the note here and then change the title.</value>
   <data name="NotaReunion" xml:space="preserve">
     <value>Architecture meeting</value>
   </data>
+  <data name="TituloSecciones" xml:space="preserve">
+    <value>Links to a section</value>
+  </data>
+  <data name="DescSecciones" xml:space="preserve">
+    <value>Type &lt;code&gt;[[&lt;/code&gt; and choose a note: &lt;code&gt;CursorOffset&lt;/code&gt; leaves the cursor before the closing &lt;code&gt;]]&lt;/code&gt;. Then type &lt;code&gt;#&lt;/code&gt; to choose one of its sections.</value>
+  </data>
+  <data name="EnlacesConSeccion" xml:space="preserve">
+    <value>Text with links to sections</value>
+  </data>
+  <data name="SeccionResumen" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="SeccionDecisiones" xml:space="preserve">
+    <value>Decisions</value>
+  </data>
+  <data name="SeccionPendiente" xml:space="preserve">
+    <value>Pending</value>
+  </data>
   <data name="TituloFormulario" xml:space="preserve">
     <value>In a form with validation</value>
   </data>

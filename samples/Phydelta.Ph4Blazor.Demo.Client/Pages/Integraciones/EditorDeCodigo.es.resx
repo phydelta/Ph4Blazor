@@ -131,6 +131,24 @@ Escribe aquí el cuerpo de la nota y después cambia el título.</value>
   <data name="NotaReunion" xml:space="preserve">
     <value>Reunión de arquitectura</value>
   </data>
+  <data name="TituloSecciones" xml:space="preserve">
+    <value>Enlaces a una sección</value>
+  </data>
+  <data name="DescSecciones" xml:space="preserve">
+    <value>Escribe &lt;code&gt;[[&lt;/code&gt; y elige una nota: &lt;code&gt;CursorOffset&lt;/code&gt; deja el cursor antes del cierre &lt;code&gt;]]&lt;/code&gt;. Después escribe &lt;code&gt;#&lt;/code&gt; para elegir una de sus secciones.</value>
+  </data>
+  <data name="EnlacesConSeccion" xml:space="preserve">
+    <value>Texto con enlaces a secciones</value>
+  </data>
+  <data name="SeccionResumen" xml:space="preserve">
+    <value>Resumen</value>
+  </data>
+  <data name="SeccionDecisiones" xml:space="preserve">
+    <value>Decisiones</value>
+  </data>
+  <data name="SeccionPendiente" xml:space="preserve">
+    <value>Pendiente</value>
+  </data>
   <data name="TituloFormulario" xml:space="preserve">
     <value>En un formulario con validación</value>
   </data>
