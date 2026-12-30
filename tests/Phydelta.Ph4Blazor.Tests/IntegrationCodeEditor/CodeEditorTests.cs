@@ -411,6 +411,20 @@ public class CodeEditorTests : Ph4BlazorTestContext
         Assert.Equal(new CodeCompletionContext("Ver [[Mi", "[[", "Mi", 3, 9, false), recibido);
         var elemento = Assert.Single(elementos);
         Assert.Equal("Mi nota]]", elemento.InsertText);
+        Assert.Null(elemento.CursorOffset);
+    }
+
+    [Fact]
+    public async Task OnCompletionRequested_WithCursorOffset_SendsItToModule()
+    {
+        var cut = Renderizar(p => p.Add(c => c.CompletionProvider, (_, _) => Task.FromResult<IEnumerable<CodeCompletionItem>>(
+            [new CodeCompletionItem("Mi nota") { InsertText = "Mi nota]]", CursorOffset = 7 }])));
+
+        var elementos = await cut.Instance.OnCompletionRequested("[[Mi", "[[", "Mi", 1, 5, @explicit: false);
+
+        // The module reads the property with this name (JavaScript interop uses camelCase).
+        var json = System.Text.Json.JsonSerializer.SerializeToElement(elementos, System.Text.Json.JsonSerializerOptions.Web);
+        Assert.Equal(7, Assert.Single(json.EnumerateArray()).GetProperty("cursorOffset").GetInt32());
     }
 
     [Fact]

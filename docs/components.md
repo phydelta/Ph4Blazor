@@ -505,7 +505,9 @@ libraries:
   `setDiagnostics` (by content) or `setDark` (`ThemeState.IsDark`) if something changes.
 - **Autocomplete from C#**: `[JSInvokable] OnCompletionRequested` with a `CancellationTokenSource` per request (the new
   one cancels the previous); the module computes the query from `CompletionTriggers`. When accepting, the module does not
-  duplicate the closing that CodeMirror has already written (`[[|]]`).
+  duplicate the closing that CodeMirror has already written (`[[|]]`). `CodeCompletionItem.CursorOffset` (#24) leaves the
+  cursor inside the inserted text, before its closer: what is typed next is still part of the query of the trigger, unless
+  it opens a nearer one (with `#` also in `CompletionTriggers`, `[[note#` requests the suggestions of `#`).
 - **Styles**: the container carries the provider's classes (`CodeEditor()`, `CodeEditorFallback()`); what is inside, in
   the package's isolated CSS with `::deep`, uses the `--p4b-theme-*` variables with a `--bs-*` fallback, and the
   highlighting uses `tok-*` classes (no theme styles injected by JS). CodeMirror injects its base styles with a

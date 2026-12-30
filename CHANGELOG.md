@@ -17,6 +17,10 @@ before 1.0 use the current names of the library, its packages and its types, whi
 - `LinkPreview` (#27): `TapSelector` chooses the links whose preview opens with a tap on touch screens instead of following
   the link, and `Interactive` allows buttons and links in the panel: a non-modal dialog (`PanelLabel`, text
   `LinkPreviewLabel`) that is reached with Tab and returns the focus to the link with Escape. Without them, nothing changes.
+- **Literata italic** (#26) in the Editorial typography of `Themes.Bootstrap`: italic text in Literata uses its own italic
+  face instead of a slanted upright one. The browser only downloads it if the page has italic text in that font.
+- `CodeCompletionItem.CursorOffset` (#24): cursor position after choosing a suggestion of the `CodeEditor`, from the start
+  of the inserted text. It allows the cursor to stay before the closer that `InsertText` adds (`[[my-note|]]`).
 
 ## [3.0.0] - 2026-12-25
 
