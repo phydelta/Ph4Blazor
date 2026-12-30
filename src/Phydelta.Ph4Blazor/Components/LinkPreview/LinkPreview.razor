@@ -7,7 +7,9 @@
 @* The panel goes after the container, not inside it: its links do not open another preview. *@
 @if (IsPanelRendered)
 {
-  <div @ref="_panel" id="@_panelId" class="@PanelClassValue" role="tooltip" aria-busy="@(IsLoading ? "true" : null)"
+  <div @ref="_panel" id="@_panelId" class="@PanelClassValue" role="@(Interactive ? "dialog" : "tooltip")"
+       aria-label="@(Interactive ? PanelLabel ?? GetText(Ph4TextKeys.LinkPreviewLabel) : null)"
+       tabindex="@(Interactive ? "-1" : null)" aria-busy="@(IsLoading ? "true" : null)"
        data-p4b-link-preview-panel="">
     <div class="@StyleProvider.LinkPreviewBody()">
       @if (IsLoading)

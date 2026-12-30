@@ -959,6 +959,9 @@
   <data name="LinkPreviewLoading" xml:space="preserve">
     <value>Loading preview…</value>
   </data>
+  <data name="LinkPreviewLabel" xml:space="preserve">
+    <value>Link preview</value>
+  </data>
   <!-- ZoomPanViewer (#108) -->
   <data name="ZoomPanViewerLabel" xml:space="preserve">
     <value>Zoomable viewer</value>

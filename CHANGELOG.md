@@ -12,6 +12,12 @@ before 1.0 use the current names of the library, its packages and its types, whi
 
 ## [Unreleased]
 
+### Added
+
+- `LinkPreview` (#27): `TapSelector` chooses the links whose preview opens with a tap on touch screens instead of following
+  the link, and `Interactive` allows buttons and links in the panel: a non-modal dialog (`PanelLabel`, text
+  `LinkPreviewLabel`) that is reached with Tab and returns the focus to the link with Escape. Without them, nothing changes.
+
 ## [3.0.0] - 2026-12-25
 
 Major version: it **removes the second theme** and some class names that the Bootstrap theme did not define (see the

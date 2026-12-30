@@ -81,4 +81,25 @@
   <data name="ResumenIconos" xml:space="preserve">
     <value>Catalogue of the included icon sets: Feather and Font Awesome.</value>
   </data>
+  <data name="TituloAcciones" xml:space="preserve">
+    <value>Opening with a tap and actions in the panel</value>
+  </data>
+  <data name="DescAcciones" xml:space="preserve">
+    <value>With &lt;code&gt;TapSelector&lt;/code&gt;, a tap on a citation opens its preview instead of following the link; tapping outside closes it and tapping it again follows it. With &lt;code&gt;Interactive&lt;/code&gt; the panel is a non-modal dialog: with the preview open, Tab goes from the link to its buttons, and Escape closes it and returns the focus to the link.</value>
+  </data>
+  <data name="EtiquetaCita" xml:space="preserve">
+    <value>Citation</value>
+  </data>
+  <data name="AbrirAlLado" xml:space="preserve">
+    <value>Open beside</value>
+  </data>
+  <data name="IrALaReferencia" xml:space="preserve">
+    <value>Go to the reference</value>
+  </data>
+  <data name="NadaAbierto" xml:space="preserve">
+    <value>No reference open.</value>
+  </data>
+  <data name="AbiertoAlLado" xml:space="preserve">
+    <value>Open beside: {0}</value>
+  </data>
 </root>

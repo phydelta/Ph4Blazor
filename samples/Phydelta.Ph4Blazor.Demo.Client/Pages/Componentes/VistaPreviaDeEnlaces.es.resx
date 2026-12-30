@@ -81,4 +81,25 @@
   <data name="ResumenIconos" xml:space="preserve">
     <value>Catálogo de los juegos de iconos incluidos: Feather y Font Awesome.</value>
   </data>
+  <data name="TituloAcciones" xml:space="preserve">
+    <value>Abrir con un toque y acciones en el panel</value>
+  </data>
+  <data name="DescAcciones" xml:space="preserve">
+    <value>Con &lt;code&gt;TapSelector&lt;/code&gt;, un toque en una cita abre su vista previa en lugar de seguir el enlace; un toque fuera la cierra y otro en la cita sigue el enlace. Con &lt;code&gt;Interactive&lt;/code&gt; el panel es un diálogo no modal: con la vista previa abierta, Tab va del enlace a sus botones, y Escape la cierra y devuelve el foco al enlace.</value>
+  </data>
+  <data name="EtiquetaCita" xml:space="preserve">
+    <value>Cita</value>
+  </data>
+  <data name="AbrirAlLado" xml:space="preserve">
+    <value>Abrir al lado</value>
+  </data>
+  <data name="IrALaReferencia" xml:space="preserve">
+    <value>Ir a la referencia</value>
+  </data>
+  <data name="NadaAbierto" xml:space="preserve">
+    <value>Ninguna referencia abierta.</value>
+  </data>
+  <data name="AbiertoAlLado" xml:space="preserve">
+    <value>Abierta al lado: {0}</value>
+  </data>
 </root>

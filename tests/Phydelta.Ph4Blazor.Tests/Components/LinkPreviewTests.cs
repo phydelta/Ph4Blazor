@@ -107,6 +107,8 @@ public class LinkPreviewTests : Ph4BlazorTestContext
         Assert.Equal(400, opciones["openDelay"]);
         Assert.Equal(200, opciones["closeDelay"]);
         Assert.Equal(false, opciones["disabled"]);
+        Assert.Null(opciones["tapSelector"]);
+        Assert.Equal(false, opciones["interactive"]);
         var posicion = Assert.IsAssignableFrom<IReadOnlyDictionary<string, object?>>(opciones["position"]);
         Assert.Equal("bottom", posicion["side"]);
         Assert.Equal("fixed", posicion["strategy"]);
@@ -172,6 +174,8 @@ public class LinkPreviewTests : Ph4BlazorTestContext
         Assert.Equal("tareas", valor);
         var panel = Panel(cut);
         panel.ShouldHaveRole("tooltip");
+        Assert.False(panel.HasAttribute("aria-label"));
+        Assert.False(panel.HasAttribute("tabindex"));
         Assert.StartsWith("p4b-link-preview-", panel.Id, StringComparison.Ordinal);
         Assert.Equal("Vista de tareas", panel.QuerySelector(".popover-body strong")?.TextContent);
         Assert.Null(panel.GetAttribute("aria-busy"));
@@ -181,6 +185,49 @@ public class LinkPreviewTests : Ph4BlazorTestContext
         cut.WaitForAssertion(() =>
             Panel(cut).ShouldHaveClasses("p4b-link-preview", "popover", "p4b-floating", "fade", "show", "shadow-lg"));
         Assert.True(cut.Instance.IsOpen);
+    }
+
+    [Theory]
+    [InlineData(null, "Vista previa del enlace")]
+    [InlineData("Cita", "Cita")]
+    public async Task Request_Interactive_RendersNamedFocusableDialog(string? etiqueta, string nombre)
+    {
+        var cut = Renderizar(p => p.Add(c => c.Interactive, true).Add(c => c.PanelLabel, etiqueta));
+
+        await Pedir(cut, "tareas", 1);
+
+        var panel = Panel(cut);
+        panel.ShouldHaveRole("dialog");
+        Assert.Equal(nombre, panel.GetAttribute("aria-label"));
+        Assert.Equal("-1", panel.GetAttribute("tabindex"));
+        Assert.False(panel.HasAttribute("aria-modal"));
+        Assert.Equal(true, OpcionesDeCreate()["interactive"]);
+    }
+
+    [Fact]
+    public void Parameters_TapSelectorChanges_UpdatesModuleOptions()
+    {
+        var cut = Renderizar(p => p.Add(c => c.TapSelector, ".cita"));
+        Assert.Equal(".cita", OpcionesDeCreate()["tapSelector"]);
+
+        cut.Render(p => p.Add(c => c.TapSelector, " "));
+
+        var opciones = Assert.IsAssignableFrom<IReadOnlyDictionary<string, object?>>(
+            _handle.Invocations[LinkPreview.UpdateFunction][^1].Arguments[0]);
+        Assert.Null(opciones["tapSelector"]);
+    }
+
+    [Fact]
+    public async Task Hide_TellsModuleWhetherThereWasNothingToShow()
+    {
+        var cut = Renderizar();
+
+        await Pedir(cut, "nula", 1);
+        await Pedir(cut, "tareas", 2);
+        await cut.InvokeAsync(cut.Instance.CloseAsync);
+
+        // The module follows a tapped link only when there was nothing to show, not when the application closes the panel.
+        Assert.Equal([true, false], _handle.Invocations[LinkPreview.HideFunction].Select(i => i.Arguments[1]));
     }
 
     [Fact]
@@ -314,7 +361,7 @@ public class LinkPreviewTests : Ph4BlazorTestContext
         await Assert.ThrowsAsync<InvalidOperationException>(() => Pedir(cut, "tareas", 1));
 
         Assert.False(HayPanel(cut));
-        Assert.Single(_handle.Invocations[LinkPreview.HideFunction]);
+        Assert.Equal(true, Assert.Single(_handle.Invocations[LinkPreview.HideFunction]).Arguments[1]);
     }
 
     [Fact]

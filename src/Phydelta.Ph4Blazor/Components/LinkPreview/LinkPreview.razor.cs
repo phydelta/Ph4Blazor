@@ -40,7 +40,14 @@ namespace Phydelta.Ph4Blazor;
 /// <para>Accessibility: it also opens with keyboard focus and closes with Escape (it does not reopen until focus
 /// leaves the link). The panel has <c>role="tooltip"</c>, a generated <c>id</c> and <c>aria-busy</c> while loading; the
 /// active link has <c>aria-describedby</c> with that id. The transition (<c>fade</c>) respects
-/// <c>prefers-reduced-motion</c>. On touch screens a tap follows the link; the preview only opens with focus.</para>
+/// <c>prefers-reduced-motion</c>. On touch screens a tap follows the link; the preview only opens with focus, except on the
+/// links of <see cref="TapSelector"/>.</para>
+/// <para>With <see cref="Interactive"/> the panel can contain buttons and links: it is a non-modal <c>role="dialog"</c>
+/// with a name (<see cref="PanelLabel"/>), and the active link has <c>aria-haspopup</c>, <c>aria-expanded</c> and
+/// <c>aria-controls</c> instead of <c>aria-describedby</c>. With the preview open, Tab moves the focus from the link to the
+/// first control of the panel; Tab on the last one goes on to what follows the link, Shift+Tab on the first one goes back to
+/// the link, and Escape closes the panel and returns the focus to the link (also <see cref="CloseAsync"/>, if the focus was
+/// in the panel).</para>
 /// <para>Render modes (<c>docs/render-modes.md</c>): in <b>Static SSR</b> only the container is painted, with its
 /// content; the links work without preview (there is no JavaScript). In <b>prerendering</b> the markup is the same.
 /// <b>Requires interactivity</b> for the preview: the module loads on the first interactive render.</para>
@@ -127,6 +134,27 @@ public partial class LinkPreview : Ph4ComponentBase, IAsyncDisposable
 
     /// <summary>Additional classes of the panel.</summary>
     [Parameter] public string? PanelClass { get; set; }
+
+    /// <summary>
+    /// CSS selector of the links, among those of <see cref="Selector"/>, whose preview opens with a tap on touch screens
+    /// instead of following the link (for example, <c>.citation</c> or <c>[data-p4b-preview-tap]</c>; <c>a</c> for all).
+    /// Tapping outside closes it, and tapping the link again (also while it loads) follows it. If there is nothing to show
+    /// (<see cref="ContentProvider"/> returns <see langword="null"/> or fails), the link is followed; with
+    /// <c>target="_blank"</c> and a slow provider, the browser may block that new tab. Without it, a tap always follows the link.
+    /// </summary>
+    [Parameter] public string? TapSelector { get; set; }
+
+    /// <summary>
+    /// The panel has controls (buttons, links): it is a non-modal dialog that can be reached with the keyboard, instead of a
+    /// <c>tooltip</c>. See the accessibility remarks.
+    /// </summary>
+    [Parameter] public bool Interactive { get; set; }
+
+    /// <summary>
+    /// Accessible name of the panel with <see cref="Interactive"/>. If not set, the localized text
+    /// (<see cref="Ph4TextKeys.LinkPreviewLabel"/>).
+    /// </summary>
+    [Parameter] public string? PanelLabel { get; set; }
 
     /// <summary>Does not open previews (and closes the open one).</summary>
     [Parameter] public bool Disabled { get; set; }
@@ -297,7 +325,7 @@ public partial class LinkPreview : Ph4ComponentBase, IAsyncDisposable
             {
                 _pending = null;
                 Close();
-                await HideJsAsync(sequence);
+                await HideJsAsync(sequence, nothingToShow: true);
             }
 
             throw;
@@ -328,7 +356,7 @@ public partial class LinkPreview : Ph4ComponentBase, IAsyncDisposable
         if (content is null)
         {
             Close();
-            await HideJsAsync(sequence);
+            await HideJsAsync(sequence, nothingToShow: true);
             return;
         }
 
@@ -359,7 +387,8 @@ public partial class LinkPreview : Ph4ComponentBase, IAsyncDisposable
         pendiente?.Cancel();
     }
 
-    private Task HideJsAsync(int sequence) => InvokeHandleAsync(HideFunction, sequence);
+    // nothingToShow: the request had no content (the module then follows a link that was tapped).
+    private Task HideJsAsync(int sequence, bool nothingToShow = false) => InvokeHandleAsync(HideFunction, sequence, nothingToShow);
 
     private async Task InvokeHandleAsync(string function, params object?[] args)
     {
@@ -378,7 +407,8 @@ public partial class LinkPreview : Ph4ComponentBase, IAsyncDisposable
         }
     }
 
-    private Options CurrentOptions() => new(Selector, ValueAttribute, OpenDelay, CloseDelay, Disabled, Placement, Offset);
+    private Options CurrentOptions() => new(Selector, ValueAttribute, OpenDelay, CloseDelay, Disabled, Placement, Offset,
+        TapSelector, Interactive);
 
     /// <inheritdoc />
     public async ValueTask DisposeAsync()
@@ -424,7 +454,8 @@ public partial class LinkPreview : Ph4ComponentBase, IAsyncDisposable
 
     /// <summary>Module options; they are sent again only if they change.</summary>
     private sealed record Options(
-        string Selector, string Attribute, TimeSpan OpenDelay, TimeSpan CloseDelay, bool Disabled, Placement Placement, double Offset)
+        string Selector, string Attribute, TimeSpan OpenDelay, TimeSpan CloseDelay, bool Disabled, Placement Placement, double Offset,
+        string? TapSelector, bool Interactive)
     {
         public Dictionary<string, object?> ToJs() => new()
         {
@@ -433,6 +464,8 @@ public partial class LinkPreview : Ph4ComponentBase, IAsyncDisposable
             ["openDelay"] = Math.Max(0, (int)OpenDelay.TotalMilliseconds),
             ["closeDelay"] = Math.Max(0, (int)CloseDelay.TotalMilliseconds),
             ["disabled"] = Disabled,
+            ["tapSelector"] = string.IsNullOrWhiteSpace(TapSelector) ? null : TapSelector,
+            ["interactive"] = Interactive,
             ["position"] = new FloatingOptions
             {
                 Side = Placement,

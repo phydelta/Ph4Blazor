@@ -1007,6 +1007,9 @@ public static class Ph4TextKeys
     /// <summary>"Loading preview…" (es: "Cargando vista previa…"): indicator of the <c>LinkPreview</c> panel with <c>ShowLoading</c>.</summary>
     public const string LinkPreviewLoading = nameof(LinkPreviewLoading);
 
+    /// <summary>"Link preview" (es: "Vista previa del enlace"): accessible name of the <c>LinkPreview</c> panel with <c>Interactive</c>.</summary>
+    public const string LinkPreviewLabel = nameof(LinkPreviewLabel);
+
     // ZoomPanViewer (#108).
 
     /// <summary>"Zoomable viewer" (es: "Visor ampliable"): default accessible name of the viewer.</summary>

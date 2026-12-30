@@ -753,7 +753,8 @@ existing ones:
   filters with `Selector` (by default `a[data-p4b-preview]`). The delays (`OpenDelay`, `CloseDelay`), the active link,
   Escape and `aria-describedby` are handled in the browser; .NET only requests and paints the content. Each opening
   carries a sequence number: `OnLinkPreviewRequested(valor, seq)` and `OnLinkPreviewClosed(seq)` (`[JSInvokable]`); the
-  component calls `show(seq, panel)` when it has painted the panel and `hide(seq)` if there is nothing to show.
+  component calls `show(seq, panel)` when it has painted the panel and `hide(seq, nothingToShow)` if there is nothing to
+  show or the application closes it.
   Responses to requests that have already been replaced are discarded.
 - **Content**: `ContentProvider` (`Func<string, CancellationToken, Task<RenderFragment?>>`) receives the value of
   `ValueAttribute` (by default `data-p4b-preview`; if it is missing, the `href`). The token is canceled when leaving the
@@ -767,8 +768,24 @@ existing ones:
   (`p4b-link-preview popover`), `LinkPreviewBody()` (`popover-body`) and `LinkPreviewLoading()`; the component adds
   `FloatingInitial()`, `fade` and `show`. Rules in `ph4blazor-compat.css` (wider than the popover,
   no transition with `prefers-reduced-motion`).
-- **Render modes**: in Static SSR and in prerendering only the container is rendered; the links work without preview. On
-  touch, the tap follows the link (it does not open with a `pointerenter` of type `touch`).
+- **Touch** (#27): by default the tap follows the link (it does not open with a `pointerenter` of type `touch`). The links
+  that match `TapSelector` (for example, `.citation`) open the preview with the first tap; tapping outside closes it and
+  tapping the link again, also while it loads, follows it. If there is nothing to show (`null` or an error), the module
+  follows the link; with `target="_blank"` and a slow provider the browser may block that new tab. Mouse and keyboard do not change: a click or Enter follows it.
+- **Panel with controls** (`Interactive`, #27): `role="dialog"` (non-modal) named by `PanelLabel` (key `LinkPreviewLabel`)
+  instead of `role="tooltip"`; the link gets `aria-haspopup`, `aria-expanded` and `aria-controls` instead of
+  `aria-describedby`. Keyboard, with the preview open:
+
+  | Key | Focus |
+  |---|---|
+  | Tab on the link | First control of the panel (without controls, it goes on as usual) |
+  | Tab on the last control | What follows the link in the page |
+  | Shift+Tab on the first control | The link |
+  | Escape | Closes the panel and returns to the link; a modal that contains the link stays open |
+
+  `CloseAsync()` from a button of the panel also returns the focus to the link. When it opens with a tap, the focus goes to
+  the panel, so that screen readers announce it.
+- **Render modes**: in Static SSR and in prerendering only the container is rendered; the links work without preview.
 - Tests: `tests/Phydelta.Ph4Blazor.Tests/Components/LinkPreviewTests.cs` simulates the module with `SetupModule` and calls
   the `[JSInvokable]` methods as the browser would.
 
