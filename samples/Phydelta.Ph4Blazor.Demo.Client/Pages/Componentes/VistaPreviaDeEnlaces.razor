@@ -39,6 +39,18 @@
   </ChildContent>
 </Ejemplo>
 
+<Ejemplo Titulo="@T["TituloAcciones"]" Codigo="@CodigoAcciones">
+  <Descripcion>
+    @T.Html("DescAcciones")
+  </Descripcion>
+  <ChildContent>
+    <LinkPreview @ref="_conAcciones" ContentProvider="CitaAsync" TapSelector=".cita" Interactive="true" PanelLabel="@T["EtiquetaCita"]">
+      <Prose Html="@_documentoConCitas" />
+    </LinkPreview>
+    <p class="mb-0 small" role="status">@(_abierta is null ? T["NadaAbierto"] : T["AbiertoAlLado", _abierta])</p>
+  </ChildContent>
+</Ejemplo>
+
 <TablaDeParametros Tipo="typeof(LinkPreview)" />
 
 @code {
@@ -47,15 +59,19 @@
     private TextosLocales T => new(Localizador, CulturaLocal);
 
     private LinkPreview? _conCache;
+    private LinkPreview? _conAcciones;
+    private string? _abierta;
     private int _peticiones;
     private string _documento = "";
     private string _documentoCorto = "";
+    private string _documentoConCitas = "";
 
     protected override void OnInitialized()
     {
         var es = T.CulturaDeLosTextos.TwoLetterISOLanguageName == "es";
         _documento = es ? DocumentoEs : DocumentoEn;
         _documentoCorto = es ? DocumentoCortoEs : DocumentoCortoEn;
+        _documentoConCitas = es ? DocumentoConCitasEs : DocumentoConCitasEn;
     }
 
     // What the notes application of each page would store: title, type and summary keys (resources of the page).
@@ -101,6 +117,44 @@
         <p>Before publishing, review the <a class="wikilink" href="localizacion" data-p4b-preview="localizacion">Localization</a>
         page and the catalogue of <a class="wikilink" href="iconos" data-p4b-preview="iconos">Icons</a>.</p>
         """;
+
+    private const string DocumentoConCitasEs = """
+        <p>La capa de dominio no depende de la interfaz <a class="cita" href="iconos" data-p4b-preview="evans2003">[1]</a>
+        y los patrones de datos quedan detrás de ella <a class="cita" href="iconos" data-p4b-preview="fowler2002">[2]</a>.
+        Con el dedo, <a class="cita" href="iconos" data-p4b-preview="sin-datos">una cita sin datos</a> y
+        <a href="iconos" data-p4b-preview="evans2003">un enlace normal</a> se siguen.</p>
+        """;
+
+    private const string DocumentoConCitasEn = """
+        <p>The domain layer does not depend on the interface <a class="cita" href="iconos" data-p4b-preview="evans2003">[1]</a>
+        and the data patterns stay behind it <a class="cita" href="iconos" data-p4b-preview="fowler2002">[2]</a>.
+        With a finger, <a class="cita" href="iconos" data-p4b-preview="sin-datos">a citation without data</a> and
+        <a href="iconos" data-p4b-preview="evans2003">a normal link</a> are followed.</p>
+        """;
+
+    private static readonly Dictionary<string, string> Citas = new(StringComparer.Ordinal)
+    {
+        ["evans2003"] = "Evans, E. (2003). Domain-Driven Design.",
+        ["fowler2002"] = "Fowler, M. (2002). Patterns of Enterprise Application Architecture.",
+    };
+
+    private Task<RenderFragment?> CitaAsync(string clave, CancellationToken ct) =>
+        Task.FromResult(Citas.TryGetValue(clave, out var cita) ? Referencia(clave, cita) : null);
+
+    private RenderFragment Referencia(string clave, string cita) =>
+        @<div>
+          <p>@cita</p>
+          <div class="d-flex align-items-center gap-3">
+            <Button Color="Color.Primary" Size="Size.Small" OnClick="() => AbrirAlLadoAsync(clave)">@T["AbrirAlLado"]</Button>
+            <a href="iconos">@T["IrALaReferencia"]</a>
+          </div>
+        </div>;
+
+    private async Task AbrirAlLadoAsync(string clave)
+    {
+        _abierta = clave;
+        await _conAcciones!.CloseAsync();
+    }
 
     private async Task<RenderFragment?> VistaPreviaAsync(string clave, CancellationToken ct)
     {
@@ -175,6 +229,35 @@
             {
                 RenderFragment content = @<p class="mb-0">Prose: a page about long text.</p>;
                 return Task.FromResult<RenderFragment?>(content);
+            }
+        }
+        """;
+
+    private const string CodigoAcciones = """
+        <LinkPreview @ref="_preview" ContentProvider="CitationAsync" TapSelector=".citation" Interactive="true" PanelLabel="Citation">
+          <p>The domain does not depend on the UI <a class="citation" href="iconos" data-p4b-preview="evans2003">[1]</a>.</p>
+        </LinkPreview>
+        <p role="status">@_opened</p>
+
+        @code {
+            private LinkPreview? _preview;
+            private string? _opened;
+
+            private Task<RenderFragment?> CitationAsync(string key, CancellationToken ct)
+            {
+                RenderFragment content =
+                    @<div>
+                      <p>Evans, E. (2003). Domain-Driven Design.</p>
+                      <Button Color="Color.Primary" Size="Size.Small" OnClick="() => OpenBesideAsync(key)">Open beside</Button>
+                      <a href="iconos">Go to the reference</a>
+                    </div>;
+                return Task.FromResult<RenderFragment?>(content);
+            }
+
+            private async Task OpenBesideAsync(string key)
+            {
+                _opened = key;
+                await _preview!.CloseAsync(); // the focus goes back to the link
             }
         }
         """;
