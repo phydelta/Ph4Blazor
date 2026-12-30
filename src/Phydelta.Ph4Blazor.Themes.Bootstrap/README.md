@@ -119,7 +119,7 @@ Everything is served under `_content/Phydelta.Ph4Blazor.Themes.Bootstrap/` (cons
 | `css/ph4blazor-compat.css` | Compatibility layer. |
 | `css/ph4blazor-variants.css` | Applies the palettes and typographies to Bootstrap (generated). |
 | `css/palettes/*.css`, `css/typographies/*.css` | One stylesheet per palette and typography. |
-| `fonts/` | Inter and Literata (woff2, latin and latin-ext) and their licenses. Only downloaded with a typography that uses them. |
+| `fonts/` | Inter and Literata, the latter also in italic (woff2, latin and latin-ext), and their licenses. Only downloaded with a typography that uses them; the italic, only if the page has italic text in Literata. |
 | `css/bootstrap-LICENSE.txt` | Bootstrap MIT license. |
 
 `ThemeHead` resolves the stylesheets with `Assets["…"]`: with `app.MapStaticAssets()` and `MapRazorComponents<App>()`

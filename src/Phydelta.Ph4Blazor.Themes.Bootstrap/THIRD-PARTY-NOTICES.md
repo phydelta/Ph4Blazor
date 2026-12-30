@@ -26,7 +26,7 @@ as an inline SVG image.
 ## Literata 5.3.1
 
 - Source: npm package [`@fontsource-variable/literata`](https://www.npmjs.com/package/@fontsource-variable/literata).
-- Use: the variable `woff2` files (latin and latin-ext) unmodified, served in
+- Use: the variable `woff2` files, upright and italic (latin and latin-ext), unmodified, served in
   `_content/Phydelta.Ph4Blazor.Themes.Bootstrap/fonts/`.
 - License: **SIL Open Font License 1.1**, without reserved font names. Copyright 2017 The Literata Project Authors
   (<https://github.com/googlefonts/literata>). Full text in `staticwebassets/fonts/literata-OFL.txt`.
