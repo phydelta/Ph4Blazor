@@ -12,6 +12,11 @@ before 1.0 use the current names of the library, its packages and its types, whi
 
 ## [Unreleased]
 
+### Added
+
+- **Literata italic** (#26) in the Editorial typography of `Themes.Bootstrap`: italic text in Literata uses its own italic
+  face instead of a slanted upright one. The browser only downloads it if the page has italic text in that font.
+
 ## [3.0.0] - 2026-12-25
 
 Major version: it **removes the second theme** and some class names that the Bootstrap theme did not define (see the
