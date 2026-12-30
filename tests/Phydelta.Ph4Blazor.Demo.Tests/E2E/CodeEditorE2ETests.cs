@@ -118,6 +118,64 @@ public sealed partial class CodeEditorE2ETests(NavegadorCspFixture fixture) : IC
         await sesion.SinViolacionesAsync();
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Completion_WithCursorOffset_KeepsTypingInsideTheLink(bool cierreAutomatico)
+    {
+        await using var sesion = await CspSesion.AbrirInteractivoAsync(fixture, $"{Ruta}?modo=server");
+        var pagina = sesion.Pagina;
+        var contenido = pagina.Locator(".cm-content[aria-label='Texto con enlaces a secciones']");
+        await Assertions.Expect(contenido).ToBeVisibleAsync();
+        await contenido.ClickAsync();
+
+        // Typed, the editor closes the brackets ("[[|]]"); inserted at once (like a paste), it does not.
+        if (cierreAutomatico)
+        {
+            await pagina.Keyboard.TypeAsync("[[");
+            await Assertions.Expect(contenido).ToHaveTextAsync("[[]]");
+        }
+        else
+        {
+            await pagina.Keyboard.InsertTextAsync("[[");
+            await Assertions.Expect(contenido).ToHaveTextAsync("[[");
+        }
+
+        await pagina.Keyboard.TypeAsync("Plan");
+        await AceptarSugerenciaAsync(pagina, "Plan de migración");
+        await Assertions.Expect(contenido).ToHaveTextAsync("[[Plan de migración]]");
+        var seleccion = await contenido.EvaluateAsync<string[]>(LeerSeleccion);
+        Assert.Equal("[[Plan de migración".Length.ToString(CultureInfo.InvariantCulture), seleccion[1]);
+
+        // "#" is typed inside the link: suggestions are requested again with the trigger "[[".
+        await pagina.Keyboard.TypeAsync("#");
+        await AceptarSugerenciaAsync(pagina, "Decisiones");
+        await Assertions.Expect(contenido).ToHaveTextAsync("[[Plan de migración#Decisiones]]");
+        // Without CursorOffset, the cursor stays at the end.
+        seleccion = await contenido.EvaluateAsync<string[]>(LeerSeleccion);
+        Assert.Equal("[[Plan de migración#Decisiones]]".Length.ToString(CultureInfo.InvariantCulture), seleccion[1]);
+
+        await sesion.SinViolacionesAsync();
+    }
+
+    [Fact]
+    public async Task CompletionCursor_OutOfRange_IsLimitedToTheText()
+    {
+        await using var sesion = await CspSesion.AbrirInteractivoAsync(fixture, $"{Ruta}?modo=server");
+
+        var posiciones = await sesion.Pagina.EvaluateAsync<int[]>("""
+            async () => {
+              const { completionCursor } = await import(new URL('_content/Phydelta.Ph4Blazor.Integrations.CodeEditor/CodeEditor.razor.js', document.baseURI).href);
+              return [null, undefined, 3, 0, -5, 99].map(o => completionCursor('nota]]', o));
+            }
+            """);
+
+        Assert.Equal([6, 6, 3, 0, 0, 6], posiciones);
+    }
+
+    private static Task AceptarSugerenciaAsync(IPage pagina, string texto) =>
+        pagina.Locator(".cm-tooltip-autocomplete li", new() { HasText = texto }).ClickAsync();
+
     [Fact]
     public async Task Editor_StaticSsr_TextareaSubmittedWithForm()
     {

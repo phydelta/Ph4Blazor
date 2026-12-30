@@ -75,6 +75,14 @@ public sealed record CodeCompletionItem(string Label)
     /// </summary>
     public string? InsertText { get; init; }
 
+    /// <summary>
+    /// Cursor position after inserting, in UTF-16 characters (like <see cref="string.Length"/>) from the start of the
+    /// inserted text. Without it, the end; values outside the text are limited to its start or its end. It leaves the cursor
+    /// before the closer of the marker, to keep typing inside it: with <c>InsertText = "my-note]]"</c> and
+    /// <c>CursorOffset = 7</c>, the result is <c>[[my-note|]]</c>, whether or not the editor had already closed the brackets.
+    /// </summary>
+    public int? CursorOffset { get; init; }
+
     /// <summary>Extended information shown beside the list, for the selected suggestion.</summary>
     public string? Info { get; init; }
 

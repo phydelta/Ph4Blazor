@@ -86,6 +86,17 @@
   </ChildContent>
 </Ejemplo>
 
+<Ejemplo Titulo="@T["TituloSecciones"]" Codigo="@CodigoSecciones">
+  <Descripcion>
+    @T.Html("DescSecciones")
+  </Descripcion>
+  <ChildContent>
+    <CodeEditor @bind-Value="_enlaces" Language="CodeEditorLanguage.Markdown" LineWrapping="true"
+                CompletionTriggers="@(["[["])" CompletionProvider="SugerirSeccionesAsync" AriaLabel="@T["EnlacesConSeccion"]"
+                Style="--p4b-code-editor-min-height: 6rem" />
+  </ChildContent>
+</Ejemplo>
+
 <Ejemplo Titulo="@T["TituloFormulario"]" Codigo="@CodigoFormulario">
   <Descripcion>
     @T.Html("DescFormulario")
@@ -150,6 +161,7 @@
     private string _markdown = "";
     private string _yaml = "";
     private string _notaConCabecera = "";
+    private string _enlaces = "";
     private string? _tituloNota;
     private string _jsonEjemplo = "";
 
@@ -256,6 +268,19 @@
         };
     }
 
+    // Links to a note or, after "#", to one of its sections. The link to the note leaves the cursor before "]]".
+    private Task<IEnumerable<CodeCompletionItem>> SugerirSeccionesAsync(CodeCompletionContext contexto, CancellationToken cancelacion)
+    {
+        var partes = contexto.Query.Split('#', 2);
+        var elementos = partes.Length == 1
+            ? _notas.Where(n => n.Titulo.Contains(partes[0], StringComparison.CurrentCultureIgnoreCase))
+                .Select(n => new CodeCompletionItem(n.Titulo) { Detail = n.Carpeta, InsertText = n.Titulo + "]]", CursorOffset = n.Titulo.Length })
+            : new[] { T["SeccionResumen"], T["SeccionDecisiones"], T["SeccionPendiente"] }
+                .Where(s => s.StartsWith(partes[1], StringComparison.CurrentCultureIgnoreCase))
+                .Select(s => new CodeCompletionItem(s) { Detail = partes[0], InsertText = $"{partes[0]}#{s}]]" });
+        return Task.FromResult(elementos);
+    }
+
     // Example rules for a note's YAML header (the keys, in each language, are those of the sample text).
     private IReadOnlyList<CodeDiagnostic> DiagnosticosYaml => ValidarCabecera(_yaml);
 
@@ -346,6 +371,29 @@
                     ? (await notes.SearchAsync(c.Query, ct)).Select(n => new CodeCompletionItem(n.Title)
                         { Detail = n.Folder, InsertText = n.Title + "]]" })
                     : [];
+        }
+        """;
+
+    private const string CodigoSecciones = """
+        <CodeEditor @bind-Value="text" Language="CodeEditorLanguage.Markdown"
+                    CompletionTriggers="@(["[["])" CompletionProvider="SuggestAsync" />
+
+        @code {
+            private string text = "";
+            private static readonly string[] Notes = ["Migration plan", "Daily"];
+            private static readonly string[] Sections = ["Summary", "Decisions", "Pending"];
+
+            private Task<IEnumerable<CodeCompletionItem>> SuggestAsync(CodeCompletionContext c, CancellationToken ct)
+            {
+                var parts = c.Query.Split('#', 2);
+                var items = parts.Length == 1
+                    ? Notes.Where(n => n.Contains(parts[0], StringComparison.OrdinalIgnoreCase))
+                        // [[Migration plan|]]: the cursor stays before the closing brackets.
+                        .Select(n => new CodeCompletionItem(n) { InsertText = n + "]]", CursorOffset = n.Length })
+                    : Sections.Where(s => s.StartsWith(parts[1], StringComparison.OrdinalIgnoreCase))
+                        .Select(s => new CodeCompletionItem(s) { InsertText = $"{parts[0]}#{s}]]" });
+                return Task.FromResult(items);
+            }
         }
         """;
 
