@@ -45,6 +45,7 @@ public sealed class DocumentationE2ETests(NavegadorFixture fixture) : IClassFixt
     public async Task ParameterTable_InWebAssembly_WithTypesValuesAndDescriptions()
     {
         await using var sesion = await AbrirAsync($"{Ruta}?modo=wasm&prerender=false");
+        await EsperarInteractivoAsync(sesion.Pagina); // Without prerendering, the table does not exist until WebAssembly starts.
         var tabla = sesion.Pagina.Locator("section[aria-labelledby=parametros-button]");
         var href = tabla.Locator("tbody tr").Filter(new() { Has = sesion.Pagina.Locator("th code", new() { HasTextString = "Href" }) }).First;
 

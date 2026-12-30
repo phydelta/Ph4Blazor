@@ -12,6 +12,11 @@ before 1.0 use the current names of the library, its packages and its types, whi
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-30
+
+Minor version, with no breaking changes: new options in `LinkPreview` and in the `CodeEditor` suggestions, and the italic
+face of Literata.
+
 ### Added
 
 - `LinkPreview` (#27): `TapSelector` chooses the links whose preview opens with a tap on touch screens instead of following
@@ -966,7 +971,8 @@ not contain components yet.
 - Test project (xUnit v3 + bUnit) with a base context and common helpers.
 - Blazor Web App demo with Auto interactivity per page.
 
-[Unreleased]: https://github.com/phydelta/Ph4Blazor/compare/v3.0.0...main
+[Unreleased]: https://github.com/phydelta/Ph4Blazor/compare/v3.1.0...main
+[3.1.0]: https://github.com/phydelta/Ph4Blazor/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/phydelta/Ph4Blazor/compare/v2.0.0...v3.0.0
 [2.0.0]: https://www.nuget.org/packages/Phydelta.Ph4Blazor/2.0.0
 [1.1.0]: https://www.nuget.org/packages/Phydelta.Ph4Blazor/1.1.0
