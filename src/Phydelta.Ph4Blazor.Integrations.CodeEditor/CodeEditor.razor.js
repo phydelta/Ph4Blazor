@@ -149,12 +149,17 @@ export function minimalChange(current, next) {
   return { from: start, to: current.length - end, insert: next.slice(start, next.length - end) };
 }
 
-function applyCompletion(view, completion, insert, from, to) {
+/** Cursor position inside the inserted text (CodeCompletionItem.CursorOffset): the end by default, within its limits. */
+export function completionCursor(insert, offset) {
+  return clamp(offset ?? insert.length, 0, insert.length);
+}
+
+function applyCompletion(view, completion, insert, cursorOffset, from, to) {
   const after = view.state.sliceDoc(to, to + insert.length);
   const end = to + closingOverlap(insert, after);
   view.dispatch({
     changes: { from, to: end, insert },
-    selection: EditorSelection.cursor(from + insert.length),
+    selection: EditorSelection.cursor(from + completionCursor(insert, cursorOffset)),
     scrollIntoView: true,
     userEvent: 'input.complete',
     annotations: pickedCompletion.of(completion),
@@ -408,7 +413,8 @@ class CodeEditorHandle {
         detail: i.detail || undefined,
         info: i.info || undefined,
         type: i.type || undefined,
-        apply: (view, completion, from, to) => applyCompletion(view, completion, i.insertText ?? i.label, from, to),
+        apply: (view, completion, from, to) =>
+          applyCompletion(view, completion, i.insertText ?? i.label, i.cursorOffset, from, to),
       })),
       // The provider already filters by the query: CodeMirror asks again on each keystroke.
       filter: false,
